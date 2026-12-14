@@ -1,0 +1,216 @@
+import AVKit
+import SwiftUI
+@main struct PalmarTest {
+  @MainActor static func main() throws {
+    let s=Study()
+    precondition(s.pad)
+    let path=URL(fileURLWithPath:"Resources/Pulpejo.mp4")
+    let clip=try Reader.read(path)
+    let engine=try Decision.engine()
+    precondition(PadNet.shared != nil)
+    for (fixture,flag,expected) in [("centro","apertura_segmentada",1.10695),("piel","apertura_segmentada",1.71021),("pares","mitades_segmentadas",0.94566),("luz","mitades_segmentadas",1.22324)] {
+      let file=URL(fileURLWithPath:"Tests/Fixtures/segmenta-"+fixture+".mp4")
+      let input=try Reader.read(file)
+      let a=try Decision.run(input,url:file,engine:engine,level:.pulp)
+      precondition(a.pulp?.flags.contains(flag)==true && a.export14().contains(flag))
+      precondition(abs(a.clockDuration-expected)<0.002)
+      precondition(a.clockStart<=a.t[a.shot!.lowerBound] && a.box(at:a.clockStart-0.1)==nil)
+    }
+    let desync=URL(fileURLWithPath:"Tests/Fixtures/segmenta-desfase.mp4")
+    do {
+      _=try Decision.run(Reader.read(desync),url:desync,engine:engine,level:.pulp)
+      preconditionFailure("Admitió una falsa recuperación asincrónica.")
+    } catch let p as Problem {precondition(p.message.contains("mitad"))}
+    let m=try Decision.run(clip,url:path,engine:engine,level:.pulp)
+    guard let span=m.shot,let details=m.pulp,let path2=m.path else {throw Problem("Falta detalle de Pulpejo.")}
+    precondition(m.zones>=4 && details.control.count==span.count && path2.boxes.count==span.count)
+    precondition(m.clockStart<=m.t[span.lowerBound] && m.t[span.lowerBound]<=m.release)
+    precondition(m.seconds<=m.clockDuration && m.end>m.release)
+    precondition(m.box(at:0)==nil && m.box(at:m.end) != nil && m.nail==nil)
+    let lines=m.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==36})
+    for j in clip.time.indices {
+      let row=lines[j+1]
+      precondition(row[0]=="2.1.5")
+      precondition(abs(Double(row[8])!-(m.end-m.clockStart))<0.00001)
+      precondition(row[10].isEmpty == !span.contains(j))
+      precondition(row[15].isEmpty == !span.contains(j))
+      for col in 29...32 {precondition(row[col].isEmpty == (j<m.c.start))}
+      precondition(row[34]=="proyeccion_rgb" && row[35].isEmpty == !span.contains(j))
+      if j>m.c.start {precondition(m.percent(j)+0.0001>=m.percent(j-1))}
+      if span.contains(j) {precondition((Double(row[35]) ?? 0)>0)}
+    }
+    // La imagen del reproductor y ambas marcas del CSV deben girar
+    // juntas. Se contrasta la trayectoria completa sin cambiar la señal.
+    for angle in [90,180,270] {
+      let file=URL(fileURLWithPath:"build/Pulpejo-\(angle).mp4")
+      let result=try Decision.run(Reader.read(file),url:file,engine:engine,level:.pulp)
+      precondition(abs(result.clockDuration-m.clockDuration)<0.09)
+      guard let other=result.path,let ctrl=result.pulp else {throw Problem("Faltan las marcas giradas.")}
+      func rotated(_ r:CGRect) -> CGRect {
+        if angle==90 {return CGRect(x:r.minY,y:1-r.maxX,width:r.height,height:r.width)}
+        if angle==180 {return CGRect(x:1-r.maxX,y:1-r.maxY,width:r.width,height:r.height)}
+        return CGRect(x:1-r.maxY,y:r.minX,width:r.height,height:r.width)
+      }
+      for (one,two) in [(path2.boxes,other.boxes),(details.control,ctrl.control)] {
+        precondition(abs(one.count-two.count)<=1)
+        for (a,b) in zip(one.reversed(),two.reversed()) {
+          let expected=rotated(a)
+          precondition(abs(expected.midX-b.midX)<0.025 && abs(expected.midY-b.midY)<0.025)
+          precondition(abs(expected.width-b.width)<0.02 && abs(expected.height-b.height)<0.02)
+        }
+      }
+    }
+    precondition(m.percent(m.c.end)>=89.999 && m.percent(m.c.end-1)<90.001)
+    precondition(details.quadrants.count==4 && details.quadrants.allSatisfy{$0.count==span.count})
+    precondition(details.worst>=0 && details.worst<0.14)
+    let review=Review(visible:m.clockStart,returned:m.end,point:.zero,reason:"medible")
+    let text=review.row(key:"prueba",simulation:true,model:m,hint:nil,lightCheck:"pulpejo")
+    precondition(text.contains("t90_desde_retirada_s") && text.contains("retirada_lector_s"))
+    precondition(text.split(separator:"\n")[1].split(separator:",",omittingEmptySubsequences:false)[14]=="0.000000")
+    do {_ = try Decision.run(clip,url:path,engine:engine,point:.zero,level:.pulp);preconditionFailure()}
+    catch let p as Problem {precondition(p.message.contains("automática"))}
+    for x in ["Una","Contacto","Patron"] {
+      let u=URL(fileURLWithPath:"Resources/"+x+".mp4")
+      do {_ = try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp);preconditionFailure()}
+      catch is Problem {}
+    }
+    // Tampoco debe ponerse el reloj a cero al excluir una sombra.
+    let shadow=URL(fileURLWithPath:"Tests/Fixtures/pulpejo-sombra.mp4")
+    let trial=try Decision.run(Reader.read(shadow),url:shadow,engine:engine,level:.pulp)
+    precondition(trial.pulp?.flags.contains("borde_inicial")==true)
+    precondition(abs(trial.clockStart-4.361111)<0.003)
+    precondition(trial.c.start==trial.shot!.lowerBound+1)
+    precondition(abs(trial.clockDuration-1.055556)<0.03)
+    for name in ["pulpejo-asincrono","pulpejo-flash"] {
+      let bad=URL(fileURLWithPath:"Tests/Fixtures/"+name+".mp4")
+      let decoded=try Reader.read(bad)
+      do {_ = try Decision.run(decoded,url:bad,engine:engine,level:.pulp);preconditionFailure()}
+      catch let p as Problem {
+        precondition(p.message.contains(name=="pulpejo-flash" ? "reflejo":"mitad"))
+      }
+    }
+    for name in ["pulpejo-inicial-sin-reposo","pulpejo-flash-sin-reposo"] {
+      let bad=URL(fileURLWithPath:"Tests/Fixtures/"+name+".mp4")
+      let decoded=try Reader.read(bad)
+      do {_ = try Decision.run(decoded,url:bad,engine:engine,level:.pulp);preconditionFailure()}
+      catch let p as Problem {precondition(p.message.contains("Sin reposo previo"))}
+    }
+    for (name,reason) in [("pulpejo-oculto","tiempos locales"),("pulpejo-pico","tres canales")] {
+      let bad=URL(fileURLWithPath:"Tests/Fixtures/"+name+".mp4")
+      let decoded=try Reader.read(bad)
+      do {_ = try Decision.run(decoded,url:bad,engine:engine,level:.pulp);preconditionFailure()}
+      catch let p as Problem {precondition(p.message.contains(reason))}
+    }
+    // Tres falsos positivos de 2.1.2 y una falsa recuperación de la
+    // primera variante. Se incluye además el destello breve de D.
+    for (name,reason) in [("0430","destello"),("0624","mitades"),("0670","mitades"),("0514","cuadrantes"),("1268","destello")] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/caso-"+name+".mp4")
+      let movie=try Reader.read(u)
+      do {_ = try Decision.run(movie,url:u,engine:engine,level:.pulp);preconditionFailure("Aceptó "+name)}
+      catch let problem as Problem {precondition(problem.message.contains(reason),problem.message)}
+    }
+    // Guante azul junto a otro dedo, con dos orientaciones y otro caso con tres dedos.
+    for (name,withdrawal,expected,flag,rotated) in [("0282",2.50,0.624,"cociente_local",true),
+       ("1112",2.75,1.082,"contraste_local",false),("0464",2.30556,1.319,"cociente_local",true)] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/caso-"+name+".mp4")
+      let a=try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp)
+      precondition(a.pulp!.flags.contains(flag),name)
+      precondition(abs(a.clockStart-withdrawal)<0.03 && abs(a.clockDuration-expected)<0.30)
+      precondition(a.path!.boxes.allSatisfy{(rotated ? 1-$0.midY : $0.midX)<0.45})
+      let j=a.c.end
+      precondition(a.t[j-1]<a.end && a.end<=a.t[j] && a.percent(j-1)<90 && a.percent(j)>=90)
+      let w=(a.end-a.t[j-1])/(a.t[j]-a.t[j-1])
+      precondition(abs((1-w)*a.percent(j-1)+w*a.percent(j)-90)<0.00001)
+      let rows=a.export14().split(separator:"\n").dropFirst()
+      for line in rows {
+        let r=line.split(separator:",",omittingEmptySubsequences:false)
+        precondition(r.count==36 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
+        precondition(abs(Double(r[7])!-a.end)<0.000001)
+      }
+    }
+    // Controles luminosos que produjeron tiempos en versiones anteriores.
+    for name in ["reflejo-0002","reflejo-0420","reflejo-0422","reflejo-0423","reflejo-0424",
+                 "luz-0475","luz-0476","luz-0477","luz-0479","prueba-0632","prueba-0633","prueba-0210",
+                 "prueba-0312","prueba-0420","prueba-0530","prueba-0603","lampara-0217"] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/"+name+".mp4")
+      do { _=try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp)
+           preconditionFailure("Destello aceptado "+name) }
+      catch let p as Problem {precondition(p.message.hasPrefix("Posible destello local"),p.message)}
+    }
+    for name in ["0060","0061","0296","0299","0471","0473"] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/multiple-"+name+".mp4")
+      do { _=try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp)
+           preconditionFailure("Control con varios dedos aceptado "+name) }
+      catch let p as Problem {
+        precondition(p.message.hasPrefix(name.hasPrefix("00") ? "Posible destello local" : "Se detectó otra retirada"),p.message)
+      }
+    }
+    for name in ["0018","0111","0113","0508"] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/fondo-"+name+".mp4")
+      do { _=try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp)
+           preconditionFailure("Control de fondo claro aceptado "+name) }
+      catch let p as Problem {
+        precondition(p.message.hasPrefix(name.hasPrefix("011") ? "Posible destello local" : "La silueta y la recuperación"),p.message)
+      }
+    }
+    for name in ["0158","0259","0324"] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/mitad-"+name+".mp4")
+      do { _=try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp)
+           preconditionFailure("Asimetría aceptada "+name) }
+      catch let p as Problem {precondition(p.message.hasPrefix("El cambio se concentra"),p.message)}
+    }
+    // Comprobar la trayectoria en las coordenadas mostradas tras el giro.
+    for (name,x,y) in [("0121",0.29,0.74),("0138",0.74,0.74),("0144",0.68,0.26)] {
+      let u=URL(fileURLWithPath:"Tests/Fixtures/claro-"+name+".mp4")
+      let z=try Decision.run(Reader.read(u),url:u,engine:engine,level:.pulp)
+      precondition(z.pulp?.flags.contains("silueta_cromatica")==true)
+      precondition(z.path!.boxes.allSatisfy{hypot($0.midX-x,$0.midY-y)<0.08})
+      precondition(z.clockStart<z.t[z.shot!.lowerBound] && z.clockDuration>0)
+    }
+    let anchor=PadMap.Patch(digit:3,center:CGPoint(x:0.4,y:0.3),
+      polygon:[CGPoint(x:0.38,y:0.28),CGPoint(x:0.41,y:0.28),CGPoint(x:0.4,y:0.32)],
+      scale:0.1,seed:CGPoint(x:0.4,y:0.26))
+    let map=PadMap(photos:[.init(time:2.1,regions:[anchor])],tolerance:0.015)
+    precondition(map.near(2.1) != nil && map.near(2.14)==nil && map.near(0)==nil)
+    s.anatomyReview=map
+    s.error="Falta una punta estable al final."
+    for kind in ["mapa","luz"] {
+      if kind=="luz" { s.anatomyReview=nil;s.error="Posible destello local." }
+      let card=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
+      let panel=ImageRenderer(content:card)
+      guard let cg=panel.cgImage else {throw Problem("Falta panel de rechazo.")}
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/"+kind+"214.png"))
+    }
+    s.anatomyReview=map
+    s.clear()
+    precondition(s.anatomyReview==nil && !s.findingFingers && s.result==nil)
+    let home = Content(s:s).home.frame(width:890,height:570)
+    let app=NSApplication.shared
+    app.setActivationPolicy(.prohibited)
+    let view=NSHostingView(rootView:home.preferredColorScheme(.light))
+    view.frame=NSRect(x:0,y:0,width:890,height:570)
+    let hidden=NSWindow(contentRect:view.frame,styleMask:[.borderless],backing:.buffered,defer:false)
+    hidden.contentView=view
+    view.layoutSubtreeIfNeeded()
+    if let rep=view.bitmapImageRepForCachingDisplay(in:view.bounds) {
+      view.cacheDisplay(in:view.bounds,to:rep)
+      try rep.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/hogar21.png"))
+    }
+    let cover=ImageRenderer(content:home)
+    if let cg=cover.cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/inicio21.png"))
+    }
+    let chart=Curve(m:m,cursor:m.end,pick:{_ in}).frame(width:720,height:238)
+    let picture=ImageRenderer(content:chart)
+    if let cg=picture.cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/curva215.png"))
+    }
+    s.result=m
+    let side=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
+    let render=ImageRenderer(content:side)
+    guard let cg=render.cgImage else {throw Problem("Falta el panel de Pulpejo.")}
+    try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/panel21.png"))
+    print("Pulpejo, referencia, exclusión de cuadros, exportación, lectura ciega y controles correctos.")
+  }
+}

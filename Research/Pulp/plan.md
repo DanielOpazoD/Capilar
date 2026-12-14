@@ -1,0 +1,11 @@
+# Plan técnico · 2.1
+
+Unidad de análisis por archivo, incluida toda abstención. El video aportado es desarrollo, sin referencia independiente. No mezclar personas con simulaciones o variantes de la misma toma. La pregunta es si se puede medir el intervalo desde el primer movimiento de retirada hasta el 90 % del cambio visible en un pulpejo. Los segundos de presión previos no son una variable del estimador.
+
+Antes del ensayo final se usaron los conjuntos de desarrollo dev (120), reto (160), prueba (220) y frontera (330). Las modificaciones se evalúan en esos grupos. Reservar 660 videos nuevos de la familia de simulación final con semilla 2998314091 y doce repeticiones por escena. Congelar la implementación antes de calcular las predicciones. Si requiere una corrección, conservar el resultado y usar otra semilla para confirmar.
+
+* Comparador de cobertura y de falsos positivos en el mismo archivo, modo Anatomía 2.0. Contabilizar cualquier cifra en control como falsa. En 2.0 las estimaciones de tiempo tienen un origen diferente. No comparar el error temporal de relojes distintos.
+* Referencia en el simulador. La retirada física programada se inicia en el tiempo release. La primera muestra con desplazamiento corresponde a release + 1/fps. La recuperación del 90 % de la señal introducida termina en release + t90. El objetivo del contador es la diferencia entre esas dos marcas. No se espera identidad con el 90 % observado de una relación logarítmica después de una oclusión.
+* Verificar toda la trayectoria con las capas del simulador. Declarar un acierto completo con distancia máxima del centro hasta 0,35 radios del dedo, círculo de medida libre de operador, inicio con error absoluto de hasta 0,10 s y duración con error absoluto de hasta 0,50 s. Son tolerancias de ingeniería. El criterio de aceptación del algoritmo no usa estas etiquetas.
+* Informar de controles aceptados, incluidos tipos, e identificar todo control aceptado adicional frente a 2.0. Informar cobertura, tiempos y localización, también por condición de guantes y dedos vecinos. Cero fallos observados no prueba una tasa cero en personas.
+* Evaluar por separado los 50 videos públicos anteriores, tres adicionales y el video aportado. Las transformaciones del video aportado prueban sensibilidad a cambios del archivo. Ninguno cuenta como validación temporal independiente.

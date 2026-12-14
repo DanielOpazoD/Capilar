@@ -1,0 +1,7 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+out=build/Pulp.app/Contents
+mkdir -p "$out"/{MacOS,Resources}
+swiftc -j 6 -O -suppress-warnings Sources/{Reader,Measure,Contact,Reflow,Tracker,Control,Review,Anatomy,Decision,PadNet,Pulp}.swift Research/Pulp/Bench.swift -o "$out/MacOS/Pulp"
+cp Resources/*.{json,mlmodel} "$out/Resources/"

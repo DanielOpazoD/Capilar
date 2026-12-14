@@ -1,0 +1,175 @@
+import AVFoundation
+import Foundation
+
+// El motor de contacto trabaja siempre en la misma retícula de muestras.
+// Solo la presentación y las marcas del observador se convierten al espacio mostrado.
+struct SensorGrid {
+  let traces, fine: [Trace]
+  let aspect: Double
+  let display: CGAffineTransform
+
+  func clip(_ video: Clip) -> Clip {
+    Clip(time: video.time, traces: traces, aspect: aspect, offset: video.offset, fine: fine)
+  }
+
+  func convert(_ work: () throws -> Measurement) throws -> Measurement {
+    func box(_ r: CGRect) -> CGRect { r.applying(display).standardized }
+    do {
+      let m = try work()
+      let route = m.path.map {
+        Trajectory(
+          boxes: $0.boxes.map(box), quality: $0.quality, reference: $0.reference, pixels: $0.pixels)
+      }
+      return Measurement(
+        c: m.c, t: m.t, area: Trace(rect: box(m.area.rect), rgb: m.area.rgb), spread: m.spread,
+        zones: m.zones, contact: m.contact, local: m.local, shot: m.shot, path: route)
+    } catch let h as Withdrawal {
+      throw Withdrawal(time: h.time, rect: box(h.rect), detail: h.detail)
+    }
+  }
+}
+
+enum Reader {
+  static func read(_ url: URL, progress: (Double) -> Void = { _ in }) throws -> Clip {
+    let asset = AVURLAsset(url: url)
+    guard let track = asset.tracks(withMediaType: .video).first else {
+      throw Problem(
+        "No se encontró una pista de video compatible. Prueba con MOV o MP4 en H.264 o HEVC.")
+    }
+    let duration = asset.duration.seconds
+    guard duration.isFinite, duration > 0, duration <= 90 else {
+      throw Problem("Usa un clip de hasta 90 segundos con una sola maniobra.")
+    }
+    let transform = track.preferredTransform
+    let size = track.naturalSize
+    let bounds = CGRect(origin: .zero, size: size).applying(transform)
+    let aspect = bounds.width / bounds.height
+    guard (0.23...4.3).contains(aspect), min(size.width, size.height) >= 64 else {
+      throw Problem("Resolución o proporciones incompatibles.")
+    }
+    let scale = min(1, 320 / max(size.width, size.height))
+    let opts: [String: Any] = [
+      kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+      kCVPixelBufferWidthKey as String: 2 * Int(size.width * scale / 2),
+      kCVPixelBufferHeightKey as String: 2 * Int(size.height * scale / 2),
+    ]
+    let reader = try AVAssetReader(asset: asset)
+    let out = AVAssetReaderTrackOutput(track: track, outputSettings: opts)
+    out.alwaysCopiesSampleData = false
+    guard reader.canAdd(out) else { throw Problem("No se pudo abrir la pista de video.") }
+    reader.add(out)
+    guard reader.startReading() else { throw Problem("No se pudo decodificar el archivo.") }
+    let nx = Int((12 * size.width / min(size.width, size.height)).rounded())
+    let ny = Int((12 * size.height / min(size.width, size.height)).rounded())
+    var traces = Array(repeating: [RGB](), count: nx * ny)
+    // La cuadrícula fina cubre hasta 36 celdas por lado corto. Se conserva la suma
+    // entera de cada celda original para la comparación pareada y el modo general.
+    let ratio = duration <= 40 && min(size.width, size.height) * scale > 108 ? 3 : 2
+    let fx = nx * ratio
+    let fy = ny * ratio
+    var fine = Array(repeating: [RGB](), count: fx * fy)
+    var times = [Double]()
+    var offset = 0.0
+    defer { if reader.status == .reading { reader.cancelReading() } }
+    while let sample = out.copyNextSampleBuffer() {
+      if Task.isCancelled { throw CancellationError() }
+      let pts = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+      guard pts.isFinite else { throw Problem("La pista no tiene tiempos válidos.") }
+      if times.isEmpty { offset = pts }
+      if let prev = times.last, pts - offset - prev < 0.012 { continue }
+      guard let pb = CMSampleBufferGetImageBuffer(sample) else { continue }
+      CVPixelBufferLockBaseAddress(pb, .readOnly)
+      defer { CVPixelBufferUnlockBaseAddress(pb, .readOnly) }
+      guard let ptr = CVPixelBufferGetBaseAddress(pb)?.assumingMemoryBound(to: UInt8.self) else {
+        throw Problem("Fotograma ilegible.")
+      }
+      let width = CVPixelBufferGetWidth(pb)
+      let height = CVPixelBufferGetHeight(pb)
+      let strideB = CVPixelBufferGetBytesPerRow(pb)
+      for row in 0..<ny {
+        let y0 = row * height / ny
+        let y1 = (row + 1) * height / ny
+        for col in 0..<nx {
+          let x0 = col * width / nx
+          let x1 = (col + 1) * width / nx
+          var r = 0
+          var g = 0
+          var b = 0
+          for j in row * ratio..<(row + 1) * ratio {
+            let ylo = j * height / fy
+            let yhi = (j + 1) * height / fy
+            for i in col * ratio..<(col + 1) * ratio {
+              let xlo = i * width / fx
+              let xhi = (i + 1) * width / fx
+              var sr = 0
+              var sg = 0
+              var sb = 0
+              for y in ylo..<yhi {
+                var p = ptr.advanced(by: y * strideB + 4 * xlo)
+                for _ in xlo..<xhi {
+                  sb += Int(p[0])
+                  sg += Int(p[1])
+                  sr += Int(p[2])
+                  p += 4
+                }
+              }
+              r += sr
+              g += sg
+              b += sb
+              let pixels = Double((xhi - xlo) * (yhi - ylo))
+              fine[j * fx + i].append(
+                RGB(r: Double(sr) / pixels, g: Double(sg) / pixels, b: Double(sb) / pixels))
+            }
+          }
+          let count = Double((x1 - x0) * (y1 - y0))
+          traces[row * nx + col].append(
+            RGB(r: Double(r) / count, g: Double(g) / count, b: Double(b) / count))
+        }
+      }
+      if times.isEmpty && traces.allSatisfy({ $0.last!.g < 4 }) {
+        for i in traces.indices { traces[i].removeLast() }
+        for i in fine.indices { fine[i].removeLast() }
+        continue
+      }
+      guard (times.count + 1) * (fine.count + traces.count) < 9_000_000 else {
+        throw Problem("Demasiados fotogramas para esta resolución. Recorta una única maniobra.")
+      }
+      times.append(pts - offset)
+      if times.count % 15 == 0 { progress(min(0.94, (pts - offset) / duration)) }
+    }
+    guard reader.status == .completed, times.count > 32, times.last! > 2 else {
+      throw Problem("Video incompleto o demasiado breve. Verifica el formato y la duración.")
+    }
+    func boxes(_ traces: [[RGB]], _ nx: Int, _ ny: Int, native: Bool = false) -> [Trace] {
+      let transform = native ? CGAffineTransform.identity : transform
+      let bounds = CGRect(origin: .zero, size: size).applying(transform)
+      return
+        traces.enumerated().map { i, values -> Trace in
+          let w = size.width / Double(nx)
+          let h = size.height / Double(ny)
+          let box = CGRect(x: Double(i % nx) * w, y: Double(i / nx) * h, width: w, height: h)
+            .applying(
+              transform
+            ).standardized
+          let rect = CGRect(
+            x: (box.minX - bounds.minX) / bounds.width, y: (box.minY - bounds.minY) / bounds.height,
+            width: box.width / bounds.width, height: box.height / bounds.height)
+          return Trace(rect: rect, rgb: values)
+        }
+    }
+    let fromSensor = CGAffineTransform(
+      a: transform.a * size.width / bounds.width, b: transform.b * size.width / bounds.height,
+      c: transform.c * size.height / bounds.width, d: transform.d * size.height / bounds.height,
+      tx: (transform.tx - bounds.minX) / bounds.width,
+      ty: (transform.ty - bounds.minY) / bounds.height)
+    let sensor =
+      fromSensor.isIdentity
+      ? nil
+      : SensorGrid(
+        traces: boxes(traces, nx, ny, native: true), fine: boxes(fine, fx, fy, native: true),
+        aspect: size.width / size.height, display: fromSensor)
+    return Clip(
+      time: times, traces: boxes(traces, nx, ny), aspect: aspect, offset: offset,
+      fine: boxes(fine, fx, fy), sensor: sensor)
+  }
+}

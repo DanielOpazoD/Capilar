@@ -1,0 +1,46 @@
+# Compilación local, cachés y entornos de desarrollo
+build/
+.build/
+DerivedData/
+*.app/
+*.dSYM/
+*.mlmodelc/
+xcuserdata/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# Grabaciones, fotografías y exportaciones locales. Los ejemplos sintéticos
+# iniciales ya están versionados y se verifican con el manifiesto SHA-256.
+private/
+privado/
+Revision-privada*/
+inputs/
+outputs/
+datasets/
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[hH][eE][iI][cC]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.csv
+*.jsonl
+*.zip
+*.tar.gz
+*.dmg
+
+# Credenciales locales y material de firma
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*.mobileprovision

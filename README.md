@@ -1,0 +1,87 @@
+# Capilar 2.1.5 · Pulpejo
+
+Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
+
+## Medir un video
+
+1. Abre Capilar y conserva el modo **Pulpejo**. Puedes probar un ejemplo artificial con **Simular el pulpejo** o elegir un MOV o MP4.
+2. Orienta la cara palmar de la punta del dedo hacia la cámara y muestra el primer pliegue. Si hay varios dedos, deja espacio entre ellos. Busca un fondo liso que contraste con la piel y una luz estable sin reflejos. Se admite orientación horizontal o vertical.
+3. El operador puede cubrir el pulpejo con su dedo descubierto o enguantado. La piel del pulpejo examinado debe quedar expuesta tras la retirada. El programa necesita varios fotogramas iniciales cubiertos y un tramo final estable. No exige que se vea cuándo comenzó la presión ni un tiempo concreto de compresión.
+4. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
+5. Revisa las cuatro marcas del resultado. El primer botón muestra el inicio detectado de la retirada, el segundo el despeje, el tercero el máximo de palidez visible y el cuarto el retorno al 90 %. En el video, el círculo verde debe seguir la cara de la huella y el azul una zona cercana de la misma falange. Descarta la estimación si el círculo cambia de dedo o incluye el guante.
+6. En **Lectura ciega** se marcan los tiempos antes de conocer la estimación automática. El retorno visual y el óptico pueden diferir. Una grabación del ejemplo exportado y reabierto como archivo puede no quedar marcada como simulada.
+
+## Interpretar el resultado
+
+La duración principal es el tiempo del retorno sostenido al 90 % menos el primer movimiento estimado de retirada. Durante la oclusión corre el reloj y no se asigna un color a la piel oculta. El primer movimiento puede diferir de la liberación física. La cámara no mide fuerza.
+
+El contorno de la falange se sigue hacia atrás desde el final. Se verifican el pliegue palmar, la oclusión por el operador y la continuidad de la región. La red de uñas actúa como veto sobre el tejido destapado. Se intenta evitar una segunda maniobra o dos pulpejos activos. El seguimiento puede fallar con sombras, manos superpuestas, reflejos o fondos parecidos a la piel.
+
+### Concordancia de cuatro zonas
+
+Se conserva la señal central 100 × ln(verde / rojo) como control de calidad y para ubicar el pico visible. Los cambios locales de iluminación, la evolución de los tres canales y el color de la zona vecina se comprueban por separado. Cuando el control de iluminación es compatible con un cambio multiplicativo común de intensidad se corrigen los tres canales con una misma ganancia por cuadro.
+
+El disco palmar se divide en cuatro cuadrantes disjuntos y orientados con el eje del dedo. Para cada uno se proyecta el color RGB sobre la dirección que une su referencia final, la mediana de los últimos 0,38 s, con el color del pico. La escala se normaliza por cuadrante. Así, el más brillante no domina. Se aplican una mediana temporal y un suavizado local de duración acotada. Cada zona se compara con la mediana de las otras tres. Se comprueban la amplitud, la estabilidad final, el desacuerdo entre curvas, la dispersión de cruces y los adelantos persistentes de una mitad frente a la otra. Si el azul sigue de cerca al verde y los círculos de control discrepan se requiere otra comprobación independiente de los tiempos.
+
+La línea verde del gráfico representa la mediana de las cuatro señales ajustada por regresión isotónica después del pico. Se requiere un cruce del 90 % respaldado por la señal observada durante unos 0,16 s y un tramo posterior de al menos 0,33 s. La franja gris es anterior al pico. La banda azul representa el rango entre las cuatro zonas, sin imponerles monotonía individual en la visualización. El ancho muestra desacuerdo observado y carece de interpretación como intervalo de confianza. La dispersión se expresa en segundos como mediana de las diferencias absolutas entre los cruces de los cuadrantes y el cruce conjunto.
+
+El indicador borde_inicial señala una sombra probable en el primer cuadro con contorno despejado. Solo cuando el pico central coincide con ese cuadro, hay acuerdo de los círculos y se observa una subida local abrupta en rojo y verde, se usa el siguiente cuadro como referencia óptica. El primero se conserva en el registro de RGB y en la comprobación del contorno. No se inicia el cronómetro de nuevo. La marca de pico indica entonces la referencia seleccionada para el contraste. La detección de sombra es una heurística y no identifica el material del guante.
+
+En grabaciones que no muestran reposo antes de cubrir el dedo, se exige el doble del contraste mínimo del área central y se comprueba la variación conjunta de los canales también en el pico. Se conserva como referencia la meseta final. Una toma con buen contraste puede medirse aunque empiece con el pulpejo cubierto.
+
+Se requiere una concordancia más estricta si discrepan los cruces de los círculos locales y además el contraste es débil o el despeje tarda más de 0,20 s. Entonces el desacuerdo máximo RMS debe estar por debajo de diez puntos porcentuales. Una subida simultánea de los tres canales con contraste bajo se rechaza también en grabaciones con reposo inicial. Los controles adicionales se aplican después de seleccionar un único dedo. No se elige un dedo alternativo al fallar una comprobación.
+
+### Controles que se conservan
+
+Se mantiene el primer movimiento de retirada como origen. Solo se interpola el instante final entre los dos cuadros consecutivos visibles que encierran el cruce del 90 %. El evento T90 del CSV identifica el cuadro de confirmación. Su tiempo puede ser ligeramente posterior a fin_s. El reloj no rellena imágenes ocultas. La medición de tu video puede variar por la exposición, la velocidad del archivo, el encuadre y la disponibilidad de color de referencia.
+
+El motor evalúa las mitades en los dos ejes de la falange entre 0,10 y 0,40 s tras el pico. Si detecta una divergencia temprana en la proyección de color y en la amplitud residual, la contrasta con dos pequeños discos periféricos. Los discos solo pueden vetar la cifra y no intervienen en el tiempo. Pueden solaparse parcialmente con el disco central. Si el operador ya cubría el dedo al comienzo, se comprueba además si los tres canales se mueven juntos en el pico y durante la recuperación. Se mantiene el veto específico en oclusiones prolongadas. Una abstención por posible destello expresa incertidumbre.
+
+Si falla la proyección RGB de los sectores, se permite una segunda comprobación local. Dentro de cada cuadrante se combina el cambio normalizado de logaritmo verde/rojo (65 %) y el de verde (35 %). Cada zona debe comprobar su propia amplitud y estabilidad. Se exigen al menos cuatro de cinco círculos de apoyo, un pico temprano, proximidad del cruce central y tránsito breve del 80 % al 90 %. Se descarta si hay asimetría inicial, sombra del operador o exceso de componente azul. En otro grupo de casos se exige concordancia reforzada si el rojo es estable, hay reposo y el azul sigue de cerca al verde. El resultado se marca como contraste_local.
+
+No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
+
+### CSV
+
+Los primeros 29 campos conservan sus posiciones. El comienzo y la duración principal son retirada_s y desde_retirada_s. La columna t90_visible_s cuenta solo desde el pico. El método cociente_local indica la segunda comprobación con verde y logaritmo verde/rojo. El campo log_GR_x100 conserva la señal central filtrada y recuperacion_pct es ahora el resultado conjunto. Las cuatro columnas q1_pct a q4_pct muestran las recuperaciones locales. En la imagen interna con la punta arriba, Q1 y Q2 quedan hacia el extremo libre, de izquierda a derecha. Q3 y Q4 quedan hacia la base. Las coordenadas de ambos círculos se devuelven a la orientación mostrada. desacuerdo_max_rms recoge la mayor raíz del error cuadrático medio frente a las otras zonas, expresada como fracción de la amplitud. metodo_color identifica la proyección utilizada y ganancia_referencia es el divisor aplicado al RGB. Un valor de 1 no modifica la señal. El rojo próximo al límite, la ausencia de reposo y la corrección de luz quedan marcados en avisos. Los campos de las zonas están vacíos antes del pico.
+
+## Novedades de 2.1.5
+
+- Pad.mlmodel estima el tejido visible en un recorte orientado al dedo seleccionado. En algunas maniobras dudosas se revisa la punta en varios fotogramas, incluida la fase tapada si la duda es de retirada. Se conserva el reloj original. La aplicación no se conecta a un servidor.
+- Cuando las mitades discrepan se evalúan además dos pares de discos opuestos sobre ese mismo dedo. Las lecturas que pasan la segunda comprobación llevan en el CSV los avisos apertura_segmentada o mitades_segmentadas.
+- El mapa naranja de revisión incorpora una segunda detección de la mano con la imagen girada y un control de uñas en dos escalas. Solo se activa tras rechazar una toma.
+- El archivo Research/Segmenta/metodo.md explica la selección de 11K Hands, el entrenamiento, los límites y los criterios de verificación. La reserva contiene dos falsos positivos que también produce 2.1.4. Esta versión no se ha validado clínicamente.
+
+## Cambios de 2.1.4
+
+- Si un fondo claro se confunde con el dedo, una segunda máscara encuentra la silueta por las diferencias de los canales de color. Se elige el tipo de máscara antes de examinar la recuperación. La marca silueta_cromatica en el CSV identifica esta vía. La máscara ayuda a situar las regiones de medida y conserva los valores RGB originales. Con esta vía se exige la proyección RGB de los cuadrantes, se desactiva el rescate por cociente local y se exige mayor separación entre el verde y el azul.
+- Para reconocer la retirada se analiza también una franja lateral. Una cobertura clara puede corresponder a un guante blanco. Se comprueba el movimiento relativo al tejido y el despeje. El programa no precisa identificar el material ni el color del guante.
+- Se contrastan los tres canales de color con el final del vídeo y entre dos periodos de la propia curva. Si el cambio también puede explicarse por luz reflejada, el programa se abstiene de dar un tiempo. Se revisan las mitades del pulpejo y su borde con una escala común para detectar cambios de amplitud que podrían desaparecer al normalizar cada zona.
+- Cuando aparece una segunda punta, el programa verifica también su posición final cerca de la retirada. Si se observa una segunda oclusión con cambio de color, se descarta la lectura. Esta comprobación actúa incluso cuando se interrumpe el contorno vecino en la máscara cromática.
+- En algunas tomas con varios dedos que se descartaron por geometría, los trazos naranjas señalan extremos de dedos para revisar el encuadre. Son propuestas anatómicas verificadas en más de una imagen. No se usan para inferir presión ni para iniciar el reloj y se ocultan durante la lectura ciega. El círculo verde de un resultado aceptado sigue siendo la región medida.
+
+## Reproducción
+
+La compilación requiere un Mac con Apple Silicon, las herramientas de línea de comandos de Xcode, Swift y Python 3. Desde la carpeta Capilar se puede ejecutar cada orden por separado.
+
+~~~bash
+./build.sh
+open build/Capilar.app
+./pulpejo-test.sh
+./panel-test.sh
+./motion-test.sh
+./reverse-test.sh
+./safety.sh
+~~~
+
+La verificación sin argumentos usa los resultados guardados. Los modos de vídeo comprueban SHA-256 y vuelven a ejecutar el motor sobre todos los MP4 del archivo correspondiente. Es necesario disponer de ffmpeg y shasum. Las rutas de ejemplo suponen que los ZIP están al lado de la carpeta Capilar.
+
+~~~bash
+./reproducir215.sh
+THREADS=4 ./reproducir215.sh --reserva ../Capilar-2.1.5-1740-simulaciones.zip
+THREADS=4 ./reproducir215.sh --historico ../Capilar-2.1.4-23270-simulaciones.zip
+~~~
+
+El control opcional ./Research/Segmenta/instrumento.sh utiliza Internet para obtener el suplemento Q-CRT de acceso abierto. Las demás pruebas se realizan localmente. Las versiones del sistema, Vision, AVFoundation y Core ML pueden variar los resultados de decodificación o inferencia.
+
+Para consultar el resumen usar Informe.md y para las curvas y la tabla por escenario, el visor local entregado junto con el código. Los archivos de la carpeta Research/Optica/final pertenecen a la comparación anterior y aportan las referencias. Los resultados nuevos se encuentran en Research/Segmenta/final. Los modelos y recursos de la aplicación están en Resources.

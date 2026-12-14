@@ -1,0 +1,138 @@
+"""Ensayo de vista palmar con dos capas independientes y referencias fuera del motor."""
+import csv,sys,math,os,subprocess,random
+from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np,cv2 as cv
+cv.setNumThreads(1)
+pos=['basal','breve','sin_basal','sin_una','oblicuo','deriva','rapido','lento','oscuro','sin_guante','blanco','azul','negro','vecino','vecino_azul','dedo_derecha','retirada_gradual','muy_breve','gris','tres_dedos']
+neg=['tapado','sin_palidez','destello','balance','brillo','dedo_distinto','una_dorsal','doble','incompleto','solo_operador','sin_retirada','lado','desfase','recorte','material','sombra','parcial','pulso','flash_color','varios','vecino_cambia','dos_pulsos','guante_sin_palidez','dos_dedos','guante_lateral','luz_local','desplazamiento','guante_estatico','camara','solo_unas','palma','mano_oscura','artefacto_azul','operador_claro','otro_dedo']
+def render(args):
+ out,num,k,seed=args
+ rng=np.random.default_rng(seed);u=rng.uniform
+ hz=int(rng.choice([20,25,30,36]));w,h=162,288
+ r=u(21,39); d=2*r
+ tx=w*u(.35,.62); cy=h*u(.24,.41)
+ many=k in ['dedo_derecha','tres_dedos','otro_dedo','vecino','vecino_azul','dos_pulsos','vecino_cambia','dos_dedos']
+ if many: tx=w*.335;r=u(15,21);d=r*2
+ tilt=u(-.6,.6) if k=='oblicuo' else u(-.26,.26)
+ if k=='dedo_derecha':tx=w*.69
+ if k=='tres_dedos':tx=w*.265;r=u(13,16);d=r*2
+ if many:tilt=u(-.042,.042)
+ phi=math.atan(tilt); s,c=math.sin(phi),math.cos(phi)
+ Y,X=np.mgrid[:h,:w].astype(np.float32)
+ x=((X-tx)*c-(Y-cy)*s)/r;y=((Y-cy)*c+(X-tx)*s)/r
+ rad=x*x+np.minimum(y,0)**2
+ mask=np.clip((1-rad)*15,0,1)[:,:,None]
+ tone=u(92,135) if k=='oscuro' else u(143,228)
+ skin=tone*np.array([1,u(.57,.79),u(.43,.57)],np.float32)
+ shade=1-.19*rad+.035*np.cos(x*4+y*1.2)+.018*np.cos(53*np.sqrt(x*x+1.3*y*y))
+ if k not in ['una_dorsal','material']:
+  for z in [u(1.21,1.78),u(3.12,3.68)]:
+   shade-=u(.058,.144)*np.exp(-((y-z-x*.05-.14*x*x)/u(.038,.09))**2)
+ face=skin*shade[:,:,None]+rng.normal(0,1.2,(h,w,1)).astype('f')
+ if k in ['una_dorsal','solo_unas']:
+  nail=(x/.78)**2+((y-.09)/1.02)**4
+  face+=np.clip((1-nail)*9,0,1)[:,:,None]*np.array([10,20,32],np.float32)-22*np.exp(-((nail-1.09)*7)**2)[:,:,None]
+ bg=rng.uniform(12,min(tone*.48,74),(1,1,3)).astype('f')+rng.normal(0,2,(h,w,1)).astype('f')
+ base=bg*(1-mask)+face*mask
+ sx=u(-.16,.16);sy=u(.04,.29)
+ patch=np.exp(-1.45*(((x-sx)/.89)**2+((y-sy)/1.02)**2)**1.45)*mask[:,:,0]
+ if k=='palma':patch*=0
+ if k=='desfase':patch=np.exp(-2*(x*x+(y-1.94)**2))*mask[:,:,0]
+ a=u(.085,.204)*tone
+ gain=patch[:,:,None]*np.array([a*u(-.04,.42),a,a*u(.39,.9)],np.float32)
+ if k in ['balance','brillo']:gain[:,:,:]=1
+ if k in ['brillo','destello']:gain=(patch[:,:,None] if k=='destello' else np.ones((h,w,1),'f'))*np.array([a*1.06,a,a*.95],'f')
+ if k=='balance':gain*=np.array([0,a,a*.43],'f')
+ if k in ['luz_local','artefacto_azul']:
+  gain=patch[:,:,None]*np.array([a*u(.58,1.2),a,a*u(.94,1.5)],'f')
+ if k=='flash_color':gain=patch[:,:,None]*np.array([a*u(.2,1.1),a,a*u(.8,1.48)],'f')
+ if k=='sombra':gain=-(patch[:,:,None])*np.array([a,a*.25,a*.3],'f')
+ if k in ['sin_palidez','solo_operador','pulso']:gain*=0
+ if k=='pulso':gain=patch[:,:,None]*np.array([0,3,1.4],'f')
+ if k in ['vecino_cambia','guante_sin_palidez','camara','operador_claro','otro_dedo','guante_estatico']:gain*=0
+ other=np.zeros_like(base)
+ if many:
+  dx2=round((-.37 if k=='dedo_derecha' else .27 if k=='tres_dedos' else .371)*w);dy2=int(u(-.03,.05)*h)
+  move=np.float32([[1,0,dx2],[0,1,dy2]])
+  othermask=cv.warpAffine(mask,move,(w,h))[:,:,None]
+  base=base*(1-othermask)+cv.warpAffine(face,move,(w,h))*othermask
+  if k=='tres_dedos':
+   third=np.float32([[1,0,dx2*2],[0,1,-dy2]])
+   m3=cv.warpAffine(mask,third,(w,h))[:,:,None]
+   base=base*(1-m3)+cv.warpAffine(face,third,(w,h))*m3
+  other=cv.warpAffine(patch,move,(w,h))[:,:,None]*np.array([0,.21*tone,.12*tone],'f')
+ start=0 if k=='sin_basal' or (k in neg and num%3==1) else u(.65,1.55)
+ hold=u(.22,.58) if k=='breve' else u(.68,2.85)
+ release=round((start+hold)*hz)/hz
+ T=u(.44,.72) if k=='rapido' else u(2.5,4.3) if k=='lento' else u(.62,2.26)
+ post=T+u(.70,2.2)
+ if k=='incompleto':post=T*.45
+ if k=='doble':post+=3.8
+ if k=='muy_breve':release=round((start+.19)*hz)/hz
+ if k=='recorte':post=min(T,.6)
+ release=max(release,math.ceil((2.4-post)*hz)/hz)
+ length=math.ceil((release+post)*hz)
+ direction=int(rng.choice([-1,1]))
+ if many:direction=1 if k=='dedo_derecha' else -1
+ lag=u(.025,.15)
+ if k=='retirada_gradual':lag=u(.12,.21)
+ if k=='parcial':lag=1.1
+ rr=r*u(.85,1.27)
+ speed=u(-.24,.24)*r if k!='deriva' else u(.33,.59)*r
+ speedY=u(-.19,.19)*r
+ ang=u(-.32,.32)
+ finger_color=skin*u(.83,1.23)
+ gloves={'gris':[145,156,159],'guante_estatico':[56,110,157],'operador_claro':[234,232,225],'mano_oscura':[18,22,28],'azul':[42,111,179],'blanco':[230,232,221],'negro':[30,31,37],'vecino_azul':[26,91,152],'guante_sin_palidez':[60,130,194],'guante_lateral':[246,241,233]}
+ if k in gloves:finger_color=np.array(gloves[k],np.float32)
+ shape=u(.85,1.7)
+ fn=Path('build')/out/f'{num:04d}.mp4';fn.parent.mkdir(exist_ok=True,parents=True)
+ with subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(hz),'-i','-','-c:v','libx264','-threads','1','-crf',str(int(u(17,29))),'-preset','veryfast','-pix_fmt','yuv420p','-y',str(fn)],stdin=subprocess.PIPE) as p:
+  for j in range(length):
+   t=j/hz;q=t-release
+   if k=='doble' and q>1.35:q-=3.2
+   mac=1-math.exp(-max(0,q)*1.5)
+   dx=mac*speed;dy=mac*speedY
+   if k=='camara':dx+=5*math.sin(11*t)
+   if k=='desplazamiento' and q>=0:dx+=1.27*r
+   if k=='dedo_distinto' and q>=0:dx+=.92*r
+   g=math.exp(-math.log(10)*(max(q,0)/T)**shape) if t>=start else 0
+   if k=='pulso':g=math.sin(7*t)
+   if k=='incompleto':g=1-max(0,q)/T
+   im=base+gain*g
+   if k in ['otro_dedo','vecino_cambia','dos_pulsos','dos_dedos']:im+=other*g
+   if k=='varios':im+=gain*math.exp(-25*(q-.87)**2)
+   im=cv.warpAffine(im,np.float32([[1,0,dx],[0,1,dy]]),(w,h),borderMode=cv.BORDER_REPLICATE)
+   offset=max(0,(start-t)/.13,q/lag)
+   if k in ['tapado','guante_estatico','mano_oscura']:offset=0
+   if k=='sin_retirada':offset=10
+   if k in ['lado','guante_lateral']:offset+=1.42
+   if k=='parcial' and q>0:offset=min(.9,offset)
+   if offset<1+w/rr:
+    U=direction*(X-tx-dx)/rr; V=(Y-cy-dy)/rr
+    along=U*math.cos(ang)+V*math.sin(ang)-offset
+    across=V*math.cos(ang)-U*math.sin(ang)
+    op=np.minimum(along,0)**2+across**2
+    al=np.clip((1-op)*15,0,1)[:,:,None]
+    nail=np.clip((1-(along/.72)**4-(across/.66)**2)*6,0,1)
+    operator=(1-.21*op)[:,:,None]*finger_color
+    if k!='sin_una' and k not in gloves:operator+=nail[:,:,None]*np.array([9,17,23],'f')
+    if k=='solo_operador':operator+=nail[:,:,None]*np.array([0,28,14],'f')*math.exp(-2*abs(q+.8))
+    im=im*(1-al)+al*operator
+    if k in ['dos_pulsos','dos_dedos']:
+     second=np.minimum((X-tx-dx-dx2)/rr-offset,0)**2+((Y-cy-dy-dy2)/rr)**2
+     b=np.clip((1-second)*12,0,1)[:,:,None]
+     im=im*(1-b)+b*np.array([63,95,173],'f')
+   p.stdin.write(im.clip(0,255).astype('uint8').tobytes())
+  p.stdin.close(); assert p.wait()==0
+ return dict(id=fn.stem,seed=seed,scene=k,expected=int(k in pos),fps=hz,release=release,t90=T if k in pos else '',power=shape,
+  x=tx,y=cy,r=r,tilt=tilt,speed=speed,speedY=speedY,dir=direction,rr=rr,ang=ang,lag=lag,rest=start)
+def main(group,seed,count):
+ scenarios=(pos+neg)*count
+ random.Random(seed).shuffle(scenarios)
+ with ProcessPoolExecutor(int(os.getenv('THREADS',5)))as pool:
+  rows=list(pool.map(render,[(group,i,k,seed+5179*i) for i,k in enumerate(scenarios)]))
+ with (Path('build')/(group+'.csv')).open('w',newline='') as o:
+  w=csv.DictWriter(o,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
+ print(group,len(rows))
+if __name__=='__main__':main(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))
