@@ -60,8 +60,11 @@ def evaluate(root, pred, groups, name):
             assert abs(v['actual']-outcomes[k]['seconds']) < 1e-9
             ref=float(labels[k]['t90'])-1/float(labels[k]['fps'])
             model,slope,bound=fit(v['observed'], v['actual'])
+            lo,hi=v['observed'][0][0],v['observed'][-1][0]
+            usable=model is not None and not bound and lo<=model<=hi
             rows.append(dict(lote=group,id=k,ref_s=ref,actual_s=v['actual'],ajuste_s=model,
-                             pendiente_abs=slope,frontera=int(bound)))
+                             pendiente_abs=slope,frontera=int(bound),hasta_s=hi,
+                             acotado_s=model if usable else v['actual'],usa_ajuste=int(usable)))
     with (OUT/(name+'-ajuste.csv')).open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n')
         w.writeheader()
@@ -71,7 +74,7 @@ def evaluate(root, pred, groups, name):
                           ('pasa_pendiente',[r for r in rows if r['pendiente_abs'] is not None and r['pendiente_abs']<.025])]:
         cases=[r for r in subset if r['ajuste_s'] is not None]
         print(name,label,len(cases),'de',len(subset),'en frontera',sum(r['frontera'] for r in cases))
-        for key in ('actual_s','ajuste_s'):
+        for key in ('actual_s','ajuste_s','acotado_s'):
             errors=[r[key]-r['ref_s'] for r in cases]
             if errors:
                 print(key,'sesgo, MAE, DE, >0,5 s',*[round(y,4) for y in [mean(errors),mean(map(abs,errors)),
@@ -81,7 +84,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('videos',type=Path,help='directorio con MP4 por lote y CSV de etiquetas')
     parser.add_argument('predicciones',type=Path,help='directorio de los JSONL del motor')
-    parser.add_argument('serie',choices=['5','6'])
+    parser.add_argument('serie',choices=['5','6','colas'])
     args=parser.parse_args()
-    evaluate(args.videos,args.predicciones,['banco'+args.serie,'sala'+args.serie,'campo'+args.serie],
+    evaluate(args.videos,args.predicciones,['colas'] if args.serie=='colas' else ['banco'+args.serie,'sala'+args.serie,'campo'+args.serie],
              'serie'+args.serie)

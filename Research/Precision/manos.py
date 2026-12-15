@@ -6,7 +6,7 @@ import numpy as np,cv2 as cv
 cv.setNumThreads(1)
 pos=['basal','vecino','tres_dedos','dedo_derecha','doble_campo','pequeno','oscuro','retirada_gradual','textura','cambio_luz']
 neg=['sin_palidez','flash_color','una_dorsal','otro_dedo','dos_dedos','vecino_cambia','enfrentados','desincronizado','dos_manchas','luz_puntual','doble_flash','doble_asimetrico']
-def render(args):
+def render(args, *, duration=None, tail=None):
  out,num,k,seed,look,hidden=args
  rng=np.random.default_rng(seed);u=rng.uniform
  hz=int(rng.choice([20,25,30,36]));w,h=162,288
@@ -69,6 +69,12 @@ def render(args):
  release=round((start+hold)*hz)/hz
  T=u(.44,.72) if k=='rapido' else u(2.5,4.3) if k=='lento' else u(.62,2.26)
  post=T+u(.70,2.2)
+ # Experimento pareado de duración. Conservar ambos sorteos anteriores para
+ # que la misma semilla mantenga el aspecto y el movimiento de la escena.
+ if duration is not None:
+  assert k in pos and duration>0 and tail is not None and tail>=0
+  T=duration
+  post=T+tail
  if k=='incompleto':post=T*.45
  if k=='doble':post+=3.8
  if k=='muy_breve':release=round((start+.19)*hz)/hz
