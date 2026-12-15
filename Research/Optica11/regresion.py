@@ -37,7 +37,7 @@ def run(root,version,paths):
     return rows
 
 
-def verify(before,after):
+def verify(before,after,release=False):
     for idx in ('0402','0015'):
         require(before[idx].get('point') is False and 'seconds' in before[idx],idx)
         require('seconds' not in after[idx] and 'reflejo' in after[idx]['reason'],idx)
@@ -45,21 +45,26 @@ def verify(before,after):
         a,b=before[idx],after[idx]
         require(a.get('point') is False and a['context']=='resolucion_temporal',idx)
         require(all(a.get(k)==b.get(k) for k in PRESERVED),'Cambió el cruce '+idx)
-        require(b['point']==(idx!='0013') and b['context']==(
-            'resolucion_temporal' if idx=='0013' else 'bloques_concordantes'),idx)
+        # El 0025 tiene una recuperación válida y tres sectores compatibles
+        # con luz aditiva. En el cierre se sacrifica esa promoción.
+        expected=idx=='0122' or (idx=='0025' and not release)
+        if release and idx=='0025':
+            require(b['glareVotes']>=3,'Falta el aviso óptico del 0025')
+        require(b['point']==expected and b['context']==(
+            'bloques_concordantes' if expected else 'resolucion_temporal'),idx)
 
 
 if __name__=='__main__':
     root=Path(sys.argv[1]).resolve()
     os.chdir(root)
     paths=recreate()
-    results={v:run(root,v,paths) for v in ('antes','nuevo','final')}
-    for key in ('nuevo','final'):
-        verify(results['antes'],results[key])
-    keep=('reason','seconds','point','limits','context','timeCost','allowance')
+    results={v:run(root,v,paths) for v in ('antes','nuevo','final','cierre')}
+    for key in ('nuevo','final','cierre'):
+        verify(results['antes'],results[key],release=key=='cierre')
+    keep=('reason','seconds','point','limits','context','timeCost','allowance','glareVotes')
     report={k:{i:{q:r[q] for q in keep if q in r} for i,r in cases.items()}
             for k,cases in results.items()}
     Path('resultados').mkdir(exist_ok=True)
     Path('resultados/regresion.json').write_text(json.dumps(report,ensure_ascii=False,
         sort_keys=True,indent=2,allow_nan=False)+'\n')
-    print('Dos reflejos rechazados, dos cruces confirmados y un intervalo conservado.')
+    print('Cierre con dos reflejos rechazados, un cruce confirmado y dos intervalos conservados.')
