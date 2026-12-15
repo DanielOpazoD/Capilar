@@ -22,7 +22,7 @@ def write(path,rows):
         output.writerows(rows)
 
 def load(group, folder):
-    labels = BASE/('build' if group in ('adversos','grabacion','confirmacion') else 'origen/build')/(group+'.csv')
+    labels = BASE/('build' if group in ('adversos','grabacion','confirmacion','cortes') else 'origen/build')/(group+'.csv')
     truth = audit.read(labels)
     actual = audit.preds(BASE/folder/(group+'.jsonl'))
     assert len(truth)==len(actual)
@@ -71,7 +71,7 @@ def data(group):
     assert set(new)==set(old)
     # El simulador adverso usa retirada entre cuadros. La auditoría original
     # supone fase cero y se usa solo para las tres familias ordinarias.
-    normal=group not in ('adversos','confirmacion')
+    normal=group not in ('adversos','confirmacion','cortes')
     audit_old=audit.score(labels,old) if normal else [None]*len(labels)
     audit_new=audit.score(labels,new) if normal else [None]*len(labels)
     for r,a,b in zip(labels,audit_old,audit_new):
@@ -165,14 +165,6 @@ def report():
                 cortos_con_meseta=sum(p['corto'].get('state')=='estable' for p in pairs.values()))]
     print(items[0])
     write(BASE/'pares.csv',items)
-    details=[]
-    for z in rows+stress:
-        p=z['p']
-        if z['target'] is not None or 'seconds' not in p:continue
-        details.append(dict(grupo=z['group'],id=z['r']['id'],escena=z['r']['scene'],
-                            previo=int('seconds' in z['old']),estado=p['state'],puntual=int(p['point'])))
-    if details:write(BASE/'controles.csv',details)
-
 def confirm():
     items=list(data('confirmacion'))
     assert len(items)==560
@@ -199,6 +191,30 @@ def confirm():
     for row in out:
         print(*[row[k] for k in ('grupo','maniobras','antes','ahora','mesetas','puntuales','fp_antes','fp_ahora','fp_nuevos','pares','cruce_pares_s','ajuste_pares_s')])
 
+def truncated():
+    rows=list(data('cortes'))
+    assert len(rows)==200
+    result=summarize('cortes',rows)
+    write(BASE/'cortes.csv',[result])
+    print(result)
+
+def check():
+    rows=[]
+    for name in ('comparacion','grabacion','confirmacion','cortes'):
+        rows.extend(audit.read(BASE/(name+'.csv')))
+    assert all(int(r['fp_nuevos'])==0 and int(r['fp_ahora'])<=int(r['fp_antes']) for r in rows)
+    assert all(int(r['perdidas'])==0 for r in rows)
+    assert all(int(r['puntuales'])+int(r['intervalos'])==int(r['ahora']) for r in rows)
+    details=[]
+    for group in [g+'8' for g in GROUPS]+['adversos','grabacion','confirmacion','cortes']:
+        for z in data(group):
+            p=z['p']
+            if z['target'] is not None or 'seconds' not in p:continue
+            details.append(dict(grupo=z['group'],id=z['r']['id'],escena=z['r']['scene'],
+                                previo=int('seconds' in z['old']),estado=p['state'],puntual=int(p['point'])))
+    if details:write(BASE/'controles.csv',details)
+    print('Sin controles positivos adicionales ni lecturas originales perdidas.')
+
 def protocol():
     items=list(data('grabacion'))
     assert len(items)==220
@@ -208,4 +224,4 @@ def protocol():
     write(BASE/'grabacion.csv',rows)
 
 if __name__=='__main__':
-    {'calibrar':calibrate,'evaluar':report,'grabacion':protocol,'confirmar':confirm}[sys.argv[1]]()
+    {'calibrar':calibrate,'evaluar':report,'grabacion':protocol,'confirmar':confirm,'cortes':truncated,'comprobar':check}[sys.argv[1]]()

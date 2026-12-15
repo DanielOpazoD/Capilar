@@ -1,21 +1,28 @@
-# Capilar 2.1.5 · Pulpejo
+# Capilar 2.1.6 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Investigación del T90
 
-La [evaluación del reloj y de la señal](Research/T90/README.md) incluye tiempos conocidos de 0,4 a 8 s, pruebas de truncamiento y dos rutas de lectura del vídeo. La rama conserva la definición del tiempo de 2.1.5. Los ajustes alternativos siguen fuera de la aplicación. Consulta también el [protocolo de evaluación propuesto](Research/T90/Protocolo.md).
+La [evaluación del reloj y de la señal](Research/T90/README.md) incluye tiempos conocidos de 0,4 a 8 s, pruebas de truncamiento y dos rutas de lectura del vídeo. La aplicación conserva el cruce observado al 90 % como referencia principal. En **Cálculo** se puede consultar por separado el ajuste experimental de la curva y su intervalo. La [comparación de métodos y los límites de la versión 2.1.6](Research/Estabilidad/README.md) incluye las pruebas de meseta, temporización e incertidumbre. Consulta también el [protocolo de evaluación propuesto](Research/T90/Protocolo.md).
 
 ## Medir un video
 
 1. Abre Capilar y conserva el modo **Pulpejo**. Puedes probar un ejemplo artificial con **Simular el pulpejo** o elegir un MOV o MP4.
 2. Orienta la cara palmar de la punta del dedo hacia la cámara y muestra el primer pliegue. Si hay varios dedos, deja espacio entre ellos. Busca un fondo liso que contraste con la piel y una luz estable sin reflejos. Se admite orientación horizontal o vertical.
-3. El operador puede cubrir el pulpejo con su dedo descubierto o enguantado. La piel del pulpejo examinado debe quedar expuesta tras la retirada. El programa necesita varios fotogramas iniciales cubiertos y un tramo final estable. No exige que se vea cuándo comenzó la presión ni un tiempo concreto de compresión.
-4. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Si es posible, fija la exposición y el balance de blancos. Continúa varios segundos después de que el color parezca estable. Una toma que termina mientras aún cambia puede dar un tiempo artificialmente corto. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
-5. Revisa las cuatro marcas del resultado. El primer botón muestra el inicio detectado de la retirada, el segundo el despeje, el tercero el máximo de palidez visible y el cuarto el retorno al 90 %. En el video, el círculo verde debe seguir la cara de la huella y el azul una zona cercana de la misma falange. Descarta la estimación si el círculo cambia de dedo o incluye el guante.
+3. Graba **1–2 s de reposo** con el pulpejo descubierto y aplica la presión de tu protocolo. El operador puede cubrir el pulpejo con su dedo descubierto o enguantado. La piel del pulpejo examinado debe quedar expuesta tras la retirada. El programa necesita varios fotogramas iniciales cubiertos y un tramo final estable. No exige que se vea cuándo comenzó la presión ni un tiempo concreto de compresión.
+4. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Si es posible, fija la exposición y el balance de blancos. Tras soltar, graba **al menos 10 s** sin mover el dedo ni la cámara. Si a los 5 s el color aún no ha vuelto, graba **al menos 15 s en total tras soltar**. Una toma que termina mientras aún cambia puede dar un tiempo artificialmente corto. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
+5. Revisa las marcas del resultado. Los botones se refieren a la posición en el vídeo. La curva y la duración se cuentan desde la retirada. El primer botón muestra el inicio detectado de la retirada, el segundo el despeje, el tercero el máximo de palidez visible y el cuarto el retorno al 90 %. En el video, el círculo verde debe seguir la cara de la huella y el azul una zona cercana de la misma falange. Descarta la estimación si el círculo cambia de dedo o incluye el guante.
 6. En **Lectura ciega** se marcan los tiempos antes de conocer la estimación automática. El retorno visual y el óptico pueden diferir. Una grabación del ejemplo exportado y reabierto como archivo puede no quedar marcada como simulada.
 
 ## Interpretar el resultado
+
+La banda azul muestra el rango de color de los cuatro cuadrantes. El área ámbar marca el intervalo técnico del cruce, limitado en el gráfico al tiempo filmado. El fondo verde identifica el tramo de color estable. El botón **Color estable desde** permite revisar el cuadro correspondiente.
+
+- Con meseta y suficiente precisión, se muestra el T90 desde la retirada con su intervalo.
+- **Meseta no alcanzada** indica pendiente residual o desacuerdo con la asíntota. **Meseta sin confirmar** indica que faltó evidencia suficiente. **Precisión limitada** indica que el color se estabilizó pero no se justifica una cifra puntual.
+- En estos casos los rangos son experimentales. Pueden excluir el tiempo real, sobre todo si la toma es breve o si hay una componente lenta. No se garantiza un límite inferior físico.
+- **Cálculo** muestra la comparación con el ajuste experimental cuando se puede estimar. El reposo inicial solo sirve de comprobación. El ajuste no cambia el evento T90, la región ni la retirada.
 
 La duración principal es el tiempo del retorno sostenido al 90 % menos el primer movimiento estimado de retirada. Durante la oclusión corre el reloj y no se asigna un color a la piel oculta. El primer movimiento puede diferir de la liberación física. La cámara no mide fuerza.
 
@@ -47,7 +54,9 @@ No hay clasificación del guante por color. La retirada se identifica con el mov
 
 ### CSV
 
-Los primeros 29 campos conservan sus posiciones. El comienzo y la duración principal son retirada_s y desde_retirada_s. La columna t90_visible_s cuenta solo desde el pico. El método cociente_local indica la segunda comprobación con verde y logaritmo verde/rojo. El campo log_GR_x100 conserva la señal central filtrada y recuperacion_pct es ahora el resultado conjunto. Las cuatro columnas q1_pct a q4_pct muestran las recuperaciones locales. En la imagen interna con la punta arriba, Q1 y Q2 quedan hacia el extremo libre, de izquierda a derecha. Q3 y Q4 quedan hacia la base. Las coordenadas de ambos círculos se devuelven a la orientación mostrada. desacuerdo_max_rms recoge la mayor raíz del error cuadrático medio frente a las otras zonas, expresada como fracción de la amplitud. metodo_color identifica la proyección utilizada y ganancia_referencia es el divisor aplicado al RGB. Un valor de 1 no modifica la señal. El rojo próximo al límite, la ausencia de reposo y la corrección de luz quedan marcados en avisos. Los campos de las zonas están vacíos antes del pico.
+El CSV del pulpejo conserva los primeros 36 campos y añade 31. Consulta siempre el estado de la meseta y la columna `t90_presentacion` antes de interpretar el cruce. `solo_intervalo` identifica lecturas que no deben usarse como un tiempo puntual. Los nuevos campos incluyen T50, T63 y T80 en segundos desde el mismo inicio, sus intervalos, los del T90, la comparación con el ajuste y los controles de calidad. El [diccionario de la exportación](Research/Estabilidad/README.md#exportación) recoge las unidades.
+
+El comienzo y la duración principal son retirada_s y desde_retirada_s. La columna t90_visible_s cuenta solo desde el pico. El método cociente_local indica la segunda comprobación con verde y logaritmo verde/rojo. El campo log_GR_x100 conserva la señal central filtrada y recuperacion_pct es ahora el resultado conjunto. Las cuatro columnas q1_pct a q4_pct muestran las recuperaciones locales. En la imagen interna con la punta arriba, Q1 y Q2 quedan hacia el extremo libre, de izquierda a derecha. Q3 y Q4 quedan hacia la base. Las coordenadas de ambos círculos se devuelven a la orientación mostrada. desacuerdo_max_rms recoge la mayor raíz del error cuadrático medio frente a las otras zonas, expresada como fracción de la amplitud. metodo_color identifica la proyección utilizada y ganancia_referencia es el divisor aplicado al RGB. Un valor de 1 no modifica la señal. El rojo próximo al límite, la ausencia de reposo y la corrección de luz quedan marcados en avisos. Los campos de las zonas están vacíos antes del pico.
 
 ## Novedades de 2.1.5
 
@@ -71,6 +80,8 @@ La compilación requiere un Mac con Apple Silicon, las herramientas de línea de
 ~~~bash
 ./build.sh
 open build/Capilar.app
+./signal-test.sh
+./Research/Estabilidad/laboratorio.sh
 ./pulpejo-test.sh
 ./panel-test.sh
 ./motion-test.sh
@@ -78,7 +89,7 @@ open build/Capilar.app
 ./safety.sh
 ~~~
 
-La verificación sin argumentos usa los resultados guardados. Los modos de vídeo comprueban SHA-256 y vuelven a ejecutar el motor sobre todos los MP4 del archivo correspondiente. Es necesario disponer de ffmpeg y shasum. Las rutas de ejemplo suponen que los ZIP están al lado de la carpeta Capilar.
+La verificación sin argumentos usa los resultados guardados. Los modos de vídeo comprueban SHA-256 y vuelven a ejecutar la ruta de referencia de 2.1.5 sobre todos los MP4 del archivo correspondiente. Es necesario disponer de ffmpeg y shasum. Las rutas de ejemplo suponen que los ZIP están al lado de la carpeta Capilar.
 
 ~~~bash
 ./reproducir215.sh

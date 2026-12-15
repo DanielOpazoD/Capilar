@@ -28,9 +28,12 @@ cmp "$d/calibracion.csv" "$scripts/resultados/calibracion.csv"
   python3 "$scripts/adversos.py"
   python3 "$scripts/grabacion.py"
   python3 "$scripts/confirmacion.py"
-  BENCH="$original" DEST="$d/antes" python3 "$run" adversos grabacion confirmacion
-  BENCH="$current" DEST="$d/despues" python3 "$run" adversos grabacion confirmacion
+  python3 "$scripts/cortes.py"
+  BENCH="$original" DEST="$d/antes" python3 "$run" adversos grabacion confirmacion cortes
+  BENCH="$current" DEST="$d/despues" python3 "$run" adversos grabacion confirmacion cortes
 )
 python3 "$scripts/estudio.py" evaluar
 python3 "$scripts/estudio.py" grabacion
 python3 "$scripts/estudio.py" confirmar
+python3 "$scripts/estudio.py" cortes
+python3 "$scripts/estudio.py" comprobar

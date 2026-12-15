@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 2.1.6 · Comparación del T90</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f6;color:#173643;font:16px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:40px 4vw}header{padding:28px 34px;background:#0e2b37;color:white;border-radius:16px}
+h1,h2{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(29px,4vw,44px);margin:10px 0}
+h2{margin:34px 0 8px}header p{margin-bottom:0}p{max-width:88ch}strong{color:#09675d}
+small{letter-spacing:.1em;color:#62dec3;font-weight:700}section{background:white;border:1px solid #d5e2e1;border-radius:14px;overflow:auto}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid #e0eae9}tr:last-child td{border:0}th{font-size:13px;font-weight:650;background:#e4efed;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:16px}td:last-child,th:last-child{padding-right:16px}
+td{white-space:nowrap}tr:hover{background:#f2f9f7}label{font-size:14px;font-weight:600;display:inline-block}
+select{display:block;color:#133542;background:white;font:inherit;padding:8px 24px 8px 9px;border:1px solid #b3c8c9;border-radius:8px;margin:4px 0 10px}
+nav{display:flex;gap:20px;flex-wrap:wrap}aside{padding:14px 18px;background:#fff1d9;border-left:4px solid #c78722;border-radius:4px;margin:18px 0}
+span{display:inline-block}svg{display:block;width:100%;min-width:475px;height:auto}footer{border-top:1px solid #c5d9d6;margin-top:32px;padding:18px 0;font-size:14px}
+@media print{body{background:white}main{padding:0}section{break-inside:avoid}th,td{padding:5px}header{color:#163645;background:white}}
+</style>
+<main>
+<header><small>CAPILAR 2.1.6 &nbsp; / &nbsp; INVESTIGACIÓN TÉCNICA</small>
+<h1>¿Cuánto cambia el T90 si se corta el vídeo?</h1>
+<p>El reloj comienza en el primer movimiento de retirada. El cruce indica cuándo vuelve el 90 % del color visible. El ajuste calcula por separado el retorno a partir de una curva con nivel final libre.</p></header>
+<h2>Pruebas con vídeos simulados</h2>
+<p>La columna de lecturas incluye cifras e intervalos. Los errores absolutos medios comparan solo los casos donde se pudieron calcular ambos métodos. FP indica controles negativos con alguna lectura, incluidos los intervalos.</p>
+<section><table><thead><tr><th>Ensayo</th><th>Maniobras</th><th>Antes</th><th>Lecturas</th><th>Con cifra</th><th>Controles</th><th>FP</th><th>Pares</th><th>Error cruce (s)</th><th>Error ajuste (s)</th></tr></thead><tbody>
+@@TABLA@@
+</tbody></table></section>
+<aside><b>El ajuste es experimental.</b> La respuesta puede tener una componente lenta que los dos métodos pasan por alto. El intervalo técnico de una grabación corta puede excluir el T90 real. La última iteración usa los ensayos previos como pruebas de regresión. El lote «Cortes independientes» se abrió después de fijar la regla definitiva.</aside>
+<h2>Laboratorio de señal</h2>
+<p>Explora el tiempo programado, la forma de la curva y el efecto del ruido al 2 %. Las filas cambian la duración grabada después de soltar. Se incluye cada cruce calculado, incluso cuando la aplicación solo mostraría un intervalo.</p>
+<nav>
+<label>T90 programado<select id="tiempo"><option value="1">1 s</option><option value="2">2 s</option><option value="3" selected>3 s</option><option value="5">5 s</option></select></label>
+<label>Forma<select id="forma"><option value="1">1 · exponencial</option><option value="0.85">0,85</option><option value="1.7">1,7</option></select></label>
+<label>Ruido<select id="ruido"><option value="0">Sin ruido</option><option value="0.02">2 % · 12 repeticiones</option></select></label>
+</nav>
+<section aria-live="polite">
+<svg viewBox="0 0 820 238" role="img" aria-label="Comparación del cruce y del ajuste con el tiempo programado" id="grafico"></svg>
+<table><thead><tr><th>Grabado</th><th>Cruce medio</th><th>Ajuste medio</th><th>Cifras</th><th>Intervalos</th><th>Rechazos</th><th>Fuera del margen antes → cifras</th></tr></thead>
+<tbody id="resultados"></tbody></table></section>
+<p><strong>Margen de laboratorio</strong> de 0,15 s o el 5 % del tiempo programado, el mayor. Las medias excluyen los rechazos. Una celda sin lecturas se indica con una raya. Esta simulación aislada omite la oclusión inicial y los filtros de anatomía.</p>
+<footer>Todo el informe funciona sin conexión. Pruebas de ingeniería con datos sintéticos. Sin validación clínica ni comparación con observadores humanos.</footer>
+</main>
+<script>
+const cells=@@DATOS@@;
+const el=id=>document.getElementById(id);
+const f=x=>x==null?'—':x.toFixed(3).replace('.',',')+' s';
+function update(){
+ const t=+el('tiempo').value;
+ const subset=cells.filter(r=>r[0]===+el('forma').value&&r[1]===+el('ruido').value&&r[2]===t);
+ const color=['#136f69','#565bac'];
+ let html='',plot='<g font-family="system-ui" font-size="14" fill="#23404b">';
+ plot+='<text x="22" y="26">Grabación</text><text x="165" y="26" fill="#136f69">● Cruce</text><text x="265" y="26" fill="#565bac">● Ajuste</text>';
+ plot+='<path stroke="#7f9598" stroke-dasharray="4 4" d="M665,40V225"/><text x="665" y="26" text-anchor="middle">Referencia '+t+' s</text>';
+ subset.forEach(([p,n,T,l,c,a,v,r,total,before,after],i)=>{
+  const y=63+i*47;
+  const label=(l*t).toLocaleString('es')+' s';
+  plot+='<text x="24" y="'+(y+5)+'">'+label+'</text><path stroke="#dfebea" d="M164,'+y+'H790"/>';
+  if(c==null)plot+='<text x="200" y="'+(y-5)+'">Sin lectura</text>';
+  [c,a].forEach((value,j)=>{if(value!=null){const x=Math.min(797,165+500*value/t),h=y+(j===0?-7:7);
+  plot+='<path stroke="'+color[j]+'" stroke-width="3" d="M165,'+h+'H'+x+'"/><circle fill="'+color[j]+'" cx="'+x+'" cy="'+h+'" r="5"/>'}});
+  html+='<tr>'+[label,f(c),f(a),v,total-r-v,r,before+' → '+after].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+ });
+ el('grafico').innerHTML=plot+'</g>';
+ el('resultados').innerHTML=html;
+}
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',update));update();
+</script>
+</html>
