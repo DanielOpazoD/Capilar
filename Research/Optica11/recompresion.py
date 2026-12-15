@@ -1,4 +1,4 @@
-"""Sensibilidad descriptiva a una segunda codificación. Solo casos de desarrollo."""
+"""Sensibilidad descriptiva a una segunda codificación. Análisis posterior a la evaluación."""
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
@@ -24,9 +24,9 @@ def times(path):
 
 
 def recode(task):
-    k,crf=task
-    source=Path('build/prueba',k+'.mp4')
-    dest=Path('build','crf'+str(crf),k+'.mp4')
+    name,k,crf=task
+    source=Path('build',name,k+'.mp4')
+    dest=Path('build',name+'-crf'+str(crf),k+'.mp4')
     subprocess.run(['ffmpeg','-nostdin','-v','error','-i',source,'-an','-c:v','libx264',
         '-threads','1','-preset','medium','-pix_fmt','yuv420p','-crf',str(crf),
         '-fps_mode','passthrough','-y',dest],check=True)
@@ -59,24 +59,30 @@ def reduce_result(row,lab):
 
 def main():
     os.chdir(Path(sys.argv[1]).resolve())
-    ids=[k for group in GROUPS.values() for k in group]
-    with Path('build/prueba.csv').open() as f:
+    name='replica' if '--replica' in sys.argv else 'prueba'
+    groups=GROUPS
+    if name=='replica':
+        scores=json.loads(Path('resultados/cierre-replica.json').read_text())['cierre']
+        groups={'altas':[r['id'] for r in scores['altas']]}
+    ids=[k for group in groups.values() for k in group]
+    with Path('build',name+'.csv').open() as f:
         labels={r['id']:r for r in csv.DictReader(f)}
     for crf in [18,26]:
-        Path('build','crf'+str(crf)).mkdir(exist_ok=True)
+        Path('build',name+'-crf'+str(crf)).mkdir(exist_ok=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        paths=list(pool.map(recode,[(k,crf) for crf in [18,26] for k in ids]))
+        paths=list(pool.map(recode,[(name,k,crf) for crf in [18,26] for k in ids]))
         data=list(pool.map(process,[(v,p) for p in paths for v in ('antes','cierre')]))
     reports=[]
     for path,a,b in zip(paths,data[::2],data[1::2]):
         k=a['id']
         if 'seconds' in b:
             require(all(a.get(q)==b.get(q) for q in PRESERVED),'Medición alterada '+k)
-        reports.append(dict(id=k,grupo=next(k1 for k1,v in GROUPS.items() if k in v),
-                       calidad=Path(path).parent.name,antes=reduce_result(a,labels[k]),
+        reports.append(dict(id=k,grupo=next(k1 for k1,v in groups.items() if k in v),
+                       calidad=Path(path).parent.name.split('-')[-1],antes=reduce_result(a,labels[k]),
                        cierre=reduce_result(b,labels[k])))
     Path('resultados').mkdir(exist_ok=True)
-    Path('resultados/recompresion.json').write_text(json.dumps(reports,ensure_ascii=False,
+    dest='recompresion-replica' if name=='replica' else 'recompresion'
+    Path('resultados',dest+'.json').write_text(json.dumps(reports,ensure_ascii=False,
         sort_keys=True,indent=2,allow_nan=False)+'\n')
     print('Comprobadas',len(reports),'copias con el mismo reloj del vídeo original.')
 

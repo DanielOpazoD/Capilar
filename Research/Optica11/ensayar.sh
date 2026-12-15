@@ -33,3 +33,4 @@ for group in prueba replica; do
   "$python" "$root/Research/Optica11/evaluar.py" "$PWD" "$group" --cierre
 done
 "$python" "$root/Research/Optica11/recompresion.py" "$PWD"
+"$python" "$root/Research/Optica11/recompresion.py" "$PWD" --replica
