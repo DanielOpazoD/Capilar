@@ -1,32 +1,33 @@
-# Capilar Observador
+# Capilar Conteo
 
-Aplicación independiente para un piloto individual en macOS. Compara el conteo mental y el cronómetro manual visible con Capilar 2.1.8 sobre vídeos del simulador. El [protocolo](Protocolo.md) define el orden, las referencias y el análisis antes de generar el banco. Conviene leer los detalles técnicos después de participar para evitar pistas.
+Prueba individual para macOS. La persona mira el vídeo y escribe cuántos segundos contó. La aplicación no mide el tiempo de respuesta. Se compara la cifra introducida con el T90 del simulador y con la predicción de Capilar 2.1.8 para la misma escena.
 
-## Participación
+## Cómo participar
 
-1. Abre la aplicación. Practica con los dos primeros vídeos y después intenta un bloque de diez. Cada vídeo empieza cuando eliges **Ver vídeo**. Trabaja sin relojes externos, distracciones ni cambios de velocidad.
-2. Sigue el pulpejo presionado desde antes del contacto. Empieza al primer movimiento de retirada del dedo que presiona. Estima cuándo se ha recuperado el 90 % del cambio hacia el color inicial.
-3. En **Conteo mental** cuenta para ti. Pulsa espacio al terminar y escribe los segundos que tú estimaste. La app no toma esa pulsación como tu estimación.
-4. En **Cronómetro visible** pulsa espacio al empezar la retirada y otra vez al estimar la recuperación. Confirma la lectura. Usa siempre el mismo mecanismo de pulsación.
-5. Puedes elegir **Sin cambio de color**, **No evaluable** o señalar una pulsación fallida. No introduzcas cero para una escena que no puedes medir. Las respuestas confirmadas son definitivas.
-6. Haz pausas cuando las necesites. Hay dos sesiones de diez bloques que alternan los métodos. Cada una tiene 110 presentaciones puntuables, incluidas las de repetibilidad. Se recomiendan unas 48 horas entre sesiones. Puedes cerrar la app y continuar con el mismo paquete.
+1. Elige **Ver el primer vídeo**. Sigue el pulpejo presionado aunque veas otros dedos o guantes.
+2. Cuenta mentalmente desde que el operador empieza a retirar el dedo hasta que estimas que volvió el 90 % del color.
+3. Escribe los segundos y pulsa **Intro**. Puedes utilizar coma o punto decimal. Responde cuando tengas tu estimación, incluso mientras se reproduce el vídeo. Si no puedes distinguir el cambio, deja el campo vacío y elige **Omitir**.
 
-El informe se abre al completar las dos sesiones. Describe a un observador en estas simulaciones. No demuestra superioridad sobre otras personas ni rendimiento en pacientes.
+El vídeo siguiente se reproduce automáticamente. Hay una pausa cada diez respuestas. Puedes cerrar la aplicación y continuar más tarde. Las respuestas confirmadas quedan guardadas. Si se interrumpe una reproducción se repite esa toma. Si la reproducción ya había terminado, la app vuelve a pedir la cifra.
 
-## Privacidad y reproducibilidad
+El recorrido tiene 11 bloques de 10 presentaciones. El informe se abre al final. El estudio usa vídeos simulados y un solo observador. Sus resultados no permiten concluir que el método sirva en pacientes o que supere a la media humana.
 
-El ejecutable es local. No solicita nombre, cámara ni micrófono. No envía respuestas. El avance y, al final, Informe.txt y Lecturas.csv quedan en el directorio privado de la cuenta de macOS bajo `~/Library/Application Support/Capilar Observador/<banco>/`. Se registran fecha, método, posición, pulsaciones, reintentos y respuestas. Eliminar el directorio correspondiente elimina ese avance. No usar dos instancias a la vez.
+## Diseño y privacidad
 
-Los vídeos, la semilla y las claves se generan en `build/observador`, fuera de Git. El paquete contiene todo lo necesario para abrir el informe sin internet. El sellado protege contra una consulta accidental desde la interfaz. Quien tenga acceso a los archivos y al código podría extraer la clave. No inspecciones esos archivos antes de acabar y no compartas el paquete del piloto ni el directorio de resultados.
+Los detalles del [protocolo](Protocolo.md) pueden revelar pistas. Conviene leerlos después de participar. El banco contiene 100 escenas independientes y diez repeticiones para evaluar consistencia. Hay recuperaciones prolongadas en todos los bloques. No se ralentiza la reproducción. El generador aplica el mismo mínimo de amplitud del canal verde al contraste activo en todas las duraciones, incluidos destellos, y limita el parámetro de forma inferior a 1,2. La auditoría comprueba el margen posterior al T90 y la cadencia de los archivos. Describe el cambio de color a partir de tres ventanas sobre el pulpejo simulado decodificado, sin filtrar según ese resultado.
+
+El [piloto inicial](Protocolo-inicial.md) queda separado. La versión original del código se conserva en la revisión e51cdd2. Esta aplicación utiliza otro banco, otro identificador y otro directorio. No lee ni modifica los registros de la versión anterior.
+
+Los datos de la prueba quedan en `~/Library/Application Support/Capilar Conteo/<banco>/`. Por respuesta se guardan el identificador, el número de pases y la cifra, si se introdujo. La aplicación no guarda marcas de inicio y fin. El informe y el CSV se escriben en esa misma carpeta al terminar. No se envían datos ni se solicita cámara o micrófono. El sellado impide ver las referencias por accidente en la interfaz. Una persona con acceso al paquete podría extraerlas. No compartas el paquete ni los resultados individuales.
 
 ## Compilar y probar
 
-Se necesitan macOS 14 o posterior, Swift, Git con el historial de la revisión congelada, FFmpeg y ffprobe, Python con NumPy y OpenCV. Ejecutar desde la raíz del repositorio.
+Se necesitan macOS 14 o posterior, Swift, Git con el historial del motor congelado, FFmpeg y ffprobe, Python con NumPy y OpenCV. Desde la raíz del repositorio, ejecuta lo siguiente.
 
 ```sh
 PYTHON=python3 bash Research/Observador/compilar.sh
 bash Research/Observador/probar.sh
-open build/observador/Capilar-Observador.app
+open build/conteo/Capilar-Conteo.app
 ```
 
-La primera compilación extrae el motor de la revisión fijada y crea el banco una sola vez. Si existe, vuelve a verificarlo. Para conservar una app y compilar otra copia del mismo banco, especifica otra ruta de destino a compilar.sh. La firma local no está notarizada. Las pruebas de integración usan un directorio temporal, una clave de prueba y lecturas ficticias. No modifican los registros de la cuenta. Para otro banco independiente se debe usar una copia limpia del repositorio.
+La primera compilación prepara el banco en `build/conteo`, fuera de Git. Las siguientes verifican y reutilizan ese banco. Para compilar otra copia de la app sin sobrescribir la existente se puede indicar otra ruta a compilar.sh. La firma local no está notarizada. Las pruebas de integración usan referencias ficticias y una carpeta temporal.
