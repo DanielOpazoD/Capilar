@@ -654,16 +654,21 @@ enum Pulp {
   static func run(_ clip:Clip,url:URL) throws -> Measurement {
     let t=clip.time
     guard clip.step<=0.069, t.last!<=40 else {throw Problem("Usa un video de hasta 40 s y al menos 15 cuadros por segundo.")}
-    let film=try Footage.decode(url,clip,from:0,seconds:t.last!+0.02,palmar:true)
-    guard film.frames.count==t.count else {throw Problem("No se pudieron alinear todos los cuadros. Conserva la velocidad original.")}
+    let frames: [PixelFrame]
+    if let palm = clip.palm, palm.url == url {
+      frames = palm.frames
+    } else {
+      frames = try Footage.decode(url,clip,from:0,seconds:t.last!+0.02,palmar:true).frames
+    }
+    guard frames.count==t.count else {throw Problem("No se pudieron alinear todos los cuadros. Conserva la velocidad original.")}
     // Si el entorno es claro y poco cromático, el rojo de la piel
     // puede no delimitar el dedo. Elegir el método por el fondo
     // antes de examinar movimiento, palidez o recuperación.
-    let light=brightField(film.frames.last!)
-    let (turns,chroma)=try orient(film.frames,t,light)
+    let light=brightField(frames.last!)
+    let (turns,chroma)=try orient(frames,t,light)
     var f=[PixelFrame]()
     f.reserveCapacity(t.count)
-    for frame in film.frames {
+    for frame in frames {
       try Task.checkCancellation()
       f.append(turned(frame,turns))
     }

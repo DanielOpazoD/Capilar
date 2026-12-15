@@ -25,10 +25,23 @@ struct Clip {
   let traces: [Trace]
   let aspect: Double
   let offset: Double
-  var fine: [Trace] = []
-  var sensor: SensorGrid? = nil
+  var fine: [Trace]
+  var sensor: SensorGrid?
+  let palm: PalmFrames?
+  let step: Double
   var fps: Double { Double(time.count - 1) / time.last! }
-  var step: Double { med(zip(time.dropFirst(), time).map(-)) }
+
+  init(time: [Double], traces: [Trace], aspect: Double, offset: Double,
+       fine: [Trace] = [], sensor: SensorGrid? = nil, palm: PalmFrames? = nil) {
+    self.time = time
+    self.traces = traces
+    self.aspect = aspect
+    self.offset = offset
+    self.fine = fine
+    self.sensor = sensor
+    self.palm = palm
+    step = med(zip(time.dropFirst(), time).map(-))
+  }
 }
 struct Candidate {
   let trace: Int, start: Int, end: Int, onset: Int

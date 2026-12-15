@@ -6,6 +6,7 @@ final class NailNetwork: @unchecked Sendable {
   static let size = 192
   static let shared = Result { try NailNetwork() }
   private let model: MLModel
+  private let lock = NSLock()
   private init() throws {
     guard let file = Bundle.main.url(forResource: "Nail", withExtension: "mlmodel") else {
       throw Problem("Falta el modelo de uña. Reinstala Capilar.")
@@ -41,7 +42,7 @@ final class NailNetwork: @unchecked Sendable {
       }
     }
     let input = try MLDictionaryFeatureProvider(dictionary:["image":rgb])
-    let prediction = try model.prediction(from:input)
+    let prediction = try lock.withLock { try model.prediction(from: input) }
     guard let out = prediction.featureValue(for:"nail")?.multiArrayValue, out.count == n*n else {
       throw Problem("Salida inesperada de la red de uña.")
     }

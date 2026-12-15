@@ -8,6 +8,27 @@ import SwiftUI
     let clip=try Reader.read(path)
     let engine=try Decision.engine()
     precondition(PadNet.shared != nil)
+    // Comparación de píxeles y PTS, no solo del tiempo resultante.
+    for name in ["Resources/Pulpejo.mp4", "build/Pulpejo-90.mp4", "build/Pulpejo-180.mp4",
+                 "build/Pulpejo-270.mp4","build/Pulpejo-negro.mp4"] {
+      let url = URL(fileURLWithPath: name)
+      let legacy = try Reader.read(url)
+      let video = try Reader.read(url, preparingPulp: true)
+      precondition(legacy.time == video.time && legacy.step == video.step && legacy.offset == video.offset)
+      precondition(video.traces.isEmpty && video.fine.isEmpty && video.sensor == nil)
+      let old = try Footage.decode(url,legacy,from:0,seconds:legacy.time.last!+0.02,palmar:true)
+      guard let cached = video.palm else { throw Problem("No se prepararon los fotogramas.") }
+      precondition(cached.frames.count == legacy.time.count && old.frames.count == cached.frames.count)
+      for (a,b) in zip(old.frames,cached.frames) {
+        precondition(a.width == b.width && a.height == b.height && a.bytes == b.bytes)
+      }
+      if name.hasSuffix("negro.mp4") { precondition(video.offset > 0.1) }
+    }
+    let large = URL(fileURLWithPath:"build/Pulpejo-largo.mp4")
+    let scaled = try Reader.read(large, preparingPulp: true)
+    precondition(scaled.palm == nil && scaled.time.count > 420)
+    let fallback = try Footage.decode(large,scaled,from:0,seconds:scaled.time.last!+0.02,palmar:true)
+    precondition(fallback.frames.count == scaled.time.count && fallback.w < 320)
     for (fixture,flag,expected) in [("centro","apertura_segmentada",1.10695),("piel","apertura_segmentada",1.71021),("pares","mitades_segmentadas",0.94566),("luz","mitades_segmentadas",1.22324)] {
       let file=URL(fileURLWithPath:"Tests/Fixtures/segmenta-"+fixture+".mp4")
       let input=try Reader.read(file)

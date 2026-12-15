@@ -118,11 +118,12 @@ private func fmt(_ n: Double) -> String {
     guard file.isFileURL else { return }
     clear()
     let id = ticket
+    let preparingPulp = pad
     url = file
     progress = 0
     worker = Task.detached(priority: .userInitiated) { [weak self] in
       do {
-        let clip = try Reader.read(file) { p in
+        let clip = try Reader.read(file, preparingPulp: preparingPulp) { p in
           Task { @MainActor [weak self] in
             if self?.ticket == id && self?.progress != nil { self?.progress = p }
           }
@@ -184,6 +185,8 @@ private func fmt(_ n: Double) -> String {
   }
   func calculate(_ point: CGPoint?, trackFrom: Double? = nil) {
     guard let clip, let url, !hiding, !(blind && point != nil) else { return }
+    // Un cambio a General o Contacto requiere sus propias rejillas.
+    if !pad && clip.traces.isEmpty { load(url); return }
     selecting = false
     customStart = trackFrom != nil
     calculation?.cancel()
@@ -494,8 +497,8 @@ struct Content: View {
         Array(
           [
             "Pulpejo analiza la cara de la huella. Puedes grabar en horizontal o vertical. Muestra la punta y el primer pliegue con los dedos separados. Usa un fondo liso que contraste con la piel.",
-            "Mantén la cámara quieta. Usa luz difusa y exposición fija. Evita los destellos en la piel. El dedo del operador puede estar descubierto o llevar guante. El pulpejo examinado debe quedar descubierto.",
-            "Incluye la retirada completa y varios segundos posteriores al retorno. Si es posible, graba también el color en reposo. El cálculo no exige una duración concreta de presión.",
+            "Mantén la cámara quieta y usa luz difusa. Si puedes, fija la exposición y el balance de blancos. El operador puede llevar guante. Al retirar el dedo, deja el pulpejo a la vista.",
+            "Graba hasta que el color se estabilice y continúa unos segundos. Si parece tardar 3 s, intenta grabar al menos 7,5 s tras la retirada. Cortar antes puede acortar el resultado.",
             "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. La franja gris precede al pico. La banda azul muestra el rango de cuatro zonas y la línea verde, el retorno conjunto.",
             "El círculo verde sigue el pulpejo. El azul señala el control de luz. Descarta la lectura si cambia el sitio. El modo Pulpejo evita el marcado manual y no cambia de método al rechazar una toma.",
             "En lectura ciega marca el pulpejo, el inicio de la retirada y el retorno visual antes de comparar. Los métodos anteriores conservan su propio inicio de medición.",

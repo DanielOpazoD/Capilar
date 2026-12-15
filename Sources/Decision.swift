@@ -96,6 +96,9 @@ enum Decision {
       }
       return try Pulp.run(clip,url:url)
     }
+    guard !clip.traces.isEmpty else {
+      throw Problem("Vuelve a abrir el vídeo para preparar las rejillas de este método.")
+    }
     let quality = try selection.get()
     guard quality.x.count == 44 else { throw Problem("Modelo de selección incompatible.") }
     let locator = try footprint.get()

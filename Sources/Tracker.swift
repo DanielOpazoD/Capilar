@@ -76,6 +76,60 @@ struct Trajectory {
   let pixels: Double
 }
 
+// El búfer pertenece al vídeo abierto. No se serializa ni se comparte entre clips.
+struct PalmFrames {
+  static let pixelLimit = 42_000_000
+  let url: URL
+  let frames: [PixelFrame]
+}
+
+// Ambas rutas muestrean los mismos centros de píxel. Las filas del búfer
+// original pueden incluir relleno o cambiar de tamaño entre fotogramas.
+struct FrameMapper {
+  let sz: CGSize
+  let orient: CGAffineTransform
+  let w, h: Int
+  private var lut = [Int]()
+  private var previousStride = 0, previousWidth = 0, previousHeight = 0
+
+  init(sz: CGSize, orient: CGAffineTransform, w: Int, h: Int) {
+    self.sz = sz
+    self.orient = orient
+    self.w = w
+    self.h = h
+  }
+
+  mutating func frame(_ ptr: UnsafePointer<UInt8>, row: Int, width: Int, height: Int) -> PixelFrame {
+    if row != previousStride || width != previousWidth || height != previousHeight {
+      let bounds = CGRect(origin: .zero, size: sz).applying(orient)
+      lut.removeAll(keepingCapacity: true)
+      let inverse = orient.inverted()
+      for y in 0..<h {
+        for x in 0..<w {
+          let display = CGPoint(
+            x: bounds.minX + (Double(x) + 0.5) * bounds.width / Double(w),
+            y: bounds.minY + (Double(y) + 0.5) * bounds.height / Double(h))
+          let raw = display.applying(inverse)
+          let col = max(0, min(width - 1, Int(raw.x * Double(width) / sz.width)))
+          let line = max(0, min(height - 1, Int(raw.y * Double(height) / sz.height)))
+          lut.append(line * row + col * 4)
+        }
+      }
+      previousStride = row
+      previousWidth = width
+      previousHeight = height
+    }
+    var buffer = [UInt8](repeating: 0, count: 3 * w * h)
+    for k in lut.indices {
+      let p = ptr.advanced(by: lut[k])
+      buffer[3 * k] = p[2]
+      buffer[3 * k + 1] = p[1]
+      buffer[3 * k + 2] = p[0]
+    }
+    return PixelFrame(bytes: buffer, width: w, height: h)
+  }
+}
+
 struct Footage {
   let frames: [PixelFrame]
   let first: Int
@@ -92,8 +146,7 @@ struct Footage {
     }
     let sz = track.naturalSize
     let orient = palmar ? track.preferredTransform : CGAffineTransform.identity
-    let bounds = CGRect(origin: .zero, size: sz).applying(orient)
-    let budget = sqrt(42_000_000 / Double(clip.time.count) / (sz.width * sz.height))
+    let budget = sqrt(Double(PalmFrames.pixelLimit) / Double(clip.time.count) / (sz.width * sz.height))
     let scale = palmar ? min(1, 320 / max(sz.width,sz.height),budget) : min(1, 448 / max(sz.width, sz.height))
     let originalW = 2 * Int(sz.width * scale / 2)
     let originalH = 2 * Int(sz.height * scale / 2)
@@ -118,8 +171,7 @@ struct Footage {
     let h = rotated ? originalW : originalH
     guard min(w, h) >= 90 else { throw Problem("Faltan píxeles para localizar la textura.") }
     var result = [PixelFrame]()
-    var lut = [Int]()
-    var previousStride = 0
+    var mapper = FrameMapper(sz: sz, orient: orient, w: w, h: h)
     while let sample = out.copyNextSampleBuffer() {
       try Task.checkCancellation()
       let i = index + result.count
@@ -140,30 +192,7 @@ struct Footage {
       let row = CVPixelBufferGetBytesPerRow(pb)
       let width = CVPixelBufferGetWidth(pb)
       let height = CVPixelBufferGetHeight(pb)
-      if row != previousStride {
-        lut.removeAll(keepingCapacity: true)
-        let inverse = orient.inverted()
-        for y in 0..<h {
-          for x in 0..<w {
-            let display = CGPoint(
-              x: bounds.minX + (Double(x) + 0.5) * bounds.width / Double(w),
-              y: bounds.minY + (Double(y) + 0.5) * bounds.height / Double(h))
-            let raw = display.applying(inverse)
-            let col = max(0, min(width - 1, Int(raw.x * Double(width) / sz.width)))
-            let line = max(0, min(height - 1, Int(raw.y * Double(height) / sz.height)))
-            lut.append(line * row + col * 4)
-          }
-        }
-        previousStride = row
-      }
-      var buffer = [UInt8](repeating: 0, count: 3 * w * h)
-      for k in lut.indices {
-        let p = ptr.advanced(by: lut[k])
-        buffer[3 * k] = p[2]
-        buffer[3 * k + 1] = p[1]
-        buffer[3 * k + 2] = p[0]
-      }
-      result.append(PixelFrame(bytes: buffer, width: w, height: h))
+      result.append(mapper.frame(ptr, row: row, width: width, height: height))
     }
     guard result.count >= 12 else {
       throw Problem("No se encontró textura suficiente después de la retirada.")

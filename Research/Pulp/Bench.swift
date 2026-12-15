@@ -7,7 +7,7 @@ import Foundation
       let u=URL(fileURLWithPath:arg)
       var r:[String:Any]=["id":u.deletingPathExtension().lastPathComponent]
       do {
-        let clip=try Reader.read(u)
+        let clip=try Reader.read(u, preparingPulp: true)
         let z=try Decision.run(clip,url:u,engine:engine,level:.pulp)
         let span=z.shot!,detail=z.pulp!,path=z.path!
         r["seconds"]=z.clockDuration;r["onset"]=z.clockStart;r["peak"]=z.release;r["first"]=z.t[span.lowerBound];r["end"]=z.end
