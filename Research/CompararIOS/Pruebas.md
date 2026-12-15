@@ -68,3 +68,21 @@ script="$PWD/Research/CompararIOS/compresion.py"
 cd build/prueba-iphone
 python3 "$script"
 ```
+
+## Prueba de la aplicación con el lector de iOS
+
+La [ejecución de la versión 3535322](https://github.com/DanielOpazoD/Capilar/actions/runs/49617981508) incluye compilaciones sin firma de dispositivo con Xcode 16.4 y 26.6, capturas de la aplicación y pruebas de los ficheros temporales y de los resultados. Los simuladores de iPhone SE de tercera generación (iOS 26.2) y iPhone Air (iOS 26.5) dieron los mismos resultados. No se probó la versión mínima de iOS 17. El análisis sobre los mismos píxeles de referencia utiliza los modelos y código de la aplicación.
+
+| Prueba | Mac local, cruce interno | Simulador, cruce interno | Presentación esperada según las pruebas de iOS |
+|---|---:|---:|---|
+| Ejemplo | 1,383 s | 1,377 s | 1,38 s e intervalo de 1,05 a 1,61 s con aviso local |
+| Pulpejo | 1,777 s | 1,793 s | Solo intervalo de 1,59 a 2,09 s |
+| Lento | 6,572 s | 6,528 s | Solo intervalo de 4,10 a 9,03 s |
+| Patron | — | — | Sin medición |
+| Destello | 2,062 s | 2,056 s | Sin medición y sin CSV por indicios de reflejo |
+
+Los cinco casos cumplieron el criterio numérico con píxeles fijos. Al leer los MP4 con el sistema, las cuatro escenas con un cruce interno fallaron la equivalencia numérica estricta. La mayor diferencia en el simulador fue de 44 ms. El momento de retirada se mantuvo. La falta de equivalencia está registrada como fallo esperado en XCTest. Que el flujo de integración termine correctamente no significa que el MP4 produzca el mismo tiempo en todos los dispositivos.
+
+En Destello se activaron los cuatro sectores de reflejo y la compensación de luz tanto en el Mac como en el simulador. El modelo de color dejó de advertir del reflejo al descodificar el MP4 en el simulador. La protección móvil siguió bloqueando la presentación. La prueba de cámara, memoria, tiempo de análisis y variación de color en teléfonos físicos sigue pendiente.
+
+El registro del iPhone Air también mostró una espera entre hilos de distinta prioridad en Reader.swift al solicitar un cuadro. El bloque de fallo esperado de XCTest la agrupó con la discrepancia numérica. Es una advertencia de rendimiento distinta y permanece abierta. La prueba invocó directamente el lector, mientras que la aplicación lo ejecuta fuera del hilo de la interfaz. Hay que comprobar la fluidez en el teléfono real.
