@@ -43,3 +43,4 @@ for v in candidato protegido; do
   swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift "$here/Escalones.swift" -o build/Escalones
   build/Escalones > "$base/escalones-$v.json"
 done
+"$py" "$here/exposicion.py" "$base/replica" "$base/src/protegido/build/Pulp.app/Contents/MacOS/Pulp"
