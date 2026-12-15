@@ -8,11 +8,17 @@ final class NailNetwork: @unchecked Sendable {
   private let model: MLModel
   private let lock = NSLock()
   private init() throws {
+    let config = MLModelConfiguration()
+    config.computeUnits = .cpuOnly
+    // Xcode compila los modelos al construir el bundle de iOS. El empaquetado
+    // de escritorio conserva los originales para compilarlos al abrirlos.
+    if let compiled = Bundle.main.url(forResource: "Nail", withExtension: "mlmodelc") {
+      model = try MLModel(contentsOf: compiled, configuration: config)
+      return
+    }
     guard let file = Bundle.main.url(forResource: "Nail", withExtension: "mlmodel") else {
       throw Problem("Falta el modelo de uña. Reinstala Capilar.")
     }
-    let config = MLModelConfiguration()
-    config.computeUnits = .cpuOnly
     let compiled = try MLModel.compileModel(at: file)
     defer { try? FileManager.default.removeItem(at: compiled) }
     model = try MLModel(contentsOf: compiled, configuration: config)

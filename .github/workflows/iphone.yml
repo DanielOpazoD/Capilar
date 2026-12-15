@@ -1,0 +1,28 @@
+name: Capilar iPhone
+on:
+  push:
+    branches: [capilar/iphone, main]
+    paths: ['Sources/**', 'Resources/**', 'iPhone/**', 'Capilar.xcodeproj/**', '.github/workflows/iphone.yml']
+  pull_request:
+    paths: ['Sources/**', 'Resources/**', 'iPhone/**', 'Capilar.xcodeproj/**', '.github/workflows/iphone.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  motor:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: SDK de iOS y motor compartido
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos swiftc -target arm64-apple-ios17.0 -typecheck \
+            $(find Sources -name '*.swift' ! -name App.swift) iPhone/App/PhoneAnalysis.swift
+      - name: Referencia del Mac
+        run: bash iPhone/prueba-mac.sh
