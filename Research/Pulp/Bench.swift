@@ -31,6 +31,15 @@ import Foundation
           r["worst"]=detail.worst;r["gap"]=z.spread
           r["crossings"]=q.observed.map{[$0.value,$0.rawLower,$0.rawUpper,$0.lower,$0.upper]}
         }
+        if let d=z.motorReview {
+          r["context"]=d.context.rawValue;r["engine"]=d.engine.rawValue;r["comparison"]=d.value
+          r["following"]=d.followUp;r["needed"]=d.needed;r["controlRange"]=d.controlRange
+          r["disagreement"]=d.disagreement
+          if let a=d.anchor {
+            r["anchor"]=a.value;r["anchorLo"]=a.lower;r["anchorHi"]=a.upper
+            r["anchorSamples"]=a.samples
+          }
+        }
         if let s=ProcessInfo.processInfo.environment["EXPORT"] {
           try z.export14().write(toFile:s,atomically:true,encoding:.utf8)
         }

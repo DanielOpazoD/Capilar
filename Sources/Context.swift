@@ -1,0 +1,199 @@
+import Foundation
+
+// Solo se evalúa tras aceptar el mismo pulpejo y pasar todos los vetos.
+// El motor de contraste no sustituye el tiempo principal ni su intervalo.
+struct MotorReview {
+  enum Engine: String {
+    case crossing = "cruce"
+    case free = "asintota_libre"
+    case anchored = "meseta_fija"
+    case none = "sin_seleccion"
+    var title: String {
+      switch self {
+      case .crossing: return "Cruce observado"
+      case .free: return "Asíntota libre"
+      case .anchored: return "Meseta fija"
+      case .none: return "Sin motor de contraste"
+      }
+    }
+  }
+  enum Context: String {
+    case confirmed = "cruce_confirmado"
+    case level = "final_estable"
+    case changing = "nivel_final_variable"
+    case alternative = "segunda_referencia"
+    case short = "seguimiento_breve"
+    case exposure = "control_variable"
+    case spatial = "discordancia_espacial"
+    case rest = "reposo_discordante"
+    case divergence = "modelos_discordantes"
+    case unsupported = "ajuste_incierto"
+    var message: String {
+      switch self {
+      case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
+      case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
+      case .changing: return "El nivel final varía. Se deja libre la asíntota para comparar la forma de la curva."
+      case .alternative: return "Hizo falta otra ventana de referencia. Revisa la retirada y la iluminación."
+      case .short: return "Falta seguimiento para elegir entre modelos. Graba 10–15 s tras soltar."
+      case .exposure: return "El color de la piel vecina varía. Evita sombras y fija la exposición y el balance de blancos."
+      case .spatial: return "Los sectores discrepan. Revisa el sitio, los dedos vecinos y los reflejos."
+      case .rest: return "El final difiere del reposo. Revisa el movimiento de la cámara y la luz."
+      case .divergence: return "Los ajustes difieren demasiado. Comprueba si el final quedó cortado."
+      case .unsupported: return "La curva no permite un ajuste reproducible. Revisa la grabación."
+      }
+    }
+  }
+
+  struct Anchor {
+    let value, lower, upper, shape, rms, duration: Double
+    let samples: Int
+  }
+  let engine: Engine
+  let context: Context
+  let value: Double?
+  let anchor: Anchor?
+  let controlRange: Double
+  let followUp: Double
+  let needed: Double
+  let disagreement: Double?
+
+  // El control vecino solo detecta variaciones. Restarlo al pulpejo
+  // también puede borrar cambios de color reales compartidos.
+  static func variation(_ control:[Double], amplitude:Double) -> Double? {
+    guard control.count>=8, amplitude.isFinite, amplitude>0,
+          control.allSatisfy(\.isFinite) else {return nil}
+    let x=T90.filter3(control).sorted()
+    let trim=x.count/10
+    return (x[x.count-1-trim]-x[trim])/amplitude
+  }
+
+  // La meseta se observa en el último cuarto visible, hasta dos segundos.
+  // Después de centrar, solo se estiman amplitud, T90 y forma. El inicio
+  // se mantiene en la retirada, aunque las primeras muestras estén ocultas.
+  private static func anchored(_ t:[Double],_ z:[[Double]], _ q:RecoveryQuality,
+                               step:Double) -> Anchor? {
+    let last=t.last!, span=last-t[0], width=min(2,0.25*span)
+    let cutoff=last-width
+    let indices=t.indices.filter{t[$0]>=cutoff}
+    guard width>=0.36,indices.count>=6,cutoff>q.crossing.value,
+          let slope=q.slope,abs(slope)<=0.025 else {return nil}
+    let y=t.indices.map {i in med(z.map{$0[i]})}
+    let base=med(indices.map{y[$0]})
+    let noise=med(indices.map{abs(y[$0]-base)})
+    let center=indices.reduce(0.0){$0+t[$1]}/Double(indices.count)
+    var xy=0.0,xx=0.0
+    for i in indices {
+      let dt=t[i]-center
+      xy+=dt*y[i];xx+=dt*dt
+    }
+    guard abs(base)<=0.03,noise<0.03,xx>0,abs(xy/xx)<=0.025 else {return nil}
+
+    func solve(_ times:[Double],_ trace:[Double],_ tail:[Int],
+               _ initial:Double,_ shape:Double) -> Stability.Model? {
+      let b=med(tail.map{trace[$0]}), amplitude=trace[0]-b
+      guard amplitude>0.5 else {return nil}
+      let centered=trace.map {($0-b)/amplitude}
+      guard let m=Stability.fit(times,centered,initial:initial,shape:shape,fixedZero:true),
+            m.time<times[tail[0]],m.rms<0.065,m.amplitude>0.55 else {return nil}
+      return m
+    }
+    let observed=q.crossing.value
+    guard let m=solve(t,y,indices,observed,1),
+          let second=solve(t,y,indices,observed*1.25,1.7),
+          abs(m.time-second.time)<max(0.01,0.015*m.time) else {return nil}
+
+    // La incertidumbre de la referencia forma parte del remuestreo. Se
+    // estima nuevamente la meseta en cada réplica de la señal conjunta.
+    let prediction=t.map{base+(y[0]-base)*m.prediction($0)}
+    let residual=zip(y,prediction).map(-)
+    let block=min(t.count,max(2,Int((0.16/step).rounded())))
+    var rng=Stability.RandomStream(), draws=[Double]()
+    for _ in 0..<64 {
+      var sample=prediction
+      for start in stride(from:0,to:t.count,by:block) {
+        let source=rng.index(t.count-block+1)
+        for k in 0..<min(block,t.count-start) {sample[start+k]+=residual[source+k]}
+      }
+      let extra=q.frame*Double(rng.index(10000))/10000
+      if let b=solve(t.map{$0+extra},sample,indices,m.time,m.shape) {draws.append(b.time)}
+    }
+    guard draws.count>=48 else {return nil}
+    draws.sort()
+    var lo=min(draws[draws.count/20],m.time-step)
+    var hi=max(draws[draws.count-1-draws.count/20],m.time+q.frame)
+    // También variar el tamaño de la ventana y omitir cada región.
+    for factor in [0.75,1.25] {
+      let tail=t.indices.filter{t[$0]>=last-width*factor}
+      guard let check=solve(t,y,tail,m.time,m.shape) else {return nil}
+      lo=min(lo,check.time);hi=max(hi,check.time)
+    }
+    for k in 0..<4 {
+      let keep=(0..<4).filter{$0 != k}
+      let trace=t.indices.map{i in med(keep.map{z[$0][i]})}
+      guard let check=solve(t,trace,indices,m.time,m.shape) else {return nil}
+      lo=min(lo,check.time);hi=max(hi,check.time)
+    }
+    guard hi-lo<=max(0.30,0.3*m.time) else {return nil}
+    return Anchor(value:m.time,lower:max(0,lo),upper:hi,shape:m.shape,rms:m.rms,
+                  duration:width,samples:draws.count)
+  }
+
+  static func evaluate(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
+                       control:[Double],amplitude:Double,worst:Double,gap:Double) -> MotorReview? {
+    guard t.count>=8,t[0]>=0,t[0].isFinite,
+          zip(t,t.dropFirst()).allSatisfy({$1.isFinite && $1>$0}),
+          control.count==t.count, zones.count==4,
+          zones.allSatisfy({$0.count==t.count && $0.allSatisfy(\.isFinite)}),
+          worst.isFinite,gap.isFinite else {return nil}
+    let step=med(zip(t.dropFirst(),t).map(-))
+    guard step>=0.001,let range=variation(control,amplitude:amplitude) else {return nil}
+    let c=q.crossing.value, free=q.fitted?.value, end=t.last!
+    let ref=max(c,free ?? c)
+    var needed=min(3*ref,ref>=5 ? 15 : 10)
+    var fixed:Anchor?
+    var disagreement:Double?
+    func result(_ context:Context,_ engine:Engine = .none,_ value:Double?=nil) -> MotorReview {
+      MotorReview(engine:engine,context:context,value:value,anchor:fixed,
+                  controlRange:range,followUp:end,needed:needed,disagreement:disagreement)
+    }
+    // Una única regla de decisión por toma. El tiempo programado, el nombre
+    // del archivo, la apariencia del operador y las etiquetas son inaccesibles.
+    if q.rescued {return result(.alternative)}
+    if worst>0.10 || gap>max(0.15,0.15*c) {return result(.spatial)}
+    if range>0.15 {return result(.exposure)}
+    if abs(q.restDifference ?? 0)>0.15 {return result(.rest)}
+    if end+step<needed {return result(.short)}
+    fixed=anchored(t,zones,q,step:step)
+    if let a=fixed,let f=free {
+      disagreement=abs(a.value-f)
+      if abs(a.value-f)>max(0.15,0.10*f) {return result(.divergence)}
+    }
+    if q.reportPoint {return result(.confirmed,.crossing,c)}
+    if let a=fixed,abs(q.offset ?? 0)<=0.03 {
+      needed=max(needed,min(3*a.value,a.value>=5 ? 15 : 10))
+      guard end+step>=needed else {return result(.short)}
+      if free==nil, abs(a.value-c)>max(0.5,0.25*c) {return result(.divergence)}
+      return result(.level,.anchored,a.value)
+    }
+    if let f=free, f<=end-T90.afterCrossing,abs(q.slope ?? .infinity)<0.08,
+       abs(q.offset ?? .infinity)<0.10 {return result(.changing,.free,f)}
+    return result(.unsupported)
+  }
+}
+
+extension MotorReview {
+  static let csvNames=[
+    "contexto","motor_contraste","t90_contraste_s","registro_tras_retirada_s",
+    "seguimiento_objetivo_s","variacion_control_fraccion","diferencia_ajustes_s",
+    "t90_meseta_fija_s","sensibilidad_fija_min_s","sensibilidad_fija_max_s",
+    "ventana_meseta_fija_s","forma_fija","rms_fija","replicas_fija"
+  ]
+  static func fields(_ decision:MotorReview?) -> [String] {
+    guard let d=decision else {return Array(repeating:"",count:csvNames.count)}
+    func f(_ v:Double?) -> String {v.map{String(format:"%.6f",$0)} ?? ""}
+    let a=d.anchor
+    return [d.context.rawValue,d.engine.rawValue,f(d.value),f(d.followUp),f(d.needed),
+            f(d.controlRange),f(d.disagreement),f(a?.value),f(a?.lower),f(a?.upper),
+            f(a?.duration),f(a?.shape),f(a?.rms),a.map{String($0.samples)} ?? ""]
+  }
+}

@@ -47,7 +47,7 @@ enum Stability {
 
   // y(t) = B + A exp(-ln(10) (t/T)^p). A y B son libres. T es el
   // T90 desde la retirada del modelo, aun si el pico visible es tardío.
-  private struct Model {
+  struct Model {
     let time, shape, base, amplitude, rms, conditioning: Double
     func prediction(_ t: Double) -> Double {
       base + amplitude * exp(-log(10.0)*pow(t/time,shape))
@@ -57,8 +57,8 @@ enum Stability {
   // Proyección variable. Resolver A y B en cada iteración, ortogonalizar
   // las derivadas de log(T) y p respecto de 1 y exp(-z) antes de actualizar.
   // Se limita la influencia de muestras aisladas mediante pesos robustos.
-  private static func fit(_ x: [Double], _ y: [Double], initial: Double,
-                          shape: Double, iterations: Int = 18) -> Model? {
+  static func fit(_ x: [Double], _ y: [Double], initial: Double,
+                          shape: Double, iterations: Int = 18, fixedZero: Bool = false) -> Model? {
     let n=x.count
     var duration=initial, p=shape, weights=Array(repeating:1.0,count:n)
     let logs=x.map { log(max(1e-10,$0)) }
@@ -76,10 +76,14 @@ enum Stability {
       }
       let den=w*v-u*u
       guard den>1e-8 else {return nil}
-      let a=(g*w-f*u)/den, b=(f-a*u)/w
+      // Con señal centrada en una meseta medida, el término constante
+      // desaparece. Proyectar también los gradientes sobre la base reducida.
+      guard v>1e-10 else {return nil}
+      let a = fixedZero ? g/v : (g*w-f*u)/den
+      let b = fixedZero ? 0 : (f-a*u)/w
       guard a>0.20, a<10 else {return nil}
-      let ax=(ex*w-sx*u)/den, bx=(sx-ax*u)/w
-      let ap=(ep*w-sp*u)/den, bp=(sp-ap*u)/w
+      let ax = fixedZero ? ex/v : (ex*w-sx*u)/den, bx = fixedZero ? 0 : (sx-ax*u)/w
+      let ap = fixedZero ? ep/v : (ep*w-sp*u)/den, bp = fixedZero ? 0 : (sp-ap*u)/w
       var xx=0.0, pp=0.0, xp=0.0, rx=0.0, rp=0.0, ss=0.0
       for i in x.indices {
         let r=y[i]-b-a*e[i], weight=weights[i]
@@ -168,7 +172,7 @@ enum Stability {
                 changing:changing,cuts:cuts)
   }
 
-  private struct RandomStream {
+  struct RandomStream {
     private var state: UInt64 = 0x2C0F7631CC93A571
     mutating func index(_ n: Int) -> Int {
       state = state &* 6364136223846793005 &+ 1442695040888963407

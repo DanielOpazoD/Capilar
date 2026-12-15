@@ -78,6 +78,7 @@ struct PulpTrace {
   let earlyConflict:Bool, possibleFlash:Bool, flashSpectrum:Bool, chromatic:Bool, ambiguousLight:Bool, unbalancedMask:Bool, competingTip:Bool, maskSpectrum:Bool
 }
 struct Measurement {
+  var motorReview: MotorReview? = nil
   var quality: RecoveryQuality? = nil
   var pulp: PulpTrace? = nil
   var nail: NailRoute? = nil
