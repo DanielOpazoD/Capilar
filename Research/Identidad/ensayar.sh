@@ -8,22 +8,44 @@ mkdir "$out"
 cd "$out"
 export THREADS="${THREADS:-5}" CAPILAR_AUDIT=1
 unset SUBSET EXPORT CAPILAR_REFERENCE_215 PULP_DIAG
-for rev in antes cierre; do
-  if [[ "$rev" == antes ]]; then
-    commit=19c0f552c1846fbafbecaabbf3c4f15d89ddf2e3
-  else
-    commit=0a1597cb1610688232e7caee7af34e2adb28e8e4
-  fi
+for rev in antes cierre final; do
+  case "$rev" in
+    antes) commit=19c0f552c1846fbafbecaabbf3c4f15d89ddf2e3 ;;
+    cierre) commit=0a1597cb1610688232e7caee7af34e2adb28e8e4 ;;
+    final) commit=593f4a05f4517b35a7a0c8dc787749767e6556f4 ;;
+  esac
   mkdir -p "src/$rev" "$rev"
   git -C "$root" archive "$commit" | tar -xf - -C "src/$rev"
   bash "src/$rev/bench21.sh"
 done
-for group in desarrollo prueba; do
-  "$python" "$PWD/src/cierre/Research/Identidad/generar.py" "$group"
+run_bench() {
+  local version="$1"
+  shift
+  BENCH="$PWD/src/$version/build/Pulp.app/Contents/MacOS/Pulp" DEST="$PWD/$version" \
+    "$python" "$PWD/src/final/Research/Pulp/runner.py" "$@"
+}
+for group in desarrollo prueba replica; do
+  "$python" "$PWD/src/final/Research/Identidad/generar.py" "$group"
 done
-for rev in antes cierre; do
-  BENCH="$PWD/src/$rev/build/Pulp.app/Contents/MacOS/Pulp" DEST="$PWD/$rev" \
-    "$python" "$PWD/src/cierre/Research/Pulp/runner.py" desarrollo prueba
-done
-"$python" "$root/Research/Identidad/evaluar.py" "$PWD"
+"$python" "$PWD/src/final/Research/Identidad/contraste.py"
+run_bench antes desarrollo prueba replica contraste
+run_bench cierre desarrollo prueba
+"$python" "$root/Research/Identidad/evaluar.py" "$PWD" --seleccionar
+run_bench final replica contraste comprobar
 "$python" "$root/Research/Identidad/regresion.py" "$PWD"
+shift
+if [[ " $* " == *" --historico "* ]]; then
+  # El grupo prueba de 2.1.9 ya se usó en desarrollo. Evaluarlo por separado.
+  mkdir anterior
+  (cd anterior && "$python" ../src/antes/Research/Cobertura/generar.py prueba)
+  mv anterior/build/prueba build/historico
+  mv anterior/build/prueba.csv build/historico.csv
+  run_bench antes historico
+  run_bench final historico
+fi
+if [[ " $* " == *" --dirigida "* ]]; then
+  "$python" "$root/Research/Identidad/dirigida.py"
+  run_bench antes dirigida
+  run_bench final dirigida
+fi
+"$python" "$root/Research/Identidad/evaluar.py" "$PWD" "$@"
