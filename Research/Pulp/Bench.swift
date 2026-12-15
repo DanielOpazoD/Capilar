@@ -25,6 +25,9 @@ import Foundation
               r["learnedLo"]=v.lo;r["learnedHi"]=v.hi
               r["learnedLight"]=v.light;r["learnedScore"]=v.score
             }
+            if let support=z.pointSupport {
+              r["pointSupport"]=support.reason;r["pointScore"]=support.score
+            }
             r["glareVotes"]=q.glareVotes
             r["limits"]=q.limitations.map(\.rawValue)
             if let v=q.identity {

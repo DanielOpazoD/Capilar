@@ -798,6 +798,7 @@ enum Pulp {
       }
       result.motorReview?.refresh=revised
     }
+    PointSupport.review(&result)
     return result
   }
 

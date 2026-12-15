@@ -104,3 +104,27 @@ extension ColorRisk {
                          state:q.state.rawValue)
   }
 }
+
+extension PointSupport {
+  // Solo puede modificar la presentación de la medida ya calculada.
+  // Las trazas, los relojes, las referencias y las comparaciones no se recalculan.
+  static func review(_ m:inout Measurement) {
+    guard var q=m.quality,!q.reportPoint,q.limitations.count==1,
+          q.limitations[0] == .disagreement || q.limitations[0] == .repeated,
+          let d=m.motorReview,let spatial=d.spatial,let color=m.colorEstimate,
+          !color.light,let model=bundled,let x=ColorRisk.features(m) else {return}
+    let v=d.endpoint
+    let row=Input(point:q.reportPoint,state:q.state.rawValue,limits:q.limitations.map(\.rawValue),
+        locked:q.identity?.reliable==true,rescued:q.rescued,follow:d.follow.state.rawValue,
+        spatial:spatial.state.rawValue,seconds:q.crossing.value,following:d.followUp,needed:d.needed,
+        optical:d.follow.opticalRange,rest:q.restDifference,fit:q.fitted?.value,power:q.power,
+        longest:spatial.longest,gap:m.spread,shift:q.sensitivity,reps:q.replicates,fitReps:q.fitReplicates,
+        localConflict:v?.conflict,localGreen:v?.green,localHold:v?.pause,
+        freshLeft:v?.before,freshRight:v?.after,colorFeatures:x,learnedLight:color.light,learnedScore:color.score)
+    guard let result=model.assess(row),result.proposed else {return}
+    m.pointSupport=result
+    q.limitations.removeAll()
+    q.reportPoint=true
+    m.quality=q
+  }
+}
