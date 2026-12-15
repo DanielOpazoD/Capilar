@@ -44,6 +44,7 @@ class Take:
     repeat:float=0
     bits:int=8
     no_response:bool=False
+    no_operator:bool=False
 
 
 def variants(base):
@@ -160,6 +161,7 @@ class Camera:
     def __init__(self,take):
         self.take=take
         self.frame_rate=take.rate or None
+        self.no_operator=take.no_operator
         self.pixels=hashlib.sha256()
         self.slot=None
         self.copies=0
@@ -201,11 +203,14 @@ class Camera:
 
     def prepare(self,lag,gain,x,y,positive):
         a=self.take
-        if positive:
+        if a.no_response:
+            require(a.kind=='control','Control sin respuesta')
+            gain.fill(0)
+        elif positive:
             gain*=a.gain
             if a.patch:
                 gain*=1+.33*np.sin(5*x+1.5*y)[:,:,None]
-        elif a.spot!='ninguno' or a.no_response:
+        elif a.spot!='ninguno':
             gain.fill(0)
         if a.spot!='ninguno':
             # Parche variable sobre la superficie del mismo dedo. Se prepara
@@ -276,8 +281,10 @@ def render(task,extra=()):
     row=manos.render((name,i,a.site,a.seed,a.operator,not a.rest),
         duration=a.duration if observed else None,tail=0,stress=camera,
         recording=a.recording,rest_time=a.rest or None)
+    if a.no_response:
+        row.update(expected=0,t90='')
     require(bool(row['expected'])==observed and (not observed or row['t90']==a.duration),'Etiqueta')
-    return dict(row,phase=camera.phase,
+    return dict(row,phase=camera.phase,operador_visible=int(not a.no_operator),
                 power=camera.shape if a.family in ('potencia','simple') else '',
                 beta=camera.beta if a.family=='potencia' else '',
                 sigma=camera.sigma if a.family=='lognormal' else '',

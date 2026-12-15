@@ -156,7 +156,7 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
    if k=='sin_retirada':offset=10
    if k in ['lado','guante_lateral']:offset+=1.42
    if k=='parcial' and q>0:offset=min(.9,offset)
-   if offset<1+w/rr:
+   if offset<1+w/rr and not getattr(stress,'no_operator',False):
     U=direction*(X-tx-dx)/rr; V=(Y-cy-dy)/rr
     along=U*math.cos(ang)+V*math.sin(ang)-offset
     across=V*math.cos(ang)-U*math.sin(ang)

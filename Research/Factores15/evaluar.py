@@ -18,7 +18,10 @@ def cell(group,a,b,probe):
     if hit:
         require(b['point']==(not b['limits']) and 0<=b['lo']<=b['seconds']<=b['hi'],'Presentación')
         require(abs(b['seconds']+b['onset']-b['end'])<1e-7,'Tiempo del cruce')
-    require(('status' in probe)==(b.get('limits')==['color_repetido']),'Selección de la sonda')
+    if probe is not None:
+        require(('status' in probe)==(b.get('limits')==['color_repetido']),'Selección de la sonda')
+    else:
+        probe={}
     point=b.get('point',False)
     offer=probe.get('status')=='propuesta'
     if offer:
