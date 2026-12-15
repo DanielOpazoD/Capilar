@@ -33,7 +33,8 @@ def predictions(root,group):
     else:
         counts={'desarrollo':(150,180,20),'prueba':(600,720,80),
                 'replica':(1200,720,80),'historico':(480,720,80),'dirigida':(960,320,0)}
-        expected=dict(zip(('completo','control','corte'),counts[group]))
+        # En la prueba dirigida no hay recortes. Counter omite esa clase en los datos.
+        expected={k:n for k,n in zip(('completo','control','corte'),counts[group]) if n}
         require(Counter(r['registro'] for r in labels.values())==expected,'Lote incompleto')
         require(len({r['seed'] for r in labels.values()})==len(labels),'Semilla repetida')
     records=[]
