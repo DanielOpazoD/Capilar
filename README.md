@@ -2,6 +2,10 @@
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
+## Prototipo para iPhone
+
+El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versión 2.1.16. Permite grabar o abrir videos desde Fotos y Archivos y revisar la trayectoria, el T90 y la incertidumbre. Consulta la [guía de instalación y uso](iPhone/README.md) y las [diferencias de decodificación entre equipos](iPhone/Tests/RGB.md). Se requiere una prueba en el teléfono físico.
+
 ## Alcance de esta versión
 
 La compilación 36 mantiene el **T90 del pulpejo**. El reloj arranca al empezar a retirarse el dedo que presiona. El cruce ocurre cuando el color recorre el 90 % del camino desde el tono más pálido visible hasta el color final estimado. Si el vídeo termina demasiado pronto puede parecer que el pulpejo se recuperó antes. Graba 1 a 2 s con el pulpejo descubierto antes de presionar y al menos 10 s después de soltar. Si a los 5 s sigue cambiando, graba 15 s después de soltar.

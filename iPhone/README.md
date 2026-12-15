@@ -1,0 +1,46 @@
+# Capilar para iPhone · Prototipo 1.0
+
+Aplicación nativa para iPhone con iOS 17 o posterior. Usa la misma implementación en Swift del modo Pulpejo del Mac, versión 2.1.16. Es experimental. No se ha validado para diagnóstico ni para decidir tratamientos.
+
+## Abrir el proyecto
+
+1. Instala [Xcode](https://apps.apple.com/app/id497799835) en el Mac, con los componentes para iOS. Abre [Capilar.xcodeproj](../Capilar.xcodeproj) desde la raíz. Usa el esquema **Capilar**.
+2. Para el simulador, selecciona un iPhone y pulsa **Run** (⌘R). Toca **Probar con una simulación**. La escena está identificada como tal, también en el CSV. Para comprobar la cámara se necesita un teléfono real.
+3. Para el iPhone físico, conecta y empareja el teléfono con el Mac. En **Xcode → Settings → Accounts** añade tu cuenta personal de Apple. En el objetivo **Capilar → Signing & Capabilities** elige tu equipo en **Team** y deja la firma automática. Si el identificador ya está ocupado, usa uno propio tanto en la app como en el objetivo de pruebas.
+4. Elige el teléfono como destino y pulsa **Run**. Sigue las indicaciones de Apple para [activar el modo de desarrollador](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) cuando el dispositivo lo pida. Consulta la [guía de ejecución y firma de Apple](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices) si Xcode solicita aprovisionamiento.
+
+El proyecto no contiene certificados ni cuentas. Un archivo de simulador solo se ejecuta en el simulador. La firma para el teléfono debe hacerse con un equipo de desarrollo que tenga acceso al dispositivo.
+
+## Hacer una lectura
+
+* **Grabar video** abre la cámara trasera. Mantén el teléfono vertical. Centra la yema y el primer pliegue dentro de las marcas. El marco es una guía fija. El seguimiento automático se calcula al terminar la toma.
+* **Fijar luz y grabar** espera a que se estabilicen el enfoque, el balance de blancos y la exposición y solicita su bloqueo. La configuración usa la cámara gran angular, 1080p, 30 cuadros por segundo, sin audio, con HDR desactivado cuando el formato permite controlarlo. Si no se puede fijar la cámara, vuelve al inicio e importa el original.
+* Cuando aparezca **Grabando**, deja el pulpejo descubierto durante 1 a 2 s. Aplica la presión de tu protocolo. El operador puede llevar guantes, la piel que se mide debe quedar visible. Retira el dedo sin arrastrar el pulpejo. Mantén la toma al menos 10 s más, o 15 s si a los 5 s el color sigue cambiando. El máximo total es de 40 s. El contador de la cámara indica la duración de la grabación.
+* **Fotos** y **Archivos** permiten analizar un video existente. Elige el original a velocidad normal. El selector de Fotos solicita la representación actual. El proveedor puede entregar una versión editada o descargarla desde iCloud. No siempre se puede reconocer una modificación de velocidad ya incorporada al archivo.
+* Revisa la zona rodeada por el círculo durante la reproducción. **Retirada** indica el primer movimiento del dedo que presiona. **Pulpejo** muestra el momento de máxima palidez visible. La curva muestra el porcentaje de cambio de color desde ese tono hasta el color final estimado. El reloj parte de la retirada, incluso cuando la yema aún está cubierta.
+
+## Interpretar la pantalla
+
+| Resultado | Significado |
+|---|---|
+| Cifra e intervalo | El motor autorizó la presentación del T90 y su rango de incertidumbre. Un destello aún puede confundirse con relleno. |
+| Solo intervalo | No se confirmó una cifra suficientemente estable. El tiempo real podría quedar fuera de ese rango. |
+| Sin medición | La app muestra el motivo de la abstención o el problema de lectura. No sustituye el tiempo ausente por cero. |
+
+Los cruces de 5 a 10 s con respaldo experimental pueden consultarse por separado cuando el motor lo permite. El ejemplo de destello de las pruebas genera una cifra errónea con dos avisos. El piloto no debe usarse para decidir una conducta clínica. La precisión y el rendimiento en un iPhone físico siguen pendientes de evaluación.
+
+## Privacidad y datos
+
+El análisis, los dos modelos de Core ML y los filtros se ejecutan localmente. Capilar solicita acceso a la cámara al abrir la grabación. No solicita el micrófono ni acceso completo a la fototeca. Se analiza una copia temporal y se libera al cerrar o cancelar la lectura, una vez concluido el trabajo en curso. El arranque limpia los restos de una interrupción anterior. El archivo de origen no se modifica. Las tomas de la propia app no se añaden a Fotos. No se mantiene un historial.
+
+**Exportar CSV** utiliza el selector de destino del sistema. El archivo contiene las 136 columnas del motor, el modo y el indicador de simulación. Incluye tiempos internos aunque el resultado sea solo un intervalo. Comprueba la columna de presentación antes de interpretar las cifras. El CSV debe tratarse como información sensible. El destino elegido puede sincronizarse con otras cuentas.
+
+## Pruebas
+
+Desde la raíz del proyecto se puede ejecutar lo siguiente.
+
+- <code>bash iPhone/prueba-mac.sh</code> mide los cinco ejemplos en el Mac. Comprueba los píxeles de referencia y los videos completos, además de la exportación y el borrado de copias temporales.
+- <code>bash iPhone/probar.sh dispositivo</code> compila sin firma para iPhone. No instala la app.
+- <code>bash iPhone/probar.sh</code> añade la compilación del simulador y la ejecución de XCTest. Requiere Xcode completo y un simulador de iPhone disponible.
+
+Los [resultados de compatibilidad y el origen de los videos](Tests/RGB.md) distinguen la prueba del motor sobre píxeles idénticos de la cadena de lectura completa. Las discrepancias entre decodificadores se registran incluso cuando coinciden las decisiones. Los ejemplos no son una validación clínica.

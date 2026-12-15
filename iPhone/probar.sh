@@ -7,8 +7,8 @@ mkdir -p "$out"
 project=(-project Capilar.xcodeproj -scheme Capilar -derivedDataPath "$out/Derived")
 mode="${1:-prueba}"
 xcodebuild -version
-if [[ $mode != "capturas" && $mode != "pruebas" ]]; then
-xcodebuild "${project[@]}" -quiet -configuration Release -destination 'generic/platform=iOS' \
+if [[ $mode == "prueba" || $mode == "dispositivo" ]]; then
+  xcodebuild "${project[@]}" -quiet -configuration Release -destination 'generic/platform=iOS' \
   CODE_SIGNING_ALLOWED=NO build
   test -x "$out/Derived/Build/Products/Release-iphoneos/Capilar.app/Capilar"
 fi
@@ -21,9 +21,10 @@ phones=[(tuple(int(n) for n in k.split("iOS-")[-1].split("-")),v["name"],v["udid
 print(max(phones)[-1])')
 app="$out/Derived/Build/Products/Debug-iphonesimulator/Capilar.app"
 echo "Simulador $device"
-if [[ $mode != "pruebas" ]]; then
+if [[ $mode == "preparar" || $mode == "prueba" ]]; then
   xcrun simctl boot "$device" || xcrun simctl bootstatus "$device" -b
 fi
+if [[ $mode == "preparar" ]]; then exit 0; fi
 simulator=("${project[@]}" -configuration Debug -destination "id=$device" -parallel-testing-enabled NO)
 if [[ $mode != "pruebas" ]]; then
   xcodebuild "${simulator[@]}" -quiet SWIFT_OPTIMIZATION_LEVEL=-O build-for-testing
@@ -35,7 +36,7 @@ if [[ "${1:-prueba}" == "capturas" ]]; then
   sleep 4
   xcrun simctl io "$device" screenshot "$out/Inicio.png"
   xcrun simctl launch --terminate-running-process "$device" org.capilar.pulpejo -AppleLanguages '(es)' -AppleLocale es_CL -CapilarDemo
-  sleep 18
+  sleep 24
   xcrun simctl io "$device" screenshot "$out/Resultado.png"
   xcrun simctl terminate "$device" org.capilar.pulpejo
   ditto -c -k --keepParent "$app" "$out/Capilar-Simulador.zip"

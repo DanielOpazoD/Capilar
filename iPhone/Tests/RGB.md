@@ -23,7 +23,7 @@ Cada archivo de la carpeta RGB contiene la concatenación sin cabecera de los ca
 3. Concatenar PixelFrame.bytes y comprimir con NSData.compressed usando LZFSE. No hay conversión adicional. Comprobar el SHA-256 de los bytes sin comprimir antes de utilizarlos.
 4. Al probar se conservan los tiempos de la pista original. Se reconstruye la caché de imágenes y se ejecutan los mismos modelos, segmentación, seguimiento, color y decisión sobre esos píxeles.
 
-Ejemplo, Lento y Destello son las escenas simuladas reposo/0088, largas/0013 y cierre/0554 de la ronda 17. Pulpejo y Patron proceden de Resources. Ninguna imagen proviene de una persona. Los ejemplos se eligieron para comprobar conductas concretas. No se debe estimar rendimiento poblacional con ellos.
+Ejemplo, Lento y Destello proceden de las escenas simuladas original/0088, largas/0013 y cierre/0554 de la ronda 17. La copia reposo/0088 de la primera prueba usaba el perfil High 4:4:4 Predictive de H.264 y el simulador no pudo descodificarla. El archivo original/0088 usa H.264 High. Sus 527 cuadros dan la misma huella RGB y la misma lectura en el Mac local. Pulpejo y Patron proceden de Resources. Ninguna imagen proviene de una persona. Los ejemplos se eligieron para comprobar conductas concretas. No se debe estimar rendimiento poblacional con ellos.
 
 ## Interpretación
 
