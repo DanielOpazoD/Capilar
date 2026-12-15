@@ -21,6 +21,7 @@ struct MotorReview {
     case limited = "color_repetido"
     case uneven = "contraste_desigual"
     case growing = "ajuste_creciente"
+    case sectorAgreement = "ritmo_concordante"
     case confirmed = "cruce_confirmado"
     case level = "final_estable"
     case changing = "nivel_final_variable"
@@ -36,6 +37,7 @@ struct MotorReview {
       case .limited: return "El color se repite entre cuadros cerca del cruce. Usa el original con mayor calidad de grabación."
       case .uneven: return "El contraste cambia de forma desigual entre zonas. Revisa la posición y la luz sobre el pulpejo."
       case .growing: return "El ajuste aumenta con la duración observada. Prolonga la toma y revisa el color al final."
+      case .sectorAgreement: return "Las zonas difieren en contraste, pero conservan el ritmo al cambiar la ventana y alternar los cuadros."
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
       case .changing: return "El ajuste libre permite comprobar la curva sin fijar el nivel final."
@@ -59,7 +61,7 @@ struct MotorReview {
   var pointLimits:[PointLimit] {
     var limits=[PointLimit]()
     if spatial?.sparse == true {limits.append(.repeated)}
-    if spatial?.state == .uneven {limits.append(.spatial)}
+    if spatial?.state == .uneven && context != .sectorAgreement {limits.append(.spatial)}
     if follow.state == .unstable {limits.append(.growing)}
     if follow.opticalRange>0.15 {limits.append(.optical)}
     return limits
@@ -155,6 +157,48 @@ struct MotorReview {
                   duration:width,samples:draws.count)
   }
 
+  // Puede cambiar la amplitud entre zonas sin que cambie el ritmo. Comprobar
+  // el T90 original con otra referencia final, las seis parejas de sectores
+  // y ambas fases al retirar cuadros alternos. Las pruebas comparten imagen.
+  static func contrastCheck(_ t:[Double],_ zones:[[Double]],_ q:RecoveryQuality,
+                            worst:Double, gap:Double, follow:FollowUp) -> Bool {
+    guard q.reportPoint,q.state == .stable,q.limitations.isEmpty,!q.rescued,
+          let finger=q.identity,finger.reliable,
+          t.count>=24,zones.count==4,zones.allSatisfy({$0.count==t.count}),
+          let f=q.fitted,abs(q.restDifference ?? .infinity)<=0.05,
+          follow.state == .consistent,follow.opticalRange<=0.05 else {return false}
+    let c=q.crossing.value, margin=max(0.15,0.05*c)
+    guard c>0,t[0]<=min(0.32,0.23*c),t.last!>=3*c,
+          abs(f.value-c)<=0.5*margin,q.sensitivity<=0.5*margin,
+          worst<=0.06,gap<=margin,abs(q.offset ?? .infinity)<=0.025 else {return false}
+    let tail=t.indices.filter {t[$0]>=t.last!-Stability.longWindow}
+    guard tail.count>=8 else {return false}
+    var normalized=[[Double]]()
+    for z in zones {
+      let zero=med(tail.map {z[$0]})
+      guard abs(zero)<=0.035,abs(z[0]-1)<1e-6 else {return false}
+      normalized.append(z.map{($0-zero)/(1-zero)})
+    }
+    for i in 0..<3 {
+      for j in i+1..<4 {
+        let pair=t.indices.map {0.5*(normalized[i][$0]+normalized[j][$0])}
+        let signal=T90.decreasing(pair,from:0)
+        for (k,level) in Stability.levels.enumerated() {
+          guard let at=Stability.crossing(signal,t,level:level),
+                abs(at-q.observed[k].value)<=margin else {return false}
+        }
+      }
+    }
+    let middle=t.indices.map { i in med(normalized.map{$0[i]}) }
+    for phase in 1...2 {
+      let keep=[0]+Array(stride(from:phase,to:t.count,by:2))
+      let signal=T90.decreasing(keep.map{middle[$0]},from:0)
+      guard let at=Stability.crossing(signal,keep.map{t[$0]}),
+            abs(at-c)<=margin*0.5 else {return false}
+    }
+    return true
+  }
+
   static func evaluate(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
                        control:[Double],amplitude:Double,worst:Double,gap:Double,
                        spatial:SpatialReview?=nil) -> MotorReview? {
@@ -178,7 +222,12 @@ struct MotorReview {
     // Una única regla de decisión por toma. El tiempo programado, el nombre
     // del archivo, la apariencia del operador y las etiquetas son inaccesibles.
     if spatial?.sparse == true {return result(.limited)}
-    if spatial?.state == .uneven {return result(.uneven)}
+    if spatial?.state == .uneven {
+      if contrastCheck(t,zones,q,worst:worst,gap:gap,follow:follow) {
+        return result(.sectorAgreement,.crossing,c)
+      }
+      return result(.uneven)
+    }
     if follow.state == .unstable {return result(.growing)}
     if q.rescued {return result(.alternative)}
     if worst>0.10 || gap>max(0.15,0.15*c) {return result(.spatial)}

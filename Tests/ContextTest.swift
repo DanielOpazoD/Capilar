@@ -34,6 +34,36 @@ import Foundation
     precondition(example(9,rescued:true).context == .alternative)
     precondition(full.pointLimits.isEmpty)
     precondition(example(9,light:4).pointLimits.contains(.optical))
+    // Misma curva normalizada, amplitud desigual. Solo se puede levantar
+    // el límite espacial cuando la geometría y las perturbaciones lo apoyan.
+    let times=(0...300).map{Double($0)/30}
+    let raw=times.map{pow(10,-pow($0/2.0,1.5))}
+    let traces=Array(repeating:raw,count:4)
+    var quality=Stability.evaluate(times,traces,startFrame:1.0/30,restDifference:0.01)!
+    let uneven=SpatialReview(state:.uneven,repeated:0,longest:0,sparse:false)
+    let sparse=SpatialReview(state:.uneven,repeated:0.65,longest:0.3,sparse:true)
+    func confirm(_ z:[[Double]],_ review:SpatialReview=uneven) -> MotorReview {
+      MotorReview.evaluate(times,z,quality:quality,control:times.map{_ in 1.0},
+                           amplitude:12,worst:0.02,gap:0.03,spatial:review)!
+    }
+    precondition(quality.reportPoint && confirm(traces).limitsPoint)
+    var finger=FingerReview(neighbors:1)
+    finger.linked=true;finger.covered=true;finger.displacement=0.03;finger.neighborChange=0.5
+    quality.identity=finger
+    let supported=confirm(traces)
+    precondition(supported.context == .sectorAgreement && !supported.limitsPoint)
+    precondition(supported.value==quality.crossing.value)
+    precondition(confirm(traces,sparse).limitsPoint)
+    let delayed=times.map{pow(10,-pow($0/2.8,1.5))}
+    precondition(confirm([raw,raw,delayed,delayed]).limitsPoint)
+    quality.identity?.allChecked=false
+    precondition(confirm(traces).limitsPoint)
+    quality.identity=finger
+    quality.identity?.conflict = .active
+    precondition(confirm(traces).limitsPoint)
+    quality.identity=finger
+    quality.reportPoint=false
+    precondition(confirm(traces).limitsPoint)
     let csv=MotorReview.fields(late)
     precondition(csv.count==MotorReview.csvNames.count && csv==MotorReview.fields(example(9,0.25)))
     precondition(MotorReview.fields(nil).allSatisfy{$0.isEmpty})
