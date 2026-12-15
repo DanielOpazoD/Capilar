@@ -388,13 +388,17 @@ extension MotorReview {
       return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }
     let a=d.anchor
-    return [d.context.rawValue,d.engine.rawValue,f(d.value),f(d.followUp),f(d.needed),
-            f(d.controlRange),f(d.disagreement),f(a?.value),f(a?.lower),f(a?.upper),
-            f(a?.duration),f(a?.shape),f(a?.rms),a.map{String($0.samples)} ?? "",
-            d.spatial?.state.rawValue ?? "",f(d.spatial?.repeated),f(d.spatial?.longest),
-            d.spatial.map{$0.sparse ? "1":"0"} ?? "",d.follow.state.rawValue,
-            f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",f(d.follow.opticalRange),
-            "investigacion_sin_validacion_clinica",limits]+identity+check
+    var row: [String] = [d.context.rawValue,d.engine.rawValue,f(d.value),f(d.followUp),
+                         f(d.needed),f(d.controlRange),f(d.disagreement)]
+    row += [f(a?.value),f(a?.lower),f(a?.upper),f(a?.duration),f(a?.shape),
+            f(a?.rms),a.map{String($0.samples)} ?? ""]
+    row += [d.spatial?.state.rawValue ?? "",f(d.spatial?.repeated),f(d.spatial?.longest),
+            d.spatial.map{$0.sparse ? "1":"0"} ?? ""]
+    row += [d.follow.state.rawValue,f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",
+            f(d.follow.opticalRange),"investigacion_sin_validacion_clinica",limits]
+    row += identity
+    row += check
+    return row
   }
 }
 
