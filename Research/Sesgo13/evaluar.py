@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from Research.Cobertura.evaluar import MULTIPLE, load, require
 from Research.Cruce12.crear import VARIANTS
-from Research.Sesgo13.escenas import STRATA, plan
+from Research.Sesgo13.escenas import strata, plan
 
 EXTRA = {'refresh90', 'refreshZones', 'refreshLongest', 'refreshRuns'}
 
@@ -131,12 +131,15 @@ def analyze(labels, before, after):
                                                     for g, f in groups.items()}, casos=rows)
 
 
-def run(root, name):
+def run(root, name, version='candidato'):
+    require(version in ('candidato', 'protegido'), 'Versión')
+    partial = version == 'protegido' and name != 'cierre'
+    require(name != 'cierre' or version == 'protegido', 'El cierre se reserva a la entrega')
     paths = [root/sub/(q+ext) for q in VARIANTS for sub, ext in
-             (('build', '.csv'), ('ref', '.jsonl'), ('candidato', '.jsonl'))]
+             (('build', '.csv'), ('ref', '.jsonl'), (version, '.jsonl'))]
     hashes = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
     labels = load(paths[0])
-    require(Counter(x['estrato'] for x in labels.values()) == STRATA, 'Estratos')
+    require(Counter(x['estrato'] for x in labels.values()) == strata(name), 'Estratos')
     for task in plan(name):
         lab = labels['%04d' % task[1]]
         require((lab['estrato'], int(lab['seed']), lab['registro'], lab['scene'],
@@ -147,7 +150,20 @@ def run(root, name):
     for i, q in enumerate(VARIANTS):
         label, original, candidate = paths[3*i:3*i+3]
         require(load(label) == labels, 'Referencias distintas')
-        reports[q] = analyze(labels, load(original), load(candidate))
+        before, after = load(original), load(candidate)
+        if partial:
+            expected = {k for k, entry in before.items() if entry.get('point')}
+            require(after.keys() == expected, 'Faltan cifras recalculadas ' + q)
+            # Las bandas y rechazos no son alcanzables por la única línea
+            # modificada. Se heredan de la comprobación completa anterior.
+            prior = root/'candidato'/(q+'.jsonl')
+            hashes[str(prior.relative_to(root))] = hashlib.sha256(prior.read_bytes()).hexdigest()
+            full = load(prior)
+            require(full.keys() == before.keys(), 'Falta la comparación original')
+            for k in before:
+                verify(before[k], full[k])
+            after = {**before, **after}
+        reports[q] = analyze(labels, before, after)
     original = reports['original']['todas']
     checks = dict(mismos_resultados_base=True,
                   cero_errores_nuevos=all(v['todas']['salen'] == 0 for v in reports.values()),
@@ -161,7 +177,10 @@ def run(root, name):
                   cumple=all(checks.values()))
     dest = root/'resultados'
     dest.mkdir(exist_ok=True)
-    (dest/(name+'.json')).write_text(json.dumps(result, sort_keys=True, indent=2,
+    if version == 'protegido':
+        result['reejecucion'] = 'todas_las_cifras' if partial else 'todos_los_archivos'
+    output = name + ('-protegido' if partial else '')
+    (dest/(output+'.json')).write_text(json.dumps(result, sort_keys=True, indent=2,
                                                ensure_ascii=False, allow_nan=False)+'\n')
     for q, v in reports.items():
         r = v['todas']
@@ -173,4 +192,4 @@ def run(root, name):
 
 
 if __name__ == '__main__':
-    run(Path(sys.argv[1]).resolve(), sys.argv[2])
+    run(Path(sys.argv[1]).resolve(), sys.argv[2], *sys.argv[3:])
