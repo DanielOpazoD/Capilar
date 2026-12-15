@@ -110,6 +110,10 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
  if k=='dos_manchas':gain*=np.clip(a1*a2+(1-a1)*(1-a2),0,1)
  if k=='luz_puntual':gain=patch[:,:,None]*np.array([22,26,25],dtype='f')*(.6+.4*a1)
 
+ # El laboratorio de duración puede especificar oclusión y distribución
+ # del contraste. Los demás protocolos conservan sus sorteos y escenas.
+ if hasattr(stress,'prepare'):
+  lag,gain=stress.prepare(lag,gain,x,y,k in pos)
  shape=u(.85,1.7)
  fn=Path('build')/out/f'{num:04d}.mp4';fn.parent.mkdir(exist_ok=True,parents=True)
  with subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(hz),'-i','-','-c:v','libx264','-threads','1','-crf',str(int(u(17,29))),'-preset','veryfast','-pix_fmt','yuv420p','-y',str(fn)],stdin=subprocess.PIPE) as p:
