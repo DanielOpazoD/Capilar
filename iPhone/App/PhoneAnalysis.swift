@@ -155,6 +155,10 @@ struct PhoneReading {
     let clip = try Reader.read(url, preparingPulp: true, progress: progress)
     try Task.checkCancellation()
     progress(0.96)
+    return try evaluate(clip, url: url, hdr: hdr)
+  }
+
+  static func evaluate(_ clip: Clip, url: URL, hdr: Bool) throws -> PhoneReading {
     let result = try Decision.run(clip, url: url, engine: Decision.engine(), level: .pulp)
     try Task.checkCancellation()
     guard result.pulp != nil, let q = result.quality, q.observed.count == 4,

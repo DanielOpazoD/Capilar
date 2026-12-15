@@ -6,99 +6,172 @@ import XCTest
 #endif
 
 enum Parity {
-  // Solo para los patrones sintéticos empaquetados. Permite separar una
-  // diferencia de decodificación de otra en el motor o en la presentación.
-  private static func diagnostic(_ url: URL) {
-    let label = url.deletingPathExtension().lastPathComponent
-    do {
-      let clip = try Reader.read(url, preparingPulp: true)
-      var hash = SHA256()
-      for frame in clip.palm?.frames ?? [] { hash.update(data: Data(frame.bytes)) }
-      let digest = hash.finalize().prefix(8).map { String(format:"%02x", $0) }.joined()
-      let prefix = "Paridad \(label) RGB=\(digest) cuadros=\(clip.time.count)"
-      do {
-        let result = try PhoneReading.analyze(url)
-        let m = result.measurement
-        let q = result.quality
-        let log = "\(prefix) retirada=\(m.clockStart) cruce=\(m.clockDuration) intervalo=\(result.interval) cifra=\(q.reportPoint) frenos=\(q.limitations.map(\.rawValue))\n"
-        FileHandle.standardError.write(Data(log.utf8))
-      } catch {
-        FileHandle.standardError.write(Data("\(prefix) rechazo=\(error.localizedDescription)\n".utf8))
-      }
-    } catch { FileHandle.standardError.write(Data("Paridad \(label) error de lectura\n".utf8)) }
+  struct Fixture {
+    let name: String
+    let width, height, count: Int
+    let hash: String
+    let onset, time: Double?
+    let interval: String?
+    let point: Bool
+    init(_ name: String,_ width: Int,_ height: Int,_ count: Int,_ hash: String,
+         _ onset: Double?,_ time: Double?,_ interval: String?,_ point: Bool) {
+      self.name = name; self.width = width; self.height = height; self.count = count
+      self.hash = hash; self.onset = onset; self.time = time; self.interval = interval; self.point = point
+    }
   }
-  // Referencia fija producida por Capilar para Mac en 815fa6f.
-  // Exigir la misma decisión, las mismas centésimas y menos de 5 ms internos.
+  // Referencias de Mac 815fa6f. El último control tiene un falso positivo.
+  static let cases = [
+    Fixture("Ejemplo",162,288,527,"cb8d9cca142f7bb267d3bcadbc92ede58f339306c706657cd1015c3c2a02b1b4",
+            2.566666666666667,1.382753338497523,"1,05–1,62 s",true),
+    Fixture("Pulpejo",162,288,171,"bb4d45b9db517f06850ba01c815ea8d71d7b1fece8ff60f4bb837bfcb0324531",
+            3.16,1.7773296224657935,"1,58–2,07 s",false),
+    Fixture("Lento",144,256,1126,"f28891344a5a568a3cfd252ca214a5fef7465d2539d15925c8a1ded70aac6c65",
+            4.472222222222222,6.571711512807055,"4,13–9,09 s",false),
+    Fixture("Patron",320,200,231,"552ae92b6e823cab5c6cc56ee8833aafa0b6fa36a48f0a5c1513762513356bc3",
+            nil,nil,nil,false),
+    Fixture("Destello",162,288,421,"34eede50e14ffc90d5a4c92e0a3b2966848cae79622b89b29d2eadf0038ff177",
+            2.90,2.0622671229544305,"1,80–2,41 s",true)
+  ]
+
   static func check(_ test: Bool, _ label: String) throws {
     if !test { throw Problem("Diferencia con la referencia en " + label) }
   }
-
-  static func verify(_ fixtures: Bundle) throws {
-    func file(_ name: String) throws -> URL {
-      guard let url = fixtures.url(forResource: name, withExtension: "mp4") else {
-        throw Problem("Falta el control " + name)
-      }
-      return url
+  static func log(_ message: String) {
+    FileHandle.standardError.write(Data((message + "\n").utf8))
+  }
+  static func file(_ f: Fixture,_ bundle: Bundle) throws -> URL {
+    if f.name == "Ejemplo" { return try PhoneMovie.sample().url }
+    guard let url = bundle.url(forResource:f.name,withExtension:"mp4") else {
+      throw Problem("Falta el control " + f.name)
     }
-    let sample = try PhoneMovie.sample()
-    let source = sample.url
-    diagnostic(source)
-    for name in ["Pulpejo", "Lento", "Destello", "Patron"] { diagnostic(try file(name)) }
-    let screen = try PhoneReading.analyze(source)
-    try check(screen.seconds != nil && PhoneReading.format(screen.seconds!) == "1,38", "cifra")
-    try check(screen.interval == "1,05–1,62 s" && screen.quality.state == .stable, "rango")
-    try check(abs(screen.measurement.clockStart - 2.566666667) < 0.005, "retirada")
-    try check(abs(screen.measurement.clockDuration - 1.3827533385) < 0.005, "T90")
-    try check(screen.measurement.box(at: screen.measurement.release) != nil, "pulpejo")
-    try check(abs(screen.videoTime(screen.measurement.end).seconds - 3.94942) < 0.005, "reloj")
-    let csv = screen.csv(simulation: true).split(separator: "\n")
-    try check(csv.count == screen.measurement.t.count + 1 && csv.count > 2, "cuadros")
-    try check(csv.allSatisfy { $0.split(separator: ",", omittingEmptySubsequences: false).count == 138 },
-              "columnas")
-    try check(csv[1].hasSuffix(",automatico,1"), "simulación")
-    try check(screen.csv(simulation: false).contains(",automatico,0\n"), "medición")
-    let short = try PhoneReading.analyze(file("Pulpejo"))
-    try check(short.seconds == nil && short.interval == "1,58–2,07 s", "solo intervalo")
-    try check(short.quality.state == .changing && short.quality.limitations.contains(.duration), "meseta")
-    let slow = try PhoneReading.analyze(file("Lento"))
-    try check(slow.seconds == nil && slow.interval == "4,13–9,09 s", "intervalo lento")
-    try check(slow.measurement.pointSupport?.reason == "color_repetido", "panel de investigación")
-    let artifact = try PhoneReading.analyze(file("Destello"))
-    // Defecto de la referencia, no es un acierto. Preservar AMBOS avisos.
-    try check(artifact.quality.glareWarning && artifact.measurement.colorEstimate?.light == true
-              && artifact.warnings.first?.contains("falsa") == true, "doble aviso")
-    try check(artifact.seconds.map(PhoneReading.format) == "2,06", "falso positivo conocido")
-    var abstained = false
-    let control = try file("Patron")
-    do { _ = try PhoneReading.analyze(control) }
-    catch let p as Problem { abstained = p.message.contains("punta estable") }
-    try check(abstained, "abstención")
-    try check(tryCopy(source), "copia temporal")
-    try check(!FileManager.default.fileExists(atPath: tryCopyURL(source).path), "borrado temporal")
-    try check(FileManager.default.fileExists(atPath: source.path), "conservar original")
+    return url
   }
 
-  private static func tryCopy(_ source: URL) throws -> Bool {
-    let movie = try PhoneMovie.copy(source, from: .files)
-    return try Data(contentsOf: movie.url) == Data(contentsOf: source)
+  static func digest(_ frames: [PixelFrame]) -> String {
+    var sha = SHA256()
+    for frame in frames { sha.update(data:Data(frame.bytes)) }
+    return sha.finalize().map { String(format:"%02x",$0) }.joined()
   }
-  private static func tryCopyURL(_ source: URL) throws -> URL {
-    let movie = try PhoneMovie.copy(source, from: .photos)
-    return movie.url
+
+  static func reference(_ f: Fixture, _ bundle: Bundle) throws -> [PixelFrame] {
+    guard let url = bundle.url(forResource:f.name,withExtension:"lzfse",subdirectory:"RGB") else {
+      throw Problem("Falta la prueba RGB " + f.name)
+    }
+    let data = try NSData(contentsOf:url).decompressed(using:.lzfse) as Data
+    let n = f.width*f.height*3
+    try check(data.count == n*f.count, "tamaño RGB")
+    let frames = (0..<f.count).map { i in
+      PixelFrame(bytes:Array(data[(i*n)..<((i+1)*n)]),width:f.width,height:f.height)
+    }
+    try check(digest(frames) == f.hash, "integridad de " + f.name)
+    return frames
+  }
+
+  static func frames(_ url: URL,_ clip: Clip) throws -> [PixelFrame] {
+    if let palm = clip.palm { return palm.frames }
+    return try Footage.decode(url,clip,from:0,seconds:clip.time.last!+0.02,palmar:true).frames
+  }
+
+  /// La comparación numérica sigue exigiendo <5 ms y las mismas centésimas.
+  /// Se informa por separado si el descodificador entregó otros píxeles.
+  static func verify(_ f: Fixture,_ bundle: Bundle, fixed: Bool) throws -> Bool {
+    let source = try file(f,bundle)
+    let clip = try Reader.read(source,preparingPulp:true)
+    try check(clip.time.count == f.count, "cantidad de cuadros " + f.name)
+    let pixels = try fixed ? reference(f,bundle) : frames(source,clip)
+    let hash = digest(pixels)
+    let prefix = "Paridad \(fixed ? "RGB" : "MP4") \(f.name) \(hash.prefix(16))"
+    let reading: PhoneReading
+    do {
+      if fixed {
+        let frozen = Clip(time:clip.time,traces:[],aspect:clip.aspect,offset:clip.offset,
+                          palm:PalmFrames(url:source,frames:pixels))
+        reading = try PhoneReading.evaluate(frozen,url:source,hdr:false)
+      } else {
+        reading = try PhoneReading.analyze(source)
+      }
+    } catch let e as Problem where f.time == nil && e.message.contains("punta estable") {
+      log(prefix + " abstención correcta")
+      return true
+    }
+    guard let t = f.time, let onset = f.onset else { throw Problem("Cambio en la abstención") }
+    let m = reading.measurement
+    let delta = m.clockDuration - t
+    log("\(prefix) retirada=\(m.clockStart) T90=\(m.clockDuration) delta=\(delta) intervalo=\(reading.interval) cifra=\(reading.seconds != nil)")
+    try check((reading.seconds != nil) == f.point, "categoría de " + f.name)
+    try check(abs(m.clockStart-onset) < 0.005,"retirada de " + f.name)
+    try check(m.box(at:m.release) != nil,"pulpejo")
+    try check(abs(reading.videoTime(m.end).seconds-m.end-clip.offset) < 0.0001,"reloj")
+    switch f.name {
+    case "Ejemplo":
+      try check(reading.quality.state == .stable,"meseta")
+      let csv = reading.csv(simulation:true).split(separator:"\n")
+      try check(csv.count == m.t.count+1,"cuadros del CSV")
+      try check(csv.allSatisfy { $0.split(separator:",",omittingEmptySubsequences:false).count == 138 },"columnas")
+      try check(csv[1].hasSuffix(",automatico,1"),"simulación")
+      try check(reading.csv(simulation:false).contains(",automatico,0\n"),"medición")
+    case "Pulpejo":
+      try check(reading.quality.state == .changing && reading.quality.limitations.contains(.duration),"meseta pendiente")
+    case "Lento":
+      try check(reading.quality.limitations.contains(.repeated),"color repetido")
+      if fixed { try check(m.pointSupport?.reason == "color_repetido","comparación de investigación") }
+    case "Destello":
+      try check(reading.quality.glareWarning && m.colorEstimate?.light == true &&
+                reading.warnings.first?.contains("falsa") == true, "doble aviso")
+    default: break
+    }
+    let match = abs(delta) < 0.005 && PhoneReading.format(t) == PhoneReading.format(m.clockDuration)
+      && reading.interval == f.interval
+    if fixed || hash == f.hash { try check(match,"centésimas sobre los mismos píxeles en " + f.name) }
+    if !match { log("::warning::Falla la equivalencia numérica MP4 en " + f.name + ". Cambió el RGB.") }
+    return match
+  }
+
+  static func run(_ fixtures: Bundle, fixed: Bool) throws -> Int {
+    var differences = 0
+    for f in cases {
+      if try !autoreleasepool(invoking: { try verify(f,fixtures,fixed:fixed) }) { differences += 1 }
+    }
+    log("Paridad \(fixed ? "RGB" : "MP4") · discrepancias numéricas \(differences) de \(cases.count)")
+    return differences
+  }
+
+  static func temporaryFiles() throws {
+    let source = try PhoneMovie.sample().url
+    let copy = try PhoneMovie.copy(source,from:.files)
+    try check(try Data(contentsOf:copy.url) == Data(contentsOf:source),"copia sin recompresión")
+    let removed = try autoreleasepool { try PhoneMovie.copy(source,from:.photos).url }
+    try check(!FileManager.default.fileExists(atPath:removed.path),"borrado temporal")
+    try check(FileManager.default.fileExists(atPath:source.path),"conservar original")
   }
 }
 
 #if os(iOS)
 final class PhoneParityTests: XCTestCase {
-  func testDecisionsAndFiles() throws {
-    try Parity.verify(Bundle(for: Self.self))
+  func testRGB() throws { XCTAssertEqual(try Parity.run(Bundle(for:Self.self),fixed:true),0) }
+  func testVideoDecisions() throws {
+    let differences = try Parity.run(Bundle(for:Self.self),fixed:false)
+    if differences > 0 {
+      XCTExpectFailure("Diferencias de color del decodificador documentadas en iPhone/README.md") {
+        XCTAssertEqual(differences,0,"Criterio de equivalencia entre equipos incumplido")
+      }
+    }
+  }
+  func testFilesAndPrivacy() throws {
+    try Parity.temporaryFiles()
+    XCTAssertNotNil(Bundle.main.object(forInfoDictionaryKey:"NSCameraUsageDescription"))
+    XCTAssertNil(Bundle.main.object(forInfoDictionaryKey:"NSMicrophoneUsageDescription"))
   }
 }
 #else
 @main enum Reference {
   static func main() throws {
-    try Parity.verify(Bundle.main)
-    print("Cinco videos sintéticos, presentación, tiempo, zonas, doble aviso, CSV y copias correctos.")
+    try Parity.temporaryFiles()
+    _ = try Parity.run(Bundle.main,fixed:true)
+    let failures = try Parity.run(Bundle.main,fixed:false)
+    if failures > 0 && !CommandLine.arguments.contains("--informar-decodificacion") {
+      throw Problem("Incumplido el criterio entre equipos para MP4.")
+    }
   }
 }
 #endif

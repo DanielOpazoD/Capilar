@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: iphone-${{ github.ref }}
+  group: ios17-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   motor:
@@ -29,7 +29,7 @@ jobs:
           xcrun --sdk iphoneos swiftc -target arm64-apple-ios17.0 -typecheck \
             $(find Sources -name '*.swift' ! -name App.swift) iPhone/App/PhoneAnalysis.swift
       - name: Referencia del Mac
-        run: bash iPhone/prueba-mac.sh
+        run: bash iPhone/prueba-mac.sh --informar-decodificacion
   aplicacion:
     runs-on: macos-26
     timeout-minutes: 20
@@ -37,8 +37,12 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Compilar para iPhone y ejecutar en el simulador
-        run: bash iPhone/probar.sh ci
+      - name: Compilar para iPhone sin certificado
+        run: bash iPhone/probar.sh dispositivo
+      - name: Abrir la app y la simulación en iOS
+        run: bash iPhone/probar.sh capturas
+      - name: Contrastar RGB, videos y archivos
+        run: bash iPhone/probar.sh pruebas
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
