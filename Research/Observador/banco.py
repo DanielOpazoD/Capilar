@@ -29,58 +29,74 @@ def write(path, obj):
     path.write_text(json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False))
 
 
+class Escena(Experiment):
+    def prepare(self, lag, gain, x, y, positive):
+        lag, gain = super().prepare(lag, gain, x, y, positive)
+        # La misma regla de contraste para todas las duraciones y los destellos.
+        peak = float(gain[:, :, 1].max())
+        if 0 < peak < 25:
+            gain *= 25 / peak
+        return lag, gain
+
+
 def design(rng):
-    tasks, groups = {}, []
-
-    def add(site, look, t90):
-        ident = '%024x' % rng.getrandbits(96)
-        assert ident not in tasks
-        tasks[ident] = dict(index=len(tasks), seed=rng.getrandbits(53), site=site, look=look,
-                            t90=t90, rest=rng.uniform(1.25, 2.05), post=rng.uniform(12, 16),
-                            family=rng.choice(['simple', 'simple', 'mixta', 'potencia']),
-                            light=rng.choice(['fija'] * 5 + ['balance', 'exposicion']),
-                            patchy=rng.random() < .3)
-        return ident
-
+    tasks = {}
+    ranges = [(0.7, 1.5), (1.5, 2.5), (2.5, 3), (3, 3.5), (3.5, 4.2),
+              (4.2, 5), (5.15, 7.95), (8.1, 9.3), (9.3, 10.5)]
     controls = list(CONTROLS)*2
     rng.shuffle(controls)
-    for _ in range(5):
-        sites = list(SITES)*2
+    for _ in range(10):
+        sites, looks = list(SITES), list(LOOKS)
         rng.shuffle(sites)
-        durations = [rng.uniform(a, b) for a, b in
-                     [(0.65, 1.5), (1.5, 2.5), (2.5, 3), (3, 3.5), (3.5, 4.5), (4.5, 6)]*3]
-        rng.shuffle(durations)
-        definitions = list(zip(sites, durations)) + [(controls.pop(), None) for _ in range(2)]
-        rng.shuffle(definitions)
-        for half in [definitions[:10], definitions[10:]]:
-            looks = list(LOOKS)
-            rng.shuffle(looks)
-            groups.append([add(s, look, t) for (s, t), look in zip(half, looks)])
-    practices = [[add(s, look, rng.uniform(1, 4)) for s, look in
-                  [('basal', 'sin_guante'), ('tres_dedos', 'azul')]] for _ in range(2)]
+        rng.shuffle(looks)
+        cases = [(sites.pop(), rng.uniform(*interval)) for interval in ranges]
+        cases.append((controls.pop(), None))
+        for site, t90 in cases:
+            ident = '%024x' % rng.getrandbits(96)
+            assert ident not in tasks
+            tasks[ident] = dict(index=len(tasks), seed=rng.getrandbits(53), site=site, look=looks.pop(),
+                                t90=t90, rest=rng.uniform(1.25, 2.05), post=rng.uniform(19, 23),
+                                family=rng.choice(['simple'] * 3 + ['potencia']),
+                                light=rng.choice(['fija'] * 5 + ['balance', 'exposicion']),
+                                patchy=rng.random() < .3)
+
+    def seconds(k):
+        return tasks[k]['t90'] or 0
+
+    def shuffled(collection):
+        values = list(collection)
+        rng.shuffle(values)
+        return values
+
+    # Casos de ambos extremos en cada bloque. El orden no se muestra al lector.
+    long = shuffled(k for k in tasks if seconds(k) >= 8)
+    groups = [[long.pop()] for _ in range(11)]
+    slow = shuffled(long + [k for k in tasks if 5 <= seconds(k) < 8])
+    short = shuffled(k for k in tasks if 0 < seconds(k) < 5)
+    for group in groups:
+        group.extend([slow.pop(), short.pop()])
+    for i in shuffled(range(11))[:len(slow)]:
+        groups[i].append(slow.pop())
+    rest = shuffled(short + [k for k in tasks if not seconds(k)])
     blocks = []
-    # Intercambiar en la segunda sesión los métodos conservando gran distancia entre pases.
-    orders = [list(range(10)), [2, 3, 0, 1, 6, 7, 4, 5, 8, 9]]
-    repeated = set()
-    for session, order in enumerate(orders):
-        for i, gi in enumerate(order):
-            method = ['mental', 'reloj'][(gi+session) % 2]
-            clips = groups[gi].copy()
-            if i >= 6:
-                pool = [v for v in groups[order[i-6]] if v not in repeated and tasks[v]['t90']]
-                extra = rng.sample(pool, 3 if i < 8 else 2)
-                repeated.update(extra)
-                clips.extend(extra)
-            rng.shuffle(clips)
-            if session == 0 and i < 2:
-                blocks.append(dict(method=method, session=1, block=0, clips=practices[i]))
-            blocks.append(dict(method=method, session=session+1, block=i+1, clips=clips))
+    for i, group in enumerate(groups):
+        if 5 <= i < 10:
+            prior = groups[i-5]
+            group.append(rng.choice([k for k in prior if seconds(k) >= 5]))
+            group.append(rng.choice([k for k in prior if 0 < seconds(k) < 5]))
+        while len(group) < 10:
+            group.append(rest.pop())
+        rng.shuffle(group)
+        blocks.append(dict(block=i+1, clips=group))
+    assert not rest and not slow
     return tasks, blocks
 
 
 def render(arg):
     folder, ident, v = arg
-    effect = Experiment(v['seed'], v['family'], v['light'], False, v['patchy'])
+    effect = Escena(v['seed'], v['family'], v['light'], False, v['patchy'])
+    effect.shape = max(1.2, effect.shape)
+    assert abs(effect.recovery(1) - 0.1) < 1e-8
     effect.encoding = lambda hz, _: ['-crf', '12', '-g', str(max(1, hz//2))]
     r = manos.render((str(folder), v['index'], v['site'], v['seed'], v['look'], False),
                      duration=v['t90'], tail=0, stress=effect, recording=v['post'], rest_time=v['rest'])
@@ -90,7 +106,8 @@ def render(arg):
     ref = r['t90']-(first-r['release']) if r['expected'] else None
     if ref is not None:
         assert abs(ref-(r['t90']-(1-effect.phase)/r['fps'])) < 1e-10
-    return ident, dict(truth=ref, hz=r['fps'], glove=v['look']!='sin_guante',
+    geometry = {k: r[k] for k in ('x', 'y', 'r', 'speed', 'speedY', 'release')}
+    return ident, geometry, dict(truth=ref, hz=r['fps'], glove=v['look']!='sin_guante',
                        scene=r['scene'], onset=first), digest(dest)
 
 
@@ -115,11 +132,12 @@ def main(d):
     pilot = secrets.token_hex(8)
     write(d/'plan.json', dict(pilot=pilot, seed=seed, tasks=tasks, blocks=blocks, rev=REV,
           protocol=digest(Path(__file__).with_name('Protocolo.md')), binary=digest(exe)))
-    labels, hashes = {}, {}
+    labels, hashes, geometry = {}, {}, {}
     with ProcessPoolExecutor(jobs) as pool:
-        for ident, label, sha in pool.map(render, [(clips, k, v) for k, v in tasks.items()]):
-            labels[ident], hashes[ident] = label, sha
-    assert len(hashes) == len(set(hashes.values())) == 104
+        for ident, box, label, sha in pool.map(render, [(clips, k, v) for k, v in tasks.items()]):
+            geometry[ident], labels[ident], hashes[ident] = box, label, sha
+    assert len(hashes) == len(set(hashes.values())) == 100
+    write(d/'geometria.json', geometry)
     print('Vídeos renderizados y huellas verificadas.', flush=True)
     paths = sorted(clips.glob('*.mp4'))
     with ThreadPoolExecutor(min(jobs, 4)) as pool:
@@ -134,7 +152,7 @@ def main(d):
             assert r['reason']
     write(d/'bench.json', raw)
     write(d/'respuestas.json', labels)
-    write(d/'pack'/'programa.json', dict(pilot=pilot, blocks=blocks, hashes=hashes,
+    write(d/'pack'/'programa.json', dict(version=2, pilot=pilot, blocks=blocks, hashes=hashes,
           commit=REV, plan=digest(d/'plan.json'), answers=digest(d/'respuestas.json')))
     print('Predicciones cerradas antes de la primera respuesta.', flush=True)
 
