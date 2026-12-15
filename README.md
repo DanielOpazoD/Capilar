@@ -1,23 +1,31 @@
-# Capilar 2.1.7 · Pulpejo
+# Capilar 2.1.8 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
+## Alcance de esta versión
+
+En la prueba independiente con 800 maniobras simuladas de 0,3 a 8 s se obtuvieron 153 lecturas y solo 9 cumplieron la regla interna para cifra puntual. **Siete de esas nueve superaron el margen de error del laboratorio**. En 41 de 153 lecturas, el intervalo tampoco contuvo el tiempo simulado. La presencia de una meseta o el acuerdo entre métodos no garantizan una duración precisa. Los resultados de esta rama se conservan para investigación.
+
+El panel muestra primero el estado del color y las limitaciones de la toma. **Ver T90 y motores** abre la comparación experimental. El valor principal sigue siendo el cruce observado al 90 % desde el primer movimiento de retirada. Las posiciones del reproductor corresponden al vídeo y no son duraciones de relleno.
+
+Consulta el [informe de seguimiento y codificación](Research/Seguimiento/README.md) y el [plan de pruebas](Research/Seguimiento/Plan.md). Todos los indicadores de rendimiento corresponden a simulaciones.
+
 ## Motores según el vídeo
 
-En **Pulpejo**, pulsa **Motores** para revisar el cruce observado, el ajuste con asíntota libre y el ajuste con meseta fija. Capilar selecciona un método de contraste o explica por qué se abstuvo. El T90 principal, el reloj desde la retirada y los vetos anatómicos se conservan. Una selección experimental no autoriza por sí sola una cifra puntual.
+En **Pulpejo**, pulsa **Ver T90 y motores** para revisar el cruce observado, el ajuste con asíntota libre y el ajuste con meseta fija. Capilar selecciona un método de contraste o explica por qué se abstuvo. El T90 principal, el reloj desde la retirada y los vetos anatómicos se conservan. Una selección experimental no autoriza por sí sola una cifra puntual.
 
 El [estudio de 2.1.7](Research/Motores/README.md) compara los métodos en 2.080 vídeos simulados nuevos y revisa 3.280 simulaciones anteriores. La ventaja depende del tipo de curva y la duración del vídeo. La selección no ha demostrado superioridad general.
 
 ## Investigación del T90
 
-La [evaluación del reloj y de la señal](Research/T90/README.md) incluye tiempos conocidos de 0,4 a 8 s, pruebas de truncamiento y dos rutas de lectura del vídeo. La aplicación conserva el cruce observado al 90 % como referencia principal. En **Motores** se puede consultar por separado el ajuste experimental de la curva y su intervalo. La [comparación de métodos y los límites de la versión 2.1.6](Research/Estabilidad/README.md) incluye las pruebas de meseta, temporización e incertidumbre. Consulta también el [protocolo de evaluación propuesto](Research/T90/Protocolo.md).
+La [evaluación del reloj y de la señal](Research/T90/README.md) incluye tiempos conocidos de 0,4 a 8 s, pruebas de truncamiento y dos rutas de lectura del vídeo. La aplicación conserva el cruce observado al 90 % como referencia principal. En **Ver T90 y motores** se puede consultar por separado el ajuste experimental de la curva y su intervalo. La [comparación de métodos y los límites de la versión 2.1.6](Research/Estabilidad/README.md) incluye las pruebas de meseta, temporización e incertidumbre. Consulta también el [protocolo de evaluación propuesto](Research/T90/Protocolo.md).
 
 ## Medir un video
 
 1. Abre Capilar y conserva el modo **Pulpejo**. Puedes probar un ejemplo artificial con **Simular el pulpejo** o elegir un MOV o MP4.
 2. Orienta la cara palmar de la punta del dedo hacia la cámara y muestra el primer pliegue. Si hay varios dedos, deja espacio entre ellos. Busca un fondo liso que contraste con la piel y una luz estable sin reflejos. Se admite orientación horizontal o vertical.
 3. Graba **1–2 s de reposo** con el pulpejo descubierto y aplica la presión de tu protocolo. El operador puede cubrir el pulpejo con su dedo descubierto o enguantado. La piel del pulpejo examinado debe quedar expuesta tras la retirada. El programa necesita varios fotogramas iniciales cubiertos y un tramo final estable. No exige que se vea cuándo comenzó la presión ni un tiempo concreto de compresión.
-4. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Si es posible, fija la exposición y el balance de blancos. Tras soltar, graba **al menos 10 s** sin mover el dedo ni la cámara. Si a los 5 s el color aún no ha vuelto, graba **al menos 15 s en total tras soltar**. Una toma que termina mientras aún cambia puede dar un tiempo artificialmente corto. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
+4. Conserva el archivo original con la mayor calidad de captura disponible. Evita recomprimirlo. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Si es posible, fija la exposición y el balance de blancos. Tras soltar, graba **al menos 10 s** sin mover el dedo ni la cámara. Si a los 5 s el color aún no ha vuelto, graba **al menos 15 s en total tras soltar**. Una toma que termina mientras aún cambia puede dar un tiempo artificialmente corto. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
 5. Revisa las marcas del resultado. Los botones se refieren a la posición en el vídeo. La curva y la duración se cuentan desde la retirada. El primer botón muestra el inicio detectado de la retirada, el segundo el despeje, el tercero el máximo de palidez visible y el cuarto el retorno al 90 %. En el video, el círculo verde debe seguir la cara de la huella y el azul una zona cercana de la misma falange. Descarta la estimación si el círculo cambia de dedo o incluye el guante.
 6. En **Lectura ciega** se marcan los tiempos antes de conocer la estimación automática. El retorno visual y el óptico pueden diferir. Una grabación del ejemplo exportado y reabierto como archivo puede no quedar marcada como simulada.
 
@@ -60,7 +68,7 @@ No hay clasificación del guante por color. La retirada se identifica con el mov
 
 ### CSV
 
-El CSV del pulpejo conserva los primeros 67 campos y añade 14 de [análisis por contexto](Research/Motores/README.md#exportación). Consulta siempre el estado de la meseta y la columna `t90_presentacion` antes de interpretar el cruce. `solo_intervalo` identifica lecturas que no deben usarse como un tiempo puntual. Los campos de 2.1.6 incluyen T50, T63 y T80 en segundos desde el mismo inicio, sus intervalos, los del T90, la comparación con el ajuste y los controles de calidad. El [diccionario de la exportación](Research/Estabilidad/README.md#exportación) recoge las unidades.
+El CSV del pulpejo conserva las 81 columnas de 2.1.7 y añade 9 de [seguimiento](Research/Seguimiento/README.md#exportación). Las columnas 68 a 81 se describen en [análisis por contexto](Research/Motores/README.md#exportación). Consulta siempre el estado de la meseta y la columna `t90_presentacion` antes de interpretar el cruce. `solo_intervalo` identifica lecturas que no deben usarse como un tiempo puntual. Los campos de 2.1.6 incluyen T50, T63 y T80 en segundos desde el mismo inicio, sus intervalos, los del T90, la comparación con el ajuste y los controles de calidad. El [diccionario de la exportación](Research/Estabilidad/README.md#exportación) recoge las unidades.
 
 El comienzo y la duración principal son retirada_s y desde_retirada_s. La columna t90_visible_s cuenta solo desde el pico. El método cociente_local indica la segunda comprobación con verde y logaritmo verde/rojo. El campo log_GR_x100 conserva la señal central filtrada y recuperacion_pct es ahora el resultado conjunto. Las cuatro columnas q1_pct a q4_pct muestran las recuperaciones locales. En la imagen interna con la punta arriba, Q1 y Q2 quedan hacia el extremo libre, de izquierda a derecha. Q3 y Q4 quedan hacia la base. Las coordenadas de ambos círculos se devuelven a la orientación mostrada. desacuerdo_max_rms recoge la mayor raíz del error cuadrático medio frente a las otras zonas, expresada como fracción de la amplitud. metodo_color identifica la proyección utilizada y ganancia_referencia es el divisor aplicado al RGB. Un valor de 1 no modifica la señal. El rojo próximo al límite, la ausencia de reposo y la corrección de luz quedan marcados en avisos. Los campos de las zonas están vacíos antes del pico.
 
