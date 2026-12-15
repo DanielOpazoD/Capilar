@@ -2,6 +2,10 @@
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
+## Simulador del pulpejo
+
+El [laboratorio de la ronda 15](Research/Factores15/README.md) permite variar la luz, la compresión, los cuadros duplicados, el operador y los dedos vecinos. Incluye un visor local con dos tomas sincronizadas y conteo mental opcional. En la nueva serie general, la app interpretó 336 de 960 recuperaciones y dio 23 cifras, 21 en margen. En la serie específica de 5 a 10 s, la regla experimental para el color repetido habría añadido doce cifras y dos errores. Se mantiene fuera de la aplicación. Las dos series tienen diseños diferentes.
+
 ## Alcance de esta versión
 
 La compilación 34 mantiene el **T90 observado desde el inicio de la retirada**. «Ver T90 y motores» compara la predicción de fragmentos omitidos con curvas exponenciales, de potencia y de dos componentes cuando la discrepancia con el ajuste es el único impedimento y se cumplen los controles. Si hay indicios de retraso por luz, permite revisar el cruce del verde y el principal. La ausencia de aviso no garantiza exactitud.
