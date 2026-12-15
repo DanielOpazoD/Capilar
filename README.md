@@ -4,7 +4,7 @@ Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona l
 
 ## Prototipo para iPhone
 
-El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versión 2.1.16. Permite grabar o abrir videos desde Fotos y Archivos y revisar la trayectoria, el T90 y la incertidumbre. Consulta la [guía de instalación y uso](iPhone/README.md) y las [diferencias de decodificación entre equipos](iPhone/Tests/RGB.md). Se requiere una prueba en el teléfono físico.
+El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versión 2.1.16. Permite grabar o abrir videos desde Fotos y Archivos y revisar la trayectoria, el T90 y la incertidumbre. Consulta la [guía de instalación y uso](iPhone/README.md) y las [diferencias de decodificación entre equipos](iPhone/Tests/RGB.md). Se requiere una prueba en el teléfono físico. El [comparador sin conexión](Research/CompararIOS/README.md) revisa los dos CSV de una misma toma.
 
 ## Alcance de esta versión
 
