@@ -20,3 +20,5 @@ Se generaron seis variantes del ejemplo sintético de 527 cuadros de la app. Se 
 La retirada coincidió en 2,567 s del video. La escena original daba 1,383 s en este Mac. Todas las versiones permitieron una cifra con aviso local. El cambio de orientación por metadatos conservó el cruce de la pista horizontal. La recodificación y el cambio de escala sí afectaron a los tiempos. Es una sola escena con copias dependientes. Las tres entradas negativas de formato fueron un archivo ilegible, uno de un segundo y uno de 41 segundos. Las tres quedaron sin lectura. Esto no mide la sensibilidad ni la tasa de falsos positivos en maniobras reales.
 
 Consulta también los [controles de decodificación](../../iPhone/Tests/RGB.md) y la [guía de iPhone](../../iPhone/README.md).
+
+Consulta las [pruebas de la presentación móvil y del filtro de reflejos](Pruebas.md), con el desglose de 800 videos simulados.

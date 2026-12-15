@@ -1,0 +1,47 @@
+# Capilar para iPhone · Pruebas de la presentación móvil
+
+El motor de cálculo es el de Pulpejo 2.1.16. Usa el primer movimiento de retirada como origen y el cruce observado del 90 % para la cifra principal. Las pruebas que siguen estudian la presentación en pantalla y la reproducibilidad. No establecen exactitud clínica.
+
+## Destello conocido y costo de la protección
+
+En la [primera prueba en el simulador de iPhone](https://github.com/DanielOpazoD/Capilar/actions/runs/49614193651), el MP4 de un reflejo generó un falso T90 de 2,056 s. Falló el doble aviso. La protección de [76a4dea](https://github.com/DanielOpazoD/Capilar/commit/76a4dea) se definió después de ese hallazgo. Bloquea la presentación y la exportación si el motor propone una cifra y se cumple al menos una de estas condiciones.
+
+* El clasificador de color advierte posible reflejo.
+* Hubo compensación de luz y tres o cuatro zonas siguen mostrando un patrón de reflejo.
+
+En los demás casos se conserva la presentación y sus advertencias. Una lectura que ya era solo un intervalo todavía puede ser falsa. Este cambio experimental se limita a iPhone. El estudio anterior sobre el [doble aviso](../Cifras17/Luz.md) no justificó cambiar el Mac. La relación entre compensación y aviso apareció durante el desarrollo, por lo que esta comparación retrospectiva puede sobreestimar el beneficio.
+
+Se aplicó la regla a los registros de las [cinco series generales](../Cifras17/README.md) en el Mac y se volvieron a procesar con el código móvil los dos videos afectados. En réplica 0494 se pierde un acierto de 8,24 s con guante. En cierre 0554 se pierde el falso positivo ya conocido. Se incluye toda lectura sobre un control como falso positivo, aunque se presente solo como intervalo.
+
+| Resultado anterior sobre los mismos píxeles del Mac | Motor original | Con protección móvil |
+|---|---:|---:|
+| Recuperaciones con lectura | 901/2.400 | 900/2.400 |
+| De ellas con cifra | 66 | 65 |
+| Cifras dentro del margen técnico | 52/66 | 51/65 |
+| Controles con lectura falsa | 5/1.200 | 4/1.200 |
+| De ellos con cifra falsa | 1 | 0 |
+
+## Nuevo lote de 800 videos
+
+Tras fijar el filtro se generaron 800 escenas sintéticas con semillas distintas de las del trabajo anterior. Se usó el diseño general del simulador con semilla inicial 3551000041. Incluye 480 recuperaciones, 240 controles sin recuperación y 80 cortes anticipados. El diseño combina cuatro curvas y diez tramos de duración, presión con y sin guante, dedos vecinos y variaciones de luz y movimiento. Cada video pasó por PhoneReading en el Mac local. Se comparó la salida del motor con la presentación móvil para esos mismos fotogramas. El teléfono físico, su cámara y el descodificador de iOS quedan fuera de este lote.
+
+Se evalúan las cifras internas y redondeadas respecto del reloj visible de la escena. Ambas deben quedar dentro del mayor de 0,15 s y 5 % del tiempo de referencia. Las lecturas de los cortes tienen su propio denominador.
+
+| Escenas nuevas | Videos | Con lectura | Solo intervalo | Cifra | Cifra en margen |
+|---|---:|---:|---:|---:|---:|
+| Recuperación | 480 | 171 (35,6 %) | 155 | 16 (3,3 %) | 13/16 |
+| Con guante | 240 | 84 | 76 | 8 | 7/8 |
+| Sin guante | 240 | 87 | 79 | 8 | 6/8 |
+| Varios dedos | 240 | 86 | 79 | 7 | 6/7 |
+| Control sin recuperación | 240 | 0 | 0 | 0 | — |
+| Corte anticipado | 80 | 26 | 26 | 0 | — |
+
+La tabla es idéntica para ambas presentaciones. La protección no se activó en este lote. No se observaron falsos positivos entre los 240 controles, pero ese resultado no demuestra que el riesgo sea nulo o que la protección reduzca el riesgo en otras escenas. Los grupos por guante y por número de dedos son subconjuntos de las 480 recuperaciones y se superponen.
+
+Para reproducirlo en un Mac con Swift, Python, las dependencias del simulador y FFmpeg, ejecutar desde la raíz del repositorio completo, con un directorio de salida nuevo.
+
+```bash
+bash Research/CompararIOS/lote.sh build/prueba-iphone
+```
+
+El programa Swift del lote solo recibe rutas de los MP4. El programa Python coteja los identificadores y las etiquetas antes de resumir los resultados. Conserva las abstenciones en los denominadores. Los archivos de detalle se generan localmente. El ZIP para Xcode solo incluye las pruebas breves de regresión.
