@@ -1,10 +1,16 @@
-# Capilar 2.1.8 · Pulpejo
+# Capilar 2.1.9 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
 
-En la prueba independiente con 800 maniobras simuladas de 0,3 a 8 s se obtuvieron 153 lecturas y solo 9 cumplieron la regla interna para cifra puntual. **Siete de esas nueve superaron el margen de error del laboratorio**. En 41 de 153 lecturas, el intervalo tampoco contuvo el tiempo simulado. La presencia de una meseta o el acuerdo entre métodos no garantizan una duración precisa. Los resultados de esta rama se conservan para investigación.
+La [prueba de cobertura de 2.1.9](Research/Cobertura/README.md) pasó de 218 a **221 lecturas en 480 recuperaciones simuladas**. Las tres nuevas fueron intervalos. Las 18 cifras puntuales y el único falso positivo entre 720 controles permanecieron idénticos. De las 221 bandas, 21 dejaron fuera la referencia. La cobertura y la precisión siguen siendo limitadas. No se ha demostrado una mejora de la exactitud.
+
+**Ver T90 y motores** explica ahora todos los motivos que impiden una cifra. Tras ciertos rechazos se comprueba la geometría del dedo, el cambio de color por zonas o la iluminación vecina. Si la verificación tiene éxito, la app solo ofrece un intervalo. El análisis sigue siendo local.
+
+### Antecedente de 2.1.8
+
+En una prueba independiente anterior con 800 maniobras simuladas de 0,3 a 8 s se obtuvieron 153 lecturas y solo 9 cumplieron la regla interna para cifra puntual. **Siete de esas nueve superaron el margen de error del laboratorio**. En 41 de 153 lecturas, el intervalo tampoco contuvo el tiempo simulado. La presencia de una meseta o el acuerdo entre métodos no garantizan una duración precisa. Los resultados de esta rama se conservan para investigación.
 
 El panel muestra primero el estado del color y las limitaciones de la toma. **Ver T90 y motores** abre la comparación experimental. El valor principal sigue siendo el cruce observado al 90 % desde el primer movimiento de retirada. Las posiciones del reproductor corresponden al vídeo y no son duraciones de relleno.
 
@@ -68,7 +74,7 @@ No hay clasificación del guante por color. La retirada se identifica con el mov
 
 ### CSV
 
-El CSV del pulpejo conserva las 81 columnas de 2.1.7 y añade 9 de [seguimiento](Research/Seguimiento/README.md#exportación). Las columnas 68 a 81 se describen en [análisis por contexto](Research/Motores/README.md#exportación). Consulta siempre el estado de la meseta y la columna `t90_presentacion` antes de interpretar el cruce. `solo_intervalo` identifica lecturas que no deben usarse como un tiempo puntual. Los campos de 2.1.6 incluyen T50, T63 y T80 en segundos desde el mismo inicio, sus intervalos, los del T90, la comparación con el ajuste y los controles de calidad. El [diccionario de la exportación](Research/Estabilidad/README.md#exportación) recoge las unidades.
+El CSV del pulpejo conserva las 90 columnas de 2.1.8, incluidas las 9 de [seguimiento](Research/Seguimiento/README.md#exportación). La columna 91, `limites_cifra`, enumera las causas que impiden mostrar una cifra separadas por `|`. Las columnas 68 a 81 se describen en [análisis por contexto](Research/Motores/README.md#exportación). Consulta siempre el estado de la meseta y la columna `t90_presentacion` antes de interpretar el cruce. `solo_intervalo` identifica lecturas que no deben usarse como un tiempo puntual. Los campos de 2.1.6 incluyen T50, T63 y T80 en segundos desde el mismo inicio, sus intervalos, los del T90, la comparación con el ajuste y los controles de calidad. El [diccionario de la exportación](Research/Estabilidad/README.md#exportación) recoge las unidades.
 
 El comienzo y la duración principal son retirada_s y desde_retirada_s. La columna t90_visible_s cuenta solo desde el pico. El método cociente_local indica la segunda comprobación con verde y logaritmo verde/rojo. El campo log_GR_x100 conserva la señal central filtrada y recuperacion_pct es ahora el resultado conjunto. Las cuatro columnas q1_pct a q4_pct muestran las recuperaciones locales. En la imagen interna con la punta arriba, Q1 y Q2 quedan hacia el extremo libre, de izquierda a derecha. Q3 y Q4 quedan hacia la base. Las coordenadas de ambos círculos se devuelven a la orientación mostrada. desacuerdo_max_rms recoge la mayor raíz del error cuadrático medio frente a las otras zonas, expresada como fracción de la amplitud. metodo_color identifica la proyección utilizada y ganancia_referencia es el divisor aplicado al RGB. Un valor de 1 no modifica la señal. El rojo próximo al límite, la ausencia de reposo y la corrección de luz quedan marcados en avisos. Los campos de las zonas están vacíos antes del pico.
 
