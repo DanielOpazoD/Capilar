@@ -440,7 +440,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.9").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.10").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -767,6 +767,17 @@ struct Content: View {
           .background(engine == .none ? Color.orange.opacity(0.12) : teal.opacity(0.09),
                       in:RoundedRectangle(cornerRadius:10))
       }
+      if let finger=q.identity {
+        VStack(alignment:.leading,spacing:4) {
+          Text("Seguimiento del pulpejo").font(.headline)
+          Text(finger.linked ? "La posición coincide con la falange visible antes de la presión." :
+                               "Se siguió la punta desde el final. Falta un enlace claro con el reposo.")
+          if finger.neighbors>0 {
+            Text("Dedos vecinos al final  "+String(finger.neighbors))
+            if !finger.allChecked {Text("El vídeo no permite comprobar todos los dedos vecinos.")}
+          }
+        }.font(.callout).foregroundStyle(ink).fixedSize(horizontal:false,vertical:true)
+      }
       if !q.reportPoint && !q.limitations.isEmpty {
         VStack(alignment:.leading,spacing:3) {
           Text("Por qué se muestra un intervalo").font(.headline)
@@ -813,7 +824,7 @@ struct Content: View {
           if let spatial=d.spatial,spatial.sparse {
             Text("Las cuatro zonas repitieron su color respecto al cuadro previo durante el "+fmt(100*spatial.repeated)+" % de la segunda mitad del trayecto al cruce. La racha más larga duró "+fmt(spatial.longest)+" s.")
           }
-          if d.spatial?.state == .uneven && d.context != .uneven {
+          if d.spatial?.state == .uneven && d.context != .uneven && d.context != .sectorAgreement {
             Text("También se observó una diferencia de contraste entre zonas.")
           }
         }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
@@ -1161,7 +1172,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.9", id: "main") {
+    Window("Capilar 2.1.10", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {
