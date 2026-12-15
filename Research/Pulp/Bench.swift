@@ -19,6 +19,7 @@ import Foundation
         }
         if let q=z.quality {
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            r["glareVotes"]=q.glareVotes
             r["limits"]=q.limitations.map(\.rawValue)
             if let v=q.identity {
               r["neighbors"]=v.neighbors;r["linked"]=v.linked;r["covered"]=v.covered

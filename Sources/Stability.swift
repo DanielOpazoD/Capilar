@@ -66,6 +66,8 @@ struct RecoveryQuality {
   let cuts, replicates, fitReplicates: Int
   let rescued: Bool
   var identity: FingerReview?
+  var glareVotes: Int?
+  var glareWarning: Bool { (glareVotes ?? 0)>=3 }
   var limitations = [PointLimit]()
   var crossing: TimeBand { observed[3] }
 }
@@ -389,8 +391,8 @@ extension RecoveryQuality {
 }
 
 enum LightCaution {
-  // Un fallo de ajuste no equivale a una cola inestable.
-  static func requiresRejection(_ limits:[PointLimit]) -> Bool {
-    limits.contains(.plateau) || limits.contains(.optical) || limits.contains(.repeated)
+  // Comprobar otra región. La incertidumbre en el pulpejo no basta.
+  static func requiresRejection(_ limits:[PointLimit],control:FollowUp.State?) -> Bool {
+    control == .variable && (limits.contains(.plateau) || limits.contains(.optical) || limits.contains(.repeated))
   }
 }

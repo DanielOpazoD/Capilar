@@ -779,6 +779,10 @@ struct Content: View {
           }
         }.font(.callout).foregroundStyle(ink).fixedSize(horizontal:false,vertical:true)
       }
+      if let votes=q.glareVotes {
+        Text("Color compatible con reflejo en \(votes) de 4 zonas.")
+          .font(.caption).foregroundStyle(q.glareWarning ? Color.orange : mute)
+      }
       if !q.reportPoint && !q.limitations.isEmpty {
         VStack(alignment:.leading,spacing:3) {
           Text("Por qué se muestra un intervalo").font(.headline)
@@ -872,6 +876,11 @@ struct Content: View {
              q.reportPoint ? "Meseta observada" : "Precisión limitada")
           .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
           .lineLimit(1).minimumScaleFactor(0.8)
+        if q.glareWarning {
+          Label("Posible reflejo. Repite con luz difusa antes de interpretar el tiempo.",
+                systemImage:"exclamationmark.triangle.fill")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        }
         Text("El tiempo y su intervalo pueden ser imprecisos. Solo para investigación.")
           .font(.callout).fixedSize(horizontal:false,vertical:true)
         Button {comparing.toggle()} label: {

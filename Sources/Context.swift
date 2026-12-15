@@ -253,7 +253,7 @@ struct MotorReview {
       if contrastCheck(t,zones,q,worst:worst,gap:gap,follow:follow),
          let fit=free,let shape=q.power,let hidden=hiddenRecovery(t[0],fit,shape) {
         guard timeSupport(t,spatial.heldSeconds,gap,c,fit) else {
-          guard hidden<=0.10,let rgb=sectorRGB,
+          guard hidden<=0.10,let rgb=sectorRGB,q.glareVotes != nil,!q.glareWarning,
                 let extra=TemporalReview.inspect(t,zones,rgb,crossing:c,fit:fit,gap:gap)
           else {return result(.timing)}
           var checked=extra.supported ? result(.blockAgreement,.crossing,c) : result(.timing)
@@ -304,7 +304,7 @@ extension MotorReview {
     "dedos_vecinos","enlace_reposo","oclusion_previa","vecinos_comprobados",
     "desplazamiento_diametros","contraste_vecino","apoyo_geometrico",
     "pausa_hasta_cruce_s","variacion_muestreo_s","variacion_sectores_s",
-    "variacion_verde_s","suma_control_temporal_s","margen_temporal_s"
+    "variacion_verde_s","suma_control_temporal_s","margen_temporal_s","zonas_patron_reflejo_rgb"
   ]
   static func fields(_ decision:MotorReview?,quality:RecoveryQuality?=nil) -> [String] {
     let limits=quality?.limitations.map(\.rawValue).joined(separator:"|") ?? ""
@@ -316,7 +316,8 @@ extension MotorReview {
                 f(v.neighborChange),v.reliable ? "1":"0"]
     }
     let h=decision?.temporal
-    let check=[f(h?.run),f(h?.sampling),f(h?.sectors),f(h?.green),f(h?.total),f(h?.tolerance)]
+    let check=[f(h?.run),f(h?.sampling),f(h?.sectors),f(h?.green),f(h?.total),f(h?.tolerance),
+               quality?.glareVotes.map{String($0)} ?? ""]
     guard let d=decision else {
       return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }

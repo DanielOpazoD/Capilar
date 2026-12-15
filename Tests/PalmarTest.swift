@@ -49,7 +49,7 @@ import SwiftUI
     precondition(m.seconds<=m.clockDuration && m.end>m.release)
     precondition(m.box(at:0)==nil && m.box(at:m.end) != nil && m.nail==nil)
     let lines=m.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
-    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==104})
+    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==105})
     guard let quality=m.quality else {throw Problem("Falta el control de meseta.")}
     precondition(Array(lines[0].dropFirst(36)).map(String.init)==RecoveryQuality.csvNames+MotorReview.csvNames)
     precondition(abs(quality.crossing.value-m.clockDuration)<1e-6)
@@ -62,6 +62,7 @@ import SwiftUI
       precondition(row[90]==quality.limitations.map(\.rawValue).joined(separator:"|"))
       precondition(quality.reportPoint == quality.limitations.isEmpty)
       precondition(row[91]==String(quality.identity!.neighbors))
+      precondition(row[104]==(quality.glareVotes.map{String($0)} ?? ""))
       precondition(row[97]==(quality.identity!.reliable ? "1":"0"))
       precondition(row[89]=="investigacion_sin_validacion_clinica")
       precondition(row[81]==details.spatial.state.rawValue && row[85]==m.motorReview!.follow.state.rawValue)
@@ -103,7 +104,7 @@ import SwiftUI
     precondition(details.worst>=0 && details.worst<0.14)
     let review=Review(visible:m.clockStart,returned:m.end,point:.zero,reason:"medible")
     let text=review.row(key:"prueba",simulation:true,model:m,hint:nil,lightCheck:"pulpejo")
-    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==89})
+    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==90})
     precondition(text.contains("t90_desde_retirada_s") && text.contains("retirada_lector_s"))
     precondition(text.split(separator:"\n")[1].split(separator:",",omittingEmptySubsequences:false)[14]=="0.000000")
     do {_ = try Decision.run(clip,url:path,engine:engine,point:.zero,level:.pulp);preconditionFailure()}
@@ -163,7 +164,7 @@ import SwiftUI
       let rows=a.export14().split(separator:"\n").dropFirst()
       for line in rows {
         let r=line.split(separator:",",omittingEmptySubsequences:false)
-        precondition(r.count==104 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
+        precondition(r.count==105 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
         precondition(abs(Double(r[7])!-a.end)<0.000001)
       }
     }

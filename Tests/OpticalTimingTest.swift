@@ -8,10 +8,13 @@ import Foundation
     func rgb(_ signal:[Double], red:Double=0.15, blue:Double=0.55) -> [RGB] {
       signal.map{RGB(r:140+20*red*$0,g:100+20*$0,b:80+20*blue*$0)}
     }
-    precondition(!LightCaution.requiresRejection([.fit]))
-    precondition(LightCaution.requiresRejection([.fit,.plateau]))
-    precondition(LightCaution.requiresRejection([.fit,.repeated]))
-    precondition(LightCaution.requiresRejection([.fit,.optical]))
+    precondition(!LightCaution.requiresRejection([.fit],control:.variable))
+    for limit in [PointLimit.plateau,.repeated,.optical] {
+      precondition(LightCaution.requiresRejection([.fit,limit],control:.variable))
+      for state:FollowUp.State? in [nil,.incomplete,.unstable,.consistent] {
+        precondition(!LightCaution.requiresRejection([.fit,limit],control:state))
+      }
+    }
     let normal=rgb(curve),flash=rgb(curve,red:0.35,blue:0.90)
     let plain=Array(repeating:normal,count:4)
     for count in 0...4 {
@@ -70,12 +73,17 @@ import Foundation
       MotorReview.evaluate(t,zones,quality:q,control:t.map{_ in 1.0},
         amplitude:15,worst:0.01,gap:0,spatial:uneven,sectorRGB:sectors)!
     }
+    precondition(review(brief).limitsPoint)
+    q.glareVotes=3
+    precondition(q.glareWarning && review(brief).limitsPoint)
+    q.glareVotes=2
+    precondition(!q.glareWarning)
     let result=review(brief)
     precondition(result.context == .blockAgreement && !result.limitsPoint)
     precondition(result.value==q.crossing.value && result.temporal!.supported)
     precondition(review(nil).limitsPoint && review(offset).limitsPoint)
     let fields=MotorReview.fields(result,quality:q)
-    precondition(fields.count==MotorReview.csvNames.count && fields.suffix(6).allSatisfy{Double($0) != nil})
+    precondition(fields.count==MotorReview.csvNames.count && fields.last=="2" && fields.dropLast().suffix(6).allSatisfy{Double($0) != nil})
     q.identity?.allChecked=false
     precondition(review(brief).limitsPoint)
     print("Reflejos, rachas, bloques, control verde, identidad y exportación de 2.1.11 correctos.")

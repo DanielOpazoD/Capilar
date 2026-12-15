@@ -804,10 +804,11 @@ enum Pulp {
     let sectorRGB=detail.sectorRGB.map{Array($0.dropFirst(index))}
     // Un patrón RGB ambiguo no basta para suprimir un intervalo.
     // Esperar también la revisión de la cola, la resolución y la referencia.
+    let votes=GlareReview.votes(t,sectorRGB,crossing:quality.crossing.value)
     let suspectLight = quality.state == .uncertain && quality.fitted == nil &&
         m.t[region.lowerBound]-m.clockStart>0.20 &&
         t.last!>=max(2,3*quality.crossing.value) &&
-        (GlareReview.votes(t,sectorRGB,crossing:quality.crossing.value) ?? 0)>=3
+        (votes ?? 0)>=3
     if rescued {
       // Una alternativa nunca entrega una cifra puntual. Si aún hay
       // pendiente, exigir además reposo previo y asíntota concordantes.
@@ -826,6 +827,7 @@ enum Pulp {
     // otro sitio, reloj ni referencia si el análisis secundario se abstiene.
     var presentation=quality
     presentation.identity=detail.identity
+    presentation.glareVotes=votes
     let flags=detail.flags.split(separator:"|")
     let routes=[PointLimit.axis,.gradual,.exposureSupport,.spectrum].filter {flags.contains(Substring($0.rawValue))}
     if !routes.isEmpty {
@@ -855,7 +857,7 @@ enum Pulp {
       presentation.limitations+=review.pointLimits
     } else {presentation.limitations.append(.missingReview)}
     if suspectLight {
-      if LightCaution.requiresRejection(presentation.limitations) {
+      if LightCaution.requiresRejection(presentation.limitations,control:result.motorReview?.follow.state) {
         throw Problem("Posible reflejo en varias zonas. El inicio quedó cubierto y el color no se pudo confirmar. Repite con luz difusa.")
       }
       presentation.limitations.append(.possibleGlare)
