@@ -16,3 +16,5 @@ swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/Optica
 build/OpticalTimingTest
 swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/EndpointTest.swift -o build/EndpointTest
 build/EndpointTest
+swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/RefreshTest.swift -o build/RefreshTest
+build/RefreshTest
