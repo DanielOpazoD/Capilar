@@ -45,6 +45,13 @@ import Foundation
           r["following"]=d.followUp;r["needed"]=d.needed;r["controlRange"]=d.controlRange
           r["disagreement"]=d.disagreement
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            if let e=d.endpoint {
+              r["localGreen"]=e.green;r["localLuma"]=e.luma;r["early90"]=e.early
+              r["localHold"]=e.pause;r["localPairs"]=e.pairError;r["localZones"]=e.zoneError
+              r["localSpace"]=e.spaceCost;r["localTime"]=e.timeCost;r["localTolerance"]=e.tolerance
+              r["freshLeft"]=e.before;r["freshRight"]=e.after
+              r["localSupport"]=e.supported;r["localConflict"]=e.conflict
+            }
             r["hiddenFraction"]=d.hiddenFraction
             if let h=d.temporal {
               r["heldRun"]=h.run;r["resampling"]=h.sampling;r["zoneError"]=h.sectors

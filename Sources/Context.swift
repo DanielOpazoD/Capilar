@@ -23,6 +23,8 @@ struct MotorReview {
     case growing = "ajuste_creciente"
     case sectorAgreement = "ritmo_concordante"
     case blockAgreement = "bloques_concordantes"
+    case endpointAgreement = "cruce_local_concordante"
+    case endpointConflict = "cruce_local_discordante"
     case timing = "resolucion_temporal"
     case confirmed = "cruce_confirmado"
     case level = "final_estable"
@@ -41,6 +43,8 @@ struct MotorReview {
       case .growing: return "El ajuste aumenta con la duración observada. Prolonga la toma y revisa el color al final."
       case .sectorAgreement: return "Las zonas difieren en contraste, pero conservan el ritmo al cambiar la ventana y alternar los cuadros."
       case .blockAgreement: return "El cruce se conserva al quitar cuadros repetidos y al comprobar las zonas en bloques de tiempo alternos."
+      case .endpointAgreement: return "El verde, la luminosidad y el tramo inicial respaldan el cruce en la zona medida."
+      case .endpointConflict: return "El cambio final de color discrepa entre métodos. Revisa el intervalo y usa el original de la cámara."
       case .timing: return "La duración de los cuadros repetidos, el muestreo y la diferencia entre cálculos dejan demasiada incertidumbre para una cifra."
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
@@ -64,8 +68,9 @@ struct MotorReview {
   let spatial:SpatialReview?
   var pointLimits:[PointLimit] {
     var limits=[PointLimit]()
-    if spatial?.sparse == true {limits.append(.repeated)}
-    if spatial?.state == .uneven && context != .sectorAgreement && context != .blockAgreement {limits.append(.spatial)}
+    if context == .endpointConflict {limits.append(.endpoint)}
+    if spatial?.sparse == true && context != .endpointAgreement {limits.append(.repeated)}
+    if spatial?.state == .uneven && context != .sectorAgreement && context != .blockAgreement && context != .endpointAgreement {limits.append(.spatial)}
     if follow.state == .unstable {limits.append(.growing)}
     if follow.opticalRange>0.15 {limits.append(.optical)}
     return limits
@@ -82,6 +87,7 @@ struct MotorReview {
   // Se registra solo para propuestas que superan las demás comprobaciones.
   var hiddenFraction: Double?
   var temporal:TemporalReview?
+  var endpoint:EndpointReview?
 
   // El control vecino solo detecta variaciones. Restarlo al pulpejo
   // también puede borrar cambios de color reales compartidos.
@@ -227,6 +233,37 @@ struct MotorReview {
   }
 
   static func evaluate(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
+                       control:[Double],amplitude:Double,worst:Double,gap:Double,
+                       spatial:SpatialReview?=nil,sectorRGB:[[RGB]]?=nil) -> MotorReview? {
+    guard var old=baseline(t,zones,quality:q,control:control,amplitude:amplitude,worst:worst,
+                           gap:gap,spatial:spatial,sectorRGB:sectorRGB) else {return nil}
+    guard q.reportPoint,q.state == .stable,q.limitations.isEmpty,!q.rescued,
+          let rgb=sectorRGB,let spatial,
+          let check=EndpointReview.inspect(t,zones,rgb,quality:q) else {return old}
+    old.endpoint=check
+    func updated(_ state:Context,confirmed:Bool) -> MotorReview {
+      var next=MotorReview(follow:old.follow,spatial:spatial,engine:confirmed ? .crossing:.none,
+        context:state,value:confirmed ? q.crossing.value:nil,anchor:old.anchor,
+        controlRange:old.controlRange,followUp:old.followUp,needed:old.needed,
+        disagreement:old.disagreement,hiddenFraction:old.hiddenFraction,temporal:old.temporal)
+      next.endpoint=check
+      return next
+    }
+    if !old.limitsPoint {
+      return spatial.repeated>0 && check.conflict ? updated(.endpointConflict,confirmed:false) : old
+    }
+    // No repetir el análisis de identidad con otra zona ni suplir un ajuste ausente.
+    guard old.context == .timing || old.context == .limited, check.supported,
+          q.crossing.value>=5,q.glareVotes != nil,!q.glareWarning,
+          let fit=q.fitted,let shape=q.power,
+          let fraction=hiddenRecovery(t[0],fit.value,shape),fraction<=0.10,
+          contrastCheck(t,zones,q,worst:worst,gap:gap,follow:old.follow)
+    else {return old}
+    old.hiddenFraction=fraction
+    return updated(.endpointAgreement,confirmed:true)
+  }
+
+  private static func baseline(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
                        control:[Double],amplitude:Double,worst:Double,gap:Double,
                        spatial:SpatialReview?=nil,sectorRGB:[[RGB]]?=nil) -> MotorReview? {
     guard t.count>=8,t[0]>=0,t[0].isFinite,
@@ -415,5 +452,100 @@ struct TemporalReview {
     let total=step+abs(c-fit)+longest+sampling+max(green,sectors)
     return TemporalReview(run:longest,sampling:sampling,sectors:sectors,green:green,
                           total:total,tolerance:tolerance)
+  }
+}
+
+// Verificación de un cruce existente. La señal suavizada puede ocultar pausas
+// largas del códec. Medir el soporte de color real a ambos lados del mismo T90.
+struct EndpointReview {
+  let observed,green,luma,early,pause,zoneError,pairError:Double
+  let spaceCost,timeCost,tolerance:Double
+  let before,after:Int
+  var supported:Bool {
+    before>=2 && after>=2 && spaceCost<=tolerance && timeCost<=tolerance
+  }
+  var conflict:Bool {
+    let g=green-observed,y=luma-observed,p=early-observed
+    let largest=abs(g)>abs(y) ? g : y
+    return abs(largest)>2*tolerance && abs(p)>=0.5*tolerance && largest*p>0
+  }
+
+  // Si el pico visible se normaliza a 1, el modelo auxiliar implica
+  // -log10(residuo) = (t^p - pico^p)/T90^p. No modifica el reloj ni los cortes.
+  static func projection(_ times:[Double],peak:Double,shape:Double) -> Double? {
+    guard times.count==3,peak.isFinite,peak>=0,shape.isFinite,shape>0,
+          times.allSatisfy({$0.isFinite && $0>peak}),
+          zip(times,times.dropFirst()).allSatisfy({$0<$1}) else {return nil}
+    let base=pow(peak,shape)
+    let estimates=zip(times,Stability.levels).map { t,level in
+      pow((pow(t,shape)-base)/(-log10(1-level)),1/shape)
+    }
+    guard estimates.allSatisfy({$0.isFinite && $0>0}) else {return nil}
+    return med(estimates)
+  }
+
+  static func inspect(_ t:[Double],_ zones:[[Double]],_ rgb:[[RGB]],
+                      quality q:RecoveryQuality) -> EndpointReview? {
+    guard q.observed.count==4,t.count>=12,t[0].isFinite,t[0]>=0,
+          zip(t,t.dropFirst()).allSatisfy({$0<$1 && $1.isFinite}),
+          zones.count==4,rgb.count==4,let fit=q.fitted?.value,fit.isFinite,fit>0,
+          let power=q.power,let early=projection(q.observed.prefix(3).map(\.value),peak:t[0],shape:power),
+          zones.allSatisfy({$0.count==t.count && $0.allSatisfy(\.isFinite)}),
+          rgb.allSatisfy({$0.count==t.count && $0.allSatisfy({
+            $0.r.isFinite && $0.g.isFinite && $0.b.isFinite
+          })}) else {return nil}
+    let c=q.crossing.value,margin=max(0.15,0.05*c)
+    guard c.isFinite,c>t[0],let j=t.firstIndex(where:{$0>=c}),j>0,
+          t.last!>c+margin else {return nil}
+    let tail=t.indices.filter{t[$0]>=t.last!-Stability.longWindow}
+    let local=t.indices.filter{abs(t[$0]-c)<=margin}
+    guard tail.count>=5,let first=local.first,first<j,let last=local.last,last>=j else {return nil}
+    var run=0.0,pause=0.0,before=0,after=0
+    for i in (first+1)...last {
+      if rgb.allSatisfy({$0[i].delta($0[i-1])<1e-6}) {
+        run+=t[i]-t[i-1]
+        pause=max(pause,run)
+      } else {
+        run=0
+        if i<j {before+=1} else {after+=1}
+      }
+    }
+    var zoneError=0.0,pairError=0.0
+    for z in zones {
+      guard let at=Stability.crossing(z,t) else {return nil}
+      zoneError=max(zoneError,abs(at-c))
+    }
+    // Luma aproximada en RGB decodificado. Verde y luma comparten datos.
+    // No se presentan como observaciones independientes ni se promedian tiempos.
+    func evaluate(_ band:(RGB)->Double) -> Double? {
+      let residual=rgb.map { colors -> [Double] in
+        let values=colors.map(band)
+        let base=med(tail.map{values[$0]})
+        return values.map{$0-base}
+      }
+      func crossing(_ indices:[Int]) -> Double? {
+        let signal=t.indices.map { i in indices.reduce(0.0){$0+residual[$1][i]} }
+        let amplitude=signal[0]
+        guard amplitude>=3.5*Double(indices.count) else {return nil}
+        let values=signal.map{$0/amplitude}
+        guard values.allSatisfy(\.isFinite),let time=Stability.crossing(values,t),
+              time.isFinite else {return nil}
+        return time
+      }
+      for i in 0..<3 {
+        for k in (i+1)..<4 {
+          guard let at=crossing([i,k]) else {return nil}
+          pairError=max(pairError,abs(at-c))
+        }
+      }
+      return crossing([0,1,2,3])
+    }
+    guard let green=evaluate({$0.g}),
+          let luma=evaluate({0.299*$0.r+0.587*$0.g+0.114*$0.b}) else {return nil}
+    let shared=t[j]-t[j-1]+abs(fit-c)
+    return EndpointReview(observed:c,green:green,luma:luma,early:early,pause:pause,
+      zoneError:zoneError,pairError:pairError,spaceCost:shared+max(zoneError,pairError),
+      timeCost:shared+pause+max(abs(green-c),abs(luma-c),abs(early-c)),
+      tolerance:margin,before:before,after:after)
   }
 }
