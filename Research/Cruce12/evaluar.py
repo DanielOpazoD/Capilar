@@ -9,27 +9,30 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from Research.Cobertura.evaluar import load, require, compare, center_distance
 from Research.Identidad.evaluar import NEIGHBORS, PRESERVED, control_test, point_errors
-from Research.Cruce12.crear import VARIANTS, STRATA, plan
+from Research.Cruce12 import crear,confirmar
+from Research.Cruce12.crear import VARIANTS
 
 ADDED='cruce_local_concordante'
 REMOVED='cruce_local_discordante'
 
 
-def predictions(root,version):
+def predictions(root,version,confirmation=False):
+    design=confirmar if confirmation else crear
+    total=sum(design.STRATA.values())
     files=[root/'build'/(name+'.csv') for name in VARIANTS]
     files.extend(root/motor/(name+'.jsonl') for motor in ('ref',version) for name in VARIANTS)
     # Evitar el análisis parcial y los resultados visibles solo en una de las calidades.
     for file in files:
         with file.open() as f:
-            require(sum(1 for _ in f)==960+(file.suffix=='.csv'),'Lote incompleto '+str(file))
+            require(sum(1 for _ in f)==total+(file.suffix=='.csv'),'Lote incompleto '+str(file))
     hashes={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     labs=load(files[0])
     require(all(load(p)==labs for p in files[1:3]),'Etiquetas diferentes entre copias')
-    require(len(labs)==960 and len(set(r['seed'] for r in labs.values()))==960,'Semillas')
-    require(Counter(r['estrato'] for r in labs.values())==STRATA,'Estratos')
-    for g,n in STRATA.items():
+    require(len(labs)==total and len(set(r['seed'] for r in labs.values()))==total,'Semillas')
+    require(Counter(r['estrato'] for r in labs.values())==design.STRATA,'Estratos')
+    for g,n in design.STRATA.items():
         require(sum(r['operator']=='sin_guante' and r['estrato']==g for r in labs.values())==n//2,'Operador')
-    for task in plan():
+    for task in design.plan():
         lab=labs['%04d'%task[1]]
         require((lab['estrato'],int(lab['seed']),lab['registro'],lab['scene'],lab['operator'])==task[2:7],
                 'Cambió el diseño de la serie')
@@ -37,6 +40,11 @@ def predictions(root,version):
     for name in VARIANTS:
         a,b=[load(root/m/(name+'.jsonl')) for m in ('ref',version)]
         require(labs.keys()==a.keys()==b.keys(),'ID diferente '+name)
+        if version=='entrega' and not confirmation:
+            trial=load(root/'primero'/(name+'.jsonl'))
+            require(trial.keys()==b.keys(),'Falta la primera versión')
+            changed=[k for k in labs if trial[k].get('point')!=b[k].get('point')]
+            require(changed==(['0912'] if name=='original-crf26' else []),'Otro cambio '+name)
         rows=[]
         for k,lab in labs.items():
             control=lab['registro']=='control'
@@ -47,6 +55,17 @@ def predictions(root,version):
             ref=None if control else float(lab['t90'])-(onset-release)
             row=(lab,ref,onset,a[k],b[k])
             verify(row)
+            if version=='entrega':
+                require(change(row)>=0,'Se retiró una cifra previa')
+                if 'localTime' in b[k]:
+                    status=('discrepancia_extrema' if b[k]['localConflict'] and b[k]['repeated']>0
+                            else ('concordancia_local' if b[k]['localSupport'] else 'apoyo_limitado'))
+                    require(b[k]['localStatus']==status,'Estado local incorrecto')
+                if not confirmation:
+                    expected=trial[k] if k not in changed else a[k]
+                    require(all(expected.get(field)==b[k].get(field) for field in
+                        ('point','context','limits','seconds','onset','coords','lo','hi')),
+                            'Efecto inesperado del aviso '+k)
             rows.append(row)
         by_version[name]=rows
     return by_version,hashes
@@ -176,11 +195,24 @@ def transitions(data):
     return out
 
 
+def support(rows):
+    def indicators(data):
+        return dict(cifras=len(data),fuera=sum(incorrect(r,4) for r in data),
+                    dentro=sum(not incorrect(r,4) for r in data))
+    valid=[r for r in rows if r[0]['registro']=='completo' and r[4].get('point')]
+    return {k:indicators([r for r in valid if r[4].get('localStatus','sin_datos')==k])
+            for k in ['concordancia_local','apoyo_limitado','discrepancia_extrema','sin_datos']}
+
+
 def main():
     root=Path(sys.argv[1]).resolve()
     version=sys.argv[2] if len(sys.argv)>2 else 'primero'
-    data,hashes=predictions(root,version)
+    confirmation='--confirmar' in sys.argv[3:]
+    data,hashes=predictions(root,version,confirmation)
     reports={name:summary(rows) for name,rows in data.items()}
+    if version=='entrega':
+        for name in VARIANTS:
+            reports[name]['apoyo_local']=support(data[name])
     all_rows=[r for group in data.values() for r in group if r[0]['registro']=='completo']
     total=paired(all_rows)
     a,b=total['antes'],total['despues']
@@ -198,7 +230,8 @@ def main():
                 transiciones=transitions(data),escenas=unique,criterios=criteria,cumple=all(criteria.values()))
     dest=root/'resultados'
     dest.mkdir(exist_ok=True)
-    (dest/(version+'.json')).write_text(json.dumps(result,sort_keys=True,indent=2,
+    output='confirmacion' if confirmation else version
+    (dest/(output+'.json')).write_text(json.dumps(result,sort_keys=True,indent=2,
                                           ensure_ascii=False,allow_nan=False)+'\n')
     for name,r in reports.items():
         m=r['grupos']['completas']

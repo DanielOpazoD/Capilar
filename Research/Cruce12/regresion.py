@@ -32,7 +32,7 @@ def main():
         labels[code]=dict(lab,id=code)
         videos.append(dest)
     results=[]
-    for v in ['ref','primero','entrega']:
+    for v in ['ref','primero','interfaz','entrega']:
         binary=root/'src'/v/'build/Pulp.app/Contents/MacOS/Pulp'
         raw=subprocess.check_output([binary,*videos],env=dict(os.environ,CAPILAR_AUDIT='1'),text=True)
         data=list(map(json.loads,raw.splitlines()))
@@ -40,7 +40,8 @@ def main():
         results.append(data)
     require(results[1]==results[2],'Cambió el motor entre prueba y entrega')
     cases=[]
-    for (name,i,crf,expected),a,b in zip(CASES,*results[:2]):
+    final=[]
+    for (name,i,crf,expected),a,b,c in zip(CASES,*results[:2],results[3]):
         lab=labels[a['id']]
         start=math.ceil(lab['fps']*lab['release'])/lab['fps']
         ref=float(lab['t90'])-(start-lab['release']) if lab['t90'] else None
@@ -48,10 +49,18 @@ def main():
         verify(row)
         require(change(row)==expected and 'seconds' in b,'Presentación inesperada '+lab['id'])
         cases.append(detail(row))
+        delivered=(*row[:4],c)
+        verify(delivered)
+        require(change(delivered)==max(0,expected),'Cifra de entrega '+lab['id'])
+        if expected<0:
+            require(c['localStatus']=='discrepancia_extrema','Falta el aviso')
+        final.append(dict(detail(delivered),revision=c.get('localStatus')))
     Path('resultados').mkdir(exist_ok=True)
     Path('resultados/regresion.json').write_text(json.dumps(cases,sort_keys=True,indent=2,
         ensure_ascii=False,allow_nan=False)+'\n')
-    print('Nueve casos reproducidos y salidas idénticas entre candidato y entrega.')
+    Path('resultados/regresion-entrega.json').write_text(json.dumps(final,sort_keys=True,indent=2,
+        ensure_ascii=False,allow_nan=False)+'\n')
+    print('Nueve casos en cuatro binarios. Las discrepancias quedan como aviso.')
 
 
 if __name__=='__main__':
