@@ -2,12 +2,16 @@
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
+## Investigación del T90
+
+La [evaluación del reloj y de la señal](Research/T90/README.md) incluye tiempos conocidos de 0,4 a 8 s, pruebas de truncamiento y dos rutas de lectura del vídeo. La rama conserva la definición del tiempo de 2.1.5. Los ajustes alternativos siguen fuera de la aplicación. Consulta también el [protocolo de evaluación propuesto](Research/T90/Protocolo.md).
+
 ## Medir un video
 
 1. Abre Capilar y conserva el modo **Pulpejo**. Puedes probar un ejemplo artificial con **Simular el pulpejo** o elegir un MOV o MP4.
 2. Orienta la cara palmar de la punta del dedo hacia la cámara y muestra el primer pliegue. Si hay varios dedos, deja espacio entre ellos. Busca un fondo liso que contraste con la piel y una luz estable sin reflejos. Se admite orientación horizontal o vertical.
 3. El operador puede cubrir el pulpejo con su dedo descubierto o enguantado. La piel del pulpejo examinado debe quedar expuesta tras la retirada. El programa necesita varios fotogramas iniciales cubiertos y un tramo final estable. No exige que se vea cuándo comenzó la presión ni un tiempo concreto de compresión.
-4. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
+4. Usa el video a velocidad original, con un máximo de 40 s y al menos 15 cuadros/s. Es preferible disponer de 30 cuadros/s o más. Si es posible, fija la exposición y el balance de blancos. Continúa varios segundos después de que el color parezca estable. Una toma que termina mientras aún cambia puede dar un tiempo artificialmente corto. Se necesitan más de dos segundos de video y 33 muestras como mínimo. Una grabación muy larga o de frecuencia muy alta puede superar el presupuesto del decodificador.
 5. Revisa las cuatro marcas del resultado. El primer botón muestra el inicio detectado de la retirada, el segundo el despeje, el tercero el máximo de palidez visible y el cuarto el retorno al 90 %. En el video, el círculo verde debe seguir la cara de la huella y el azul una zona cercana de la misma falange. Descarta la estimación si el círculo cambia de dedo o incluye el guante.
 6. En **Lectura ciega** se marcan los tiempos antes de conocer la estimación automática. El retorno visual y el óptico pueden diferir. Una grabación del ejemplo exportado y reabierto como archivo puede no quedar marcada como simulada.
 
