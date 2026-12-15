@@ -17,6 +17,8 @@ import Foundation
           let b=path.boxes[i-span.lowerBound]
           return [z.t[i],b.midX,b.midY,b.width,b.height]
         }
+        if ProcessInfo.processInfo.environment["CAPILAR_COLOR"]=="1",
+           let x=ColorRisk.features(z) {r["colorFeatures"]=x}
         if let q=z.quality {
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
             r["glareVotes"]=q.glareVotes

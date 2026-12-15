@@ -57,13 +57,14 @@ def variants(base):
         yield replace(base,variant=tag,**delta)
 
 
-def extra(name):
+def extra(name,first=None):
     """Desafío específico de tiempos largos o experimento cruzado sobre la misma base."""
-    rng=random.Random(SEEDS[name])
+    first=SEEDS[name] if first is None else first
+    rng=random.Random(first)
     tasks=[]
     cross=name=='cruces'
     for i in range(32 if cross else 400):
-        seed=SEEDS[name]+i*8009
+        seed=first+i*8009
         family=FAMILIES[(i//4)%4] if cross else ('simple','mixta','simple','potencia','simple','lognormal')[(i//4)%6]
         site=rng.choice(SITES[i%2])
         operator=rng.choice(GLOVES) if (i//2)%2 else 'sin_guante'
@@ -100,10 +101,10 @@ def extra(name):
     return [(name,i,a) for i,a in enumerate(tasks)]
 
 
-def plan(name):
+def plan(name,first=None):
     if name in ('largas','largas2','cruces'):
-        return extra(name)
-    first=SEEDS[name]
+        return extra(name,first)
+    first=SEEDS[name] if first is None else first
     rng=random.Random(first)
     tasks=[]
     index=0

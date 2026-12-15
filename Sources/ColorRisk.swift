@@ -1,0 +1,89 @@
+import Foundation
+
+// La misma trayectoria y la misma referencia que el cruce principal.
+// La proyección ortogonal mide si cambia la dirección del retorno en RGB.
+// Movimiento, ruido y luz pueden modificarla incluso sin reflejo especular.
+enum ColorRisk {
+  static let names = [
+    "oculto","paso","t50","t63","t80","tramo_medio","tramo_final","desacuerdo","potencia",
+    "rms","deriva","asintota","reposo","recorte","separacion","peor_zona","luz",
+    "ventanas","repetido","racha","reflejo","identidad","meseta","via_auxiliar",
+    "verde","luma","inicial","pares","zonas","pausa","falta_local",
+    "verde_pico","rojo_verde","azul_verde","variacion_pico","desvio_inicio","desvio_medio",
+    "desvio_final","desvio_cola","desvio_extremo","rojo_medio","azul_medio","pendiente_cruce"
+  ]
+
+  static func spectral(_ t:[Double],_ colors:[[RGB]],crossing c:Double) -> [Double]? {
+    guard t.count>=8,c.isFinite,c>0,t[0].isFinite,t[0]>=0,t[0]<c,
+          zip(t,t.dropFirst()).allSatisfy({$0<$1 && $1.isFinite}),
+          colors.count==4,colors.allSatisfy({$0.count==t.count && $0.allSatisfy({
+            $0.r.isFinite && $0.g.isFinite && $0.b.isFinite
+          })}) else {return nil}
+    let end=t.last!
+    let peak=t.indices.filter{t[$0]<=t[0]+min(0.1,c*0.1)}
+    let tail=t.indices.filter{t[$0]>=max(c,end-Stability.longWindow)}
+    guard tail.count>=3 else {return nil}
+    let windows=[(0.0,0.25),(0.25,0.70),(0.70,1.20),(1.20,1.80)]
+    let blocks=windows.map{l,u in t.indices.filter{t[$0]>=l*c && t[$0]<u*c}}
+    var amplitude=[Double](),rg=[Double](),bg=[Double]()
+    var drift=Array(repeating:[Double](),count:4)
+    var midR=[Double](),midB=[Double](),slopes=[Double]()
+    for row in colors {
+      func center(_ x:[Int])->RGB {
+        RGB(r:med(x.map{row[$0].r}),g:med(x.map{row[$0].g}),b:med(x.map{row[$0].b}))
+      }
+      let a=center(peak),z=center(tail)
+      let red=a.r-z.r,green=a.g-z.g,blue=a.b-z.b
+      let norm=red*red+green*green+blue*blue
+      guard norm>=1,norm.isFinite else {return nil}
+      amplitude.append(green)
+      rg.append(red/max(1,green))
+      bg.append(blue/max(1,green))
+      for (k,block) in blocks.enumerated() where !block.isEmpty {
+        var values=[Double](),rs=[Double](),bs=[Double]()
+        for i in block {
+          let r=row[i].r-z.r,g=row[i].g-z.g,b=row[i].b-z.b
+          let lambda=(red*r+green*g+blue*b)/norm
+          let x=r-lambda*red,y=g-lambda*green,u=b-lambda*blue
+          values.append(sqrt((x*x+y*y+u*u)/norm))
+          rs.append(x/sqrt(norm));bs.append(u/sqrt(norm))
+        }
+        drift[k].append(med(values))
+        if k==1 {midR.append(med(rs));midB.append(med(bs))}
+      }
+      func level(_ start:Double,_ stop:Double)->Double? {
+        let ix=t.indices.filter{start*c<=t[$0] && t[$0]<stop*c}
+        return ix.isEmpty ? nil : (med(ix.map{row[$0].g})-z.g)/max(1,green)
+      }
+      if let left=level(0.8,0.95),let right=level(1.05,1.2) {slopes.append(left-right)}
+    }
+    let variation=(amplitude.max()!-amplitude.min()!)/max(1,med(amplitude))
+    var result=[med(amplitude),med(rg),med(bg),variation]
+    result+=drift.map{$0.isEmpty ? -1 : med($0)}
+    result+=[drift.flatMap{$0}.max() ?? -1,med(midR),med(midB),med(slopes)]
+    return result.allSatisfy(\.isFinite) ? result : nil
+  }
+
+  static func features(_ m:Measurement) -> [Double]? {
+    guard let p=m.pulp,let d=m.motorReview,let q=m.quality,
+          let region=m.shot,region.contains(m.c.start),q.observed.count==4,
+          m.t.indices.contains(m.c.start) else {return nil}
+    let c=q.crossing.value
+    let t=m.t[m.c.start...].map{$0-m.clockStart}
+    let colors=p.sectorRGB.map{Array($0.dropFirst(m.c.start-region.lowerBound))}
+    guard let optics=spectral(t,colors,crossing:c) else {return nil}
+    let a=q.observed[0].value,b=q.observed[1].value,u=q.observed[2].value
+    let fit=q.fitted.map{($0.value-c)/c} ?? -2
+    var v=[t[0]/c,q.frame/c,a/c,b/c,u/c,(u-b)/c,(c-u)/c,fit,q.power ?? -1]
+    v+=[q.error ?? -1,(q.slope ?? 0)*c,q.offset ?? -2,q.restDifference ?? -2,
+        q.sensitivity/c,m.spread/c,p.worst,d.follow.opticalRange]
+    v+=[d.follow.delta.map{$0/c} ?? -2,p.spatial.repeated,p.spatial.longest/c,
+        Double(q.glareVotes ?? -1),q.identity?.reliable==true ? 1:0,
+        q.state == .stable ? 1:0,q.rescued || p.gains != nil || p.chromatic ? 1:0]
+    if let e=d.endpoint {
+      v+=[(e.green-c)/c,(e.luma-c)/c,(e.early-c)/c,e.pairError/c,e.zoneError/c,e.pause/c,0]
+    } else {v+=[0,0,0,0,0,0,1]}
+    v+=optics
+    return v.count==names.count && v.allSatisfy(\.isFinite) ? v : nil
+  }
+}
