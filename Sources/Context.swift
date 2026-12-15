@@ -24,7 +24,6 @@ struct MotorReview {
     case sectorAgreement = "ritmo_concordante"
     case blockAgreement = "bloques_concordantes"
     case endpointAgreement = "cruce_local_concordante"
-    case endpointConflict = "cruce_local_discordante"
     case timing = "resolucion_temporal"
     case confirmed = "cruce_confirmado"
     case level = "final_estable"
@@ -44,7 +43,6 @@ struct MotorReview {
       case .sectorAgreement: return "Las zonas difieren en contraste, pero conservan el ritmo al cambiar la ventana y alternar los cuadros."
       case .blockAgreement: return "El cruce se conserva al quitar cuadros repetidos y al comprobar las zonas en bloques de tiempo alternos."
       case .endpointAgreement: return "El verde, la luminosidad y el tramo inicial respaldan el cruce en la zona medida."
-      case .endpointConflict: return "El cambio final de color discrepa entre métodos. Revisa el intervalo y usa el original de la cámara."
       case .timing: return "La duración de los cuadros repetidos, el muestreo y la diferencia entre cálculos dejan demasiada incertidumbre para una cifra."
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
@@ -68,7 +66,6 @@ struct MotorReview {
   let spatial:SpatialReview?
   var pointLimits:[PointLimit] {
     var limits=[PointLimit]()
-    if context == .endpointConflict {limits.append(.endpoint)}
     if spatial?.sparse == true && context != .endpointAgreement {limits.append(.repeated)}
     if spatial?.state == .uneven && context != .sectorAgreement && context != .blockAgreement && context != .endpointAgreement {limits.append(.spatial)}
     if follow.state == .unstable {limits.append(.growing)}
@@ -88,6 +85,16 @@ struct MotorReview {
   var hiddenFraction: Double?
   var temporal:TemporalReview?
   var endpoint:EndpointReview?
+  enum LocalStatus:String {
+    case conflict = "discrepancia_extrema"
+    case limited = "apoyo_limitado"
+    case consistent = "concordancia_local"
+  }
+  var localStatus:LocalStatus? {
+    guard let endpoint else {return nil}
+    if endpoint.conflict && (spatial?.repeated ?? 0)>0 {return .conflict}
+    return endpoint.supported ? .consistent : .limited
+  }
 
   // El control vecino solo detecta variaciones. Restarlo al pulpejo
   // también puede borrar cambios de color reales compartidos.
@@ -241,17 +248,9 @@ struct MotorReview {
           let rgb=sectorRGB,let spatial,
           let check=EndpointReview.inspect(t,zones,rgb,quality:q) else {return old}
     old.endpoint=check
-    func updated(_ state:Context,confirmed:Bool) -> MotorReview {
-      var next=MotorReview(follow:old.follow,spatial:spatial,engine:confirmed ? .crossing:.none,
-        context:state,value:confirmed ? q.crossing.value:nil,anchor:old.anchor,
-        controlRange:old.controlRange,followUp:old.followUp,needed:old.needed,
-        disagreement:old.disagreement,hiddenFraction:old.hiddenFraction,temporal:old.temporal)
-      next.endpoint=check
-      return next
-    }
-    if !old.limitsPoint {
-      return spatial.repeated>0 && check.conflict ? updated(.endpointConflict,confirmed:false) : old
-    }
+    // La discordancia extrema es informativa. En la primera prueba retiró
+    // una cifra correcta. Ninguna lectura previa se degrada por este aviso.
+    guard old.limitsPoint else {return old}
     // No repetir el análisis de identidad con otra zona ni suplir un ajuste ausente.
     guard old.context == .timing || old.context == .limited, check.supported,
           q.crossing.value>=5,q.glareVotes != nil,!q.glareWarning,
@@ -259,8 +258,10 @@ struct MotorReview {
           let fraction=hiddenRecovery(t[0],fit.value,shape),fraction<=0.10,
           contrastCheck(t,zones,q,worst:worst,gap:gap,follow:old.follow)
     else {return old}
-    old.hiddenFraction=fraction
-    return updated(.endpointAgreement,confirmed:true)
+    return MotorReview(follow:old.follow,spatial:spatial,engine:.crossing,
+        context:.endpointAgreement,value:q.crossing.value,anchor:old.anchor,
+        controlRange:old.controlRange,followUp:old.followUp,needed:old.needed,
+        disagreement:old.disagreement,hiddenFraction:fraction,temporal:old.temporal,endpoint:check)
   }
 
   private static func baseline(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
@@ -344,7 +345,7 @@ extension MotorReview {
     "variacion_verde_s","suma_control_temporal_s","margen_temporal_s","zonas_patron_reflejo_rgb",
     "cruce_verde_s","cruce_luma_s","proyeccion_inicial_s","pausa_local_s",
     "desviacion_zonas_s","desviacion_pares_s","suma_espacial_s","suma_local_s",
-    "tolerancia_local_s","cambios_antes_90","cambios_desde_90"
+    "tolerancia_local_s","cambios_antes_90","cambios_desde_90","apoyo_cruce_local"
   ]
   static func fields(_ decision:MotorReview?,quality:RecoveryQuality?=nil) -> [String] {
     let limits=quality?.limitations.map(\.rawValue).joined(separator:"|") ?? ""
@@ -361,7 +362,8 @@ extension MotorReview {
     let local=decision?.endpoint
     check += [f(local?.green),f(local?.luma),f(local?.early),f(local?.pause),
               f(local?.zoneError),f(local?.pairError),f(local?.spaceCost),f(local?.timeCost),
-              f(local?.tolerance),local.map{String($0.before)} ?? "",local.map{String($0.after)} ?? ""]
+              f(local?.tolerance),local.map{String($0.before)} ?? "",local.map{String($0.after)} ?? "",
+              decision?.localStatus?.rawValue ?? ""]
     guard let d=decision else {
       return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }

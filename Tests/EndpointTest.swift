@@ -79,15 +79,15 @@ import Foundation
       replicates:q.replicates,fitReplicates:q.fitReplicates,rescued:false,identity:q.identity,glareVotes:0)
     q=alteredQ
     let conflict=review(slow,regular)
-    precondition(conflict.context == .endpointConflict && conflict.pointLimits == [.endpoint])
-    precondition(conflict.value==nil && conflict.endpoint!.observed==q.crossing.value)
+    precondition(conflict.localStatus == .conflict && !conflict.limitsPoint)
+    precondition(conflict.value==q.crossing.value && conflict.endpoint!.observed==q.crossing.value)
     let clear=SpatialReview(state:.regular,repeated:0,longest:0,sparse:false)
-    precondition(!review(slow,clear).limitsPoint)
+    precondition(review(slow,clear).localStatus == .limited)
     let fast=Array(repeating:t.map{sample(pow(10.0,-pow($0/4,1.45)))},count:4)
-    precondition(!review(fast,regular).limitsPoint)
+    precondition(review(fast,regular).localStatus == .limited)
     let exported=MotorReview.fields(checked,quality:q)
-    precondition(exported.count==MotorReview.csvNames.count && exported.suffix(11).allSatisfy{Double($0) != nil})
-    precondition(MotorReview.fields(nil,quality:q).suffix(11).allSatisfy{$0.isEmpty})
+    precondition(exported.count==MotorReview.csvNames.count && exported.last=="concordancia_local" && exported.dropLast().suffix(11).allSatisfy{Double($0) != nil})
+    precondition(MotorReview.fields(nil,quality:q).suffix(12).allSatisfy{$0.isEmpty})
     print("Proyección, controles de color, pausas locales, signos, identidad y exportación correctos.")
   }
 }

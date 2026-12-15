@@ -50,6 +50,7 @@ import Foundation
               r["localHold"]=e.pause;r["localPairs"]=e.pairError;r["localZones"]=e.zoneError
               r["localSpace"]=e.spaceCost;r["localTime"]=e.timeCost;r["localTolerance"]=e.tolerance
               r["freshLeft"]=e.before;r["freshRight"]=e.after
+              r["localStatus"]=d.localStatus?.rawValue
               r["localSupport"]=e.supported;r["localConflict"]=e.conflict
             }
             r["hiddenFraction"]=d.hiddenFraction

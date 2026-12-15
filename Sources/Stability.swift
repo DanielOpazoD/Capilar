@@ -23,7 +23,6 @@ enum PointLimit: String {
   case spatial = "contraste_desigual"
   case growing = "ajuste_creciente"
   case optical = "control_variable"
-  case endpoint = "discordancia_cruce_local"
   case possibleGlare = "posible_reflejo_rgb"
   case missingReview = "revision_incompleta"
   case axis = "eje_local"

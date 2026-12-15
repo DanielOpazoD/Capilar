@@ -30,7 +30,6 @@ private extension PointLimit {
     case .axis: return "El eje solo se distingue por contraste local"
     case .spectrum: return "Se necesitó verificar el reflejo en cuatro zonas"
     case .exposureSupport: return "Se necesitó compensar la exposición"
-    case .endpoint: return "Los canales discrepan al final de la recuperación."
     case .possibleGlare: return "Posible reflejo en varias zonas. Repite con luz difusa."
     case .gradual: return "La retirada prolongó la oclusión"
     }
@@ -764,7 +763,7 @@ struct Content: View {
         VStack(alignment:.leading,spacing:5) {
           Text(engine == .none ? "Sin selección" : "Contraste · "+engine.title)
             .font(.headline).foregroundStyle(ink)
-          Text(d.context == .confirmed ? "Los cálculos coinciden. La exactitud del tiempo sigue sin comprobarse." : d.context.message)
+          Text(d.context == .confirmed ? "El cruce y el ajuste coinciden. La exactitud del tiempo sigue sin comprobarse." : d.context.message)
         }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
           .background(engine == .none ? Color.orange.opacity(0.12) : teal.opacity(0.09),
                       in:RoundedRectangle(cornerRadius:10))
@@ -841,10 +840,12 @@ struct Content: View {
         if let e=d.endpoint {
           VStack(alignment:.leading,spacing:5) {
             Label("Color cerca del 90 %",systemImage:"waveform.path").font(.headline)
-            if d.context == .endpointConflict {
-              Text("El color se repite y los canales difieren demasiado. Repite la toma con el archivo original.").bold()
-            } else if d.context == .endpointAgreement {
-              Text("Los cuadros que rodean el cruce aportan suficiente información para mostrar una cifra.")
+            if d.localStatus == .conflict {
+              Text("Discrepancia extrema. El color se repite y los canales se apartan del cruce. Comprueba el archivo original.").bold()
+            } else if d.localStatus == .limited {
+              Text("El control local no pudo confirmar el cruce. La compresión puede alterar el color.")
+            } else {
+              Text("El control local coincide con el cruce. Esto no garantiza la exactitud.")
             }
             Text("Mayor pausa de color  "+fmt(e.pause)+" s")
             Text("Cambios antes y desde el cruce  \(e.before) y \(e.after)")
@@ -902,6 +903,12 @@ struct Content: View {
         if q.glareWarning {
           Text("Posible reflejo. Repite con luz difusa.\nSolo para investigación.")
             .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.motorReview?.localStatus == .conflict {
+          Text("Discrepancia extrema de color.\nSolo para investigación.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.motorReview?.localStatus == .limited {
+          Text("Cruce sin confirmación local.\nRevisa el original. Solo investigación.")
+            .font(.callout).foregroundStyle(.yellow).fixedSize(horizontal:false,vertical:true)
         } else {
           Text("El tiempo y su intervalo pueden ser imprecisos. Solo para investigación.")
             .font(.callout).fixedSize(horizontal:false,vertical:true)
@@ -944,7 +951,8 @@ struct Content: View {
         Text((detail.chromatic ? "4 zonas · G/R y verde · " : "4 cuadrantes · dispersión ")+fmt(m.spread)+" s").font(.callout)
           .help("Mediana de las diferencias absolutas entre el cruce del 90 % de cada zona y el cruce conjunto. El retorno se interpola entre dos cuadros visibles.")
         Text((detail.flags.contains("rojo_al_limite") ? "Rojo al límite. " : "") +
-          (m.motorReview?.context == .confirmed ? "El color se estabilizó. Comprueba que el círculo verde siga el mismo pulpejo." :
+          (q.reportPoint && m.motorReview?.localStatus == .conflict ? "El color se repite y los canales difieren. No interpretes la cifra sin revisar la grabación." :
+           m.motorReview?.context == .confirmed ? "El color se estabilizó. Comprueba que el círculo verde siga el mismo pulpejo." :
            m.motorReview?.context.message ?? "La retirada puede preceder al cese de presión."))
           .font(.callout).foregroundStyle(.white.opacity(0.86)).fixedSize(horizontal:false,vertical:true)
         Spacer(minLength:0)
