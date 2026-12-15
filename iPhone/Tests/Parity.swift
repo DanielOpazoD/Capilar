@@ -98,7 +98,11 @@ enum Parity {
     let m = reading.measurement
     let delta = m.clockDuration - t
     log("\(prefix) retirada=\(m.clockStart) T90=\(m.clockDuration) delta=\(delta) intervalo=\(reading.interval) cifra=\(reading.seconds != nil)")
-    try check((reading.seconds != nil) == f.point, "categoría de " + f.name)
+    try check(reading.quality.reportPoint == f.point, "categoría del motor de " + f.name)
+    if f.name != "Destello" {
+      let visible = try reading.forPresentation()
+      try check((visible.seconds != nil) == f.point, "presentación en iPhone de " + f.name)
+    }
     try check(abs(m.clockStart-onset) < 0.005,"retirada de " + f.name)
     try check(m.box(at:m.release) != nil,"pulpejo")
     try check(abs(reading.videoTime(m.end).seconds-m.end-clip.offset) < 0.0001,"reloj")
@@ -116,8 +120,18 @@ enum Parity {
       try check(reading.quality.limitations.contains(.repeated),"color repetido")
       if fixed { try check(m.pointSupport?.reason == "color_repetido","comparación de investigación") }
     case "Destello":
-      try check(reading.quality.glareWarning && m.colorEstimate?.light == true &&
-                reading.warnings.first?.contains("falsa") == true, "doble aviso")
+      let both = reading.quality.glareWarning && m.colorEstimate?.light == true
+      log("\(prefix) zonas=\(reading.quality.glareVotes ?? -1) modelo=\(m.colorEstimate?.light == true) compensación=\(m.pulp?.gains != nil) veto=\(reading.rejectReflection)")
+      if fixed || hash == f.hash {
+        try check(both && reading.warnings.first?.contains("falsa") == true, "doble aviso con los mismos píxeles")
+      } else if !both {
+        log("::warning::Cambió el doble aviso del motor con el decodificador de MP4.")
+      }
+      var blocked = false
+      do { _ = try reading.forPresentation() }
+      catch let e as Problem where e.message.contains("reflejo") { blocked = true }
+      try check(blocked && reading.seconds == nil && reading.csv(simulation:true).isEmpty,
+                "bloqueo de la lectura falsa y su CSV")
     default: break
     }
     let match = abs(delta) < 0.005 && PhoneReading.format(t) == PhoneReading.format(m.clockDuration)

@@ -27,7 +27,9 @@ El proyecto no contiene certificados ni cuentas. Un archivo de simulador solo se
 | Solo intervalo | No se confirmó una cifra suficientemente estable. El tiempo real podría quedar fuera de ese rango. |
 | Sin medición | La app muestra el motivo de la abstención o el problema de lectura. No sustituye el tiempo ausente por cero. |
 
-Los cruces de 5 a 10 s con respaldo experimental pueden consultarse por separado cuando el motor lo permite. El ejemplo de destello de las pruebas genera una cifra errónea con dos avisos. El piloto no debe usarse para decidir una conducta clínica. La precisión y el rendimiento en un iPhone físico siguen pendientes de evaluación.
+Los cruces de 5 a 10 s con respaldo experimental pueden consultarse por separado cuando el motor lo permite. El piloto no debe usarse para decidir una conducta clínica. La precisión y el rendimiento en un iPhone físico siguen pendientes de evaluación.
+
+En iPhone hay una comprobación adicional antes de presentar una cifra. Se pide otra toma si el modelo de color advierte de un reflejo o si, tras compensar la iluminación global, al menos tres de las cuatro zonas siguen mostrando un posible reflejo. Cuando se activa, se bloquean tanto la lectura completa como su exportación. La regla puede descartar recuperaciones reales y no evita todos los falsos positivos. Los resultados que ya eran solo intervalos conservan los avisos del motor. El cálculo del Mac no ha cambiado.
 
 ## Privacidad y datos
 

@@ -67,8 +67,22 @@ struct PhoneReading {
   let length: Double
   let hdr: Bool
 
-  // El valor para el titular solo puede venir de la decisión del motor.
-  var seconds: Double? { quality.reportPoint ? quality.crossing.value : nil }
+  // Una compensación global de luz no corrige necesariamente un reflejo local.
+  // En iPhone pueden cambiar los votos y el clasificador al decodificar un MP4.
+  // El filtro es solo de presentación. Nunca promueve un intervalo a cifra.
+  var rejectReflection: Bool {
+    quality.reportPoint && (measurement.colorEstimate?.light == true ||
+                            (quality.glareWarning && measurement.pulp?.gains != nil))
+  }
+
+  func forPresentation() throws -> Self {
+    if rejectReflection {
+      throw Problem("Un posible reflejo puede imitar la recuperación del color. Repite la toma con luz difusa y evita el brillo sobre la yema.")
+    }
+    return self
+  }
+
+  var seconds: Double? { quality.reportPoint && !rejectReflection ? quality.crossing.value : nil }
   var interval: String {
     Self.format(quality.crossing.lower) + "–" + Self.format(quality.crossing.upper) + " s"
   }
@@ -117,6 +131,7 @@ struct PhoneReading {
   }
 
   func csv(simulation: Bool) -> String {
+    guard !rejectReflection else { return "" }
     let rows = measurement.export14().split(separator: "\n").enumerated().map { i, line in
       String(line) + (i == 0 ? ",modo,patron_sintetico" : ",automatico," + (simulation ? "1" : "0"))
     }

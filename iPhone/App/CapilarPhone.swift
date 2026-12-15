@@ -53,7 +53,8 @@ private struct ImportedVideo: Transferable {
           Task { @MainActor [weak self] in self?.update(value, key) }
         }
         try Task.checkCancellation()
-        await self?.finish(.result(movie, result), key)
+        let visible = try result.forPresentation()
+        await self?.finish(.result(movie, visible), key)
       } catch {
         guard !Task.isCancelled else { return }
         let reason: String
