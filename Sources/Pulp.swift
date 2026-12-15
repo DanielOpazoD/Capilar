@@ -886,6 +886,9 @@ enum Pulp {
                                     review:review,worst:detail.worst,gap:m.spread)
     }
     result.quality=presentation
+    // Lectura cerrada. Este resultado secundario nunca selecciona otro dedo,
+    // mueve el reloj ni vuelve a habilitar una medición rechazada.
+    result.colorEstimate=ColorRisk.assess(result)
     return result
   }
 
@@ -1428,8 +1431,8 @@ extension Measurement {
     var rows=["version,metodo,t_s,evento,retirada_s,despeje_s,pico_s,fin_s,desde_retirada_s,t90_visible_s,rojo,verde,azul,log_GR_x100,recuperacion_pct,roi_x,roi_y,roi_ancho,roi_alto,control_x,control_y,control_ancho,control_alto,control_log_GR_x100,fraccion_rojo_252,zonas,dispersion_s,referencia,avisos,q1_pct,q2_pct,q3_pct,q4_pct,desacuerdo_max_rms,metodo_color,ganancia_referencia"]
     func v(_ x:Double)->String{String(format:"%.6f",x)}
     func rect(_ a:CGRect)->[String]{[a.minX,a.minY,a.width,a.height].map(v)}
-    let extra=RecoveryQuality.fields(quality,clock:clockStart)+MotorReview.fields(motorReview,quality:quality)
-    rows[0]+=","+(RecoveryQuality.csvNames+MotorReview.csvNames).joined(separator:",")
+    let extra=RecoveryQuality.fields(quality,clock:clockStart)+MotorReview.fields(motorReview,quality:quality)+ColorRisk.fields(colorEstimate)
+    rows[0]+=","+(RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames).joined(separator:",")
     let landmarks=[clockStart,t[span.lowerBound],release,end,clockDuration,seconds].map(v)
     for i in t.indices {
       var e=[String]()
@@ -1438,7 +1441,7 @@ extension Measurement {
       if i==c.start {e.append("pico")}
       if i==c.end {e.append("T90")}
       if let start=quality?.stableFrom, abs(t[i]-clockStart-start)<1e-7 {e.append("meseta")}
-      var row=["2.1.14","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
+      var row=["2.1.15","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
       if span.contains(i) {
         let k=i-span.lowerBound, rgb=area.rgb[i]
         row += [v(rgb.r),v(rgb.g),v(rgb.b),v(detail.legacy[k]),i>=c.start ? v(percent(i)):""]

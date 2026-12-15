@@ -441,7 +441,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.14").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.15").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -770,6 +770,36 @@ struct Content: View {
       .padding(11).background(paper,in:RoundedRectangle(cornerRadius:10))
   }
 
+  private func colorSummary(_ value:ColorEnvelope.Output, _ m:Measurement) -> some View {
+    VStack(alignment:.leading,spacing:7) {
+      if value.light {
+        Label("Evolución del color · Posible reflejo fijo",systemImage:"sun.max").font(.headline)
+        Text("El modelo detectó cambios a lo largo del video parecidos a los de un reflejo. Este aviso puede aparecer aunque ninguna zona lo indique por separado.")
+      }
+      if let lo=value.lo,let hi=value.hi {
+        Text("Puede haber reflejos sin aviso. Un rango estrecho también puede dejar fuera el tiempo real.")
+          .font(.callout.bold()).fixedSize(horizontal:false,vertical:true)
+        DisclosureGroup {
+          VStack(alignment:.leading,spacing:6) {
+            Text(fmt(floor(100*lo)/100)+"–"+fmt(ceil(100*hi)/100)+" s")
+              .font(.title3.monospacedDigit().weight(.semibold))
+            Text("Estimación del error a partir de videos simulados. El T90 y su intervalo original se conservan.")
+              .font(.callout)
+            HStack {
+              Button("Límite inferior") {comparing=false;s.seek(m.clockStart+lo)}
+              if let end=m.t.last,m.clockStart+hi<=end {
+                Button("Límite superior") {comparing=false;s.seek(m.clockStart+hi)}
+              }
+            }.buttonStyle(.plain).foregroundStyle(teal).bold()
+          }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,5)
+        } label: {
+          Text("Rango experimental").font(.headline)
+        }.tint(teal)
+      }
+    }.fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,alignment:.leading)
+      .padding(11).background(paper,in:RoundedRectangle(cornerRadius:10))
+  }
+
   func comparisonDetails(_ q:RecoveryQuality) -> some View {
     let review=s.result?.motorReview
     let engine=review?.engine ?? MotorReview.Engine.none
@@ -820,7 +850,7 @@ struct Content: View {
       if let votes=q.glareVotes {
         Text(q.glareWarning
           ? "Posible reflejo en \(votes) de 4 zonas. La luz puede imitar la recuperación. Repite con luz difusa."
-          : "Zonas con patrón de reflejo  \(votes) de 4")
+          : "Control por zonas · \(votes) de 4 con patrón de reflejo")
           .font(.callout).foregroundStyle(q.glareWarning ? Color(red:0.60,green:0.27,blue:0.03) : mute)
           .fixedSize(horizontal:false,vertical:true)
       }
@@ -834,8 +864,11 @@ struct Content: View {
       }
       motorRow("Cruce observado","Referencia principal",q.reportPoint ? fmt(q.crossing.value)+" s" :
           interval(q.crossing),active:engine == .crossing)
-      if let shape=review?.curve {curveCard(shape)}
       if q.reportPoint {Text("Rango del cruce  "+interval(q.crossing)).foregroundStyle(mute)}
+      if let m=s.result,let value=m.colorEstimate,value.light || value.lo != nil {
+        colorSummary(value,m)
+      }
+      if let shape=review?.curve {curveCard(shape)}
       if q.reportPoint,!q.glareWarning,let updated=review?.refresh,let m=s.result {
         // Mostrar la diferencia de las dos cifras visibles. El CSV conserva
         // la diferencia calculada antes del redondeo.
@@ -968,6 +1001,9 @@ struct Content: View {
           .lineLimit(1).minimumScaleFactor(0.8)
         if q.glareWarning {
           Text("Posible reflejo. Repite con luz difusa.\nSolo para investigación.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if m.colorEstimate?.light == true {
+          Text("Posible reflejo fijo. Revisa el color en Ver T90 y motores.")
             .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
         } else if m.motorReview?.lightConflict == true {
           Text("Posible retraso por la luz.\nFija la exposición y repite la toma.").font(.callout.bold())
@@ -1301,7 +1337,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.14", id: "main") {
+    Window("Capilar 2.1.15", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

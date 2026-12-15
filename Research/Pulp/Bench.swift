@@ -21,6 +21,10 @@ import Foundation
            let x=ColorRisk.features(z) {r["colorFeatures"]=x}
         if let q=z.quality {
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            if ProcessInfo.processInfo.environment["CAPILAR_COLOR"]=="1",let v=z.colorEstimate {
+              r["learnedLo"]=v.lo;r["learnedHi"]=v.hi
+              r["learnedLight"]=v.light;r["learnedScore"]=v.score
+            }
             r["glareVotes"]=q.glareVotes
             r["limits"]=q.limitations.map(\.rawValue)
             if let v=q.identity {

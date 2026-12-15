@@ -87,3 +87,20 @@ enum ColorRisk {
     return v.count==names.count && v.allSatisfy(\.isFinite) ? v : nil
   }
 }
+
+extension ColorRisk {
+  static let csvNames=["modelo_color_min_s","modelo_color_max_s","modelo_color_reflejo","modelo_color_estado"]
+
+  static func fields(_ value:ColorEnvelope.Output?) -> [String] {
+    guard let value else {return ["","","","sin_evaluacion"]}
+    func format(_ v:Double?) -> String {v.map{String(format:"%.6f",$0)} ?? ""}
+    return [format(value.lo),format(value.hi),value.light ? "1":"0",
+            value.lo == nil ? "solo_luz":"rango_experimental"]
+  }
+
+  static func assess(_ m:Measurement) -> ColorEnvelope.Output? {
+    guard let model=ColorEnvelope.bundled,let q=m.quality,let x=features(m) else {return nil}
+    return model.predict(x,crossing:q.crossing.value,lo:q.crossing.lower,hi:q.crossing.upper,
+                         state:q.state.rawValue)
+  }
+}

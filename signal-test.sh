@@ -20,3 +20,5 @@ swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/Refres
 build/RefreshTest
 swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context,CurveCheck}.swift Tests/CurveCheckTest.swift -o build/CurveCheckTest
 build/CurveCheckTest
+swiftc -O Sources/ColorEnvelope.swift Tests/ColorEnvelopeTest.swift -o build/ColorEnvelopeTest
+build/ColorEnvelopeTest
