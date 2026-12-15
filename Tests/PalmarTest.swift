@@ -283,6 +283,16 @@ import SwiftUI
       try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/estable216.png"))
     }
 
+    var reflection=sample
+    reflection.quality?.glareVotes=3
+    s.result=reflection
+    let amber=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
+    guard let warning=ImageRenderer(content:amber).cgImage else {throw Problem("Falta aviso RGB.")}
+    try NSBitmapImageRep(cgImage:warning).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/aviso2111.png"))
+    let warningDetail=Content(s:s).comparisonDetails(reflection.quality!)
+    if let cg=ImageRenderer(content:warningDetail).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/avisoDetalle2111.png"))
+    }
     // Un tiempo bien repetible en la curva puede proceder de cuadros
     // sin información de color nueva. El panel debe distinguir ambos casos.
     let repeated=SpatialReview(state:.regular,repeated:0.72,longest:0.57,sparse:true)

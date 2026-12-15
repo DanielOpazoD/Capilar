@@ -780,8 +780,11 @@ struct Content: View {
         }.font(.callout).foregroundStyle(ink).fixedSize(horizontal:false,vertical:true)
       }
       if let votes=q.glareVotes {
-        Text("Color compatible con reflejo en \(votes) de 4 zonas.")
-          .font(.caption).foregroundStyle(q.glareWarning ? Color.orange : mute)
+        Text(q.glareWarning
+          ? "Posible reflejo en \(votes) de 4 zonas. La luz puede imitar la recuperación. Repite con luz difusa."
+          : "Zonas con patrón de reflejo  \(votes) de 4")
+          .font(.callout).foregroundStyle(q.glareWarning ? Color(red:0.60,green:0.27,blue:0.03) : mute)
+          .fixedSize(horizontal:false,vertical:true)
       }
       if !q.reportPoint && !q.limitations.isEmpty {
         VStack(alignment:.leading,spacing:3) {
@@ -877,12 +880,12 @@ struct Content: View {
           .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
           .lineLimit(1).minimumScaleFactor(0.8)
         if q.glareWarning {
-          Label("Posible reflejo. Repite con luz difusa antes de interpretar el tiempo.",
-                systemImage:"exclamationmark.triangle.fill")
+          Text("Posible reflejo. Repite con luz difusa.\nSolo para investigación.")
             .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else {
+          Text("El tiempo y su intervalo pueden ser imprecisos. Solo para investigación.")
+            .font(.callout).fixedSize(horizontal:false,vertical:true)
         }
-        Text("El tiempo y su intervalo pueden ser imprecisos. Solo para investigación.")
-          .font(.callout).fixedSize(horizontal:false,vertical:true)
         Button {comparing.toggle()} label: {
           Label("Ver T90 y motores",systemImage:"waveform.path.ecg")
             .frame(maxWidth:.infinity)
