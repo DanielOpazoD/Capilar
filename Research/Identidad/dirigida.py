@@ -27,15 +27,15 @@ def design():
     return list(enumerate(cases))
 
 
-def render(task):
+def render(task,group='dirigida',base=1308134729):
     i,(scene,look,duration,lag)=task
-    seed=1308134729+2857*i
+    seed=base+2857*i
     effect=Contrast(seed,'simple','fija',False,False)
     effect.uneven=True
     effect.shape=1.45
     effect.lag=lag
     effect.encoding=lambda hz,_:['-crf','6','-g',str(max(1,hz//2))]
-    row=manos.render(('dirigida',i,scene,seed,look,False),duration=duration,
+    row=manos.render((group,i,scene,seed,look,False),duration=duration,
                      tail=0,stress=effect,recording=max(15,3.6*(duration or 0)),rest_time=1.5)
     return dict(row,phase=effect.phase,registro='completo' if duration else 'control',
                 calidad='minima_compresion',luz='fija',familia='simple')
