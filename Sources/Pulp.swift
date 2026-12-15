@@ -789,6 +789,7 @@ enum Pulp {
     }
     // Este veto es posterior a la elección única y a los reintentos.
     // No habilita otro dedo ni otra referencia.
+    if let issue=detail.identity?.conflict {throw Problem(issue.rawValue)}
     if detail.spatial.state == .extreme {
       throw Problem("El cambio de color y su ritmo difieren mucho entre zonas. Centra el pulpejo y repite con luz uniforme.")
     }
@@ -817,6 +818,7 @@ enum Pulp {
     // La comparación es posterior a la decisión original. No se intenta
     // otro sitio, reloj ni referencia si el análisis secundario se abstiene.
     var presentation=quality
+    presentation.identity=detail.identity
     let flags=detail.flags.split(separator:"|")
     let routes=[PointLimit.axis,.gradual,.exposureSupport,.spectrum].filter {flags.contains(Substring($0.rawValue))}
     if !routes.isEmpty {
@@ -1006,6 +1008,132 @@ enum Pulp {
     }
     return false
   }
+  // El dedo que queda visible al final determina una pista, nunca una
+  // puntuación de recuperación. La pista nueva solo puede vetar la original.
+  private static func identity(_ f:[PixelFrame],_ paths:[[Site]],_ sites:[Site],
+                               _ t:[Double],_ first:Int,_ move:Int,_ rest:Range<Int>?) -> FingerReview {
+    let target=sites[0], last=sites.last!
+    let otherTips=paths.last!.filter {abs($0.x-last.x)>0.65*last.d}
+    var report=FingerReview(neighbors:otherTips.count)
+    // La ida desde el primer cuadro libre debe reproducir la vuelta. Una
+    // bifurcación, una fusión o una permuta no se resuelve eligiendo otro dedo.
+    for j in 1..<sites.count {
+      let candidates=paths[first+j].filter { sites[j-1].similar($0,0.19) }
+      guard candidates.count==1, candidates[0].similar(sites[j],0.001) else {
+        report.conflict = .track
+        return report
+      }
+    }
+    // Volver al tramo previo a la oclusión por posición y diámetro de
+    // falange. No inferir qué pulpejo recibió presión por la señal RGB.
+    if let rest {
+      let sample=rest.filter {t[$0]<=t[rest.upperBound-1]-0.15}
+      let matches=sample.map {i in paths[i].filter {target.similar($0,0.40)}}
+      let single=matches.compactMap{$0.count==1 ? $0[0]:nil}
+      report.linked=sample.count>=4 && single.count*4>=3*sample.count
+      if matches.contains(where:{$0.count>1}) {report.conflict = .track;return report}
+      if report.linked {
+        report.displacement=med(single.map {hypot($0.x-target.x,$0.y-target.y)/target.d})
+      }
+    }
+    let before=(0..<move).filter {t[move]-t[$0]<=0.32}
+    let visible=before.filter {i in paths[i].contains {target.similar($0,0.19)}}
+    report.covered=before.count>=3 && visible.count*4<=before.count
+    guard !otherTips.isEmpty else {return report}
+    for tip in otherTips {
+      let sign=tip.x>last.x ? 1.0 : -1.0
+      var back=[tip]
+      for j in stride(from:paths.count-2,through:0,by:-1) {
+        let match=paths[j].filter {back.last!.similar($0,0.19)}
+        guard match.count==1 else {break}
+        // El orden de las falanges no puede invertirse ni los dos
+        // contornos converger en el mismo sitio después de la retirada.
+        if j>=first {
+          let q=sites[j-first]
+          if (match[0].x-q.x)*sign<0.50*min(q.d,match[0].d) {
+            report.conflict = .track
+            return report
+          }
+        }
+        back.append(match[0])
+      }
+      let start=t.count-back.count, other=back.last!
+      // Si el dedo aún era visible antes de la retirada pero un vecino
+      // estaba cubierto, su desaparición tardía puede ser solo un barrido.
+      let neighborCovered=before.filter {i in !paths[i].contains {other.similar($0,0.24)}}
+      if before.count>=4,visible.count*4>=3*before.count,
+         neighborCovered.count*4>=3*before.count, start>=move,
+         t[start]-t[move]<0.85,first>move {
+        report.conflict = .sweep
+        return report
+      }
+      // Dos frentes de compresión pueden salir por lados opuestos. Para
+      // reconocerlos no hay que esperar que ambas puntas estén del todo
+      // a la vista. Comparar cada flanco exterior con la misma falange libre.
+      func exterior(_ s:Site,_ sign:Double,_ opened:Int) -> Bool {
+        guard before.count>=3,opened>=move,t[opened]-t[move]<=0.85 else {return false}
+        let clear=t.count-1
+        var changed=0,available=0
+        for x in [0.61,0.72,0.81] {
+          for y in [-0.25,-0.12,0.0,0.12,0.25] {
+            let p=s.at(x*sign,y)
+            guard let free=value(f[clear],p,1.25) else {continue}
+            let differences=before.suffix(6).compactMap {i in value(f[i],p,1.25)?.rgb.delta(free.rgb)}
+            guard differences.count>=3 else {continue}
+            available+=1
+            if med(differences)>25 {changed+=1}
+          }
+        }
+        return available>=6 && changed*3>=2*available
+      }
+      if report.covered,neighborCovered.count*4>=3*before.count,
+         exterior(target,-sign,first),exterior(other,sign,start) {
+        report.conflict = .doubleContact
+        return report
+      }
+      if let rest,report.linked {
+        let paired=rest.compactMap {i -> Double? in
+          let a=paths[i].filter{target.similar($0,0.40)}
+          let b=paths[i].filter{other.similar($0,0.40)}
+          guard a.count==1,b.count==1 else {return nil}
+          return (b[0].x-a[0].x)*sign/min(a[0].d,b[0].d)
+        }
+        if paired.count>=3,med(paired)<0.5 {report.conflict = .track;return report}
+      }
+      let entry=max(move,start)
+      guard t[entry]-t[move]<=0.85 else {report.allChecked=false;continue}
+      func contrast(_ i:Int) -> Double? {
+        let s=back[t.count-1-i]
+        guard let pad=value(f[i],s.at(0,0),s.d*0.16),
+              let shaft=value(f[i],s.at(0,0.94),s.d*0.12),
+              min(pad.rgb.r,shaft.rgb.r)>35, pad.high<0.05 else {return nil}
+        return pad.color-shaft.color
+      }
+      let early=(entry..<t.count).prefix{t[$0]-t[entry]<=0.24}.compactMap(contrast)
+      let tail=(start..<t.count).suffix(24).filter{t.last!-t[$0]<=0.45}.compactMap(contrast)
+      guard early.count>=4,tail.count>=4,t.last!-t[entry]>0.75 else {report.allChecked=false;continue}
+      var base=med(tail)
+      // Si el vecino quedó visible, una deriva tardía del vídeo puede
+      // imitar un cambio. Exigir que el pulpejo vecino también difiera
+      // del reposo observado antes de la compresión.
+      if let rest, start<=rest.lowerBound {
+        let prior=rest.filter {t[$0]<=t[rest.upperBound-1]-0.15}.compactMap(contrast)
+        if prior.count>=4 {base=max(base,med(prior))}
+      }
+      let delta=med(early)-base
+      report.neighborChange=max(delta,report.neighborChange ?? delta)
+      let level=med(tail)
+      let noise=med(tail.map{abs($0-level)})
+      // Confirmar un cambio sostenido sobre el vecino respecto de su
+      // propia falange. Este cambio solo puede impedir una lectura.
+      if delta>max(2.8,6*noise),early.filter({$0>base+2.0}).count*4>=3*early.count {
+        report.conflict = .active
+        return report
+      }
+    }
+    return report
+  }
+
   private static func measure(_ clip:Clip,_ f:[PixelFrame],_ paths:[[Site]],_ anchor:Site,_ turns:Int,_ chroma:Bool,_ retry:Retry = .none,window:Double,local:Bool=false,balance:Bool=false) throws -> Measurement {
     let t=clip.time
     var back=[anchor]
@@ -1248,7 +1376,9 @@ enum Pulp {
       }
       return discs
     }
-    let detail=PulpTrace(spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
+    let finger=identity(f,paths,sites,t,first,move,before)
+    debug("identity",finger)
+    let detail=PulpTrace(identity:finger,spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
     return Measurement(pulp:detail,c:c,t:t,area:Trace(rect:boxes[peak],rgb:rgb),spread:result.gap,zones:4,contact:true,local:true,
         shot:first..<t.count,path:path,movementIndex:move,lightCheck:"pulpejo")
   }

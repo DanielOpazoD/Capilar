@@ -30,6 +30,24 @@ enum PointLimit: String {
   case gradual = "retirada_gradual"
 }
 
+struct FingerReview {
+  enum Conflict: String {
+    case track = "Se perdió la continuidad entre los dedos. Mantén separadas y visibles las falanges."
+    case sweep = "El operador pasó sobre un dedo que seguía visible. No se confirmó dónde aplicó presión."
+    case doubleContact = "Hay retiradas en ambos lados de dos pulpejos. Graba una sola compresión."
+    case active = "También cambió el color de un dedo vecino. No se puede aislar el pulpejo presionado."
+  }
+  let neighbors: Int
+  var conflict: Conflict?
+  var linked=false, covered=false, allChecked=true
+  var displacement: Double?
+  var neighborChange: Double?
+  var reliable: Bool {
+    conflict == nil && linked && covered && allChecked &&
+      (displacement ?? .infinity)<0.25 && abs(neighborChange ?? 0)<2
+  }
+}
+
 struct RecoveryQuality {
   enum State: String {
     case stable = "estable"
@@ -46,6 +64,7 @@ struct RecoveryQuality {
   let restDifference: Double?
   let cuts, replicates, fitReplicates: Int
   let rescued: Bool
+  var identity: FingerReview?
   var limitations = [PointLimit]()
   var crossing: TimeBand { observed[3] }
 }

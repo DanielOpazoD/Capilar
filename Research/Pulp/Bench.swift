@@ -20,6 +20,11 @@ import Foundation
         if let q=z.quality {
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
             r["limits"]=q.limitations.map(\.rawValue)
+            if let v=q.identity {
+              r["neighbors"]=v.neighbors;r["linked"]=v.linked;r["covered"]=v.covered
+              r["distance"]=v.displacement;r["checked"]=v.allChecked
+              r["neighborDelta"]=v.neighborChange;r["locked"]=v.reliable
+            }
           }
           r["state"]=q.state.rawValue;r["point"]=q.reportPoint;r["plateau"]=q.stableFrom
           r["lo"]=q.crossing.lower;r["hi"]=q.crossing.upper
