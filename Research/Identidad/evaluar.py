@@ -17,6 +17,8 @@ PRESERVED = ('coords','onset','seconds','peak','end','first','x','y','lo','hi','
 
 def predictions(root,group):
     version='cierre' if group in ('desarrollo','prueba') else 'final'
+    if group=='confirmacion':
+        version='entrega26'
     paths=[root/'build'/(group+'.csv')]+[root/folder/(group+'.jsonl') for folder in ('antes',version)]
     labels,before,after=map(load,paths)
     require(labels.keys()==before.keys()==after.keys(), 'Identificadores incompatibles')
@@ -32,7 +34,8 @@ def predictions(root,group):
                 for p in pairs.values()),'Parejas incompletas o incompatibles')
     else:
         counts={'desarrollo':(150,180,20),'prueba':(600,720,80),
-                'replica':(1200,720,80),'historico':(480,720,80),'dirigida':(960,320,0)}
+                'replica':(1200,720,80),'historico':(480,720,80),'dirigida':(960,320,0),
+                'confirmacion':(600,320,80)}
         # En la prueba dirigida no hay recortes. Counter omite esa clase en los datos.
         expected={k:n for k,n in zip(('completo','control','corte'),counts[group]) if n}
         require(Counter(r['registro'] for r in labels.values())==expected,'Lote incompleto')
@@ -138,6 +141,18 @@ def assess(root,group):
             'desde_5':[x for x in complete if x[1]>=5]}
     for quality in ('minima_compresion','alta','habitual'):
         groups[quality]=[x for x in complete if x[0]['calidad']==quality]
+    if group=='confirmacion':
+        for stratum in ('general','lateral'):
+            sample=[r for r in complete if r[0]['estrato']==stratum]
+            require(len(sample)==300,'Estrato incompleto '+stratum)
+            groups[stratum]=sample
+            groups[stratum+'_nuevas']=[r for r in sample if promoted(r)]
+            for name,glove in [('guante',True),('sin_guante',False)]:
+                subset=[r for r in sample if (r[0]['operator']!='sin_guante')==glove]
+                require(len(subset)==150,'Distribución del operador')
+                groups[stratum+'_'+name]=subset
+        require(all(multiple(r) for r in groups['lateral']) and
+                sum(r[1]>=5 for r in groups['lateral'])==150,'Distribución de casos laterales')
     if group=='dirigida':
         require(len(groups['varios'])==960 and len(groups['desde_5'])==720,'Escenas dirigidas')
         for name,rows_by_time,n in [('lentas',groups['desde_5'],720),
@@ -178,11 +193,14 @@ def assess(root,group):
                sin_nuevos_fp=fp['nuevos']==other['nuevos']==0,
                sin_promociones_invalidas=not any(promoted(r) for r in controls+cuts))
     extra={}
-    if group in ('replica','historico','dirigida'):
+    if group in ('replica','historico','dirigida','confirmacion'):
         extra['sensibilidad']=sensitivity(complete)
         extra['seguimiento']={k:tracking(groups[k]) for k in ('varios','solo','guante','sin_guante')}
         extra['errores_puntuales']=point_errors(complete)
         require(extra['sensibilidad']['0.1']['altas']==len(gains),'Regla principal incongruente')
+    if group=='confirmacion':
+        gates['sin_errores_nuevos']=not any(r['nueva'] for r in extra['errores_puntuales'])
+        extra['seguimiento'].update({k:tracking(groups[k]) for k in ('general','lateral')})
     if group=='dirigida':
         extra['controles_por_tipo']={}
         for scene,n in [('doble_flash',240),('dos_dedos',80)]:
@@ -246,8 +264,8 @@ if __name__=='__main__':
     out=root/'resultados'
     out.mkdir(exist_ok=True)
     seeds=set()
-    for group in ('desarrollo','prueba','replica','contraste','historico','dirigida'):
-        if group in ('historico','dirigida') and '--'+group not in sys.argv[2:]:
+    for group in ('desarrollo','prueba','replica','contraste','historico','dirigida','confirmacion'):
+        if group in ('historico','dirigida','confirmacion') and '--'+group not in sys.argv[2:]:
             continue
         current={v['seed'] for v in load(root/'build'/(group+'.csv')).values()}
         require(not current.intersection(seeds),'Solapamiento de semillas')
@@ -273,5 +291,10 @@ if __name__=='__main__':
             ensure_ascii=False,allow_nan=False)+'\n')
         print('Dirigida',targeted['criterios'],len(targeted['altas']),'cifras adicionales')
         require(targeted['controles']['nuevos']==0,'Nuevo falso positivo en la prueba dirigida')
+    if '--confirmacion' in sys.argv[2:]:
+        report=assess(root,'confirmacion')
+        (out/'confirmacion.json').write_text(json.dumps(report,sort_keys=True,indent=2,
+            ensure_ascii=False,allow_nan=False)+'\n')
+        print('Confirmación',report['criterios'])
     if not report['cumple']:
         sys.exit('La versión no cumple el plan. Conservar el experimento y reservar una prueba distinta.')

@@ -11,7 +11,7 @@ from Research.Seguimiento import escenas as earlier
 from Research.Identidad.evaluar import PRESERVED, require
 
 
-def verify(before, after):
+def verify(before, after, current=False):
     require(before.keys()==after.keys(), 'IDs incompatibles')
     require('seconds' in before['0312'] and 'seconds' not in after['0312'], 'Doble retirada')
     require('ambos lados' in after['0312']['reason'],'Motivo de abstención')
@@ -24,7 +24,9 @@ def verify(before, after):
         a,b=before[k],after[k]
         require('seconds' in a and 'seconds' in b and
                 all(a.get(field)==b.get(field) for field in PRESERVED), 'Cambió '+k)
-        if k in ('0226','0258'):
+        if current and k=='0258':
+            require(not b['point'] and b['context']=='resolucion_temporal','Falta de resolución')
+        elif k in ('0226','0258'):
             require(not a['point'] and b['point'] and b['context']=='ritmo_concordante',
                     'Contraste desigual '+k)
         else:
@@ -48,9 +50,10 @@ if __name__=='__main__':
     row=earlier.render((folder,*flash[1:]))
     paths.append(Path('build')/folder/(row['id']+'.mp4'))
     results=[]
-    for version in ('antes','final'):
+    for version in ('antes','final','entrega26'):
         exe=root/'src'/version/'build/Pulp.app/Contents/MacOS/Pulp'
         raw=subprocess.check_output([exe,*paths],text=True,env=dict(os.environ,CAPILAR_AUDIT='1'))
         results.append({v['id']:v for v in map(json.loads,raw.splitlines())})
-    verify(*results)
+    verify(results[0],results[1])
+    verify(results[0],results[2],current=True)
     print('Verificadas doble retirada, deriva del vecino, diferencias de contraste e intervalo tras posible reflejo.')

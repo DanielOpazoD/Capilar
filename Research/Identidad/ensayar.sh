@@ -8,11 +8,12 @@ mkdir "$out"
 cd "$out"
 export THREADS="${THREADS:-5}" CAPILAR_AUDIT=1
 unset SUBSET EXPORT CAPILAR_REFERENCE_215 PULP_DIAG
-for rev in antes cierre final; do
+for rev in antes cierre final entrega26; do
   case "$rev" in
     antes) commit=19c0f552c1846fbafbecaabbf3c4f15d89ddf2e3 ;;
     cierre) commit=0a1597cb1610688232e7caee7af34e2adb28e8e4 ;;
     final) commit=593f4a05f4517b35a7a0c8dc787749767e6556f4 ;;
+    entrega26) commit=6e839e1b74c336c9c7615f724798797248dacc80 ;;
   esac
   mkdir -p "src/$rev" "$rev"
   git -C "$root" archive "$commit" | tar -xf - -C "src/$rev"
@@ -33,6 +34,9 @@ run_bench cierre desarrollo prueba
 "$python" "$root/Research/Identidad/evaluar.py" "$PWD" --seleccionar
 run_bench final replica contraste comprobar
 "$python" "$root/Research/Identidad/regresion.py" "$PWD"
+"$python" "$PWD/src/entrega26/Research/Identidad/confirmacion.py"
+run_bench antes confirmacion
+run_bench entrega26 confirmacion
 shift
 if [[ " $* " == *" --historico "* ]]; then
   # El grupo prueba de 2.1.9 ya se usó en desarrollo. Evaluarlo por separado.
@@ -48,4 +52,6 @@ if [[ " $* " == *" --dirigida "* ]]; then
   run_bench antes dirigida
   run_bench final dirigida
 fi
-"$python" "$root/Research/Identidad/evaluar.py" "$PWD" "$@"
+BENCH="$PWD/src/entrega26/build/Pulp.app/Contents/MacOS/Pulp" \
+  "$python" "$root/Research/Identidad/repetir.py" "$PWD" "$@"
+"$python" "$root/Research/Identidad/evaluar.py" "$PWD" --confirmacion "$@"
