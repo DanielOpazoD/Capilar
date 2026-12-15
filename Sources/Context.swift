@@ -22,6 +22,7 @@ struct MotorReview {
     case uneven = "contraste_desigual"
     case growing = "ajuste_creciente"
     case sectorAgreement = "ritmo_concordante"
+    case timing = "resolucion_temporal"
     case confirmed = "cruce_confirmado"
     case level = "final_estable"
     case changing = "nivel_final_variable"
@@ -38,6 +39,7 @@ struct MotorReview {
       case .uneven: return "El contraste cambia de forma desigual entre zonas. Revisa la posición y la luz sobre el pulpejo."
       case .growing: return "El ajuste aumenta con la duración observada. Prolonga la toma y revisa el color al final."
       case .sectorAgreement: return "Las zonas difieren en contraste, pero conservan el ritmo al cambiar la ventana y alternar los cuadros."
+      case .timing: return "La duración de los cuadros repetidos, el muestreo y la diferencia entre cálculos dejan demasiada incertidumbre para una cifra."
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
       case .changing: return "El ajuste libre permite comprobar la curva sin fijar el nivel final."
@@ -168,6 +170,17 @@ struct MotorReview {
     return 1-pow(10,-pow(elapsed/fitted,shape))
   }
 
+  // Criterio conservador para retirar únicamente el límite espacial.
+  // Los términos pueden compartir sesgos. La suma no es una cota del error.
+  static func timeSupport(_ t:[Double],_ held:Double,_ gap:Double,
+                          _ crossing:Double,_ fitted:Double) -> Bool {
+    guard held.isFinite,held>=0,gap.isFinite,gap>=0,crossing.isFinite,crossing>0,
+          fitted.isFinite,fitted>0,let i=t.firstIndex(where:{$0>=crossing}),i>0 else {return false}
+    let step=t[i]-t[i-1]
+    guard step.isFinite,step>0 else {return false}
+    return held+step+gap+abs(crossing-fitted)<=max(0.15,0.05*crossing)
+  }
+
   static func contrastCheck(_ t:[Double],_ zones:[[Double]],_ q:RecoveryQuality,
                             worst:Double, gap:Double, follow:FollowUp) -> Bool {
     guard q.reportPoint,q.state == .stable,q.limitations.isEmpty,!q.rescued,
@@ -233,9 +246,10 @@ struct MotorReview {
     // Una única regla de decisión por toma. El tiempo programado, el nombre
     // del archivo, la apariencia del operador y las etiquetas son inaccesibles.
     if spatial?.sparse == true {return result(.limited)}
-    if spatial?.state == .uneven {
+    if let spatial,spatial.state == .uneven {
       if contrastCheck(t,zones,q,worst:worst,gap:gap,follow:follow),
          let fit=free,let shape=q.power,let hidden=hiddenRecovery(t[0],fit,shape) {
+        guard timeSupport(t,spatial.heldSeconds,gap,c,fit) else {return result(.timing)}
         // El ajuste puede impedir una promoción. No corrige el reloj ni
         // rellena los cuadros tapados por el operador.
         var checked=hidden<=0.10 ? result(.sectorAgreement,.crossing,c) : result(.uneven)

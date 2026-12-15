@@ -13,16 +13,22 @@ struct SpatialReview {
   let state:State
   let repeated, longest:Double
   let sparse:Bool
+  // Tiempo con los cuatro colores inmóviles en el trayecto completo.
+  // La fracción exportada sigue refiriéndose a la segunda mitad.
+  var heldSeconds=0.0
 
   static func evaluate(_ t:[Double],_ z:[[Double]],peak:Int,end:Int,amplitude:Double,
                        window:Double,discs:()->[[Double]]?) -> SpatialReview {
     let width=t[end]-t[peak]
     let middle=t[peak]+width/2
-    var elapsed=0.0,maximum=0.0,unchanged=0.0,frames=0
-    for i in (peak+1)...end where t[i]>middle {
+    var elapsed=0.0,maximum=0.0,unchanged=0.0,frames=0,held=0.0
+    for i in (peak+1)...end {
+      let same=z.allSatisfy({abs($0[i]-$0[i-1])<1e-6})
+      if same {held+=t[i]-t[i-1]}
+      guard t[i]>middle else {continue}
       let dt=t[i]-max(t[i-1],middle)
       frames+=1
-      if z.allSatisfy({abs($0[i]-$0[i-1])<1e-6}) {
+      if same {
         elapsed+=dt
         unchanged+=dt
         maximum=max(maximum,elapsed)
@@ -31,7 +37,7 @@ struct SpatialReview {
     let fraction=min(1,2*unchanged/width)
     let sparse=maximum>max(0.20,0.08*width) || (frames>=8 && fraction>=0.50)
     func result(_ state:State)->SpatialReview {
-      SpatialReview(state:state,repeated:fraction,longest:maximum,sparse:sparse)
+      SpatialReview(state:state,repeated:fraction,longest:maximum,sparse:sparse,heldSeconds:held)
     }
 
     let sample=(peak...end).filter{t[$0]>=t[peak]+0.15*width && t[$0]<=t[peak]+0.80*width}

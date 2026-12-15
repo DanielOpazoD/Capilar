@@ -58,6 +58,24 @@ import Foundation
     precondition(supported.hiddenFraction==0)
     precondition(supported.context == .sectorAgreement && !supported.limitsPoint)
     precondition(supported.value==quality.crossing.value)
+    // Inyectar la misma pausa antes y después de la mitad. Solo la tardía
+    // afecta a repeated. Las dos cuentan para decidir si se permite una cifra.
+    for start in [7,40] {
+      var stalled=raw
+      for i in start..<(start+6) {stalled[i]=stalled[start-1]}
+      let seen=SpatialReview.evaluate(times,Array(repeating:stalled,count:4),peak:0,
+                                      end:60,amplitude:1,window:0.38,discs:{nil})
+      precondition(abs(seen.heldSeconds-0.20)<1e-6)
+      precondition((seen.repeated>0)==(start==40))
+      var flagged=uneven
+      flagged.heldSeconds=seen.heldSeconds
+      let rejected=confirm(traces,flagged)
+      precondition(rejected.context == .timing && rejected.limitsPoint)
+    }
+    precondition(MotorReview.timeSupport([0,0.94,1.01],0.02,0.02,1,1.02))
+    precondition(!MotorReview.timeSupport([0,0.80,1.01],0,0,1,1))
+    precondition(!MotorReview.timeSupport(times,.nan,0,1,1))
+    precondition(!MotorReview.timeSupport(times,0.05,0.04,1,1.04))
     precondition(confirm(traces,sparse).limitsPoint)
     let delayed=times.map{pow(10,-pow($0/2.8,1.5))}
     precondition(confirm([raw,raw,delayed,delayed]).limitsPoint)
