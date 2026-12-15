@@ -512,7 +512,7 @@ struct Content: View {
             "Deja el pulpejo descubierto 1–2 s antes de la presión de tu protocolo. El operador puede llevar guante. Usa luz difusa y, si puedes, fija la exposición y el balance de blancos.",
             "Tras soltar, graba al menos 10 s sin mover el dedo ni la cámara. Si a los 5 s sigue pálido, graba al menos 15 s tras soltar. Máximo total de 40 s. Parar pronto puede acortar el T90.",
             "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. Gris indica el tramo hasta el pico, azul las cuatro zonas, ámbar el intervalo técnico y el fondo verde la meseta observada.",
-            "El círculo verde sigue el pulpejo y el azul controla la luz. Descarta la lectura si cambia el sitio. En Motores se explica qué análisis complementario permite el vídeo y cuándo conviene repetirlo.",
+            "El círculo verde sigue el pulpejo y el azul controla la luz. Descarta la lectura si cambia el sitio. Usa el archivo original. En Motores puedes revisar si el color se repite entre cuadros o si el ajuste cambia al prolongar la toma.",
             "En lectura ciega marca el pulpejo, el inicio de la retirada y el retorno visual antes de comparar. Los métodos anteriores conservan su propio inicio de medición.",
           ].enumerated()), id: \.offset
       ) { i, v in
@@ -682,8 +682,8 @@ struct Content: View {
       Text("Lectura visual").font(.headline)
       if let d = s.review.duration {
         Text(fmt(d) + " s").font(.headline.monospacedDigit())
-        if s.result?.quality?.reportPoint == false {
-          Text("T90 con intervalo únicamente").foregroundStyle(mute)
+        if s.result?.pulp != nil {
+          Text("T90 experimental disponible en Motores").foregroundStyle(mute)
         } else if let m = s.result {
           Text("Diferencia del T90   " + fmt(m.clockDuration - d) + " s").foregroundStyle(mute)
         }
@@ -730,16 +730,16 @@ struct Content: View {
   func comparisonDetails(_ q:RecoveryQuality) -> some View {
     let review=s.result?.motorReview
     let engine=review?.engine ?? MotorReview.Engine.none
-    return VStack(alignment:.leading,spacing:13) {
+    return VStack(alignment:.leading,spacing:11) {
       VStack(alignment:.leading,spacing:4) {
         Text("T90 desde la retirada").font(.system(size:19,weight:.bold,design:.rounded))
-        Text("Comparación experimental").foregroundStyle(mute)
+        Text("Solo para investigación. El cruce puede ser impreciso incluso con una meseta estable.").font(.callout).foregroundStyle(mute)
       }
       if let d=review {
         VStack(alignment:.leading,spacing:5) {
           Text(engine == .none ? "Sin selección" : "Contraste · "+engine.title)
             .font(.headline).foregroundStyle(ink)
-          Text(d.context.message)
+          Text(d.context == .confirmed ? "Los cálculos coinciden. La exactitud del tiempo sigue sin comprobarse." : d.context.message)
         }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
           .background(engine == .none ? Color.orange.opacity(0.12) : teal.opacity(0.09),
                       in:RoundedRectangle(cornerRadius:10))
@@ -765,10 +765,28 @@ struct Content: View {
           if d.followUp+q.frame<d.needed && d.context != .short {
             Text("También falta seguimiento. Graba 10–15 s tras soltar con el dedo y la cámara quietos.")
           }
-          if d.context == .exposure {
-            Text("Variación del control  "+fmt(100*d.controlRange)+" % de la amplitud del pulpejo.")
+          if d.follow.state == .variable {
+            Text("Variación del control  "+fmt(100*d.follow.opticalRange)+" % de la amplitud del pulpejo.")
           }
         }
+        VStack(alignment:.leading,spacing:5) {
+          HStack {
+            Image(systemName:"rectangle.stack")
+            Text("Tramo final").bold()
+            Spacer()
+            Text(d.follow.state == .unstable ? "Revisar" :
+                 d.follow.state == .consistent ? "Comparado" : "Sin comprobar")
+              .font(.caption.bold())
+          }
+          Text(d.follow.state.title)
+          if let spatial=d.spatial,spatial.sparse {
+            Text("Las cuatro zonas repitieron su color respecto al cuadro previo durante el "+fmt(100*spatial.repeated)+" % de la segunda mitad del trayecto al cruce. La racha más larga duró "+fmt(spatial.longest)+" s.")
+          }
+          if d.spatial?.state == .uneven && d.context != .uneven {
+            Text("También se observó una diferencia de contraste entre zonas.")
+          }
+        }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
+         .background(paper,in:RoundedRectangle(cornerRadius:10))
         if let diff=d.disagreement {
           Text("Diferencia entre ajustes  "+fmt(diff)+" s")
         }
@@ -782,7 +800,7 @@ struct Content: View {
       } else if let a=review?.anchor,engine == .anchored {
         Text("Estimación experimental con meseta fija  "+fmt(a.value)+" s")
       }
-      Text("El CSV conserva los cálculos para revisión. La sensibilidad de la meseta fija muestra cuánto varía al repetir el análisis. El tiempo real puede quedar fuera de estos rangos.")
+      Text("El CSV conserva los cálculos para revisión. Los rangos describen la sensibilidad del análisis y pueden excluir el tiempo real.")
         .font(.system(size:12)).foregroundStyle(mute)
     }.font(.system(size:13)).foregroundStyle(ink)
       .frame(width:345,alignment:.leading).fixedSize(horizontal:false,vertical:true)
@@ -791,24 +809,26 @@ struct Content: View {
   func info(_ clip: Clip) -> some View {
     VStack(alignment: .leading, spacing: s.result?.pulp != nil ? 7 : 10) {
       if let m=s.result,let detail=m.pulp,let span=m.shot,let q=m.quality {
-        HStack {
-          Text("T90 desde la retirada").font(.headline).foregroundStyle(mint)
-          Spacer()
-          Button {comparing.toggle()} label: {
-            Label("Motores",systemImage:"waveform.path.ecg")
-          }.buttonStyle(.plain).popover(isPresented:$comparing) {comparisonDetails(q)}
-        }
-        if q.reportPoint {
-          Text(fmt(m.clockDuration)+" s").font(.system(size:34,weight:.semibold,design:.rounded)).monospacedDigit()
-          Text("Rango técnico  "+interval(q.crossing)).font(.callout).monospacedDigit()
-        } else {
-          Text(q.state == .changing ? "Meseta no alcanzada" :
-             q.state == .uncertain ? "Meseta sin confirmar" : "Precisión limitada")
-            .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
-            .lineLimit(1).minimumScaleFactor(0.8)
-          Text(q.state == .stable ? "Intervalo técnico experimental" : "Sin cota fiable del tiempo real").font(.callout)
-          Text("Rango del cruce  "+interval(q.crossing)).font(.callout.bold()).monospacedDigit()
-        }
+        Text("Pulpejo · T90 desde la retirada").font(.headline).foregroundStyle(mint)
+        Text(q.state == .changing ? "Meseta no alcanzada" :
+             q.state == .uncertain ? "Meseta sin confirmar" :
+             q.reportPoint ? "Meseta observada" : "Precisión limitada")
+          .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
+          .lineLimit(1).minimumScaleFactor(0.8)
+        Text("El tiempo y su intervalo pueden ser imprecisos. Solo para investigación.")
+          .font(.callout).fixedSize(horizontal:false,vertical:true)
+        Button {comparing.toggle()} label: {
+          Label("Ver T90 y motores",systemImage:"waveform.path.ecg")
+            .frame(maxWidth:.infinity)
+        }.buttonStyle(.borderedProminent).tint(teal).controlSize(.large)
+         .popover(isPresented:$comparing) {
+           ViewThatFits(in:.vertical) {
+             comparisonDetails(q)
+             ScrollView {comparisonDetails(q)}
+           }.frame(width:385).frame(maxHeight:610)
+         }
+        Divider().background(.white.opacity(0.35))
+        Text("Posiciones en el vídeo").font(.callout.bold()).foregroundStyle(mint)
         if let start=q.stableFrom {
           Button {s.seek(m.clockStart+start)} label: {
             HStack {
@@ -818,12 +838,7 @@ struct Content: View {
               Image(systemName:"arrow.up.right.circle")
             }.foregroundStyle(mint)
           }.buttonStyle(.plain)
-        } else if let f=q.fitted {
-          Text("Rango del ajuste  "+interval(f)).font(.callout).foregroundStyle(.white.opacity(0.9))
-        } else {
-          Text("Ajuste no estimable").font(.callout)
         }
-        Divider().background(.white.opacity(0.35))
         let moments=[m.clockStart,m.t[span.lowerBound],m.release,m.end]
         ForEach(0..<4,id: \.self) { i in
           Button {s.seek(moments[i])} label: {
@@ -839,17 +854,9 @@ struct Content: View {
         Text("Verde · pulpejo     Azul · control").font(.callout.bold()).foregroundStyle(mint)
         Text((detail.chromatic ? "4 zonas · G/R y verde · " : "4 cuadrantes · dispersión ")+fmt(m.spread)+" s").font(.callout)
           .help("Mediana de las diferencias absolutas entre el cruce del 90 % de cada zona y el cruce conjunto. El retorno se interpola entre dos cuadros visibles.")
-        if let d=m.motorReview {
-          Button {comparing=true} label: {
-            HStack {
-              Text(d.engine == .none ? "Revisar limitaciones" : "Contraste · "+d.engine.title)
-              Spacer()
-              Image(systemName:"chevron.right")
-            }.font(.callout.bold()).foregroundStyle(mint)
-          }.buttonStyle(.plain)
-        }
         Text((detail.flags.contains("rojo_al_limite") ? "Rojo al límite. " : "") +
-          (m.motorReview?.context.message ?? "La retirada puede preceder al cese de presión."))
+          (m.motorReview?.context == .confirmed ? "El color se estabilizó. Comprueba que el círculo verde siga el mismo pulpejo." :
+           m.motorReview?.context.message ?? "La retirada puede preceder al cese de presión."))
           .font(.callout).foregroundStyle(.white.opacity(0.86)).fixedSize(horizontal:false,vertical:true)
         Spacer(minLength:0)
         Button {s.export()} label: {

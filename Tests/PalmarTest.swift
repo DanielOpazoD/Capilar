@@ -49,7 +49,7 @@ import SwiftUI
     precondition(m.seconds<=m.clockDuration && m.end>m.release)
     precondition(m.box(at:0)==nil && m.box(at:m.end) != nil && m.nail==nil)
     let lines=m.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
-    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==89})
+    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==90})
     guard let quality=m.quality else {throw Problem("Falta el control de meseta.")}
     precondition(Array(lines[0].dropFirst(36)).map(String.init)==RecoveryQuality.csvNames+MotorReview.csvNames)
     precondition(abs(quality.crossing.value-m.clockDuration)<1e-6)
@@ -59,6 +59,7 @@ import SwiftUI
       precondition(abs(Double(row[8])!-(m.end-m.clockStart))<0.00001)
       precondition(row[67]==m.motorReview!.context.rawValue && row[68]==m.motorReview!.engine.rawValue)
       precondition(row[69].isEmpty == (m.motorReview?.value == nil))
+      precondition(row[89]=="investigacion_sin_validacion_clinica")
       precondition(row[81]==details.spatial.state.rawValue && row[85]==m.motorReview!.follow.state.rawValue)
       precondition(row[74].isEmpty == (m.motorReview?.anchor == nil))
       precondition(row[36]==quality.state.rawValue && row[37].isEmpty==(quality.stableFrom==nil))
@@ -98,7 +99,7 @@ import SwiftUI
     precondition(details.worst>=0 && details.worst<0.14)
     let review=Review(visible:m.clockStart,returned:m.end,point:.zero,reason:"medible")
     let text=review.row(key:"prueba",simulation:true,model:m,hint:nil,lightCheck:"pulpejo")
-    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==74})
+    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==75})
     precondition(text.contains("t90_desde_retirada_s") && text.contains("retirada_lector_s"))
     precondition(text.split(separator:"\n")[1].split(separator:",",omittingEmptySubsequences:false)[14]=="0.000000")
     do {_ = try Decision.run(clip,url:path,engine:engine,point:.zero,level:.pulp);preconditionFailure()}
@@ -158,7 +159,7 @@ import SwiftUI
       let rows=a.export14().split(separator:"\n").dropFirst()
       for line in rows {
         let r=line.split(separator:",",omittingEmptySubsequences:false)
-        precondition(r.count==89 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
+        precondition(r.count==90 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
         precondition(abs(Double(r[7])!-a.end)<0.000001)
       }
     }
@@ -275,6 +276,21 @@ import SwiftUI
     let confirmed=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
     if let cg=ImageRenderer(content:confirmed).cgImage {
       try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/estable216.png"))
+    }
+
+    // Un tiempo bien repetible en la curva puede proceder de cuadros
+    // sin información de color nueva. El panel debe distinguir ambos casos.
+    let repeated=SpatialReview(state:.regular,repeated:0.72,longest:0.57,sparse:true)
+    var frozen=sample
+    frozen.motorReview=MotorReview.evaluate(times,zones,quality:sample.quality!,
+        control:Array(repeating:-21,count:times.count),amplitude:10,worst:0.02,gap:0.03,spatial:repeated)
+    precondition(frozen.motorReview?.context == .limited && frozen.motorReview!.limitsPoint)
+    precondition(frozen.motorReview?.value == nil)
+    frozen.quality?.reportPoint=false
+    s.result=frozen
+    let frozenDetail=Content(s:s).comparisonDetails(frozen.quality!)
+    if let cg=ImageRenderer(content:frozenDetail).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/repetidos218.png"))
     }
     print("Pulpejo, referencia, exclusión de cuadros, exportación, lectura ciega y controles correctos.")
   }

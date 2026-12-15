@@ -205,7 +205,7 @@ extension MotorReview {
     "t90_meseta_fija_s","sensibilidad_fija_min_s","sensibilidad_fija_max_s",
     "ventana_meseta_fija_s","forma_fija","rms_fija","replicas_fija",
     "contraste_espacial","fraccion_color_repetido","racha_color_s","resolucion_limitada",
-    "comparacion_ventanas","incremento_ajuste_s","zonas_concordantes_cola","variacion_ampliada_fraccion"
+    "comparacion_ventanas","incremento_ajuste_s","zonas_concordantes_cola","variacion_ampliada_fraccion","uso_estimacion"
   ]
   static func fields(_ decision:MotorReview?) -> [String] {
     guard let d=decision else {return Array(repeating:"",count:csvNames.count)}
@@ -216,6 +216,7 @@ extension MotorReview {
             f(a?.duration),f(a?.shape),f(a?.rms),a.map{String($0.samples)} ?? "",
             d.spatial?.state.rawValue ?? "",f(d.spatial?.repeated),f(d.spatial?.longest),
             d.spatial.map{$0.sparse ? "1":"0"} ?? "",d.follow.state.rawValue,
-            f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",f(d.follow.opticalRange)]
+            f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",f(d.follow.opticalRange),
+            "investigacion_sin_validacion_clinica"]
   }
 }
