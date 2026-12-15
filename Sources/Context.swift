@@ -619,7 +619,9 @@ struct RefreshReview {
         if b.delta(a)==0 {current[p.address]=old;continue}
         current[p.address]=Run(pixel:p,start:i)
         let j=old.start
-        guard j>=0,j+1<i,i>first,j<last,t[i]-t[j]<=duration else {continue}
+        // En RGB de 8 bits un solo nivel puede proceder del redondeo
+        // de una curva continua. Un salto mayor es necesario, no suficiente.
+        guard b.delta(a)>1,j>=0,j+1<i,i>first,j<last,t[i]-t[j]<=duration else {continue}
         // La variación se mide sobre la pausa completa y sin incluir
         // el salto final. Una pausa común no sirve como testigo de sí misma.
         var witnesses=0

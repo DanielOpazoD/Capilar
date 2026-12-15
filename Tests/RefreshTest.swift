@@ -76,7 +76,7 @@ import Foundation
     print("Sin adelantos en",checks,"curvas continuas o con pausa común.")
     print("Retenciones por grupos de píxeles",adjusted,"de 90. EAM",baseline/90,alternative/90)
     precondition(adjusted>0 && alternative<baseline)
-    var v=try trial(2,30,4)
+    var v=try trial(2,30,6)
     precondition(v.check != nil)
     let frozen=v
     v.q.reportPoint=false
