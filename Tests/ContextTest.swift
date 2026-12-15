@@ -50,7 +50,12 @@ import Foundation
     var finger=FingerReview(neighbors:1)
     finger.linked=true;finger.covered=true;finger.displacement=0.03;finger.neighborChange=0.5
     quality.identity=finger
+    precondition(MotorReview.hiddenRecovery(0,2,1)==0)
+    precondition(MotorReview.hiddenRecovery(0.3,1.355,1.87)!>0.10)
+    precondition(MotorReview.hiddenRecovery(0,0,1)==nil)
+    precondition(MotorReview.hiddenRecovery(.nan,1,1)==nil)
     let supported=confirm(traces)
+    precondition(supported.hiddenFraction==0)
     precondition(supported.context == .sectorAgreement && !supported.limitsPoint)
     precondition(supported.value==quality.crossing.value)
     precondition(confirm(traces,sparse).limitsPoint)

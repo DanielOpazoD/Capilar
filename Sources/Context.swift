@@ -75,6 +75,8 @@ struct MotorReview {
   let followUp: Double
   let needed: Double
   let disagreement: Double?
+  // Se registra solo para propuestas que superan las demás comprobaciones.
+  var hiddenFraction: Double?
 
   // El control vecino solo detecta variaciones. Restarlo al pulpejo
   // también puede borrar cambios de color reales compartidos.
@@ -160,6 +162,12 @@ struct MotorReview {
   // Puede cambiar la amplitud entre zonas sin que cambie el ritmo. Comprobar
   // el T90 original con otra referencia final, las seis parejas de sectores
   // y ambas fases al retirar cuadros alternos. Las pruebas comparten imagen.
+  static func hiddenRecovery(_ elapsed:Double,_ fitted:Double,_ shape:Double) -> Double? {
+    guard elapsed.isFinite,elapsed>=0,fitted.isFinite,fitted>0,
+          shape.isFinite,shape>0 else {return nil}
+    return 1-pow(10,-pow(elapsed/fitted,shape))
+  }
+
   static func contrastCheck(_ t:[Double],_ zones:[[Double]],_ q:RecoveryQuality,
                             worst:Double, gap:Double, follow:FollowUp) -> Bool {
     guard q.reportPoint,q.state == .stable,q.limitations.isEmpty,!q.rescued,
@@ -171,6 +179,7 @@ struct MotorReview {
     guard c>0,t[0]<=min(0.32,0.23*c),t.last!>=3*c,
           abs(f.value-c)<=0.5*margin,q.sensitivity<=0.5*margin,
           worst<=0.06,gap<=margin,abs(q.offset ?? .infinity)<=0.025 else {return false}
+    guard abs(q.slope ?? .infinity)<=0.01 else {return false}
     let tail=t.indices.filter {t[$0]>=t.last!-Stability.longWindow}
     guard tail.count>=8 else {return false}
     var normalized=[[Double]]()
@@ -190,6 +199,8 @@ struct MotorReview {
       }
     }
     let middle=t.indices.map { i in med(normalized.map{$0[i]}) }
+    let longer=T90.decreasing(middle,from:0)
+    guard let extended=Stability.crossing(longer,t),abs(extended-c)<=margin*0.25 else {return false}
     for phase in 1...2 {
       let keep=[0]+Array(stride(from:phase,to:t.count,by:2))
       let signal=T90.decreasing(keep.map{middle[$0]},from:0)
@@ -223,8 +234,13 @@ struct MotorReview {
     // del archivo, la apariencia del operador y las etiquetas son inaccesibles.
     if spatial?.sparse == true {return result(.limited)}
     if spatial?.state == .uneven {
-      if contrastCheck(t,zones,q,worst:worst,gap:gap,follow:follow) {
-        return result(.sectorAgreement,.crossing,c)
+      if contrastCheck(t,zones,q,worst:worst,gap:gap,follow:follow),
+         let fit=free,let shape=q.power,let hidden=hiddenRecovery(t[0],fit,shape) {
+        // El ajuste puede impedir una promoción. No corrige el reloj ni
+        // rellena los cuadros tapados por el operador.
+        var checked=hidden<=0.10 ? result(.sectorAgreement,.crossing,c) : result(.uneven)
+        checked.hiddenFraction=hidden
+        return checked
       }
       return result(.uneven)
     }
