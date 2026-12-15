@@ -18,3 +18,5 @@ swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/Endpoi
 build/EndpointTest
 swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/RefreshTest.swift -o build/RefreshTest
 build/RefreshTest
+swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context,CurveCheck}.swift Tests/CurveCheckTest.swift -o build/CurveCheckTest
+build/CurveCheckTest
