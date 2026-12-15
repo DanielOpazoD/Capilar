@@ -15,11 +15,11 @@ final class Delegado: NSObject, NSApplicationDelegate {
             guard let dir = Bundle.main.resourceURL else { throw Problema("Faltan los vídeos del banco.") }
             let base = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                    appropriateFor: nil, create: true)
-            return try Sesion(recursos: dir, base: base.appendingPathComponent("Capilar Observador"))
+            return try Sesion(recursos: dir, base: base.appendingPathComponent("Capilar Conteo"))
         }
     }
     var body: some Scene {
-        Window("Capilar · Observador", id: "observador") {
+        Window("Capilar · Solo contar", id: "conteo") {
             switch sesion {
             case .success(let s): Interfaz(s: s)
             case .failure(let e): avisoError(e.localizedDescription)

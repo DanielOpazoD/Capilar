@@ -3,7 +3,7 @@ import AVFoundation
 import Combine
 
 @MainActor final class Sesion: ObservableObject {
-    enum Pantalla { case bienvenida, listo, reproduciendo, responder, completado, fallo }
+    enum Pantalla { case bienvenida, reproduciendo, responder, completado, fallo }
     @Published private(set) var pantalla: Pantalla = .bienvenida
     @Published private(set) var registro: Registro
     @Published var texto = ""
@@ -14,7 +14,6 @@ import Combine
     let almacen: Almacen
     let recursos: URL
     let player = AVPlayer()
-    private var monitor: Any?
     private var subs = Set<AnyCancellable>()
     private var fin, fallo, atasco, estado: AnyCancellable?
     private var prepared = false
@@ -22,15 +21,8 @@ import Combine
 
     var indice: Int { registro.respuestas.count }
     var actual: Ensayo? { indice < orden.count ? orden[indice] : nil }
-    var totalHechos: Int { orden.prefix(indice).filter { !$0.bloque.practica }.count }
-    var reloj: Bool { actual?.metodo == .reloj }
-    var marcado: Bool { registro.actual.inicio != nil }
-    var tiempo: Double? { reloj ? registro.actual.segundos : leerTiempo(texto) }
-    var sesionNueva: Bool {
-        guard let e = actual else { return false }
-        return e.bloque.session == 2 && e.bloque.block == 1 && e.posicion == 0
-    }
-    var pendiente: Bool { registro.actual.pases > 0 && !registro.actual.detenido }
+    var tiempo: Double? { leerTiempo(texto) }
+    var pendiente: Bool { registro.actual.pases > 0 && !registro.actual.vistoCompleto }
 
     init(recursos: URL, base: URL) throws {
         self.recursos = recursos
@@ -45,18 +37,12 @@ import Combine
         player.isMuted = true
         player.actionAtItemEnd = .pause
         if indice == orden.count { try cerrarPiloto() }
-        else if registro.actual.detenido { pantalla = .responder }
+        else if registro.actual.vistoCompleto { pantalla = .responder }
     }
 
     func iniciar() {
         guard !prepared else { return }
         prepared = true
-        monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
-            guard let self, e.keyCode == 49, self.pantalla == .reproduciendo,
-                  e.modifierFlags.intersection([.command,.option,.control]).isEmpty else { return e }
-            if !e.isARepeat { self.marcar(instante: e.timestamp) }
-            return nil
-        }
         for name in [NSApplication.didResignActiveNotification, NSWindow.didMiniaturizeNotification] {
             NotificationCenter.default.publisher(for: name).sink { [weak self] _ in
                 self?.interrumpir("La ventana dejó de estar activa. Repite este vídeo cuando estés listo.")
@@ -64,13 +50,8 @@ import Combine
         }
     }
 
-    func preparar() {
-        guard pantalla == .bienvenida else { return }
-        pantalla = .listo
-    }
-
     func reproducir() {
-        guard pantalla == .listo, let e = actual else { return }
+        guard pantalla == .bienvenida, let e = actual else { return }
         do {
             let url = recursos.appendingPathComponent("clips/\(e.id).mp4")
             guard huella(try Data(contentsOf: url)) == programa.hashes[e.id] else {
@@ -92,7 +73,7 @@ import Combine
             estado = item.publisher(for: \.status).receive(on: RunLoop.main).sink { [weak self] status in
                 if status == .failed { self?.interrumpir("No se pudo reproducir el vídeo.") }
             }
-            previousOptions = NSApp.presentationOptions
+            if previousOptions == nil { previousOptions = NSApp.presentationOptions }
             if !NSApp.presentationOptions.contains(.fullScreen) {
                 NSApp.presentationOptions = [.autoHideMenuBar, .autoHideDock]
             }
@@ -101,13 +82,14 @@ import Combine
         } catch { mostrarFallo(error) }
     }
 
-    private func parar() {
+    private func parar(restaurar: Bool = true) {
         fin = nil
         fallo = nil
         atasco = nil
         estado = nil
         player.pause()
         player.replaceCurrentItem(with: nil)
+        guard restaurar else { return }
         if let options = previousOptions, !options.contains(.fullScreen) {
             NSApp.presentationOptions = options
         }
@@ -117,48 +99,51 @@ import Combine
     func interrumpir(_ razon: String) {
         guard pantalla == .reproduciendo else { return }
         parar()
+        texto = ""
         aviso = razon
-        pantalla = .listo
+        pantalla = .bienvenida
     }
 
-    func marcar(instante: TimeInterval = ProcessInfo.processInfo.systemUptime) {
-        guard pantalla == .reproduciendo, player.timeControlStatus == .playing else { return }
-        let t = player.currentTime().seconds
-        guard t.isFinite, t > 0 else { return }
-        let marca = Marca(reloj: instante, video: t)
-        if reloj && !marcado {
-            registro.actual.inicio = marca
-        } else {
-            registro.actual.fin = marca
-            terminarVideo()
-        }
-    }
-
+    // El final natural del archivo solo define la pantalla que se restaura al volver.
     func terminarVideo() {
         guard pantalla == .reproduciendo else { return }
-        parar()
+        parar(restaurar: false)
         var siguiente = registro
-        siguiente.actual.detenido = true
+        siguiente.actual.vistoCompleto = true
         do {
             try actualizar(siguiente)
             pantalla = .responder
         } catch { mostrarFallo(error) }
     }
 
-    func responder(_ decision: DecisionHumana) {
-        guard pantalla == .responder, let e = actual else { return }
-        let valor = decision == .tiempo ? tiempo : nil
-        guard decision != .tiempo || valor != nil else { return }
+    func enviar() {
+        guard let valor = tiempo else { return }
+        confirmar(valor)
+    }
+
+    func omitir() {
+        guard texto.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        confirmar(nil)
+    }
+
+    private func confirmar(_ valor: Double?) {
+        guard pantalla == .responder || (pantalla == .reproduciendo && player.timeControlStatus == .playing),
+              let e = actual, registro.actual.pases > 0 else { return }
         var siguiente = registro
-        siguiente.respuestas.append(Respuesta(id: e.id, metodo: e.metodo, decision: decision,
-            valor: valor, toma: registro.actual, fecha: Date()))
+        siguiente.respuestas.append(Respuesta(id: e.id, valor: valor, pases: registro.actual.pases))
         siguiente.actual = Intento()
+        let avanzar = e.posicion+1 < e.bloque.clips.count
         do {
             try actualizar(siguiente)
+            parar(restaurar: !avanzar)
             texto = ""
             aviso = ""
-            if let proximo = actual { pantalla = proximo.posicion == 0 ? .bienvenida : .listo }
-            else { try cerrarPiloto() }
+            if actual == nil {
+                try cerrarPiloto()
+            } else {
+                pantalla = .bienvenida
+                if avanzar { reproducir() }
+            }
         } catch { mostrarFallo(error) }
     }
 

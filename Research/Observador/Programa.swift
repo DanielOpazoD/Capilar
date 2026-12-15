@@ -10,55 +10,47 @@ func huella(_ bytes: Data) -> String {
     SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
 }
 
-enum Metodo: String, Codable, CaseIterable {
-    case mental, reloj
-    var nombre: String { self == .mental ? "Conteo mental" : "Cronómetro visible" }
-}
-
 struct Bloque: Codable {
-    let method: Metodo
-    let session, block: Int
+    let block: Int
     let clips: [String]
-    var practica: Bool { block == 0 }
 }
 
 struct Ensayo {
     let bloque: Bloque
     let posicion: Int
     let repetido: Bool
-    let visto: Bool
     var id: String { bloque.clips[posicion] }
-    var metodo: Metodo { bloque.method }
 }
 
 struct Programa: Codable {
+    let version: Int
     let pilot: String
     let blocks: [Bloque]
     let hashes: [String: String]
     let commit, plan, answers: String
 
     func secuencia() throws -> [Ensayo] {
-        var seen = Set<String>(), counted = Set<String>(), exercises = Set<String>()
+        var first = [String: Int]()
+        var repeats = Set<String>()
         var sequence = [Ensayo]()
-        for b in blocks {
+        let invalido = Problema("El calendario está incompleto o no corresponde a esta versión.")
+        guard version == 2, blocks.count == 11, hashes.count == 100,
+              pilot.count == 16, pilot.allSatisfy(\.isHexDigit),
+              Set(hashes.values).count == 100,
+              hashes.keys.allSatisfy({ $0.count == 24 && $0.allSatisfy(\.isHexDigit) }) else { throw invalido }
+        for (i,b) in blocks.enumerated() {
+            guard b.block == i+1, b.clips.count == 10 else { throw invalido }
             for (index, clip) in b.clips.enumerated() {
-                let repeated = !counted.insert(b.method.rawValue + clip).inserted
-                let previous = !seen.insert(clip).inserted
-                if b.practica { exercises.insert(clip) }
-                sequence.append(Ensayo(bloque: b, posicion: index, repetido: repeated, visto: previous))
+                let original = first[clip]
+                if let original {
+                    guard b.block-original >= 5, repeats.insert(clip).inserted else { throw invalido }
+                } else {
+                    first[clip] = b.block
+                }
+                sequence.append(Ensayo(bloque: b, posicion: index, repetido: original != nil))
             }
         }
-        let valid = sequence.filter { !$0.bloque.practica }
-        guard seen == Set(hashes.keys), seen.count == 104, sequence.count == 224,
-              pilot.count == 16, pilot.allSatisfy(\.isHexDigit),
-              Set(hashes.values).count == 104, exercises.count == 4,
-              exercises.isDisjoint(with: valid.map(\.id)), valid.count == 220,
-              hashes.keys.allSatisfy({ $0.count == 24 && $0.allSatisfy(\.isHexDigit) }),
-              Metodo.allCases.allSatisfy({ m in
-                  let rows = valid.filter { $0.metodo == m }
-                  return Set(rows.map(\.id)).count == 100 && rows.filter(\.repetido).count == 10 &&
-                      rows.filter { !$0.visto }.count == 50
-              }) else { throw Problema("El calendario está incompleto o alterado.") }
+        guard Set(first.keys) == Set(hashes.keys), repeats.count == 10 else { throw invalido }
         return sequence
     }
 }
@@ -104,33 +96,15 @@ enum Sello {
     }
 }
 
-enum DecisionHumana: String, Codable {
-    case tiempo, sinCambio, noEvaluable, errorDePulsacion
-}
-
-struct Marca: Codable {
-    let reloj: Double
-    let video: Double
-}
-
 struct Intento: Codable {
     var pases = 0
-    var inicio: Marca?
-    var fin: Marca?
-    var detenido = false
-    var segundos: Double? {
-        guard let inicio, let fin, fin.reloj > inicio.reloj else { return nil }
-        return fin.reloj - inicio.reloj
-    }
+    var vistoCompleto = false
 }
 
 struct Respuesta: Codable {
     let id: String
-    let metodo: Metodo
-    let decision: DecisionHumana
     let valor: Double?
-    let toma: Intento
-    let fecha: Date
+    let pases: Int
 }
 
 func leerTiempo(_ text: String) -> Double? {
@@ -147,14 +121,13 @@ struct Registro: Codable {
     var actual = Intento()
 
     func validar(_ calendario: [Ensayo]) throws {
-        guard respuestas.count <= calendario.count, actual.pases >= 0 else {
+        guard respuestas.count <= calendario.count, actual.pases >= 0,
+              !actual.vistoCompleto || actual.pases > 0 else {
             throw Problema("El registro local está incompleto.")
         }
         for (a, e) in zip(respuestas, calendario) {
-            guard a.id == e.id, a.metodo == e.metodo, a.toma.detenido, a.toma.pases > 0,
-                  (a.decision == .tiempo) == (a.valor != nil),
-                  a.valor.map({ $0 > 0 && $0 <= 40 }) ?? true,
-                  e.metodo != .reloj || a.valor == nil || a.valor == a.toma.segundos else {
+            guard a.id == e.id, a.pases > 0,
+                  a.valor.map({ $0.isFinite && $0 > 0 && $0 <= 40 }) ?? true else {
                 throw Problema("El registro no coincide con este calendario. Se conserva sin cambios.")
             }
         }

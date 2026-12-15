@@ -3,9 +3,9 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")/../.."
 src=Research/Observador
-lab=build/observador
+lab=build/conteo
 bank="$lab/piloto"
-app="${1:-$lab/Capilar-Observador.app}"
+app="${1:-$lab/Capilar-Conteo.app}"
 py="${PYTHON:-python3}"
 if [[ ! -d "$bank" ]]; then
     mkdir -p "$lab/fijo"
@@ -18,7 +18,7 @@ swiftc "$src/Programa.swift" "$src/Tests/Sellar.swift" -o "$lab/sellar"
 "$lab/sellar" "$bank"
 if [[ -e "$app" ]]; then echo "El destino ya existe. Utiliza una ruta nueva para conservarlo." >&2; exit 1; fi
 mkdir -p "$app/Contents/"{MacOS,Resources}
-swiftc -O -target "$(uname -m)-apple-macos14.0" -parse-as-library "$src/"*.swift -o "$app/Contents/MacOS/CapilarObservador"
+swiftc -O -target "$(uname -m)-apple-macos14.0" -parse-as-library "$src/"*.swift -o "$app/Contents/MacOS/CapilarConteo"
 cp "$src/Info.plist" "$app/Contents/"
 cp Resources/Capilar.icns "$app/Contents/Resources/"
 cp -R "$bank/pack/" "$app/Contents/Resources/"

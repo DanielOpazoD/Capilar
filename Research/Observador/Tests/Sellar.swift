@@ -8,7 +8,7 @@ import CryptoKit
         let p = try JSONDecoder().decode(Programa.self, from: Data(contentsOf: dir.appendingPathComponent("pack/programa.json")))
         let rows = try JSONDecoder().decode([String: Clave].self, from: data)
         let orden = try p.secuencia()
-        let unicas = orden.filter { !$0.visto && !$0.bloque.practica }
+        let unicas = orden.filter { !$0.repetido }
         guard Set(rows.keys) == Set(p.hashes.keys), huella(data) == p.answers,
               unicas.filter({ rows[$0.id]?.truth != nil }).count == 90 else { throw Problema("Claves inválidas.") }
         let file = dir.appendingPathComponent("pack/banco.bin")

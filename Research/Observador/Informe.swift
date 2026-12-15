@@ -108,79 +108,78 @@ struct Informe {
             throw Problema("El piloto todavía no ha terminado.")
         }
         var datos = [Lectura]()
-        for (e, a) in zip(ensayos, registro.respuestas) where !e.bloque.practica {
+        for (e, a) in zip(ensayos, registro.respuestas) {
             guard let clave = claves[e.id] else { throw Problema("Falta la referencia de una escena.") }
             datos.append(Lectura(ensayo: e, respuesta: a, clave: clave))
         }
         let originales = datos.filter { !$0.ensayo.repetido }
-        let unicas = originales.filter { !$0.ensayo.visto }
-        let reloj = Dictionary(uniqueKeysWithValues: originales.filter { $0.ensayo.metodo == .reloj }.map { ($0.ensayo.id, $0) })
-        var resumen = ["Capilar   /   Piloto individual", "",
-            "Un observador · \(unicas.count) vídeos sintéticos únicos · Capilar 2.1.8",
-            "La referencia es el T90 programado desde el primer cuadro de retirada. No es una validación clínica ni una estimación de la media humana.",
-            "", "01     Comparación principal",
-            "Solo se comparan las escenas con cifra en ambos métodos. Una diferencia positiva indica menor error de Capilar. Los resultados pueden cambiar al considerar cuántas veces respondió cada método.", ""]
-        var secundarios = [String]()
-        var cobertura = [String]()
-        for m in Metodo.allCases {
-            let grupo = originales.filter { $0.ensayo.metodo == m }
-            func pares(_ seleccion: [Lectura], cuadro: Bool = false, otro: (Lectura) -> Double?) -> [Par] {
-                seleccion.compactMap { r in
-                    guard let a = r.valor, let b = otro(r), let t = cuadro ? r.clave.cuadro : r.clave.truth else { return nil }
-                    return Par(a: a, b: b, referencia: t, guante: r.clave.glove)
-                }
-            }
-            let titulo = m.nombre + "  /  Capilar"
-            resumen += pareo(titulo, pares(grupo) { $0.clave.puntual }, ic: true) + [""]
-            cobertura += rendimiento(m.nombre, grupo, { $0.valor })
-            for controles in [false, true] {
-                let g = grupo.filter { ($0.clave.truth == nil) == controles }
-                let counts = Dictionary(grouping: g, by: { $0.respuesta.decision }).mapValues(\.count)
-                cobertura.append((controles ? "Controles" : "Recuperaciones") +
-                    "    ·    Sin cambio \(counts[.sinCambio] ?? 0)    ·    No evaluables \(counts[.noEvaluable] ?? 0)    ·    Fallos de pulsación \(counts[.errorDePulsacion] ?? 0)")
-            }
-            cobertura.append("")
-            let base = Dictionary(uniqueKeysWithValues: grupo.map { ($0.ensayo.id, $0) })
-            let repetidas = datos.filter { $0.ensayo.metodo == m && $0.ensayo.repetido }
-            let cambios = repetidas.compactMap { r -> Double? in
-                guard let x = r.valor, let z = base[r.ensayo.id]?.valor else { return nil }
-                return abs(x-z)
-            }
-            secundarios += [m.nombre + "   ·   Diferencia absoluta media al repetir   " + segundos(media(cambios)) + "   ·   \(cambios.count)/\(repetidas.count) pares"]
-            secundarios += pareo(titulo + "   ·   Primera exposición", pares(grupo.filter { !$0.ensayo.visto }) { $0.clave.puntual })
-            let limpias = grupo.filter { $0.respuesta.toma.pases == 1 }
-            secundarios += pareo(titulo + "   ·   Sin reintentos (\(grupo.count-limpias.count) excluidos)", pares(limpias) { $0.clave.puntual })
-            secundarios += pareo(titulo + "   ·   Fin en el primer cuadro ≥ 90 %", pares(grupo, cuadro: true) { $0.clave.puntual })
-            secundarios += pareo(m.nombre + "  /  Cruce interno cuando solo se permite intervalo",
-                                pares(grupo.filter { $0.clave.point == false }) { $0.clave.seconds })
-            if m == .mental {
-                secundarios += pareo("Conteo mental  /  Cronómetro visible", pares(grupo) { reloj[$0.ensayo.id]?.valor })
-            }
-            secundarios.append("")
-        }
-        cobertura += rendimiento("Capilar 2.1.8 · Cifra consultable redondeada a centésimas", unicas, { $0.clave.puntual })
-        let buenos = unicas.filter { $0.clave.truth != nil }
-        let controles = unicas.filter { $0.clave.truth == nil }
+        let buenos = originales.filter { $0.clave.truth != nil }
+        let controles = originales.filter { $0.clave.truth == nil }
         let intervalos = buenos.filter { $0.clave.lo != nil && $0.clave.hi != nil }
         let incluyen = intervalos.filter { $0.clave.lo! <= $0.clave.truth! && $0.clave.hi! >= $0.clave.truth! }
-        cobertura += ["Solo intervalo   \(buenos.filter { $0.clave.point == false }.count)    ·    Rechazos   \(buenos.filter { $0.clave.seconds == nil }.count)",
-                      "Intervalos que incluyen la referencia (también los que acompañan una cifra)   " + proporcion(incluyen.count, intervalos.count),
-                      "Controles con cualquier salida, incluido solo intervalo   " + proporcion(controles.filter { $0.clave.seconds != nil }.count, controles.count)]
-        resumen += ["02     Cobertura y errores", "El margen es el mayor entre 0,15 s y el 5 % del T90. El sesgo es lectura menos referencia. El corte de 3 s es exploratorio.", ""]
-        resumen += cobertura + ["", "03     Análisis secundarios", "Los cruces internos carecen de autorización para presentarse como un tiempo puntual. Se evalúan aquí solo como diagnóstico del algoritmo.", ""]
-        resumen += secundarios + ["El cronómetro incluye la reacción en ambas pulsaciones y el efecto de ver los dígitos. No se corrigen estas latencias.",
-            "El intervalo por remuestreo solo refleja variación entre vídeos de este banco. La simulación, la compresión y la visibilidad del pulpejo limitan la comparación.",
-            "Banco   " + registro.huellaPrograma]
+
+        func pares(_ rows: [Lectura], cuadro: Bool = false, interno: Bool = false) -> [Par] {
+            rows.compactMap { r in
+                guard let a = r.valor, let b = interno ? r.clave.seconds : r.clave.puntual,
+                      let t = cuadro ? r.clave.cuadro : r.clave.truth else { return nil }
+                return Par(a: a, b: b, referencia: t, guante: r.clave.glove)
+            }
+        }
+
+        var resumen = ["Capilar   /   Conteo mental", "",
+            "Un observador · \(originales.count) vídeos sintéticos únicos · Capilar 2.1.8",
+            "La referencia es el T90 simulado desde el primer cuadro de retirada. Este resultado solo describe a quien realizó la prueba en este banco.",
+            "", "01     Comparación principal",
+            "Se comparan las escenas con cifra en ambos métodos. Una diferencia positiva indica menor error de Capilar. Comprueba también la cobertura de cada método.", ""]
+        resumen += pareo("Conteo mental  /  Capilar", pares(buenos), ic: true)
+        resumen += ["", "02     Recuperaciones prolongadas",
+                    "Los grupos se definen por el T90 simulado. Los casos de 8 s o más también están dentro del grupo de 5 s o más.", ""]
+        for limite in [5,8] {
+            let grupo = buenos.filter { ($0.clave.truth ?? 0) >= Double(limite) }
+            resumen.append("Desde \(limite) s   ·   \(grupo.count) escenas")
+            for humano in [true, false] {
+                let err = grupo.compactMap { r -> Double? in
+                    guard let t = r.clave.truth, let v = humano ? r.valor : r.clave.puntual else { return nil }
+                    return v-t
+                }
+                resumen.append((humano ? "Conteo mental" : "Capilar") + "   ·   Con cifra " +
+                    proporcion(err.count, grupo.count) + "   ·   Error absoluto medio " +
+                    segundos(media(err.map(abs))) + "   ·   Sesgo " + segundos(media(err)))
+            }
+            resumen += pareo("Conteo mental  /  Capilar", pares(grupo)) + [""]
+        }
+        resumen += ["03     Cobertura y errores", "El margen es el mayor entre 0,15 s y el 5 % del T90. El sesgo es lectura menos referencia. El corte de 3 s es exploratorio.", ""]
+        resumen += rendimiento("Conteo mental", originales, { $0.valor })
+        resumen += ["Omisiones en recuperaciones   \(buenos.filter { $0.valor == nil }.count)    ·    En controles   \(controles.filter { $0.valor == nil }.count)", ""]
+        resumen += rendimiento("Capilar 2.1.8 · Cifra consultable redondeada a centésimas", originales, { $0.clave.puntual })
+        resumen += ["Solo intervalo   \(buenos.filter { $0.clave.point == false }.count)    ·    Rechazos   \(buenos.filter { $0.clave.seconds == nil }.count)",
+                    "Intervalos que incluyen la referencia   " + proporcion(incluyen.count, intervalos.count),
+                    "Controles con cualquier salida, incluido solo intervalo   " + proporcion(controles.filter { $0.clave.seconds != nil }.count, controles.count)]
+
+        let base = Dictionary(uniqueKeysWithValues: originales.map { ($0.ensayo.id, $0) })
+        let repetidas = datos.filter { $0.ensayo.repetido }
+        let cambios = repetidas.compactMap { r -> Double? in
+            guard let x = r.valor, let z = base[r.ensayo.id]?.valor else { return nil }
+            return abs(x-z)
+        }
+        let limpias = originales.filter { $0.respuesta.pases == 1 }
+        resumen += ["", "04     Repetibilidad y análisis secundarios",
+                    "Diferencia absoluta media al repetir   " + segundos(media(cambios)) + "   ·   \(cambios.count)/\(repetidas.count) pares"]
+        resumen += pareo("Conteo mental  /  Capilar   ·   Sin reintentos (\(originales.count-limpias.count) excluidos)", pares(limpias))
+        resumen += pareo("Conteo mental  /  Capilar   ·   Fin en el primer cuadro ≥ 90 %", pares(buenos, cuadro: true))
+        resumen += pareo("Conteo mental  /  Cruce interno solo para análisis", pares(buenos.filter { $0.clave.point == false }, interno: true))
+        resumen += ["", "Los cruces internos sin tiempo puntual quedan fuera de la comparación principal. Las omisiones cuentan como ausencia de cifra.",
+                    "Hay más recuperaciones prolongadas por diseño. El remuestreo solo describe la variación entre escenas de este banco. No hay validación clínica ni comparación con la media humana.",
+                    "Banco   " + registro.huellaPrograma]
         texto = resumen.joined(separator: "\n")
-        var filas = ["id,sesion,bloque,posicion,metodo,repeticion,ya_visto,pases,decision,humano_s,inicio_video_s,fin_video_s,referencia_s,primer_cuadro_s,inicio_referencia_s,fps,guante,escena,capilar_punto_s,limite_inf_s,limite_sup_s,cruce_interno_s"]
+
+        var filas = ["id,bloque,posicion,repeticion,pases,decision,humano_s,referencia_s,primer_cuadro_s,fps,guante,escena,capilar_punto_s,limite_inf_s,limite_sup_s,cruce_interno_s"]
         for r in datos {
             let e = r.ensayo, a = r.respuesta, c = r.clave
             func n(_ x: Double?) -> String { x.map { String(format: "%.6f", $0) } ?? "" }
-            let fila: [String] = [e.id, String(e.bloque.session), String(e.bloque.block), String(e.posicion+1),
-                e.metodo.rawValue, e.repetido ? "1" : "0", e.visto ? "1" : "0", String(a.toma.pases),
-                a.decision.rawValue, n(a.valor), n(a.toma.inicio?.video), n(a.toma.fin?.video), n(c.truth),
-                n(c.cuadro), n(c.onset), String(c.hz), c.glove ? "1" : "0", c.scene,
-                n(c.puntual), n(c.lo), n(c.hi), n(c.seconds)]
+            let fila = [e.id, String(e.bloque.block), String(e.posicion+1), e.repetido ? "1" : "0",
+                        String(a.pases), a.valor == nil ? "omitido" : "tiempo", n(a.valor), n(c.truth), n(c.cuadro),
+                        String(c.hz), c.glove ? "1" : "0", c.scene, n(c.puntual), n(c.lo), n(c.hi), n(c.seconds)]
             filas.append(fila.joined(separator: ","))
         }
         csv = filas.joined(separator: "\n") + "\n"
