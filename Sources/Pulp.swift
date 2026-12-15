@@ -397,11 +397,6 @@ enum Pulp {
     }
     return (move,runs.first.map{t[$0.lowerBound]<0.28 && t[$0.upperBound-1]-t[$0.lowerBound]>0.24} ?? false)
   }
-  private struct Curve {
-    let peak,end:Int
-    let baseline,amp:Double
-    let values:[Double]
-  }
   // Partición sin solapamiento, solo dentro del disco que generó la curva principal.
   // Cada píxel pertenece a un solo cuadrante definido sobre el eje del dedo.
   // El centro, el radio y los tiempos permanecen fijos.
@@ -424,11 +419,11 @@ enum Pulp {
   // Solo corregir variaciones multiplicativas compartidas por los tres
   // canales de la zona vecina. La palidez nunca determina la ganancia.
   private static func illumination(_ control:[Sample],_ t:[Double]) -> [Double]? {
-    let tail=t.indices.filter{t[$0]>=t.last!-0.38}
+    let tail=t.indices.filter{t[$0]>=t.last!-T90.tailSeconds}
     let rgb=[control.map{$0.rgb.r},control.map{$0.rgb.g},control.map{$0.rgb.b}]
     var normalized=[[Double]]()
     for channel in rgb {
-      let color=filter3(channel)
+      let color=T90.filter3(channel)
       let base=med(tail.map{color[$0]})
       guard base>20 else {return nil}
       normalized.append(color.map{$0/base})
@@ -442,50 +437,6 @@ enum Pulp {
       if mismatch>max(0.006,deviation*0.80) {return nil}
     }
     return gains
-  }
-  // Mediana temporal de tres muestras. Se usa antes de comprobar concordancia.
-  private static func filter3(_ v:[Double]) -> [Double] {
-    v.indices.map { i in med([v[max(0,i-1)],v[i],v[min(i+1,v.count-1)]]) }
-  }
-  // Ajuste isotónico decreciente (PAVA). Solo ordena la curva tras el pico,
-  // después de verificar las señales observadas. No reconstruye la oclusión.
-  private static func decreasing(_ v:[Double],from peak:Int) -> [Double] {
-    var out=v,block=[(avg:Double,count:Int)]()
-    for j in (peak+1)..<v.count {
-      var a=v[j],n=1
-      while let last=block.last,last.avg<a {
-        block.removeLast()
-        a=(a*Double(n)+last.avg*Double(last.count))/Double(n+last.count)
-        n+=last.count
-      }
-      block.append((a,n))
-    }
-    var k=peak+1
-    out[peak]=1
-    for b in block {
-      for _ in 0..<b.count {out[k]=min(1,b.avg);k+=1}
-    }
-    return out
-  }
-  // Media local de duración fija tras la mediana. No toma muestras
-  // anteriores al pico ni mezcla píxeles de cuadrantes distintos.
-  private static func temporal(_ x:[Double],_ t:[Double],_ p:Int) -> [Double] {
-    var a=filter3(x)
-    let source=a
-    a[p]=1
-    for j in p+1..<x.count {
-      let width=min(0.10,0.90*(t[j]-t[p]))
-      var total=0.0,w=0.0
-      var left=j
-      while left>p && t[j]-t[left-1]<width {left-=1}
-      var k=left
-      while k<x.count && t[k]-t[j]<width {
-        let factor=1-abs(t[k]-t[j])/width
-        total+=source[k]*factor;w+=factor;k+=1
-      }
-      a[j]=total/max(1,w)
-    }
-    return a
   }
   // En dos mitades opuestas, ambas señales de un lado deben poder
   // separarse de las otras dos para considerarlo un adelanto persistente.
@@ -520,7 +471,7 @@ enum Pulp {
     let residual, fraction, projected: Double
   }
   private static func earlySignal(_ z:[RGB],_ p:Int,_ tail:[Int],_ early:[Int]) -> Early {
-    let r=filter3(z.map{$0.r}),g=filter3(z.map{$0.g}),b=filter3(z.map{$0.b})
+    let r=T90.filter3(z.map{$0.r}),g=T90.filter3(z.map{$0.g}),b=T90.filter3(z.map{$0.b})
     let y=r.indices.map{100*log(max(1,g[$0])/max(1,r[$0]))}
     let baseline=med(tail.map{y[$0]}), residual=med(early.map{y[$0]})-baseline
     let rr=med(tail.map{r[$0]}),gg=med(tail.map{g[$0]}),bb=med(tail.map{b[$0]})
@@ -533,11 +484,11 @@ enum Pulp {
     return Early(residual:residual,fraction:residual/max(1,y[p]-baseline),projected:med(projected))
   }
   private static func earlyConflict(_ traces:[[RGB]],_ frames:[PixelFrame],_ sites:[Site],
-                                    _ first:Int,_ t:[Double],_ main:Curve) -> Bool {
+                                    _ first:Int,_ t:[Double],_ main:T90.Curve) -> Bool {
     let p=main.peak
     let early=t.indices.filter{t[$0]-t[p]>=0.09999 && t[$0]-t[p]<=0.40001}
     guard early.count>=3 else {return false}
-    let tail=t.indices.filter{t[$0]>=t.last!-0.38}
+    let tail=t.indices.filter{t[$0]>=t.last!-T90.tailSeconds}
     let zones=traces.map{earlySignal($0,p,tail,early)}
     for (a,b,c,d,x,y) in [(0,2,1,3,0.20,0.0),(0,1,2,3,0.0,0.20)] {
       let drift=(zones[a].projected+zones[b].projected-zones[c].projected-zones[d].projected)*0.5
@@ -559,11 +510,11 @@ enum Pulp {
   // diferencias de amplitud. Comprobarlas con una escala común,
   // en el pico y en los siguientes 80–250 ms, dentro y en el borde.
   private static func unbalancedMask(_ z:[[RGB]],_ frames:[PixelFrame],_ sites:[Site],
-                                     _ first:Int,_ time:[Double],_ main:Curve)->Bool {
+                                     _ first:Int,_ time:[Double],_ main:T90.Curve)->Bool {
     let p=main.peak
     let window=time.indices.filter{time[$0]-time[p]>=0.08 && time[$0]-time[p]<=0.25}
     guard window.count>=2 else {return false}
-    let tail=time.indices.filter{time[$0]>=time.last!-0.38}
+    let tail=time.indices.filter{time[$0]>=time.last!-T90.tailSeconds}
     func contrast(_ v:[RGB])->(Double,Double) {
       let x=earlySignal(v,p,tail,[p]).residual/main.amp
       let y=earlySignal(v,p,tail,window).residual/main.amp
@@ -590,9 +541,9 @@ enum Pulp {
   // Confirmación espacial independiente sobre dos pares de discos disjuntos.
   // La media conjunta puede ocultar el adelanto sostenido de un lado.
   private static func pairedRecovery(_ f:[PixelFrame],_ sites:[Site],_ first:Int,
-                                     _ time:[Double],_ main:Curve) ->Bool {
+                                     _ time:[Double],_ main:T90.Curve) ->Bool {
     let p=main.peak,end=main.end
-    let tail=time.indices.filter{time[$0]>=time.last!-0.38}
+    let tail=time.indices.filter{time[$0]>=time.last!-T90.tailSeconds}
     for (u,v) in [(0.185,0.0),(0.0,0.185)] {
       var sides=[[Double]]()
       for sign in [-1.0,1.0] {
@@ -601,11 +552,11 @@ enum Pulp {
           guard let a=value(f[first+i],q.at(sign*u,sign*v),q.d*0.092) else {return false}
           series.append(a.color)
         }
-        let data=filter3(series)
+        let data=T90.filter3(series)
         let base=med(tail.map{data[$0]})
         let span=data[p]-base
         guard span>max(2.0,0.50*main.amp),span<1.6*main.amp else {return false}
-        sides.append(temporal(data.map{($0-base)/span},time,p))
+        sides.append(T90.temporal(data.map{($0-base)/span},time,p))
       }
       var signed=0.0,energy=0.0
       for j in p+1...end {
@@ -618,98 +569,6 @@ enum Pulp {
       if abs(signed)>0.065*span || energy>0.135*0.135*span {return false}
     }
     return true
-  }
-  private struct Agreement {
-    let signal:[Double],regions:[[Double]],end:Int,gap:Double,worst:Double
-  }
-  private static func joint(_ traces:[[RGB]],_ t:[Double],_ main:Curve,chromatic:Bool=false) throws -> Agreement {
-    let p=main.peak,n=t.count
-    let tail=t.indices.filter{t[$0]>=t.last!-0.38}
-    let fail=Problem("Los cuadrantes del pulpejo no muestran una recuperación concordante.")
-    var zones=[[Double]](),ends=[Int]()
-    // Proyectar el cambio de cada cuadrante sobre su propio vector RGB.
-    // El origen es la mediana final. La escala local evita dar más peso
-    // al sector más brillante. El instante del pico sigue siendo común.
-    for z in traces {
-      guard z.count==n else {throw fail}
-      let r=filter3(z.map{$0.r}),g=filter3(z.map{$0.g}),b=filter3(z.map{$0.b})
-      let r0=med(tail.map{r[$0]}),g0=med(tail.map{g[$0]}),b0=med(tail.map{b[$0]})
-      let dr=r[p]-r0,dg=g[p]-g0,db=b[p]-b0
-      let norm=dr*dr+dg*dg+db*db
-      let amplitude=100*(log(max(1,g[p])/max(1,r[p]))-log(max(1,g0)/max(1,r0)))
-      guard dg>2.5,amplitude>max(2.0,main.amp*0.46),amplitude<1.65*main.amp,norm>16 else {throw fail}
-      var raw=[Double]()
-      for j in 0..<n {
-        let projected=(r[j]-r0)*dr+(g[j]-g0)*dg+(b[j]-b0)*db
-        if chromatic {
-          let delta=100*(log(max(1,g[j])/max(1,r[j]))-log(max(1,g0)/max(1,r0)))
-          raw.append(0.65*delta/amplitude+0.35*(g[j]-g0)/dg)
-        } else {raw.append(projected/norm)}
-      }
-      let y=temporal(raw,t,p)
-      guard med(tail.map{abs(y[$0])})<0.105,y[p...].max()!<1.24 else {throw fail}
-      zones.append(y)
-      let fit=decreasing(y,from:p)
-      guard let e=(p+1..<n).first(where:{fit[$0]<=0.1}) else {throw fail}
-      ends.append(e)
-    }
-    // Cada zona se contrasta con la mediana de las otras tres. Comprobar la
-    // evolución completa evita que dos cruces aislados decidan el resultado.
-    var worst=0.0
-    let last=min(n-1,main.end+2)
-    for k in 0..<4 {
-      let other=(0..<4).filter{$0 != k}
-      var ss=0.0,weight=0.0,maximum=0.0
-      for j in p...last {
-        let reference=med(other.map{zones[$0][j]})
-        let difference=abs(zones[k][j]-reference)
-        let dt=t[j]-t[max(0,j-1)]
-        ss+=difference*difference*dt;weight+=dt;maximum=max(maximum,difference)
-      }
-      let error=sqrt(ss/max(0.001,weight))
-      guard error<0.14,maximum<0.40 else {throw fail}
-      worst=max(worst,error)
-    }
-    let median=t.indices.map{j in med(zones.map{$0[j]})}
-    let signal=decreasing(median,from:p)
-    guard let end=(p+1..<n).first(where:{signal[$0]<=0.10}),
-      t[end]-t[p]>=0.22,t[n-1]-t[end]>=0.33,
-      (end..<n).prefix(while:{t[$0]-t[end]<0.16}).allSatisfy({median[$0]<=0.17}),
-      median[end...].allSatisfy({abs($0)<0.22}) else {throw Problem("La recuperación conjunta no se mantiene estable.")}
-    let gap=med(ends.map{abs(t[$0]-t[end])})
-    guard gap<max(0.17,0.20*(t[end]-t[p])) else {throw fail}
-    return Agreement(signal:signal,regions:zones,end:end,gap:gap,worst:worst)
-  }
-  private static func curve(_ x:[Double],_ t:[Double],sub:Bool=false) -> Curve? {
-    let n=x.count
-    guard n>=13, t[n-1]-t[0]>0.90 else {return nil}
-    let y=x.indices.map{i -> Double in
-      if sub && i>=2 && i<n-2 {
-        let v=Array(x[i-2...i+2]).sorted()
-        return (v[1]+2*v[2]+v[3])/4
-      }
-      return med(Array(x[max(0,i-1)...min(n-1,i+1)]))
-    }
-    let tail=y.indices.filter{t[$0]>=t[n-1]-0.38}
-    let base=med(tail.map{y[$0]})
-    let early=y.indices.filter{t[$0]-t[0]<=0.165}
-    let p=early.max{y[$0]<y[$1]}!
-    let a=y[p]-base
-    let noise=med(tail.map{abs(y[$0]-base)})
-    guard a>max(sub ? 3.2:4.2,noise*(sub ? 5:7)), a<37, abs(y[tail[0]]-y[n-1])<max(1.35,0.12*a),
-      y[p...].max()!<=y[p]+0.10*a else {return nil}
-    let limit=base+0.1*a
-    guard let end=(p+1..<n).first(where:{j in
-      if y[j]>limit {return false}
-      let span=(j..<n).prefix{t[$0]-t[j]<0.16}
-      return span.allSatisfy{y[$0]<=limit+max(0.04*a,noise)}
-    }), t[end]-t[p]>=0.22, t[n-1]-t[end]>=0.33 else {return nil}
-    var lowest=y[p], rebound=0.0
-    for j in p..<n {
-      lowest=min(lowest,y[j]);rebound=max(rebound,y[j]-lowest)
-    }
-    guard rebound<max(sub ? 2.4:1.8,0.20*a),y[end...].allSatisfy({abs($0-base)<max(1.9,0.21*a)}) else{return nil}
-    return Curve(peak:p,end:end,baseline:base,amp:a,values:y)
   }
   // Rotar solo para el análisis. Las coordenadas públicas se expresan en la
   // imagen presentada al usuario, una vez aplicada la orientación de la pista.
@@ -861,7 +720,7 @@ enum Pulp {
         throw Problem("La señal de las cuatro zonas es insuficiente para resolver la diferencia entre los tiempos locales.")
       }
       if !detail.hasRest || result.c.strength<10 {
-        let tail=range.filter{t[$0]>=t.last!-0.38}
+        let tail=range.filter{t[$0]>=t.last!-T90.tailSeconds}
         let peak=result.area.rgb[result.c.start]
         let dr=peak.r-med(tail.map{result.area.rgb[$0].r})
         let dg=peak.g-med(tail.map{result.area.rgb[$0].g})
@@ -908,7 +767,7 @@ enum Pulp {
   // Comparar además el primer quinto con el tramo tardío ANTES del T90.
   // Una cola plana prolongada agrava la duda si los tres canales acompañan.
   // Se aplica tras resolver el dedo para no cambiar a un vecino.
-  private static func ambiguousLight(_ data:[Sample],_ t:[Double],_ main:Curve,
+  private static func ambiguousLight(_ data:[Sample],_ t:[Double],_ main:T90.Curve,
                                      _ red:Double,_ blue:Double,_ uncertainMask:Bool,_ noRest:Bool)->Bool {
     let p=main.peak,stop=main.end,n=stop-p+1
     guard n>=5 else {return false}
@@ -997,18 +856,18 @@ enum Pulp {
         tracks[j].append(m.color)
       }
     }
-    guard let main=curve(central.map{$0.color},time) else {throw Problem("Sin recuperación local sostenida o sin color final estable.")}
-    let curves=tracks.compactMap{curve($0,time,sub:true)}
+    guard let main=T90.curve(central.map{$0.color},time) else {throw Problem("Sin recuperación local sostenida o sin color final estable.")}
+    let curves=tracks.compactMap{T90.curve($0,time,sub:true)}
     let p=main.peak,end=main.end,span=time[main.end]-time[main.peak]
     let allowed=max(0.22,0.25*span)
-    func support(_ a:[Curve]) -> Int {
+    func support(_ a:[T90.Curve]) -> Int {
       a.filter{abs(time[$0.end]-time[end])<allowed}.count
     }
-    func discrepancy(_ a:[Curve]) -> Double {
+    func discrepancy(_ a:[T90.Curve]) -> Double {
       a.isEmpty ? .infinity:med(a.map{abs(time[$0.end]-time[end])})
     }
     let partition=support(curves)<4 || discrepancy(curves)>=max(0.12,0.16*span)
-    let tail=central.indices.filter{time[$0]>=time.last!-0.38}
+    let tail=central.indices.filter{time[$0]>=time.last!-T90.tailSeconds}
     let bg=med(tail.map{reference[$0].color})
     let delta=reference[p].color-bg
     guard abs(delta)<max(2.0,0.39*main.amp),main.amp-delta>3.6 else {
@@ -1068,7 +927,7 @@ enum Pulp {
         curves.allSatisfy({abs(time[$0.end]-time[end])<=2*allowed}) &&
         (p...end).first(where:{main.values[$0]<=main.baseline+0.2*main.amp}).map{time[end]-time[$0]<=0.50} == true
       let independent=split.compactMap { z in
-        curve(z.map{100*log(max(1,$0.g)/max(1,$0.r))},time,sub:true)
+        T90.curve(z.map{100*log(max(1,$0.g)/max(1,$0.r))},time,sub:true)
       }
       let verified = witnesses && support(independent)==4 && discrepancy(independent)<max(0.12,0.16*span) &&
         independent.allSatisfy({abs(time[$0.peak]-time[p])<=0.14 && $0.amp>=0.5*main.amp})
@@ -1088,8 +947,8 @@ enum Pulp {
     }
     let shadow = p==0 && !partition && edgeShadow(split,time)
     let peak=shadow ? 1 : p
-    let optical=Curve(peak:peak,end:end,baseline:main.baseline,amp:main.amp,values:main.values)
-    let result:Agreement
+    let optical=T90.Curve(peak:peak,end:end,baseline:main.baseline,amp:main.amp,values:main.values)
+    let result:T90.Agreement
     var chromatic=false
     if retry == .halves {
       // Una iluminación desigual puede alterar la proyección RGB.
@@ -1098,20 +957,20 @@ enum Pulp {
       guard !lateral,!glare,!shadow,ratio<0.75,support(curves)>=4,
         !unbalancedMask(split,f,sites,first,time,main),
         pairedRecovery(f,sites,first,time,optical),
-        let second=try? joint(split,time,optical,chromatic:true),
+        let second=try? T90.joint(split,time,optical,chromatic:true),
         !separateHalves(second.regions,time,peak,second.end),
         second.worst<0.10,abs(time[second.end]-time[end])<=0.18,
         time[peak]-time[0]<=0.11 else {throw Problem("Discordancia persistente entre mitades.")}
       result=second;chromatic=true
     } else {
-    do {result=try joint(split,time,optical)}
+    do {result=try T90.joint(split,time,optical)}
     catch let original as Problem {
       // Solo ante una discordancia RGB. El cociente atenúa variaciones
       // de brillo, el verde conserva parte de la señal local. Se exige
       // acuerdo de los discos de control y del cruce central por separado.
       guard !lateral,!glare,!shadow,ratio<0.75,support(curves)>=4,
         time[peak]-time[0]<=0.10,
-        let second=try? joint(split,time,optical,chromatic:true),
+        let second=try? T90.joint(split,time,optical,chromatic:true),
         abs(time[second.end]-time[end])<=0.20,
         let eighty=(peak...second.end).first(where:{second.signal[$0]<=0.20}),
         time[second.end]-time[eighty]<=0.44 else {throw original}

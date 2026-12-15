@@ -16,22 +16,6 @@ struct Forest: Decodable {
     return total / Double(trees.count)
   }
 }
-struct Problem: LocalizedError {
-  let message: String
-  init(_ message: String) { self.message = message }
-  var errorDescription: String? { message }
-}
-struct RGB {
-  var r = 0.0, g = 0.0, b = 0.0
-  static func + (a: Self, b: Self) -> Self { RGB(r: a.r + b.r, g: a.g + b.g, b: a.b + b.b) }
-  static func / (a: Self, k: Double) -> Self { RGB(r: a.r / k, g: a.g / k, b: a.b / k) }
-  func delta(_ other: Self) -> Double { max(abs(r - other.r), abs(g - other.g), abs(b - other.b)) }
-}
-func med(_ v: [Double]) -> Double {
-  if v.isEmpty { return 0 }
-  let s = v.sorted()
-  return (s[s.count / 2] + s[(s.count - 1) / 2]) * 0.5
-}
 struct Trace {
   let rect: CGRect
   let rgb: [RGB]
@@ -106,8 +90,7 @@ struct Measurement {
     let j=c.end
     guard pulp != nil, j>c.start else {return t[j]}
     let left=percent(j-1),right=percent(j)
-    guard left<90, right>=90, right>left else {return t[j]}
-    return t[j-1]+(t[j]-t[j-1])*(90-left)/(right-left)
+    return T90.interpolate(t[j-1], t[j], left: left, right: right)
   }
   var seconds: Double { end - release }
   func percent(_ i: Int) -> Double { (c.peak - c.smoothed[i]) * 100 / c.amplitude }
