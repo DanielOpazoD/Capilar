@@ -20,9 +20,13 @@ import Foundation
     }
     precondition(GlareReview.votes(t,[],crossing:6)==nil)
     precondition(GlareReview.votes(t,plain,crossing:.nan)==nil)
-    // Un nivel final incoherente entre las dos ventanas impide sumar el voto.
+    // Once muestras de 23 no desplazan la mediana de la ventana larga.
+    // Con 13 cambia solo la mediana larga, y se pierde la doble confirmación.
     var pulse=flash
     for i in t.indices where t[i]>=19.24 && t[i]<19.62 {pulse[i].b+=45}
+    precondition(GlareReview.votes(t,Array(repeating:pulse,count:4),crossing:6)==4)
+    pulse[589].b+=45
+    pulse[590].b+=45
     precondition(GlareReview.votes(t,Array(repeating:pulse,count:4),crossing:6)==0)
 
     func inspect(_ colors:[[RGB]],_ z:[[Double]]) -> TemporalReview? {
@@ -43,11 +47,13 @@ import Foundation
     for i in stride(from:10,through:140,by:10) {separated[i]=separated[i-1]}
     let brief=Array(repeating:separated,count:4)
     precondition(inspect(brief,zones)!.supported)
-    for start in [10,170] {
+    // La última pausa se prolonga después del cruce. Solo cuentan los
+    // once intervalos hasta el cuadro 180 inclusive.
+    for (start,count) in [(10,14),(160,14),(170,11)] {
       var held=normal
       for i in start..<(start+14) {held[i]=held[start-1]}
       let lost=inspect(Array(repeating:held,count:4),zones)!
-      precondition(!lost.supported && abs(lost.run-14.0/30)<1e-6)
+      precondition(!lost.supported && abs(lost.run-Double(count)/30)<1e-6)
     }
     let slower=t.map{pow(10.0,-pow($0/7,1.45))}
     var offset=plain
