@@ -32,9 +32,11 @@ suite="$root/Research/Cruce12"
 for rev in ref primero entrega; do bench_series "$rev"; done
 "$python" "$suite/evaluar.py" "$PWD" primero
 "$python" "$suite/evaluar.py" "$PWD" entrega
+"$python" "$suite/extremo.py" "$PWD"
 mkdir conf
 cd conf
 "$python" "$suite/confirmar.py"
 for rev in ref entrega; do bench_series "$rev"; done
 "$python" "$suite/evaluar.py" "$PWD" entrega --confirmar
 "$python" "$suite/sensibilidad.py" "$PWD" "$base/src/entrega/build/Pulp.app/Contents/MacOS/Pulp"
+"$python" "$suite/extremo.py" "$PWD"
