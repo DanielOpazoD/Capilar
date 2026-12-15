@@ -68,3 +68,10 @@ struct FollowUp {
     return done(votes>=minimumVotes ? .unstable : .consistent,shift,votes)
   }
 }
+
+enum LightCaution {
+  // Comprobar otra región. La incertidumbre en el pulpejo no basta.
+  static func requiresRejection(_ limits:[PointLimit],control:FollowUp.State?) -> Bool {
+    control == .variable && (limits.contains(.plateau) || limits.contains(.optical) || limits.contains(.repeated))
+  }
+}
