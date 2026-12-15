@@ -1,8 +1,16 @@
-# Capilar 2.1.10 · Pulpejo
+# Capilar 2.1.11 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
+
+La compilación 29 conserva el **T90 observado en el pulpejo desde el primer movimiento de retirada**. Comprueba si los cambios en los canales rojo, verde y azul también son compatibles con un reflejo. Si aparece **Posible reflejo**, conviene repetir con luz difusa aunque el color se haya estabilizado. En **Ver T90 y motores** se puede revisar cuántas de las cuatro zonas activaron el aviso.
+
+Para algunos cruces de 5 s o más con contraste desigual, la app vuelve a comprobar el tiempo con distintos grupos de cuadros y con las diagonales del mismo pulpejo. Si hay suficiente información, puede presentar una cifra junto al intervalo. **Usa el archivo original de la cámara.** La ventaja desapareció al volver a comprimir las tomas que ganaron una cifra.
+
+En la [réplica de 1.600 simulaciones](Research/Optica11/README.md), ambas versiones dieron 412 lecturas en 720 recuperaciones completas. Las cifras pasaron de 73 a 80. Las siete nuevas quedaron en margen y proceden del grupo lento con varios dedos, luz estable, contraste desigual inducido y poca compresión. En el grupo general se mantuvieron 36 cifras en 480 recuperaciones. Quedaron 11 cifras fuera del margen y dos falsos positivos en 800 controles, ambos con aviso. El error medio puntual con guantes pasó de 0,1506 a 0,1519 s. Sigue sin demostrarse una mejora general de la exactitud o una ventaja sobre observadores humanos.
+
+### Antecedente de 2.1.10
 
 En **Ver T90 y motores** se puede revisar el seguimiento del pulpejo. La app comprueba si la punta coincide con la que se veía en reposo y cuántos dedos vecinos se distinguen al final. Si detecta dos retiradas opuestas, una trayectoria ambigua o una segunda recuperación compatible, se abstiene de medir. Se mantiene el inicio en el primer movimiento del operador.
 
@@ -83,6 +91,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+La versión 2.1.11 mantiene el orden de las primeras 98 columnas y añade siete al final del [CSV técnico](Research/Optica11/README.md#exportación). Seis miden la estabilidad temporal del cruce en segundos y una indica cuántos sectores comparten el patrón óptico. Desde tres sectores, revisa el aviso aunque se muestre una cifra. Una celda vacía indica que faltó la comprobación.
 
 En 2.1.10 se conservan los primeros 91 campos del CSV técnico. Las columnas 92 a 98 registran los vecinos detectados, la coincidencia con el reposo, la oclusión previa, la comprobación de vecinos, el desplazamiento, el contraste vecino y el respaldo geométrico. Véase el [informe de identidad](Research/Identidad/README.md). La app añade los dos campos de modo y simulación.
 
