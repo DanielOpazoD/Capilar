@@ -1,8 +1,16 @@
-# Capilar 2.1.15 · Pulpejo
+# Capilar 2.1.16 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
+
+La compilación 36 mantiene el **T90 del pulpejo**. El reloj arranca al empezar a retirarse el dedo que presiona. El cruce ocurre cuando el color recorre el 90 % del camino desde el tono más pálido visible hasta el color final estimado. Si el vídeo termina demasiado pronto puede parecer que el pulpejo se recuperó antes. Graba 1 a 2 s con el pulpejo descubierto antes de presionar y al menos 10 s después de soltar. Si a los 5 s sigue cambiando, graba 15 s después de soltar.
+
+Cuando el único impedimento es que se repite el color en varios cuadros o que el cruce discrepa del ajuste, un modelo puede ofrecer una segunda lectura en **Ver T90 y motores → Comprobación experimental → Ver cruce de investigación**. Solo se ofrece para ciertos cruces observados de 5 a 10 s. El intervalo sigue siendo el resultado principal. Si dos comprobaciones detectan indicios de reflejo, la app destaca el aviso.
+
+En [las pruebas simuladas de 2.1.16](Research/Cifras17/README.md) se conservaron las 66 cifras principales en 2.400 recuperaciones generales y los cinco falsos positivos en 1.200 controles. Un destello produjo una cifra falsa en ambas versiones. En dos series lentas separadas se mantuvieron 67 cifras en 480 recuperaciones y se pudieron consultar otros 19 cruces. Los 19 quedaron dentro del margen técnico. La ganancia en las series generales fue insuficiente para cambiar el resultado principal.
+
+### Antecedente de 2.1.15
 
 La compilación 35 mantiene el **T90 observado en el pulpejo desde el primer movimiento de retirada**. En **Ver T90 y motores** aparece un aviso si la evolución del color sugiere un reflejo fijo. Cuando hay datos suficientes puedes abrir **Rango experimental** y revisar los límites en el vídeo. El modelo se aplica después de seleccionar el dedo y cerrar la medición. El resultado principal, su intervalo y los criterios de rechazo se conservan.
 
@@ -119,6 +127,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+La versión 2.1.16 añade [dos campos de investigación](Research/Cifras17/README.md#exportación) al final. El CSV técnico del pulpejo tiene 136 columnas y el de revisión, 121. El indicador de cifra principal se mantiene en su posición anterior.
 
 La versión 2.1.15 añade [cuatro campos de color](Research/Color16/README.md#exportación) al final del CSV técnico del pulpejo y del de revisión. Pasan de 130 a 134 columnas y de 115 a 119, respectivamente.
 
