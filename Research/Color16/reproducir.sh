@@ -11,6 +11,7 @@ mkdir base
 export THREADS="${THREADS:-6}" CAPILAR_AUDIT=1 CAPILAR_COLOR=1 OPENBLAS_NUM_THREADS=1
 unset CAPILAR_REFERENCE_215 CAPILAR_PAUSAS EXPORT PULP_DIAG SUBSET
 gzip -dc "$here/historico.jsonl.gz" >archivo.jsonl
+"$py" "$here/test_modelo.py"
 "$py" "$here/desarrollo.py" archivo.jsonl desarrollo.json
 bash "$root/bench21.sh"
 ditto "$root/build/Pulp.app" Sin.app
@@ -32,3 +33,5 @@ done
 "$py" "$here/evaluar.py" "$work"
 "$py" "$here/comparar.py" "$work" calibracion refuerzo >replay-dev.json
 "$py" "$here/comparar.py" "$work" prueba replica largas reflejos >repeticion.json
+cp "$here/Plan.md" "$work/"
+"$py" "$here/informe.py" "$work"

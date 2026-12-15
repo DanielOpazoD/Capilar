@@ -10,6 +10,7 @@ import numpy as np
 
 from datos import describe,panel,digest,require,score
 from modelo import infer,interval,SETS
+from series import design
 from Research.Cobertura.evaluar import MULTIPLE
 from Research.Sesgo13.evaluar import outside
 
@@ -121,6 +122,30 @@ def groups(rows):
     return {k:summary(v) for k,v in subsets.items()}
 
 
+def rendimiento(rows):
+    """Denominadores de las dos series generales, incluidas las tomas rechazadas."""
+    cases=[a for name in ('prueba','replica') for _,_,a in design(name) if a.kind=='completo']
+    indexed={r['seed']:r for r in rows}
+    seeds={a.seed for a in cases}
+    require(len(cases)==len(seeds)==960 and len(indexed)==len(rows) and indexed.keys()<=seeds,
+            'Las lecturas generales no coinciden con el diseño')
+    def count(group):
+        read=[indexed[a.seed] for a in group if a.seed in indexed]
+        return dict(total=len(group),lecturas=len(read),cifras=sum(r['cifra'] for r in read),
+                    aciertos=sum(r['en_margen'] is True for r in read))
+    out={'todas':count(cases)}
+    for i in range(10):
+        out[f't{i}']=count([a for a in cases if i<=a.duration<i+1])
+    for name,yes in [('guante',True),('descubierto',False)]:
+        out[name]=count([a for a in cases if (a.operator!='sin_guante')==yes])
+    for name,yes in [('varios',True),('uno',False)]:
+        out[name]=count([a for a in cases if (a.site in MULTIPLE)==yes])
+    for keys in [[f't{i}' for i in range(10)],['guante','descubierto'],['uno','varios']]:
+        for key,value in out['todas'].items():
+            require(sum(out[k][key] for k in keys)==value,'Recuento incompleto en '+key)
+    return out
+
+
 def compare(pairs):
     subsets={x:[r for r in pairs if r['brillo']==x] for x in ('ninguno','fijo')}
     keys={x:{r['seed'] for r in group} for x,group in subsets.items()}
@@ -165,7 +190,7 @@ def evaluate(root):
     rows=scores['prueba']+scores['replica']
     out={key:groups(scores[key]) for key in NAMES[:-1]}
     out.update(generales=groups(rows),pares=compare(scores['reflejos']),
-               recuentos=counts,ablacion=ablation(models,rows))
+               recuentos=counts,ablacion=ablation(models,rows),rendimiento=rendimiento(rows))
     out['criterios']=decide(out)
     with (root/'evaluacion.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=[k for k in rows[0] if k!='sample'],extrasaction='ignore')

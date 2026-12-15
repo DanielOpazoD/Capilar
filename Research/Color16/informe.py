@@ -1,5 +1,7 @@
 """Informe local de las pruebas técnicas con los datos cerrados."""
 from pathlib import Path
+import math
+import csv
 from html import escape
 import json
 import sys
@@ -23,6 +25,16 @@ def interval_line(title,d):
     a,b=d['anterior'],d['modelo']
     return [title,d['n'],n(a['mediana'])+' s',n(b['mediana'])+' s',
         percent(a['dentro'],d['n']),percent(b['dentro'],d['n']),str(d['rescates'])+' / '+str(d['perdidas'])]
+
+
+def wilson(x,n):
+    if n==0:return 'Sin datos'
+    z=1.96
+    p=x/n
+    denom=1+z*z/n
+    middle=p+z*z/(2*n)
+    span=z*math.sqrt((p*(1-p)+z*z/(4*n))/n)
+    return ' a '.join(f'{100*(middle+sign*span)/denom:.1f} %'.replace('.',',') for sign in (-1,1))
 
 
 def make(root):
@@ -56,7 +68,9 @@ def make(root):
     html+='</div><p class="note">Todos los vídeos son simulados. Las cifras de cobertura describen el banco de pruebas. No hay validación clínica ni comparación con observadores humanos en esta ronda.</p>'
     html+='<h2>¿Cuántos vídeos recibieron una lectura?</h2>'
     lines=[]
-    for k,label in [('prueba','Prueba general'),('replica','Réplica general'),('largas','Tiempos de 5 a 10 s')]:
+    counts['general']={tag:{key:counts['prueba'][tag][key]+counts['replica'][tag][key]
+                            for key in counts['prueba'][tag]} for tag in ('completo','control','corte')}
+    for k,label in [('general','Ambas generales'),('prueba','Prueba general'),('replica','Réplica general'),('largas','Tiempos de 5 a 10 s')]:
         a,b,c=[counts[k][tag] for tag in ['completo','control','corte']]
         lines.append([label,percent(a['lecturas'],a['total']),a['cifras'],a['lecturas']-a['cifras'],
                       percent(a['aciertos'],a['cifras']),percent(b['lecturas'],b['total']),percent(c['cifras'],c['total'])])
@@ -64,6 +78,7 @@ def make(root):
     html+='<aside>Las lecturas incluyen intervalos. Se cuenta como falso positivo cualquier lectura sobre un control. El margen de una cifra es el mayor entre 0,15 s y el 5 % del tiempo de referencia.</aside>'
     html+='<h2>¿Mejoró el intervalo?</h2>'
     labels=[('Prueba',res['prueba']['total']),('Réplica',res['replica']['total']),('Generales',g),('Solo intervalos',res['generales']['solo_intervalos']),
+            ('Meseta estable',res['generales']['estable']),('Meseta sin confirmar o cambiante',res['generales']['sin_confirmar_o_cambiando']),
             ('Con guante',res['generales']['guante']),('Sin guante',res['generales']['descubierto']),
             ('Varios dedos',res['generales']['varios']),('Tiempos largos',res['largas']['total']),
             ('Con reflejo fijo',pair['fijo']),('Sin reflejo en el par',pair['ninguno'])]
@@ -77,8 +92,37 @@ def make(root):
         ('Sin reflejo en prueba pareada',pair['ninguno']),('Series generales sin reflejo localizado',res['generales']['ninguno']),
         ('Series generales con reflejo fijo',res['generales']['fijo']),('Series generales con reflejo móvil',res['generales']['movil'])] if d['n']])
     html+=f"""<aside>Se grabaron 240 pares simulados. Hubo {pair['ambos']} con lectura en ambas tomas, {pair['solo_limpio']} solo sin reflejo, {pair['solo_reflejo']} solo con reflejo y {pair['ninguna']} sin lectura en ninguna. Una alerta sobre un vídeo limpio es un aviso erróneo, distinto de una medición falsa en un control.</aside>"""
-    html+='<h2>Resultados por duración programada</h2>'
+    html+='<h2>¿Pasaron inadvertidos errores con reflejo fijo?</h2>'
+    with (root/'evaluacion.csv').open() as f:
+        rows=[r for r in csv.DictReader(f) if r['lote']=='reflejos' and r['brillo']=='fijo']
+    failures=[]
+    for key,label in [('True','Apareció el aviso'),('False','Sin aviso')]:
+        group=[r for r in rows if r['aviso']==key]
+        missed=[r for r in group if r['dentro']=='False']
+        failures.append([label,percent(len(missed),len(group)),wilson(len(missed),len(group)),
+                         sum(r['previo']=='True' for r in missed)])
+    html+=table(['Grupo','Rangos que fallaron','Intervalo de Wilson del 95 %','Acertaba el anterior'],failures)
+    html+='<p>El aviso identifica un patrón de luz. Su ausencia no garantiza precisión. Después de revisar estos fallos se decidió dejar el rango experimental cerrado por defecto. Los parámetros del modelo y los umbrales se mantuvieron.</p>'
+    html+='<h2>¿Dónde se rechazaron más vídeos?</h2>'
+    html+='<p>Las dos series generales incluyen el mismo número de recuperaciones en cada tramo del T90 programado. Los tiempos corresponden al relleno y no a la duración de la grabación. Las filas de guantes y dedos agrupan esos mismos vídeos.</p>'
+    lines=[]
+    strata=[('todas','Ambas generales'),('guante','Con guante'),('descubierto','Sin guante'),
+            ('varios','Varios dedos'),('uno','Un dedo')]
+    strata.extend((f't{i}',('0,5' if i==0 else str(i))+' a <'+str(i+1)+' s') for i in range(10))
+    for k,label in strata:
+        a=res['rendimiento'][k]
+        lines.append([label,percent(a['lecturas'],a['total']),a['total']-a['lecturas'],
+                      a['lecturas']-a['cifras'],a['cifras'],
+                      percent(a['aciertos'],a['cifras']) if a['cifras'] else 'Sin cifras'])
+    html+=table(['Grupo o T90','Con lectura','Rechazos','Solo intervalo','Con cifra','Cifras en margen'],lines)
+    html+='<h2>Intervalos por duración programada</h2>'
     html+=table(headers,[interval_line(('0,5' if i==0 else str(i))+' a <'+str(i+1)+' s',res['generales'][f't{i}']) for i in range(10) if res['generales'][f't{i}']['n']])
+    html+='<h2>¿Qué aporta el color?</h2>'
+    html+=table(['Variables','Incluyen la referencia','Ancho mediano','Pérdida media'],
+        [[label,percent(a['dentro'],a['n']),n(a['mediana'])+' s',n(a['perdida'])] for label,a in
+        [('Solo tiempos',res['ablacion']['tiempos']),('Tiempos y calidad',res['ablacion']['calidad']),
+         ('Con análisis RGB',res['ablacion']['color']),('Modelo con protección por reflejo',g['modelo'])]])
+    html+='<aside>Los modelos con menos variables generan intervalos más anchos que contienen más referencias. El modelo elegido equilibra ambos objetivos. La protección incluye el rango anterior cuando hay aviso.</aside>'
     html+='<h2>Decisión experimental</h2>'
     for name,label in [('rango','Rango adicional'),('alerta','Aviso de posible reflejo fijo')]:
         text='Cumplió los criterios estadísticos.' if checks[name] else 'No cumplió los criterios para incorporarlo a la app.'

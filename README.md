@@ -1,12 +1,18 @@
-# Capilar 2.1.14 · Pulpejo
+# Capilar 2.1.15 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
+
+## Alcance de esta versión
+
+La compilación 35 mantiene el **T90 observado en el pulpejo desde el primer movimiento de retirada**. En **Ver T90 y motores** aparece un aviso si la evolución del color sugiere un reflejo fijo. Cuando hay datos suficientes puedes abrir **Rango experimental** y revisar los límites en el vídeo. El modelo se aplica después de seleccionar el dedo y cerrar la medición. El resultado principal, su intervalo y los criterios de rechazo se conservan.
+
+En las [dos series generales simuladas](Research/Color16/README.md) se interpretaron 332 de 960 recuperaciones. Hubo 24 cifras, de las cuales 18 quedaron dentro del margen técnico. En las mismas 332 lecturas, el intervalo original incluía el tiempo de referencia en 303 casos. Usando la alternativa cuando estaba disponible, lo incluía en 315. Hubo 18 aciertos adicionales y 6 retrocesos. Se mantuvieron cuatro falsos positivos entre 480 controles, todos intervalos. **Puede haber reflejos sin aviso y el rango experimental puede excluir el tiempo real.**
 
 ## Simulador del pulpejo
 
 El [laboratorio de la ronda 15](Research/Factores15/README.md) permite variar la luz, la compresión, los cuadros duplicados, el operador y los dedos vecinos. Incluye un visor local con dos tomas sincronizadas y conteo mental opcional. En la nueva serie general, la app interpretó 336 de 960 recuperaciones y dio 23 cifras, 21 en margen. En la serie específica de 5 a 10 s, la regla experimental para el color repetido habría añadido doce cifras y dos errores. Se mantiene fuera de la aplicación. Las dos series tienen diseños diferentes.
 
-## Alcance de esta versión
+### Antecedente de 2.1.14
 
 La compilación 34 mantiene el **T90 observado desde el inicio de la retirada**. «Ver T90 y motores» compara la predicción de fragmentos omitidos con curvas exponenciales, de potencia y de dos componentes cuando la discrepancia con el ajuste es el único impedimento y se cumplen los controles. Si hay indicios de retraso por luz, permite revisar el cruce del verde y el principal. La ausencia de aviso no garantiza exactitud.
 
@@ -113,6 +119,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+La versión 2.1.15 añade [cuatro campos de color](Research/Color16/README.md#exportación) al final del CSV técnico del pulpejo y del de revisión. Pasan de 130 a 134 columnas y de 115 a 119, respectivamente.
 
 La versión 2.1.14 conserva las primeras 122 columnas y añade [ocho campos de revisión](Research/Curvas14/README.md#exportación). El CSV técnico tiene 130 columnas y la app añade el modo y el indicador de simulación.
 
