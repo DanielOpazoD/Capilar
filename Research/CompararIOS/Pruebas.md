@@ -45,3 +45,26 @@ bash Research/CompararIOS/lote.sh build/prueba-iphone
 ```
 
 El programa Swift del lote solo recibe rutas de los MP4. El programa Python coteja los identificadores y las etiquetas antes de resumir los resultados. Conserva las abstenciones en los denominadores. Los archivos de detalle se generan localmente. El ZIP para Xcode solo incluye las pruebas breves de regresión.
+
+## Qué pasó al volver a comprimir los videos
+
+Se recodificaron en el Mac los 16 videos de recuperación que habían obtenido una cifra. Los originales eran pequeños y ya estaban comprimidos. Se conservaron las dimensiones y se compararon las marcas de tiempo de todos los cuadros, con un máximo admitido inferior a 0,1 ms. Para el control sin pérdida se comprobó además el SHA-256 de los planos YUV de 8 bits obtenidos con FFmpeg. Las tres copias de cada escena están relacionadas y no aportan participantes ni controles nuevos.
+
+| Variante de las 16 escenas | Cifra | Solo intervalo | Sin lectura | Diferencia máxima entre cifras emparejadas |
+|---|---:|---:|---:|---:|
+| Original | 16 | 0 | 0 | — |
+| HEVC sin pérdida | 16 | 0 | 0 | 0,000 s |
+| H.264 con pérdida | 7 | 7 | 2 | 0,197 s |
+| HEVC con pérdida | 1 | 9 | 6 | 0,112 s en un único par |
+
+Con HEVC sin pérdida se recuperaron las 16 cifras originales. En las dos variantes con pérdida empeoró la cobertura. En los seis rechazos de la copia HEVC, cuatro correspondieron a indicios de reflejo o sombra, uno a desacuerdo entre zonas y otro a una posible uña. La protección de presentación no se activó en esas copias. Las diferencias surgieron durante el análisis de las imágenes.
+
+Son pruebas de sensibilidad de escenas seleccionadas porque ya daban una cifra. No estiman la cobertura general. Las configuraciones de compresión con pérdida no tienen calidad ni tasa de bits equiparadas. No cabe deducir que un códec sea superior ni extrapolar estas tasas a una toma directa en el teléfono. Conviene importar siempre el original y evitar conversiones intermedias.
+
+Para repetir la prueba, después de ejecutar lote.sh, en la raíz del repositorio completo y con FFmpeg y FFprobe disponibles, ejecutar lo siguiente. La prueba usó FFmpeg 9.1 con libx264 y libx265.
+
+```bash
+script="$PWD/Research/CompararIOS/compresion.py"
+cd build/prueba-iphone
+python3 "$script"
+```
