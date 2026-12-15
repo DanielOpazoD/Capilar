@@ -440,7 +440,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.10").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.11").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -829,6 +829,20 @@ struct Content: View {
           }
         }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
          .background(paper,in:RoundedRectangle(cornerRadius:10))
+        if let check=d.temporal {
+          VStack(alignment:.leading,spacing:5) {
+            Text("Cruce por bloques de tiempo").bold()
+            Text(check.supported ? "Las comprobaciones respaldan el cruce observado." :
+                                   "Los cambios entre mediciones superan el margen técnico.")
+            Text("Mayor pausa de color  "+fmt(check.run)+" s")
+            Text("Variación al quitar cuadros  "+fmt(check.sampling)+" s")
+            Text("Variación entre zonas  "+fmt(check.sectors)+" s")
+            Text("Variación en el canal verde  "+fmt(check.green)+" s")
+            Text("Suma de control  "+fmt(check.total)+" s  ·  Margen  "+fmt(check.tolerance)+" s")
+            Text("La suma incluye el muestreo y la diferencia con el ajuste. No es un intervalo de confianza.")
+              .font(.caption)
+          }.fixedSize(horizontal:false,vertical:true)
+        }
         if let diff=d.disagreement {
           Text("Diferencia entre ajustes  "+fmt(diff)+" s")
         }
@@ -1172,7 +1186,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.10", id: "main") {
+    Window("Capilar 2.1.11", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

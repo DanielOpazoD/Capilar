@@ -302,7 +302,9 @@ extension MotorReview {
     "contraste_espacial","fraccion_color_repetido","racha_color_s","resolucion_limitada",
     "comparacion_ventanas","incremento_ajuste_s","zonas_concordantes_cola","variacion_ampliada_fraccion","uso_estimacion","limites_cifra",
     "dedos_vecinos","enlace_reposo","oclusion_previa","vecinos_comprobados",
-    "desplazamiento_diametros","contraste_vecino","apoyo_geometrico"
+    "desplazamiento_diametros","contraste_vecino","apoyo_geometrico",
+    "pausa_hasta_cruce_s","variacion_muestreo_s","variacion_sectores_s",
+    "variacion_verde_s","suma_control_temporal_s","margen_temporal_s"
   ]
   static func fields(_ decision:MotorReview?,quality:RecoveryQuality?=nil) -> [String] {
     let limits=quality?.limitations.map(\.rawValue).joined(separator:"|") ?? ""
@@ -313,8 +315,10 @@ extension MotorReview {
                 v.neighbors==0 ? "" : (v.allChecked ? "1":"0"), f(v.displacement),
                 f(v.neighborChange),v.reliable ? "1":"0"]
     }
+    let h=decision?.temporal
+    let check=[f(h?.run),f(h?.sampling),f(h?.sectors),f(h?.green),f(h?.total),f(h?.tolerance)]
     guard let d=decision else {
-      return Array(repeating:"",count:csvNames.count-1-identity.count)+[limits]+identity
+      return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }
     let a=d.anchor
     return [d.context.rawValue,d.engine.rawValue,f(d.value),f(d.followUp),f(d.needed),
@@ -323,7 +327,7 @@ extension MotorReview {
             d.spatial?.state.rawValue ?? "",f(d.spatial?.repeated),f(d.spatial?.longest),
             d.spatial.map{$0.sparse ? "1":"0"} ?? "",d.follow.state.rawValue,
             f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",f(d.follow.opticalRange),
-            "investigacion_sin_validacion_clinica",limits]+identity
+            "investigacion_sin_validacion_clinica",limits]+identity+check
   }
 }
 

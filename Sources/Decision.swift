@@ -193,7 +193,7 @@ extension Measurement {
         : ["", "", "", ""]
       let suffix = [num(spread), String(zones), num(c.score), reference, valid ? "1" : "0", ncc]
       let row =
-        ["2.1.10", source, num(t[i])] + raw + [value, pct, label] + indicators + roi + suffix
+        ["2.1.11", source, num(t[i])] + raw + [value, pct, label] + indicators + roi + suffix
       text += (row + clock).joined(separator: ",") + "\n"
     }
     return text
