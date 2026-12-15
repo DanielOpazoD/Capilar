@@ -48,7 +48,7 @@ struct Review {
       decision = hint == nil ? "rechazo" : "solo_retirada"
     }
     var columns = [
-      "2.1.11", key, simulation ? "1" : "0", reason, number(visible), number(returned),
+      "2.1.12", key, simulation ? "1" : "0", reason, number(visible), number(returned),
       number(duration), number(point.map { Double($0.x) }), number(point.map { Double($0.y) }),
       decision,
       number(rect.map { Double($0.midX) }),

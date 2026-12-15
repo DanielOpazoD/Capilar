@@ -442,7 +442,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.11").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.12").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -537,7 +537,7 @@ struct Content: View {
             "Deja el pulpejo descubierto 1–2 s antes de la presión de tu protocolo. El operador puede llevar guante. Usa luz difusa y, si puedes, fija la exposición y el balance de blancos.",
             "Tras soltar, graba al menos 10 s sin mover el dedo ni la cámara. Si a los 5 s sigue pálido, graba al menos 15 s tras soltar. Máximo total de 40 s. Parar pronto puede acortar el T90.",
             "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. Gris indica el tramo hasta el pico, azul las cuatro zonas, ámbar el intervalo técnico y el fondo verde la meseta observada.",
-            "El círculo verde sigue el pulpejo y el azul controla la luz. Descarta la lectura si cambia el sitio. Usa el archivo original. En Motores puedes revisar si el color se repite entre cuadros o si el ajuste cambia al prolongar la toma.",
+            "El círculo verde sigue el pulpejo y el azul controla la luz. Descarta la lectura si cambia el sitio. Usa el archivo original de la cámara. Al comprimirlo se pueden repetir colores y alterar el tiempo. En Motores puedes revisar el cruce.",
             "En lectura ciega marca el pulpejo, el inicio de la retirada y el retorno visual antes de comparar. Los métodos anteriores conservan su propio inicio de medición.",
           ].enumerated()), id: \.offset
       ) { i, v in
@@ -838,11 +838,30 @@ struct Content: View {
           }
         }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
          .background(paper,in:RoundedRectangle(cornerRadius:10))
+        if let e=d.endpoint {
+          VStack(alignment:.leading,spacing:5) {
+            Label("Color cerca del 90 %",systemImage:"waveform.path").font(.headline)
+            if d.context == .endpointConflict {
+              Text("El color se repite y los canales difieren demasiado. Repite la toma con el archivo original.").bold()
+            } else if d.context == .endpointAgreement {
+              Text("Los cuadros que rodean el cruce aportan suficiente información para mostrar una cifra.")
+            }
+            Text("Mayor pausa de color  "+fmt(e.pause)+" s")
+            Text("Cambios antes y desde el cruce  \(e.before) y \(e.after)")
+            Text("Diferencia con el verde  "+fmt(abs(e.green-e.observed))+" s")
+            Text("Diferencia con la luminosidad  "+fmt(abs(e.luma-e.observed))+" s")
+            Text("Diferencia con el tramo inicial  "+fmt(abs(e.early-e.observed))+" s")
+            Text("Las diferencias se miden respecto al cruce observado. Los canales comparten imagen y pueden equivocarse juntos.")
+              .font(.caption).foregroundStyle(mute)
+          }.fixedSize(horizontal:false,vertical:true).padding(11).frame(maxWidth:.infinity,alignment:.leading)
+            .background(paper,in:RoundedRectangle(cornerRadius:10))
+        }
         if let check=d.temporal {
           VStack(alignment:.leading,spacing:5) {
             Text("Cruce por bloques de tiempo").bold()
-            Text(check.supported ? "Las comprobaciones respaldan el cruce observado." :
-                                   "Los cambios entre mediciones superan el margen técnico.")
+            Text(check.supported ? "Los bloques respaldan el cruce observado." :
+              d.context == .endpointAgreement ? "Los bloques por sí solos no bastan. Se usó la comprobación local de color." :
+              "Los cambios entre bloques superan el margen técnico.")
             Text("Mayor pausa de color  "+fmt(check.run)+" s")
             Text("Variación al quitar cuadros  "+fmt(check.sampling)+" s")
             Text("Variación entre zonas  "+fmt(check.sectors)+" s")
@@ -1200,7 +1219,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.11", id: "main") {
+    Window("Capilar 2.1.12", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

@@ -83,9 +83,9 @@ import Foundation
     precondition(result.value==q.crossing.value && result.temporal!.supported)
     precondition(review(nil).limitsPoint && review(offset).limitsPoint)
     let fields=MotorReview.fields(result,quality:q)
-    precondition(fields.count==MotorReview.csvNames.count && fields.last=="2" && fields.dropLast().suffix(6).allSatisfy{Double($0) != nil})
+    precondition(fields.count==MotorReview.csvNames.count && fields[fields.count-12]=="2" && fields.dropLast(12).suffix(6).allSatisfy{Double($0) != nil})
     q.identity?.allChecked=false
     precondition(review(brief).limitsPoint)
-    print("Reflejos, rachas, bloques, control verde, identidad y exportación de 2.1.11 correctos.")
+    print("Reflejos, rachas, bloques, control verde, identidad y exportación de 2.1.12 correctos.")
   }
 }

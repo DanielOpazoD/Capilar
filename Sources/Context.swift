@@ -341,7 +341,10 @@ extension MotorReview {
     "dedos_vecinos","enlace_reposo","oclusion_previa","vecinos_comprobados",
     "desplazamiento_diametros","contraste_vecino","apoyo_geometrico",
     "pausa_hasta_cruce_s","variacion_muestreo_s","variacion_sectores_s",
-    "variacion_verde_s","suma_control_temporal_s","margen_temporal_s","zonas_patron_reflejo_rgb"
+    "variacion_verde_s","suma_control_temporal_s","margen_temporal_s","zonas_patron_reflejo_rgb",
+    "cruce_verde_s","cruce_luma_s","proyeccion_inicial_s","pausa_local_s",
+    "desviacion_zonas_s","desviacion_pares_s","suma_espacial_s","suma_local_s",
+    "tolerancia_local_s","cambios_antes_90","cambios_desde_90"
   ]
   static func fields(_ decision:MotorReview?,quality:RecoveryQuality?=nil) -> [String] {
     let limits=quality?.limitations.map(\.rawValue).joined(separator:"|") ?? ""
@@ -353,8 +356,12 @@ extension MotorReview {
                 f(v.neighborChange),v.reliable ? "1":"0"]
     }
     let h=decision?.temporal
-    let check=[f(h?.run),f(h?.sampling),f(h?.sectors),f(h?.green),f(h?.total),f(h?.tolerance),
+    var check=[f(h?.run),f(h?.sampling),f(h?.sectors),f(h?.green),f(h?.total),f(h?.tolerance),
                quality?.glareVotes.map{String($0)} ?? ""]
+    let local=decision?.endpoint
+    check += [f(local?.green),f(local?.luma),f(local?.early),f(local?.pause),
+              f(local?.zoneError),f(local?.pairError),f(local?.spaceCost),f(local?.timeCost),
+              f(local?.tolerance),local.map{String($0.before)} ?? "",local.map{String($0.after)} ?? ""]
     guard let d=decision else {
       return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }
