@@ -18,6 +18,9 @@ import Foundation
           return [z.t[i],b.midX,b.midY,b.width,b.height]
         }
         if let q=z.quality {
+          if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            r["limits"]=q.limitations.map(\.rawValue)
+          }
           r["state"]=q.state.rawValue;r["point"]=q.reportPoint;r["plateau"]=q.stableFrom
           r["lo"]=q.crossing.lower;r["hi"]=q.crossing.upper
           r["rawLo"]=q.crossing.rawLower;r["rawHi"]=q.crossing.rawUpper

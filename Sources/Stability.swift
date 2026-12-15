@@ -9,6 +9,27 @@ struct TimeBand {
   var upper: Double { value+scale*(rawUpper-value) }
 }
 
+// Los límites se acumulan aunque otro control ya haya impedido mostrar
+// una cifra. Los identificadores son estables para la exportación.
+enum PointLimit: String {
+  case duration = "seguimiento_breve"
+  case plateau = "meseta_sin_confirmar"
+  case rest = "reposo_discordante"
+  case fit = "ajuste_incierto"
+  case disagreement = "cruce_y_ajuste"
+  case variability = "cruce_variable"
+  case alternative = "segunda_referencia"
+  case repeated = "color_repetido"
+  case spatial = "contraste_desigual"
+  case growing = "ajuste_creciente"
+  case optical = "control_variable"
+  case missingReview = "revision_incompleta"
+  case axis = "eje_local"
+  case spectrum = "espectro_local"
+  case exposureSupport = "luz_verificada"
+  case gradual = "retirada_gradual"
+}
+
 struct RecoveryQuality {
   enum State: String {
     case stable = "estable"
@@ -25,6 +46,7 @@ struct RecoveryQuality {
   let restDifference: Double?
   let cuts, replicates, fitReplicates: Int
   let rescued: Bool
+  var limitations = [PointLimit]()
   var crossing: TimeBand { observed[3] }
 }
 
@@ -297,12 +319,20 @@ enum Stability {
     let ready=enough && tail.start != nil && fitted != nil && samples[3].count>=48 &&
                abs(restDifference ?? 0)<=0.15
     let state:RecoveryQuality.State = tail.changing ? .changing : (ready ? .stable : .uncertain)
+    var limits=[PointLimit]()
+    if !enough {limits.append(.duration)}
+    if tail.start == nil {limits.append(.plateau)}
+    if abs(restDifference ?? 0)>0.15 {limits.append(.rest)}
+    if fitted == nil {limits.append(.fit)}
+    else if !agrees {limits.append(.disagreement)}
+    if !repeatable {limits.append(.variability)}
+    if rescued {limits.append(.alternative)}
     return RecoveryQuality(state:state,stableFrom:ready ? tail.start : nil,
       reportPoint:ready && agrees && repeatable && !rescued,
       observed:observed,fitted:fitted,slope:tail.slope,offset:tail.offset,
       power:model?.shape,error:model?.rms,frame:startFrame,sensitivity:loss,
       restDifference:restDifference,cuts:tail.cuts.count,replicates:samples[3].count,
-      fitReplicates:fits.count,rescued:rescued)
+      fitReplicates:fits.count,rescued:rescued,limitations:limits)
   }
 }
 

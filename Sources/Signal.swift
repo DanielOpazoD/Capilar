@@ -4,9 +4,12 @@ import Foundation
 struct Problem: LocalizedError {
   let message: String
   let retrySignal: Bool
-  init(_ message: String, retrySignal: Bool = false) {
+  enum Support { case none, geometry, spectrum, exposure }
+  let support: Support
+  init(_ message: String, retrySignal: Bool = false, support: Support = .none) {
     self.message = message
     self.retrySignal = retrySignal
+    self.support = support
   }
   var errorDescription: String? { message }
 }

@@ -32,6 +32,8 @@ import Foundation
     precondition(example(9,rest:-0.5).context == .rest)
     precondition(example(9,worst:0.14).context == .spatial)
     precondition(example(9,rescued:true).context == .alternative)
+    precondition(full.pointLimits.isEmpty)
+    precondition(example(9,light:4).pointLimits.contains(.optical))
     let csv=MotorReview.fields(late)
     precondition(csv.count==MotorReview.csvNames.count && csv==MotorReview.fields(example(9,0.25)))
     precondition(MotorReview.fields(nil).allSatisfy{$0.isEmpty})

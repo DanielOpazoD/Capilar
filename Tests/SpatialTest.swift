@@ -21,6 +21,26 @@ import Foundation
     precondition(review(frozen).sparse && review(frozen).longest>0.50)
     frozen[2]=y
     precondition(!review(frozen).sparse)
+    func band(_ start:Int,_ stop:Int,_ level:Double=95) -> [Double] {
+      (0...40).map{ (start...stop).contains($0) ? level : 18 }
+    }
+    let reference=LocalSupport.axis(band(8,32))!
+    precondition(LocalSupport.sameAxis(reference,LocalSupport.axis(band(9,33))!))
+    precondition(!LocalSupport.sameAxis(reference,LocalSupport.axis(band(10,34))!))
+    precondition(LocalSupport.axis(band(8,32,33)) == nil)
+    precondition(LocalSupport.axis(band(4,40)) == nil)
+    var broken=band(8,32)
+    broken[12]=18
+    precondition(LocalSupport.axis(broken) == nil)
+    broken[12] = .nan
+    precondition(LocalSupport.axis(broken) == nil)
+    let skin=y.map{ RGB(r:95+2*$0,g:70+24*$0,b:61+12*$0) }
+    let glare=y.map{ RGB(r:95+21*$0,g:70+24*$0,b:61+23*$0) }
+    let zones=Array(repeating:skin,count:4)
+    precondition(LocalSupport.spectrum(zones,t,peak:0,end:60))
+    precondition(!LocalSupport.spectrum([skin,skin,glare,skin],t,peak:0,end:60,controlled:true))
+    precondition(!LocalSupport.spectrum([skin,skin,skin],t,peak:0,end:60))
+    precondition(!LocalSupport.spectrum(zones,t,peak:0,end:145))
     print("Contraste, ritmos, dos manchas, parches y muestras repetidas correctos.")
   }
 }

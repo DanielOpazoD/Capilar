@@ -115,7 +115,7 @@ enum LocalSupport {
 
   // Comparar por cuadrante la parte inicial con dos tramos distintos.
   // Una mediana global podría compensar sectores de signo contrario.
-  static func spectrum(_ zones:[[RGB]],_ t:[Double],peak:Int,end:Int) -> Bool {
+  static func spectrum(_ zones:[[RGB]],_ t:[Double],peak:Int,end:Int,controlled:Bool=false) -> Bool {
     guard zones.count==4,t.indices.contains(peak),t.indices.contains(end),end>peak,
           t[end]-t[peak]>=0.5,t.last!-t[end]>=1,
           zones.allSatisfy({$0.count==t.count}) else {return false}
@@ -131,7 +131,7 @@ enum LocalSupport {
       let start=center(early)
       for finish in [center(late),center(tail)] {
         let g=start.g-finish.g,r=start.r-finish.r,b=start.b-finish.b
-        guard g>=8,abs(r)<=0.45*g,b>0.08*g,b<0.79*g else {return false}
+        guard g >= (controlled ? 5 : 8),abs(r)<=0.45*g,b>0.08*g,b<0.79*g else {return false}
       }
     }
     return true

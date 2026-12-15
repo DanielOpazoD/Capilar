@@ -48,7 +48,7 @@ struct Review {
       decision = hint == nil ? "rechazo" : "solo_retirada"
     }
     var columns = [
-      "2.1.8", key, simulation ? "1" : "0", reason, number(visible), number(returned),
+      "2.1.9", key, simulation ? "1" : "0", reason, number(visible), number(returned),
       number(duration), number(point.map { Double($0.x) }), number(point.map { Double($0.y) }),
       decision,
       number(rect.map { Double($0.midX) }),
@@ -61,7 +61,7 @@ struct Review {
     if lightCheck == "pulpejo" || model?.pulp != nil {
       headline += "," + (RecoveryQuality.csvNames+MotorReview.csvNames).joined(separator:",")
       columns += RecoveryQuality.fields(model?.quality,clock:model?.clockStart ?? 0)
-      columns += MotorReview.fields(model?.motorReview)
+      columns += MotorReview.fields(model?.motorReview,quality:model?.quality)
     }
     return headline + "\n" + columns.joined(separator: ",") + "\n"
   }

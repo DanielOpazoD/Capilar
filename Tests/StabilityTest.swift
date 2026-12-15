@@ -13,6 +13,12 @@ struct StabilityTest {
                                 restDifference:rest,rescued:rescue)!
     }
     let full=test(9)
+    precondition(full.limitations.isEmpty)
+    precondition(test(9,1,0,0.4).limitations == [.rest])
+    precondition(test(9,1,0,nil,true).limitations == [.alternative])
+    let multiple=test(3,1,0,0.4)
+    precondition(multiple.limitations.contains(.duration) && multiple.limitations.contains(.rest))
+    precondition(multiple.limitations.contains(.disagreement))
     precondition(full.state == .stable && full.reportPoint)
     precondition(full.stableFrom!>full.crossing.value && full.stableFrom!<9)
     precondition(full.replicates==64 && full.fitReplicates>=48)
