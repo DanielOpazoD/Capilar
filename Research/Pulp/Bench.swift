@@ -45,6 +45,10 @@ import Foundation
           r["following"]=d.followUp;r["needed"]=d.needed;r["controlRange"]=d.controlRange
           r["disagreement"]=d.disagreement
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            if let u=d.refresh {
+              r["refresh90"]=u.value;r["refreshZones"]=u.zones
+              r["refreshLongest"]=u.longest;r["refreshRuns"]=u.runs
+            }
             if let e=d.endpoint {
               r["localGreen"]=e.green;r["localLuma"]=e.luma;r["early90"]=e.early
               r["localHold"]=e.pause;r["localPairs"]=e.pairError;r["localZones"]=e.zoneError

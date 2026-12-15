@@ -85,6 +85,7 @@ struct MotorReview {
   var hiddenFraction: Double?
   var temporal:TemporalReview?
   var endpoint:EndpointReview?
+  var refresh:RefreshReview?
   enum LocalStatus:String {
     case conflict = "discrepancia_extrema"
     case limited = "apoyo_limitado"
@@ -556,5 +557,96 @@ struct EndpointReview {
       zoneError:zoneError,pairError:pairError,spaceCost:shared+max(zoneError,pairError),
       timeCost:shared+pause+max(abs(green-c),abs(luma-c),abs(early-c)),
       tolerance:margin,before:before,after:after)
+  }
+}
+
+// Contraste del cruce usando los cambios de RGB de cada píxel. No decide
+// si se admite una lectura ni cambia la zona, la retirada o la meseta.
+struct RefreshReview {
+  struct Pixel {
+    let address,sector:Int
+    let color:RGB
+  }
+  private struct Run {
+    let pixel:Pixel, start:Int
+  }
+  let value:Double
+  let zones:Int
+  let longest:Double
+  let runs:Int
+
+  static func inspect(_ t:[Double],_ rgb:[[RGB]],_ main:T90.Curve,quality q:RecoveryQuality,
+                      pixels:(Int) throws -> [Pixel]) rethrows -> RefreshReview? {
+    guard q.reportPoint,q.state == .stable,!q.rescued,q.limitations.isEmpty,
+          !q.glareWarning,q.glareVotes != nil,q.observed.count==4,
+          t.count>=12,t[0].isFinite,t[0]>=0,
+          zip(t,t.dropFirst()).allSatisfy({$0<$1 && $1.isFinite}),
+          rgb.count==4,rgb.allSatisfy({$0.count==t.count && $0.allSatisfy({
+            $0.r.isFinite && $0.g.isFinite && $0.b.isFinite
+          })}) else {return nil}
+    let c=q.crossing.value, margin=max(0.15,0.05*c)
+    let duration=min(1.0,3*margin)
+    guard t.indices.contains(main.peak),c.isFinite,c>t[main.peak]+margin,
+          q.frame.isFinite,q.frame>0,t.last!>c+margin+T90.afterCrossing else {return nil}
+    // La interpolación se limita al entorno del cruce. Los dos extremos
+    // de cada tramo han de ser cambios observados, nunca un borde del disco.
+    let core=t.indices.filter{abs(t[$0]-c)<=margin+0.10 && $0>main.peak+1 && t[$0]<t.last!-T90.tailSeconds-0.10}
+    guard let first=core.first,let last=core.last,t[first]<c,t[last]>=c else {return nil}
+    let left=max(main.peak,t.firstIndex(where:{$0>=t[first]-duration}) ?? first)
+    let right=t.lastIndex(where:{$0<=t[last]+duration}) ?? last
+    var previous=[Int:Run]()
+    var added=Array(repeating:Array(repeating:RGB(),count:t.count),count:4)
+    var count=Array(repeating:Array(repeating:0,count:t.count),count:4)
+    var affected=Set<Int>(),longest=0.0,runs=0
+    for i in left...right {
+      var current=[Int:Run]()
+      current.reserveCapacity(previous.count)
+      for p in try pixels(i) {
+        let z=p.sector
+        guard (0..<4).contains(z),current[p.address]==nil,p.color.r.isFinite,
+              p.color.g.isFinite,p.color.b.isFinite else {return nil}
+        count[z][i]+=1
+        guard let old=previous[p.address],old.pixel.sector==z else {
+          current[p.address]=Run(pixel:p,start:-1)
+          continue
+        }
+        let a=old.pixel.color,b=p.color
+        if b.delta(a)==0 {current[p.address]=old;continue}
+        current[p.address]=Run(pixel:p,start:i)
+        let j=old.start
+        guard j>=0,j+1<i,i>first,j<last,t[i]-t[j]<=duration else {continue}
+        // La variación se mide sobre la pausa completa y sin incluir
+        // el salto final. Una pausa común no sirve como testigo de sí misma.
+        var witnesses=0
+        for s in 0..<4 where s != z && rgb[s][i-1].delta(rgb[s][j])>=0.5 {
+          witnesses+=1
+        }
+        guard witnesses>=2 else {continue}
+        let span=t[i]-t[j]
+        affected.insert(z);longest=max(longest,span);runs+=1
+        for k in max(first,j+1)...min(last,i-1) {
+          let weight=(t[k]-t[j])/span
+          let delta=RGB(r:(b.r-a.r)*weight,g:(b.g-a.g)*weight,b:(b.b-a.b)*weight)
+          added[z][k]=added[z][k]+delta
+        }
+      }
+      guard (0..<4).allSatisfy({count[$0][i]>0}) else {return nil}
+      previous=current
+    }
+    guard affected.count>=2 else {return nil}
+    var revised=rgb
+    for z in 0..<4 {
+      for i in first...last {
+        revised[z][i]=rgb[z][i]+added[z][i]/Double(count[z][i])
+      }
+    }
+    // Se conservan la proyección RGB, la mediana final, el filtro y el
+    // cruce al 90 %. El ajuste con asíntota libre no interviene en el tiempo.
+    guard let joint=try? T90.joint(revised,t,main),
+          let value=Stability.crossing(Array(joint.signal[main.peak...]),Array(t[main.peak...])),
+          value.isFinite,
+          value>q.observed[2].value,value>=q.crossing.lower,value<=q.crossing.upper,
+          abs(value-c)<=margin,abs(value-c)>=0.5*q.frame else {return nil}
+    return RefreshReview(value:value,zones:affected.count,longest:longest,runs:runs)
   }
 }

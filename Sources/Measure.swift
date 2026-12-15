@@ -67,10 +67,13 @@ struct NailRoute {
 }
 
 struct PulpTrace {
+  let sites:[Pulp.Site]
   let sectorRGB:[[RGB]]
   var identity: FingerReview?
   let spatial:SpatialReview
-  let legacy:[Double],quadrants:[[Double]],worst:Double,gains:[Double]?
+  let optical:T90.Curve
+  var legacy:[Double] {optical.values}
+  let quadrants:[[Double]],worst:Double,gains:[Double]?
   let control: [CGRect]
   let color: [Double]
   let clipped: [Double]

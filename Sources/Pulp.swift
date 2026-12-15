@@ -8,7 +8,7 @@ enum Pulp {
       FileHandle.standardError.write(Data((args.map{String(describing:$0)}.joined(separator:" ")+"\n").utf8))
     }
   }
-  private struct Site {
+  struct Site {
     var x,y,d,s,c: Double
     func at(_ across: Double, _ down: Double) -> CGPoint {
       CGPoint(x:x+d*(across*c+down*s),y:y+d*(-across*s+down*c))
@@ -449,7 +449,8 @@ enum Pulp {
   // Partición sin solapamiento, solo dentro del disco que generó la curva principal.
   // Cada píxel pertenece a un solo cuadrante definido sobre el eje del dedo.
   // El centro, el radio y los tiempos permanecen fijos.
-  private static func sectors(_ f:PixelFrame,_ site:Site) -> [RGB]? {
+  private static func sectors(_ f:PixelFrame,_ site:Site,
+                              visit:((RefreshReview.Pixel)->Void)?=nil) -> [RGB]? {
     let x=Int(site.x.rounded()),y=Int(site.y.rounded()),r=0.215*site.d,m=Int(ceil(r))
     guard f.within(x,y,m+1) else {return nil}
     var red=[Int](repeating:0,count:4),green=red,blue=red,count=red
@@ -460,6 +461,7 @@ enum Pulp {
         let j=(dx*site.c-dy*site.s>=0 ? 1:0)+(dy*site.c+dx*site.s>=0 ? 2:0)
         let k=3*(v*f.width+u)
         count[j]+=1;red[j]+=Int(f.bytes[k]);green[j]+=Int(f.bytes[k+1]);blue[j]+=Int(f.bytes[k+2])
+        visit?(.init(address:k,sector:j,color:RGB(r:Double(f.bytes[k]),g:Double(f.bytes[k+1]),b:Double(f.bytes[k+2]))))
       }
     }
     guard count.allSatisfy({$0>=12}) else {return nil}
@@ -780,7 +782,23 @@ enum Pulp {
       } catch is CancellationError {throw CancellationError()}
         catch {debug("apoyo",error.localizedDescription);throw original}
     }
-    return legacy ? candidate : try reviewed(candidate,rescued:false)
+    if legacy {return candidate}
+    var result=try reviewed(candidate,rescued:false)
+    // La vía auxiliar solo se ejecuta tras todos los vetos y en la trayectoria elegida.
+    if let quality=result.quality,quality.reportPoint,quality.state == .stable,
+       let trace=result.pulp,let region=result.shot,!trace.chromatic,trace.gains==nil,
+       quality.glareVotes != nil,!quality.glareWarning,!quality.rescued,
+       result.motorReview?.localStatus != .conflict {
+      let time=t[region].map{$0-result.clockStart}
+      let revised=try RefreshReview.inspect(time,trace.sectorRGB,trace.optical,quality:quality) { i in
+        try Task.checkCancellation()
+        var samples=[RefreshReview.Pixel]()
+        guard sectors(f[region.lowerBound+i],trace.sites[i],visit:{samples.append($0)}) != nil else {return []}
+        return samples
+      }
+      result.motorReview?.refresh=revised
+    }
+    return result
   }
 
   private static func reviewed(_ m: Measurement, rescued: Bool) throws -> Measurement {
@@ -1393,7 +1411,7 @@ enum Pulp {
     }
     let finger=identity(f,paths,sites,t,first,move,before)
     debug("identity",finger)
-    let detail=PulpTrace(sectorRGB:split,identity:finger,spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
+    let detail=PulpTrace(sites:sites,sectorRGB:split,identity:finger,spatial:spatial,optical:optical,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
     return Measurement(pulp:detail,c:c,t:t,area:Trace(rect:boxes[peak],rgb:rgb),spread:result.gap,zones:4,contact:true,local:true,
         shot:first..<t.count,path:path,movementIndex:move,lightCheck:"pulpejo")
   }
