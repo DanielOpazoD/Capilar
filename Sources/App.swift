@@ -12,6 +12,29 @@ private func fmt(_ n: Double) -> String {
   String(format: "%.2f", n).replacingOccurrences(of: ".", with: ",")
 }
 
+private extension PointLimit {
+  var label:String {
+    switch self {
+    case .duration: return "Falta tiempo tras la retirada"
+    case .plateau: return "El color final aún no se estabiliza"
+    case .rest: return "El color final difiere del reposo"
+    case .fit: return "El ajuste de la curva es incierto"
+    case .disagreement: return "El cruce y el ajuste dan tiempos distintos"
+    case .variability: return "El cruce varía al repetir el cálculo"
+    case .alternative: return "Se necesitó una segunda referencia final"
+    case .repeated: return "Se repiten valores de color cerca del cruce"
+    case .spatial: return "El contraste varía entre zonas"
+    case .growing: return "El ajuste aumenta al incluir más vídeo"
+    case .optical: return "Varía la luz en la piel vecina"
+    case .missingReview: return "Falta una comprobación de la señal"
+    case .axis: return "El eje solo se distingue por contraste local"
+    case .spectrum: return "Se necesitó verificar el reflejo en cuatro zonas"
+    case .exposureSupport: return "Se necesitó compensar la exposición"
+    case .gradual: return "La retirada prolongó la oclusión"
+    }
+  }
+}
+
 @MainActor final class Study: ObservableObject {
   @Published var finger = true
   @Published var lightLevel = ReflectionLevel.pulp
@@ -417,7 +440,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.8").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.9").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -743,6 +766,14 @@ struct Content: View {
         }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
           .background(engine == .none ? Color.orange.opacity(0.12) : teal.opacity(0.09),
                       in:RoundedRectangle(cornerRadius:10))
+      }
+      if !q.reportPoint && !q.limitations.isEmpty {
+        VStack(alignment:.leading,spacing:3) {
+          Text("Por qué se muestra un intervalo").font(.headline)
+          ForEach(q.limitations,id:\.rawValue) { limit in
+            Text("• "+limit.label).font(.callout).fixedSize(horizontal:false,vertical:true)
+          }
+        }.foregroundStyle(ink)
       }
       motorRow("Cruce observado","Referencia principal",q.reportPoint ? fmt(q.crossing.value)+" s" :
           interval(q.crossing),active:engine == .crossing)
@@ -1130,7 +1161,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.8", id: "main") {
+    Window("Capilar 2.1.9", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {
