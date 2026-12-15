@@ -1,8 +1,14 @@
-# Capilar 2.1.11 · Pulpejo
+# Capilar 2.1.12 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
+
+La compilación 31 mantiene el **T90 observado en el pulpejo desde el primer movimiento de retirada del operador**. En **Ver T90 y motores → Color cerca del 90 %** se pueden revisar las pausas de color y las diferencias con el verde, la luminosidad y el tramo inicial de la recuperación. Si aparece un aviso sobre el cruce, revisa el archivo original de la cámara. La concordancia entre canales tampoco garantiza la exactitud.
+
+En algunas recuperaciones de al menos 5 s con contraste desigual o cuadros repetidos, la app puede añadir una cifra al intervalo si coinciden las comprobaciones de identidad, color y tiempo. En la [confirmación con 320 escenas simuladas](Research/Cruce12/README.md), las cifras en 200 recuperaciones completas originales pasaron de 19 a 22. Las tres nuevas quedaron dentro del margen técnico y proceden de un grupo con varios dedos, luz estable y contraste desigual inducido. Se mantuvieron tres cifras fuera de margen y un falso positivo en 100 controles originales. La cobertura puntual del grupo general y de las copias recomprimidas se mantuvo igual. Aún falta medir el rendimiento con maniobras reales de referencia.
+
+### Antecedente de 2.1.11
 
 La compilación 29 conserva el **T90 observado en el pulpejo desde el primer movimiento de retirada**. Comprueba si los cambios en los canales rojo, verde y azul también son compatibles con un reflejo. Si aparece **Posible reflejo**, conviene repetir con luz difusa aunque el color se haya estabilizado. En **Ver T90 y motores** se puede revisar cuántas de las cuatro zonas activaron el aviso.
 
@@ -91,6 +97,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+La versión 2.1.12 conserva las primeras 105 columnas y añade [doce campos de comprobación local](Research/Cruce12/README.md#exportación). El CSV técnico tiene 117 columnas. La app añade el modo y el indicador de simulación. Consulta `t90_presentacion` para saber si se admite una cifra y `apoyo_cruce_local` para saber si el color cercano al 90 % la respalda. Una celda vacía en este último campo indica que faltó la comprobación.
 
 La versión 2.1.11 mantiene el orden de las primeras 98 columnas y añade siete al final del [CSV técnico](Research/Optica11/README.md#exportación). Seis miden la estabilidad temporal del cruce en segundos y una indica cuántos sectores comparten el patrón óptico. Desde tres sectores, revisa el aviso aunque se muestre una cifra. Una celda vacía indica que faltó la comprobación.
 
