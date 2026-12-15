@@ -120,7 +120,12 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
  quality=['-crf',str(int(u(17,29)))]
  if hasattr(stress,'encoding'):
   quality=stress.encoding(hz,quality)
- with subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(hz),'-i','-','-c:v','libx264','-threads','1',*quality,'-preset','veryfast','-pix_fmt','yuv420p','-y',str(fn)],stdin=subprocess.PIPE) as p:
+ outputs=[(fn,quality)]
+ if hasattr(stress,'extra_encodings'):outputs.extend(stress.extra_encodings(hz))
+ command=['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(hz),'-i','-']
+ for filename,settings in outputs:
+  command+=['-c:v','libx264','-threads','1',*settings,'-preset','veryfast','-pix_fmt','yuv420p','-y',str(filename)]
+ with subprocess.Popen(command,stdin=subprocess.PIPE) as p:
   for j in range(length):
    t=j/hz;q=t-release
    if k=='doble' and q>1.35:q-=3.2

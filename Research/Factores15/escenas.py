@@ -43,6 +43,7 @@ class Take:
     variant:str='base'
     repeat:float=0
     bits:int=8
+    no_response:bool=False
 
 
 def variants(base):
@@ -204,7 +205,7 @@ class Camera:
             gain*=a.gain
             if a.patch:
                 gain*=1+.33*np.sin(5*x+1.5*y)[:,:,None]
-        elif a.spot!='ninguno':
+        elif a.spot!='ninguno' or a.no_response:
             gain.fill(0)
         if a.spot!='ninguno':
             # Parche variable sobre la superficie del mismo dedo. Se prepara
@@ -246,6 +247,9 @@ class Camera:
     def encoding(self,hz,_):
         return ['-crf',str(self.take.crf),'-g',str(max(1,hz//2))]
 
+    def extra_encodings(self,hz):
+        return [(path,['-crf',str(crf),'-g',str(max(1,hz//2))]) for path,crf in self.extra]
+
     def digital(self,pixels,t,q):
         # Repetir la imagen completa después de la salida, sin tocar las marcas
         # de tiempo ni el reloj de la escena. El MP4 conserva su cadencia nominal.
@@ -262,9 +266,10 @@ class Camera:
         self.pixels.update(pixels)
 
 
-def render(task):
+def render(task,extra=()):
     name,i,a=task
     camera=Camera(a)
+    camera.extra=extra
     observed=a.kind!='control'
     if observed:
         require(abs(camera.recovery(1)-.10)<1e-8 and camera.recovery(.99)>.1>camera.recovery(1.01),'Curva')
@@ -272,25 +277,54 @@ def render(task):
         duration=a.duration if observed else None,tail=0,stress=camera,
         recording=a.recording,rest_time=a.rest or None)
     require(bool(row['expected'])==observed and (not observed or row['t90']==a.duration),'Etiqueta')
-    return dict(row,phase=camera.phase,registro=a.kind,familia=a.family,luz=a.light,
+    return dict(row,phase=camera.phase,
+                power=camera.shape if a.family in ('potencia','simple') else '',
+                beta=camera.beta if a.family=='potencia' else '',
+                sigma=camera.sigma if a.family=='lognormal' else '',
+                mezcla=camera.mix if a.family=='mixta' else '',
+                razon=camera.ratio if a.family=='mixta' else '',
+                t90_continuo=a.duration if observed else '',
+                t90_visible=a.duration-(1-camera.phase)/row['fps'] if observed else '',
+                registro=a.kind,familia=a.family,luz=a.light,
                 calidad='crf'+str(a.crf),variante=a.variant,ruido=a.noise,
                 movimiento=a.motion,brillo=a.spot,ganancia=a.gain,textura=int(a.patch),
                 grabado=a.recording,retencion=a.repeat,bits=a.bits,copias=camera.copies,
                 sha_rgb=camera.pixels.hexdigest())
 
 
-def generate(name,tasks):
+def bundle(tasks,share=True):
+    """Un solo render RGB por entrada del codificador, conservando ID y semilla."""
+    grouped={}
+    for name,i,a in tasks:
+        key=(name,replace(a,variant='',crf=8)) if share else (name,i)
+        grouped.setdefault(key,[]).append((name,i,a))
+    return list(grouped.values())
+
+
+def render_group(tasks):
+    name,i,a=tasks[0]
+    for group,j,b in tasks[1:]:
+        require(name==group and a==replace(b,variant=a.variant,crf=a.crf),'Render no compartible')
+    extra=[(Path('build',group,f'{j:04d}.mp4'),b.crf) for group,j,b in tasks[1:]]
+    row=render(tasks[0],extra)
+    return [dict(row,id=f'{j:04d}',variante=b.variant,calidad='crf'+str(b.crf)) for _,j,b in tasks]
+
+
+def generate(name,tasks,share=True):
+    require(tasks and all(g==name and i==j for j,(g,i,_) in enumerate(tasks)),'Numeración del lote')
     Path('build',name).mkdir(parents=True,exist_ok=False)
     with ProcessPoolExecutor(int(os.getenv('THREADS','6'))) as pool:
         rows=[]
-        for row in pool.map(render,tasks):
-            rows.append(row)
+        for group in pool.map(render_group,bundle(tasks,share)):
+            rows.extend(group)
             if len(rows)%100==0:print(name,len(rows),flush=True)
-    with Path('build',name+'.csv').open('w',newline='') as stream:
+    rows.sort(key=lambda r:int(r['id']))
+    with Path('build',name+'.csv').open('x',newline='') as stream:
         w=csv.DictWriter(stream,fieldnames=rows[0])
         w.writeheader()
         w.writerows(rows)
+    return rows
 
 
 if __name__=='__main__':
-    generate(sys.argv[1],plan(sys.argv[1]))
+    generate(sys.argv[1],plan(sys.argv[1]),share=os.environ.get('COMPARTIR_RGB','1')=='1')
