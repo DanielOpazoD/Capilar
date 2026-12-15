@@ -23,3 +23,7 @@ Si se eligen ambos métodos, cada escena se presenta una vez por método con el 
 - Informar cobertura puntual, abstenciones, sesgo, error absoluto medio y aciertos con error ≤ máximo de 0,15 s y 5 % de la referencia sobre todos los positivos. Informar intervalos, su inclusión de la referencia y rechazos por separado. En controles contar toda cifra humana o de Capilar y también cualquier intervalo emitido por Capilar. Indicar por separado ausencia de cambio y abstención.
 - A 3 s comparar lados del corte, incluyendo el entorno de ±0,5 s y la falta de cifra. No es un umbral clínico. Describir repetibilidad con la diferencia absoluta primera–segunda lectura para cada método y su denominador. Las repeticiones no amplían la muestra. Separar la comparación entre métodos humanos, la primera exposición, los reintentos y la sensibilidad al fotograma de fin.
 - Solo se abren las referencias al completar el recorrido. Los registros y resultados individuales quedan en el Mac. No se incorpora información personal al repositorio.
+
+## Modalidad elegida antes de generar el banco
+
+Cronómetro manual **visible**. Se ve avanzar el tiempo entre las pulsaciones y se puede confirmar la lectura. Esta condición incluye el posible anclaje en los dígitos y el tiempo de reacción de ambas pulsaciones. El conteo mental es independiente y sin reloj. Se ocultan siempre las referencias, los errores y las predicciones hasta completar ambas sesiones.
