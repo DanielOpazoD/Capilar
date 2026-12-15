@@ -56,7 +56,7 @@ def cell(k,l,a,b):
     removed=point and b.get('lightConflict',False)
     positive=l['registro']=='completo'
     rec=record(l,b) if hit and positive else None
-    return dict(id=k,tipo=l['registro'],familia=l['familia'],archivo=l['calidad'],
+    return dict(id=k,alerta_luz=b.get('lightConflict',False),canales='localGreen' in b,tipo=l['registro'],familia=l['familia'],archivo=l['calidad'],
                 escena=l['scene'],operador=l['operator'],luz=l['luz'],
                 t90=float(l['t90']) if l['t90'] else None,referencia=rec['referencia'] if rec else None,
                 lectura=hit,antes=point,ampliacion=point or added,proteccion=point and not removed,
@@ -72,6 +72,7 @@ def analyze(name,rows):
     changes=[x for x in rows if x['alta'] or x['baja']]
     groups={name:[x for x in full if x['familia']==name] for name in ('simple','potencia','mixta')}
     groups.update({f'{i}–<{i+1} s':[x for x in full if i<=x['t90']<i+1] for i in range(10)})
+    groups['0,5–<1 s']=groups.pop('0–<1 s')
     groups['guante']=[x for x in full if x['operador']!='sin_guante']
     groups['sin_guante']=[x for x in full if x['operador']=='sin_guante']
     groups['vecinos']=[x for x in full if x['escena'] in MULTIPLE]
@@ -85,6 +86,10 @@ def analyze(name,rows):
                       fp_cifra=sum(x[v] for x in negative),cortes=len(cuts),
                       cortes_cifra=sum(x[v] for x in cuts))
     result=dict(serie=name,globales=out,
+        luz_por_registro={tag:dict(total=len(part),con_canales=sum(r['canales'] for r in part),
+                       alertas=sum(r['alerta_luz'] for r in part)) for tag,part in
+                       [('completas',full),('controles',negative),('cortes',cuts)]},
+        errores_base=[r for r in full if r['antes'] and r['fuera']],
         grupos={k:compare(v) for k,v in groups.items() if v},transiciones=changes,
         revisadas=dict(Counter(x['propuesta'] for x in rows if x['propuesta'])),
         fp=[x['id'] for x in negative if x['lectura']],
@@ -131,10 +136,20 @@ if __name__=='__main__':
     root=Path(sys.argv[1])
     series=sys.argv[2:]
     combined=[]
+    fresh=[]
+    seeds=set()
     for name in series:
         rows,res=evaluate(root,name)
         save(root,res)
+        if name in SEEDS:
+            keys={row[3] for row in plan(name)}
+            require(not seeds.intersection(keys),'Semillas repetidas entre las series')
+            seeds.update(keys)
+            fresh.extend(dict(r,id=name+'-'+r['id']) for r in rows)
         if name in ('duracion','formas'):
+            rows=[dict(r,id=name+'-'+r['id']) for r in rows]
             combined.extend([r for r in rows if 3<=r['t90']<=6])
+    if len(fresh)==2400:
+        save(root,analyze('nuevas',fresh))
     if len(combined)==768:
         save(root,analyze('pareadas',combined))
