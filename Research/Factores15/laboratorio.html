@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Laboratorio de simulación</title>
+<style>
+:root{--ink:#123434;--muted:#536a68;--teal:#087265;--line:#d4dfdb;--paper:#f5f7f4;--warn:#98401a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,95%);margin:0 auto;padding:21px 0}header,.row,nav,.bar,.footer,.time{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:17px}.brand{font-size:21px;font-weight:720;letter-spacing:-.7px}.brand svg{vertical-align:middle;margin-right:6px}
+small,.small,.footer{color:var(--muted);font-size:13px}.eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750;color:var(--teal)}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3.4vw,34px);letter-spacing:-1.1px;line-height:1.1;margin-bottom:5px}h2{font-size:20px;letter-spacing:-.5px}button,select,input[type=text]{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #c4d3ce;border-radius:9px;min-height:37px;padding:6px 10px;max-width:100%}button{font-weight:600}button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #da8b35;outline-offset:2px}.primary{background:var(--teal);color:white;border-color:var(--teal);min-width:125px}
+nav{margin:16px 0 17px;gap:6px;flex-wrap:wrap}nav button{background:none;font-size:14px;border-color:transparent}nav button[aria-pressed=true]{background:var(--ink);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.76fr) minmax(300px,1fr);gap:18px;align-items:start}.viewer,aside{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.single{grid-template-columns:1fr}
+article{min-width:0}article select{width:100%;font-size:14px;font-weight:600;text-overflow:ellipsis}
+.frame{margin:9px 0 10px;background:#172624;position:relative;border-radius:10px;overflow:hidden}
+video{height:clamp(260px,39vh,420px);display:block;width:100%;object-fit:contain}
+.tag{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:var(--ink);font-weight:700;pointer-events:none}
+.status{font-weight:700;font-size:19px;line-height:1.3;letter-spacing:-.35px}
+.positive{color:var(--teal)}.negative{color:var(--warn)}.muted{color:var(--muted)}.reason{font-size:13px;line-height:1.4;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.time{margin:17px 0 11px}input[type=range]{flex:1;min-width:1px;accent-color:var(--teal);cursor:pointer}output{min-width:62px;text-align:right;font-weight:600}
+.bar{gap:7px;flex-wrap:wrap}.bar button,.bar select{font-size:14px}.bar select{margin-left:auto}
+.footer{justify-content:space-between;margin-top:14px;flex-wrap:wrap}.footer a{color:var(--teal)}
+aside .row{justify-content:space-between;margin-bottom:10px}.panel{margin:15px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#ref{font-size:31px;font-weight:680;letter-spacing:-1px;margin:2px 0 3px;line-height:1.12}
+label{display:block;font-size:13px;font-weight:600}label select{display:block;width:100%;margin-top:4px;font-weight:400;font-size:14px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.controls{display:flex;gap:6px}#description{color:var(--muted);margin-top:6px}
+#about{margin-top:16px}.note{background:#eaf4ef;color:#21574f;padding:11px 13px;border-radius:10px;margin-top:15px;font-size:14px}
+#reveal{width:100%;margin-top:10px}
+#guess{width:100%;margin-top:4px;font-size:16px}#entry,#difference{margin-top:10px}
+#difference{font-weight:650;color:var(--teal)}#random{font-size:13px}
+@media(max-width:530px){#count{font-size:10px;letter-spacing:.5px}#about{display:none}.controls{gap:3px}.controls button{padding:5px 7px}.bar{gap:5px}.bar button{font-size:13px;padding:6px}.bar .primary{min-width:93px}}#meta{font-size:14px;color:var(--muted);margin-top:5px}
+[hidden]{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{order:-1}.panel{margin:9px 0;padding:10px 0}#ref{font-size:22px}.note{margin-top:9px}.viewer,aside{padding:12px}video{height:clamp(185px,43vw,320px)}header{margin-bottom:11px}.bar .primary{min-width:106px}nav{margin:10px 0;gap:2px}nav button{font-size:13px;padding:5px 7px}.status{font-size:16px}.videos{gap:8px}main{padding-top:12px}}
+</style>
+<main>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#087265"/><path d="M5 20h4c6 0 4-11 11-11h5" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="14.5" cy="14.8" r="2.5" fill="#ffd59d"/></svg>Capilar</div><span class="eyebrow">Simulación · 2.1.14</span></header>
+<h1>Laboratorio del pulpejo</h1>
+<p class="muted">Compara el tiempo programado con el que midió Capilar desde la retirada del operador.</p>
+<nav id="tabs" aria-label="Experimento"></nav>
+<div class="layout">
+<section class="viewer" aria-label="Reproductor sincronizado">
+<div class="videos" id="videos"></div>
+<div class="time"><input type="range" id="scrub" min="0" max="20" step=".001" value="0" aria-label="Tiempo de video"><output id="clock">0,00 s</output></div>
+<div class="bar">
+<button class="primary" id="play">Reproducir</button>
+<button id="release">Retirada</button><button id="jump">Ir al T90</button>
+<button id="back" aria-label="Cuadro anterior">−1</button><button id="forward" aria-label="Cuadro siguiente">+1</button>
+<select id="speed" aria-label="Velocidad"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+<p class="small" id="problem" role="alert"></p>
+</section>
+<aside>
+<div class="row"><span id="count" class="eyebrow"></span><div class="controls"><button id="random" title="Otra escena con el tiempo oculto">Al azar</button><button id="prev" aria-label="Escena anterior">←</button><button id="next" aria-label="Escena siguiente">→</button></div></div>
+<h2 id="heading"></h2><p class="small" id="description"></p>
+<div class="filters">
+<label>Duración del T90<select id="duration"><option value="all">Todas</option><option value="0">Menos de 3 s</option><option value="3">3 a &lt; 5 s</option><option value="5">5 a &lt; 7 s</option><option value="7">7 a 10 s</option></select></label>
+<label>Selección<select id="filter"><option value="all">Todas</option><option value="glove">Con guante</option><option value="bare">Sin guante</option><option value="many">Varios dedos</option><option value="number">Con cifra</option><option value="error">Con error</option><option value="controls">Controles</option><option value="cut">Cortes</option></select></label>
+</div>
+<div class="panel" id="details"><div class="eyebrow" id="subtitle">T90 de referencia</div><div id="ref"></div><p id="meta"></p><p class="small" id="info"></p><label id="entry" hidden>Tu conteo en segundos, opcional<input inputmode="decimal" type="text" id="guess" placeholder="Ej. 4,5" autocomplete="off" maxlength="8"></label><p role="status" id="difference" hidden></p><button id="reveal">Ocultar resultados</button></div>
+<p id="note" class="note"></p>
+<p class="small" id="about">Los casos con error aparecen primero. Las variantes de una misma escena comparten semilla. Los resultados están precalculados y no se envía información a internet.</p>
+</aside>
+</div>
+<div class="footer"><span>Solo investigación · Videos sintéticos · Sin validación clínica</span><div class="row"><a href="casos.csv">Resultados principales</a><a href="contrastes.csv">Pruebas adicionales</a></div></div>
+</main>
+<script>
+'use strict';
+const data=/*CASOS*/{};
+const $=id=>document.getElementById(id);
+const tabs={
+ luces:['Reflejos','Misma escena, distinta luz','Cambia el reflejo o compara con un control sin recuperación.','En 64 escenas con respuesta, Capilar interpretó 43 sin reflejo, 19 con reflejo fijo y 1 con reflejo móvil.'],
+ pares:['Una variable','Un cambio por vez','La toma de base y nueve variaciones comparten el mismo tiempo y el mismo dedo.','En 40 bases, hubo 5 cifras con compresión baja y 1 al aumentar la compresión del mismo color original.'],
+ cruces:['Factores combinados','Compresión, ruido y luz','Prueba tres factores combinados y compara también la retención de cuadros y la profundidad de color.','Hay 24 escenas completas y 8 controles. Las once variantes de cada una no son ensayos independientes.'],
+ repeticion:['Cuadros repetidos','Mismo pulpejo, otra cadencia','La cámara repite imágenes sin cambiar la duración del archivo.','Doce escenas elegidas después del ensayo. El tiempo de la app sigue en intervalo cuando solo el análisis experimental propuso una cifra.'],
+ general:['Serie general','Prueba y réplica','Cada video corresponde a una escena distinta. Los controles y los cortes se pueden seleccionar aparte.','Capilar interpretó 336 de 960 videos completos. De las 23 cifras, 21 estuvieron en margen. Hubo un falso intervalo entre 480 controles.'],
+ lentas:['Serie lenta','Recuperaciones de 5 a 10 s','Panel específico con luz ambiental fija y diferentes grados de retención de imágenes.','Capilar interpretó 328 de 480 videos completos. De las 51 cifras, 45 estuvieron en margen. Hubo un falso intervalo entre 240 controles.']
+};
+const names={base:'Referencia',compresion:'Mayor compresión',contraste:'Menor contraste',textura:'Textura desigual',movimiento:'Movimiento de cámara',ruido:'Ruido débil',exposicion:'Cambio de exposición',balance:'Balance de blancos',brillo_fijo:'Reflejo fijo',brillo_movil:'Reflejo móvil',retencion_corta:'Retención de 0,12 s',retencion_larga:'Retención de 0,40 s',seis_bits:'Color de 6 bits'};
+const words={sin_guante:'Sin guante',ausente:'Sin operador',basal:'Un dedo',vecino:'Dedo vecino',oscuro:'Tono más oscuro',tres_dedos:'Tres dedos',doble_campo:'Dos dedos',dedo_derecha:'Dedo derecho',retirada_gradual:'Retirada gradual',textura:'Textura marcada',simple:'Exponencial',mixta:'Mixta',potencia:'Potencia',lognormal:'Lognormal'};
+const fmt=x=>x.toFixed(2).replace('.',',');
+const sec=x=>fmt(x)+' s';
+const spot=r=>({ninguno:'Sin reflejo',fijo:'Reflejo fijo',movil:'Reflejo móvil'})[r.brillo];
+function title(r){
+ if(mode==='luces')return spot(r)+' · '+(r.tipo==='completo'?'Respuesta':r.operador==='ausente'?'Sin operador':'Solo retirada');
+ if(mode==='repeticion')return r.retencion?'Retención de '+sec(r.retencion):'Sin repetición inducida';
+ if(mode==='cruces'&&r.variante.startsWith('crf'))return r.calidad.toUpperCase()+(r.ruido?' + ruido':'')+' · '+spot(r);
+ if(mode==='general'||mode==='lentas')return r.video.split('/')[0]+' · '+r.id+' · '+spot(r);
+ return names[r.variante]||r.variante;
+}
+let mode='luces',items=[],scene=[],idx=0,players=[],picks=[],hidden=false,anim=0,epoch=0,playing=false;
+function active(){return picks.map(i=>scene[i])}
+function operator(r){return words[r.operador]||'Guante '+r.operador}
+function matches(r){
+ let t=$('duration').value,f=$('filter').value,d=r.t90;
+ if(t!=='all'&&(d===null||d<Number(t)||d>=({'0':3,'3':5,'5':7,'7':11})[t]))return false;
+ return ({all:true,glove:!['sin_guante','ausente'].includes(r.operador),bare:r.operador==='sin_guante',many:['vecino','tres_dedos','doble_campo','dedo_derecha','doble_flash','dos_dedos','otro_dedo','vecino_cambia'].includes(r.escena),number:r.segundos!==null,error:r.fallo,controls:r.tipo==='control',cut:r.tipo==='corte'})[f];
+}
+function pause(){
+ playing=false;cancelAnimationFrame(anim);players.forEach(v=>v.pause());$('play').textContent='Reproducir';
+}
+function clock(t){$('scrub').value=t;$('clock').textContent=sec(t)}
+function seek(t){
+ pause();t=Math.max(0,Math.min(t,Number($('scrub').max)));
+ players.forEach(v=>{if(v.readyState>=1)v.currentTime=t});clock(t);
+}
+function sync(){
+ if(!playing)return;
+ let t=players[0].currentTime;
+ if(players.some(v=>v.ended)||t>=Number($('scrub').max)){pause();return}
+ if(players.length===2&&!players[1].seeking&&Math.abs(players[1].currentTime-t)>.07)players[1].currentTime=t;
+ clock(t);anim=requestAnimationFrame(sync);
+}
+async function play(){
+ if(playing){pause();return}
+ if(players[0].currentTime>Number($('scrub').max)-.1)seek(0);
+ const id=epoch;
+ playing=true;$('play').textContent='Pausar';
+ try{
+   await Promise.all(players.map(v=>v.play()));
+   if(id===epoch&&playing)sync();
+ }catch(e){
+   if(id===epoch&&playing){pause();$('problem').textContent='No se pudo iniciar la reproducción. Verifica la carpeta Videos.'}
+ }
+}
+const reasons={color_repetido:'Color repetido',cruce_y_ajuste:'El cruce y el ajuste discrepan',seguimiento_breve:'Seguimiento breve',meseta_sin_confirmar:'Meseta sin confirmar',ajuste_incierto:'Ajuste incierto',contraste_desigual:'Contraste desigual',cruce_variable:'Cruce variable',control_variable:'Control óptico variable'};
+function answers(){
+ const list=active(),first=list[0],truth=list.find(r=>r.referencia!==null);
+ for(const [i,r] of list.entries()){
+   const el=$('status'+i),note=$('reason'+i),p=r.segundos,b=r.inferior;
+   el.textContent=p!==null?'T90 de '+sec(p):b!==null?'Intervalo de '+fmt(b)+'–'+sec(r.superior):'Sin lectura';
+   el.className='status '+(r.fallo?'negative':p!==null?'positive':'');
+   let txt='';
+   if(p!==null&&r.error!==null)txt=(r.error>0?'+':'')+sec(r.error)+(r.fallo?' · Fuera del margen':' · Dentro del margen');
+   else if(r.tipo==='control'&&b!==null)txt='Falso positivo en un control';
+   else if(b!==null)txt=r.causa.split(' | ').map(x=>reasons[x]||x.replaceAll('_',' ')).join(' · ');
+   else txt=r.causa;
+   note.textContent=txt;
+   el.hidden=note.hidden=hidden;
+ }
+ $('ref').textContent=hidden?'Referencia oculta':truth?sec(truth.referencia):'Sin respuesta';
+ $('subtitle').textContent=truth?.tipo==='corte'?'T90 previsto tras el corte':'T90 de referencia';
+ $('meta').textContent=[operator(first),words[first.escena]||first.escena.replaceAll('_',' '),first.fps+' fps'].join(' · ');
+ let hint=truth?words[truth.curva]+' · Desde el primer cuadro de retirada.':'Control sin recuperación programada.';
+ if(truth&&list.some(r=>r.tipo==='control'))hint='La referencia solo corresponde a la toma con respuesta.';
+ $('info').textContent=hidden?'Cuenta mentalmente y revela después el resultado.':hint;
+ $('jump').hidden=hidden||!truth||truth.tipo==='corte';
+ $('release').disabled=!list.some(r=>r.retirada!==null);
+ $('clock').hidden=$('scrub').hidden=$('note').hidden=hidden;
+ $('entry').hidden=!hidden;
+ const raw=$('guess').value.trim(),guess=Number(raw.replace(',','.'));
+ const compare=!hidden&&truth?.tipo==='completo'&&raw&&Number.isFinite(guess)&&guess>0;
+ $('difference').hidden=!compare;
+ if(compare)$('difference').textContent='Tu conteo fue de '+sec(guess)+'. Diferencia absoluta de '+sec(Math.abs(guess-truth.referencia))+'.';
+ $('reveal').textContent=hidden?'Mostrar resultados':'Ocultar resultados';
+}
+function render(t){
+ pause();const id=++epoch;
+ $('problem').textContent='';
+ const panel=$('videos');
+ panel.replaceChildren();players=[];
+ panel.classList.toggle('single',picks.length===1);
+ $('play').disabled=true;
+ for(const [i,r] of active().entries()){
+   const card=document.createElement('article');
+   card.innerHTML='<select aria-label="Variante '+(i?'B':'A')+'"></select><div class="frame"><video muted playsinline preload="auto"></video><span class="tag">'+(i?'B':'A')+'</span></div><div id="status'+i+'"></div><p class="reason" id="reason'+i+'"></p>';
+   const select=card.querySelector('select');
+   scene.forEach((v,n)=>select.add(new Option(title(v),n)));
+   select.value=picks[i];select.disabled=scene.length===1;
+   select.onchange=()=>{
+     const next=Number(select.value),j=1-i;$('guess').value='';
+     if(picks[j]===next)picks[j]=picks[i];
+     picks[i]=next;render(Number($('scrub').value));
+   };
+   const v=card.querySelector('video');
+   v.muted=true;v.playbackRate=Number($('speed').value);
+   v.onloadedmetadata=()=>{
+     if(id!==epoch||players.length!==picks.length||!players.every(x=>x.readyState>=1))return;
+     $('scrub').max=Math.min(...players.map(x=>x.duration));
+     seek(t);$('play').disabled=false;
+   };
+   v.onerror=()=>{if(id===epoch)$('problem').textContent='Falta el archivo Videos/'+r.video+' o el navegador no reproduce H.264.'};
+   v.onclick=play;
+   players.push(v);panel.append(card);v.src='Videos/'+r.video;
+ }
+ answers();
+}
+function choose(n){
+ pause();
+ const empty=items.length===0;
+ document.querySelector('.viewer').hidden=$('details').hidden=empty;
+ $('prev').disabled=$('next').disabled=items.length<2;$('random').disabled=empty;$('guess').value='';
+ $('description').textContent=empty?'No hay escenas con estos filtros. Prueba con otra duración o selección.':tabs[mode][2];
+ if(empty){$('count').textContent='Sin coincidencias';return}
+ idx=(n+items.length)%items.length;scene=items[idx];
+ $('count').textContent='Escena '+(idx+1)+' de '+items.length;
+ const index=scene.findIndex(matches);
+ picks=scene.length===1?[0]:index>0?[0,index]:[0,1];
+ if(mode==='repeticion'&&index===0)picks=[0,2];
+ render(Math.max(0,(scene[0].retirada||1)-.8));
+}
+function filter(){items=data[mode].filter(s=>s.some(matches));choose(0)}
+function change(name){
+ mode=name;
+ for(const button of $('tabs').children)button.setAttribute('aria-pressed',button.dataset.id===name);
+ $('duration').value=$('filter').value='all';
+ $('heading').textContent=tabs[name][1];$('note').textContent=tabs[name][3];
+ filter();
+}
+for(const name in tabs){
+ const el=document.createElement('button');el.textContent=tabs[name][0];el.dataset.id=name;el.onclick=()=>change(name);$('tabs').append(el);
+}
+$('prev').onclick=()=>choose(idx-1);$('next').onclick=()=>choose(idx+1);
+$('filter').onchange=$('duration').onchange=filter;
+$('random').onclick=()=>{
+ hidden=true;$('speed').value='1';
+ const eligible=items.map((s,i)=>s.some(r=>r.tipo==='completo'&&matches(r))?i:-1).filter(i=>i!==idx&&i>=0);
+ choose(eligible.length?eligible[Math.floor(Math.random()*eligible.length)]:(idx+1)%items.length);
+};
+$('guess').onkeydown=e=>{if(e.key==='Enter')$('reveal').click()};
+$('reveal').onclick=()=>{
+ const val=$('guess').value.trim();
+ if(hidden&&val&&(!/^([0-9]+([,.][0-9]+)?|[,.][0-9]+)$/.test(val)||Number(val.replace(',','.'))<=0)){
+   $('difference').hidden=false;$('difference').textContent='Usa segundos mayores que cero o deja el conteo en blanco.';$('guess').focus();return;
+ }
+ hidden=!hidden;if(hidden)$('guess').value='';answers()
+};
+$('play').onclick=play;$('scrub').oninput=()=>seek(Number($('scrub').value));
+$('speed').onchange=()=>players.forEach(v=>v.playbackRate=Number($('speed').value));
+$('release').onclick=()=>seek(active().find(r=>r.retirada!==null)?.retirada||0);
+$('jump').onclick=()=>{const r=active().find(v=>v.referencia!==null);if(r)seek(r.retirada+r.referencia)};
+function frame(step){
+ let fps=scene[0].fps;
+ seek((Math.round(players[0].currentTime*fps)+step)/fps);
+}
+$('back').onclick=()=>frame(-1);$('forward').onclick=()=>frame(1);
+change('luces');
+</script>
+</html>
