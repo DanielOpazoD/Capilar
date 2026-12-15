@@ -702,6 +702,11 @@ enum Pulp {
     guard let detail=m.pulp,let region=m.shot,let move=m.movementIndex,move>0 else {
       throw Problem("No se pudo acotar el inicio de la retirada.")
     }
+    // Este veto es posterior a la elección única y a los reintentos.
+    // No habilita otro dedo ni otra referencia.
+    if detail.spatial.state == .extreme {
+      throw Problem("El cambio de color y su ritmo difieren mucho entre zonas. Centra el pulpejo y repite con luz uniforme.")
+    }
     let index = m.c.start-region.lowerBound
     let t = m.t[m.c.start...].map { $0-m.clockStart }
     let zones = detail.quadrants.map { Array($0.dropFirst(index)) }
@@ -1092,7 +1097,20 @@ enum Pulp {
         restDifference=(med(values)-med(tail.map{central[$0].color}))/main.amp
       }
     }
-    let detail=PulpTrace(legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguousLight(central,time,main,redSlope,ratio,chroma && !rest,!rest),unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
+    let colors=split.map{zone in zone.map{100*log(max(1,$0.g)/max(1,$0.r))}}
+    let spatial=SpatialReview.evaluate(time,colors,peak:peak,end:result.end,
+        amplitude:main.amp,window:window) {
+      var discs=Array(repeating:[Double](),count:4)
+      for (i,s) in sites.enumerated() {
+        for j in 0..<4 {
+          let point=s.at(j%2==0 ? -0.13:0.13,j<2 ? -0.13:0.13)
+          guard let sample=value(f[first+i],point,s.d*0.083) else {return nil}
+          discs[j].append(sample.color)
+        }
+      }
+      return discs
+    }
+    let detail=PulpTrace(spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguousLight(central,time,main,redSlope,ratio,chroma && !rest,!rest),unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
     return Measurement(pulp:detail,c:c,t:t,area:Trace(rect:boxes[peak],rgb:rgb),spread:result.gap,zones:4,contact:true,local:true,
         shot:first..<t.count,path:path,movementIndex:move,lightCheck:"pulpejo")
   }

@@ -67,6 +67,7 @@ struct NailRoute {
 }
 
 struct PulpTrace {
+  let spatial:SpatialReview
   let legacy:[Double],quadrants:[[Double]],worst:Double,gains:[Double]?
   let control: [CGRect]
   let color: [Double]

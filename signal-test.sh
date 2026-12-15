@@ -8,3 +8,5 @@ swiftc -O Sources/Signal.swift Sources/Stability.swift Tests/StabilityTest.swift
 build/StabilityTest
 swiftc -O Sources/{Signal,Stability,Context}.swift Tests/ContextTest.swift -o build/ContextTest
 build/ContextTest
+swiftc -O Sources/{Signal,Spatial}.swift Tests/SpatialTest.swift -o build/SpatialTest
+build/SpatialTest
