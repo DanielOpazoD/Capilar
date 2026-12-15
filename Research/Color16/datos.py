@@ -11,6 +11,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from Research.Cobertura.evaluar import require, load
 from Research.Color16.series import design, verify
+from Research.Color16.refuerzo import extra
 
 
 @dataclass
@@ -66,7 +67,7 @@ def training(path):
 def panel(root,name,folder='base'):
     lab=load(root/'build'/(name+'.csv'))
     predictions=load(root/folder/(name+'.jsonl'))
-    tasks=design(name)
+    tasks=extra() if name=="refuerzo" else design(name)
     require(len(tasks)==len(lab) and lab.keys()==predictions.keys(),'Lote incompleto')
     samples=[]
     for _,i,a in tasks:

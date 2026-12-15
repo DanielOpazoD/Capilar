@@ -147,3 +147,20 @@ def forest(train,features,level=.075):
             trees.append(nodes)
         return dict(offset=0.,trees=trees)
     return dict(schema=1,count=features,lower=ensemble(level),upper=ensemble(1-level))
+
+
+def infer(model,s):
+    """Solo variables del análisis. No se usan las etiquetas de la simulación."""
+    if not s.x:return None
+    frame=s.t*s.x[1]
+    if not (.5<=s.t<=10 and 1/37<=frame<=1/19):return None
+    score=light_score(model['optics'],s)
+    flag=score>model['threshold']
+    result=dict(light=flag,score=score)
+    if s.raw['state']=='no_alcanzada':return result
+    lo,hi=interval(model,s)
+    if flag:
+        lo=min(lo,s.base[0])
+        hi=max(hi,s.base[1])
+    if hi>min(40,2*s.base[1]):return result
+    return dict(result,lo=lo,hi=hi)
