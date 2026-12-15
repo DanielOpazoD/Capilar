@@ -50,7 +50,9 @@ def policy(rows):
     two=(gain('generales_confirmacion')>=3 and {'campo_a','campo_b'}<=general)
     five=(gain('generales')>=6 and len(general)>=3 and gain('generales_iniciales')>0
           and gain('generales_confirmacion')>0)
-    no_false=all(not r['punto_antes'] and r['via'] not in eligible for r in rows if r['tipo']!='completo')
+    negatives=[r for r in rows if r['tipo']!='completo']
+    absolute=all(not r['punto_antes'] and r['via'] not in eligible for r in negatives)
+    no_false=all(r['via'] not in eligible for r in negatives)
     criteria=dict(inicial=gain('inicial')>=10,confirmacion=gain('confirmacion')>=10,
                   aumento_general=two or five,error_general=mae('generales'),error_total=mae('todas'),
                   controles_y_cortes=no_false)
@@ -64,7 +66,8 @@ def policy(rows):
              all(sub[k]['nuevas']['n']>=3 for k in ('largas','lenta')) and
              sub['ambas_largas']['despues']['eam']<=sub['ambas_largas']['antes']['eam'])
     mode='principal' if all(criteria.values()) else 'comparacion' if long_ok else 'externo'
-    decision=dict(modo=mode,vias=details,criterios=criteria,comparacion_larga=long_ok)
+    decision=dict(modo=mode,vias=details,criterios=criteria,comparacion_larga=long_ok,
+                  cero_puntos_absolutos=absolute)
     return decision,s,sub
 
 

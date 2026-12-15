@@ -1,0 +1,9 @@
+# Prueba separada de doble aviso
+
+Durante el cierre, la versión de partida informó 2,06 s en un control de destello. La cifra también habría sido visible con el selector. En el desarrollo histórico, 9 de 444 cifras sobre escenas con referencia tenían un aviso sectorial (tres o cuatro sectores) y uno del modelo óptico. Siete quedaron fuera del margen y dos acertaban. Hay variantes de una misma escena. La compensación de luz no se añade al criterio porque solo se observó junto a ambos avisos en el falso punto de cierre.
+
+Esta prueba adicional se fija antes de abrir los resultados de campo A, campo B, guía y lenta. Se añade una serie nueva de iluminación variable con 120 controles de destello y 120 recuperaciones reales del simulador, sin usar ninguno de ellos para ajustar. El selector queda congelado. Esta serie tampoco puede aportar cifras a los mínimos del selector.
+
+Se evaluará la política de dejar solo el intervalo cuando coincidan los dos avisos en una cifra previa. La política no podrá aumentar la cobertura. Solo se aplicará aparte si evita al menos dos errores independientes en las cinco series nuevas, no elimina ningún acierto en ellas y la ganancia neta de cifras principales correctas sobre la versión inicial sigue siendo positiva. Si es insuficiente se reforzará la advertencia explícita. Se informará lo que habría ocurrido con la abstención por separado y no se contará como eliminado un falso intervalo que persista.
+
+El código de la primera evaluación comprobaba cero cifras absolutas en controles y cortes, requisito más estricto que cero falsos positivos **adicionales**. Se conserva la prueba inicial fallida. La confirmación mostrará ambos resultados y aplicará el criterio comparativo escrito con anterioridad, exigiendo que no se añada ninguna lectura sobre controles ni se convierta un intervalo de control o corte en cifra. El falso punto preexistente no se borra de los resultados.
