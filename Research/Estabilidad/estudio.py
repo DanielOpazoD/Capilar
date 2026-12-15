@@ -15,8 +15,14 @@ import audit
 GROUPS = ('banco','sala','campo')
 LEVELS = (.5,.63,.8,.9)
 
+def write(path,rows):
+    with path.open('w',newline='') as stream:
+        output=csv.DictWriter(stream,fieldnames=rows[0],lineterminator='\n')
+        output.writeheader()
+        output.writerows(rows)
+
 def load(group, folder):
-    labels = BASE/('build' if group in ('adversos','grabacion') else 'origen/build')/(group+'.csv')
+    labels = BASE/('build' if group in ('adversos','grabacion','confirmacion') else 'origen/build')/(group+'.csv')
     truth = audit.read(labels)
     actual = audit.preds(BASE/folder/(group+'.jsonl'))
     assert len(truth)==len(actual)
@@ -55,7 +61,7 @@ def calibrate():
         factor=max(1,math.ceil(100*worst[rank-1])/100)
         results.append(dict(metodo=method,escenas=len(scenes),rango=rank,
                             puntuacion=round(worst[rank-1],6),factor=factor))
-    audit.write(BASE/'calibracion.csv',results)
+    write(BASE/'calibracion.csv',results)
     for r in results:
         print(r)
 
@@ -65,7 +71,7 @@ def data(group):
     assert set(new)==set(old)
     # El simulador adverso usa retirada entre cuadros. La auditoría original
     # supone fase cero y se usa solo para las tres familias ordinarias.
-    normal=group!='adversos'
+    normal=group not in ('adversos','confirmacion')
     audit_old=audit.score(labels,old) if normal else [None]*len(labels)
     audit_new=audit.score(labels,new) if normal else [None]*len(labels)
     for r,a,b in zip(labels,audit_old,audit_new):
@@ -143,7 +149,7 @@ def report():
                     ('sin_guante',lambda r:r.get('operator')=='sin_guante'),
                     ('varios',lambda r:r['scene'] in ('tres_dedos','dedo_derecha','vecino','vecino_azul','doble_campo'))]:
         out.append(summarize(name,[r for r in rows if f(r['r'])]))
-    audit.write(BASE/'comparacion.csv',out)
+    write(BASE/'comparacion.csv',out)
     for row in out:
         print(*[row[k] for k in ('grupo','maniobras','antes','ahora','puntuales','fp_antes','fp_ahora','fp_nuevos','pares','cruce_pares_s','ajuste_pares_s')])
     pairs=collections.defaultdict(dict)
@@ -158,14 +164,40 @@ def report():
                 cortos_puntuales=sum(p['corto'].get('point',False) for p in pairs.values()),
                 cortos_con_meseta=sum(p['corto'].get('state')=='estable' for p in pairs.values()))]
     print(items[0])
-    audit.write(BASE/'pares.csv',items)
+    write(BASE/'pares.csv',items)
     details=[]
     for z in rows+stress:
         p=z['p']
         if z['target'] is not None or 'seconds' not in p:continue
         details.append(dict(grupo=z['group'],id=z['r']['id'],escena=z['r']['scene'],
                             previo=int('seconds' in z['old']),estado=p['state'],puntual=int(p['point'])))
-    if details:audit.write(BASE/'controles.csv',details)
+    if details:write(BASE/'controles.csv',details)
+
+def confirm():
+    items=list(data('confirmacion'))
+    assert len(items)==560
+    out=[summarize('confirmacion',items)]
+    matches=collections.defaultdict(dict)
+    for z in items:
+        r=z['r']
+        if r['serie']!='control':
+            matches[(r['pair'],r['operator'])][r['serie']]=z['p']
+    assert len(matches)==200 and all(len(p)==2 for p in matches.values())
+    both=[(p['corto'],p['largo']) for p in matches.values() if all('seconds' in v for v in p.values())]
+    paired=[dict(pares=len(matches),ambos=len(both),
+                 largo_dentro_corto=sum(s['lo']<=l['seconds']<=s['hi'] for s,l in both),
+                 cortos_puntuales=sum(p['corto'].get('point',False) for p in matches.values()),
+                 cortos_con_meseta=sum(p['corto'].get('state')=='estable' for p in matches.values()))]
+    write(BASE/'pares_confirmacion.csv',paired)
+    for tag in ('corto','largo'):
+        selected=[z for z in items if z['r']['serie']==tag]
+        out.append(summarize(tag,selected))
+        for sign in ('1','-1'):
+            out.append(summarize(tag+'_'+sign,[z for z in selected if z['r']['deriva']==sign]))
+    write(BASE/'confirmacion.csv',out)
+    print(paired[0])
+    for row in out:
+        print(*[row[k] for k in ('grupo','maniobras','antes','ahora','mesetas','puntuales','fp_antes','fp_ahora','fp_nuevos','pares','cruce_pares_s','ajuste_pares_s')])
 
 def protocol():
     items=list(data('grabacion'))
@@ -173,7 +205,7 @@ def protocol():
     rows=[summarize(k,[r for r in items if r['r']['serie']==k]) for k in ('breve','guia','controles')]
     for r in rows:
         print(*[r[k] for k in ('grupo','maniobras','antes','ahora','mesetas','puntuales','fp_antes','fp_ahora','fp_nuevos','pares','cruce_pares_s','ajuste_pares_s')])
-    audit.write(BASE/'grabacion.csv',rows)
+    write(BASE/'grabacion.csv',rows)
 
 if __name__=='__main__':
-    {'calibrar':calibrate,'evaluar':report,'grabacion':protocol}[sys.argv[1]]()
+    {'calibrar':calibrate,'evaluar':report,'grabacion':protocol,'confirmar':confirm}[sys.argv[1]]()

@@ -284,13 +284,12 @@ enum Stability {
     let deviations=samples[3].map {abs($0-end)}.sorted()
     let repeatable=deviations.count>=48 && deviations[9*deviations.count/10]<=tolerance
     // Una cola lenta puede engañar simultáneamente al cruce y al ajuste.
-    // Exigir más seguimiento si falta una comprobación de reposo.
+    // El parecido con el reposo no permite acortar el seguimiento.
     // La guía se considera cumplida con 10 s (15 si a los 5 s aún
     // no hay un retorno del 90 %). La señal de reposo nunca fija el cero.
     let reference=max(end,fitted?.value ?? end)
-    let factor=abs(restDifference ?? .infinity)<=0.10 ? 2.0 : 3.0
     let guide=reference>=5 ? 15.0 : 10.0
-    let enough=t.last!+step>=min(factor*reference,guide)
+    let enough=t.last!+step>=min(3*reference,guide)
     let ready=enough && tail.start != nil && fitted != nil && samples[3].count>=48 &&
                abs(restDifference ?? 0)<=0.15
     let state:RecoveryQuality.State = tail.changing ? .changing : (ready ? .stable : .uncertain)

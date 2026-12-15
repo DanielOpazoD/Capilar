@@ -25,6 +25,9 @@ struct StabilityTest {
     precondition(!test(9,1,0,nil,true).reportPoint)
     let limited=test(6,1.7,0.10)
     precondition(!limited.reportPoint && limited.stableFrom==nil)
+    // El reposo coincidente no acorta el seguimiento si hay una cola oculta.
+    let matched=test(6.5,1.7,0.10,-0.06)
+    precondition(!matched.reportPoint && matched.stableFrom==nil)
     for p in [0.85,1,1.7] {
       let a=test(3,p),b=test(9,p),c=test(9,p,0.25)
       for q in [a,b,c] {

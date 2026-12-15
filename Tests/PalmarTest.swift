@@ -240,6 +240,20 @@ import SwiftUI
     let render=ImageRenderer(content:side)
     guard let cg=render.cgImage else {throw Problem("Falta el panel de Pulpejo.")}
     try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/panel21.png"))
+    let detailsView=Content(s:s).comparisonDetails(quality)
+    if let cg=ImageRenderer(content:detailsView).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/calculo216.png"))
+    }
+    let times=(0...180).map{Double($0)/30}
+    let zones=Array(repeating:times.map{pow(10,-$0/m.clockDuration)},count:4)
+    var sample=m
+    sample.quality=Stability.evaluate(times,zones,startFrame:1/30.0)
+    precondition(sample.quality?.reportPoint==true)
+    s.result=sample
+    let confirmed=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
+    if let cg=ImageRenderer(content:confirmed).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/estable216.png"))
+    }
     print("Pulpejo, referencia, exclusión de cuadros, exportación, lectura ciega y controles correctos.")
   }
 }

@@ -715,10 +715,11 @@ struct Content: View {
   private func interval(_ band:TimeBand) -> String {
     fmt(band.lower)+"–"+fmt(band.upper)+" s"
   }
-  private func comparisonDetails(_ q:RecoveryQuality) -> some View {
+  func comparisonDetails(_ q:RecoveryQuality) -> some View {
     VStack(alignment:.leading,spacing:10) {
       Text("T90 desde la retirada").font(.headline)
       Text("Intervalo del cruce  "+interval(q.crossing)).bold()
+      Text("Los tiempos de los botones indican la posición en el vídeo. La duración se cuenta desde la retirada.")
       if let f=q.fitted {
         Text("Ajuste experimental  "+fmt(f.value)+" s")
         Text("Intervalo del ajuste  "+interval(f))
@@ -751,10 +752,10 @@ struct Content: View {
         } else {
           Text(q.state == .changing ? "Meseta no alcanzada" :
              q.state == .uncertain ? "Meseta sin confirmar" : "Precisión limitada")
-            .font(.callout.bold()).foregroundStyle(.yellow)
-          Text(interval(q.crossing)).font(.system(size:27,weight:.semibold,design:.rounded))
-            .lineLimit(1).minimumScaleFactor(0.8).monospacedDigit()
-          Text(q.state == .stable ? "Rango técnico experimental" : "Rango del cruce · sin cota fiable").font(.callout)
+            .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
+            .lineLimit(1).minimumScaleFactor(0.8)
+          Text(q.state == .stable ? "Intervalo técnico experimental" : "Sin cota fiable del tiempo real").font(.callout)
+          Text("Rango del cruce  "+interval(q.crossing)).font(.callout.bold()).monospacedDigit()
         }
         if let start=q.stableFrom {
           Button {s.seek(m.clockStart+start)} label: {
@@ -766,7 +767,7 @@ struct Content: View {
             }.foregroundStyle(mint)
           }.buttonStyle(.plain)
         } else if let f=q.fitted {
-          Text("Ajuste exploratorio  "+interval(f)).font(.callout).foregroundStyle(.white.opacity(0.9))
+          Text("Rango del ajuste  "+interval(f)).font(.callout).foregroundStyle(.white.opacity(0.9))
         } else {
           Text("Ajuste no estimable").font(.callout)
         }

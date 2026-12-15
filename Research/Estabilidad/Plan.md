@@ -15,3 +15,9 @@ El motor e8e615b produjo dos mesetas aparentes en clips recortados con respuesta
 Se exige observar hasta 3 veces el mayor T90 entre cruce y ajuste, o 2 veces si se dispone de una comprobación independiente del reposo a menos de un 10 % de la amplitud. También basta la duración de la guía, 10 s o 15 s para retornos de 5 s o más. No se sustituye el cruce. Se descarta la cota física incluso si el ajuste converge. Se conserva el objetivo de cero falsos positivos adicionales, también contando las respuestas con solo intervalo.
 
 La comprobación independiente siguiente consta de 200 pares con respuestas de dos componentes y 160 controles. Se varían el peso y la escala de la componente lenta, el balance de blancos, el brillo y la fase de retirada. Se comparan el T90 en pares, la cobertura de los intervalos, las mesetas aparentes en los cortes y los falsos positivos adicionales. En los vídeos cortos la grabación termina al T90 programado y en los largos dura 10 o 15 s más allá de la retirada.
+
+## Tercera iteración
+
+En la segunda etapa, una de las 200 tomas truncadas de confirmación obtuvo una cifra 2,14 s demasiado corta. El reposo concordaba con el color final pese a la presencia de una componente lenta. Se retira la excepción de dos veces el T90. El reposo queda exclusivamente como comprobación y no puede anticipar la confirmación. La exigencia general es tres veces el mayor de los dos tiempos o completar la guía. Los lotes anteriores se consideran ahora pruebas de regresión. Se guarda la evaluación intermedia.
+
+Se añade un último ensayo independiente con 120 registros truncados y 80 controles, nuevas semillas y respuestas de dos componentes. Se observa la frecuencia de mesetas aparentes, el número de cifras, el error y los controles con lectura adicional. No se ajustan parámetros con este lote.
