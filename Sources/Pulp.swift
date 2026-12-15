@@ -837,7 +837,7 @@ enum Pulp {
     }
     result.motorReview=MotorReview.evaluate(t,zones,quality:presentation,
         control:Array(detail.color.dropFirst(index)),amplitude:m.c.strength,
-        worst:detail.worst,gap:m.spread,spatial:detail.spatial)
+        worst:detail.worst,gap:m.spread,spatial:detail.spatial,sectorRGB:sectorRGB)
     if !routes.isEmpty {
       let balanced=routes.contains(.exposureSupport)
       let c=m.clockDuration

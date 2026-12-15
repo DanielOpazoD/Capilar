@@ -22,6 +22,7 @@ struct MotorReview {
     case uneven = "contraste_desigual"
     case growing = "ajuste_creciente"
     case sectorAgreement = "ritmo_concordante"
+    case blockAgreement = "bloques_concordantes"
     case timing = "resolucion_temporal"
     case confirmed = "cruce_confirmado"
     case level = "final_estable"
@@ -39,6 +40,7 @@ struct MotorReview {
       case .uneven: return "El contraste cambia de forma desigual entre zonas. Revisa la posición y la luz sobre el pulpejo."
       case .growing: return "El ajuste aumenta con la duración observada. Prolonga la toma y revisa el color al final."
       case .sectorAgreement: return "Las zonas difieren en contraste, pero conservan el ritmo al cambiar la ventana y alternar los cuadros."
+      case .blockAgreement: return "El cruce se conserva al quitar cuadros repetidos y al comprobar las zonas en bloques de tiempo alternos."
       case .timing: return "La duración de los cuadros repetidos, el muestreo y la diferencia entre cálculos dejan demasiada incertidumbre para una cifra."
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
@@ -63,7 +65,7 @@ struct MotorReview {
   var pointLimits:[PointLimit] {
     var limits=[PointLimit]()
     if spatial?.sparse == true {limits.append(.repeated)}
-    if spatial?.state == .uneven && context != .sectorAgreement {limits.append(.spatial)}
+    if spatial?.state == .uneven && context != .sectorAgreement && context != .blockAgreement {limits.append(.spatial)}
     if follow.state == .unstable {limits.append(.growing)}
     if follow.opticalRange>0.15 {limits.append(.optical)}
     return limits
@@ -79,6 +81,7 @@ struct MotorReview {
   let disagreement: Double?
   // Se registra solo para propuestas que superan las demás comprobaciones.
   var hiddenFraction: Double?
+  var temporal:TemporalReview?
 
   // El control vecino solo detecta variaciones. Restarlo al pulpejo
   // también puede borrar cambios de color reales compartidos.
@@ -225,7 +228,7 @@ struct MotorReview {
 
   static func evaluate(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
                        control:[Double],amplitude:Double,worst:Double,gap:Double,
-                       spatial:SpatialReview?=nil) -> MotorReview? {
+                       spatial:SpatialReview?=nil,sectorRGB:[[RGB]]?=nil) -> MotorReview? {
     guard t.count>=8,t[0]>=0,t[0].isFinite,
           zip(t,t.dropFirst()).allSatisfy({$1.isFinite && $1>$0}),
           control.count==t.count, zones.count==4,
@@ -249,7 +252,15 @@ struct MotorReview {
     if let spatial,spatial.state == .uneven {
       if contrastCheck(t,zones,q,worst:worst,gap:gap,follow:follow),
          let fit=free,let shape=q.power,let hidden=hiddenRecovery(t[0],fit,shape) {
-        guard timeSupport(t,spatial.heldSeconds,gap,c,fit) else {return result(.timing)}
+        guard timeSupport(t,spatial.heldSeconds,gap,c,fit) else {
+          guard hidden<=0.10,let rgb=sectorRGB,
+                let extra=TemporalReview.inspect(t,zones,rgb,crossing:c,fit:fit,gap:gap)
+          else {return result(.timing)}
+          var checked=extra.supported ? result(.blockAgreement,.crossing,c) : result(.timing)
+          checked.temporal=extra
+          checked.hiddenFraction=hidden
+          return checked
+        }
         // El ajuste puede impedir una promoción. No corrige el reloj ni
         // rellena los cuadros tapados por el operador.
         var checked=hidden<=0.10 ? result(.sectorAgreement,.crossing,c) : result(.uneven)
@@ -313,5 +324,91 @@ extension MotorReview {
             d.spatial.map{$0.sparse ? "1":"0"} ?? "",d.follow.state.rawValue,
             f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",f(d.follow.opticalRange),
             "investigacion_sin_validacion_clinica",limits]+identity
+  }
+}
+
+// Para recuperaciones largas con muestras repetidas y amplitud desigual.
+// Estos contrastes comparten imagen y pico. Solo comprueban el mismo T90.
+// Nunca se promedian los tiempos ni se reconstruye un color no observado.
+struct TemporalReview {
+  let run, sampling, sectors, green, total, tolerance:Double
+  var supported:Bool {total<=tolerance}
+
+  static func inspect(_ t:[Double],_ zones:[[Double]],_ rgb:[[RGB]],
+                      crossing c:Double,fit:Double,gap:Double) -> TemporalReview? {
+    guard c.isFinite,c>=5,fit.isFinite,fit>0,gap.isFinite,gap>=0,
+          t.count>=24,t[0].isFinite,t[0]>=0,t[0]<c,t.last!>=3*c,
+          zip(t,t.dropFirst()).allSatisfy({$1.isFinite && $1>$0}),
+          let j=t.firstIndex(where:{$0>=c}),j>=12,
+          zones.count==4,rgb.count==4,
+          zones.allSatisfy({$0.count==t.count && $0.allSatisfy(\.isFinite)}),
+          rgb.allSatisfy({$0.count==t.count && $0.allSatisfy({
+            $0.r.isFinite && $0.g.isFinite && $0.r>0 && $0.g>0
+          })}) else {return nil}
+    let tolerance=max(0.15,0.05*c)
+    func distance(_ values:[Double],_ indices:[Int]) -> Double? {
+      guard indices.count>=8 else {return nil}
+      let times=indices.map{t[$0]}
+      let v=indices.map{values[$0]}
+      guard v.first!>0.1,v.last!<0.1,v.allSatisfy(\.isFinite),
+            let at=Stability.crossing(T90.decreasing(v,from:0),times) else {return nil}
+      return abs(at-c)
+    }
+    let all=Array(t.indices)
+    var sectors=gap
+    for z in zones {
+      guard let d=distance(z,all) else {return nil}
+      sectors=max(sectors,d)
+    }
+    let middle=t.indices.map{i in med(zones.map{$0[i]})}
+    // Para cada racha idéntica conservar una sola muestra, primero al
+    // principio y luego al final. Mantener siempre el pico y los tiempos.
+    let color=rgb.map{$0.map{100*log(max(1,$0.g)/max(1,$0.r))}}
+    var first=[0],last=[0],held=0.0,longest=0.0
+    for i in 1..<t.count {
+      if color.allSatisfy({abs($0[i]-$0[i-1])<1e-6}) {
+        if i<=j {
+          held+=t[i]-t[i-1]
+          longest=max(longest,held)
+        }
+      } else {
+        first.append(i)
+        if i>1 {last.append(i-1)}
+        held=0
+      }
+    }
+    last.append(t.count-1)
+    guard let early=distance(middle,first),let late=distance(middle,last) else {return nil}
+    var sampling=max(early,late),green=0.0
+    // Bloques temporales sin cuadros en común. Cada fase estima su propio
+    // nivel final en verde y comprueba las dos diagonales por separado.
+    for phase in 0...1 {
+      let keep=t.indices.filter {
+        let block=((t[$0]-t[0])/0.12+1e-6).rounded(.down)
+        return block.truncatingRemainder(dividingBy:2)==Double(phase)
+      }
+      let tail=keep.filter{t[$0]>=t.last!-Stability.longWindow}
+      guard tail.count>=4,let d=distance(middle,keep) else {return nil}
+      sampling=max(sampling,d)
+      var channels=[[Double]]()
+      for z in rgb {
+        let base=med(tail.map{z[$0].g})
+        let amplitude=z[0].g-base
+        guard amplitude>=3.5 else {return nil}
+        channels.append(z.map{($0.g-base)/amplitude})
+      }
+      let center=t.indices.map{i in med(channels.map{$0[i]})}
+      guard let deviation=distance(center,keep) else {return nil}
+      green=max(green,deviation)
+      for (a,b) in [(0,3),(1,2)] {
+        let pair=t.indices.map{(channels[a][$0]+channels[b][$0])*0.5}
+        guard let error=distance(pair,keep) else {return nil}
+        green=max(green,error)
+      }
+    }
+    let step=t[j]-t[j-1]
+    let total=step+abs(c-fit)+longest+sampling+max(green,sectors)
+    return TemporalReview(run:longest,sampling:sampling,sectors:sectors,green:green,
+                          total:total,tolerance:tolerance)
   }
 }

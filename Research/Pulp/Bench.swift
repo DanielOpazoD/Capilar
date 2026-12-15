@@ -45,6 +45,10 @@ import Foundation
           r["disagreement"]=d.disagreement
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
             r["hiddenFraction"]=d.hiddenFraction
+            if let h=d.temporal {
+              r["heldRun"]=h.run;r["resampling"]=h.sampling;r["zoneError"]=h.sectors
+              r["greenError"]=h.green;r["timeCost"]=h.total;r["allowance"]=h.tolerance
+            }
             r["heldSeconds"]=d.spatial?.heldSeconds
             r["spatial"]=d.spatial?.state.rawValue
             r["repeated"]=d.spatial?.repeated;r["longest"]=d.spatial?.longest
