@@ -10,6 +10,7 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
  out,num,k,seed,look,hidden=args
  rng=np.random.default_rng(seed);u=rng.uniform
  hz=int(rng.choice([20,25,30,36]));w,h=162,288
+ if getattr(stress,'frame_rate',None) is not None:hz=stress.frame_rate
  r=u(21,39); d=2*r
  tx=w*u(.35,.62); cy=h*u(.24,.41)
  many=k in ['doble_campo','pequeno','doble_flash','doble_asimetrico','dedo_derecha','tres_dedos','otro_dedo','vecino','vecino_azul','dos_pulsos','vecino_cambia','dos_dedos']
@@ -134,6 +135,8 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
    if k=='pulso':g=math.sin(7*t)
    if k=='incompleto':g=1-max(0,q)/T
    im=base+gain*g
+   # Iluminación local sobre la piel, antes del movimiento y de la oclusión.
+   if hasattr(stress,'illuminate'):stress.illuminate(im,t,q)
    if k=='cambio_luz':im*=1+.018*math.sin(4.3*t)
    if k=='enfrentados':im=base+gain*g*(1.-1.55*a2)
    if k in ('desincronizado','doble_asimetrico'):
@@ -164,7 +167,10 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
      b=np.clip((1-second)*12,0,1)[:,:,None]
      im=im*(1-b)+b*np.array([63,95,173],'f')
    if stress is not None:im=stress.capture(im,t)
-   p.stdin.write(im.clip(0,255).astype('uint8').tobytes())
+   pixels=im.clip(0,255).astype('uint8').tobytes()
+   if hasattr(stress,'digital'):pixels=stress.digital(pixels,t,q)
+   if hasattr(stress,'observe_pixels'):stress.observe_pixels(pixels)
+   p.stdin.write(pixels)
   p.stdin.close(); assert p.wait()==0
  return dict(id=fn.stem,operator=look,seed=seed,scene=k,expected=int(k in pos),fps=hz,release=release,t90=T if k in pos else '',power=shape,
   x=tx,y=cy,r=r,tilt=tilt,speed=speed,speedY=speedY,dir=direction,rr=rr,ang=ang,lag=lag,rest=start)
