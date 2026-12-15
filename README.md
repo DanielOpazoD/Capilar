@@ -1,8 +1,14 @@
-# Capilar 2.1.13 · Pulpejo
+# Capilar 2.1.14 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
+
+La compilación 34 mantiene el **T90 observado desde el inicio de la retirada**. «Ver T90 y motores» compara la predicción de fragmentos omitidos con curvas exponenciales, de potencia y de dos componentes cuando la discrepancia con el ajuste es el único impedimento y se cumplen los controles. Si hay indicios de retraso por luz, permite revisar el cruce del verde y el principal. La ausencia de aviso no garantiza exactitud.
+
+En [2.400 escenas nuevas](Research/Curvas14/README.md), las dos propuestas de cifra adicional estuvieron dentro del margen técnico. Se exigían al menos diez para activar esa vía. Se mantienen las 66 cifras anteriores en 1.440 recuperaciones completas, con 7 fuera del margen. Hubo cuatro falsos positivos, todos intervalos, entre 720 controles. Ninguno de los 240 videos cortados recibió cifra. Las comparaciones nuevas se muestran como investigación y no modifican la zona ni el resultado principal.
+
+### Antecedente de 2.1.13
 
 La compilación 33 añade **T90 entre cambios** en **Ver T90 y motores**. Conserva el **cruce observado al 90 % desde el primer movimiento de retirada** como referencia principal. Si algunos píxeles permanecen iguales mientras otras zonas cambian, la app puede calcular una segunda estimación por interpolación. Los botones **Ver observado** y **Ver estimación** permiten comparar los dos momentos del mismo vídeo.
 
@@ -103,6 +109,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+La versión 2.1.14 conserva las primeras 122 columnas y añade [ocho campos de revisión](Research/Curvas14/README.md#exportación). El CSV técnico tiene 130 columnas y la app añade el modo y el indicador de simulación.
 
 La versión 2.1.13 conserva las primeras 117 columnas del CSV técnico y añade [cinco campos de interpolación](Research/Sesgo13/README.md#exportación). Son 122 columnas técnicas y 124 con el modo y el indicador de simulación. El T90 principal y su intervalo conservan su posición. Si el motor se abstiene de estimar el T90 entre cambios, los cinco campos quedan vacíos.
 
