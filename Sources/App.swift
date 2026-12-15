@@ -441,7 +441,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.12").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.13").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -797,6 +797,26 @@ struct Content: View {
       motorRow("Cruce observado","Referencia principal",q.reportPoint ? fmt(q.crossing.value)+" s" :
           interval(q.crossing),active:engine == .crossing)
       if q.reportPoint {Text("Rango del cruce  "+interval(q.crossing)).foregroundStyle(mute)}
+      if q.reportPoint,!q.glareWarning,let updated=review?.refresh,let m=s.result {
+        let shift=updated.value-q.crossing.value
+        VStack(alignment:.leading,spacing:6) {
+          HStack {
+            Text("T90 entre cambios").font(.headline)
+            Spacer()
+            Text(fmt(updated.value)+" s").monospacedDigit().bold()
+          }
+          Text("Estimación experimental · "+fmt(abs(shift))+(shift<0 ? " s antes" : " s después"))
+            .font(.callout).foregroundStyle(teal)
+          Text("Se interpoló el color de píxeles repetidos en \(updated.zones) de 4 zonas. Una pausa real puede parecer una repetición.")
+            .font(.caption).foregroundStyle(mute)
+          HStack(spacing:16) {
+            Button("Ver cruce observado") {comparing=false;s.seek(m.end)}
+            Button("Ver estimación") {comparing=false;s.seek(m.clockStart+updated.value)}
+          }.buttonStyle(.link).controlSize(.small)
+        }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
+          .fixedSize(horizontal:false,vertical:true)
+          .background(paper,in:RoundedRectangle(cornerRadius:10))
+      }
       if let f=q.fitted {
         motorRow("Asíntota libre","Estima el color final",interval(f),active:engine == .free)
       } else {
@@ -1227,7 +1247,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.12", id: "main") {
+    Window("Capilar 2.1.13", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

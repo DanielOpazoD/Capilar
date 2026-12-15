@@ -346,7 +346,9 @@ extension MotorReview {
     "variacion_verde_s","suma_control_temporal_s","margen_temporal_s","zonas_patron_reflejo_rgb",
     "cruce_verde_s","cruce_luma_s","proyeccion_inicial_s","pausa_local_s",
     "desviacion_zonas_s","desviacion_pares_s","suma_espacial_s","suma_local_s",
-    "tolerancia_local_s","cambios_antes_90","cambios_desde_90","apoyo_cruce_local"
+    "tolerancia_local_s","cambios_antes_90","cambios_desde_90","apoyo_cruce_local",
+    "t90_entre_cambios_s","entre_cambios_menos_observado_s","zonas_interpoladas",
+    "tramos_rgb_interpolados","mayor_tramo_rgb_s"
   ]
   static func fields(_ decision:MotorReview?,quality:RecoveryQuality?=nil) -> [String] {
     let limits=quality?.limitations.map(\.rawValue).joined(separator:"|") ?? ""
@@ -365,6 +367,9 @@ extension MotorReview {
               f(local?.zoneError),f(local?.pairError),f(local?.spaceCost),f(local?.timeCost),
               f(local?.tolerance),local.map{String($0.before)} ?? "",local.map{String($0.after)} ?? "",
               decision?.localStatus?.rawValue ?? ""]
+    if let q=quality,q.reportPoint,!q.glareWarning,let r=decision?.refresh {
+      check += [f(r.value),f(r.value-q.crossing.value),String(r.zones),String(r.runs),f(r.longest)]
+    } else {check += Array(repeating:"",count:5)}
     guard let d=decision else {
       return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }
