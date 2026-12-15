@@ -19,7 +19,8 @@ DECOYS = ('dos_dedos','vecino_cambia','otro_dedo','doble_flash','doble_asimetric
 
 
 def design(name):
-    seed, n = {'desarrollo':(491070211,1), 'prueba':(379016021,4)}[name]
+    seed, n = {'desarrollo':(491070211,1), 'prueba':(379016021,4),
+               'replica':(805231663,4)}[name]
     rng = random.Random(seed)
     def distribute(choices, count):
         values = list(choices)*(count//len(choices)+1)
@@ -27,7 +28,7 @@ def design(name):
         rng.shuffle(values)
         return values
     tasks = []
-    for kind, count in [('completo',150*n), ('control',180*n), ('corte',20*n)]:
+    for kind, count in [('completo', (300 if name=='replica' else 150)*n), ('control',180*n), ('corte',20*n)]:
         cases = zip(distribute(DECOYS if kind=='control' else SITES,count),
                     distribute(LOOKS,count), distribute(['fija']*6+['balance','exposicion'],count),
                     distribute(['simple','simple','potencia','mixta'],count),
