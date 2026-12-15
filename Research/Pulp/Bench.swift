@@ -45,6 +45,9 @@ import Foundation
           r["following"]=d.followUp;r["needed"]=d.needed;r["controlRange"]=d.controlRange
           r["disagreement"]=d.disagreement
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            if ProcessInfo.processInfo.environment["CAPILAR_PAUSAS"]=="1" {
+              r["pauseProbe"]=PauseProbe.inspect(z)
+            }
             if d.lightConflict {r["lightConflict"]=true}
             if let v=d.curve {
               r["curveStatus"]=v.status.rawValue;r["curveFamily"]=v.family
