@@ -182,8 +182,32 @@ enum Pulp {
   }
   // El operador se identifica por cambio respecto al fondo y pérdida de la oclusión.
   // También sirven guantes blancos, azules o negros. No se requiere detectar su uña.
+  // Exigir coincidencia bilateral a dos o más alturas en cada cuadro
+  // de contacto. Usar la referencia destapada solo para la geometría.
+  private static func localShaft(_ frames:[PixelFrame],_ q:Site,_ clear:Int,
+                                 _ ref:Range<Int>,_ left:Int) -> Bool {
+    guard ref.count>=2 else {return false}
+    func profile(_ index:Int,_ level:Double) -> LocalSupport.Axis? {
+      let values=(-20...20).compactMap { j in
+        value(frames[index],q.at(0.04*Double(j),level),1.1)?.rgb.r
+      }
+      return LocalSupport.axis(values)
+    }
+    var support=0
+    for level in [0.89,1.13,1.30] {
+      guard let open=profile(clear,level) else {continue}
+      var complete=true
+      for j in ref {
+        guard let test=profile(left+j,level) else {complete=false;continue}
+        if !LocalSupport.sameAxis(test,open) {return false}
+      }
+      if complete {support+=1}
+    }
+    return support>=2
+  }
+
   private static func departure(_ frames: [PixelFrame], _ t:[Double], _ q: Site,
-                                _ first:Int, _ paths:[[Site]], _ chroma:Bool, _ retry:Retry) throws -> (Int,Range<Int>?) {
+                                _ first:Int, _ paths:[[Site]], _ chroma:Bool, _ retry:Retry,local:Bool) throws -> (Int,Range<Int>?,Bool) {
     guard first>=3 else {throw Problem("Falta el comienzo de la retirada. Incluye unos cuadros del dedo cubierto.")}
     let left=max(0,first-Int(ceil(1.2/max(0.01,t[first]-t[first-1]))))
     let points = (-6...6).flatMap { i in (-6...5).compactMap { j -> CGPoint? in
@@ -364,7 +388,14 @@ enum Pulp {
         }
       }
     }
-    guard offsets.count>=min(4,ref.count*2),med(offsets)<0.19 else {throw Problem("La falange cambió de posición durante la oclusión.")}
+    // Una medición de desplazamiento no se revoca. La vía local solo
+    // cubre la ausencia total de bordes con el umbral de imagen completa.
+    let localAxis = offsets.isEmpty && local && retry == .none && !chroma &&
+      paths.last?.count==1 && inside>0.85 && t[first]-t[move]<=0.30 &&
+      localShaft(frames,q,first,ref,left)
+    guard localAxis || (offsets.count>=min(4,ref.count*2) && med(offsets)<0.19) else {
+      throw Problem("La falange cambió de posición durante la oclusión.")
+    }
     // Si otro dedo se destapa a la vez, nunca desempatar por amplitud de color.
     for other in paths.last ?? [] where abs(other.x-q.x)>q.d*0.65 {
       var b=other
@@ -398,7 +429,7 @@ enum Pulp {
     let baseline=runs.first.flatMap { r in
       t[r.lowerBound]<0.28 && t[r.upperBound-1]-t[r.lowerBound]>0.24 ? r : nil
     }
-    return (move,baseline)
+    return (move,baseline,localAxis)
   }
   // Partición sin solapamiento, solo dentro del disco que generó la curva principal.
   // Cada píxel pertenece a un solo cuadrante definido sobre el eje del dedo.
@@ -682,7 +713,7 @@ enum Pulp {
     }
     // La ruta de referencia solo se utiliza para reproducir los experimentos de 2.1.5.
     let measureOnce: (Double) throws -> Measurement = { window in
-      try select(clip,f,paths,turns,chroma,window)
+      try select(clip,f,paths,turns,chroma,window,local:!legacy && window==T90.tailSeconds)
     }
     let candidate: Measurement
     do { candidate = try measureOnce(T90.tailSeconds) }
@@ -735,13 +766,29 @@ enum Pulp {
         control:Array(detail.color.dropFirst(index)),amplitude:m.c.strength,
         worst:detail.worst,gap:m.spread,spatial:detail.spatial)
     var presentation=quality
+    if detail.flags.contains("eje_local") || detail.flags.contains("espectro_local") {
+      let c=m.clockDuration
+      // Una vía de apoyo no puede encadenarse con una segunda meseta
+      // ni con una señal de baja resolución. Nunca concede un punto.
+      guard !rescued, quality.state == .stable, let fitted=quality.fitted,
+            abs(fitted.value-c)<=max(0.15,0.05*c),
+            abs(quality.restDifference ?? .infinity)<=0.06,
+            !detail.spatial.sparse,detail.spatial.state == .regular,
+            detail.worst<=0.06,m.spread<=max(0.08,0.05*c),t[0]<=0.30,
+            let review=result.motorReview, !review.limitsPoint,
+            review.follow.opticalRange<=0.05,let anchor=review.anchor,
+            abs(anchor.value-c)<=max(0.15,0.05*c) else {
+        throw Problem("El contraste local no basta para confirmar la señal en el mismo pulpejo.")
+      }
+      presentation.reportPoint=false
+    }
     if result.motorReview?.limitsPoint != false {presentation.reportPoint=false}
     result.quality=presentation
     return result
   }
 
   private static func select(_ clip: Clip, _ f: [PixelFrame], _ paths: [[Site]],
-                             _ turns: Int, _ chroma: Bool, _ window: Double) throws -> Measurement {
+                             _ turns: Int, _ chroma: Bool, _ window: Double,local:Bool) throws -> Measurement {
     let t=clip.time
     guard let last=paths.last,!last.isEmpty else {throw Problem("Falta una punta visible al final. Usa fondo oscuro y separa los dedos.")}
     var found=[Measurement](), reason:Error?
@@ -749,7 +796,7 @@ enum Pulp {
     // motivo de rechazo de un dedo que sí se destapó.
     var exposed:Error?,selected:Site?,blocked:Site?,failures=0
     for end in last {
-      do {found.append(try measure(clip,f,paths,end,turns,chroma,window:window));selected=end}
+      do {found.append(try measure(clip,f,paths,end,turns,chroma,window:window,local:local));selected=end}
       catch is CancellationError {throw CancellationError()}
       catch let problem as Problem where problem.message==idle {exposed=problem}
       catch {
@@ -809,7 +856,7 @@ enum Pulp {
           throw Problem("Sin reposo previo, el pico y la curva no permiten descartar un destello. Incluye el dedo antes de cubrirlo.")
         }
       }
-      if detail.ambiguousLight {
+      if detail.ambiguousLight && !(failures==0 && detail.flags.contains("espectro_local")) {
         throw Problem("Posible destello local. El cambio de color también es compatible con un reflejo. Usa luz difusa y evita brillos en el pulpejo.")
       }
       if detail.competingTip {
@@ -892,7 +939,7 @@ enum Pulp {
     }
     return false
   }
-  private static func measure(_ clip:Clip,_ f:[PixelFrame],_ paths:[[Site]],_ anchor:Site,_ turns:Int,_ chroma:Bool,_ retry:Retry = .none,window:Double) throws -> Measurement {
+  private static func measure(_ clip:Clip,_ f:[PixelFrame],_ paths:[[Site]],_ anchor:Site,_ turns:Int,_ chroma:Bool,_ retry:Retry = .none,window:Double,local:Bool=false) throws -> Measurement {
     let t=clip.time
     var back=[anchor]
     for i in (0..<(t.count-1)).reversed() {
@@ -906,7 +953,7 @@ enum Pulp {
     guard time.last!-time[0]>0.90, zip(time.dropFirst(),time).allSatisfy({$0-$1<0.098}) else {
       throw Problem("Faltan cuadros estables del pulpejo después de la retirada.")
     }
-    let (move,before)=try departure(f,t,q,first,paths,chroma,retry)
+    let (move,before,localAxis)=try departure(f,t,q,first,paths,chroma,retry,local:local)
     let rest=before != nil
     if retry != .none {
       guard try visibility(f,sites,first,move,retry) else {throw Problem("Pulpejo sin confirmación anatómica.")}
@@ -1010,6 +1057,10 @@ enum Pulp {
         extraCheck=true
       }
     }
+    let ambiguous=ambiguousLight(central,time,main,redSlope,ratio,chroma && !rest,!rest)
+    let spectrum = ambiguous && local && !localAxis && !chroma && rest &&
+      !partition && !extraCheck && main.amp>=10 && support(curves)==5 &&
+      LocalSupport.spectrum(split,time,peak:p,end:end)
     let lateral=earlyConflict(split,f,sites,first,time,main)
     let maskConflict=chroma && unbalancedMask(split,f,sites,first,time,main)
     let glare = !rest && time[0]-t[move]>0.20 && ratio>=0.75 && redSlope>0.22
@@ -1069,6 +1120,8 @@ enum Pulp {
                     strength:main.amp,score:1.0-result.worst,smoothed:smoothed)
     let path=Trajectory(boxes:boxes,quality:Array(repeating:1,count:sites.count),reference:"pulpejo_meseta_final",pixels:q.d)
     var alerts=[String]()
+    if spectrum {alerts.append("espectro_local")}
+    if localAxis {alerts.append("eje_local")}
     if retry == .cover {alerts.append("apertura_segmentada")}
     if retry == .halves {alerts.append("mitades_segmentadas")}
     if chroma {alerts.append("silueta_cromatica")}
@@ -1112,7 +1165,7 @@ enum Pulp {
       }
       return discs
     }
-    let detail=PulpTrace(spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguousLight(central,time,main,redSlope,ratio,chroma && !rest,!rest),unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
+    let detail=PulpTrace(spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
     return Measurement(pulp:detail,c:c,t:t,area:Trace(rect:boxes[peak],rgb:rgb),spread:result.gap,zones:4,contact:true,local:true,
         shot:first..<t.count,path:path,movementIndex:move,lightCheck:"pulpejo")
   }

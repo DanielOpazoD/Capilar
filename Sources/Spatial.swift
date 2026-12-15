@@ -79,3 +79,61 @@ struct SpatialReview {
     return result(state)
   }
 }
+
+// Pruebas de apoyo para una segunda lectura. Ninguna de ellas busca otro
+// pulpejo, desplaza el reloj o estima un T90. Se aplican al sitio ya elegido.
+enum LocalSupport {
+  // Perfil transversal de la falange, con paso de 0,04 diámetros. Si la zona
+  // que ocluye el dedo es muy clara, el umbral de la imagen entera puede quedar
+  // por encima de la piel. Exigir fondo más oscuro en ambos extremos, dos
+  // bordes y una única banda continua. No extrapolar un borde fuera del vídeo.
+  struct Axis {
+    let left, right, contrast, center: Double
+    var width: Double { left+right }
+    var shift: Double { (right-left)*0.5 }
+  }
+  static func axis(_ line: [Double]) -> Axis? {
+    guard line.count == 41, line.allSatisfy(\.isFinite) else { return nil }
+    let core=med(Array(line[16...24]))
+    let bg=max(med(Array(line.prefix(4))),med(Array(line.suffix(4))))
+    let contrast=core-bg
+    guard contrast>=25 else {return nil}
+    let threshold=bg+0.50*contrast
+    let inside=line.indices.filter {line[$0]>=threshold}
+    guard let a=inside.first,let b=inside.last,inside.count==b-a+1 else {return nil}
+    let v=Axis(left:Double(20-a)*0.04,right:Double(b-20)*0.04,contrast:contrast,center:core)
+    guard (0.76...1.24).contains(v.width),abs(v.shift)<=0.10 else {return nil}
+    return v
+  }
+
+  static func sameAxis(_ axis:Axis,_ open:Axis) -> Bool {
+    let contrast=min(axis.contrast,open.contrast)
+    return abs(axis.shift-open.shift)<=0.06 && abs(axis.width-open.width)<=0.10 &&
+      abs(axis.center-open.center)<=0.15*contrast &&
+      abs(axis.contrast-open.contrast)<=0.20*contrast
+  }
+
+  // Comparar por cuadrante la parte inicial con dos tramos distintos.
+  // Una mediana global podría compensar sectores de signo contrario.
+  static func spectrum(_ zones:[[RGB]],_ t:[Double],peak:Int,end:Int) -> Bool {
+    guard zones.count==4,t.indices.contains(peak),t.indices.contains(end),end>peak,
+          t[end]-t[peak]>=0.5,t.last!-t[end]>=1,
+          zones.allSatisfy({$0.count==t.count}) else {return false}
+    let span=t[end]-t[peak]
+    let early=(peak...end).filter{t[$0]-t[peak]<=span*0.22}
+    let late=(peak...end).filter{t[$0]-t[peak]>=span*0.60}
+    let tail=(end..<t.count).filter{t[$0]>=t.last!-0.76}
+    guard min(early.count,late.count,tail.count)>=4 else {return false}
+    for z in zones {
+      func center(_ indices:[Int]) -> RGB {
+        RGB(r:med(indices.map{z[$0].r}),g:med(indices.map{z[$0].g}),b:med(indices.map{z[$0].b}))
+      }
+      let start=center(early)
+      for finish in [center(late),center(tail)] {
+        let g=start.g-finish.g,r=start.r-finish.r,b=start.b-finish.b
+        guard g>=8,abs(r)<=0.45*g,b>0.08*g,b<0.79*g else {return false}
+      }
+    }
+    return true
+  }
+}
