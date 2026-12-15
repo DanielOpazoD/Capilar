@@ -2,19 +2,34 @@ import Foundation
 @main struct Bench {
  static func main() throws {
   let engine=try Decision.engine()
+  let legacy = ProcessInfo.processInfo.environment["CAPILAR_REFERENCE_215"] == "1"
   for arg in CommandLine.arguments.dropFirst() {
     try autoreleasepool {
       let u=URL(fileURLWithPath:arg)
       var r:[String:Any]=["id":u.deletingPathExtension().lastPathComponent]
       do {
         let clip=try Reader.read(u, preparingPulp: true)
-        let z=try Decision.run(clip,url:u,engine:engine,level:.pulp)
+        let z = legacy ? try Pulp.run(clip,url:u,legacy:true) : try Decision.run(clip,url:u,engine:engine,level:.pulp)
         let span=z.shot!,detail=z.pulp!,path=z.path!
         r["seconds"]=z.clockDuration;r["onset"]=z.clockStart;r["peak"]=z.release;r["first"]=z.t[span.lowerBound];r["end"]=z.end
         r["x"]=z.area.rect.midX;r["y"]=z.area.rect.midY;r["zones"]=z.zones;r["flags"]=detail.flags;r["fold"]=detail.crease
         r["coords"]=span.map{ i in
           let b=path.boxes[i-span.lowerBound]
           return [z.t[i],b.midX,b.midY,b.width,b.height]
+        }
+        if let q=z.quality {
+          r["state"]=q.state.rawValue;r["point"]=q.reportPoint;r["plateau"]=q.stableFrom
+          r["lo"]=q.crossing.lower;r["hi"]=q.crossing.upper
+          r["rawLo"]=q.crossing.rawLower;r["rawHi"]=q.crossing.rawUpper
+          r["shift"]=q.sensitivity;r["drift"]=q.slope;r["offset"]=q.offset;r["cuts"]=q.cuts
+          r["rescued"]=q.rescued;r["reps"]=q.replicates;r["fitReps"]=q.fitReplicates
+          r["rest"]=q.restDifference;r["power"]=q.power
+          if let f=q.fitted {
+            r["fit"]=f.value;r["fitLo"]=f.lower;r["fitHi"]=f.upper
+            r["fitRawLo"]=f.rawLower;r["fitRawHi"]=f.rawUpper
+          }
+          r["worst"]=detail.worst;r["gap"]=z.spread
+          r["crossings"]=q.observed.map{[$0.value,$0.rawLower,$0.rawUpper,$0.lower,$0.upper]}
         }
         if let s=ProcessInfo.processInfo.environment["EXPORT"] {
           try z.export14().write(toFile:s,atomically:true,encoding:.utf8)

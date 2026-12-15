@@ -73,10 +73,12 @@ struct PulpTrace {
   let clipped: [Double]
   let crease: Double
   let hasRest: Bool
+  let restDifference: Double?
   let flags: String
   let earlyConflict:Bool, possibleFlash:Bool, flashSpectrum:Bool, chromatic:Bool, ambiguousLight:Bool, unbalancedMask:Bool, competingTip:Bool, maskSpectrum:Bool
 }
 struct Measurement {
+  var quality: RecoveryQuality? = nil
   var pulp: PulpTrace? = nil
   var nail: NailRoute? = nil
   var recoveredNail = false

@@ -4,3 +4,5 @@ cd "$(dirname "$0")"
 mkdir -p build
 swiftc -O Sources/Signal.swift Tests/SignalTest.swift -o build/SignalTest
 build/SignalTest
+swiftc -O Sources/Signal.swift Sources/Stability.swift Tests/StabilityTest.swift -o build/StabilityTest
+build/StabilityTest

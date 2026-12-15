@@ -183,7 +183,7 @@ enum Pulp {
   // El operador se identifica por cambio respecto al fondo y pérdida de la oclusión.
   // También sirven guantes blancos, azules o negros. No se requiere detectar su uña.
   private static func departure(_ frames: [PixelFrame], _ t:[Double], _ q: Site,
-                                _ first:Int, _ paths:[[Site]], _ chroma:Bool, _ retry:Retry) throws -> (Int,Bool) {
+                                _ first:Int, _ paths:[[Site]], _ chroma:Bool, _ retry:Retry) throws -> (Int,Range<Int>?) {
     guard first>=3 else {throw Problem("Falta el comienzo de la retirada. Incluye unos cuadros del dedo cubierto.")}
     let left=max(0,first-Int(ceil(1.2/max(0.01,t[first]-t[first-1]))))
     let points = (-6...6).flatMap { i in (-6...5).compactMap { j -> CGPoint? in
@@ -395,7 +395,10 @@ enum Pulp {
     if let r=runs.first, t[r.lowerBound]>0.32 && t[r.upperBound-1]-t[r.lowerBound]>0.25 {
       throw Problem("Hay una segunda maniobra o se perdió el sitio. Recorta una sola retirada.")
     }
-    return (move,runs.first.map{t[$0.lowerBound]<0.28 && t[$0.upperBound-1]-t[$0.lowerBound]>0.24} ?? false)
+    let baseline=runs.first.flatMap { r in
+      t[r.lowerBound]<0.28 && t[r.upperBound-1]-t[r.lowerBound]>0.24 ? r : nil
+    }
+    return (move,baseline)
   }
   // Partición sin solapamiento, solo dentro del disco que generó la curva principal.
   // Cada píxel pertenece a un solo cuadrante definido sobre el eje del dedo.
@@ -651,7 +654,7 @@ enum Pulp {
     return true
   }
   private static let idle="El pulpejo permanece visible. No se identificó una retirada sobre él."
-  static func run(_ clip:Clip,url:URL) throws -> Measurement {
+  static func run(_ clip:Clip,url:URL,legacy:Bool=false) throws -> Measurement {
     let t=clip.time
     guard clip.step<=0.069, t.last!<=40 else {throw Problem("Usa un video de hasta 40 s y al menos 15 cuadros por segundo.")}
     let frames: [PixelFrame]
@@ -677,13 +680,64 @@ enum Pulp {
       try Task.checkCancellation()
       paths.append(outlines(a,chroma ? -1 : threshold(a)))
     }
+    // La ruta de referencia solo se utiliza para reproducir los experimentos de 2.1.5.
+    let measureOnce: (Double) throws -> Measurement = { window in
+      try select(clip,f,paths,turns,chroma,window)
+    }
+    let candidate: Measurement
+    do { candidate = try measureOnce(T90.tailSeconds) }
+    catch let original as Problem where original.retrySignal && !legacy {
+      // Una sola alternativa fijada previamente. Todos los vetos siguen activos.
+      do {
+        try Task.checkCancellation()
+        let alternate = try measureOnce(Stability.longWindow)
+        return try reviewed(alternate,rescued:true)
+      } catch is CancellationError { throw CancellationError() }
+        catch { throw original }
+    }
+    return legacy ? candidate : try reviewed(candidate,rescued:false)
+  }
+
+  private static func reviewed(_ m: Measurement, rescued: Bool) throws -> Measurement {
+    guard let detail=m.pulp,let region=m.shot,let move=m.movementIndex,move>0 else {
+      throw Problem("No se pudo acotar el inicio de la retirada.")
+    }
+    let index = m.c.start-region.lowerBound
+    let t = m.t[m.c.start...].map { $0-m.clockStart }
+    let zones = detail.quadrants.map { Array($0.dropFirst(index)) }
+    guard let quality = Stability.evaluate(t,zones,startFrame:m.t[move]-m.t[move-1],
+          restDifference:detail.restDifference,rescued:rescued),
+          abs(quality.crossing.value-m.clockDuration)<1e-6 else {
+      throw Problem("No se pudo evaluar la estabilidad del color.")
+    }
+    if rescued {
+      // Una alternativa nunca entrega una cifra puntual. Si aún hay
+      // pendiente, exigir además reposo previo y asíntota concordantes.
+      let corroborated = abs(quality.restDifference ?? .infinity)<=0.15 &&
+        abs(quality.offset ?? .infinity)<=0.03 && quality.cuts>=2 &&
+        quality.slope != nil && m.spread<0.12
+      guard quality.state == .stable || corroborated,
+            let fitted=quality.fitted,abs(fitted.value-m.clockDuration)<=0.15,
+            detail.worst<0.085,m.release-m.clockStart<=0.30,
+            quality.sensitivity<=0.17 else {
+        throw Problem("La segunda referencia no confirma la estabilidad.")
+      }
+    }
+    var result=m
+    result.quality=quality
+    return result
+  }
+
+  private static func select(_ clip: Clip, _ f: [PixelFrame], _ paths: [[Site]],
+                             _ turns: Int, _ chroma: Bool, _ window: Double) throws -> Measurement {
+    let t=clip.time
     guard let last=paths.last,!last.isEmpty else {throw Problem("Falta una punta visible al final. Usa fondo oscuro y separa los dedos.")}
     var found=[Measurement](), reason:Error?
     // Un dedo vecino que permaneció expuesto nunca debe ocultar el
     // motivo de rechazo de un dedo que sí se destapó.
     var exposed:Error?,selected:Site?,blocked:Site?,failures=0
     for end in last {
-      do {found.append(try measure(clip,f,paths,end,turns,chroma));selected=end}
+      do {found.append(try measure(clip,f,paths,end,turns,chroma,window:window));selected=end}
       catch is CancellationError {throw CancellationError()}
       catch let problem as Problem where problem.message==idle {exposed=problem}
       catch {
@@ -692,7 +746,7 @@ enum Pulp {
       }
     }
     if found.isEmpty,failures==1,let blocked {
-      do {found.append(try measure(clip,f,paths,blocked,turns,chroma,.cover))}
+      do {found.append(try measure(clip,f,paths,blocked,turns,chroma,.cover,window:window))}
       catch is CancellationError {throw CancellationError()}
       catch {debug("cover rejected",error.localizedDescription)}
     }
@@ -701,9 +755,9 @@ enum Pulp {
       let p=initial.c.start-range.lowerBound,end=initial.c.end-range.lowerBound
       var result=initial
       if separateHalves(info.quadrants,Array(t[range]),p,end) {
-        let veto=Problem("Una mitad del pulpejo recupera el color antes que la otra. Revisa el sitio y los reflejos.")
+        let veto=Problem("Una mitad del pulpejo recupera el color antes que la otra. Revisa el sitio y los reflejos.",retrySignal:failures==0)
         guard let selected,failures==0 else {throw veto}
-        do {result=try measure(clip,f,paths,selected,turns,chroma,.halves)}
+        do {result=try measure(clip,f,paths,selected,turns,chroma,.halves,window:window)}
         catch is CancellationError {throw CancellationError()}
         catch {debug("halves rejected",error.localizedDescription);throw veto}
       }
@@ -763,8 +817,10 @@ enum Pulp {
           throw Problem("Posible destello local sobre fondo claro. El azul acompaña demasiado al verde. Usa luz difusa y sin reflejos.")
         }
       }
+      if failures>0 && window != T90.tailSeconds { throw Problem("Varios candidatos a la retirada.") }
       return result
     }
+    if failures != 1, let problem = reason as? Problem { throw Problem(problem.message) }
     throw reason ?? exposed ?? Problem("No se confirmó el pulpejo.")
   }
   // Dos referencias distintas. La pendiente con respecto a la meseta
@@ -824,7 +880,7 @@ enum Pulp {
     }
     return false
   }
-  private static func measure(_ clip:Clip,_ f:[PixelFrame],_ paths:[[Site]],_ anchor:Site,_ turns:Int,_ chroma:Bool,_ retry:Retry = .none) throws -> Measurement {
+  private static func measure(_ clip:Clip,_ f:[PixelFrame],_ paths:[[Site]],_ anchor:Site,_ turns:Int,_ chroma:Bool,_ retry:Retry = .none,window:Double) throws -> Measurement {
     let t=clip.time
     var back=[anchor]
     for i in (0..<(t.count-1)).reversed() {
@@ -838,7 +894,8 @@ enum Pulp {
     guard time.last!-time[0]>0.90, zip(time.dropFirst(),time).allSatisfy({$0-$1<0.098}) else {
       throw Problem("Faltan cuadros estables del pulpejo después de la retirada.")
     }
-    let (move,rest)=try departure(f,t,q,first,paths,chroma,retry)
+    let (move,before)=try departure(f,t,q,first,paths,chroma,retry)
+    let rest=before != nil
     if retry != .none {
       guard try visibility(f,sites,first,move,retry) else {throw Problem("Pulpejo sin confirmación anatómica.")}
     }
@@ -861,8 +918,8 @@ enum Pulp {
         tracks[j].append(m.color)
       }
     }
-    guard let main=T90.curve(central.map{$0.color},time) else {throw Problem("Sin recuperación local sostenida o sin color final estable.")}
-    let curves=tracks.compactMap{T90.curve($0,time,sub:true)}
+    guard let main=T90.curve(central.map{$0.color},time,window:window) else {throw Problem("Sin recuperación local sostenida o sin color final estable.",retrySignal:true)}
+    let curves=tracks.compactMap{T90.curve($0,time,sub:true,window:window)}
     let p=main.peak,end=main.end,span=time[main.end]-time[main.peak]
     let allowed=max(0.22,0.25*span)
     func support(_ a:[T90.Curve]) -> Int {
@@ -872,7 +929,7 @@ enum Pulp {
       a.isEmpty ? .infinity:med(a.map{abs(time[$0.end]-time[end])})
     }
     let partition=support(curves)<4 || discrepancy(curves)>=max(0.12,0.16*span)
-    let tail=central.indices.filter{time[$0]>=time.last!-T90.tailSeconds}
+    let tail=central.indices.filter{time[$0]>=time.last!-window}
     let bg=med(tail.map{reference[$0].color})
     let delta=reference[p].color-bg
     guard abs(delta)<max(2.0,0.39*main.amp),main.amp-delta>3.6 else {
@@ -898,7 +955,7 @@ enum Pulp {
     // Veto conjunto al reflejo. Si rojo y azul acompañan demasiado al
     // verde, las tres pendientes por separado pueden parecer aceptables.
     guard redSlope+ratio<1.20 else {
-      throw Problem("Los tres canales de color cambian juntos. Evita reflejos en la piel y el guante.")
+      throw Problem("Los tres canales de color cambian juntos. Evita reflejos en la piel y el guante.",retrySignal:rest)
     }
     let lowRed = abs(redSlope)<0.22 && abs(r)<g*0.30
     let aligned = cross>0 && cross*cross>0.90*power*bluePower
@@ -911,7 +968,7 @@ enum Pulp {
       time[0]-t[move]<=0.32 && b<g && aligned
     guard g>5, abs(r)<max(6,g*0.64), b>0.085*g, b<1.04*g,ratio>0.08,
           ratio<0.88 || (ratio<0.96 && confirm) || checkLocal else {
-      throw Problem("El cambio se parece a una sombra o un destello. Usa iluminación difusa.")
+      throw Problem("El cambio se parece a una sombra o un destello. Usa iluminación difusa.",retrySignal:rest)
     }
     // Nunca usar la uña del operador como ancla. Comprobar la zona ya destapada.
     for i in [sites.count-1,sites.count/2] {
@@ -927,12 +984,12 @@ enum Pulp {
     // cruces independientes que se aplicaba en la versión 2.1.1.
     var extraCheck = ratio>=0.88 && !confirm
     if partition && ratio>=0.75 {
-      let caution=Problem("El cambio de color puede deberse a un reflejo. Prueba con luz difusa.")
+      let caution=Problem("El cambio de color puede deberse a un reflejo. Prueba con luz difusa.",retrySignal:true)
       let witnesses = support(curves)>=2 &&
         curves.allSatisfy({abs(time[$0.end]-time[end])<=2*allowed}) &&
         (p...end).first(where:{main.values[$0]<=main.baseline+0.2*main.amp}).map{time[end]-time[$0]<=0.50} == true
       let independent=split.compactMap { z in
-        T90.curve(z.map{100*log(max(1,$0.g)/max(1,$0.r))},time,sub:true)
+        T90.curve(z.map{100*log(max(1,$0.g)/max(1,$0.r))},time,sub:true,window:window)
       }
       let verified = witnesses && support(independent)==4 && discrepancy(independent)<max(0.12,0.16*span) &&
         independent.allSatisfy({abs(time[$0.peak]-time[p])<=0.14 && $0.amp>=0.5*main.amp})
@@ -962,20 +1019,20 @@ enum Pulp {
       guard !lateral,!glare,!shadow,ratio<0.75,support(curves)>=4,
         !unbalancedMask(split,f,sites,first,time,main),
         pairedRecovery(f,sites,first,time,optical),
-        let second=try? T90.joint(split,time,optical,chromatic:true),
+        let second=try? T90.joint(split,time,optical,chromatic:true,window:window),
         !separateHalves(second.regions,time,peak,second.end),
         second.worst<0.10,abs(time[second.end]-time[end])<=0.18,
         time[peak]-time[0]<=0.11 else {throw Problem("Discordancia persistente entre mitades.")}
       result=second;chromatic=true
     } else {
-    do {result=try T90.joint(split,time,optical)}
+    do {result=try T90.joint(split,time,optical,window:window)}
     catch let original as Problem {
       // Solo ante una discordancia RGB. El cociente atenúa variaciones
       // de brillo, el verde conserva parte de la señal local. Se exige
       // acuerdo de los discos de control y del cruce central por separado.
       guard !lateral,!glare,!shadow,ratio<0.75,support(curves)>=4,
         time[peak]-time[0]<=0.10,
-        let second=try? T90.joint(split,time,optical,chromatic:true),
+        let second=try? T90.joint(split,time,optical,chromatic:true,window:window),
         abs(time[second.end]-time[end])<=0.20,
         let eighty=(peak...second.end).first(where:{second.signal[$0]<=0.20}),
         time[second.end]-time[eighty]<=0.44 else {throw original}
@@ -1015,7 +1072,22 @@ enum Pulp {
     if central[p].high>0.1 {alerts.append("rojo_al_limite")}
     if time[0]-t[move]>0.20 {alerts.append("ocultacion_prolongada")}
     let competing=chroma && competingTip(f,t,first,move,anchor,paths.last ?? [])
-    let detail=PulpTrace(legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguousLight(central,time,main,redSlope,ratio,chroma && !rest,!rest),unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
+    // Reposo solo como control posterior. Se omiten los últimos 0,15 s
+    // antes de cubrir para evitar la entrada del operador y los duplicados.
+    var restDifference:Double?
+    if let before {
+      var values=[Double]()
+      for j in before where t[j] <= t[before.upperBound-1]-0.15 {
+        let matches=paths[j].filter{q.similar($0,0.40)}
+        guard matches.count==1,let site=matches.first,
+              let sample=value(f[j],site.at(0,0),site.d*0.215) else {continue}
+        values.append(sample.color)
+      }
+      if values.count>=4 {
+        restDifference=(med(values)-med(tail.map{central[$0].color}))/main.amp
+      }
+    }
+    let detail=PulpTrace(legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguousLight(central,time,main,redSlope,ratio,chroma && !rest,!rest),unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
     return Measurement(pulp:detail,c:c,t:t,area:Trace(rect:boxes[peak],rgb:rgb),spread:result.gap,zones:4,contact:true,local:true,
         shot:first..<t.count,path:path,movementIndex:move,lightCheck:"pulpejo")
   }
@@ -1028,6 +1100,8 @@ extension Measurement {
     var rows=["version,metodo,t_s,evento,retirada_s,despeje_s,pico_s,fin_s,desde_retirada_s,t90_visible_s,rojo,verde,azul,log_GR_x100,recuperacion_pct,roi_x,roi_y,roi_ancho,roi_alto,control_x,control_y,control_ancho,control_alto,control_log_GR_x100,fraccion_rojo_252,zonas,dispersion_s,referencia,avisos,q1_pct,q2_pct,q3_pct,q4_pct,desacuerdo_max_rms,metodo_color,ganancia_referencia"]
     func v(_ x:Double)->String{String(format:"%.6f",x)}
     func rect(_ a:CGRect)->[String]{[a.minX,a.minY,a.width,a.height].map(v)}
+    let extra=RecoveryQuality.fields(quality,clock:clockStart)
+    rows[0]+=","+RecoveryQuality.csvNames.joined(separator:",")
     let landmarks=[clockStart,t[span.lowerBound],release,end,clockDuration,seconds].map(v)
     for i in t.indices {
       var e=[String]()
@@ -1035,7 +1109,8 @@ extension Measurement {
       if i==span.lowerBound {e.append("despeje")}
       if i==c.start {e.append("pico")}
       if i==c.end {e.append("T90")}
-      var row=["2.1.5","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
+      if let start=quality?.stableFrom, abs(t[i]-clockStart-start)<1e-7 {e.append("meseta")}
+      var row=["2.1.6","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
       if span.contains(i) {
         let k=i-span.lowerBound, rgb=area.rgb[i]
         row += [v(rgb.r),v(rgb.g),v(rgb.b),v(detail.legacy[k]),i>=c.start ? v(percent(i)):""]
@@ -1050,7 +1125,7 @@ extension Measurement {
       if span.contains(i) {
         row.append(v(detail.gains?[i-span.lowerBound] ?? 1))
       } else {row.append("")}
-      rows.append(row.joined(separator:","))
+      rows.append((row+extra).joined(separator:","))
     }
     return rows.joined(separator:"\n")+"\n"
   }

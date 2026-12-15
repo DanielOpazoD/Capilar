@@ -4,4 +4,4 @@ cd "$(dirname "$0")/../.."
 d=build/T90/Series.app/Contents
 mkdir -p "$d"/{MacOS,Resources}
 cp Resources/*.{json,mlmodel} "$d/Resources/"
-swiftc -O -j 5 -suppress-warnings Sources/{Reader,Signal,Measure,Contact,Reflow,Tracker,Control,Review,Anatomy,Decision,PadNet,Pulp}.swift Research/T90/Series.swift -o "$d/MacOS/Series"
+swiftc -O -j 5 -suppress-warnings Sources/{Reader,Signal,Stability,Measure,Contact,Reflow,Tracker,Control,Review,Anatomy,Decision,PadNet,Pulp}.swift Research/T90/Series.swift -o "$d/MacOS/Series"

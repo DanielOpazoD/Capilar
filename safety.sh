@@ -2,5 +2,5 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p build
-swiftc -O -suppress-warnings Sources/{Reader,Signal,Measure,Contact,Reflow,Tracker,Control,Review,Anatomy,Decision,PadNet,Pulp}.swift Tests/Safety.swift -o build/safety
+swiftc -O -suppress-warnings Sources/{Reader,Signal,Stability,Measure,Contact,Reflow,Tracker,Control,Review,Anatomy,Decision,PadNet,Pulp}.swift Tests/Safety.swift -o build/safety
 build/safety

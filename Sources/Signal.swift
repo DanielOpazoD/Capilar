@@ -3,7 +3,11 @@ import Foundation
 // Primitivas compartidas por el motor y las pruebas de señal sin vídeo.
 struct Problem: LocalizedError {
   let message: String
-  init(_ message: String) { self.message = message }
+  let retrySignal: Bool
+  init(_ message: String, retrySignal: Bool = false) {
+    self.message = message
+    self.retrySignal = retrySignal
+  }
   var errorDescription: String? { message }
 }
 struct RGB {
@@ -90,14 +94,14 @@ enum T90 {
   struct Agreement {
     let signal:[Double],regions:[[Double]],end:Int,gap:Double,worst:Double
   }
-  static func joint(_ traces:[[RGB]],_ t:[Double],_ main:Curve,chromatic:Bool=false) throws -> Agreement {
-    guard traces.count == 4, validTime(t), t.indices.contains(main.peak),
+  static func joint(_ traces:[[RGB]],_ t:[Double],_ main:Curve,chromatic:Bool=false, window:Double=tailSeconds) throws -> Agreement {
+    guard window.isFinite, window>0, traces.count == 4, validTime(t), t.indices.contains(main.peak),
           t.indices.contains(main.end), main.end > main.peak else {
       throw Problem("Series de tiempo incompatibles.")
     }
     let p=main.peak,n=t.count
-    let tail=t.indices.filter{t[$0]>=t.last!-tailSeconds}
-    let fail=Problem("Los cuadrantes del pulpejo no muestran una recuperación concordante.")
+    let tail=t.indices.filter{t[$0]>=t.last!-window}
+    let fail=Problem("Los cuadrantes del pulpejo no muestran una recuperación concordante.", retrySignal:true)
     var zones=[[Double]](),ends=[Int]()
     // Proyectar el cambio de cada cuadrante sobre su propio vector RGB.
     // El origen es la mediana final. La escala local evita dar más peso
@@ -147,14 +151,14 @@ enum T90 {
     guard let end=(p+1..<n).first(where:{signal[$0]<=0.10}),
       t[end]-t[p]>=0.22,t[n-1]-t[end]>=afterCrossing,
       (end..<n).prefix(while:{t[$0]-t[end]<confirmation}).allSatisfy({median[$0]<=0.17}),
-      median[end...].allSatisfy({abs($0)<0.22}) else {throw Problem("La recuperación conjunta no se mantiene estable.")}
+      median[end...].allSatisfy({abs($0)<0.22}) else {throw Problem("La recuperación conjunta no se mantiene estable.", retrySignal:true)}
     let gap=med(ends.map{abs(t[$0]-t[end])})
     guard gap<max(0.17,0.20*(t[end]-t[p])) else {throw fail}
     return Agreement(signal:signal,regions:zones,end:end,gap:gap,worst:worst)
   }
-  static func curve(_ x:[Double],_ t:[Double],sub:Bool=false) -> Curve? {
+  static func curve(_ x:[Double],_ t:[Double],sub:Bool=false, window:Double=tailSeconds) -> Curve? {
     let n=x.count
-    guard n>=13, t.count == n, validTime(t), x.allSatisfy({ $0.isFinite }), t[n-1]-t[0]>0.90 else {return nil}
+    guard window.isFinite, window>0, n>=13, t.count == n, validTime(t), x.allSatisfy({ $0.isFinite }), t[n-1]-t[0]>0.90 else {return nil}
     let y=x.indices.map{i -> Double in
       if sub && i>=2 && i<n-2 {
         let v=Array(x[i-2...i+2]).sorted()
@@ -162,7 +166,7 @@ enum T90 {
       }
       return med(Array(x[max(0,i-1)...min(n-1,i+1)]))
     }
-    let tail=y.indices.filter{t[$0]>=t[n-1]-tailSeconds}
+    let tail=y.indices.filter{t[$0]>=t[n-1]-window}
     let base=med(tail.map{y[$0]})
     let early=y.indices.filter{t[$0]-t[0]<=0.165}
     let p=early.max{y[$0]<y[$1]}!
