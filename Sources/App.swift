@@ -441,7 +441,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.15").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.16").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -806,7 +806,7 @@ struct Content: View {
     return VStack(alignment:.leading,spacing:11) {
       VStack(alignment:.leading,spacing:4) {
         Text("T90 desde la retirada").font(.system(size:19,weight:.bold,design:.rounded))
-        Text("Solo para investigación. El cruce puede ser impreciso incluso con una meseta estable.").font(.callout).foregroundStyle(mute)
+        Text("El reloj comienza al retirar el dedo. El cruce es el momento en que el color recorre el 90 % del camino desde la máxima palidez visible hasta el color final estimado.").font(.callout).foregroundStyle(mute)
       }
       if let d=review,d.lightConflict,let local=d.endpoint,let result=s.result {
         VStack(alignment:.leading,spacing:6) {
@@ -854,9 +854,29 @@ struct Content: View {
           .font(.callout).foregroundStyle(q.glareWarning ? Color(red:0.60,green:0.27,blue:0.03) : mute)
           .fixedSize(horizontal:false,vertical:true)
       }
+      if let m=s.result,let support=m.pointSupport {
+        VStack(alignment:.leading,spacing:6) {
+          Label(q.reportPoint ? "Cifra con revisión adicional" : "Comprobación experimental",
+                systemImage:"waveform.path.ecg").font(.headline)
+          Text(support.reason=="color_repetido" ?
+            "Algunos cuadros repiten el color. El modelo comparó la pausa con los cambios del verde y de las cuatro zonas." :
+            "La curva ajustada y el cruce difieren. El modelo revisó el color de las cuatro zonas, la retirada y la estabilidad.")
+          if !q.reportPoint {
+            DisclosureGroup("Ver cruce de investigación") {
+              Text(fmt(q.crossing.value)+" s · Se mantiene el intervalo como resultado principal.")
+                .frame(maxWidth:.infinity,alignment:.leading)
+            }.tint(teal)
+          }
+          Text("Entrenado con simulaciones. La precisión individual sigue sin comprobarse.").bold()
+        }.fixedSize(horizontal:false,vertical:true).padding(11).background(paper,in:RoundedRectangle(cornerRadius:10))
+      }
       if !q.reportPoint && !q.limitations.isEmpty {
         VStack(alignment:.leading,spacing:3) {
           Text("Por qué se muestra un intervalo").font(.headline)
+          if let d=review,q.limitations.contains(.duration) {
+            Text("Hay "+fmt(d.followUp)+" s desde la retirada. El análisis necesitaba al menos "+fmt(d.needed)+" s para comprobar el final.")
+            Text("En la próxima toma graba 1–2 s antes de presionar y 10 s tras soltar. Si el color aún cambia a los 5 s, continúa hasta los 15 s.")
+          }
           ForEach(q.limitations,id:\.rawValue) { limit in
             Text("• "+limit.label).font(.callout).fixedSize(horizontal:false,vertical:true)
           }
@@ -999,12 +1019,18 @@ struct Content: View {
              q.reportPoint ? "Meseta observada" : "Precisión limitada")
           .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
           .lineLimit(1).minimumScaleFactor(0.8)
-        if q.glareWarning {
+        if q.glareWarning && m.colorEstimate?.light == true {
+          Text("Ambos controles detectan un posible reflejo. La cifra puede ser falsa. Repite con luz difusa.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.glareWarning {
           Text("Posible reflejo. Repite con luz difusa.\nSolo para investigación.")
             .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
         } else if m.colorEstimate?.light == true {
           Text("Posible reflejo fijo. Revisa el color en Ver T90 y motores.")
             .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.pointSupport != nil {
+          Text("Cifra con revisión adicional en simulaciones. Revisa el intervalo y los motores.")
+            .font(.callout).foregroundStyle(.yellow).fixedSize(horizontal:false,vertical:true)
         } else if m.motorReview?.lightConflict == true {
           Text("Posible retraso por la luz.\nFija la exposición y repite la toma.").font(.callout.bold())
             .foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
@@ -1337,7 +1363,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.15", id: "main") {
+    Window("Capilar 2.1.16", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

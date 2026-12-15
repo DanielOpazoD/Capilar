@@ -49,15 +49,16 @@ import SwiftUI
     precondition(m.seconds<=m.clockDuration && m.end>m.release)
     precondition(m.box(at:0)==nil && m.box(at:m.end) != nil && m.nail==nil)
     let lines=m.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
-    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==134})
+    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==136})
     guard let quality=m.quality else {throw Problem("Falta el control de meseta.")}
-    precondition(Array(lines[0].dropFirst(36)).map(String.init)==RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames)
+    precondition(Array(lines[0].dropFirst(36)).map(String.init)==RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames+PointSupport.csvNames)
     precondition(abs(quality.crossing.value-m.clockDuration)<1e-6)
     for j in clip.time.indices {
       let row=lines[j+1]
-      precondition(row[0]=="2.1.15")
+      precondition(row[0]=="2.1.16")
       precondition(abs(Double(row[8])!-(m.end-m.clockStart))<0.00001)
-      precondition(row.suffix(4).map(String.init)==ColorRisk.fields(m.colorEstimate))
+      precondition(row.dropLast(2).suffix(4).map(String.init)==ColorRisk.fields(m.colorEstimate))
+      precondition(row.suffix(2).map(String.init)==PointSupport.fields(m.pointSupport,point:quality.reportPoint))
       precondition(row[67]==m.motorReview!.context.rawValue && row[68]==m.motorReview!.engine.rawValue)
       precondition(row[69].isEmpty == (m.motorReview?.value == nil))
       precondition(row[90]==quality.limitations.map(\.rawValue).joined(separator:"|"))
@@ -105,7 +106,7 @@ import SwiftUI
     precondition(details.worst>=0 && details.worst<0.14)
     let review=Review(visible:m.clockStart,returned:m.end,point:.zero,reason:"medible")
     let text=review.row(key:"prueba",simulation:true,model:m,hint:nil,lightCheck:"pulpejo")
-    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==119})
+    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==121})
     precondition(text.contains("t90_desde_retirada_s") && text.contains("retirada_lector_s"))
     precondition(text.split(separator:"\n")[1].split(separator:",",omittingEmptySubsequences:false)[14]=="0.000000")
     do {_ = try Decision.run(clip,url:path,engine:engine,point:.zero,level:.pulp);preconditionFailure()}
@@ -165,7 +166,7 @@ import SwiftUI
       let rows=a.export14().split(separator:"\n").dropFirst()
       for line in rows {
         let r=line.split(separator:",",omittingEmptySubsequences:false)
-        precondition(r.count==134 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
+        precondition(r.count==136 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
         precondition(abs(Double(r[7])!-a.end)<0.000001)
       }
     }
@@ -329,6 +330,34 @@ import SwiftUI
     precondition(ColorRisk.spectral(ticks,invalid,crossing:2)==nil)
     precondition(ColorRisk.spectral(ticks,[rgb],crossing:2)==nil)
     precondition(ColorRisk.spectral([0,0],pure,crossing:2)==nil)
+    if let folder=ProcessInfo.processInfo.environment["CAPILAR_CIFRAS_FIXTURES"] {
+      let base=URL(fileURLWithPath:folder)
+      for (name,file) in [("ajuste","prueba/0281.mp4"),("repetido","largas/0013.mp4"),("control","cierre/0554.mp4")] {
+        let url=base.appendingPathComponent(file)
+        let result=try Decision.run(Reader.read(url,preparingPulp:true),url:url,engine:engine,level:.pulp)
+        guard let q=result.quality else {throw Problem("Faltan datos de la lectura.")}
+        precondition(q.reportPoint==q.limitations.isEmpty && abs(q.crossing.value-result.clockDuration)<1e-7)
+        if name=="control" {
+          precondition(q.glareWarning && result.colorEstimate?.light==true && result.pointSupport==nil)
+        }
+        let csv=result.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+        let fields=PointSupport.fields(result.pointSupport,point:q.reportPoint)
+        precondition(csv[0].suffix(2).map(String.init)==PointSupport.csvNames)
+        precondition(csv.dropFirst().allSatisfy{$0.suffix(2).map(String.init)==fields})
+        if let support=result.pointSupport {
+          precondition(support.proposed && q.state == .stable && q.identity?.reliable==true)
+          precondition(support.reason==(name=="ajuste" ? "cruce_y_ajuste" : "color_repetido"))
+          precondition(!q.glareWarning && result.colorEstimate?.light==false)
+          precondition(q.reportPoint==(PointSupport.Policy.bundled?.mode=="principal"))
+          if !q.reportPoint {precondition(q.limitations.map(\.rawValue)==[support.reason])}
+        }
+        s.result=result
+        let preview=ImageRenderer(content:Content(s:s).comparisonDetails(q))
+        guard let cg=preview.cgImage else {throw Problem("Falta el panel de la comprobación.")}
+        try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(
+          to:URL(fileURLWithPath:"build/cifras-"+name+".png"))
+      }
+    }
     if let folder=ProcessInfo.processInfo.environment["CAPILAR_COLOR_FIXTURES"] {
       for id in ["0039","0252","0533"] {
         let url=URL(fileURLWithPath:folder).appendingPathComponent("luces/"+id+".mp4")
@@ -340,8 +369,8 @@ import SwiftUI
           if estimate.light {precondition(lo<=q.crossing.lower && hi>=q.crossing.upper)}
         }
         let csv=value.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
-        precondition(csv[0].suffix(4).map(String.init)==ColorRisk.csvNames)
-        precondition(csv.dropFirst().allSatisfy{$0.suffix(4).map(String.init)==ColorRisk.fields(estimate)})
+        precondition(csv[0].dropLast(2).suffix(4).map(String.init)==ColorRisk.csvNames)
+        precondition(csv.dropFirst().allSatisfy{$0.dropLast(2).suffix(4).map(String.init)==ColorRisk.fields(estimate)})
         s.result=value
         let renderer=ImageRenderer(content:Content(s:s).comparisonDetails(q))
         guard let cg=renderer.cgImage else {throw Problem("No se pudo dibujar el rango.")}
@@ -358,7 +387,7 @@ import SwiftUI
         precondition(exported[0][122]=="curva_familia" && exported[0][129]=="alerta_luz_tardia")
         precondition(d.lightConflict==alert)
         for row in exported.dropFirst() {
-          precondition(row.count==134 && abs(Double(row[8])!-q.crossing.value)<1e-6)
+          precondition(row.count==136 && abs(Double(row[8])!-q.crossing.value)<1e-6)
           if alert {
             precondition(row[129]=="1" && row[122...128].allSatisfy{$0.isEmpty})
           } else {
@@ -385,7 +414,7 @@ import SwiftUI
       let csv=tested.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
       precondition(csv[0][117]=="t90_entre_cambios_s")
       for row in csv.dropFirst() {
-        precondition(row.count==134 && abs(Double(row[8])!-q.crossing.value)<1e-6)
+        precondition(row.count==136 && abs(Double(row[8])!-q.crossing.value)<1e-6)
         precondition(abs(Double(row[117])!-update.value)<1e-6)
         precondition(abs(Double(row[118])!-(update.value-q.crossing.value))<1e-6)
         precondition(Int(row[119])==update.zones && Int(row[120])==update.runs)

@@ -112,7 +112,7 @@ extension PointSupport {
     guard var q=m.quality,!q.reportPoint,q.limitations.count==1,
           q.limitations[0] == .disagreement || q.limitations[0] == .repeated,
           let d=m.motorReview,let spatial=d.spatial,let color=m.colorEstimate,
-          !color.light,let model=bundled,let x=ColorRisk.features(m) else {return}
+          !color.light,let policy=Policy.bundled,policy.mode != "externo",let model=bundled,let x=ColorRisk.features(m) else {return}
     let v=d.endpoint
     let row=Input(point:q.reportPoint,state:q.state.rawValue,limits:q.limitations.map(\.rawValue),
         locked:q.identity?.reliable==true,rescued:q.rescued,follow:d.follow.state.rawValue,
@@ -121,8 +121,9 @@ extension PointSupport {
         longest:spatial.longest,gap:m.spread,shift:q.sensitivity,reps:q.replicates,fitReps:q.fitReplicates,
         localConflict:v?.conflict,localGreen:v?.green,localHold:v?.pause,
         freshLeft:v?.before,freshRight:v?.after,colorFeatures:x,learnedLight:color.light,learnedScore:color.score)
-    guard let result=model.assess(row),result.proposed else {return}
+    guard let result=model.assess(row),policy.allows(result,crossing:q.crossing.value) else {return}
     m.pointSupport=result
+    guard policy.mode=="principal" else {return}
     q.limitations.removeAll()
     q.reportPoint=true
     m.quality=q

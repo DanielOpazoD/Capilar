@@ -73,3 +73,26 @@ struct PointSupport: Decodable {
     return try? JSONDecoder().decode(PointSupport.self,from:data)
   }()
 }
+
+extension PointSupport {
+  // Ausencia de política o de un método aprobado conserva la decisión anterior.
+  struct Policy: Decodable {
+    let mode:String
+    let methods:[String]
+    func allows(_ result:Result,crossing:Double) -> Bool {
+      guard result.proposed,methods.contains(result.reason) else {return false}
+      return mode=="principal" || (mode=="comparacion" && (5.0...10.0).contains(crossing))
+    }
+    static let bundled:Policy? = {
+      guard let url=Bundle.main.url(forResource:"PointPolicy",withExtension:"json"),
+            let data=try? Data(contentsOf:url) else {return nil}
+      return try? JSONDecoder().decode(Policy.self,from:data)
+    }()
+  }
+
+  static let csvNames=["cifra_revision","cifra_freno_previo"]
+  static func fields(_ support:Result?,point:Bool) -> [String] {
+    guard let support else {return ["",""]}
+    return [point ? "principal":"comparacion",support.reason]
+  }
+}

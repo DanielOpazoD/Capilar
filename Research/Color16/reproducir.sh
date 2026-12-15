@@ -16,7 +16,7 @@ gzip -dc "$here/historico.jsonl.gz" >archivo.jsonl
 bash "$root/bench21.sh"
 ditto "$root/build/Pulp.app" Sin.app
 # La copia es nueva y no usa el modelo para obtener las variables.
-rm -f Sin.app/Contents/Resources/ColorEnvelope.json
+rm -f Sin.app/Contents/Resources/{ColorEnvelope,PointSupport,PointPolicy}.json
 export BENCH="$work/Sin.app/Contents/MacOS/Pulp" DEST="$work/base"
 swiftc -O "$root/Sources/ColorEnvelope.swift" "$here/Verificar.swift" -o Verificar
 "$py" "$here/refuerzo.py"

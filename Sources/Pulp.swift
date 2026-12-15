@@ -1433,7 +1433,8 @@ extension Measurement {
     func v(_ x:Double)->String{String(format:"%.6f",x)}
     func rect(_ a:CGRect)->[String]{[a.minX,a.minY,a.width,a.height].map(v)}
     let extra=RecoveryQuality.fields(quality,clock:clockStart)+MotorReview.fields(motorReview,quality:quality)+ColorRisk.fields(colorEstimate)
-    rows[0]+=","+(RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames).joined(separator:",")
+      + PointSupport.fields(pointSupport,point:quality?.reportPoint==true)
+    rows[0]+=","+(RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames+PointSupport.csvNames).joined(separator:",")
     let landmarks=[clockStart,t[span.lowerBound],release,end,clockDuration,seconds].map(v)
     for i in t.indices {
       var e=[String]()
@@ -1442,7 +1443,7 @@ extension Measurement {
       if i==c.start {e.append("pico")}
       if i==c.end {e.append("T90")}
       if let start=quality?.stableFrom, abs(t[i]-clockStart-start)<1e-7 {e.append("meseta")}
-      var row=["2.1.15","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
+      var row=["2.1.16","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
       if span.contains(i) {
         let k=i-span.lowerBound, rgb=area.rgb[i]
         row += [v(rgb.r),v(rgb.g),v(rgb.b),v(detail.legacy[k]),i>=c.start ? v(percent(i)):""]

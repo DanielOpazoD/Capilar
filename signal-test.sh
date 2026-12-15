@@ -22,3 +22,5 @@ swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context,CurveCheck}.swift T
 build/CurveCheckTest
 swiftc -O Sources/ColorEnvelope.swift Tests/ColorEnvelopeTest.swift -o build/ColorEnvelopeTest
 build/ColorEnvelopeTest
+swiftc -O Sources/{ColorEnvelope,PointSupport}.swift Tests/PointSupportTest.swift -o build/PointSupportTest
+build/PointSupportTest
