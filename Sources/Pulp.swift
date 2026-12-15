@@ -801,6 +801,16 @@ enum Pulp {
           abs(quality.crossing.value-m.clockDuration)<1e-6 else {
       throw Problem("No se pudo evaluar la estabilidad del color.")
     }
+    let sectorRGB=detail.sectorRGB.map{Array($0.dropFirst(index))}
+    // La incertidumbre por sí sola no elimina ningún intervalo. Solo se
+    // aplica en una retirada parcialmente oculta, con seguimiento largo y
+    // sin un ajuste reproducible. No se reintenta en otra región.
+    if quality.state == .uncertain,quality.fitted == nil,
+       m.t[region.lowerBound]-m.clockStart>0.20,
+       t.last!>=max(2,3*quality.crossing.value),
+       let votes=GlareReview.votes(t,sectorRGB,crossing:quality.crossing.value),votes>=3 {
+      throw Problem("Posible reflejo en varias zonas. El inicio quedó cubierto y el color no se pudo confirmar. Repite con luz difusa.")
+    }
     if rescued {
       // Una alternativa nunca entrega una cifra puntual. Si aún hay
       // pendiente, exigir además reposo previo y asíntota concordantes.
@@ -1378,7 +1388,7 @@ enum Pulp {
     }
     let finger=identity(f,paths,sites,t,first,move,before)
     debug("identity",finger)
-    let detail=PulpTrace(identity:finger,spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
+    let detail=PulpTrace(sectorRGB:split,identity:finger,spatial:spatial,legacy:main.values,quadrants:result.regions,worst:result.worst,gains:gains,control:controls,color:reference.map{$0.color},clipped:central.map{$0.high},crease:crease,hasRest:rest,restDifference:restDifference,flags:alerts.joined(separator:"|"),earlyConflict:lateral,possibleFlash:glare,flashSpectrum:ratio>0.80 && redSlope>0.30,chromatic:chromatic,ambiguousLight:ambiguous,unbalancedMask:maskConflict,competingTip:competing,maskSpectrum:chroma && (ratio>0.85 || (ratio>0.75 && redSlope>0.10)))
     return Measurement(pulp:detail,c:c,t:t,area:Trace(rect:boxes[peak],rgb:rgb),spread:result.gap,zones:4,contact:true,local:true,
         shot:first..<t.count,path:path,movementIndex:move,lightCheck:"pulpejo")
   }

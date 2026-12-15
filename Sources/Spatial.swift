@@ -143,3 +143,38 @@ enum LocalSupport {
     return true
   }
 }
+
+// Contraste posterior al seguimiento. Solo puede vetar la lectura seleccionada.
+// Una fuente de luz local puede cambiar la saturación con una curva suave.
+// Se comparan las pendientes y el coseno de los cambios de R y B respecto de G.
+enum GlareReview {
+  static func votes(_ t:[Double],_ rgb:[[RGB]],crossing:Double) -> Int? {
+    guard rgb.count==4,t.count>=8,t[0].isFinite,zip(t,t.dropFirst()).allSatisfy({$1.isFinite && $1>$0}),crossing.isFinite,
+          let end=t.firstIndex(where:{$0>=crossing}),end>=4,
+          rgb.allSatisfy({$0.count==t.count}) else {return nil}
+    let windows=[T90.tailSeconds,2*T90.tailSeconds].map { span in
+      t.indices.filter{ t[$0]>=t.last!-span }
+    }
+    guard windows.allSatisfy({$0.count>=5}) else {return nil}
+    var votes=0
+    for z in rgb {
+      var supports=true
+      for tail in windows {
+        let r0=med(tail.map{z[$0].r}),g0=med(tail.map{z[$0].g}),b0=med(tail.map{z[$0].b})
+        var rr=0.0,gg=0.0,bb=0.0,rg=0.0,bg=0.0
+        for i in 0...end {
+          let r=z[i].r-r0, g=z[i].g-g0, b=z[i].b-b0
+          rr+=r*r;gg+=g*g;bb+=b*b;rg+=r*g;bg+=b*g
+        }
+        guard z[0].g-g0>2.5,gg>1,rr>0,bb>0,
+              rg>0.15*gg,bg>0.60*gg,rg+bg>=gg,
+              rg>=0.75*sqrt(rr*gg),bg>=0.90*sqrt(bb*gg) else {
+          supports=false
+          break
+        }
+      }
+      if supports {votes+=1}
+    }
+    return votes
+  }
+}

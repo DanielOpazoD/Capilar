@@ -67,6 +67,7 @@ struct NailRoute {
 }
 
 struct PulpTrace {
+  let sectorRGB:[[RGB]]
   var identity: FingerReview?
   let spatial:SpatialReview
   let legacy:[Double],quadrants:[[Double]],worst:Double,gains:[Double]?
