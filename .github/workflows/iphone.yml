@@ -23,11 +23,8 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: SDK de iOS y motor compartido
-        run: |
-          xcodebuild -version
-          xcrun --sdk iphoneos swiftc -target arm64-apple-ios17.0 -typecheck \
-            $(find Sources -name '*.swift' ! -name App.swift) iPhone/App/PhoneAnalysis.swift
+      - name: Compilar para iPhone sin certificado
+        run: bash iPhone/probar.sh dispositivo
       - name: Referencia del Mac
         run: bash iPhone/prueba-mac.sh --informar-decodificacion
   aplicacion:
@@ -36,15 +33,11 @@ jobs:
       matrix:
         os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Preparar un simulador de iPhone
-        run: bash iPhone/probar.sh preparar
-      - name: Compilar para iPhone sin certificado
-        run: bash iPhone/probar.sh dispositivo
       - name: Abrir la app y la simulación en iOS
         run: bash iPhone/probar.sh capturas
       - name: Contrastar RGB, videos y archivos
