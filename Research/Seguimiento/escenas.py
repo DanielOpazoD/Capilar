@@ -58,13 +58,16 @@ class Experiment(Capture):
 def render(task):
     name,index,seed,site,look,family,light,weak,patchy,T,seconds,tag=task
     effect=Experiment(seed,family,light,weak,patchy)
+    if name in ('detalle','pareado'):
+        # Repetición desde píxeles originales, nunca transcodificación.
+        effect.encoding=lambda hz,default:['-crf','12','-g',str(max(1,hz//2))]
     row=manos.render((name,index,site,seed,look,False),duration=T,tail=0,recording=seconds,
                      rest_time=1.25,stress=effect)
     return dict(row,phase=effect.phase,familia=family,luz=light,debil=int(weak),
                 parches=int(patchy),registro=tag,grabado=seconds)
 
 def series(name):
-    full=name=='prueba'
+    full=name in ('prueba','pareado')
     base=701903279 if full else 623002819
     rng=random.Random(base)
     tasks=[]
@@ -91,11 +94,14 @@ def series(name):
         tasks.append((base+(j+size)*7919,site,look,'control',light,0,0,None,
                       rng.choice((3.5,6,10,15,24.1)),tag))
     rng.shuffle(tasks)
-    return [(name,i,*task) for i,task in enumerate(tasks)]
+    # Mantener el identificador ciego de la serie original. Se procesa
+    # la primera mitad de escenas positivas y la primera mitad de controles.
+    return [(name,i,*task) for i,task in enumerate(tasks)
+            if name!='pareado' or (task[0]-base)//7919 in (*range(40),*range(80,380))]
 
 if __name__=='__main__':
     name=sys.argv[1]
-    assert name in ('desarrollo','prueba')
+    assert name in ('desarrollo','prueba','detalle','pareado')
     build=Path('build')
     (build/name).mkdir(parents=True,exist_ok=False)
     tasks=series(name)

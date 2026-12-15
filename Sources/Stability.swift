@@ -17,7 +17,7 @@ struct RecoveryQuality {
   }
   let state: State
   let stableFrom: Double?
-  let reportPoint: Bool
+  var reportPoint: Bool
   let observed: [TimeBand]   // T50, T63, T80, T90
   let fitted: TimeBand?
   let slope, offset, power, error: Double?

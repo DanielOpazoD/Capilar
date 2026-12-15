@@ -18,6 +18,9 @@ struct MotorReview {
     }
   }
   enum Context: String {
+    case limited = "color_repetido"
+    case uneven = "contraste_desigual"
+    case growing = "ajuste_creciente"
     case confirmed = "cruce_confirmado"
     case level = "final_estable"
     case changing = "nivel_final_variable"
@@ -30,6 +33,9 @@ struct MotorReview {
     case unsupported = "ajuste_incierto"
     var message: String {
       switch self {
+      case .limited: return "El color se repite entre cuadros cerca del cruce. Usa el original con mayor calidad de grabación."
+      case .uneven: return "El contraste cambia de forma desigual entre zonas. Revisa la posición y la luz sobre el pulpejo."
+      case .growing: return "El ajuste aumenta con la duración observada. Prolonga la toma y revisa el color al final."
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
       case .changing: return "El ajuste libre permite comprobar la curva sin fijar el nivel final."
@@ -47,6 +53,12 @@ struct MotorReview {
   struct Anchor {
     let value, lower, upper, shape, rms, duration: Double
     let samples: Int
+  }
+  let follow:FollowUp
+  let spatial:SpatialReview?
+  var limitsPoint:Bool {
+    spatial?.sparse == true || spatial?.state == .uneven ||
+    follow.state == .unstable || follow.opticalRange>0.15
   }
   let engine: Engine
   let context: Context
@@ -139,7 +151,8 @@ struct MotorReview {
   }
 
   static func evaluate(_ t:[Double],_ zones:[[Double]],quality q:RecoveryQuality,
-                       control:[Double],amplitude:Double,worst:Double,gap:Double) -> MotorReview? {
+                       control:[Double],amplitude:Double,worst:Double,gap:Double,
+                       spatial:SpatialReview?=nil) -> MotorReview? {
     guard t.count>=8,t[0]>=0,t[0].isFinite,
           zip(t,t.dropFirst()).allSatisfy({$1.isFinite && $1>$0}),
           control.count==t.count, zones.count==4,
@@ -148,19 +161,23 @@ struct MotorReview {
     let step=med(zip(t.dropFirst(),t).map(-))
     guard step>=0.001,let range=variation(control,amplitude:amplitude) else {return nil}
     let c=q.crossing.value, free=q.fitted?.value, end=t.last!
+    let follow=FollowUp.inspect(t,zones,control,amplitude:amplitude,range:range,reference:c)
     let ref=max(c,free ?? c)
     var needed=min(3*ref,ref>=5 ? 15 : 10)
     var fixed:Anchor?
     var disagreement:Double?
     func result(_ context:Context,_ engine:Engine = .none,_ value:Double?=nil) -> MotorReview {
-      MotorReview(engine:engine,context:context,value:value,anchor:fixed,
+      MotorReview(follow:follow,spatial:spatial,engine:engine,context:context,value:value,anchor:fixed,
                   controlRange:range,followUp:end,needed:needed,disagreement:disagreement)
     }
     // Una única regla de decisión por toma. El tiempo programado, el nombre
     // del archivo, la apariencia del operador y las etiquetas son inaccesibles.
+    if spatial?.sparse == true {return result(.limited)}
+    if spatial?.state == .uneven {return result(.uneven)}
+    if follow.state == .unstable {return result(.growing)}
     if q.rescued {return result(.alternative)}
     if worst>0.10 || gap>max(0.15,0.15*c) {return result(.spatial)}
-    if range>0.15 {return result(.exposure)}
+    if follow.opticalRange>0.15 {return result(.exposure)}
     if abs(q.restDifference ?? 0)>0.15 {return result(.rest)}
     if end+step<needed {return result(.short)}
     fixed=anchored(t,zones,q,step:step)
@@ -186,7 +203,9 @@ extension MotorReview {
     "contexto","motor_contraste","t90_contraste_s","registro_tras_retirada_s",
     "seguimiento_objetivo_s","variacion_control_fraccion","diferencia_ajustes_s",
     "t90_meseta_fija_s","sensibilidad_fija_min_s","sensibilidad_fija_max_s",
-    "ventana_meseta_fija_s","forma_fija","rms_fija","replicas_fija"
+    "ventana_meseta_fija_s","forma_fija","rms_fija","replicas_fija",
+    "contraste_espacial","fraccion_color_repetido","racha_color_s","resolucion_limitada",
+    "comparacion_ventanas","incremento_ajuste_s","zonas_concordantes_cola","variacion_ampliada_fraccion"
   ]
   static func fields(_ decision:MotorReview?) -> [String] {
     guard let d=decision else {return Array(repeating:"",count:csvNames.count)}
@@ -194,6 +213,9 @@ extension MotorReview {
     let a=d.anchor
     return [d.context.rawValue,d.engine.rawValue,f(d.value),f(d.followUp),f(d.needed),
             f(d.controlRange),f(d.disagreement),f(a?.value),f(a?.lower),f(a?.upper),
-            f(a?.duration),f(a?.shape),f(a?.rms),a.map{String($0.samples)} ?? ""]
+            f(a?.duration),f(a?.shape),f(a?.rms),a.map{String($0.samples)} ?? "",
+            d.spatial?.state.rawValue ?? "",f(d.spatial?.repeated),f(d.spatial?.longest),
+            d.spatial.map{$0.sparse ? "1":"0"} ?? "",d.follow.state.rawValue,
+            f(d.follow.delta),d.follow.votes.map{String($0)} ?? "",f(d.follow.opticalRange)]
   }
 }

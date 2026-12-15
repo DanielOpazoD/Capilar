@@ -417,7 +417,7 @@ struct Content: View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.7").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.8").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -1123,7 +1123,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.7", id: "main") {
+    Window("Capilar 2.1.8", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

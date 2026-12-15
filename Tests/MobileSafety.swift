@@ -20,7 +20,7 @@ import Foundation
       let csv = m.export14().split(separator: "\n")
       precondition(csv.count == m.t.count + 1)
       let body = csv.dropFirst().map { $0.split(separator: ",", omittingEmptySubsequences: false) }
-      precondition(body.allSatisfy { $0.count == 28 && $0[0] == "2.1.7" && $0[26] == "estricto" })
+      precondition(body.allSatisfy { $0.count == 28 && $0[0] == "2.1.8" && $0[26] == "estricto" })
       precondition(body.filter { $0[8] == "reaparicion" }.count == 1)
       precondition(body.filter { $0[8] == "T90" }.count == 1)
       precondition(!m.export14().lowercased().contains("nan,"))

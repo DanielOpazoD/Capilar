@@ -729,12 +729,14 @@ enum Pulp {
       }
     }
     var result=m
-    result.quality=quality
     // La comparación es posterior a la decisión original. No se intenta
     // otro sitio, reloj ni referencia si el análisis secundario se abstiene.
     result.motorReview=MotorReview.evaluate(t,zones,quality:quality,
         control:Array(detail.color.dropFirst(index)),amplitude:m.c.strength,
-        worst:detail.worst,gap:m.spread)
+        worst:detail.worst,gap:m.spread,spatial:detail.spatial)
+    var presentation=quality
+    if result.motorReview?.limitsPoint != false {presentation.reportPoint=false}
+    result.quality=presentation
     return result
   }
 
@@ -1133,7 +1135,7 @@ extension Measurement {
       if i==c.start {e.append("pico")}
       if i==c.end {e.append("T90")}
       if let start=quality?.stableFrom, abs(t[i]-clockStart-start)<1e-7 {e.append("meseta")}
-      var row=["2.1.7","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
+      var row=["2.1.8","pulpejo",v(t[i]),e.joined(separator:"|")]+landmarks
       if span.contains(i) {
         let k=i-span.lowerBound, rgb=area.rgb[i]
         row += [v(rgb.r),v(rgb.g),v(rgb.b),v(detail.legacy[k]),i>=c.start ? v(percent(i)):""]

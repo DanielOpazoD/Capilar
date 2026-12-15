@@ -6,7 +6,9 @@ swiftc -O Sources/Signal.swift Tests/SignalTest.swift -o build/SignalTest
 build/SignalTest
 swiftc -O Sources/Signal.swift Sources/Stability.swift Tests/StabilityTest.swift -o build/StabilityTest
 build/StabilityTest
-swiftc -O Sources/{Signal,Stability,Context}.swift Tests/ContextTest.swift -o build/ContextTest
+swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/ContextTest.swift -o build/ContextTest
 build/ContextTest
 swiftc -O Sources/{Signal,Spatial}.swift Tests/SpatialTest.swift -o build/SpatialTest
 build/SpatialTest
+swiftc -O Sources/{Signal,Stability,FollowUp}.swift Tests/FollowUpTest.swift -o build/FollowUpTest
+build/FollowUpTest

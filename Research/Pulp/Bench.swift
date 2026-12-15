@@ -35,6 +35,13 @@ import Foundation
           r["context"]=d.context.rawValue;r["engine"]=d.engine.rawValue;r["comparison"]=d.value
           r["following"]=d.followUp;r["needed"]=d.needed;r["controlRange"]=d.controlRange
           r["disagreement"]=d.disagreement
+          if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            r["spatial"]=d.spatial?.state.rawValue
+            r["repeated"]=d.spatial?.repeated;r["longest"]=d.spatial?.longest
+            r["sparse"]=d.spatial?.sparse;r["follow"]=d.follow.state.rawValue
+            r["growth"]=d.follow.delta;r["votes"]=d.follow.votes
+            r["optical"]=d.follow.opticalRange
+          }
           if let a=d.anchor {
             r["anchor"]=a.value;r["anchorLo"]=a.lower;r["anchorHi"]=a.upper
             r["anchorSamples"]=a.samples
