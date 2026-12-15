@@ -247,12 +247,30 @@ import SwiftUI
     if let cg=ImageRenderer(content:detailsView).cgImage {
       try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/calculo216.png"))
     }
+    var variable=m
+    let relativeTimes=m.t[m.c.start...].map{$0-m.clockStart}
+    let changes=relativeTimes.map{10*$0}
+    variable.motorReview=MotorReview.evaluate(relativeTimes,details.quadrants.map{Array($0.suffix(relativeTimes.count))},
+        quality:quality,control:changes,amplitude:10,worst:0.02,gap:0.02)
+    precondition(variable.motorReview?.context == .exposure)
+    s.result=variable
+    let caution=Content(s:s).comparisonDetails(quality)
+    if let cg=ImageRenderer(content:caution).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/variable217.png"))
+    }
     let times=(0...180).map{Double($0)/30}
     let zones=Array(repeating:times.map{pow(10,-$0/m.clockDuration)},count:4)
     var sample=m
     sample.quality=Stability.evaluate(times,zones,startFrame:1/30.0)
     precondition(sample.quality?.reportPoint==true)
+    sample.motorReview=MotorReview.evaluate(times,zones,quality:sample.quality!,
+        control:Array(repeating:-21,count:times.count),amplitude:10,worst:0.02,gap:0.03)
+    precondition(sample.motorReview?.engine == .crossing)
     s.result=sample
+    let stableDetails=Content(s:s).comparisonDetails(sample.quality!)
+    if let cg=ImageRenderer(content:stableDetails).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/motores217.png"))
+    }
     let confirmed=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
     if let cg=ImageRenderer(content:confirmed).cgImage {
       try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/estable216.png"))

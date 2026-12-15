@@ -32,10 +32,10 @@ struct MotorReview {
       switch self {
       case .confirmed: return "La meseta y la repetibilidad respaldan el cruce visible."
       case .level: return "El tramo final permite fijar el color de referencia y comprobar el ajuste."
-      case .changing: return "El nivel final varía. Se deja libre la asíntota para comparar la forma de la curva."
+      case .changing: return "El ajuste libre permite comprobar la curva sin fijar el nivel final."
       case .alternative: return "Hizo falta otra ventana de referencia. Revisa la retirada y la iluminación."
       case .short: return "Falta seguimiento para elegir entre modelos. Graba 10–15 s tras soltar."
-      case .exposure: return "El color de la piel vecina varía. Evita sombras y fija la exposición y el balance de blancos."
+      case .exposure: return "Cambia el color de la piel vecina. Evita sombras y fija la exposición y el balance de blancos."
       case .spatial: return "Los sectores discrepan. Revisa el sitio, los dedos vecinos y los reflejos."
       case .rest: return "El final difiere del reposo. Revisa el movimiento de la cámara y la luz."
       case .divergence: return "Los ajustes difieren demasiado. Comprueba si el final quedó cortado."
