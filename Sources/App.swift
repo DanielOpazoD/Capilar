@@ -798,21 +798,28 @@ struct Content: View {
           interval(q.crossing),active:engine == .crossing)
       if q.reportPoint {Text("Rango del cruce  "+interval(q.crossing)).foregroundStyle(mute)}
       if q.reportPoint,!q.glareWarning,let updated=review?.refresh,let m=s.result {
-        let shift=updated.value-q.crossing.value
+        // Mostrar la diferencia de las dos cifras visibles. El CSV conserva
+        // la diferencia calculada antes del redondeo.
+        let shift=((updated.value*100).rounded()-(q.crossing.value*100).rounded())/100
         VStack(alignment:.leading,spacing:6) {
           HStack {
             Text("T90 entre cambios").font(.headline)
             Spacer()
             Text(fmt(updated.value)+" s").monospacedDigit().bold()
           }
-          Text("Estimación experimental · "+fmt(abs(shift))+(shift<0 ? " s antes" : " s después"))
+          Text(shift==0 ? "Estimación experimental · Misma centésima" :
+                 "Estimación experimental · "+fmt(abs(shift))+(shift<0 ? " s antes" : " s después"))
             .font(.callout).foregroundStyle(teal)
           Text("Se interpoló el color de píxeles repetidos en \(updated.zones) de 4 zonas. Una pausa real puede parecer una repetición.")
             .font(.caption).foregroundStyle(mute)
           HStack(spacing:16) {
-            Button("Ver cruce observado") {comparing=false;s.seek(m.end)}
-            Button("Ver estimación") {comparing=false;s.seek(m.clockStart+updated.value)}
-          }.buttonStyle(.link).controlSize(.small)
+            Button {comparing=false;s.seek(m.end)} label: {
+              Label("Ver observado",systemImage:"play.circle")
+            }
+            Button {comparing=false;s.seek(m.clockStart+updated.value)} label: {
+              Label("Ver estimación",systemImage:"play.circle")
+            }
+          }.buttonStyle(.plain).font(.callout.bold()).foregroundStyle(teal)
         }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
           .fixedSize(horizontal:false,vertical:true)
           .background(paper,in:RoundedRectangle(cornerRadius:10))
