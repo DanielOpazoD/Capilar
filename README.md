@@ -1,8 +1,16 @@
-# Capilar 2.1.9 · Pulpejo
+# Capilar 2.1.10 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
+
+En **Ver T90 y motores** se puede revisar el seguimiento del pulpejo. La app comprueba si la punta coincide con la que se veía en reposo y cuántos dedos vecinos se distinguen al final. Si detecta dos retiradas opuestas, una trayectoria ambigua o una segunda recuperación compatible, se abstiene de medir. Se mantiene el inicio en el primer movimiento del operador.
+
+En la [confirmación con 1.000 vídeos simulados](Research/Identidad/README.md), la compilación 26 conservó 352 lecturas entre 600 recuperaciones. Las cifras puntuales pasaron de 62 a 74. **Con varios dedos se pasó de 53 a 65 cifras en 480 recuperaciones**. Las doce incorporaciones quedaron en margen. Once proceden de un grupo con contraste desigual inducido. No hubo nuevas cifras en recuperaciones a partir de 5 s. En ambas versiones quedaron siete cifras fuera del margen, un falso positivo por doble destello entre 320 controles y cero cifras en 80 recortes.
+
+El valor principal sigue siendo el cruce observado al 90 %. Si el único obstáculo es una diferencia de contraste entre zonas, se exige además una coincidencia clara con el reposo, concordancia entre las seis parejas de sectores y estabilidad al alternar cuadros. La app comprueba cuánto tiempo repiten el mismo color los cuatro sectores. Conserva el intervalo si las repeticiones, el muestreo y la discrepancia entre métodos dejan demasiada incertidumbre para una cifra.
+
+### Antecedente de 2.1.9
 
 La [prueba de cobertura de 2.1.9](Research/Cobertura/README.md) pasó de 218 a **221 lecturas en 480 recuperaciones simuladas**. Las tres nuevas fueron intervalos. Las 18 cifras puntuales y el único falso positivo entre 720 controles permanecieron idénticos. De las 221 bandas, 21 dejaron fuera la referencia. La cobertura y la precisión siguen siendo limitadas. No se ha demostrado una mejora de la exactitud.
 
@@ -48,6 +56,8 @@ La duración principal es el tiempo del retorno sostenido al 90 % menos el prime
 
 El contorno de la falange se sigue hacia atrás desde el final. Se verifican el pliegue palmar, la oclusión por el operador y la continuidad de la región. La red de uñas actúa como veto sobre el tejido destapado. Se intenta evitar una segunda maniobra o dos pulpejos activos. El seguimiento puede fallar con sombras, manos superpuestas, reflejos o fondos parecidos a la piel.
 
+Tras el despeje, el recorrido hacia delante debe recuperar la misma trayectoria. Cuando hay más dedos, se comprueba su orden lateral y se compara el cambio de color de cada punta con el de su propia falange. Si se pierde la identidad, la app evita elegir otro dedo por tener una curva más limpia. Un vecino que la segmentación no distingue puede pasar inadvertido.
+
 ### Concordancia de cuatro zonas
 
 Se conserva la señal central 100 × ln(verde / rojo) como control de calidad y para ubicar el pico visible. Los cambios locales de iluminación, la evolución de los tres canales y el color de la zona vecina se comprueban por separado. Cuando el control de iluminación es compatible con un cambio multiplicativo común de intensidad se corrigen los tres canales con una misma ganancia por cuadro.
@@ -73,6 +83,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+En 2.1.10 se conservan los primeros 91 campos del CSV técnico. Las columnas 92 a 98 registran los vecinos detectados, la coincidencia con el reposo, la oclusión previa, la comprobación de vecinos, el desplazamiento, el contraste vecino y el respaldo geométrico. Véase el [informe de identidad](Research/Identidad/README.md). La app añade los dos campos de modo y simulación.
 
 El CSV del pulpejo conserva las 90 columnas de 2.1.8, incluidas las 9 de [seguimiento](Research/Seguimiento/README.md#exportación). La columna 91, `limites_cifra`, enumera las causas que impiden mostrar una cifra separadas por `|`. Las columnas 68 a 81 se describen en [análisis por contexto](Research/Motores/README.md#exportación). Consulta siempre el estado de la meseta y la columna `t90_presentacion` antes de interpretar el cruce. `solo_intervalo` identifica lecturas que no deben usarse como un tiempo puntual. Los campos de 2.1.6 incluyen T50, T63 y T80 en segundos desde el mismo inicio, sus intervalos, los del T90, la comparación con el ajuste y los controles de calidad. El [diccionario de la exportación](Research/Estabilidad/README.md#exportación) recoge las unidades.
 
