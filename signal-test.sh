@@ -14,3 +14,5 @@ swiftc -O Sources/{Signal,Stability,FollowUp}.swift Tests/FollowUpTest.swift -o 
 build/FollowUpTest
 swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/OpticalTimingTest.swift -o build/OpticalTimingTest
 build/OpticalTimingTest
+swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/EndpointTest.swift -o build/EndpointTest
+build/EndpointTest
