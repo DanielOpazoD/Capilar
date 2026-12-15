@@ -1,0 +1,298 @@
+#if os(iOS)
+import AVFoundation
+import SwiftUI
+import UIKit
+
+/// La sesión, el dispositivo, el archivo y la finalización pertenecen a una
+/// única cola. Solo publicamos valores de interfaz en la cola principal.
+final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate, @unchecked Sendable {
+  enum State {
+    case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
+  }
+
+  @Published private(set) var state: State = .waiting
+  let session = AVCaptureSession()
+  private let queue = DispatchQueue(label: "Capilar.Captura", qos: .userInitiated)
+  private let output = AVCaptureMovieFileOutput()
+  private var device: AVCaptureDevice?
+  private var take: PhoneMovie?
+  private var finished = false
+  private var recordingRequested = false
+
+  private func publish(_ value: State) {
+    DispatchQueue.main.async { [weak self] in self?.state = value }
+  }
+
+  func prepare() async {
+    let granted = await AVCaptureDevice.requestAccess(for: .video)
+    guard !Task.isCancelled else { return }
+    queue.async {
+      guard !self.finished else { return }
+      guard granted else {
+        self.fail("El acceso a la cámara está desactivado. Puedes habilitarlo en Ajustes o importar un video.")
+        return
+      }
+      do { try self.configure() }
+      catch { self.fail((error as? Problem)?.message ?? "No se pudo preparar la cámara trasera.") }
+    }
+  }
+
+  private func configure() throws {
+    guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for:.video, position:.back) else {
+      throw Problem("La cámara trasera no está disponible. Puedes abrir un video desde Fotos o Archivos.")
+    }
+    let input = try AVCaptureDeviceInput(device: camera)
+    session.beginConfiguration()
+    guard session.canAddInput(input), session.canSetSessionPreset(.hd1920x1080) else {
+      session.commitConfiguration()
+      throw Problem("Esta cámara no admite la configuración de video de Capilar.")
+    }
+    session.sessionPreset = .hd1920x1080
+    session.addInput(input)
+    guard session.canAddOutput(output) else {
+      session.commitConfiguration()
+      throw Problem("No se puede grabar en este momento.")
+    }
+    session.addOutput(output)
+    session.commitConfiguration()
+    guard let video = output.connection(with:.video), video.isVideoRotationAngleSupported(90) else {
+      throw Problem("No se pudo fijar la orientación vertical de la cámara.")
+    }
+    video.videoRotationAngle = 90
+    if video.isVideoStabilizationSupported { video.preferredVideoStabilizationMode = .off }
+    if output.availableVideoCodecTypes.contains(.h264) {
+      output.setOutputSettings([AVVideoCodecKey:AVVideoCodecType.h264], for:video)
+    }
+    output.maxRecordedDuration = CMTime(value: 40,timescale: 1)
+    try camera.lockForConfiguration()
+    do {
+      defer { camera.unlockForConfiguration() }
+      guard camera.activeFormat.videoSupportedFrameRateRanges.contains(where: {
+        $0.minFrameRate <= 30 && $0.maxFrameRate >= 30
+      }) else { throw Problem("No se pudo fijar la captura a 30 cuadros por segundo.") }
+      if camera.activeFormat.isVideoHDRSupported {
+        camera.automaticallyAdjustsVideoHDREnabled = false
+        camera.isVideoHDREnabled = false
+      }
+      camera.activeVideoMinFrameDuration = CMTime(value:1,timescale:30)
+      camera.activeVideoMaxFrameDuration = CMTime(value:1,timescale:30)
+      if camera.isFocusModeSupported(.continuousAutoFocus) { camera.focusMode = .continuousAutoFocus }
+      if camera.isExposureModeSupported(.continuousAutoExposure) { camera.exposureMode = .continuousAutoExposure }
+      if camera.isWhiteBalanceModeSupported(.continuousAutoWhiteBalance) {
+        camera.whiteBalanceMode = .continuousAutoWhiteBalance
+      }
+    }
+    device = camera
+    session.startRunning()
+    guard session.isRunning else { throw Problem("La cámara no pudo iniciar la vista previa.") }
+    publish(.ready)
+  }
+
+  func start() {
+    queue.async {
+      guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
+      self.recordingRequested = true
+      self.publish(.locking)
+      self.settle(tries:30)
+    }
+  }
+
+  private func settle(tries: Int) {
+    guard !finished, let camera = device else { return }
+    if camera.isAdjustingExposure || camera.isAdjustingWhiteBalance || camera.isAdjustingFocus {
+      guard tries > 0 else {
+        fail("El enfoque o la luz siguen cambiando. Apoya el teléfono y vuelve a encuadrar.")
+        return
+      }
+      queue.asyncAfter(deadline:.now()+0.1) { self.settle(tries:tries-1) }
+      return
+    }
+    do {
+      try camera.lockForConfiguration()
+      do {
+        defer { camera.unlockForConfiguration() }
+        guard camera.isExposureModeSupported(.locked), camera.isWhiteBalanceModeSupported(.locked),
+              camera.isFocusModeSupported(.locked) else {
+          throw Problem("No se pudieron fijar la luz, el balance de blancos y el enfoque. Usa un video original.")
+        }
+        camera.exposureMode = .locked
+        camera.whiteBalanceMode = .locked
+        camera.focusMode = .locked
+      }
+      let clip = try PhoneMovie.fresh(.camera)
+      take = clip
+      output.startRecording(to:clip.url, recordingDelegate:self)
+    } catch { fail((error as? Problem)?.message ?? "No se pudo iniciar la grabación.") }
+  }
+
+  func fileOutput(_ output: AVCaptureFileOutput, didStartRecordingTo url: URL,
+                  from connections: [AVCaptureConnection]) {
+    queue.async {
+      guard !self.finished else { if output.isRecording { output.stopRecording() }; return }
+      self.publish(.recording(Date()))
+    }
+  }
+
+  func stop() {
+    queue.async {
+      guard !self.finished, self.output.isRecording else { return }
+      self.publish(.saving)
+      self.output.stopRecording()
+    }
+  }
+
+  func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo url: URL,
+                  from connections: [AVCaptureConnection], error: Error?) {
+    queue.async {
+      defer { self.take = nil }
+      guard !self.finished else { return }
+      if let failure = error as NSError? {
+        let limit = failure.domain == AVFoundationErrorDomain &&
+          failure.code == AVError.maximumDurationReached.rawValue &&
+          (failure.userInfo[AVErrorRecordingSuccessfullyFinishedKey] as? Bool == true)
+        guard limit else { self.fail("La grabación se interrumpió. Descarta la toma y vuelve a intentarlo."); return }
+      }
+      guard let clip = self.take, clip.url == url else { self.fail("No se encontró la toma."); return }
+      self.finished = true
+      self.session.stopRunning()
+      self.publish(.complete(clip))
+    }
+  }
+
+  private func fail(_ reason: String?) {
+    guard !finished else { return }
+    finished = true
+    if output.isRecording { output.stopRecording() }
+    if session.isRunning { session.stopRunning() }
+    if let reason { publish(.failed(reason)) }
+  }
+
+  func interrupt(showReason: Bool) {
+    queue.async {
+      self.fail(showReason ? "Se interrumpió la cámara. Vuelve al inicio para hacer otra toma." : nil)
+    }
+  }
+}
+#endif
+
+#if os(iOS)
+private final class CameraLayer: UIView {
+  override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+  var preview: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+}
+
+private struct LivePreview: UIViewRepresentable {
+  let session: AVCaptureSession
+  func makeUIView(context: Context) -> CameraLayer {
+    let view = CameraLayer()
+    view.preview.videoGravity = .resizeAspect
+    view.preview.session = session
+    if let connection = view.preview.connection, connection.isVideoRotationAngleSupported(90) {
+      connection.videoRotationAngle = 90
+    }
+    return view
+  }
+  func updateUIView(_ view: CameraLayer, context: Context) {}
+  static func dismantleUIView(_ view: CameraLayer, coordinator: ()) { view.preview.session = nil }
+}
+
+struct RecordingView: View {
+  let finish: (PhoneMovie?) -> Void
+  @StateObject private var camera = Recorder()
+  @Environment(\.scenePhase) private var scene
+  @State private var previousIdle = false
+  @State private var closed = false
+  var body: some View {
+    VStack(spacing:12) {
+      HStack {
+        Button("Cancelar") { end(nil) }.frame(minHeight:44)
+        Spacer()
+        Text("Pulpejo").font(.headline)
+        Spacer()
+        Label("40 s",systemImage:"timer").font(.subheadline)
+      }
+      if case .failed(let reason) = camera.state {
+        Spacer()
+        Image(systemName:"video.slash").font(.largeTitle)
+        Text(reason).multilineTextAlignment(.center)
+        Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
+        Spacer()
+      } else {
+        GeometryReader { geo in
+          let height = min(geo.size.height,geo.size.width*16/9)
+          let width = height*9/16
+          ZStack {
+            if case .waiting = camera.state {
+              ProgressView().tint(.white)
+            } else {
+              LivePreview(session:camera.session).frame(width:width,height:height)
+              FocusCorners().stroke(Palette.jade,style:StrokeStyle(lineWidth:3,lineCap:.round))
+                .frame(width:width*0.65,height:height*0.52).shadow(radius:3)
+            }
+          }.frame(maxWidth:.infinity,maxHeight:.infinity)
+        }.background(.black,in:RoundedRectangle(cornerRadius:20)).clipped()
+        controls
+      }
+    }.padding(.horizontal,18).padding(.bottom,12)
+      .background(Palette.ink.ignoresSafeArea()).foregroundStyle(.white)
+      .task { await camera.prepare() }
+      .onAppear {
+        previousIdle = UIApplication.shared.isIdleTimerDisabled
+        UIApplication.shared.isIdleTimerDisabled = true
+      }
+      .onDisappear {
+        UIApplication.shared.isIdleTimerDisabled = previousIdle
+        camera.interrupt(showReason:false)
+      }
+      .onChange(of: scene) { _, phase in
+        if phase == .background { camera.interrupt(showReason:true) }
+      }
+      .onReceive(NotificationCenter.default.publisher(for:AVCaptureSession.wasInterruptedNotification,
+                                                     object:camera.session)) { _ in
+        camera.interrupt(showReason:true)
+      }
+      .onReceive(NotificationCenter.default.publisher(for:AVCaptureSession.runtimeErrorNotification,
+                                                     object:camera.session)) { _ in
+        camera.interrupt(showReason:true)
+      }
+      .onReceive(camera.$state) { value in
+        if case .complete(let movie) = value { end(movie) }
+      }
+  }
+
+  private func end(_ movie: PhoneMovie?) {
+    guard !closed else { return }
+    closed = true
+    camera.interrupt(showReason:false)
+    finish(movie)
+  }
+
+  @ViewBuilder private var controls: some View {
+    switch camera.state {
+    case .ready:
+      Text("Centra la yema y el primer pliegue. Mantén la cámara quieta y evita reflejos.")
+        .font(.callout).multilineTextAlignment(.center)
+      Button { camera.start() } label: {
+        Label("Fijar luz y grabar",systemImage:"record.circle")
+      }.buttonStyle(WideAction(light:true))
+    case .recording(let start):
+      TimelineView(.periodic(from:start,by:0.2)) { clock in
+        let elapsed = max(0,clock.date.timeIntervalSince(start))
+        VStack(spacing:8) {
+          Label("Grabando · \(Int(elapsed)) s",systemImage:"record.circle.fill")
+            .font(.headline.monospacedDigit()).foregroundStyle(Palette.jade)
+          Text(elapsed < 2 ? "Mantén el pulpejo descubierto." :
+                "Aplica la presión. Tras soltar, espera 10 s o 15 s si el color sigue cambiando.")
+            .font(.subheadline).multilineTextAlignment(.center)
+        }
+      }
+      Button { camera.stop() } label: {
+        Label("Detener y analizar",systemImage:"stop.fill")
+      }.buttonStyle(WideAction(light:true))
+    case .locking: Text("Fijando luz y enfoque…")
+    case .saving, .complete: Text("Preparando la lectura…")
+    default: Text("Preparando la cámara…")
+    }
+  }
+}
+#endif
