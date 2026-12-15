@@ -1,8 +1,14 @@
-# Capilar 2.1.12 · Pulpejo
+# Capilar 2.1.13 · Pulpejo
 
 Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona localmente. La versión distribuida tiene firma local y carece de notarización de Apple. No se ha validado para diagnóstico ni para orientar decisiones asistenciales.
 
 ## Alcance de esta versión
+
+La compilación 33 añade **T90 entre cambios** en **Ver T90 y motores**. Conserva el **cruce observado al 90 % desde el primer movimiento de retirada** como referencia principal. Si algunos píxeles permanecen iguales mientras otras zonas cambian, la app puede calcular una segunda estimación por interpolación. Los botones **Ver observado** y **Ver estimación** permiten comparar los dos momentos del mismo vídeo.
+
+En el [ensayo de 1.600 escenas simuladas](Research/Sesgo13/README.md), el cálculo alternativo redujo el error medio y la tendencia a medir de más en los originales de las tres series. En las 320 escenas de cierre hubo 26 cifras entre 200 recuperaciones completas originales. El error absoluto medio pasó de 0,137 a 0,119 s al usar la estimación cuando estaba disponible. Dos cifras quedaron fuera del margen con ambos métodos. En una copia comprimida de la réplica, la estimación adelantó demasiado un cruce. Por eso se mantiene como comparación experimental. Usa el archivo original de la cámara.
+
+### Antecedente de 2.1.12
 
 La compilación 31 mantiene el **T90 observado en el pulpejo desde el primer movimiento de retirada del operador**. En **Ver T90 y motores → Color cerca del 90 %** se pueden revisar las pausas de color y las diferencias con el verde, la luminosidad y el tramo inicial de la recuperación. Si aparece un aviso sobre el cruce, revisa el archivo original de la cámara. La concordancia entre canales tampoco garantiza la exactitud.
 
@@ -97,6 +103,8 @@ Si falla la proyección RGB de los sectores, se permite una segunda comprobació
 No hay clasificación del guante por color. La retirada se identifica con el movimiento y el despeje del mismo extremo digital. La red que ayuda a excluir uñas se conserva. No se ha reentrenado con estas pruebas.
 
 ### CSV
+
+La versión 2.1.13 conserva las primeras 117 columnas del CSV técnico y añade [cinco campos de interpolación](Research/Sesgo13/README.md#exportación). Son 122 columnas técnicas y 124 con el modo y el indicador de simulación. El T90 principal y su intervalo conservan su posición. Si el motor se abstiene de estimar el T90 entre cambios, los cinco campos quedan vacíos.
 
 La versión 2.1.12 conserva las primeras 105 columnas y añade [doce campos de comprobación local](Research/Cruce12/README.md#exportación). El CSV técnico tiene 117 columnas. La app añade el modo y el indicador de simulación. Consulta `t90_presentacion` para saber si se admite una cifra y `apoyo_cruce_local` para saber si el color cercano al 90 % la respalda. Una celda vacía en este último campo indica que faltó la comprobación.
 
