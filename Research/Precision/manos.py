@@ -6,7 +6,7 @@ import numpy as np,cv2 as cv
 cv.setNumThreads(1)
 pos=['basal','vecino','tres_dedos','dedo_derecha','doble_campo','pequeno','oscuro','retirada_gradual','textura','cambio_luz']
 neg=['sin_palidez','flash_color','una_dorsal','otro_dedo','dos_dedos','vecino_cambia','enfrentados','desincronizado','dos_manchas','luz_puntual','doble_flash','doble_asimetrico']
-def render(args, *, duration=None, tail=None):
+def render(args, *, duration=None, tail=None, stress=None):
  out,num,k,seed,look,hidden=args
  rng=np.random.default_rng(seed);u=rng.uniform
  hz=int(rng.choice([20,25,30,36]));w,h=162,288
@@ -80,6 +80,8 @@ def render(args, *, duration=None, tail=None):
  if k=='muy_breve':release=round((start+.19)*hz)/hz
  if k=='recorte':post=min(T,.6)
  release=max(release,math.ceil((2.4-post)*hz)/hz)
+ if stress is not None:
+  release+=stress.phase/hz
  length=math.ceil((release+post)*hz)
  direction=int(rng.choice([-1,1]))
  if many:direction=1 if k=='dedo_derecha' else -1
@@ -118,6 +120,8 @@ def render(args, *, duration=None, tail=None):
    if k=='desplazamiento' and q>=0:dx+=1.27*r
    if k=='dedo_distinto' and q>=0:dx+=.92*r
    g=math.exp(-math.log(10)*(max(q,0)/T)**shape) if t>=start else 0
+   if stress is not None and t>=start and k in pos:
+    g=stress.recovery(max(q,0)/T)
    if k=='pulso':g=math.sin(7*t)
    if k=='incompleto':g=1-max(0,q)/T
    im=base+gain*g
@@ -150,6 +154,7 @@ def render(args, *, duration=None, tail=None):
      second=np.minimum((X-tx-dx-dx2)/rr-offset,0)**2+((Y-cy-dy-dy2)/rr)**2
      b=np.clip((1-second)*12,0,1)[:,:,None]
      im=im*(1-b)+b*np.array([63,95,173],'f')
+   if stress is not None:im=stress.capture(im,t)
    p.stdin.write(im.clip(0,255).astype('uint8').tobytes())
   p.stdin.close(); assert p.wait()==0
  return dict(id=fn.stem,operator=look,seed=seed,scene=k,expected=int(k in pos),fps=hz,release=release,t90=T if k in pos else '',power=shape,
