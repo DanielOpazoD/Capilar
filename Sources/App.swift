@@ -340,16 +340,27 @@ struct Curve: View {
         ).font(
           .system(size: 16, weight: .semibold))
         Spacer()
-        Text(m.pulp != nil ? "Banda azul · 4 zonas   /   Tiempo en s" : m.contact ? "Desde la reaparición · segundos" : "Desde la liberación · segundos")
+        Text(m.pulp != nil ? "Azul · 4 zonas    Ámbar · intervalo (s)" : m.contact ? "Desde la reaparición · segundos" : "Desde la liberación · segundos")
           .foregroundStyle(mute)
       }
       GeometryReader { geo in
         let w = geo.size.width - 62
         let h = geo.size.height - 28
-        let duration = min(m.t.last! - m.clockStart, m.clockDuration * 1.32 + 0.3)
+        let duration = m.pulp != nil ? m.t.last! - m.clockStart : min(m.t.last! - m.clockStart, m.clockDuration * 1.32 + 0.3)
         let x: (Double) -> Double = { 40 + w * $0 / duration }
         let y: (Double) -> Double = { h * (1.1 - max(-0.08, min(1.1, $0 / 100))) / 1.18 }
         ZStack(alignment: .topLeading) {
+          if let q=m.quality {
+            let left=x(q.crossing.lower)
+            let right=x(min(duration,q.crossing.upper))
+            Rectangle().fill(Color.orange.opacity(0.15)).frame(width:max(0,right-left),height:h)
+              .offset(x:left)
+            if let t=q.stableFrom {
+              Rectangle().fill(teal.opacity(0.09)).frame(width:max(0,x(duration)-x(t)),height:h)
+                .offset(x:x(t))
+              Rectangle().fill(teal.opacity(0.65)).frame(width:1,height:h).offset(x:x(t))
+            }
+          }
           if m.pulp != nil, m.release > m.clockStart {
             let ww = max(0,x(m.release-m.clockStart)-40)
             Rectangle().fill(mute.opacity(0.10)).frame(width:ww,height:h).offset(x:40)
@@ -401,6 +412,7 @@ struct Content: View {
   @State var showBare = true
   @State var hover = false
   @State var guide = false
+  @State var comparing = false
   var header: some View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
@@ -446,7 +458,7 @@ struct Content: View {
       VStack(spacing: 9) {
         Text("Tiempo de relleno capilar").font(.system(size: 30, weight: .semibold))
         Text(
-          s.pad ? "Muestra la huella y el primer pliegue. Separa los dedos sobre un fondo liso." : s.finger
+          s.pad ? "Muestra la huella y el pliegue. Graba 1–2 s de reposo y al menos 10 s tras soltar." : s.finger
             ? "Arrastra un video del dedo en reposo, la presión del operador y la retirada."
             : "Arrastra una toma fija con reposo, compresión y retorno del color."
         ).font(.system(size: 16))
@@ -497,9 +509,9 @@ struct Content: View {
         Array(
           [
             "Pulpejo analiza la cara de la huella. Puedes grabar en horizontal o vertical. Muestra la punta y el primer pliegue con los dedos separados. Usa un fondo liso que contraste con la piel.",
-            "Mantén la cámara quieta y usa luz difusa. Si puedes, fija la exposición y el balance de blancos. El operador puede llevar guante. Al retirar el dedo, deja el pulpejo a la vista.",
-            "Graba hasta que el color se estabilice y continúa unos segundos. Si parece tardar 3 s, intenta grabar al menos 7,5 s tras la retirada. Cortar antes puede acortar el resultado.",
-            "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. La franja gris precede al pico. La banda azul muestra el rango de cuatro zonas y la línea verde, el retorno conjunto.",
+            "Deja el pulpejo descubierto 1–2 s antes de la presión de tu protocolo. El operador puede llevar guante. Usa luz difusa y, si puedes, fija la exposición y el balance de blancos.",
+            "Tras soltar, graba al menos 10 s sin mover el dedo ni la cámara. Si a los 5 s sigue pálido, graba al menos 15 s tras soltar. Máximo total de 40 s. Parar pronto puede acortar el T90.",
+            "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. Gris indica el tramo hasta el pico, azul las cuatro zonas, ámbar el intervalo técnico y el fondo verde la meseta observada.",
             "El círculo verde sigue el pulpejo. El azul señala el control de luz. Descarta la lectura si cambia el sitio. El modo Pulpejo evita el marcado manual y no cambia de método al rechazar una toma.",
             "En lectura ciega marca el pulpejo, el inicio de la retirada y el retorno visual antes de comparar. Los métodos anteriores conservan su propio inicio de medición.",
           ].enumerated()), id: \.offset
@@ -670,7 +682,9 @@ struct Content: View {
       Text("Lectura visual").font(.headline)
       if let d = s.review.duration {
         Text(fmt(d) + " s").font(.headline.monospacedDigit())
-        if let m = s.result {
+        if s.result?.quality?.reportPoint == false {
+          Text("T90 con intervalo únicamente").foregroundStyle(mute)
+        } else if let m = s.result {
           Text("Diferencia del T90   " + fmt(m.clockDuration - d) + " s").foregroundStyle(mute)
         }
       } else {
@@ -698,16 +712,70 @@ struct Content: View {
     }
     return nil
   }
+  private func interval(_ band:TimeBand) -> String {
+    fmt(band.lower)+"–"+fmt(band.upper)+" s"
+  }
+  private func comparisonDetails(_ q:RecoveryQuality) -> some View {
+    VStack(alignment:.leading,spacing:10) {
+      Text("T90 desde la retirada").font(.headline)
+      Text("Intervalo del cruce  "+interval(q.crossing)).bold()
+      if let f=q.fitted {
+        Text("Ajuste experimental  "+fmt(f.value)+" s")
+        Text("Intervalo del ajuste  "+interval(f))
+        Text("El ajuste estima el color final y usa toda la curva desde el pico visible. El cruce usa la referencia al final del vídeo.")
+      } else {
+        Text("El vídeo no permite estimar un ajuste fiable.")
+      }
+      if let d=q.restDifference {
+        Text("Diferencia entre reposo y final  "+fmt(100*abs(d))+" % de la amplitud.")
+      } else { Text("Sin reposo comparable antes de la presión.") }
+      if let slope=q.slope {Text("Pendiente final  "+fmt(100*slope)+" %/s")}
+      if q.rescued {Text("Se usó una segunda ventana final de 0,76 s.")}
+      Text("Los rangos se calibraron en simulaciones. Con el final recortado, el T90 real puede quedar fuera.").foregroundStyle(mute)
+    }.font(.callout).fixedSize(horizontal:false,vertical:true).foregroundStyle(ink)
+      .frame(width:305,alignment:.leading).padding(18).background(.white)
+  }
   func info(_ clip: Clip) -> some View {
-    VStack(alignment: .leading, spacing: 10) {
-      if let m=s.result,let detail=m.pulp,let span=m.shot {
-        Text("Pulpejo · desde la retirada").font(.headline).foregroundStyle(mint)
-        Text(fmt(m.clockDuration)+" s").font(.system(size:43,weight:.semibold,design:.rounded)).monospacedDigit()
+    VStack(alignment: .leading, spacing: s.result?.pulp != nil ? 7 : 10) {
+      if let m=s.result,let detail=m.pulp,let span=m.shot,let q=m.quality {
+        HStack {
+          Text("T90 desde la retirada").font(.headline).foregroundStyle(mint)
+          Spacer()
+          Button {comparing.toggle()} label: {
+            Label("Cálculo",systemImage:"info.circle")
+          }.buttonStyle(.plain).popover(isPresented:$comparing) {comparisonDetails(q)}
+        }
+        if q.reportPoint {
+          Text(fmt(m.clockDuration)+" s").font(.system(size:34,weight:.semibold,design:.rounded)).monospacedDigit()
+          Text("Rango técnico  "+interval(q.crossing)).font(.callout).monospacedDigit()
+        } else {
+          Text(q.state == .changing ? "Meseta no alcanzada" :
+             q.state == .uncertain ? "Meseta sin confirmar" : "Precisión limitada")
+            .font(.callout.bold()).foregroundStyle(.yellow)
+          Text(interval(q.crossing)).font(.system(size:27,weight:.semibold,design:.rounded))
+            .lineLimit(1).minimumScaleFactor(0.8).monospacedDigit()
+          Text(q.state == .stable ? "Rango técnico experimental" : "Rango del cruce · sin cota fiable").font(.callout)
+        }
+        if let start=q.stableFrom {
+          Button {s.seek(m.clockStart+start)} label: {
+            HStack {
+              Text("Color estable desde")
+              Spacer()
+              Text(fmt(m.clockStart+start)+" s").monospacedDigit()
+              Image(systemName:"arrow.up.right.circle")
+            }.foregroundStyle(mint)
+          }.buttonStyle(.plain)
+        } else if let f=q.fitted {
+          Text("Ajuste exploratorio  "+interval(f)).font(.callout).foregroundStyle(.white.opacity(0.9))
+        } else {
+          Text("Ajuste no estimable").font(.callout)
+        }
+        Divider().background(.white.opacity(0.35))
         let moments=[m.clockStart,m.t[span.lowerBound],m.release,m.end]
         ForEach(0..<4,id: \.self) { i in
           Button {s.seek(moments[i])} label: {
             HStack {
-              Text(["Inicio de retirada","Pulpejo despejado","Pico visible","Retorno al 90 %"][i])
+              Text(["Inicio de retirada","Pulpejo despejado","Pico visible","Cruce observado (90 %)"][i])
               Spacer()
               Text(fmt(moments[i])+" s").monospacedDigit()
               Image(systemName:"arrow.up.right.circle").foregroundStyle(mint)
@@ -718,7 +786,10 @@ struct Content: View {
         Text("Verde · pulpejo     Azul · control").font(.callout.bold()).foregroundStyle(mint)
         Text((detail.chromatic ? "4 zonas · G/R y verde · " : "4 cuadrantes · dispersión ")+fmt(m.spread)+" s").font(.callout)
           .help("Mediana de las diferencias absolutas entre el cruce del 90 % de cada zona y el cruce conjunto. El retorno se interpola entre dos cuadros visibles.")
-        Text((detail.flags.contains("apertura_segmentada") ? "La red confirmó el despeje. " : detail.flags.contains("mitades_segmentadas") ? "Se contrastaron lados opuestos. " : "")+(detail.hasRest ? "" : "Sin reposo inicial visible. ")+(detail.flags.contains("rojo_al_limite") ? "Rojo cerca del límite. " : "")+"El inicio del movimiento puede preceder al cese de presión.").font(.callout).foregroundStyle(.white.opacity(0.86)).fixedSize(horizontal:false,vertical:true)
+        Text((detail.flags.contains("rojo_al_limite") ? "Rojo al límite. " : "") +
+          (q.state == .stable ? "La retirada puede preceder al cese de presión." :
+           "Mantén la toma fija 10–15 s tras soltar. El tiempo real puede quedar fuera del rango."))
+          .font(.callout).foregroundStyle(.white.opacity(0.86)).fixedSize(horizontal:false,vertical:true)
         Spacer(minLength:0)
         Button {s.export()} label: {
           Label("Exportar curva CSV",systemImage:"square.and.arrow.up").frame(maxWidth:.infinity)

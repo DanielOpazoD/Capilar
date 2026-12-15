@@ -6,7 +6,7 @@ import numpy as np,cv2 as cv
 cv.setNumThreads(1)
 pos=['basal','vecino','tres_dedos','dedo_derecha','doble_campo','pequeno','oscuro','retirada_gradual','textura','cambio_luz']
 neg=['sin_palidez','flash_color','una_dorsal','otro_dedo','dos_dedos','vecino_cambia','enfrentados','desincronizado','dos_manchas','luz_puntual','doble_flash','doble_asimetrico']
-def render(args, *, duration=None, tail=None, stress=None):
+def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recording=None):
  out,num,k,seed,look,hidden=args
  rng=np.random.default_rng(seed);u=rng.uniform
  hz=int(rng.choice([20,25,30,36]));w,h=162,288
@@ -65,6 +65,7 @@ def render(args, *, duration=None, tail=None, stress=None):
    base=base*(1-m3)+cv.warpAffine(face,third,(w,h))*m3
   other=cv.warpAffine(patch,move,(w,h))[:,:,None]*np.array([0,.21*tone,.12*tone],'f')
  start=0 if hidden else u(.65,1.55)
+ if rest_time is not None:start=rest_time
  hold=u(.22,.58) if k=='breve' else u(.68,2.85)
  release=round((start+hold)*hz)/hz
  T=u(.44,.72) if k=='rapido' else u(2.5,4.3) if k=='lento' else u(.62,2.26)
@@ -75,6 +76,7 @@ def render(args, *, duration=None, tail=None, stress=None):
   assert k in pos and duration>0 and tail is not None and tail>=0
   T=duration
   post=T+tail
+ if recording is not None:post=recording
  if k=='incompleto':post=T*.45
  if k=='doble':post+=3.8
  if k=='muy_breve':release=round((start+.19)*hz)/hz

@@ -16,7 +16,7 @@ GROUPS = ('banco','sala','campo')
 LEVELS = (.5,.63,.8,.9)
 
 def load(group, folder):
-    labels = BASE/('build' if group=='adversos' else 'origen/build')/(group+'.csv')
+    labels = BASE/('build' if group in ('adversos','grabacion') else 'origen/build')/(group+'.csv')
     truth = audit.read(labels)
     actual = audit.preds(BASE/folder/(group+'.jsonl'))
     assert len(truth)==len(actual)
@@ -167,5 +167,13 @@ def report():
                             previo=int('seconds' in z['old']),estado=p['state'],puntual=int(p['point'])))
     if details:audit.write(BASE/'controles.csv',details)
 
+def protocol():
+    items=list(data('grabacion'))
+    assert len(items)==220
+    rows=[summarize(k,[r for r in items if r['r']['serie']==k]) for k in ('breve','guia','controles')]
+    for r in rows:
+        print(*[r[k] for k in ('grupo','maniobras','antes','ahora','mesetas','puntuales','fp_antes','fp_ahora','fp_nuevos','pares','cruce_pares_s','ajuste_pares_s')])
+    audit.write(BASE/'grabacion.csv',rows)
+
 if __name__=='__main__':
-    {'calibrar':calibrate,'evaluar':report}[sys.argv[1]]()
+    {'calibrar':calibrate,'evaluar':report,'grabacion':protocol}[sys.argv[1]]()
