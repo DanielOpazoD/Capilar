@@ -49,13 +49,13 @@ import SwiftUI
     precondition(m.seconds<=m.clockDuration && m.end>m.release)
     precondition(m.box(at:0)==nil && m.box(at:m.end) != nil && m.nail==nil)
     let lines=m.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
-    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==122})
+    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==130})
     guard let quality=m.quality else {throw Problem("Falta el control de meseta.")}
     precondition(Array(lines[0].dropFirst(36)).map(String.init)==RecoveryQuality.csvNames+MotorReview.csvNames)
     precondition(abs(quality.crossing.value-m.clockDuration)<1e-6)
     for j in clip.time.indices {
       let row=lines[j+1]
-      precondition(row[0]=="2.1.13")
+      precondition(row[0]=="2.1.14")
       precondition(abs(Double(row[8])!-(m.end-m.clockStart))<0.00001)
       precondition(row[67]==m.motorReview!.context.rawValue && row[68]==m.motorReview!.engine.rawValue)
       precondition(row[69].isEmpty == (m.motorReview?.value == nil))
@@ -104,7 +104,7 @@ import SwiftUI
     precondition(details.worst>=0 && details.worst<0.14)
     let review=Review(visible:m.clockStart,returned:m.end,point:.zero,reason:"medible")
     let text=review.row(key:"prueba",simulation:true,model:m,hint:nil,lightCheck:"pulpejo")
-    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==107})
+    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==115})
     precondition(text.contains("t90_desde_retirada_s") && text.contains("retirada_lector_s"))
     precondition(text.split(separator:"\n")[1].split(separator:",",omittingEmptySubsequences:false)[14]=="0.000000")
     do {_ = try Decision.run(clip,url:path,engine:engine,point:.zero,level:.pulp);preconditionFailure()}
@@ -164,7 +164,7 @@ import SwiftUI
       let rows=a.export14().split(separator:"\n").dropFirst()
       for line in rows {
         let r=line.split(separator:",",omittingEmptySubsequences:false)
-        precondition(r.count==122 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
+        precondition(r.count==130 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
         precondition(abs(Double(r[7])!-a.end)<0.000001)
       }
     }
@@ -307,6 +307,31 @@ import SwiftUI
     if let cg=ImageRenderer(content:frozenDetail).cgImage {
       try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/repetidos218.png"))
     }
+    if let folder=ProcessInfo.processInfo.environment["CAPILAR_CURVE_FIXTURES"] {
+      for (path,alert) in [("prueba/0238.mp4",false), ("formas/0149.mp4",true)] {
+        let u=URL(fileURLWithPath:folder).appendingPathComponent(path)
+        let result=try Decision.run(Reader.read(u,preparingPulp:true),url:u,engine:engine,level:.pulp)
+        guard let q=result.quality,let d=result.motorReview else {throw Problem("Falta revisión.")}
+        let exported=result.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+        precondition(exported[0][122]=="curva_familia" && exported[0][129]=="alerta_luz_tardia")
+        precondition(d.lightConflict==alert)
+        for row in exported.dropFirst() {
+          precondition(row.count==130 && abs(Double(row[8])!-q.crossing.value)<1e-6)
+          if alert {
+            precondition(row[129]=="1" && row[122...128].allSatisfy{$0.isEmpty})
+          } else {
+            precondition(row[123]=="apoyo_experimental" && !q.reportPoint)
+            precondition(row[122]=="Potencia" && row[129].isEmpty)
+            precondition(abs(Double(row[124])!-d.curve!.seconds)<1e-6)
+          }
+        }
+        s.result=result
+        let image=ImageRenderer(content:Content(s:s).comparisonDetails(q))
+        guard let cg=image.cgImage else {throw Problem("Falta la revisión de curvas.")}
+        try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(
+          to:URL(fileURLWithPath:alert ? "build/luz2114.png" : "build/curvas2114.png"))
+      }
+    }
     // El guion de Sesgo13 proporciona un archivo sintético de desarrollo.
     if let filename=ProcessInfo.processInfo.environment["CAPILAR_REFRESH_FIXTURE"] {
       let url=URL(fileURLWithPath:filename)
@@ -318,7 +343,7 @@ import SwiftUI
       let csv=tested.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
       precondition(csv[0][117]=="t90_entre_cambios_s")
       for row in csv.dropFirst() {
-        precondition(row.count==122 && abs(Double(row[8])!-q.crossing.value)<1e-6)
+        precondition(row.count==130 && abs(Double(row[8])!-q.crossing.value)<1e-6)
         precondition(abs(Double(row[117])!-update.value)<1e-6)
         precondition(abs(Double(row[118])!-(update.value-q.crossing.value))<1e-6)
         precondition(Int(row[119])==update.zones && Int(row[120])==update.runs)
@@ -326,10 +351,10 @@ import SwiftUI
       }
       var limited=q
       limited.reportPoint=false
-      precondition(MotorReview.fields(tested.motorReview,quality:limited).suffix(5).allSatisfy{$0.isEmpty})
+      precondition(MotorReview.fields(tested.motorReview,quality:limited).dropLast(8).suffix(5).allSatisfy{$0.isEmpty})
       limited=q
       limited.glareVotes=3
-      precondition(MotorReview.fields(tested.motorReview,quality:limited).suffix(5).allSatisfy{$0.isEmpty})
+      precondition(MotorReview.fields(tested.motorReview,quality:limited).dropLast(8).suffix(5).allSatisfy{$0.isEmpty})
       s.result=tested
       let preview=ImageRenderer(content:Content(s:s).comparisonDetails(q))
       guard let image=preview.cgImage else {throw Problem("Falta la comparación entre cruces.")}

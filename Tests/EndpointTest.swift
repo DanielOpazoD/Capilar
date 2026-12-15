@@ -86,8 +86,8 @@ import Foundation
     let fast=Array(repeating:t.map{sample(pow(10.0,-pow($0/4,1.45)))},count:4)
     precondition(review(fast,regular).localStatus == .limited)
     let exported=MotorReview.fields(checked,quality:q)
-    precondition(exported.count==MotorReview.csvNames.count && exported.dropLast(5).last=="concordancia_local" && exported.dropLast(6).suffix(11).allSatisfy{Double($0) != nil})
-    precondition(MotorReview.fields(nil,quality:q).suffix(17).allSatisfy{$0.isEmpty})
+    precondition(exported.count==MotorReview.csvNames.count && exported.dropLast(13).last=="concordancia_local" && exported.dropLast(14).suffix(11).allSatisfy{Double($0) != nil})
+    precondition(MotorReview.fields(nil,quality:q).suffix(25).allSatisfy{$0.isEmpty})
     print("Proyección, controles de color, pausas locales, signos, identidad y exportación correctos.")
   }
 }

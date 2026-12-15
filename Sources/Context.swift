@@ -356,7 +356,9 @@ extension MotorReview {
     "desviacion_zonas_s","desviacion_pares_s","suma_espacial_s","suma_local_s",
     "tolerancia_local_s","cambios_antes_90","cambios_desde_90","apoyo_cruce_local",
     "t90_entre_cambios_s","entre_cambios_menos_observado_s","zonas_interpoladas",
-    "tramos_rgb_interpolados","mayor_tramo_rgb_s"
+    "tramos_rgb_interpolados","mayor_tramo_rgb_s",
+    "curva_familia","curva_revision","t90_curva_experimental_s","curva_rms_bloques",
+    "curva_rms_exponencial","curva_rms_final","curvas_competitivas","alerta_luz_tardia"
   ]
   static func fields(_ decision:MotorReview?,quality:RecoveryQuality?=nil) -> [String] {
     let limits=quality?.limitations.map(\.rawValue).joined(separator:"|") ?? ""
@@ -378,6 +380,10 @@ extension MotorReview {
     if let q=quality,q.reportPoint,!q.glareWarning,let r=decision?.refresh {
       check += [f(r.value),f(r.value-q.crossing.value),String(r.zones),String(r.runs),f(r.longest)]
     } else {check += Array(repeating:"",count:5)}
+    if let c=decision?.curve {
+      check += [c.family,c.status.rawValue,f(c.seconds),f(c.rms),f(c.simple),f(c.late),String(c.competitive)]
+    } else {check += Array(repeating:"",count:7)}
+    check.append(decision?.endpoint == nil ? "" : (decision?.lightConflict == true ? "1":"0"))
     guard let d=decision else {
       return Array(repeating:"",count:csvNames.count-1-identity.count-check.count)+[limits]+identity+check
     }
