@@ -86,6 +86,14 @@ struct MotorReview {
   var temporal:TemporalReview?
   var endpoint:EndpointReview?
   var refresh:RefreshReview?
+  var curve:CurveEvidence?
+  // Dos contrastes concordantes frente al mismo cruce durante un cambio
+  // óptico. Son datos de la misma grabación y pueden compartir sesgo.
+  var lightConflict:Bool {
+    guard let e=endpoint,follow.opticalRange>0.015 else {return false}
+    let m=max(0.15,0.05*e.observed)
+    return e.observed-e.green>0.5*m && (e.observed-e.luma>m || e.observed-e.early>m)
+  }
   enum LocalStatus:String {
     case conflict = "discrepancia_extrema"
     case limited = "apoyo_limitado"
@@ -656,4 +664,19 @@ struct RefreshReview {
           abs(value-c)<=margin,abs(value-c)>=0.5*q.frame else {return nil}
     return RefreshReview(value:value,zones:affected.count,longest:longest,runs:runs)
   }
+}
+
+// Resultado de investigación. No es una segunda medición clínicamente calibrada.
+struct CurveEvidence {
+  enum Status:String {
+    case unclear = "ventaja_insuficiente"
+    case optics = "control_optico_insuficiente"
+    case unstable = "tiempo_inestable"
+    case support = "apoyo_experimental"
+  }
+  let family:String
+  let rms,simple,late:Double
+  let competitive:Int
+  let seconds:Double
+  let status:Status
 }

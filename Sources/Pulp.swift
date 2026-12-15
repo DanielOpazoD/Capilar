@@ -881,6 +881,10 @@ enum Pulp {
       presentation.limitations.append(.possibleGlare)
     }
     if !presentation.limitations.isEmpty {presentation.reportPoint=false}
+    if let review=result.motorReview,!detail.chromatic,detail.gains==nil {
+      result.motorReview?.curve=CurveCheck.inspect(t,zones,sectorRGB,quality:presentation,
+                                    review:review,worst:detail.worst,gap:m.spread)
+    }
     result.quality=presentation
     return result
   }

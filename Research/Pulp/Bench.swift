@@ -45,6 +45,12 @@ import Foundation
           r["following"]=d.followUp;r["needed"]=d.needed;r["controlRange"]=d.controlRange
           r["disagreement"]=d.disagreement
           if ProcessInfo.processInfo.environment["CAPILAR_AUDIT"]=="1" {
+            if d.lightConflict {r["lightConflict"]=true}
+            if let v=d.curve {
+              r["curveStatus"]=v.status.rawValue;r["curveFamily"]=v.family
+              r["curveTime"]=v.seconds;r["curveRMS"]=v.rms;r["curveTail"]=v.late
+              r["curveSimple"]=v.simple;r["curveModels"]=v.competitive
+            }
             if let u=d.refresh {
               r["refresh90"]=u.value;r["refreshZones"]=u.zones
               r["refreshLongest"]=u.longest;r["refreshRuns"]=u.runs
