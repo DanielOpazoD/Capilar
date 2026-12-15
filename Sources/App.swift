@@ -30,6 +30,7 @@ private extension PointLimit {
     case .axis: return "El eje solo se distingue por contraste local"
     case .spectrum: return "Se necesitó verificar el reflejo en cuatro zonas"
     case .exposureSupport: return "Se necesitó compensar la exposición"
+    case .possibleGlare: return "Posible reflejo en varias zonas. Repite con luz difusa."
     case .gradual: return "La retirada prolongó la oclusión"
     }
   }

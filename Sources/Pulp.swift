@@ -802,15 +802,12 @@ enum Pulp {
       throw Problem("No se pudo evaluar la estabilidad del color.")
     }
     let sectorRGB=detail.sectorRGB.map{Array($0.dropFirst(index))}
-    // La incertidumbre por sí sola no elimina ningún intervalo. Solo se
-    // aplica en una retirada parcialmente oculta, con seguimiento largo y
-    // sin un ajuste reproducible. No se reintenta en otra región.
-    if quality.state == .uncertain,quality.fitted == nil,
-       m.t[region.lowerBound]-m.clockStart>0.20,
-       t.last!>=max(2,3*quality.crossing.value),
-       let votes=GlareReview.votes(t,sectorRGB,crossing:quality.crossing.value),votes>=3 {
-      throw Problem("Posible reflejo en varias zonas. El inicio quedó cubierto y el color no se pudo confirmar. Repite con luz difusa.")
-    }
+    // Un patrón RGB ambiguo no basta para suprimir un intervalo.
+    // Esperar también la revisión de la cola, la resolución y la referencia.
+    let suspectLight = quality.state == .uncertain && quality.fitted == nil &&
+        m.t[region.lowerBound]-m.clockStart>0.20 &&
+        t.last!>=max(2,3*quality.crossing.value) &&
+        (GlareReview.votes(t,sectorRGB,crossing:quality.crossing.value) ?? 0)>=3
     if rescued {
       // Una alternativa nunca entrega una cifra puntual. Si aún hay
       // pendiente, exigir además reposo previo y asíntota concordantes.
@@ -857,6 +854,12 @@ enum Pulp {
     if let review=result.motorReview {
       presentation.limitations+=review.pointLimits
     } else {presentation.limitations.append(.missingReview)}
+    if suspectLight {
+      if LightCaution.requiresRejection(presentation.limitations) {
+        throw Problem("Posible reflejo en varias zonas. El inicio quedó cubierto y el color no se pudo confirmar. Repite con luz difusa.")
+      }
+      presentation.limitations.append(.possibleGlare)
+    }
     if !presentation.limitations.isEmpty {presentation.reportPoint=false}
     result.quality=presentation
     return result

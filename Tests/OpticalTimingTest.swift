@@ -8,6 +8,10 @@ import Foundation
     func rgb(_ signal:[Double], red:Double=0.15, blue:Double=0.55) -> [RGB] {
       signal.map{RGB(r:140+20*red*$0,g:100+20*$0,b:80+20*blue*$0)}
     }
+    precondition(!LightCaution.requiresRejection([.fit]))
+    precondition(LightCaution.requiresRejection([.fit,.plateau]))
+    precondition(LightCaution.requiresRejection([.fit,.repeated]))
+    precondition(LightCaution.requiresRejection([.fit,.optical]))
     let normal=rgb(curve),flash=rgb(curve,red:0.35,blue:0.90)
     let plain=Array(repeating:normal,count:4)
     for count in 0...4 {

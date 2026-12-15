@@ -23,6 +23,7 @@ enum PointLimit: String {
   case spatial = "contraste_desigual"
   case growing = "ajuste_creciente"
   case optical = "control_variable"
+  case possibleGlare = "posible_reflejo_rgb"
   case missingReview = "revision_incompleta"
   case axis = "eje_local"
   case spectrum = "espectro_local"
@@ -384,5 +385,12 @@ extension RecoveryQuality {
       row += [f(band.value),f(band.lower),f(band.upper)]
     }
     return row
+  }
+}
+
+enum LightCaution {
+  // Un fallo de ajuste no equivale a una cola inestable.
+  static func requiresRejection(_ limits:[PointLimit]) -> Bool {
+    limits.contains(.plateau) || limits.contains(.optical) || limits.contains(.repeated)
   }
 }
