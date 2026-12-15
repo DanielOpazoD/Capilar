@@ -1,10 +1,32 @@
 import Foundation
+import CryptoKit
 #if os(iOS)
 import XCTest
 @testable import Capilar
 #endif
 
 enum Parity {
+  // Solo para los patrones sintéticos empaquetados. Permite separar una
+  // diferencia de decodificación de otra en el motor o en la presentación.
+  private static func diagnostic(_ url: URL) {
+    let label = url.deletingPathExtension().lastPathComponent
+    do {
+      let clip = try Reader.read(url, preparingPulp: true)
+      var hash = SHA256()
+      for frame in clip.palm?.frames ?? [] { hash.update(data: Data(frame.bytes)) }
+      let digest = hash.finalize().prefix(8).map { String(format:"%02x", $0) }.joined()
+      let prefix = "Paridad \(label) RGB=\(digest) cuadros=\(clip.time.count)"
+      do {
+        let result = try PhoneReading.analyze(url)
+        let m = result.measurement
+        let q = result.quality
+        let log = "\(prefix) retirada=\(m.clockStart) cruce=\(m.clockDuration) intervalo=\(result.interval) cifra=\(q.reportPoint) frenos=\(q.limitations.map(\.rawValue))\n"
+        FileHandle.standardError.write(Data(log.utf8))
+      } catch {
+        FileHandle.standardError.write(Data("\(prefix) rechazo=\(error.localizedDescription)\n".utf8))
+      }
+    } catch { FileHandle.standardError.write(Data("Paridad \(label) error de lectura\n".utf8)) }
+  }
   // Referencia fija producida por Capilar para Mac en 815fa6f.
   // Exigir la misma decisión, las mismas centésimas y menos de 5 ms internos.
   static func check(_ test: Bool, _ label: String) throws {
@@ -20,6 +42,8 @@ enum Parity {
     }
     let sample = try PhoneMovie.sample()
     let source = sample.url
+    diagnostic(source)
+    for name in ["Pulpejo", "Lento", "Destello", "Patron"] { diagnostic(try file(name)) }
     let screen = try PhoneReading.analyze(source)
     try check(screen.seconds != nil && PhoneReading.format(screen.seconds!) == "1,38", "cifra")
     try check(screen.interval == "1,05–1,62 s" && screen.quality.state == .stable, "rango")
