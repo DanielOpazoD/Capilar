@@ -40,12 +40,12 @@ def make(task):
     return row
 
 
-if __name__=='__main__':
+def generate(tasks):
     for name in VARIANTS:
         Path('build',name).mkdir(parents=True,exist_ok=False)
     rows=[]
     with ProcessPoolExecutor(int(os.getenv('THREADS',6))) as pool:
-        for row in pool.map(make,plan()):
+        for row in pool.map(make,tasks):
             rows.append(row)
             if len(rows)%40==0:
                 print('series',len(rows),flush=True)
@@ -54,3 +54,7 @@ if __name__=='__main__':
             writer=csv.DictWriter(f,fieldnames=rows[0])
             writer.writeheader()
             writer.writerows(rows)
+
+
+if __name__=='__main__':
+    generate(plan())
