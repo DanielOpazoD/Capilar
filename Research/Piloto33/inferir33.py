@@ -14,7 +14,9 @@ def weights(arm):
 
 
 def predictions(raw):
-    return np.stack([ensemble(ROOT,arm,raw) for arm in ARMS],1)
+    from dilatar33 import NAME,EXTRA
+    extra=ensemble(ROOT,NAME,raw,EXTRA)
+    return np.stack([ensemble(ROOT,arm,raw) for arm in ARMS]+[extra],1)
 
 
 def run(bank):
@@ -49,6 +51,11 @@ def read(bank,keys):
             v=f['values']
             out.append(np.column_stack([v.mean(1),v[:,:,0].std(1)]))
             seeds.append(v[:,:,0])
+    with np.load(ROOT/'pred'/f'{bank}-extra.npz') as f:
+        if not np.array_equal(f['keys'],keys):
+            raise ValueError('Desalineación del reloj auxiliar')
+        # Solo se combina su estimación. No participa en la confianza.
+        out.append(np.column_stack([f['pred'],np.zeros((len(keys),4))]))
     return np.stack(out,1),np.stack(seeds,1)
 
 
