@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 33](Research/Piloto33/README.md) compara siete representaciones de color y tiempo e investiga los finales lentos. En 1.152 recuperaciones simuladas nuevas subió de 422 a 479 aciertos con error inferior a 0,50 s. Ambos lectores dieron cero falsas alarmas en 1.568 controles. Al repetir el examen de la ronda 31 bajó de 725 a 663 aciertos. El piloto se conserva en investigación, separado del motor de las aplicaciones.
+
 La [ronda 32](Research/Anatomia32/README.md) comprueba si el reloj comienza y termina sobre el pulpejo que recibió la presión. En 800 recuperaciones sintéticas con varios dedos, el lector de 31 emitió 501 cifras y acertó 236 con error inferior a 0,50 s. La nueva red con comprobación del contacto emitió 539 y acertó 363. Cuando solo cambiaba de color el vecino, las falsas alarmas bajaron de 385 a cero en 2.000 controles. Aun con el centro bien situado, una cuadrícula incluyó parte del vecino en 17 lecturas. La prueba es experimental y las aplicaciones mantienen el lector de 2.1.16.
 
 La [ronda 31](Research/Estabilidad31/README.md) estudia la repetibilidad y qué parte del video usar para estimar el color de reposo. En el último examen sintético, sobre las mismas 877 lecturas de 1.344 recuperaciones, los aciertos con error inferior a 0,50 s pasaron de 398 con la referencia corta a 440 con una mezcla fija y 447 con la mezcla adaptativa. Las tres estrategias conservaron los mismos tres falsos positivos en 336 controles. La mayor ganancia se observó en tiempos de 8 s o más y se perdieron cuatro aciertos entre 6 y menos de 8 s frente a la referencia corta. El lector permanece en investigación.
