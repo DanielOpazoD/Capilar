@@ -1,0 +1,7 @@
+# Ronda 20 · protocolo
+
+Mantener el T90 observado y el tiempo cero de la retirada. Desarrollar sobre los lotes históricos y las salidas de Fuentes19. La reserva 2.1.5 se excluye. En el banco ciego, mantener ocultas las predicciones hasta congelar el algoritmo. Cada fila se mide una sola vez y las alternativas ven la misma señal.
+
+Generar 800 escenas nuevas de 0,5 a 10 s, con 480 completos, 240 controles y 80 cortes. La mitad de los índices se copian a HEVC y H.264. Dos niveles de compresión por códec, equilibrados por diseño con la mejora simulada de cámara. Verificar todas las marcas de presentación. Las copias se agrupan con su original. Analizar los estratos y los resultados globales sin tratar las copias como personas.
+
+Evaluar únicamente **adiciones** al perfil experimental de Fuentes19. Mantener cada cifra previa del perfil, sin reinterpretar sus errores. Aceptar cada nueva cifra solo si la peor diferencia entre valor observado y mostrado a centésimas frente a t90_visible es estrictamente inferior a 0,50 s. Un error nuevo en cualquier variante, una nueva cifra en controles o cortes o una discrepancia entre la simulación del modelo y Swift descartan la ampliación. Exigir al menos cinco maniobras nuevas con cifra y alguna ganancia en copias. El perfil sigue siendo opcional y de investigación. Si falla, ensayar otra regla congelada con semillas distintas. Los resultados principales de la aplicación y su CSV no cambian.
