@@ -1,0 +1,769 @@
+{
+  "total": {
+    "combined": {
+      "n": 672,
+      "read": 434,
+      "hits": 113,
+      "mae": 1.37613,
+      "p90": 2.92986,
+      "controls": 336,
+      "fp": 43,
+      "bad": 163
+    },
+    "adapted": {
+      "n": 672,
+      "read": 434,
+      "hits": 139,
+      "mae": 1.07075,
+      "p90": 2.26578,
+      "controls": 336,
+      "fp": 43,
+      "bad": 104
+    },
+    "context": {
+      "n": 672,
+      "read": 434,
+      "hits": 131,
+      "mae": 1.10387,
+      "p90": 2.35003,
+      "controls": 336,
+      "fp": 43,
+      "bad": 112
+    },
+    "transient": {
+      "n": 672,
+      "read": 434,
+      "hits": 139,
+      "mae": 1.1153,
+      "p90": 2.41358,
+      "controls": 336,
+      "fp": 43,
+      "bad": 122
+    },
+    "guardC": {
+      "n": 672,
+      "read": 415,
+      "hits": 135,
+      "mae": 1.08945,
+      "p90": 2.34878,
+      "controls": 336,
+      "fp": 24,
+      "bad": 114
+    },
+    "strictC": {
+      "n": 672,
+      "read": 368,
+      "hits": 118,
+      "mae": 1.08366,
+      "p90": 2.27954,
+      "controls": 336,
+      "fp": 15,
+      "bad": 100
+    },
+    "doubleC": {
+      "n": 672,
+      "read": 387,
+      "hits": 127,
+      "mae": 1.07184,
+      "p90": 2.27975,
+      "controls": 336,
+      "fp": 17,
+      "bad": 105
+    }
+  },
+  "coherence": {
+    "shared": {
+      "n": 649,
+      "auc": 0.73763,
+      "brier": 0.21126,
+      "synced": 0.57579,
+      "different": 0.42501,
+      "correct": 446,
+      "pairs": 320,
+      "right": 228
+    },
+    "sharedC": {
+      "n": 649,
+      "auc": 0.93975,
+      "brier": 0.10072,
+      "synced": 0.80187,
+      "different": 0.23485,
+      "correct": 548,
+      "pairs": 320,
+      "right": 278
+    }
+  },
+  "aucCI": [
+    0.17161,
+    0.23208
+  ],
+  "change": {
+    "combined": {
+      "delta": -0.26084,
+      "maeCI": [
+        -0.32822,
+        -0.19488
+      ],
+      "hitsCI": [
+        1.04167,
+        6.69643
+      ],
+      "gain": 56,
+      "loss": 30
+    },
+    "adapted": {
+      "delta": 0.04455,
+      "maeCI": [
+        0.00792,
+        0.083
+      ],
+      "hitsCI": [
+        -2.23214,
+        2.23214
+      ],
+      "gain": 26,
+      "loss": 26
+    },
+    "context": {
+      "delta": 0.01143,
+      "maeCI": [
+        -0.00634,
+        0.03022
+      ],
+      "hitsCI": [
+        -0.59524,
+        2.97619
+      ],
+      "gain": 23,
+      "loss": 15
+    }
+  },
+  "shifted": {
+    "True": {
+      "coherence": {
+        "shared": {
+          "n": 322,
+          "auc": 0.68882,
+          "brier": 0.22859,
+          "synced": 0.54607,
+          "different": 0.42472,
+          "correct": 206,
+          "pairs": 158,
+          "right": 101
+        },
+        "sharedC": {
+          "n": 322,
+          "auc": 0.88318,
+          "brier": 0.13944,
+          "synced": 0.74784,
+          "different": 0.30164,
+          "correct": 248,
+          "pairs": 158,
+          "right": 128
+        }
+      },
+      "total": {
+        "combined": {
+          "n": 336,
+          "read": 189,
+          "hits": 46,
+          "mae": 1.40214,
+          "p90": 2.87916,
+          "controls": 168,
+          "fp": 12,
+          "bad": 72
+        },
+        "adapted": {
+          "n": 336,
+          "read": 189,
+          "hits": 55,
+          "mae": 1.14118,
+          "p90": 2.42976,
+          "controls": 168,
+          "fp": 12,
+          "bad": 51
+        },
+        "context": {
+          "n": 336,
+          "read": 189,
+          "hits": 56,
+          "mae": 1.17662,
+          "p90": 2.54358,
+          "controls": 168,
+          "fp": 12,
+          "bad": 55
+        },
+        "transient": {
+          "n": 336,
+          "read": 189,
+          "hits": 55,
+          "mae": 1.20035,
+          "p90": 2.59171,
+          "controls": 168,
+          "fp": 12,
+          "bad": 56
+        },
+        "guardC": {
+          "n": 336,
+          "read": 178,
+          "hits": 52,
+          "mae": 1.19091,
+          "p90": 2.59328,
+          "controls": 168,
+          "fp": 7,
+          "bad": 52
+        },
+        "strictC": {
+          "n": 336,
+          "read": 155,
+          "hits": 44,
+          "mae": 1.20611,
+          "p90": 2.53553,
+          "controls": 168,
+          "fp": 6,
+          "bad": 46
+        },
+        "doubleC": {
+          "n": 336,
+          "read": 166,
+          "hits": 50,
+          "mae": 1.16555,
+          "p90": 2.45288,
+          "controls": 168,
+          "fp": 4,
+          "bad": 47
+        }
+      }
+    },
+    "False": {
+      "coherence": {
+        "shared": {
+          "n": 327,
+          "auc": 0.78552,
+          "brier": 0.1942,
+          "synced": 0.60478,
+          "different": 0.42531,
+          "correct": 240,
+          "pairs": 162,
+          "right": 127
+        },
+        "sharedC": {
+          "n": 327,
+          "auc": 0.97845,
+          "brier": 0.06258,
+          "synced": 0.85459,
+          "different": 0.16847,
+          "correct": 300,
+          "pairs": 162,
+          "right": 150
+        }
+      },
+      "total": {
+        "combined": {
+          "n": 336,
+          "read": 245,
+          "hits": 67,
+          "mae": 1.35607,
+          "p90": 2.96133,
+          "controls": 168,
+          "fp": 31,
+          "bad": 91
+        },
+        "adapted": {
+          "n": 336,
+          "read": 245,
+          "hits": 84,
+          "mae": 1.01642,
+          "p90": 2.13333,
+          "controls": 168,
+          "fp": 31,
+          "bad": 53
+        },
+        "context": {
+          "n": 336,
+          "read": 245,
+          "hits": 75,
+          "mae": 1.04775,
+          "p90": 2.18686,
+          "controls": 168,
+          "fp": 31,
+          "bad": 57
+        },
+        "transient": {
+          "n": 336,
+          "read": 245,
+          "hits": 84,
+          "mae": 1.04969,
+          "p90": 2.22172,
+          "controls": 168,
+          "fp": 31,
+          "bad": 66
+        },
+        "guardC": {
+          "n": 336,
+          "read": 237,
+          "hits": 83,
+          "mae": 1.01325,
+          "p90": 2.16431,
+          "controls": 168,
+          "fp": 17,
+          "bad": 62
+        },
+        "strictC": {
+          "n": 336,
+          "read": 213,
+          "hits": 74,
+          "mae": 0.99456,
+          "p90": 2.09203,
+          "controls": 168,
+          "fp": 9,
+          "bad": 54
+        },
+        "doubleC": {
+          "n": 336,
+          "read": 221,
+          "hits": 77,
+          "mae": 1.00146,
+          "p90": 2.1601,
+          "controls": 168,
+          "fp": 13,
+          "bad": 58
+        }
+      }
+    }
+  },
+  "variant": {
+    "AA": {
+      "combined": {
+        "n": 168,
+        "read": 110,
+        "hits": 32,
+        "mae": 1.40178,
+        "p90": 2.9461,
+        "controls": 0,
+        "fp": 0,
+        "bad": 42
+      },
+      "adapted": {
+        "n": 168,
+        "read": 110,
+        "hits": 32,
+        "mae": 1.13258,
+        "p90": 2.41974,
+        "controls": 0,
+        "fp": 0,
+        "bad": 30
+      },
+      "context": {
+        "n": 168,
+        "read": 110,
+        "hits": 29,
+        "mae": 1.20013,
+        "p90": 2.53337,
+        "controls": 0,
+        "fp": 0,
+        "bad": 34
+      },
+      "transient": {
+        "n": 168,
+        "read": 110,
+        "hits": 29,
+        "mae": 1.24961,
+        "p90": 2.57606,
+        "controls": 0,
+        "fp": 0,
+        "bad": 38
+      },
+      "guardC": {
+        "n": 168,
+        "read": 104,
+        "hits": 26,
+        "mae": 1.24132,
+        "p90": 2.55404,
+        "controls": 0,
+        "fp": 0,
+        "bad": 35
+      },
+      "strictC": {
+        "n": 168,
+        "read": 96,
+        "hits": 22,
+        "mae": 1.2442,
+        "p90": 2.54029,
+        "controls": 0,
+        "fp": 0,
+        "bad": 31
+      },
+      "doubleC": {
+        "n": 168,
+        "read": 99,
+        "hits": 25,
+        "mae": 1.1983,
+        "p90": 2.49105,
+        "controls": 0,
+        "fp": 0,
+        "bad": 31
+      }
+    },
+    "AB": {
+      "combined": {
+        "n": 168,
+        "read": 106,
+        "hits": 26,
+        "mae": 1.40228,
+        "p90": 2.82998,
+        "controls": 0,
+        "fp": 0,
+        "bad": 38
+      },
+      "adapted": {
+        "n": 168,
+        "read": 106,
+        "hits": 30,
+        "mae": 1.11738,
+        "p90": 2.33853,
+        "controls": 0,
+        "fp": 0,
+        "bad": 21
+      },
+      "context": {
+        "n": 168,
+        "read": 106,
+        "hits": 27,
+        "mae": 1.15623,
+        "p90": 2.36065,
+        "controls": 0,
+        "fp": 0,
+        "bad": 24
+      },
+      "transient": {
+        "n": 168,
+        "read": 106,
+        "hits": 30,
+        "mae": 1.13402,
+        "p90": 2.31294,
+        "controls": 0,
+        "fp": 0,
+        "bad": 26
+      },
+      "guardC": {
+        "n": 168,
+        "read": 102,
+        "hits": 30,
+        "mae": 1.14534,
+        "p90": 2.33849,
+        "controls": 0,
+        "fp": 0,
+        "bad": 26
+      },
+      "strictC": {
+        "n": 168,
+        "read": 86,
+        "hits": 25,
+        "mae": 1.14841,
+        "p90": 2.26733,
+        "controls": 0,
+        "fp": 0,
+        "bad": 22
+      },
+      "doubleC": {
+        "n": 168,
+        "read": 97,
+        "hits": 29,
+        "mae": 1.1267,
+        "p90": 2.30656,
+        "controls": 0,
+        "fp": 0,
+        "bad": 25
+      }
+    },
+    "BA": {
+      "combined": {
+        "n": 168,
+        "read": 108,
+        "hits": 23,
+        "mae": 1.38218,
+        "p90": 2.76108,
+        "controls": 0,
+        "fp": 0,
+        "bad": 46
+      },
+      "adapted": {
+        "n": 168,
+        "read": 108,
+        "hits": 37,
+        "mae": 1.04819,
+        "p90": 2.22308,
+        "controls": 0,
+        "fp": 0,
+        "bad": 29
+      },
+      "context": {
+        "n": 168,
+        "read": 108,
+        "hits": 34,
+        "mae": 1.05173,
+        "p90": 2.15336,
+        "controls": 0,
+        "fp": 0,
+        "bad": 30
+      },
+      "transient": {
+        "n": 168,
+        "read": 108,
+        "hits": 41,
+        "mae": 1.03739,
+        "p90": 2.09062,
+        "controls": 0,
+        "fp": 0,
+        "bad": 30
+      },
+      "guardC": {
+        "n": 168,
+        "read": 100,
+        "hits": 40,
+        "mae": 0.93279,
+        "p90": 2.00934,
+        "controls": 0,
+        "fp": 0,
+        "bad": 25
+      },
+      "strictC": {
+        "n": 168,
+        "read": 87,
+        "hits": 37,
+        "mae": 0.87388,
+        "p90": 1.92365,
+        "controls": 0,
+        "fp": 0,
+        "bad": 20
+      },
+      "doubleC": {
+        "n": 168,
+        "read": 96,
+        "hits": 40,
+        "mae": 0.92628,
+        "p90": 2.02729,
+        "controls": 0,
+        "fp": 0,
+        "bad": 24
+      }
+    },
+    "BB": {
+      "combined": {
+        "n": 168,
+        "read": 110,
+        "hits": 32,
+        "mae": 1.31937,
+        "p90": 3.03288,
+        "controls": 0,
+        "fp": 0,
+        "bad": 37
+      },
+      "adapted": {
+        "n": 168,
+        "read": 110,
+        "hits": 40,
+        "mae": 0.98613,
+        "p90": 2.10575,
+        "controls": 0,
+        "fp": 0,
+        "bad": 24
+      },
+      "context": {
+        "n": 168,
+        "read": 110,
+        "hits": 41,
+        "mae": 1.00836,
+        "p90": 2.28251,
+        "controls": 0,
+        "fp": 0,
+        "bad": 24
+      },
+      "transient": {
+        "n": 168,
+        "read": 110,
+        "hits": 39,
+        "mae": 1.03944,
+        "p90": 2.21494,
+        "controls": 0,
+        "fp": 0,
+        "bad": 28
+      },
+      "guardC": {
+        "n": 168,
+        "read": 109,
+        "hits": 39,
+        "mae": 1.03598,
+        "p90": 2.2301,
+        "controls": 0,
+        "fp": 0,
+        "bad": 28
+      },
+      "strictC": {
+        "n": 168,
+        "read": 99,
+        "hits": 34,
+        "mae": 1.05611,
+        "p90": 2.2301,
+        "controls": 0,
+        "fp": 0,
+        "bad": 27
+      },
+      "doubleC": {
+        "n": 168,
+        "read": 95,
+        "hits": 33,
+        "mae": 1.03114,
+        "p90": 2.15189,
+        "controls": 0,
+        "fp": 0,
+        "bad": 25
+      }
+    },
+    "AA_n": {
+      "combined": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 19,
+        "bad": 0
+      },
+      "adapted": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 19,
+        "bad": 0
+      },
+      "context": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 19,
+        "bad": 0
+      },
+      "transient": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 19,
+        "bad": 0
+      },
+      "guardC": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 14,
+        "bad": 0
+      },
+      "strictC": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 10,
+        "bad": 0
+      },
+      "doubleC": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 9,
+        "bad": 0
+      }
+    },
+    "AB_n": {
+      "combined": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 24,
+        "bad": 0
+      },
+      "adapted": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 24,
+        "bad": 0
+      },
+      "context": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 24,
+        "bad": 0
+      },
+      "transient": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 24,
+        "bad": 0
+      },
+      "guardC": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 10,
+        "bad": 0
+      },
+      "strictC": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 5,
+        "bad": 0
+      },
+      "doubleC": {
+        "n": 0,
+        "read": 0,
+        "hits": 0,
+        "mae": null,
+        "p90": null,
+        "controls": 168,
+        "fp": 8,
+        "bad": 0
+      }
+    }
+  }
+}
