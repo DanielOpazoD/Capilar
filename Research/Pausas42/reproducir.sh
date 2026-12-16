@@ -10,4 +10,6 @@ shasum -a 256 -c codigo42.sha256
 "$p" variantes42.py
 "$p" evaluar42.py
 "$p" comprobar42.py
+"$p" ruido42.py
+"$p" informe42.py
 ./verificar.sh

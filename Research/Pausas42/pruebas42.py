@@ -89,6 +89,12 @@ class Tests(unittest.TestCase):
                                  r[k]['at']>next(p['end'] for p in load('pares') if p['hand']==r['hand'])
                                  for r in all_rows))
 
+    def test_noise(self):
+        rows = load('ruido')
+        for k in ('41C','42F','42A','42'):
+            self.assertEqual(sum(r['checks'].get(k,False) for r in rows),
+                             sum(r[k]['issued'] for r in load('lecturas')))
+
     def test_replay(self):
         rows = load('recortes')
         self.assertEqual(sum(r['arm']=='42' for r in rows),sum(r['42']['issued'] for r in load('lecturas')))
