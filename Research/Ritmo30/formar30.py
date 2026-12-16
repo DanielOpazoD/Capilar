@@ -43,6 +43,13 @@ def loss(output,y,d,groups,prefix,kind):
     if kind!='directa':
         contrast=centered_error(estimate,t,groups[keep])
         score=score+.80*F.smooth_l1_loss(contrast,torch.zeros_like(t),beta=.40,reduction='none')
+    if kind=='ritmo':
+        # Penalizar confundir un control con una recuperación parecida.
+        pos=logits[keep]
+        neg=logits[~keep]
+        if len(neg):
+            binary=binary+F.softplus(1.+neg[:,None]-pos[None,:]).mean()
+        binary=binary*2.5
     return (score*weight).sum()/weight.sum()+.48*binary,(estimate.detach()-t).abs().mean()
 
 
@@ -71,6 +78,22 @@ def train(b,kind,epochs=34):
             ix=torch.tensor(sum(rows,[]))
             g=torch.repeat_interleave(torch.arange(len(rows)),torch.tensor(list(map(len,rows))))
             v=z[ix]
+            target=y[ix]
+            deficit=d[ix]
+            if kind=='ritmo':
+                # Aumento de datos sin cambiar etiquetas de presencia. Se
+                # conserva el inicio y se modifica el tiempo restante en las
+                # observaciones y etiquetas de desarrollo, jamás al inferir.
+                knot=torch.empty(len(rows)).uniform_(.65,3.0)[g,None]
+                factor=torch.empty(len(rows)).uniform_(.78,1.23)[g,None]
+                target=target+(target-knot[:,0]).clamp_min(0.)*(factor[:,0]-1.)
+                warped=TIME+(TIME-knot).clamp_min(0.)*(factor.reciprocal()-1.)
+                index=((warped-TIME[0])/.125).clamp(0,len(TIME)-1.0001)
+                j=index.long()
+                f=index-j
+                ix2=torch.arange(len(v))[:,None]
+                v=torch.lerp(v[ix2,j],v[ix2,j+1],f[:,:,None])
+                deficit=torch.lerp(deficit[ix2,j],deficit[ix2,j+1],f)
             v=v*(1+.045*torch.randn_like(v[:,:1]))+.012*torch.randn_like(v)
             if kind=='local':
                 # Oclusiones aleatorias breves, también después del cruce.
@@ -83,7 +106,7 @@ def train(b,kind,epochs=34):
             extra=(-len(v))%16 if device=='mps' else 0
             batch=torch.cat([v,v[:extra]]) if extra else v
             prediction=tuple(p[:len(v)].cpu() for p in net(batch.to(device)))
-            objective,error=loss(prediction,y[ix],d[ix],g,common[ix],kind)
+            objective,error=loss(prediction,target,deficit,g,common[ix],kind)
             optimizer.zero_grad(set_to_none=True)
             objective.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(),2.)

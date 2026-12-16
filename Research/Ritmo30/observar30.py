@@ -71,7 +71,7 @@ def collect(b,s,follow=False):
     _,n,m=SETS[s]
     src=b/s
     dest=src/'cache'
-    dest.mkdir(exist_ok=False)
+    dest.mkdir(parents=True,exist_ok=False)
     done=set()
     stop=time.monotonic()+1800
     with ProcessPoolExecutor(6,initializer=init,initargs=(b.parent/'r24',)) as pool:

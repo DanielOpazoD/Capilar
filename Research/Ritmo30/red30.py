@@ -7,7 +7,7 @@ from torch.nn import functional as F
 from senal30 import AXIS
 
 TIME=torch.tensor(AXIS,dtype=torch.float32)
-KINDS={'directa':3011,'tardia':3012,'local':3013}
+KINDS={'directa':3011,'tardia':3012,'local':3013,'ritmo':3014}
 
 
 class Layer(nn.Module):
