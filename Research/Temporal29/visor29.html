@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar · Laboratorio 29</title>
+<style>
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#163e40;background:#f4f4ed;--teal:#007469;--line:#d5ded6;--slate:#4c6566;--red:#b44329}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:24px 24px 50px}header,.row,.tools,nav,.clock{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:0 0 14px;border-bottom:1px solid #b5c8c0}.mark{font-size:21px;letter-spacing:-.6px;font-weight:750;display:flex;align-items:center;gap:10px}
+.mark i{background:var(--teal);width:26px;height:26px;border-radius:50% 50% 50% 6px;transform:rotate(135deg);box-shadow:inset -7px 6px #75cbb4}
+.eyebrow{letter-spacing:1.8px;text-transform:uppercase;font-weight:650;font-size:11px;color:var(--slate)}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.4px;line-height:1.15;margin:22px 0 7px}p,small{color:var(--slate)}.intro{font-size:16px;margin-bottom:22px}
+h2{font-size:22px;letter-spacing:-.5px}.block{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 21px;margin-bottom:19px}
+button,select{font:inherit;font-size:14px;color:inherit;font-weight:550;cursor:pointer;border-radius:7px;background:#fff;border:1px solid #bbceca;min-height:36px;padding:6px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true],#play{background:var(--teal);color:#fff;border-color:var(--teal)}nav{gap:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px;font-size:14px}.scroll{overflow:auto;padding:9px 0 6px}
+td,th{text-align:right;padding:7px 12px;border-bottom:1px solid #e3e8e3;white-space:nowrap}th{font-size:12px;font-weight:550;color:var(--slate)}
+td:first-child,th:first-child{text-align:left}.now{color:#00655b;font-weight:650;background:#e5f6ef}.right{color:var(--teal)}.wrong{color:var(--red)}
+#effect{margin-top:7px;font-weight:550;font-size:14px}.hint{font-size:13px;margin:5px 0;color:var(--slate)}
+.tools{gap:5px}.tools button{width:36px;font-size:18px;padding:2px}.info{margin:8px 0 14px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:13px 14px 11px;background:#f9faf7}
+article select{width:100%;margin-bottom:10px}.unit{display:grid;grid-template-columns:minmax(96px,33%) 1fr;align-items:center;gap:16px}
+video{width:100%;border-radius:9px;background:#122d2d;aspect-ratio:9/16;display:block;object-fit:contain}.hero{font-size:30px;font-weight:650;letter-spacing:-.9px;line-height:1.26;font-variant-numeric:tabular-nums}
+.reading{font-variant-numeric:tabular-nums;font-size:13px}.reading .row{margin-top:7px;gap:6px;border-top:1px solid var(--line);padding-top:6px}.track{height:5px;background:#dce6df;border-radius:6px;overflow:hidden;margin:4px 0}
+.track b{display:block;height:100%;background:#288679}.track.orange b{background:#ce7340}.clock{margin-top:14px}input[type=range]{flex:1;min-width:100px;accent-color:var(--teal)}output{font-variant-numeric:tabular-nums;min-width:110px;text-align:right}
+summary{cursor:pointer;font-weight:600}details{margin-top:12px}details p{margin:9px 0;font-size:14px}#protocol{font-size:13px;margin-top:12px}
+@media(max-width:820px){.compare{grid-template-columns:1fr}.unit{grid-template-columns:minmax(98px,26%) 1fr}main{padding:14px 10px}.block{padding:15px 12px}nav button{font-size:12px;padding:5px 8px}.intro{font-size:14px}.clock{gap:6px}.hero{font-size:24px}}
+.graph{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 16px}
+.graph button{font-size:12px;text-align:left;padding:9px 11px 8px;color:#304f50;font-weight:500;line-height:1.4}
+.graph [aria-pressed=true]{background:#e7f5ef;color:#00655b}
+.graph strong{font-size:16px;display:block;font-variant-numeric:tabular-nums}
+.graph i{height:5px;display:block;border-radius:3px;margin-top:3px;background:#8b9eaa}
+.graph i:last-child{background:#008675}
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0 0}
+.legend span:before{display:inline-block;content:'';width:12px;height:6px;border-radius:2px;background:#8b9eaa;vertical-align:2px;margin-right:5px}
+.legend span+span:before{background:#008675}
+small{font-size:12px}#effect{font-size:15px}.reading button{font-size:12px;min-height:28px;margin-top:8px}
+@media(max-width:780px){.graph{grid-template-columns:repeat(3,1fr)}.graph button{padding:8px 6px}.tools select{max-width:calc(100% - 84px)}}
+</style></head><body>
+<main>
+<header><div class="mark"><i></i>Capilar <span class="eyebrow">Laboratorio 29</span></div><div class="eyebrow">Simulación · Sin validación clínica</div></header>
+<h1>¿Cuánto se adelanta el reloj en los rellenos lentos?</h1>
+<p class="intro">El T90 empieza al retirarse el dedo del operador y termina cuando el pulpejo recupera el 90 % del color.</p>
+<section class="block">
+<div class="row"><h2>Precisión por duración del relleno</h2>
+<div class="tools">
+<select id="scope" aria-label="Grupo de videos">
+<option value="total">Cuatro exámenes · 6.060 videos</option>
+<option value="lentos">Lentos · 2.400 videos</option><option value="camaras29">Cámaras nuevas · 1.440 videos</option>
+<option value="habitual29">Distribución habitual · 1.260 videos</option><option value="inverso">Entorno variable · 960 videos</option>
+<option value="colas29">Extra · Dos fases · 960 videos</option></select>
+<select id="band" aria-label="Duración del relleno">
+<option value="all">Todas las duraciones</option><option value="0–6">Menos de 6 s</option><option value="6+" selected>6 s o más</option>
+<option value="0–3">Menos de 3 s</option><option value="3–4">De 3 a menos de 4 s</option>
+<option value="4–5">De 4 a menos de 5 s</option><option value="5–6">De 5 a menos de 6 s</option>
+<option value="6–7,55">De 6 a menos de 7,55 s</option><option value="7,55+">7,55 s o más</option></select></div></div>
+<div class="legend hint"><span>28D</span><span>29</span> Aciertos sobre todas las señales de cada tramo. Elige un tramo para ver sus resultados.</div>
+<div class="graph" id="graph"></div>
+<div id="effect" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Estimador</th><th>Leídos</th><th>Error absoluto medio</th><th>Sesgo</th><th>Aciertos &lt; 0,50 s</th><th>Falsos positivos</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p id="denominator" class="hint"></p>
+<p class="hint">El error y el sesgo se calculan sobre lecturas emitidas. Un sesgo negativo indica adelanto. Los controles carecen de T90 y se muestran completos en cada tramo.</p>
+<details><summary>Cómo se evaluó el cambio de reloj</summary>
+<p>27 y 28D son las versiones anteriores. La corrección lineal recalibra el tiempo de 28D. La versión 29 combina varios lectores de la misma señal. Los cuatro aceptan exactamente los mismos videos. La última fila aplica además el filtro estricto de 28D.</p>
+<p>La comparación principal se definió en Lentos, de 6 a menos de 7,55 s. La prueba extra cambia la proporción de color que vuelve en cada fase y queda fuera del total. Los intervalos del 95 % se calcularon remuestreando escenas completas 10.000 veces.</p>
+<button id="primary">Ver comparación principal</button></details></section>
+<section class="block"><div class="row"><h2>Dos videos del mismo pulpejo</h2><div class="tools"><button id="back" aria-label="Escena anterior">‹</button><select id="scene" aria-label="Escena"></select><button id="next" aria-label="Escena siguiente">›</button></div></div>
+<p class="info" id="info"></p>
+<div class="compare">
+<article><select id="left" aria-label="Primera variante"></select><div class="unit"><video id="a" playsinline muted preload="auto"></video><div class="reading" id="aResult"></div></div></article>
+<article><select id="right" aria-label="Segunda variante"></select><div class="unit"><video id="b" playsinline muted preload="auto"></video><div class="reading" id="bResult"></div></div></article>
+</div>
+<div class="clock"><button id="play">Reproducir</button><button id="release">Ir a retirada</button><input aria-label="Posición en ambos videos" id="position" type="range" min="0" max="17" step=".005" value="0"><output id="elapsed"></output></div>
+<p id="protocol">La cifra grande corresponde a Capilar 29. El reloj del reproductor usa la retirada conocida del simulador. El estimador calcula la retirada a partir del video. El intervalo expresa la incertidumbre experimental del tiempo de 29.</p>
+<p class="hint">Galería independiente de la tabla. Incluye 520 videos de 60 escenas a intervalos regulares, con las variantes que dieron error o se rechazaron. Los dos videos comparten la anatomía y usan ruido independiente.</p>
+</section>
+<footer class="hint">Investigación local · Diciembre de 2026 · Datos sintéticos · Las tolerancias son criterios técnicos del proyecto.</footer>
+</main>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('dataset').textContent);
+const num=(v,n=2)=>Number(v).toFixed(n).replace('.',','),time=v=>v==null?'—':num(v)+' s';
+const ratio=(n,d)=>d?num(100*n/d,1)+' %':'—';
+const labels={combined:'27',clean:'28D',simple:'Corrección lineal',time29:'29',strict29:'29 con filtro estricto'};
+const sections={'0–3':'< 3 s','3–4':'3 a < 4 s','4–5':'4 a < 5 s','5–6':'5 a < 6 s','6–7,55':'6 a < 7,55 s','7,55+':'≥ 7,55 s'};
+function summary(){
+ const r=data.results[$('scope').value],band=$('band').value;
+ const m=band==='all'?r.total:r.bands[band], c=band==='all'?r.change:r.contrast[band];
+ $('graph').innerHTML=Object.entries(sections).map(([k,label])=>{
+   const d=r.bands[k],v=d.time29,z=d.clean;
+   const bar=q=>'<i style="width:'+(q.n?100*q.hits/q.n:0)+'%"></i>';
+   return '<button data-band="'+k+'" aria-pressed="'+(k===band||(band==="6+"&&["6–7,55","7,55+"].includes(k))||(band==="0–6"&&!["6–7,55","7,55+"].includes(k)))+'">'+label+'<strong>'+ratio(v.hits,v.n)+'</strong><small>28D · '+ratio(z.hits,z.n)+'</small>'+bar(z)+bar(v)+'</button>'
+ }).join('');
+ const diff=m.time29.hits-m.clean.hits;
+ const gain=diff===0?'los mismos aciertos':Math.abs(diff)+' aciertos '+(diff>0?'más':'menos');
+ const ci=c?.clean;
+ $('effect').textContent=m.clean.n?'Capilar 29 obtuvo '+gain+' que 28D.'+(ci?' Diferencia de '+num(ci.hitsPP,1)+' puntos porcentuales (IC del 95 % de '+num(ci.hitsCI[0],1)+' a '+num(ci.hitsCI[1],1)+').':''):'Este banco no contiene señales de esa duración.';
+ $('metrics').innerHTML=Object.entries(labels).map(([k,label])=>{
+   const v=m[k],f=r.total[k];
+   const cell=(n,d)=>d?n+' / '+d+' · '+ratio(n,d):'—';
+   return '<tr class="'+(k==='time29'?'now':'')+'"><td>'+label+'</td><td>'+cell(v.read,v.n)+'</td><td>'+time(v.mae)+'</td><td>'+time(v.bias)+'</td><td>'+cell(v.hits,v.n)+'</td><td>'+cell(f.fp,f.controls)+'</td></tr>'
+ }).join('');
+ const v=m.time29;
+ $('denominator').textContent='Entre las lecturas emitidas por 29, '+(v.read?v.hits+' de '+v.read+' ('+ratio(v.hits,v.read)+') tuvieron un error inferior a medio segundo.':'no hay casos de este tramo.');
+}
+$('scope').value='total';$('band').value='6+';
+$('scope').onchange=$('band').onchange=summary;
+$('graph').onclick=e=>{const button=e.target.closest('button');if(button){$('band').value=button.dataset.band;summary()}};
+$('primary').onclick=()=>{$('scope').value='lentos';$('band').value='6–7,55';summary()};
+const a=$('a'),b=$('b'),slider=$('position');let s,run=0;
+const banks={lentos:'Lentos',inverso:'Entorno variable',colas29:'Dos fases'};
+$('scene').innerHTML=data.cases.map((v,i)=>'<option value="'+i+'">'+banks[v.series]+' · Escena '+v.index+'</option>').join('');
+function render(v){
+ const err=v.time29==null?null:Math.abs(v.time29-v.t),bad=v.time29!=null&&(v.control||err>=.5);
+ const note=v.control?(v.time29==null?'Control rechazado':'Falso positivo'):err==null?'Sin lectura':'Error de '+time(err);
+ const interval=v.control||err==null?'—':v.interval.map(q=>num(q)).join(' a ')+' s';
+ return '<div class="eyebrow">'+(v.control?'Control sin relleno':'T90 simulado · '+time(v.t))+'</div><div class="hero '+(bad?'wrong':'right')+'">'+time(v.time29)+'</div><strong>'+note+'</strong><div class="row">28D <b>'+time(v.clean)+'</b></div><div class="row">Intervalo <b>'+interval+'</b></div><div class="row">Filtro estricto <b>'+time(v.strict29)+'</b></div>';
+}
+function clock(t){slider.value=t;$('elapsed').textContent=(t>=s.onset?'+':'')+time(t-s.onset)}
+function seek(t){for(const v of [a,b])v.currentTime=t;clock(t)}
+function pause(){run++;a.pause();b.pause();$('play').textContent='Reproducir'}
+function option([tag,v]){
+ const label=(v.control?'Control':time(v.t))+' · '+({0:'sin foco',1:'con foco',0.7:'entorno ×0,70',1.35:'entorno ×1,35'}[v.mode]);
+ return '<option value="'+tag+'">'+label+'</option>';
+}
+function show(i,reset=true){
+ pause();const n=data.cases.length;i=(i+n)%n;$('scene').value=String(i);s=data.cases[i];
+ $('info').textContent='Cámara '+({auto:'automática',fija:'fija',calida:'cálida',desconocida:'desconocida',variable:'variable',curva:'de respuesta curva'}[s.camera]||s.camera)+(s.shifted?' modificada':'')+' · '+(s.glove?'Con guante':'Sin guante')+' · '+(s.neighbor?'Varios dedos':'Sin dedo vecino');
+ slider.max=s.onset+14.8;
+ if(reset){
+  $('left').innerHTML=$('right').innerHTML=Object.entries(s.videos).map(option).join('');
+  $('left').value=s.series==='inverso'?'pausado1':'base2';
+  $('right').value=s.series==='inverso'?'rapido1':'base3';
+  clock(s.onset+.4);
+ }
+ for(const [id,k] of [['a','left'],['b','right']]){
+  const v=s.videos[$(k).value],el=$(id);
+  el.onloadedmetadata=()=>{el.currentTime=Number(slider.value)};
+  el.src='data:video/mp4;base64,'+v.base64; $(id+'Result').innerHTML=render(v)
+ }
+}
+function tick(token){if(token!==run)return;if(a.ended||b.ended){pause();return}if(Math.abs(a.currentTime-b.currentTime)>.08)b.currentTime=a.currentTime;clock(a.currentTime);requestAnimationFrame(()=>tick(token))}
+$('play').onclick=async()=>{if(!a.paused){pause();return}if(a.ended||b.ended)seek(0);const token=++run;try{await Promise.all([a.play(),b.play()]);if(token!==run)return;$('play').textContent='Pausa';tick(token)}catch(e){if(token===run){pause();$('elapsed').textContent='Error de video'}}};
+slider.oninput=()=>{pause();seek(+slider.value)};$('release').onclick=()=>{pause();seek(s.onset)};
+$('scene').onchange=()=>show(+$('scene').value);
+for(const k of ['left','right'])$(k).onchange=()=>show(+$('scene').value,false);
+$('next').onclick=()=>show(+$('scene').value+1);$('back').onclick=()=>show(+$('scene').value-1);
+summary();show(Math.max(0,data.cases.findIndex(c=>c.videos.base2?.clean!=null&&c.videos.base3?.clean!=null)));
+</script></body></html>
