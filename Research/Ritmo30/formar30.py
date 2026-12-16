@@ -55,12 +55,13 @@ def train(b,kind,epochs=34):
     x,y,d,common=map(torch.from_numpy,(x,y,d,common))
     mu=x.mean((0,1))
     std=x.std((0,1)).clamp_min(.0015)
-    net=Model(x.shape[2],kind)
+    device='mps' if torch.backends.mps.is_available() else 'cpu'
+    net=Model(x.shape[2],kind).to(device)
     z=normalize(x,mu,std)
     del x
     optimizer=torch.optim.AdamW(net.parameters(),lr=.0031,weight_decay=.012)
     sched=torch.optim.lr_scheduler.CosineAnnealingLR(optimizer,epochs,eta_min=.00009)
-    print(kind,z.shape,len(families),int((y>0).sum()),sum(p.numel() for p in net.parameters()),flush=True)
+    print(kind,device,z.shape,len(families),int((y>0).sum()),sum(p.numel() for p in net.parameters()),flush=True)
     start=time.perf_counter()
     for epoch in range(epochs):
         errors=[]
@@ -76,7 +77,13 @@ def train(b,kind,epochs=34):
                 j=torch.rand(len(v),1)*12
                 mask=((TIME-j).abs()<.22)&(torch.rand(len(v),1)<.32)
                 v=v.masked_fill(mask[:,:,None],0.)
-            objective,error=loss(net(v),y[ix],d[ix],g,common[ix],kind)
+            # La convolución se ejecuta en Metal si está disponible. La
+            # agrupación irregular y los contrastes se calculan en CPU.
+            # Agrupar formas para no recompilar por cada longitud de lote.
+            extra=(-len(v))%16 if device=='mps' else 0
+            batch=torch.cat([v,v[:extra]]) if extra else v
+            prediction=tuple(p[:len(v)].cpu() for p in net(batch.to(device)))
+            objective,error=loss(prediction,y[ix],d[ix],g,common[ix],kind)
             optimizer.zero_grad(set_to_none=True)
             objective.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(),2.)
@@ -86,7 +93,7 @@ def train(b,kind,epochs=34):
         if epoch%4==0 or epoch+1==epochs:
             print(kind,epoch+1,round(float(np.mean(errors)),5),round(time.perf_counter()-start,1),flush=True)
     with (b/(kind+'.pt')).open('xb') as f:
-        torch.save(dict(net=net.state_dict(),kind=kind,mu=mu,std=std,epochs=epochs),f)
+        torch.save(dict(net=net.cpu().state_dict(),kind=kind,mu=mu,std=std,epochs=epochs),f)
 
 
 if __name__=='__main__':
