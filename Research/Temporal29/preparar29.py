@@ -29,6 +29,9 @@ def run(g,h,s):
     if s=='ritmos':
         from extraer27 import extract
         extract(g,g,s)
+        from campo26 import cache
+        (g/'rgb').mkdir(exist_ok=True)
+        cache(g/'rgb',s,g)
     else:
         from replica28 import prepare
         from limpiar28 import predict
