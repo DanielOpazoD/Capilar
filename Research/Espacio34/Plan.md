@@ -15,3 +15,9 @@ En las 960 maniobras de aula, 161 fallaron por seguimiento y 31 por hueco tempor
 ## Comprobación independiente de transferencia
 
 Antes de puntuar se añade una muestra independiente del generador de 31, con 24 familias por cada uno de los cinco escenarios y semillas de diseño 34501 a 34505. Comparar el reloj sobre la trayectoria y admisión originales de 31, sin rescate. Contrastar la mezcla aplicada en 34 y la posible conservación del reloj histórico si el desarrollo de esa familia de cámara no respalda el cambio. La comparación histórica completa de 31 se mantiene separada. El nuevo examen no interviene en la selección.
+
+La familia de cámara con movimiento amplio está sobrerrepresentada en los rechazos de desarrollo. Contrastar una nueva búsqueda de la misma plantilla cuando el máximo se queda fuera de la ventana previa, con confirmación por contorno o flujo de ida y vuelta. Mantener el inicio, el sitio inicial, los límites de identidad y el testigo de 32. Registrar por separado todo centro recuperado. No usar ningún dato geométrico verdadero del simulador durante la inferencia.
+
+## Seguridad de las nuevas admisiones
+
+La vía ampliada produjo dos falsas alarmas entre las candidatas de calibración, ambas de la familia 630076, con reloj que partió más de 0,7 s antes de la retirada. Se exige concordancia con la ráfaga de movimiento y el observador de flujo relativo de 32 en toda lectura adicional. Es un cambio motivado por calibración. Solo la prueba independiente posterior cuantifica su seguridad. Las cifras originales permanecen intactas.

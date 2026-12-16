@@ -21,7 +21,7 @@ from reposo33 import rest
 ALLOWED=('seguimiento','hueco temporal')
 
 
-def supported(im,tip,z):
+def supported(im,tip,z,prev):
     # Región inferior separada del centro del pulpejo. Localizar sus bordes de
     # nuevo en el canal verde, sin empezar en el máximo del canal rojo.
     x,y,r=tip
@@ -35,7 +35,7 @@ def supported(im,tip,z):
     active=np.zeros(len(im),bool)
     if min(template.shape)<8 or template.std()<12.:
         return active
-    for i in np.flatnonzero((z['q']>.76)&(z['q']<=.95)&(z['t']>=.31)):
+    for i in np.flatnonzero((z['q']>.76)&(~prev)&(z['t']>=.31)):
         g=cv.matchTemplate(im[i,top:bottom,left:right,1],template,cv.TM_CCOEFF_NORMED)
         _,s,_,(u,v)=cv.minMaxLoc(g)
         err=np.hypot(z['u'][i]-(x+left+u-x0),z['v'][i]-(y+top+v-y0))
@@ -43,7 +43,7 @@ def supported(im,tip,z):
     return active
 
 
-def recover(path,why):
+def recover(path,why,mode="amplio"):
     if why not in ALLOWED:
         return None,'otro motivo'
     t,small,precise=decode(path)
@@ -60,8 +60,15 @@ def recover(path,why):
     if z is None or z['onset']!=site['onset']:
         return None,'retirada'
     clip=im[-len(z['q']):]
-    extra=supported(clip,tip,z)
-    keep=(z['t']>=.16)&((z['q']>.95)|extra)
+    prev=z['q']>.95
+    if mode=='amplio':
+        from flujo34 import widen
+        widen(clip,tip,z)
+    extra=supported(clip,tip,z,prev)
+    if mode!='contorno':
+        from flujo34 import corroborate
+        extra|=corroborate(clip,tip,z,prev)
+    keep=(z['t']>=.16)&(prev|extra)
     if keep.sum()<24 or not extra.any():
         return None,'sin apoyo'
     xy=np.column_stack([z['u'][keep],z['v'][keep]])
@@ -88,24 +95,25 @@ def recover(path,why):
 
 
 def task(job):
-    path,why=job
-    data,reason=recover(path,why)
+    path,why,mode=job
+    data,reason=recover(path,why,mode)
     return dict(reason=reason) if data is None else data
 
 
 def write(job):
-    path,why,out=job
+    path,why,out,mode=job
     if not out.exists():
         with out.with_suffix('.part').open('wb') as f:
-            np.savez(f,**task((path,why)))
+            np.savez(f,**task((path,why,mode)))
         out.with_suffix('.part').replace(out)
 
 
 def process(bank):
-    folder=ROOT/'apoyo'/bank
+    mode=os.getenv('METODO','amplio')
+    folder=ROOT/mode/bank
     folder.mkdir(exist_ok=True,parents=True)
     with np.load(storage(bank)/'series'/(bank+'.npz')) as f:
-        jobs=[(source(bank)/'clips'/(k+'.mp4'),str(w),folder/(k+'.npz'))
+        jobs=[(source(bank)/'clips'/(k+'.mp4'),str(w),folder/(k+'.npz'),mode)
               for k,w in zip(f['keys'],f['reasons'],strict=True) if w in ALLOWED]
     with ProcessPoolExecutor(int(os.getenv('NCPU','3'))) as pool:
         list(pool.map(write,jobs,chunksize=4))
