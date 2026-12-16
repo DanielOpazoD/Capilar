@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 36 · ¿Cuánto video hace falta?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#153344;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:26px}small,.sub{color:#496071}header{padding:26px 32px;background:#143247;color:white;border-radius:16px}header small{letter-spacing:2px;font-weight:700;color:#8ee3c8;font-size:12px}h1{font-size:clamp(26px,4vw,41px);line-height:1.1;letter-spacing:-.8px;margin:12px 0}header p{max-width:870px;margin:0;color:#e1edf2}
+section{background:#fff;border:1px solid #dce5e4;border-radius:16px;margin-top:15px;padding:22px 29px}h2{font-size:21px;margin:0 0 10px}button,select{cursor:pointer;font:inherit;border:1px solid #afc6c8;border-radius:9px;background:#fff;color:#153344;padding:7px 13px}button[aria-pressed=true]{background:#126a62;color:white;border-color:#126a62}button:hover,select:hover{box-shadow:0 0 0 2px #c3e1db}
+#tab,#delays,.key,.choice,.bars{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.choice{justify-content:space-between}#delays{margin-top:13px}#delays button{flex:1}#explain{margin:13px 0 0}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}.num{background:#edf6f4;padding:15px;border-radius:11px}.num strong{font-size:clamp(26px,3.3vw,36px);color:#095c57;display:block;letter-spacing:-.8px}.num b{font-size:15px}.num small{display:block;font-size:14px}
+.key{gap:16px;font-size:14px}.key span:before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px}.row{display:grid;grid-template-columns:95px 1fr 155px;gap:14px;align-items:center;margin-top:14px}.bar{display:flex;overflow:hidden;border-radius:5px;background:#e4e9ee;height:24px}.yes{background:#09796c}.miss{background:#c76b36}.row div:last-child{text-align:right;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;border-bottom:1px solid #dde7e6;text-align:right}th:first-child,td:first-child{text-align:left}tr.sel{background:#e6f4f1;font-weight:700}th{color:#4a6370}footer{padding:17px 4px;color:#496071;font-size:14px}p:last-child{margin-bottom:0}.scroll{overflow-x:auto}
+@media(max-width:760px){main{padding:12px}section,header{padding:16px}.numbers{grid-template-columns:1fr 1fr}.num{padding:10px}.num small,.num b{font-size:13px}.row{grid-template-columns:75px 1fr;gap:7px}.row div:last-child{grid-column:1/-1}.choice button{flex:1;font-size:15px;padding:7px 5px}.choice,select,#tab{width:100%}#delays{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}table{font-size:14px}td,th{padding:7px 4px}.key{gap:8px;font-size:12px}}
+</style>
+<main>
+<header><small>CAPILAR 36 &nbsp; / &nbsp; PRUEBA SIMULADA</small>
+<h1>¿Cuánto video hace falta después del relleno?</h1>
+<p>El reloj comienza cuando se retira el dedo del operador. Elige desde qué momento contar los segundos extra y compara dos versiones sobre los mismos videos.</p></header>
+<section>
+<div class="choice"><div id="tab"><button id="t99">Desde el 99 %</button><button id="t90">Desde el 90 %</button></div>
+<select id="subset" aria-label="Duración del relleno"><option value="byTime">Todas las duraciones</option><option value="slow">Rellenos de 6 s o más</option></select></div>
+<p class="sub" id="explain"></p><div id="delays"></div>
+</section>
+<section aria-live="polite">
+<h2 id="title"></h2>
+<div class="numbers" id="stats"></div>
+<div class="key"><span style="--c:#09796c">Error &lt; 0,50 s</span><span style="--c:#c76b36">Error ≥ 0,50 s</span><span style="--c:#e4e9ee">Sin cifra</span></div>
+<div id="compare"></div>
+<p class="sub" id="controls"></p>
+</section>
+<section><h2>Resultados por tiempo extra</h2>
+<div class="scroll"><table><thead><tr><th>Extra</th><th>Medidos</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th></tr></thead><tbody id="list"></tbody></table></div>
+<p class="sub">La precisión es el porcentaje de cifras con error menor de medio segundo. El error absoluto medio incluye solo las cifras emitidas. La selección de videos varía entre lectores y duraciones.</p>
+</section>
+<footer>160 manos simuladas · 320 recuperaciones y 320 controles. Se repiten las mismas grabaciones con cortes diferentes. Se excluyen los instantes que exceden el límite de 40 s. Capilar 35 incluye la protección de duración. Investigación sin validación clínica.</footer>
+</main>
+<script>
+const DATA=/*RESULTADOS*/;
+const $=id=>document.getElementById(id), n=(x,d=0)=>x==null?'—':x.toFixed(d).replace('.',','), pct=x=>x==null?'—':n(100*x,1)+' %', sec=x=>x==null?'—':n(x,2)+' s';
+const columns=[['prev','Capilar 35'],['final','Capilar 36']];
+let base='t99',extra=3;
+function paint(){
+ const kind=$('subset').value;
+ const delays=base==='t99'?[1,3,4.5,5,7.5,10]:[1,2,3,4.5,5,10];
+ const pick=t=>base+'_'+(base==='t99'?t.toFixed(1):String(t));
+ const label=t=>String(t).replace('.',',')+' s';
+ const a=DATA[kind][pick(extra)],v=a.final;
+ $('t90').setAttribute('aria-pressed',base==='t90');$('t99').setAttribute('aria-pressed',base==='t99');
+ $('explain').textContent=base==='t99'?'El 99 % aproxima el color recuperado en la simulación. El tiempo que estimamos sigue siendo el T90.':'El 90 % es el punto que se quiere medir. El color todavía puede cambiar después de ese instante.';
+ $('delays').replaceChildren();
+ for(let t of delays){
+  let el=document.createElement('button');el.textContent='+'+label(t);el.setAttribute('aria-pressed',t===extra);el.onclick=()=>{extra=t;paint()};$('delays').appendChild(el)
+ }
+ $('title').textContent='Capilar 36 con '+label(extra)+' extra desde el '+base.slice(1)+' %';
+ let items=[['Cobertura',pct(v.coverage),v.read+' de '+v.n+' videos'],['Precisión',pct(v.accuracy),v.hits+' aciertos de '+v.read],['Error medio',sec(v.mae),'entre mediciones'],['Sin cifra',v.n-v.read,'de '+v.n+' videos']];
+ $('stats').innerHTML=items.map(([title,value,s])=>'<div class="num"><b>'+title+'</b><strong>'+value+'</strong><small>'+s+'</small></div>').join('');
+ $('compare').innerHTML=columns.map(([k,b])=>{let s=a[k];return '<div class="row"><b>'+b+'</b><div class="bar"><div class="yes" style="width:'+100*s.hits/s.n+'%"></div><div class="miss" style="width:'+100*(s.read-s.hits)/s.n+'%"></div></div><div>'+s.hits+' aciertos de '+s.n+'</div></div>'}).join('');
+ const ctrl=DATA.byTime[pick(extra)];
+ $('controls').textContent='En '+ctrl.final.controls+' controles sin relleno, hubo '+ctrl.prev.fp+' falsas alarmas con 35 y '+ctrl.final.fp+' con 36. Los controles se evalúan aparte.';
+ $('list').innerHTML=delays.map(t=>{const p=DATA[kind][pick(t)].final;return '<tr class="'+(t===extra?'sel':'')+'"><td>'+label(t)+'</td><td>'+p.read+'/'+p.n+'</td><td>'+p.hits+'</td><td>'+pct(p.accuracy)+'</td><td>'+sec(p.mae)+'</td></tr>'}).join('')
+}
+for(let b of ['t90','t99'])$(b).onclick=()=>{base=b;extra=3;paint()};
+$('subset').onchange=paint;paint()
+</script></html>
