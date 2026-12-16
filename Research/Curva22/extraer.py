@@ -78,7 +78,7 @@ def traces(t,im,start,fps,contact=None,*,anchor=None):
     if not candidates:return None
     def coverage(p):
         x,y,r=p;d=max(3,int(r*.65))
-        a=np.s_[y-d:y+d+1,x-d:x+d+1]
+        a=np.s_[max(0,y-d):y+d+1,max(0,x-d):x+d+1]
         return np.mean(abs(pre[a]-final[a]))
     ordered=sorted(candidates,key=coverage,reverse=True)
     if contact is not None:

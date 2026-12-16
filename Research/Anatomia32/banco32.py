@@ -11,7 +11,8 @@ import numpy as np
 from escena32 import Hand, F
 from fisica import remaining
 
-BANKS = {'desarrollo':(330001,80),'examen':(340001,160),'intruso':(350001,80)}
+BANKS = {'desarrollo':(330001,80),'examen':(340001,160),'intruso':(350001,80),
+         'curso':(360001,720),'transferencia':(370001,120)}
 START = 2.5
 
 
@@ -40,7 +41,9 @@ def video(dest,hand,seed,idx,kind,j,T,shape,crf,fps):
     rem *= .91 if kind in ('senal','ajeno','corte') else 0.
     u = np.maximum(tx,0)
     motion = np.maximum((-1.68-tx)/.42,tx/hand.duration).clip(0,1)
-    glint = hand.shine*np.exp(-u/(.75+T*.25))
+    # El decaimiento especular no debe dar una pista del T90.
+    tau = np.random.default_rng(914000+seed).uniform(.64,3.75)
+    glint = hand.shine*np.exp(-u/tau)
     if kind=='plano':
         glint *= 0
     if kind=='reflejo':
@@ -79,7 +82,11 @@ def generate(job):
     kinds = [('senal',a),('senal',b), (('plano','reflejo','tardio','vecino')[(seed//16+seed)%4],a)]
     if bank=='intruso':
         kinds = [('ajeno',a),('corte',b)]
-    return [video(dest,h,seed,i,kind,j,T,shape,crf,fps) for i,(kind,j) in enumerate(kinds)]
+    times = [T]*3
+    if bank in ('curso','transferencia'):
+        kinds[2] = ('senal',a)
+        times[2] = (T-.95+4.275)%8.55+.95
+    return [video(dest,h,seed,i,kind,j,times[i],shape,crf,fps) for i,(kind,j) in enumerate(kinds)]
 
 
 def create(work,bank):
