@@ -7,16 +7,19 @@ import torch
 from analizar29 import analyze
 from integridad29 import ALL,cases
 from inverso29 import register
+import inicio29,variable29,sensor29
 from calibrar29 import interval
 
 
 def verify(g,h):
     register()
+    for bank in (inicio29,variable29,sensor29):
+        bank.register()
     torch.set_num_threads(2)
     params=json.loads((g/'modelo29.json').read_text())
     seen=set()
     checks=0
-    for s in ALL:
+    for s in (*ALL,variable29.NAME,inicio29.NAME,sensor29.NAME):
         rows=cases(g,s)
         tests=[lambda r,p:'time29' in p and r['control'],
                lambda r,p:'time29' not in p and r['control'],
@@ -47,7 +50,7 @@ def verify(g,h):
             for a,b in zip(actual,expected,strict=True):
                 match(a,b)
         print(s,len(seen),checks,flush=True)
-    if len(seen)<24:
+    if len(seen)<40:
         raise ValueError('Cobertura insuficiente de la prueba directa')
 
 

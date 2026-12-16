@@ -34,6 +34,23 @@ summary{cursor:pointer;font-weight:600}details{margin-top:12px}details p{margin:
 .legend span+span:before{background:#008675}
 small{font-size:12px}#effect{font-size:15px}.reading button{font-size:12px;min-height:28px;margin-top:8px}
 @media(max-width:780px){.graph{grid-template-columns:repeat(3,1fr)}.graph button{padding:8px 6px}.tools select{max-width:calc(100% - 84px)}}
+@media(max-width:760px){
+ .scroll table,.scroll tbody{display:block;min-width:0}
+ .scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #metrics tr{display:grid;grid-template-columns:1fr 1.35fr;border-bottom:1px solid var(--line);padding:6px 0}
+ #metrics td{border:0;white-space:normal;font-size:13px;padding:2px 5px;line-height:1.28}
+ #metrics td:first-child{font-size:15px;font-weight:700;grid-row:1;grid-column:1;align-self:center}
+ #metrics td:nth-child(2){grid-row:1;grid-column:2}
+ #metrics td:nth-child(3),#metrics td:nth-child(4){grid-column:1;text-align:left}
+ #metrics td:nth-child(4){grid-row:3}
+ #metrics td:nth-child(5){grid-column:2;grid-row:2}
+ #metrics td:before{display:block;color:var(--slate);font-size:11px;font-weight:500}
+ #metrics td:nth-child(2):before{content:"Leídos"}
+ #metrics td:nth-child(3):before{content:"Error medio"}
+ #metrics td:nth-child(4):before{content:"Sesgo"}
+ #metrics td:nth-child(5):before{content:"Aciertos < 0,50 s"}
+ #metrics td:nth-child(6):before{content:"Falsos positivos"}
+}
 </style></head><body>
 <main>
 <header><div class="mark"><i></i>Capilar <span class="eyebrow">Laboratorio 29</span></div><div class="eyebrow">Simulación · Sin validación clínica</div></header>
@@ -46,7 +63,9 @@ small{font-size:12px}#effect{font-size:15px}.reading button{font-size:12px;min-h
 <option value="total">Cuatro exámenes · 6.060 videos</option>
 <option value="lentos">Lentos · 2.400 videos</option><option value="camaras29">Cámaras nuevas · 1.440 videos</option>
 <option value="habitual29">Distribución habitual · 1.260 videos</option><option value="inverso">Entorno variable · 960 videos</option>
-<option value="colas29">Extra · Dos fases · 960 videos</option></select>
+<option value="colas29">Extra · Dos fases · 960 videos</option>
+<option value="inicio29">Extra · Inicio común · 864 videos</option>
+<option value="sensor29">Extra · Cámara fija · 1.152 videos</option></select>
 <select id="band" aria-label="Duración del relleno">
 <option value="all">Todas las duraciones</option><option value="0–6">Menos de 6 s</option><option value="6+" selected>6 s o más</option>
 <option value="0–3">Menos de 3 s</option><option value="3–4">De 3 a menos de 4 s</option>
@@ -60,17 +79,18 @@ small{font-size:12px}#effect{font-size:15px}.reading button{font-size:12px;min-h
 <p class="hint">El error y el sesgo se calculan sobre lecturas emitidas. Un sesgo negativo indica adelanto. Los controles carecen de T90 y se muestran completos en cada tramo.</p>
 <details><summary>Cómo se evaluó el cambio de reloj</summary>
 <p>27 y 28D son las versiones anteriores. La corrección lineal recalibra el tiempo de 28D. La versión 29 combina varios lectores de la misma señal. Los cuatro aceptan exactamente los mismos videos. La última fila aplica además el filtro estricto de 28D.</p>
-<p>La comparación principal se definió en Lentos, de 6 a menos de 7,55 s. La prueba extra cambia la proporción de color que vuelve en cada fase y queda fuera del total. Los intervalos del 95 % se calcularon remuestreando escenas completas 10.000 veces.</p>
+<p>La comparación principal se definió en Lentos, de 6 a menos de 7,55 s. Las tres pruebas extra quedan fuera del total. Una varía la proporción de color que vuelve en cada fase. Otra compara dos curvas que empiezan igual durante 3 s con un par que difiere desde la retirada. La última mantiene la cámara fija y cambia el ruido del sensor y la iluminación. Los intervalos del 95 % se calcularon remuestreando escenas completas 10.000 veces.</p>
 <button id="primary">Ver comparación principal</button></details></section>
 <section class="block"><div class="row"><h2>Dos videos del mismo pulpejo</h2><div class="tools"><button id="back" aria-label="Escena anterior">‹</button><select id="scene" aria-label="Escena"></select><button id="next" aria-label="Escena siguiente">›</button></div></div>
 <p class="info" id="info"></p>
+<p class="hint"><button id="shared">Ver inicios iguales</button> La curva del pulpejo coincide durante los primeros 3 s. En esta galería el ruido del sensor es independiente.</p>
 <div class="compare">
 <article><select id="left" aria-label="Primera variante"></select><div class="unit"><video id="a" playsinline muted preload="auto"></video><div class="reading" id="aResult"></div></div></article>
 <article><select id="right" aria-label="Segunda variante"></select><div class="unit"><video id="b" playsinline muted preload="auto"></video><div class="reading" id="bResult"></div></div></article>
 </div>
 <div class="clock"><button id="play">Reproducir</button><button id="release">Ir a retirada</button><input aria-label="Posición en ambos videos" id="position" type="range" min="0" max="17" step=".005" value="0"><output id="elapsed"></output></div>
 <p id="protocol">La cifra grande corresponde a Capilar 29. El reloj del reproductor usa la retirada conocida del simulador. El estimador calcula la retirada a partir del video. El intervalo expresa la incertidumbre experimental del tiempo de 29.</p>
-<p class="hint">Galería independiente de la tabla. Incluye 520 videos de 60 escenas a intervalos regulares, con las variantes que dieron error o se rechazaron. Los dos videos comparten la anatomía y usan ruido independiente.</p>
+<p class="hint">Galería independiente de la tabla. Incluye 592 videos de 72 escenas a intervalos regulares, con las variantes que dieron error o se rechazaron. Los dos videos comparten la anatomía y usan ruido independiente.</p>
 </section>
 <footer class="hint">Investigación local · Diciembre de 2026 · Datos sintéticos · Las tolerancias son criterios técnicos del proyecto.</footer>
 </main>
@@ -106,7 +126,7 @@ $('scope').onchange=$('band').onchange=summary;
 $('graph').onclick=e=>{const button=e.target.closest('button');if(button){$('band').value=button.dataset.band;summary()}};
 $('primary').onclick=()=>{$('scope').value='lentos';$('band').value='6–7,55';summary()};
 const a=$('a'),b=$('b'),slider=$('position');let s,run=0;
-const banks={lentos:'Lentos',inverso:'Entorno variable',colas29:'Dos fases'};
+const banks={lentos:'Lentos',inverso:'Entorno variable',colas29:'Dos fases',inicio29:'Inicio común'};
 $('scene').innerHTML=data.cases.map((v,i)=>'<option value="'+i+'">'+banks[v.series]+' · Escena '+v.index+'</option>').join('');
 function render(v){
  const err=v.time29==null?null:Math.abs(v.time29-v.t),bad=v.time29!=null&&(v.control||err>=.5);
@@ -118,7 +138,8 @@ function clock(t){slider.value=t;$('elapsed').textContent=(t>=s.onset?'+':'')+ti
 function seek(t){for(const v of [a,b])v.currentTime=t;clock(t)}
 function pause(){run++;a.pause();b.pause();$('play').textContent='Reproducir'}
 function option([tag,v]){
- const label=(v.control?'Control':time(v.t))+' · '+({0:'sin foco',1:'con foco',0.7:'entorno ×0,70',1.35:'entorno ×1,35'}[v.mode]);
+ const condition=s.series==='inicio29'&&!v.control?(tag.startsWith('comun')?'inicio común':'inicio libre'):null;
+ const label=(v.control?'Control':time(v.t))+' · '+(condition||{0:'sin foco',1:'con foco',0.7:'entorno ×0,70',1.35:'entorno ×1,35'}[v.mode]);
  return '<option value="'+tag+'">'+label+'</option>';
 }
 function show(i,reset=true){
@@ -127,8 +148,8 @@ function show(i,reset=true){
  slider.max=s.onset+14.8;
  if(reset){
   $('left').innerHTML=$('right').innerHTML=Object.entries(s.videos).map(option).join('');
-  $('left').value=s.series==='inverso'?'pausado1':'base2';
-  $('right').value=s.series==='inverso'?'rapido1':'base3';
+  $('left').value=s.series==='inverso'?'pausado1':s.series==='inicio29'?'comun2':'base2';
+  $('right').value=s.series==='inverso'?'rapido1':s.series==='inicio29'?'comun3':'base3';
   clock(s.onset+.4);
  }
  for(const [id,k] of [['a','left'],['b','right']]){
@@ -143,5 +164,6 @@ slider.oninput=()=>{pause();seek(+slider.value)};$('release').onclick=()=>{pause
 $('scene').onchange=()=>show(+$('scene').value);
 for(const k of ['left','right'])$(k).onchange=()=>show(+$('scene').value,false);
 $('next').onclick=()=>show(+$('scene').value+1);$('back').onclick=()=>show(+$('scene').value-1);
+$('shared').onclick=()=>show(data.cases.findIndex(c=>c.series==='inicio29'&&c.videos.comun2.clean!=null&&c.videos.comun3.clean!=null));
 summary();show(Math.max(0,data.cases.findIndex(c=>c.videos.base2?.clean!=null&&c.videos.base3?.clean!=null)));
 </script></body></html>

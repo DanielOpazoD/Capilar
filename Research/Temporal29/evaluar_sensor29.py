@@ -5,7 +5,9 @@ from pathlib import Path
 import json
 import sys
 
+import joblib
 import cv2 as cv
+from evaluar26 import read
 import numpy as np
 
 from sensor29 import NAME,CONFIG,LIGHT,DURATIONS,register,design
@@ -101,9 +103,27 @@ def slopes(groups,tags):
             if key=='time29':
                 values[tag]=change
     if len(tags)>1:
-        result['noise']={k:summary(values[k+'1']-values[k+'0']) for k in LIGHT}
-        result['light']={k+str(i):summary(values[k+str(i)]-values['fija'+str(i)]) for k in LIGHT[1:] for i in (0,1)}
+        lights=[light for light in LIGHT if light+'1' in tags and light+'0' in tags]
+        result['noise']={k:summary(values[k+'1']-values[k+'0']) for k in lights}
+        result['light']={k+str(i):summary(values[k+str(i)]-values['fija'+str(i)]) for k in lights[1:] for i in (0,1)}
     return result
+
+
+def global_check(g,h,rows):
+    # Diagnóstico posterior. La decisión temporal no puede anular la puerta
+    # anterior. El umbral de rescate procede del modelo ya congelado de 26.
+    old=read(g/NAME/'pred27.jsonl',len(rows))
+    earlier=read(g/NAME/'anterior.jsonl',len(rows))
+    common=[r for r in rows if r['exposure']=='global' and not r['control']]
+    b=[old[r['key']] for r in common]
+    stats=dict(n=len(b),admitted=sum('time29' in r['p'] for r in common),
+               noInitial=sum(earlier[r['key']]['old'] is None for r in common),
+               amplitude=sum(bool(r['amplitude']) for r in b))
+    for key,file in [('score','contraste'),('chromatic','cromatico')]:
+        _,cut=joblib.load(h.parent/'r26'/(file+'.joblib'))
+        vals=np.array([r[key] for r in b])
+        stats[key]=dict(threshold=float(cut),maximum=float(vals.max()),above=int((vals>cut).sum()))
+    return stats
 
 
 def evaluate(g,h,out):
@@ -115,6 +135,9 @@ def evaluate(g,h,out):
     result.update(integrity=verify(g,h,rows,groups),paired=slopes(groups,CONDITIONS),
                   trios={tag:slopes(groups,[tag]) for tag in CONDITIONS},
                   byCondition={tag:table([r for r in rows if r['variant'][:-1]==tag]) for tag in CONDITIONS})
+    # Sin la deriva global, contraste exploratorio sobre las mismas escenas.
+    result['fixedLocal']=slopes(groups,['fija0','fija1','local0','local1'])
+    result['globalCheck']=global_check(g,h,rows)
     export(out/'Sensor.csv',rows,params)
     (out/'Sensor.json').write_text(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
     print('Sensor',result['integrity'],result['paired']['n'])

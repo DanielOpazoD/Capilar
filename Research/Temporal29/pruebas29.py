@@ -85,6 +85,25 @@ class Cases(unittest.TestCase):
         self.assertEqual(result['pulpejo']['tipMinusShaft'],.50)
         self.assertEqual(result['indistinguible']['alpha'],.50)
 
+    def test_sensor(self):
+        from sensor29 import design
+        from evaluar_sensor29 import slopes
+        from evaluar26 import group_by_scene
+        groups=group_by_scene(list(design()))
+        for g in groups:
+            for row in g.values():
+                row['p']=dict.fromkeys(('clean','combined','simple','time29','base','masa','rgb','doble',
+                                        'yema','color','par','cola'),row['cfg']['t90'])
+            for tag in ['fija0','local1','global0']:
+                trio=[g[tag+str(k)] for k in range(3)]
+                self.assertEqual(len(set(r['noiseSeed'] for r in trio)),1)
+                self.assertEqual(len(set(deficit(3.,r) for r in trio)),1)
+                self.assertEqual(len(set(deficit(6.,r) for r in trio)),3)
+        groups[0]['fija00']['p'].pop('time29')
+        result=slopes(groups,['fija0'])
+        self.assertEqual(result['n'],47)
+        self.assertEqual(result['fija0']['time29']['mean'],1.)
+
     def test_pair(self):
         index=torch.tensor([0,0,0,1,1])
         count=torch.tensor([3,2])

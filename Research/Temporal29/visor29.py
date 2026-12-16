@@ -9,19 +9,24 @@ from evaluar26 import group_by_scene
 from integridad29 import cases
 from inverso29 import register
 from variable29 import register as supplemental
+from inicio29 import register as common
 from calibrar29 import interval
 
 
 def write(g,out):
     register()
     supplemental()
+    common()
     params=json.loads((g/'modelo29.json').read_text())
     results=json.loads((out/'Resultados.json').read_text())
     results['colas29']=json.loads((out/'DosFases.json').read_text())
+    results['inicio29']=json.loads((out/'InicioComun.json').read_text())
+    results['sensor29']=json.loads((out/'Sensor.json').read_text())
     gallery=[]
-    for name in ('lentos','inverso','colas29'):
+    for name in ('lentos','inverso','colas29','inicio29'):
         groups=group_by_scene(cases(g,name))
-        for group in groups[::len(groups)//20]:
+        step=13 if name=='inicio29' else len(groups)//20
+        for group in groups[::step]:
             first=next(iter(group.values()))
             cfg=first['cfg']
             scene=dict(series=name,index=first['group'][1]+1,camera=first['camera'],neighbor=cfg['neighbor'],

@@ -13,7 +13,7 @@ el('dataset').textContent = raw
 const env={document:{getElementById:el},requestAnimationFrame:()=>{},assert}
 const program=html.split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(program+`
-assert.equal(data.cases.length,60)
+assert.equal(data.cases.length,72)
 assert.equal($('band').value,'6+')
 const ids=new Set()
 for(let i=0;i<data.cases.length;i++){
@@ -31,9 +31,9 @@ for(let i=0;i<data.cases.length;i++){
     assert.ok(!$('aResult').innerHTML.match(/NaN|undefined/))
   }
 }
-assert.equal(ids.size,520)
+assert.equal(ids.size,592)
 show(-1)
-assert.equal(s.series,'colas29')
+assert.equal(s.series,'inicio29')
 $('next').onclick()
 assert.equal(s.series,'lentos')
 $('release').onclick()
@@ -43,7 +43,7 @@ $('position').value=4.2
 $('position').oninput()
 assert.equal(a.currentTime,4.2)
 assert.equal(b.currentTime,4.2)
-for(const k of ['total','lentos','camaras29','habitual29','inverso','colas29']){
+for(const k of ['total','lentos','camaras29','habitual29','inverso','colas29','inicio29','sensor29']){
  $('scope').value=k
  $('scope').onchange()
  const r=data.results[k]
@@ -57,10 +57,14 @@ for(const k of ['total','lentos','camaras29','habitual29','inverso','colas29']){
    for(const id of ['metrics','effect','graph'])assert.ok(!($(id).innerHTML||$(id).textContent).match(/NaN|undefined/))
  }
 }
+$('shared').onclick()
+assert.equal(s.series,'inicio29')
+assert.equal($('left').value,'comun2')
+assert.equal($('right').value,'comun3')
 $('primary').onclick()
 assert.equal($('scope').value,'lentos')
 assert.equal($('band').value,'6–7,55')
 $('graph').onclick({target:{closest:()=>({dataset:{band:'0–3'}})}})
 assert.equal($('band').value,'0–3')
 `,env)
-console.log('Visor verificado en 54 combinaciones de filtros, 520 videos y reloj sincronizado.')
+console.log('Visor verificado en 72 combinaciones de filtros, 592 videos y reloj sincronizado.')

@@ -24,4 +24,6 @@ for s in orientar intervalo lentos camaras29 habitual29 inverso; do "$p" leer29.
 ./congelar.sh "$g"
 "$p" calibrar29.py "$g" predecir lentos camaras29 habitual29 inverso
 for op in video cache leer; do "$p" variable29.py "$g" "$h" "$op"; done
+for op in video cache leer; do "$p" inicio29.py "$g" "$h" "$op"; done
+for op in video cache leer; do "$p" sensor29.py "$g" "$h" "$op"; done
 ./verificar.sh "$g" "$out" --replica
