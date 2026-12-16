@@ -7,7 +7,7 @@ from red33 import ARMS
 
 DEV=('elige','desarrollo','elige30','seleccion31')
 EXAM=('examen','reto')
-REPLAY=('mezcla31','final31','camara31','negativos31')
+REPLAY=('mezcla31','final31','camara31','habitual31','negativos31')
 
 
 def records(bank):

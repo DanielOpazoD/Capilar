@@ -16,7 +16,7 @@ from senal30 import usable,features
 BUILD=Path(__file__).resolve().parents[2]/'build'
 ROOT=BUILD/'r33'
 HIST={'forma30':30,'elige30':30,'seleccion31':31,'mezcla31':31,'final31':31,
-      'camara31':31,'negativos31':31,'pares31':31}
+      'habitual31':31,'camara31':31,'negativos31':31,'pares31':31}
 cv.setNumThreads(1)
 
 
