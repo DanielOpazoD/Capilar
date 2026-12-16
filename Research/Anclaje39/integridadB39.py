@@ -1,14 +1,15 @@
-"""Comprobar que los 580 archivos nuevos no están en ningún banco anterior de la ronda."""
+"""Comprobar que los archivos de B y C no están en ningún banco anterior de la ronda."""
 from collections import Counter
 from hashlib import sha256
-import json
+import sys
+import bancoC39
 from banco39 import ROOT,BANKS,frames as previous
 from banco38 import curve
 from replica39 import GROUPS,frames
 from observar39 import save
 
 
-def check():
+def check(last=False):
     hands,seen,ids = set(),set(),set()
     for name in ('curso','ajuste',*BANKS):
         for r in previous(name):
@@ -16,11 +17,14 @@ def check():
             ids.add(r['key'])
             seen.add(r['sha256'])
     report = {}
-    for name,seeds in GROUPS.items():
+    banks = dict(GROUPS)
+    if last:
+        banks.update({k:v[1] for k,v in bancoC39.SETS.items()})
+    for name,seeds in banks.items():
         assert set(seeds).isdisjoint(hands)
         digest = sha256()
         clips,local = Counter(),set()
-        for r in frames(name):
+        for r in (frames(name) if name in GROUPS else bancoC39.frames(name)):
             key = r['key']
             assert key not in ids and r['seed'] in seeds
             local.add(r['seed'])
@@ -41,9 +45,11 @@ def check():
         assert local==set(seeds)
         report[name]=dict(hands=len(seeds),clips=sum(clips.values()),by_group=clips,sha256=digest.hexdigest())
         hands.update(local)
-    save(ROOT/'integridadB.json',report)
+    if last:
+        report = {k:report[k] for k in bancoC39.SETS}
+    save(ROOT/('integridadC.json' if last else 'integridadB.json'),report)
     print(report)
 
 
 if __name__=='__main__':
-    check()
+    check('C' in sys.argv[1:])
