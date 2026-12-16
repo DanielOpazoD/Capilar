@@ -14,12 +14,25 @@ from simular34 import Light,design as design34
 from extraer33 import BUILD
 
 ROOT=BUILD/'r35'
+LUZ={'luzForma':(810001,128),'luzPrueba':(820001,192)}
 SETS={'forma':(710001,160),'elige':(720001,64),'ajusta':(730001,48),
-      'examen':(740001,160),'reto':(750001,160),'focos':(760001,64),'destellos':(780001,280)}
+      'examen':(740001,160),'reto':(750001,160),'focos':(760001,64),'destellos':(780001,280),**LUZ}
 cv.setNumThreads(1)
 
 
 def design(seed,bank):
+    if bank in LUZ:
+        test=bank=='luzPrueba'
+        rng=np.random.default_rng([35201,seed])
+        width=.22 if test else .18
+        tint=rng.uniform(1.-width,1.+width,3).tolist()
+        orbit=bool(test and rng.random()<.65)
+        for row in design(seed,'focos'):
+            # La exposición inicial intensa de doble se repite en el positivo b.
+            if row['kind']=='b':
+                row['spot']*=2.2
+            yield dict(row,law='hermite' if test else 'rational',tint=tint,orbit=orbit)
+        return
     if bank=='destellos':
         for row in design(seed,'reto'):
             if row['kind'] in ('foco','doble'):

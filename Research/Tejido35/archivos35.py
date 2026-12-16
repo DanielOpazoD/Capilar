@@ -1,7 +1,7 @@
 """Auditar cada MP4 generado antes de compartir resultados agregados."""
 from hashlib import sha256
 import json
-from simular35 import ROOT,SETS
+from simular35 import ROOT,SETS,LUZ
 from laboratorio35 import manifest,save
 
 
@@ -9,6 +9,8 @@ def check():
     summaries={}
     hashes=set()
     for bank in SETS:
+        if bank in LUZ:
+            continue
         rows=manifest(bank)
         for r in rows.values():
             path=ROOT/bank/'clips'/(r['key']+'.mp4')
