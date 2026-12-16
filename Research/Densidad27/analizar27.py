@@ -44,11 +44,13 @@ def reference(obs,base,w,x):
     return rescue(p,b,second,value,cut,color,limit)
 
 
-def analyze(path,base=BASE,z=None):
+def analyze(path,base=BASE,z=None,veto=False):
     z=z or base/'r27'
     w=base/'r26'
     output=dict(aviso='Investigación con entrenamiento sintético, sin validación clínica.',
                 tiempo26C_s=None,tiempo27_s=None,intervalo27_s=None)
+    if veto:
+        output.update(tiempo27B_s=None)
     try:
         obs,why=read_video(path,base)
     except ValueError as exc:
@@ -77,6 +79,15 @@ def analyze(path,base=BASE,z=None):
             p['spread']=float(values.std())
     params=json.loads((z/'mezcla.json').read_text())
     decision(p,params)
+    if veto:
+        from fuente27 import features as source_features
+        from veto27 import allowed,score
+        models_light,info=joblib.load(z/'fuente.joblib')
+        confidence=float(score(models_light,source_features(s)[None])[0])
+        value=allowed(p['combined'],confidence,info['cuts']['cauto'])
+        output.update(tiempo27B_s=value,indice27B=confidence,
+                      motivo27B='Compatible con luz local, se omite el tiempo' if value is None
+                      else 'Estimación experimental conservada')
     return dict(output,motivo='Estimación experimental',tiempo26C_s=earlier,
                 tiempo27_s=p['combined'],intervalo27_s=bounds(p,params),
                 variacion_log_testigo=dict(antes=checks[0],ganancia=checks[1],fuera_de_muestra=checks[2]))
@@ -88,10 +99,11 @@ if __name__=='__main__':
     parser.add_argument('destino',type=Path)
     parser.add_argument('--modelos',type=Path,default=BASE)
     parser.add_argument('--pesos27',type=Path)
+    parser.add_argument('--veto',action='store_true',help='Comparar también con la abstención experimental 27B')
     args=parser.parse_args()
     if not args.video.is_file():
         parser.error('Archivo inexistente')
     torch.set_num_threads(3)
-    result=analyze(args.video,args.modelos,args.pesos27)
+    result=analyze(args.video,args.modelos,args.pesos27,args.veto)
     with args.destino.open('x') as f:
         print(json.dumps(result,indent=2,ensure_ascii=False,allow_nan=False),file=f)
