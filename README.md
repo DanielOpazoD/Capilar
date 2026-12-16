@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 28](Research/Adaptacion28/README.md) adapta el uso de la luz de la falange a cada video. En el ensayo final de 1.440 simulaciones, 28D obtuvo 272 aciertos con error inferior a 0,50 s frente a 256 de 27, con las mismas 663 lecturas de 1.080 señales y 42 falsos positivos en 360 controles. La relectura de siete bancos detectó un retroceso en los tiempos de 6 s o más. El modelo sigue en investigación.
+
 La [ronda 27](Research/Densidad27/README.md) incorpora densidad óptica aparente y zonas de comprobación en la falange. Sobre 815 lecturas de 1.200 señales simuladas, el error absoluto medio bajó de 0,556 a 0,484 s y los aciertos con error inferior a 0,50 s aumentaron de 467 a 529. Se conservaron los dos falsos positivos de 900 controles. En un reto separado de luz localizada, el filtro 27B dejó 70 falsos positivos en 240 controles. Ambos estimadores continúan en investigación.
 
 La [ronda 26](Research/Temporal26/README.md) intercambia los tiempos de relleno y reflejo con ruido independiente. En 1.008 señales simuladas, 26C aumentó los aciertos con error inferior a medio segundo de 295 a 382. La sensibilidad al reflejo sigue por encima de la meta de 0,20 s. El laboratorio permanece separado de la app.
