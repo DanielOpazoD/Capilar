@@ -11,3 +11,7 @@ Se estima el T90 del mismo pulpejo desde el primer movimiento de retirada. Repos
 ## Desarrollo del veto de reflejo antes del examen
 
 Añadir 64 familias de iluminación intensa desde 760001, con foco móvil reforzado tanto en las tres maniobras como en los dos controles de cada mano. Estas familias se reservan al desarrollo de un veto y quedan fuera del entrenamiento del reloj, la calibración de su intervalo y la evaluación. La intervención sobre el final de una trayectoria se aplicará antes de recalcular el color de referencia. Contrastar también un par con realizaciones independientes del ruido. La truncación de una trayectoria registrada solo comprueba el lector de color.
+
+## Comparación secundaria de brillo fijada en desarrollo
+
+En las familias de desarrollo quedaron dos controles aceptados con reflejo fuerte y muy poco soporte de las zonas corregidas. Como alternativa, exigir que se conserve al menos el 5 % del peso inicial entre 0,50 y 1,65 s o al menos el 20 % del peso en la ventana de 0,50 a 10 s. En desarrollo la regla retiraría 17 maniobras positivas y dos falsas alarmas. Compararla aparte en el examen por sus efectos sobre alarmas, cobertura y aciertos. No usarla para elegir la política principal. Se probaron también en desarrollo variantes con 4 % inicial o con 18, 25 y 30 % en la otra ventana.
