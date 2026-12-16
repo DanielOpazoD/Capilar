@@ -85,6 +85,7 @@ def follow(r,p,route,stop=None):
 
 def compare(r,p):
     rec = {k:r[k] for k in ('key','seed','kind','glove','n','direction','target','T','sha256')}
+    rec['decoy'] = r.get('decoy')
     rec['start_error'] = None if p['start'] is None else p['start']-r['start']
     for route in ['old','new','net']:
         data = follow(r,p,route)
@@ -121,7 +122,7 @@ def stats(rows):
                 by[r['seed']].append(r[route+'_all'])
             result[route]['pairs'] = sum(len(pair)==2 and all(pair) for pair in by.values())
             result[route]['n_pairs'] = sum(len(pair)==2 for pair in by.values())
-    for key in ['base','veto','guia','verificada']:
+    for key in ['base','veto','guia','verificada','final32']:
         used = [r for r in signals if r[key] is not None]
         err = np.array([r[key+'_error'] for r in used])
         end = [abs(r[key+'_error']+r['start_error']) for r in used]
@@ -146,7 +147,7 @@ def bootstrap(rows):
             p = [r for r in group if r[k] is not None]
             e = [abs(r[k+'_error']) for r in p if r['T'] is not None]
             return np.array([len(e),sum(t<.5 for t in e),len(p)-len(e),sum(e)])
-        return np.stack([values(k) for k in ('base','verificada')])
+        return np.stack([values(k) for k in ('base','final32')])
     a = np.array([difference(group) for group in groups.values()])
     rng = np.random.default_rng(32345)
     ids = rng.integers(len(a),size=(10000,len(a)))
@@ -168,7 +169,8 @@ def evaluate(work,out,bank):
     ref = list(map(json.loads,(folder/'truth.jsonl').read_text().splitlines()))
     first,n = BANKS[bank]
     assert {r['seed'] for r in ref}==set(range(first,first+n))
-    assert len(ref)==len(records)==len(pred)==len({r['key'] for r in ref})==n*(2 if bank=='intruso' else 3)
+    repeats = {'intruso':2,'factorial':4,'solo_vecino':1}.get(bank,3)
+    assert len(ref)==len(records)==len(pred)==len({r['key'] for r in ref})==n*repeats
     rows = []
     for r in ref:
         assert r['sha256']==sha256((folder/'clips'/(r['key']+'.mp4')).read_bytes()).hexdigest()
@@ -183,7 +185,7 @@ def evaluate(work,out,bank):
                       ('lento',lambda r:(r['T'] or 0)>=6),
                       ('izquierda',lambda r:r['target']==0),('derecha',lambda r:r['target']==r['n']-1)]:
         report[name] = stats([r for r in rows if test(r)])
-    if bank!='intruso':
+    if bank in ('desarrollo','examen'):
         report['gemelos'] = twins(work,'gemelos' if bank=='examen' else 'desarrollo')
     (out/(bank+'.json')).write_text(json.dumps(report,indent=2,allow_nan=False,ensure_ascii=False)+'\n')
     print(bank,report['total'],report.get('gemelos',{}).get('doble'),flush=True)

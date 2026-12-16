@@ -13,6 +13,7 @@ from senal30 import features, usable
 from predecir31 import capture, outputs, parameters
 from red32 import load, predict
 from escena32 import reduced, W, H
+from reloj32 import adapt
 
 BUILD = Path(__file__).resolve().parents[2]/'build'
 
@@ -97,11 +98,12 @@ def tracks(path,work):
     a,x = trace(old,z)
     b,y = trace(new,z)
     anatomy = {} if z is None else {k:z[k].tolist() for k in ('time','center','before','after','mass')}
-    entry = dict(start=None if z is None else float(z['onset']),net=anatomy,old=a,new=b)
+    start = old.get('onset') if z is None else z['onset']
+    entry = dict(start=None if start is None else float(start),net=anatomy,old=a,new=b)
     return entry,x,y
 
 
-def timed(entries,work):
+def timed(entries,work,*,adapt_clock=True):
     lab = work.parent/'r31'
     admitted = [(record[k],f) for record,x,y in entries for k,f in [('old',x),('new',y)] if f is not None]
     if admitted:
@@ -111,6 +113,13 @@ def timed(entries,work):
             if result is not None:
                 p['t90'] = result['t90_s']
                 p['interval'] = result['intervalo_s']
+    if adapt_clock:
+        candidates = [(r,y) for r,_,y in entries if r['new']['t90'] is not None and not r['new']['reasons']]
+        if candidates:
+            values,curves = zip(*candidates,strict=True)
+            times = adapt(work,np.stack(curves),[v['new']['t90'] for v in values])
+            for r,s in zip(values,times,strict=True):
+                r['estimate32'] = float(s)
     return [record for record,_,_ in entries]
 
 
@@ -119,14 +128,20 @@ def routes(record):
     return dict(base=baseline['t90'],
                 veto=baseline['t90'] if not baseline['reasons'] else None,
                 guia=guided['t90'],
-                verificada=guided['t90'] if not guided['reasons'] else None)
+                verificada=guided['t90'] if not guided['reasons'] else None,
+                final32=record.get('estimate32'))
 
 
 def analyze(path,work=BUILD/'r32'):
     r = timed([tracks(path,work)],work)[0]
     info = routes(r)
+    reasons = list(r['new']['reasons'])
+    if not r['new']['usable']:
+        reasons.append('seguimiento corto o incompleto')
+    elif r['new']['t90'] is None:
+        reasons.append('señal insuficiente para el detector')
     return dict(aviso='Laboratorio de simulación sin validación clínica.',retirada_s=r['start'],
-                comparacion_s=info,motivos=r['new']['reasons'],
+                comparacion_s=info,motivos=reasons,
                 seguimiento_s=(r['new'].get('time',[0])[-1]-r['start']) if 'time' in r['new'] and r['start'] is not None else None,
                 puntos_observados=len(r['net'].get('time',[])))
 

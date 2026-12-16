@@ -16,7 +16,7 @@ def batch(work,bank):
     torch.set_num_threads(2)
     with ProcessPoolExecutor(6) as p:
         data = list(p.map(partial(tracks,work=work),paths,chunksize=4))
-    results = timed(data,work)
+    results = timed(data,work,adapt_clock=bank!='desarrollo' or (work/'politica32.json').exists())
     with (work/bank/'salida.jsonl').open('w') as out:
         for path,r in zip(paths,results,strict=True):
             print(json.dumps(dict(r,key=path.stem),allow_nan=False),file=out)
