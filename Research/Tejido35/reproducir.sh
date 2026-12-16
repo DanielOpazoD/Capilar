@@ -43,9 +43,18 @@ prepare_bank destellos
 "$p" predecir35.py destellos
 "$p" destellos35.py
 "$p" sombra35.py
-"$p" archivos35.py
 "$p" coste35.py
 "$p" recorte35.py
 "$p" ventana35.py
 "$p" atribuir35.py
+"$p" simular35.py luzForma
+"$p" preparar35.py luzForma
+"$p" campos35.py luzForma
+"$p" formar_tinte35.py
+(cd "$work"; shasum -a 256 tinte.npz tinte.json > tinte35.sha256)
+prepare_bank luzPrueba
+"$p" referencia35.py luzPrueba
+"$p" predecir35.py luzPrueba
+"$p" evaluar_tinte35.py
+"$p" archivos35.py
 "$p" pruebas35.py

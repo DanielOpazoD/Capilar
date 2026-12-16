@@ -28,7 +28,7 @@ def protect(out):
     return out
 
 
-def read(path,details=False,*,full_window=True):
+def read(path,details=False,*,full_window=True,tint_filter=False):
     path=Path(path)
     def stop(reason):
         return dict(estado='sin cifra',motivo=str(reason),experimental=True),None
@@ -76,6 +76,12 @@ def read(path,details=False,*,full_window=True):
         out=protect(out)
         if 't90_s' not in out:
             return out,None
+    if tint_filter:
+        from tinte35 import reject
+        blocked,_=reject(x,stats)
+        if blocked[0]:
+            return stop('Reflejo de color según el filtro experimental')
+        out['filtro_tinte']=True
     detail=None
     if details:
         detail=dict(t_desde_retirada_s=AXIS.tolist(),
@@ -89,10 +95,12 @@ def read(path,details=False,*,full_window=True):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('video',type=Path)
+    parser.add_argument('--filtro-tinte',action='store_true',
+                        help='Añadir el veto secundario de reflejos de color')
     parser.add_argument('--traza',type=Path,help='Crear un JSON nuevo con la luz, el tejido y los relojes')
     args=parser.parse_args()
     torch.set_num_threads(2)
-    result,details=read(args.video,args.traza is not None)
+    result,details=read(args.video,args.traza is not None,tint_filter=args.filtro_tinte)
     if details and args.traza:
         try:
             with args.traza.open('x') as f:

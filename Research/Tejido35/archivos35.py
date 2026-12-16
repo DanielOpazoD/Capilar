@@ -1,6 +1,5 @@
 """Auditar cada MP4 generado antes de compartir resultados agregados."""
 from hashlib import sha256
-import json
 from simular35 import ROOT,SETS,LUZ
 from laboratorio35 import manifest,save
 
@@ -9,8 +8,6 @@ def check():
     summaries={}
     hashes=set()
     for bank in SETS:
-        if bank in LUZ:
-            continue
         rows=manifest(bank)
         for r in rows.values():
             path=ROOT/bank/'clips'/(r['key']+'.mp4')
@@ -24,7 +21,8 @@ def check():
                              positives=sum(bool(r['T']) and not r['replica'] for r in rows.values()),
                              controls=sum(not r['T'] for r in rows.values()),
                              repetitions=sum(r['replica'] for r in rows.values()))
-    save(ROOT/'inventario.json',summaries)
+    save(ROOT/'inventario.json',{k:v for k,v in summaries.items() if k not in LUZ})
+    save(ROOT/'inventario-luz.json',{k:v for k,v in summaries.items() if k in LUZ})
     print('MP4 únicos',len(hashes))
 
 

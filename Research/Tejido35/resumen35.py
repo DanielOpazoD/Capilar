@@ -22,13 +22,13 @@ def plot(out):
     dim='#476478'
     rust='#a64a2a'
     paper='#fff'
-    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1180" viewBox="0 0 1150 1180">',
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1516" viewBox="0 0 1150 1516">',
            '<title>Capilar 35. Resultados en las nuevas familias sintéticas.</title>']
     def rect(x,y,w,h,c,r=0):
         parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>')
     def txt(x,y,s,size=22,col=navy,weight=400,anchor='start'):
         parts.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Helvetica Neue,Arial,sans-serif" font-size="{size}" font-weight="{weight}" fill="{col}">{escape(str(s))}</text>')
-    rect(0,0,1150,1180,'#edf3f2')
+    rect(0,0,1150,1516,'#edf3f2')
     rect(0,0,1150,159,navy)
     txt(50,44,'CAPILAR 35    /    EXAMEN NUEVO    /    VIDEOS SIMULADOS',18,'#88dfcd',700)
     txt(50,97,'¿Cuándo termina la recuperación del pulpejo?',45,paper,700)
@@ -67,8 +67,24 @@ def plot(out):
         txt(x,937,s,20,c,600)
         txt(x,991,seconds(t),40,c,700)
     txt(63,1027,'Una estimación cercana a la diferencia real indicaría buena sensibilidad al final.',20,dim)
-    txt(50,1100,'Solo simulación. El rendimiento empeoró en algunos bancos anteriores.',22,navy,600)
-    txt(50,1140,'La demostración permite cambiar el foco, el ruido o el final manteniendo la misma mano.',21,dim)
+    alt=json.loads((folder/'sombra.json').read_text())['all']['original']
+    attrib=json.loads((folder/'atribucion.json').read_text())['totals']
+    mobile=json.loads((folder/'destellos.json').read_text())['adicional']
+    count=field['stable']['fp']+mobile['old']
+    rect(35,1073,1080,314,paper,18)
+    txt(63,1120,'¿Qué engañó al lector?',29,navy,700)
+    txt(63,1156,f"Al añadir 560 controles con reflejos hubo {count} alarmas con 34 y {alt['fp']} con 35 entre 1.680 controles.",21,dim)
+    for i,(key,label) in enumerate([('original','Escena original'),('sinFijo','Sin brillo fijo'),
+                                    ('neutro','Foco de color neutro'),('sinMovil','Sin foco móvil')]):
+        y=1181+i*39
+        val=attrib[key]['fp']
+        rect(340,y,565,24,'#e4ebed',4)
+        rect(340,y,565*val/attrib[key]['tested'],24,rust,4)
+        txt(64,y+19,label,21,navy)
+        txt(1080,y+20,str(val)+' de '+str(attrib[key]['tested']),21,rust,700,'end')
+    txt(63,1360,'Las barras muestran cuántos errores persistieron al repetir solo las escenas que fallaron.',20,dim)
+    txt(50,1436,'Solo simulación. El rendimiento empeoró en algunos bancos anteriores.',22,navy,600)
+    txt(50,1476,'La demostración permite cambiar el foco, el ruido o el final manteniendo la misma mano.',21,dim)
     out.write_text('\n'.join(parts+['</svg>'])+'\n')
 
 

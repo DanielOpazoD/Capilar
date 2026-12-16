@@ -210,6 +210,46 @@ class Tests(unittest.TestCase):
             if k!='completo':
                 self.assertEqual(safe['read']+safe['fp'],0)
 
+    def test_tint(self):
+        from formar_tinte35 import data
+        from tinte35 import features
+        with self.assertRaises(ValueError):
+            data('luzPrueba')
+        with np.load(ROOT/'campos/luzForma.npz') as f:
+            x=f['x'][:3]
+        np.testing.assert_array_equal(features(x)[0],features(x[:1])[0])
+        with (ROOT/'color.csv').open(encoding='utf-8-sig') as f:
+            rows=[r for r in csv.DictReader(f) if r['bank']=='luzPrueba']
+        self.assertEqual(len({r['group'] for r in rows}),192)
+        self.assertEqual(len({r['key'] for r in rows}),960)
+        self.assertEqual(len([r for r in rows if not float(r['T'])]),384)
+        self.assertFalse([r for r in rows if r['tinte'] and r['tinte']!=r['final']])
+        d=json.loads((ROOT/'color.json').read_text())['validation']
+        self.assertFalse(d['added'])
+        self.assertEqual(d['overall']['tinte']['hits'],sum(bool(r['tinte']) and float(r['T'])>0 and
+                         abs(float(r['tinte'])-float(r['T']))<.5 for r in rows))
+        for keep in [True,False]:
+            row=next((r for r in rows if r['final'] and bool(r['tinte'])==keep),None)
+            if row:
+                path=source('luzPrueba')/'clips'/(row['key']+'.mp4')
+                result,_=read(path,tint_filter=True)
+                if keep:
+                    self.assertAlmostEqual(result['t90_s'],float(row['tinte']),places=4)
+                else:
+                    self.assertNotIn('t90_s',result)
+
+    def test_replay(self):
+        # La extracción compartida con el filtro posterior debe reproducir
+        # exactamente las dos representaciones guardadas del examen original.
+        for bank in ('examen','reto','destellos'):
+            with np.load(ROOT/'campos'/(bank+'.npz')) as f:
+                x=f['x']
+            for mode in ('color','tejido'):
+                with np.load(ROOT/'optica'/(bank+'-'+mode+'.npz')) as f:
+                    saved=f['z']
+                for i in range(0,len(x),32):
+                    np.testing.assert_allclose(encode(x[i:i+32],mode),saved[i:i+32],rtol=1.e-6,atol=1.e-7)
+
     def test_pairs(self):
         d=json.loads((ROOT/'examen.json').read_text())
         for k,count in [('adyacentes',320),('independiente',320),('extremos',160),
