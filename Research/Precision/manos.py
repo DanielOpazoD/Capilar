@@ -22,6 +22,11 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
  if k=='tres_dedos':tx=w*.265;r=u(13,16);d=r*2
  if many:tilt=u(-.042,.042)
  phi=math.atan(tilt); s,c=math.sin(phi),math.cos(phi)
+ # Escalar la geometría antes de muestrear textura, oclusión y color.
+ scale=getattr(getattr(stress,'take',None),'native',1)
+ assert scale in (1,2,3)
+ if scale!=1:
+  w*=scale; h*=scale; r*=scale; d*=scale; tx*=scale; cy*=scale
  Y,X=np.mgrid[:h,:w].astype(np.float32)
  x=((X-tx)*c-(Y-cy)*s)/r;y=((Y-cy)*c+(X-tx)*s)/r
  rad=x*x+np.minimum(y,0)**2
