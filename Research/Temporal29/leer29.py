@@ -121,6 +121,8 @@ def evidence(g,s,names):
 
 
 if __name__=='__main__':
+    from inverso29 import register
+    register()
     torch.set_num_threads(2)
     for k in sys.argv[3:] or READERS:
         batch(Path(sys.argv[1]),sys.argv[2],k)
