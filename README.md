@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 41](Research/Color41/README.md) estima el color final del pulpejo y su incertidumbre. En 528 videos simulados, 41C redujo el error medio de 1,48 a 1,13 s en los 22 rellenos de 10 a 18 s que ambos motores midieron con hasta 4,5 s adicionales. En el video completo pasó de 61 a 59 cifras válidas sobre 280 y de 19 a 21 aciertos con error menor de 0,50 s. Persistió un cierre falso. El resultado es experimental y no modifica las aplicaciones.
+
 La [ronda 40](Research/Estados40/README.md) estima si el pulpejo sigue recuperando color, alcanzó el 90 % o está en pausa. En 368 videos simulados de réplica, 40B redujo las etiquetas erróneas de «terminado» de 8 a 1 en 6.256 observaciones regulares. Dio 39 cifras y acertó en 5 con error inferior a 0,50 s. En una revisión retrospectiva de 1.220 videos anteriores, 40C permitió medir 131 de 620 recuperaciones tras el cruce frente a 112 con 39C. Ambos dieron dos cifras falsas. El error no bajó en los videos largos compartidos. Los lectores de esta ronda permanecen en el laboratorio.
 
 La [ronda 39](Research/Anclaje39/README.md) fija juntos la retirada y el T90 para que prolongar una toma no cambie una cifra confirmada. En la tercera prueba, al añadir de 1 a 4,5 s tras el 99 % de recuperación simulada, se midieron 40 de 142 videos prolongados frente a 19 con el lector 38 con confirmación. Ambos acertaron al menos una vez en 10 videos. El error medio por corte medido subió de 0,837 a 1,130 s. Hubo la misma lectura prematura en ambos lectores en 6.466 cortes negativos. Los lectores de esta ronda siguen en el laboratorio.
