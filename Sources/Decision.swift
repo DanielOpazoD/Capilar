@@ -94,7 +94,13 @@ enum Decision {
       guard point == nil, trackFrom == nil else {
         throw Problem("Pulpejo requiere localización automática. No se admite forzar una zona.")
       }
-      return try Pulp.run(clip,url:url)
+      var result = try Pulp.run(clip,url:url)
+      // Las fuentes fuera de la cadencia estudiada conservan la pantalla anterior.
+      if let q = result.quality, (1.0/37...1.0/19).contains(q.frame),
+         let model = SourceRisk.bundled {
+        result.halfSecondCandidate = model.review(result)?.accepted ?? false
+      }
+      return result
     }
     guard !clip.traces.isEmpty else {
       throw Problem("Vuelve a abrir el vídeo para preparar las rejillas de este método.")

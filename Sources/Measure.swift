@@ -84,6 +84,8 @@ struct PulpTrace {
   let earlyConflict:Bool, possibleFlash:Bool, flashSpectrum:Bool, chromatic:Bool, ambiguousLight:Bool, unbalancedMask:Bool, competingTip:Bool, maskSpectrum:Bool
 }
 struct Measurement {
+  // Comparación voluntaria. No altera el cruce, el intervalo ni el CSV.
+  var halfSecondCandidate: Bool? = nil
   var pointSupport: PointSupport.Result? = nil
   var colorEstimate: ColorEnvelope.Output? = nil
   var motorReview: MotorReview? = nil

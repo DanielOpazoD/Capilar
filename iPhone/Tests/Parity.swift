@@ -96,6 +96,11 @@ enum Parity {
     }
     guard let t = f.time, let onset = f.onset else { throw Problem("Cambio en la abstención") }
     let m = reading.measurement
+    if fixed {
+      try check(SourceRisk.bundled != nil, "modelo de revisión experimental")
+      let selected = f.name == "Ejemplo" || f.name == "Lento"
+      try check(m.halfSecondCandidate == selected, "comparación sin modificar el resultado en " + f.name)
+    }
     let delta = m.clockDuration - t
     log("\(prefix) retirada=\(m.clockStart) T90=\(m.clockDuration) delta=\(delta) intervalo=\(reading.interval) cifra=\(reading.seconds != nil)")
     try check(reading.quality.reportPoint == f.point, "categoría del motor de " + f.name)

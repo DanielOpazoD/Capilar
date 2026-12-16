@@ -854,6 +854,17 @@ struct Content: View {
           .font(.callout).foregroundStyle(q.glareWarning ? Color(red:0.60,green:0.27,blue:0.03) : mute)
           .fixedSize(horizontal:false,vertical:true)
       }
+      if let accepted=s.result?.halfSecondCandidate {
+        DisclosureGroup("Revisión experimental · 0,50 s") {
+          VStack(alignment:.leading,spacing:6) {
+            Text(accepted ? "T90 observado de "+fmt(q.crossing.value)+" s"
+                          : "Esta revisión solo admite el intervalo de "+fmt(q.crossing.lower)+"–"+fmt(q.crossing.upper)+" s")
+              .font(.headline.monospacedDigit())
+            Text("El objetivo es un error inferior a 0,50 s. Solo se ha evaluado en simulaciones. Se desconoce el error de esta toma y se conserva el resultado principal.")
+          }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,6)
+        }.tint(teal).fixedSize(horizontal:false,vertical:true).padding(11)
+          .background(paper,in:RoundedRectangle(cornerRadius:10))
+      }
       if let m=s.result,let support=m.pointSupport {
         VStack(alignment:.leading,spacing:6) {
           Label(q.reportPoint ? "Cifra con revisión adicional" : "Comprobación experimental",

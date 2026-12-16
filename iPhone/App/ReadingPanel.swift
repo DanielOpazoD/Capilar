@@ -104,6 +104,16 @@ struct RecoveryPlot: View {
         .font(.footnote).foregroundStyle(Palette.muted)
       Text("El T90 es el tiempo hasta recuperar el 90 % del cambio de color, desde el tono más pálido visible hasta el color final estimado.")
         .font(.footnote).foregroundStyle(Palette.muted)
+      if let accepted = reading.measurement.halfSecondCandidate {
+        DisclosureGroup("Revisión experimental · 0,50 s") {
+          VStack(alignment: .leading, spacing: 6) {
+            Text(accepted ? "T90 observado de " + PhoneReading.format(reading.quality.crossing.value) + " s"
+                          : "Esta revisión solo admite el intervalo de " + reading.interval)
+              .font(.headline.monospacedDigit())
+            Text("El objetivo es un error inferior a 0,50 s. Solo se ha evaluado en simulaciones. Se desconoce el error de esta toma y se conserva el resultado principal.")
+          }.font(.footnote).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical,6)
+        }.font(.subheadline.bold())
+      }
       if reading.seconds == nil, let support = reading.measurement.pointSupport,
          support.proposed, (5...10).contains(reading.quality.crossing.value) {
         DisclosureGroup("Comparación experimental") {

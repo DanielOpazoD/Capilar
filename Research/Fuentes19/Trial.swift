@@ -23,6 +23,7 @@ import Foundation
           row["glare"] = q.glareVotes
           row["priorOptional"] = reading.measurement.pointSupport?.proposed == true
           let candidate = model.review(reading.measurement)
+          precondition((reading.measurement.halfSecondCandidate ?? false) == (candidate?.accepted == true))
           row["candidate"] = candidate?.accepted == true
           row["score"] = candidate?.score
           row["cut"] = candidate?.threshold
