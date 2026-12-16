@@ -8,6 +8,7 @@ from laboratorio27 import sample
 from optica27 import decompose,CHECK
 from perfil27 import cross_reference
 from veto27 import allowed
+import testigo27,visibilidad27
 
 
 class Tests(unittest.TestCase):
@@ -61,6 +62,19 @@ class Tests(unittest.TestCase):
         a['shaft'].fill(255.)
         self.assertTrue(np.isfinite(np.array(cross_reference(a,decompose(a),True))).all())
         self.assertEqual(cross_reference(a,decompose(a)),[None]*3)
+
+    def test_visibility(self):
+        groups=group_by_scene(testigo27.design())
+        self.assertEqual(len(groups),120)
+        ids={r['cfg']['seed'] for g in groups for r in g.values()}
+        self.assertEqual(len(ids),120)
+        for g in groups:
+            for r in g.values():
+                r['truthXY']=[]
+        visibilidad27.check(groups)
+        groups[0]['localNulo']['gloss']+=.1
+        with self.assertRaises(ValueError):
+            visibilidad27.check(groups)
 
     def test_veto(self):
         self.assertIsNone(allowed(None,1.,.67))
