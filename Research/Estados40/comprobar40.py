@@ -56,7 +56,7 @@ def matched(items):
         stalled_after=any(v['state']==STALLED and v['at']>end for v in traces[1]))
 
 
-def replay(row):
+def replay(row,reader=inspect):
     torch.set_num_threads(1)
     known = row['value']
     path = ROOT/row['bank']/'clips'/(row['key']+'.mp4')
@@ -64,16 +64,16 @@ def replay(row):
     rest = initial_frame(path)
     n = round(known['at']/np.median(np.diff(t)))+1
     assert abs(t[n-1]-known['at'])<.001 and n<len(t)
-    full = inspect(t,im,precise,rest)
+    full = reader(t,im,precise,rest)
     with tempfile.TemporaryDirectory() as tmp:
         file = Path(tmp)/'corte.mp4'
         cut(path,file,n)
         shortened = decode(file)
         assert len(shortened[0])==n
-        short = inspect(*shortened,initial_frame(file))
+        short = reader(*shortened,initial_frame(file))
     im[n:] = 255
     precise[n:] = 255.
-    altered = inspect(t,im,precise,rest)
+    altered = reader(t,im,precise,rest)
     event = full[-1]['event']
     matches = (event is not None and abs(event['t90']-known['t90'])<.0001 and
                all(event[k]==known[k] for k in ('at','onset','contact','branch')))
