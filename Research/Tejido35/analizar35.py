@@ -12,6 +12,7 @@ from decidir34 import direct as previous,load as policy34
 from red34 import infer as network34
 from rejilla34 import grid as grid34
 from campos35 import AXIS,grid
+from cruce35 import agreement
 from predecir35 import observed
 from optica35 import encode
 from red35 import infer as network35,BRANCHES
@@ -60,6 +61,7 @@ def read(path,details=False):
     detail=None
     if details:
         detail=dict(t_desde_retirada_s=AXIS.tolist(),
+                    contraste=agreement({k:v[0] for k,v in d.items()},curves,value),
                     relojes_s={k:float(v) for k,v in zip(CLOCKS,new['y'][0],strict=True)},
                     optical={k:v[0].tolist() for k,v in d.items()},deficit_estimado=curves,
                     nota='Las señales ópticas son relativas. Solo interpretar muestras visibles con seen igual a 1.')
