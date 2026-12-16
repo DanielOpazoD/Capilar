@@ -150,6 +150,36 @@ class Pilot(unittest.TestCase):
         q['timing'][:]=True
         self.assertEqual(predict(q,x,load(),renewed=True)['admit'].sum(),2)
 
+    def test_frozen_result(self):
+        # Control de regresión sobre las dos decisiones que se registraron antes de medir.
+        for name,k in [('principal','total'),('replica','estable')]:
+            path=ROOT/(name+'.json')
+            if not path.exists() and name=='replica':
+                continue
+            d=json.loads(path.read_text())
+            a=d['overall']['base']
+            b=d['overall'][k]
+            self.assertGreater(b['read'],a['read'])
+            self.assertGreater(b['hits'],a['hits'])
+            self.assertLess(b['mae'],a['mae'])
+            self.assertLessEqual(b['fp'],a['fp'])
+            with (ROOT/(name+'.csv')).open(encoding='utf-8-sig') as f:
+                controls=[r for r in csv.DictReader(f) if not float(r['T'])]
+            self.assertFalse({r['key'] for r in controls if r[k] and not r['base']})
+
+    def test_site_audit(self):
+        primary=json.loads((ROOT/'principal.json').read_text())
+        site=json.loads((ROOT/'sitio.json').read_text())
+        att=json.loads((ROOT/'atencion.json').read_text())
+        self.assertEqual(site['prefijos'],192)
+        self.assertEqual(site['total']['n'],primary['overall']['total']['read'])
+        self.assertEqual(site['total']['center'],site['total']['n'])
+        self.assertEqual(site['total']['neighbor'],0)
+        self.assertEqual(att['n'],site['total']['n'])
+        for k in ('uniforme','fijo','mapa'):
+            self.assertLessEqual(att[k]['high'],att[k]['target'])
+            self.assertLessEqual(att[k]['target']+att[k]['neighbor'],1.00001)
+
     def test_scores(self):
         for name in ('principal','anterior','historico','transferencia','lentos','finos','replica'):
             if name=='replica' and not (ROOT/'replica.json').is_file():

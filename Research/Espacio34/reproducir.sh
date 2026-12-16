@@ -48,4 +48,6 @@ exams=(prueba desafio examen reto lento confirma mezcla31 final31 camara31 habit
 "$p" predecir34.py todos replica adversos
 "$p" liberar34.py replica adversos
 "$p" replica34.py
+"$p" posterior34.py
+"$p" coste34.py
 "$p" pruebas34.py
