@@ -150,6 +150,33 @@ enum Parity {
     return differences
   }
 
+  static func pixelMapping() throws {
+    let size = CGSize(width: 18, height: 6)
+    var plain = FrameMapper(sz: size, orient: .identity, w: 18, h: 6)
+    var mirror = FrameMapper(sz: size, orient: CGAffineTransform(scaleX: -1, y: 1), w: 18, h: 6)
+    // Alternar el paso de fila, la escala y alfa. Incluir relleno al final de cada fila.
+    for (scale, row) in [(1, 80), (1, 72), (2, 160), (1, 80)] {
+      var bgra = [UInt8](repeating: 254, count: 6 * scale * row)
+      var expected = [UInt8](), flipped = [UInt8]()
+      for y in 0..<6 {
+        for x in 0..<18 {
+          let source = (y * scale + scale / 2) * row + 4 * (x * scale + scale / 2)
+          bgra[source] = UInt8(y)
+          bgra[source + 1] = UInt8(x + y)
+          bgra[source + 2] = UInt8(x)
+          bgra[source + 3] = UInt8(x % 2 * 255)
+          expected += [UInt8(x), UInt8(x + y), UInt8(y)]
+          flipped += [UInt8(17 - x), UInt8(17 - x + y), UInt8(y)]
+        }
+      }
+      try bgra.withUnsafeBufferPointer { pixels in
+        let a = plain.frame(pixels.baseAddress!, row: row, width: 18 * scale, height: 6 * scale)
+        let b = mirror.frame(pixels.baseAddress!, row: row, width: 18 * scale, height: 6 * scale)
+        try check(a.bytes == expected && b.bytes == flipped, "canales y orientación de RGB")
+      }
+    }
+  }
+
   static func temporaryFiles() throws {
     let source = try PhoneMovie.sample().url
     let copy = try PhoneMovie.copy(source,from:.files)
@@ -162,6 +189,7 @@ enum Parity {
 
 #if os(iOS)
 final class PhoneParityTests: XCTestCase {
+  func testPixelMapping() throws { try Parity.pixelMapping() }
   func testRGB() throws { XCTAssertEqual(try Parity.run(Bundle(for:Self.self),fixed:true),0) }
   func testVideoDecisions() throws {
     let differences = try Parity.run(Bundle(for:Self.self),fixed:false)
@@ -180,6 +208,7 @@ final class PhoneParityTests: XCTestCase {
 #else
 @main enum Reference {
   static func main() throws {
+    try Parity.pixelMapping()
     try Parity.temporaryFiles()
     _ = try Parity.run(Bundle.main,fixed:true)
     let failures = try Parity.run(Bundle.main,fixed:false)
