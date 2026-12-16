@@ -6,6 +6,8 @@ from campos35 import AXIS
 
 def crossing(visible,curves):
     mask=visible.astype(bool)
+    if mask.sum()<2:
+        return None
     t=AXIS[mask]
     d=.5*(np.asarray(curves['tejido'])+np.asarray(curves['ritmo']))
     v=isotonic_regression(d[mask],increasing=False).x

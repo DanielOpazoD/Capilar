@@ -12,7 +12,8 @@ from campos35 import grid,AXIS,ROOT,source,TRAIN
 from laboratorio35 import manifest,rows,gather
 from decidir35 import load,predict,signals
 from evaluar35 import apply,report
-from analizar35 import read
+from analizar35 import read,protect
+from cruce35 import crossing
 from formar35 import examples
 from optica35 import encode,spectral
 from predecir35 import score
@@ -114,6 +115,23 @@ class Tests(unittest.TestCase):
         self.assertTrue(y['glare'][1])
         self.assertFalse(y['support'][2])
 
+    def test_crossing(self):
+        # Cruce interpolado a 9,4 s. No inferir un cruce dentro de un hueco.
+        d=np.clip(.1+(9.4-AXIS)*.02,0,1)
+        curves=dict(tejido=d,ritmo=d)
+        self.assertAlmostEqual(crossing(np.ones_like(d),curves),9.4,places=5)
+        for mask in (AXIS<9.,AXIS>10.,abs(AXIS-9.4)>.5,AXIS<0):
+            self.assertIsNone(crossing(mask,curves))
+
+    def test_window(self):
+        for t in [12.,15.,18.,21.05,21.25]:
+            r=dict(t90_s=4.,ultimo_dato_s=t)
+            out=protect(r)
+            self.assertEqual('t90_s' in out,t>=21.25)
+            self.assertIn('t90_s',r)
+        denied=dict(estado='sin cifra')
+        self.assertIs(protect(denied),denied)
+
     def test_file(self):
         use=apply(gather('elige'),load())
         r=next(r for r in use if 'final' in r and not r['rep'])
@@ -151,6 +169,46 @@ class Tests(unittest.TestCase):
                 self.assertEqual(sum(not float(r['T']) and bool(r[method]) for r in filt),stats['fp'])
         self.assertEqual(d['overall']['final']['n'],960)
         self.assertFalse(d['alarms']['added'])
+
+    def test_controls(self):
+        with (ROOT/'examen.csv').open(encoding='utf-8-sig') as f:
+            rows=list(csv.DictReader(f))
+        with (ROOT/'destellos.csv').open(encoding='utf-8-sig') as f:
+            rows+=list(csv.DictReader(f))
+        controls=[r for r in rows if not float(r['T'])]
+        self.assertEqual(len({r['key'] for r in controls}),1680)
+        self.assertEqual(len({r['digest'] for r in controls}),1680)
+        self.assertFalse([r for r in rows if r['final'] and not r['base']])
+        mobile=[r for r in controls if float(r['sweep'])>0.]
+        d=json.loads((ROOT/'destellos.json').read_text())['moviles']
+        self.assertEqual(len(mobile),1200)
+        self.assertEqual(sum(bool(r['base']) for r in mobile),d['old'])
+        self.assertEqual(sum(bool(r['final']) for r in mobile),d['new'])
+        self.assertFalse(d['alarms']['added'])
+        shadow=json.loads((ROOT/'sombra.json').read_text())['all']
+        self.assertEqual(sum(bool(r['final']) for r in controls),shadow['original']['fp'])
+        self.assertLessEqual(shadow['alternate']['fp'],shadow['original']['fp'])
+        for b in ('examen','reto','destellos'):
+            for r in apply(gather(b),load()):
+                if 'final' in r:
+                    self.assertEqual(r['obs']['luz'][8],AXIS[-1])
+
+    def test_cuts(self):
+        c=json.loads((ROOT/'recorte.json').read_text())
+        rows=[json.loads(r) for r in (ROOT/'recorte.jsonl').read_text().splitlines()]
+        for m,k in ((-1,'antes'),(1,'despues')):
+            sub=[r for r in rows if r['margin']==m]
+            self.assertEqual(len({r['key'] for r in sub}),c['completo']['read'])
+            self.assertEqual(sum(r['value'] is not None for r in sub),c[k]['read'])
+            self.assertTrue(all(-.1<r['duration']-r['T']-m<1.e-6 for r in sub))
+            self.assertEqual(c[k]['protected'],0)
+        stats=json.loads((ROOT/'ventana.json').read_text())
+        for k,v in stats.items():
+            raw,safe=(v['byMode'][j] for j in ('raw','safe'))
+            self.assertEqual((raw['n'],raw['controls']),(144,96))
+            self.assertLessEqual(safe['fp'],raw['fp'])
+            if k!='completo':
+                self.assertEqual(safe['read']+safe['fp'],0)
 
     def test_pairs(self):
         d=json.loads((ROOT/'examen.json').read_text())

@@ -43,4 +43,9 @@ prepare_bank destellos
 "$p" predecir35.py destellos
 "$p" destellos35.py
 "$p" sombra35.py
+"$p" archivos35.py
+"$p" coste35.py
+"$p" recorte35.py
+"$p" ventana35.py
+"$p" atribuir35.py
 "$p" pruebas35.py

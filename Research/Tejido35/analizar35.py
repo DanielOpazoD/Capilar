@@ -19,7 +19,16 @@ from red35 import infer as network35,BRANCHES
 from decidir35 import load,predict,CLOCKS
 
 
-def read(path,details=False):
+def protect(out):
+    """Capa de presentación posterior a la prueba, sin cambiar el motor congelado."""
+    if 't90_s' in out and out['ultimo_dato_s']<float(AXIS[-1]):
+        return dict(estado='sin cifra',experimental=True,ultimo_dato_s=out['ultimo_dato_s'],
+                    ventana_requerida_s=float(AXIS[-1]),
+                    motivo='Final incierto. Falta seguimiento hasta 21,25 s tras la retirada en el lector experimental.')
+    return out
+
+
+def read(path,details=False,*,full_window=True):
     path=Path(path)
     def stop(reason):
         return dict(estado='sin cifra',motivo=str(reason),experimental=True),None
@@ -58,6 +67,15 @@ def read(path,details=False):
     out=dict(estado='estimación experimental',experimental=True,retirada_s=start,t90_s=value,
              fin_s=start+value,intervalo_simulado_s=[max(0.,value-width),value+width],
              aviso='Investigación con datos simulados. Sin validación clínica.')
+    # Aviso descriptivo. La presencia de soporte no demuestra una meseta.
+    out['ultimo_dato_s']=float(stats[0,8])
+    out['intervalo_excede_seguimiento']=value+width>out['ultimo_dato_s']
+    if out['intervalo_excede_seguimiento']:
+        out['aviso']+=' La grabación no cubre todo el intervalo. El final puede estar incompleto.'
+    if full_window:
+        out=protect(out)
+        if 't90_s' not in out:
+            return out,None
     detail=None
     if details:
         detail=dict(t_desde_retirada_s=AXIS.tolist(),
