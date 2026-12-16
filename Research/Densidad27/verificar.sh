@@ -22,6 +22,8 @@ mkdir -p "$out"
 for name in Examen Laboratorio Focos; do
     node --max-old-space-size=4096 test_visor27.js "$out/$name.html"
 done
+"$p" resumen27.py "$out"
+node test_resumen27.js "$out/Capilar.html"
 if [[ "${3:-}" != "--replica" ]]; then
     cmp "$z/congelado.sha256" congelado.sha256
     cmp "$z/congeladoB.sha256" congeladoB.sha256

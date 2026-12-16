@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Comparar mediciones</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f7f7f3;color:#18343c;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{max-width:1080px;margin:auto;padding:24px 30px 60px}
+header,nav,.line,.caption{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:14px;border-bottom:1px solid #cad5d4;padding-bottom:14px}
+header b{letter-spacing:2px}
+small,footer,.lead,.note{color:#496169}
+h1{font:normal clamp(36px,5.7vw,62px)/1 Georgia,serif;letter-spacing:-.045em;margin:30px 0 12px}
+h2{font-size:20px;letter-spacing:-.025em;margin:0 0 12px}
+p{margin:7px 0 14px}
+select,a{font:inherit;font-size:14px;color:#154f4b;background:white;border:1px solid #b8cac8;padding:9px 12px;border-radius:9px;text-decoration:none;cursor:pointer}
+a:hover{background:#e7f2ee}
+a.primary{color:white;background:#006c63;border-color:#006c63}
+nav{margin-top:24px;justify-content:flex-start}
+label{font-size:14px;font-weight:600}
+label select{margin-left:5px}
+.stats,.compare,.lower{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats{background:#0d343e;color:white;margin:14px 0 20px;border-radius:15px;padding:20px 8px}
+.stats article{padding:0 12px;border-left:1px solid #ffffff38}
+.stats article:first-child{border:none}
+.stats b{display:block;font-size:clamp(20px,2.25vw,26px);margin:4px 0;letter-spacing:-.03em}
+.stats small{color:#d1e7e1}
+.compare{grid-template-columns:1.15fr 1fr}
+section{padding:20px;background:#fff;border:1px solid #d2dddb;border-radius:15px;min-width:0}
+.legend,.line,.caption,.note,footer{font-size:14px}
+.bar{display:flex;height:17px;margin:6px 0 13px;background:#e1e6e7;border-radius:3px;overflow:hidden}
+.bar i:nth-child(1){background:#007569}.bar i:nth-child(2){background:#c77b45}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:#39525a}
+.legend span:before{content:"";display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.line span{font-variant-numeric:tabular-nums}
+.note{padding:10px 12px;border-left:3px solid #007569;background:#eaf4f1;margin:15px 0 0}
+table{font-size:14px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:7px 4px;border-bottom:1px solid #dae4e3}
+th{font-weight:500;color:#496169}
+td:first-child,th:first-child{text-align:left}
+.active{background:#eaf4f1;font-weight:650}
+.lower{grid-template-columns:1fr 1fr;margin:12px 0 20px}
+footer{margin:20px 0 0}
+@media(max-width:870px){.stats{grid-template-columns:1fr 1fr}.stats article:nth-child(3){border:0}.compare,.lower{grid-template-columns:1fr}body{padding:14px}.stats article{padding:0 8px}.stats b{font-size:19px}section{padding:14px}label{display:grid;gap:4px}label select{margin-left:0}.stats small{font-size:12px}table{font-size:13px}td,th{padding:7px 2px}}
+</style>
+<header><b>CAPILAR / 27</b><span>6.736 videos sintéticos en ocho series · Sin validación clínica</span></header>
+<h1>¿Cuándo acierta Capilar?</h1>
+<p class="lead">El objetivo es medir el 90 % de recuperación del pulpejo con menos de medio segundo de error. La luz de color sobre la yema sigue siendo la principal dificultad de estas pruebas.</p>
+<nav><label>Prueba <select id="bank"><option value="examen">Examen principal</option><option value="reto">Reto de luz localizada</option><option value="interferencia">Interferencia en la falange y la yema</option></select></label>
+<label>Comparar 26C con <select id="version"><option value="combined">27 · Densidad óptica</option><option value="cauto">27B · Filtro principal</option><option value="estricto">27B · Filtro estricto</option></select></label>
+<a class="primary" id="open" href="Examen.html">Ver los videos ↗</a></nav>
+<div id="stats" class="stats"></div>
+<div class="compare"><section><h2>Destino de las señales simuladas</h2>
+<div id="bars"></div><div class="legend"><span style="--c:#007569">Acierto</span><span style="--c:#c77b45">Error ≥ 0,50 s</span><span style="--c:#e1e6e7">Sin lectura</span></div>
+<p class="note" id="finding"></p></section>
+<section><h2>Las cuatro opciones</h2><table><thead><tr><th>Lector</th><th>Leídas</th><th>Aciertos</th><th>Error medio</th><th>FP</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="control"></p></section></div>
+<div class="lower"><section><h2>Tiempo de relleno en el examen principal</h2>
+<table><thead><tr><th>T90</th><th>Señales</th><th>Aciertos 26C → 27</th><th>Error de 27</th></tr></thead><tbody id="bins"></tbody></table>
+</section><section><h2>¿Sirve mirar la falange?</h2>
+<p class="note" style="margin:0">En 84 escenas leídas en las tres condiciones, Capilar 27 tuvo menos error cuando la luz cambiaba al mismo ritmo en el pulpejo y en la falange.</p>
+<table><thead><tr><th>Luz en la falange</th><th>Error medio</th></tr></thead><tbody id="light"></tbody></table>
+</section></div>
+<div class="caption"><a href="Examen.csv">CSV del examen</a><a href="Focos.csv">CSV de los filtros</a><a href="Visibilidad.csv">CSV de iluminación</a><a href="Resultados.json">Métricas en JSON</a></div>
+<footer>Las flechas muestran primero 26C y luego la opción elegida. El error medio absoluto se calcula entre los videos con recuperación que el lector acepta. Los controles no tienen recuperación. Una cifra en ellos es un falso positivo (FP). Se conserva la misma admisión de 26C en 27. Los filtros pueden retirar lecturas. La evaluación de los filtros en el examen inicial y en interferencia es retrospectiva. El reto de luz localizada se reservó para evaluarlos.</footer>
+<script>
+const d=/*REPORT*/;
+const $=id=>document.getElementById(id),s=x=>x.toFixed(3).replace('.',',')+' s',pct=(n,t)=>(100*n/t).toFixed(1).replace('.',',')+' %';
+const tab=(a,c='')=>'<tr class="'+c+'">'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const names={dual:'26C',combined:'27',cauto:'27B',estricto:'Estricto'};
+function update(){
+ const k=$('bank').value,m=$('version').value,t=d.optical[k].total,a=t.dual,b=t[m];
+ $('open').href={examen:'Examen.html',reto:'Focos.html',interferencia:'Laboratorio.html'}[k];
+ const card=(x,y,z)=>'<article><small>'+x+'</small><b>'+y+'</b><small>'+z+'</small></article>';
+ $('stats').innerHTML=card('Aciertos',a.hits+' → '+b.hits,'De '+b.n+' señales')+card('Cobertura',pct(a.read,a.n)+' → '+pct(b.read,b.n),b.read+' lecturas en '+names[m])+card('Error medio absoluto',s(a.mae).slice(0,-2)+' → '+s(b.mae),'Entre las lecturas')+card('Falsos positivos',a.fp+' → '+b.fp,'De '+b.controls+' controles');
+ $('bars').innerHTML=['dual',m].map(key=>{const v=t[key];return '<div class="line"><b>'+names[key]+'</b><span>'+v.hits+' aciertos · '+(v.read-v.hits)+' errores · '+(v.n-v.read)+' sin lectura</span></div><div class="bar"><i style="width:'+100*v.hits/v.n+'%"></i><i style="width:'+100*(v.read-v.hits)/v.n+'%"></i></div>'}).join('');
+ $('rows').innerHTML=Object.keys(names).map(key=>{let x=t[key];return tab([names[key],x.read,x.hits,s(x.mae),x.fp],key===m?'active':'')}).join('');
+ $('finding').textContent=names[m]+' acierta en el '+pct(b.hits,b.read)+' de las lecturas y en el '+pct(b.hits,b.n)+' del conjunto de señales, incluidas las que se abstiene de medir.';
+ $('control').textContent='El '+pct(b.fp,b.controls)+' de los controles recibió una cifra incorrecta. '+(m==='combined'?'26C y 27 aceptan exactamente los mismos videos.':'Frente a 27 se evitaron '+(t.combined.fp-b.fp)+' falsos positivos y se perdieron '+(t.combined.hits-b.hits)+' aciertos.');
+}
+$('bins').innerHTML=Object.entries(d.main.duration).map(([l,v])=>tab([l+' s',v.combined.n,v.dual.hits+' → '+v.combined.hits,s(v.combined.mae)])).join('');
+$('light').innerHTML=['local','compartido','distinto'].map((k,i)=>tab([['Sin luz adicional','Mismo ritmo','Ritmo diferente'][i],s(d.light.combined[k].shared.mae)])).join('');
+$('version').onchange=$('bank').onchange=update;update();
+</script></html>
