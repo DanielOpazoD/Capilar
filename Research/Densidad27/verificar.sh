@@ -17,6 +17,7 @@ mkdir -p "$out"
 "$p" veto27.py "$z" "$w" "$out"
 "$p" precision27.py "$z" "$out"
 "$p" visibilidad27.py "$z" "$w" "$out"
+"$p" sincronizacion27.py "$z" "$out"
 "$p" probar_video27.py "$z" "$w" "$out"
 "$p" visor27.py "$z" "$out"
 for name in Examen Laboratorio Focos; do
@@ -32,6 +33,7 @@ if [[ "${3:-}" != "--replica" ]]; then
     cmp "$out/Control.json" datos/control.json
     cmp "$out/Precision.json" datos/precision.json
     cmp "$out/Visibilidad.json" datos/visibilidad.json
+    cmp "$out/Sincronia.json" datos/sincronia.json
     cmp "$out/Focos.json" datos/focos.json
     echo "Coinciden pesos, calibraciones y resultados archivados."
 fi

@@ -9,6 +9,7 @@ from optica27 import decompose,CHECK
 from perfil27 import cross_reference
 from veto27 import allowed
 import testigo27,visibilidad27
+from sincronizacion27 import change
 
 
 class Tests(unittest.TestCase):
@@ -75,6 +76,19 @@ class Tests(unittest.TestCase):
         groups[0]['localNulo']['gloss']+=.1
         with self.assertRaises(ValueError):
             visibilidad27.check(groups)
+
+    def test_change(self):
+        a=sample(glare=3.,gain=.06)
+        b=change(a,2.)
+        for k in ['aligned','t','tip','xy']:
+            np.testing.assert_array_equal(a[k],b[k])
+        np.testing.assert_array_equal(a['shaft'][:,18:],b['shaft'][:,18:])
+        fixed=(a['t']<=.36)|(a['t']>=a['t'][-1]-1.4)
+        np.testing.assert_array_equal(a['shaft'][fixed],b['shaft'][fixed])
+        self.assertFalse(np.allclose(a['shaft'],b['shaft']))
+        np.testing.assert_allclose(a['shaft'],change(a,1.)['shaft'],atol=1.e-10)
+        with self.assertRaises(ValueError):
+            change(a,0.)
 
     def test_veto(self):
         self.assertIsNone(allowed(None,1.,.67))
