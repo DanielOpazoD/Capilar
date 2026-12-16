@@ -120,6 +120,89 @@ class Tests(unittest.TestCase):
         self.assertEqual(kinds,{'original','corregida','temprano','extendido','control'})
         self.assertNotIn('t90_s',current(ROOT/'ausente.mp4'))
 
+    def test_replication(self):
+        import replica38
+        from pares38 import validate
+        original = {i for bank in BANKS for i in seeds(bank)}
+        combined = json.loads((ROOT/'replica.json').read_text())
+        with (ROOT/'replica.csv').open(encoding='utf-8-sig') as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len(rows),1440)
+        self.assertEqual(len({r['sha'] for r in rows}),480)
+        ids = {int(r['group']) for r in rows}
+        self.assertFalse(original.intersection(ids))
+        self.assertEqual(ids,set(range(replica38.START,replica38.START+replica38.COUNT)))
+        for r in rows:
+            self.assertEqual(bool(r['37']),bool(r['38']))
+            if r['confirmado']:
+                self.assertEqual(r['38'],r['confirmado'])
+        for ref in ('t90','t99'):
+            obs = [r for r in rows if r['label']==ref and r['flag']=='observable']
+            self.assertEqual(len(obs),len({r['group'] for r in obs}))
+            self.assertEqual(len(obs),combined[ref]['pooled']['38']['n'])
+            if ref=='t90':
+                self.assertTrue(all(.4<float(r['duration'])-float(r['T'])<5. for r in obs))
+            valid = [[float(r[k]) if r[k] else None for k in ('T','37','38','confirmado')]
+                     for r in obs if r['38']]
+            validate(valid,combined[ref]['pooled'])
+        for arm in ('37','38','confirmado'):
+            alarms = [r for r in rows if r['flag'] in ('control','antes') and r[arm]]
+            self.assertEqual(len(alarms),combined['safety']['all'][arm]['cuts'])
+            self.assertEqual(combined['safety']['all'][arm]['added'],0)
+
+    def test_fixed_horizons(self):
+        from replica38 import START,COUNT
+        from horizontes38 import GROUPS,STOPS,DEST
+        original = {i for bank in BANKS for i in seeds(bank)}
+        self.assertFalse(original.intersection(GROUPS))
+        self.assertFalse(set(range(START,START+COUNT)).intersection(GROUPS))
+        report = json.loads((ROOT/'horizontes.json').read_text())
+        groups = [json.loads((DEST/f'{seed}.json').read_text()) for seed in GROUPS]
+        self.assertEqual(report['files'],len({g[0]['key'] for g in groups}))
+        for seed,batch in zip(GROUPS,groups,strict=True):
+            self.assertEqual([r['stop'] for r in batch],list(STOPS))
+            self.assertEqual({r['group'] for r in batch},{seed})
+            self.assertEqual(len({r['T'] for r in batch}),1)
+            for r in batch:
+                self.assertEqual(r['37'] is None,r['38'] is None)
+                if 'still' in r:
+                    self.assertLess(r['rest'],r['stop'])
+                    self.assertEqual(r['still']['37'],r['37'])
+        for i,t in enumerate(STOPS):
+            long = [g[i] for g in groups if g[i]['T']>10.]
+            self.assertEqual(len(long),240)
+            for arm in ('37','38','comprimido'):
+                errors = [abs(r[arm]-r['T']) for r in long if r[arm] is not None]
+                m = report['main'][str(t)][arm]
+                self.assertEqual(len(errors),m['measured'])
+                self.assertAlmostEqual(float(np.mean(errors)),m['mae'])
+                if t<35:
+                    drift = [abs(r['still'][arm]-r[arm]) for r in long if 'still' in r]
+                    d = report['still'][str(t)][arm]
+                    self.assertEqual(d['n'],len(drift))
+                    self.assertEqual(d.get('above_half',0),sum(v>=.5 for v in drift))
+
+    def test_chart_and_output(self):
+        from informe38 import make
+        from pares38 import validate
+        from probar38 import describe
+        self.assertNotIn('T90 estimado',describe(dict(motivo='sin evidencia')))
+        with TemporaryDirectory() as folder:
+            dest = Path(folder)/'informe.html'
+            make(dest,ROOT)
+            page = dest.read_text()
+            self.assertNotIn('__DATOS__',page)
+            self.assertNotIn('<script src=',page)
+        study = json.loads((ROOT/'resultado.json').read_text())
+        pairs = json.loads((ROOT/'pares.json').read_text())
+        audit = json.loads((ROOT/'auditoria.json').read_text())
+        for ref in ('t90','t99'):
+            s = study[ref]
+            validate(sum((pairs[k] for k in s['windows']),[]),s['pooled'])
+            self.assertEqual(audit[ref]['gained']-audit[ref]['lost'],
+                             s['pooled']['38']['hits']-s['pooled']['37']['hits'])
+            self.assertEqual(sum(audit[ref]['reasons'].values())+audit[ref]['measured'],audit[ref]['n'])
+
     def test_report(self):
         report = json.loads((ROOT/'resultado.json').read_text())
         with (ROOT/'resultado.csv').open(encoding='utf-8-sig') as f:
