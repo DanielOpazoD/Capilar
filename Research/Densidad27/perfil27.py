@@ -7,7 +7,7 @@ GRID=np.geomspace(.42,11.,91)
 SHAPES=np.array([.7,.85,1.,1.3,1.65,1.9,0.])
 
 
-def cross_reference(obs,s):
+def cross_reference(obs,s,series=False):
     """Fila no usada por la red. Cargas ajustadas en los otros bloques temporales."""
     y,ok,_=density(obs['shaft'][:,CHECK],s['tail'])
     raw=y.reshape(len(y),-1)
@@ -22,6 +22,9 @@ def cross_reference(obs,s):
         b=clean[fit]*np.sqrt(s['dt'][fit,None])
         coeff=np.linalg.solve(a.T@a+.08*np.eye(a.shape[1]),a.T@b)
         pred[~fit]=q[~fit]@coeff
+    if series:
+        mask=ok.reshape(raw.shape)
+        return [np.sqrt(np.sum(x*x*mask,axis=1)/np.maximum(mask.sum(axis=1),1)) for x in (raw,clean-pred)]
     def rms(x):
         return float(np.sqrt(np.mean(x[ok.reshape(x.shape)]**2))) if ok.any() else None
     return [rms(z) for z in (raw,clean,clean-pred)]
