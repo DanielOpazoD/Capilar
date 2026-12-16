@@ -10,7 +10,7 @@ import Foundation
         let m=reading.measurement
         let old=SourceRisk.bundled?.review(m)?.accepted == true
         let added = !old && model.crossingSupported(m)
-        precondition((m.halfSecondCandidate == true) == (old || added))
+        precondition((m.halfSecondCandidate == true) == (old || added || LocalConsensus.accepts(m)))
         let row:[String:Any]=["id":url.deletingPathExtension().lastPathComponent,
             "t":reading.quality.crossing.value,"old":old,"extra":added,
             "supported":m.crossingEvidence?.supported == true,

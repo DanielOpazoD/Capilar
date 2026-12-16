@@ -180,6 +180,39 @@ enum Parity {
     try check(evaluate([good,good,good,[]]) == nil,"Faltan muestras de una zona")
   }
 
+  static func followUpMessage() throws {
+    let short=PhoneReading.followUpMessage(observed:1.82,needed:3.57)
+    try check(short.contains("1,82 s") && short.contains("3,57 s"),"Duración de la observación")
+    for needed in [Double.nan,0,1.821] {
+      try check(!PhoneReading.followUpMessage(observed:1.82,needed:needed).contains("Solo hay"),
+                "El aviso requiere una diferencia visible")
+    }
+  }
+
+  static func consensus() throws {
+    let t=(0...40).map {Double($0)/20}
+    func signal(_ t:Double) -> Double { 0.10 + (1-t)*0.1 }
+    let z=t.map(signal)
+    let late=t.map{signal($0-0.30)}
+    let flat=t.map{0.10+(1-$0)*0.002}
+    func colors(_ amplitude:Double, _ hold:ClosedRange<Double>) -> [RGB] {
+      t.map { x in
+        let v=signal(hold.contains(x) ? hold.lowerBound : x)
+        return RGB(r:140,g:100+amplitude*v,b:80)
+      }
+    }
+    let ok=[12.0,21,32,40].map{colors($0,0.90...1.05)}
+    try check(LocalConsensus.agrees(t,[z,z,z,late],ok,at:1),"Consenso con contraste desigual")
+    try check(!LocalConsensus.agrees(t,[z,z,late,late],ok,at:1),"Dos cruces tardíos")
+    try check(!LocalConsensus.agrees(t,[z,z,flat,flat],ok,at:1),"Dos curvas planas")
+    let gap=colors(15,0.75...1.25)
+    try check(!LocalConsensus.agrees(t,[z,z,z,z],[gap,gap,ok[2],ok[3]],at:1),"Dos zonas congeladas")
+    var jump=t
+    jump[20]=1.07
+    try check(!LocalConsensus.agrees(jump,[z,z,z,z],ok,at:1),"Salto en el reloj")
+    try check(!LocalConsensus.agrees(t,[z,z,z,z],[],at:1),"Faltan colores")
+  }
+
   static func pixelMapping() throws {
     let size = CGSize(width: 18, height: 6)
     var plain = FrameMapper(sz: size, orient: .identity, w: 18, h: 6)
@@ -219,6 +252,8 @@ enum Parity {
 
 #if os(iOS)
 final class PhoneParityTests: XCTestCase {
+  func testFollowUpMessage() throws { try Parity.followUpMessage() }
+  func testLocalConsensus() throws { try Parity.consensus() }
   func testCrossingSupport() throws { try Parity.localSupport() }
   func testPixelMapping() throws { try Parity.pixelMapping() }
   func testRGB() throws { XCTAssertEqual(try Parity.run(Bundle(for:Self.self),fixed:true),0) }
@@ -239,6 +274,8 @@ final class PhoneParityTests: XCTestCase {
 #else
 @main enum Reference {
   static func main() throws {
+    try Parity.followUpMessage()
+    try Parity.consensus()
     try Parity.localSupport()
     try Parity.pixelMapping()
     try Parity.temporaryFiles()

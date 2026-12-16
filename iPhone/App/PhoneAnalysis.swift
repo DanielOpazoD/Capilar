@@ -100,6 +100,16 @@ struct PhoneReading {
     }
   }
 
+  static func followUpMessage(observed:Double, needed:Double) -> String {
+    let guide = "Graba al menos 10 s tras soltar y 15 s si a los 5 s el color sigue cambiando."
+    guard observed.isFinite, needed.isFinite, observed>0, needed>observed,
+          format(needed) != format(observed) else {
+      return "El color final no quedó confirmado. " + guide
+    }
+    return "Solo hay " + format(observed) + " s de video desde la retirada. El análisis necesitaba al menos " +
+           format(needed) + " s para comprobar el color final. " + guide
+  }
+
   var warnings: [String] {
     var messages: [String] = []
     let light = measurement.colorEstimate?.light == true
@@ -109,7 +119,8 @@ struct PhoneReading {
       messages.append("Posible reflejo o cambio de iluminación. Repite con luz difusa.")
     }
     if quality.state != .stable || quality.limitations.contains(.duration) {
-      messages.append("El color final no quedó confirmado. Graba al menos 10 s tras soltar y 15 s si a los 5 s sigue cambiando.")
+      let review = measurement.motorReview
+      messages.append(Self.followUpMessage(observed:review?.followUp ?? 0, needed:review?.needed ?? 0))
     }
     if measurement.motorReview?.follow.state == .variable {
       messages.append("El color de la piel vecina también cambió. Mantén fija la luz.")

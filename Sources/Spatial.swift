@@ -230,3 +230,56 @@ struct CrossingEvidence {
                     trace.sectorRGB.map { Array($0.dropFirst(start)) }, at:q.crossing.value)
   }
 }
+
+// Un intervalo de muestras con señal antes y después de la llegada en cada zona.
+// Los cuadrantes pueden tener amplitudes diferentes. El reloj y el T90 son comunes.
+enum LocalConsensus {
+  static let explanation = "Al menos 3 de 4 zonas alcanzan el 90 % a 0,20 s o menos del cruce conjunto. En cada una hay cambios de color antes y después. La intensidad puede variar entre zonas."
+
+  static func agrees(_ t:[Double], _ zones:[[Double]], _ rgb:[[RGB]], at c:Double) -> Bool {
+    guard c.isFinite, zones.count == 4, rgb.count == 4,
+          zones.allSatisfy({$0.count == t.count}), rgb.allSatisfy({$0.count == t.count}) else {return false}
+    let left = t.indices.filter { t[$0] >= c-0.40 && t[$0] <= c-0.18 }
+    let right = t.indices.filter { t[$0] >= c+0.18 && t[$0] <= c+0.40 }
+    guard left.count >= 3, right.count >= 3, let a=left.first, let b=right.last, b>a else {return false}
+    for i in (a+1)...b {
+      guard t[i]>t[i-1], t[i]-t[i-1]<=0.105 else {return false}
+    }
+    var votes=[Double]()
+    for (z,p) in zip(zones,rgb) {
+      guard med(left.map{z[$0]}) >= 0.103, med(right.map{z[$0]}) <= 0.097,
+            let j=z.firstIndex(where:{$0<=0.10}), j>0 else {continue}
+      let tc=t[j-1]+(t[j]-t[j-1])*(z[j-1]-0.10)/(z[j-1]-z[j])
+      guard abs(tc-c)<=0.20 else {continue}
+      var low:Double?, high:Double?
+      for i in max(1,a)...b {
+        let v=p[i-1],w=p[i]
+        guard max(abs(v.r-w.r),abs(v.g-w.g),abs(v.b-w.b))>1e-5 else {continue}
+        if t[i]<=c {low=t[i]} else {high=t[i];break}
+      }
+      if let l=low, let h=high, h-l<=0.32, max(c-l,h-c)<=0.25 {votes.append(tc)}
+    }
+    guard votes.count>=3 else {return false}
+    let center=med(votes)
+    return abs(center-c)<=0.10 && med(votes.map{abs($0-center)})<=0.10
+  }
+
+  static func accepts(_ m:Measurement) -> Bool {
+    guard let q=m.quality, q.state == .stable, q.identity?.reliable == true, !q.glareWarning,
+          !q.rescued, m.colorEstimate?.light == false,
+          q.limitations.allSatisfy({$0 == .disagreement || $0 == .repeated || $0 == .spatial}),
+          let d=m.motorReview, d.follow.state == .consistent, d.followUp>=d.needed,
+          let state=d.spatial?.state, state == .regular || state == .uneven,
+          let x=ColorRisk.features(m), x.count==43, (0...2).contains(x[20]),
+          (0...0.30).contains(x[0]), abs(x[12])<=0.06, (0...0.05).contains(x[16]) else {return false}
+    let c=q.crossing.value
+    guard (0.50...10).contains(c), abs(x[7])*c<=0.40,
+          let s=SourceRisk.crossingModel?.score(x,at:c), s >= ((x[23]>0 || c>5) ? 0.92 : 0.87),
+          let trace=m.pulp, let span=m.shot, span.contains(m.c.start),
+          m.t.indices.contains(m.c.start) else {return false}
+    let i=m.c.start-span.lowerBound
+    return agrees(m.t[m.c.start...].map{$0-m.clockStart},
+                  trace.quadrants.map{Array($0.dropFirst(i))},
+                  trace.sectorRGB.map{Array($0.dropFirst(i))},at:c)
+  }
+}

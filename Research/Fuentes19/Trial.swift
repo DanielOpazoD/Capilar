@@ -24,7 +24,7 @@ import Foundation
           row["priorOptional"] = reading.measurement.pointSupport?.proposed == true
           let candidate = model.review(reading.measurement)
           let combined = candidate?.accepted == true || SourceRisk.crossingModel?.crossingSupported(reading.measurement) == true
-          precondition((reading.measurement.halfSecondCandidate ?? false) == combined)
+          precondition((reading.measurement.halfSecondCandidate ?? false) == (combined || LocalConsensus.accepts(reading.measurement)))
           row["candidate"] = candidate?.accepted == true
           row["score"] = candidate?.score
           row["cut"] = candidate?.threshold

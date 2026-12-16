@@ -99,8 +99,10 @@ enum Decision {
       if let q = result.quality, (1.0/37...1.0/19).contains(q.frame),
          let model = SourceRisk.bundled {
         result.crossingEvidence = CrossingEvidence.evaluate(result)
-        let existing = model.review(result)?.accepted == true
-        result.halfSecondCandidate = existing || SourceRisk.crossingModel?.crossingSupported(result) == true
+        let existing = model.review(result)?.accepted == true ||
+                       SourceRisk.crossingModel?.crossingSupported(result) == true
+        result.localConsensus = !existing && LocalConsensus.accepts(result)
+        result.halfSecondCandidate = existing || result.localConsensus
       }
       return result
     }

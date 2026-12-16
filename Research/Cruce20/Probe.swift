@@ -14,6 +14,10 @@ import Foundation
           row["onset"]=m.clockStart
           row["point"]=reading.seconds != nil
           row["old"]=SourceRisk.bundled?.review(m)?.accepted == true
+          #if LOCAL21
+          row["swift21"]=m.localConsensus
+          row["panel21"]=m.halfSecondCandidate == true
+          #endif
           row["limits"]=q.limitations.map(\.rawValue)
           row["state"]=q.state.rawValue
           row["light"]=m.colorEstimate?.light
