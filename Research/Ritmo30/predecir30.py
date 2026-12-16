@@ -13,7 +13,13 @@ def forest(path):
     return joblib.load(path)
 
 
-def estimates(b,x,prof):
+def need_profile(params):
+    # Sólo el bosque, las plantillas y el verificador espacial necesitan
+    # la rama de 128 MB. Una combinación sin esos pesos la omite por completo.
+    return params['detector'] in (2,3,4,6,7) or any(params['weights'][4*len(KINDS):-1])
+
+
+def estimates(b,x,prof=None):
     # Cada fila es un video. No mezclar información entre archivos.
     r=np.stack([predict(b/(k+'.pt'),x) for k in KINDS],axis=1)
     means=r[:,:,0]
@@ -21,22 +27,29 @@ def estimates(b,x,prof):
     logits=r[:,:,5]
     combined=logits.mean(1)
     low=np.quantile(logits,.25,axis=1)
-    cls,reg=forest(b/'perfil30.joblib')
-    p=logit(cls.predict_proba(prof)[:,1].clip(.003,.997))
-    phys=reg.predict(prof)
-    # Comparación directa con el testigo negativo en la tercera fila.
-    f=np.log1p(prof[:,1])-np.log1p(prof[:,28])
+    if prof is None:
+        p=phys=f=np.zeros(len(x))
+        profile_times=np.zeros((len(x),3))
+    else:
+        cls,reg=forest(b/'perfil30.joblib')
+        p=logit(cls.predict_proba(prof)[:,1].clip(.003,.997))
+        phys=reg.predict(prof)
+        # Comparación directa con el testigo negativo en la tercera fila.
+        f=np.log1p(prof[:,1])-np.log1p(prof[:,28])
+        profile_times=prof[:,[0,9,18]]
     scores=np.column_stack([combined,low,combined+.30*p,low+.30*p,
                             combined+.18*p+.32*f,logits[:,-1],p,f])
-    times=np.column_stack([t,phys,prof[:,0],prof[:,9],prof[:,18]])
-    widths=.26+.30*r[:,:,4].mean(1)+.50*means.std(1)+.14*abs(means.mean(1)-phys)
+    times=np.column_stack([t,phys,profile_times])
+    widths=.26+.30*r[:,:,4].mean(1)+.50*means.std(1)+.14*abs(means.mean(1)-r[:,:,2].mean(1))
     if not all(np.isfinite(v).all() for v in (scores,times,widths)):
         raise ValueError('Predicción no finita')
     return times,scores,widths
 
 
-def inputs(b,s):
+def inputs(b,s,params=None):
     keys,hashes,x=load(b,s)
+    if params is not None and not need_profile(params):
+        return keys,hashes,*estimates(b,x)
     with np.load(b/'perfiles'/(s+'.npz')) as f:
         if f['keys'].tolist()!=keys or f['hashes'].tolist()!=hashes:
             raise ValueError('Perfiles no emparejados')
@@ -62,4 +75,5 @@ def apply(times,scores,scale,params):
 
 
 def single(b,x,obs,params):
-    return apply(*estimates(b,x[None],perfil30.features(obs)[None]),params)[0]
+    prof=perfil30.features(obs)[None] if need_profile(params) else None
+    return apply(*estimates(b,x[None],prof),params)[0]

@@ -36,6 +36,11 @@ def generate(b):
 if __name__=='__main__':
     b=Path(sys.argv[1])
     SETS[NAME]=CONFIG
-    generate(b)
-    collect(b,NAME)
-    extract(b,NAME)
+    if len(sys.argv)==2:
+        generate(b)
+        collect(b,NAME)
+        extract(b,NAME)
+    elif sys.argv[2]!='perfiles':
+        raise ValueError('Modo no reconocido')
+    from perfil30 import batch
+    batch(b,NAME)
