@@ -17,7 +17,8 @@ from extraer33 import ROOT
 
 F=np.float32
 BANK={'aprende':(510001,288),'elige':(520001,96),'calibra':(530001,120),
-      'examen':(540001,192),'reto':(550001,200),'lento':(560001,96)}
+      'examen':(540001,192),'reto':(550001,200),'lento':(560001,96),
+      'contraste':(570001,168),'ajuste':(580001,48),'confirma':(590001,96)}
 
 
 def deficit(t,r):
@@ -60,15 +61,20 @@ def design(seed,bank):
               spot=rng.uniform(.015,.22),other=rng.uniform(1.,9.8),release=rng.uniform(.23,.47),
               wb=rng.uniform(-.065,.065),flicker=rng.uniform(0.,.006))
     limits=[(.85,3.),(3.,5.95),(6.,7.95),(8.,9.85),(4.25,5.9),(8.,9.85)]
-    if bank=='lento':
+    if bank in ('lento','contraste','ajuste','confirma'):
         a=rng.uniform(8.,10.4)
         b=a+rng.uniform(.5,1.5)
         meta.update(shape=rng.uniform(.72,1.72),pivot=a+.45,knot=rng.uniform(4.,5.6),
                     length=rng.integers(14*fps,21*fps).item()/fps)
-        for i,(kind,T) in enumerate([('base',a),('tardia',b),('inicio',a)]):
+        curves=[('base',a),('tardia',b),('inicio',a)]
+        if bank!='lento':
+            if bank=='contraste':
+                meta.update(pivot=a+rng.uniform(-.55,1.4),knot=rng.uniform(3.2,5.5))
+            curves.extend([('ruido',a),('medio',float(rng.uniform(6.,7.99)))])
+        for i,(kind,T) in enumerate(curves):
             yield dict(meta,key=sha256(f'e0/{seed}/{i}'.encode()).hexdigest()[:22],
-                       kind=kind,T=T,common=True,neighbor=bool(seed%2),replica=False,
-                       noise=100000000+seed*2)
+                       kind=kind,T=T,common=kind!='medio',neighbor=bool(seed%2),replica=kind=='ruido',
+                       noise=100000000+seed*2+int(kind=='ruido'))
         return
     rows=[]
     for i,(low,high) in enumerate(limits):
