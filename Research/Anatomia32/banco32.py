@@ -12,7 +12,8 @@ from escena32 import Hand, F
 from fisica import remaining
 
 BANKS = {'desarrollo':(330001,80),'examen':(340001,160),'intruso':(350001,80),
-         'curso':(360001,720),'transferencia':(370001,120)}
+         'curso':(360001,720),'transferencia':(370001,120),
+         'factorial':(380001,500),'solo_vecino':(390001,1500)}
 START = 2.5
 
 
@@ -38,7 +39,7 @@ def video(dest,hand,seed,idx,kind,j,T,shape,crf,fps):
     tx = np.arange(-round(START*fps),15*fps)/fps
     delta = translation(tx,hand,kind)
     rem = remaining(tx,T,shape)*np.clip((tx+1.58)/.35,0.,1.)
-    rem *= .91 if kind in ('senal','ajeno','corte') else 0.
+    rem *= .91 if kind in ('senal','ajeno','corte','ambos') else 0.
     u = np.maximum(tx,0)
     motion = np.maximum((-1.68-tx)/.42,tx/hand.duration).clip(0,1)
     # El decaimiento especular no debe dar una pista del T90.
@@ -51,6 +52,13 @@ def video(dest,hand,seed,idx,kind,j,T,shape,crf,fps):
     if kind=='tardio':
         glint = .32*np.exp(-((u-1.35)/1.12)**2)
     other = next(a for a in hand.index if a!=j)
+    decoy_T = None
+    decoy = [None]*len(tx)
+    if kind in ('ambos','senuelo'):
+        # Ambas manos comparten la traslación. En el vecino cambian además el color y el brillo.
+        decoy_T = float((T-.95+4.275)%8.55+.95)
+        signal = remaining(tx,decoy_T,shape)*np.clip((tx+1.58)/.35,0.,1.)
+        decoy = [(other,F(.97*s),F(.12*np.exp(-t/2.6))) for s,t in zip(signal,u,strict=True)]
     signal_at = other if kind=='ajeno' else j
     operator_at = j
     # Ruido idéntico por fotograma entre las dos intervenciones de cada familia.
@@ -61,12 +69,12 @@ def video(dest,hand,seed,idx,kind,j,T,shape,crf,fps):
             k = operator_at if motion[i]<1 else signal_at
             d = rem[i] if kind!='ajeno' or motion[i]>=1 else 0.
             frame = hand.render(k,d,motion[i],glint[i],F(gain[i]),delta[i],
-                                other if kind=='vecino' else j)
+                                other if kind=='vecino' else j,decoy[i])
             proc.stdin.write(frame.tobytes())
     if proc.returncode:
         raise RuntimeError(key)
     return dict(key=key,seed=seed,kind=kind,glove=hand.glove,n=hand.n,direction=hand.sign,
-                target=j,fps=fps,T=float(T) if kind in ('senal','corte') else None,
+                target=j,fps=fps,T=float(T) if kind in ('senal','corte','ambos') else None,decoy=decoy_T,
                 shape=shape,crf=crf,start=START,sha256=sha256(path.read_bytes()).hexdigest())
 
 
@@ -82,7 +90,11 @@ def generate(job):
     kinds = [('senal',a),('senal',b), (('plano','reflejo','tardio','vecino')[(seed//16+seed)%4],a)]
     if bank=='intruso':
         kinds = [('ajeno',a),('corte',b)]
-    times = [T]*3
+    if bank=='factorial':
+        kinds = [('senal',a),('ambos',a),('nulo',a),('senuelo',a)]
+    if bank=='solo_vecino':
+        kinds = [('senuelo',a)]
+    times = [T]*len(kinds)
     if bank in ('curso','transferencia'):
         kinds[2] = ('senal',a)
         times[2] = (T-.95+4.275)%8.55+.95

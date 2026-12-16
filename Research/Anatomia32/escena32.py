@@ -113,7 +113,7 @@ class Hand:
             self.masks[j] = before,after
         return self.masks[j]
 
-    def render(self,j,rem=0.,q=1.,shine=0.,gain=1.,delta=(0.,0.),light_on=None):
+    def render(self,j,rem=0.,q=1.,shine=0.,gain=1.,delta=(0.,0.),light_on=None,decoy=None):
         rgb = self.rest.copy()
         if rem:
             b,c,e = self.colors[j]
@@ -122,6 +122,10 @@ class Hand:
         if shine:
             ref = j if light_on is None else light_on
             rgb += (self.flash*(self.owner==ref)*F(shine))[:,:,None]
+        if decoy is not None:
+            k,v,flare = decoy
+            b,c,e = self.colors[k]
+            rgb += (self.owner==k)[:,:,None]*(v*(b+v*(c+v*e))+(self.flash*flare)[:,:,None])
         if q<1.:
             mask,op,_,shade = self.operator(j,q)
             rgb *= shade[:,:,None]
