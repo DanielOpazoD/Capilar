@@ -45,6 +45,9 @@ def check_scene(s,group):
         if inverse:
             if a['tempo']==b['tempo'] or not np.isclose(a['rate']/a['tempo'],b['rate']/b['tempo']):
                 raise ValueError('Ritmo externo incorrecto')
+        elif s=='inicio29' and not a['control']:
+            if a['lit']!=b['lit'] or a['equal']==b['equal']:
+                raise ValueError('Iluminación o comienzo incorrectos')
         elif a['lit']==b['lit']:
             raise ValueError('Falta una luz')
     if inverse:

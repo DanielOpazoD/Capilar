@@ -88,6 +88,15 @@ def design(s):
 def deficit(t,r):
     c=r['cfg']
     u=max(0.,t)/c['t90']
+    if r['curve']=='inicio' and r['equal']:
+        # El mismo comienzo hasta 3 s. Deformación cuadrática a partir de
+        # allí, con prolongación tangencial desde T90 para no invertir el tiempo.
+        T=c['t90']
+        d=T-3.
+        z=max(t-3.,0.)
+        adjust=(1.-T/7.55)/d**2
+        u=max(0.,t)/7.55+adjust*(min(z,d)**2+2.*d*max(0.,z-d))
+        return float(remaining(u,1.,c['shape']))
     if r['curve']=='variable':
         a,k=r['fraction'],r['fast']
         slow=-np.log((.1-a*np.exp(-k))/(1.-a))

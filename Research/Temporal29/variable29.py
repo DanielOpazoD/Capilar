@@ -29,31 +29,31 @@ def design():
         yield dict(r,curve='variable',fraction=a,fast=k)
 
 
-def generate(g):
-    folder=g/NAME/'clips'
+def generate(g,name,rows):
+    folder=g/name/'clips'
     folder.mkdir(exist_ok=False,parents=True)
     jobs={}
-    for r in design():
+    for r in rows:
         jobs.setdefault(r['group'],[]).append(r)
     with ProcessPoolExecutor(8) as pool,(folder.parent/'truth.jsonl').open('x') as f:
         for pack in pool.map(banco29.render,((folder,group) for group in jobs.values())):
             for row in pack:
                 print(json.dumps(row),file=f,flush=True)
-    print('Variaciones de dos fases generadas',flush=True)
+    print('Generado',name,flush=True)
 
 
-def measure(g,h):
+def measure(g,h,name):
     import torch
     from preparar29 import run
     from cola29 import batch
     from leer29 import READERS,batch as predict
     from calibrar29 import infer
     torch.set_num_threads(2)
-    run(g,h,NAME)
-    batch(g,NAME)
+    run(g,h,name)
+    batch(g,name)
     for k in READERS:
-        predict(g,NAME,k)
-    infer(g,NAME)
+        predict(g,name,k)
+    infer(g,name)
 
 
 if __name__=='__main__':
@@ -61,10 +61,10 @@ if __name__=='__main__':
     g,h=map(Path,sys.argv[1:3])
     mode=sys.argv[3]
     if mode=='video':
-        generate(g)
+        generate(g,NAME,design())
     elif mode in ('cache','seguir'):
         observar26.collect(g,h.parent/'r24',NAME,CONFIG[1]*CONFIG[2],mode=='seguir')
     elif mode=='leer':
-        measure(g,h)
+        measure(g,h,NAME)
     else:
         raise ValueError(mode)

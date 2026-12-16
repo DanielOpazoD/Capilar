@@ -59,6 +59,32 @@ class Cases(unittest.TestCase):
             self.assertAlmostEqual(alternate(4.,a)[0],alternate(4.,b)[0])
             self.assertNotEqual(alternate(4.,a)[1],alternate(4.,b)[1])
 
+    def test_two_phases(self):
+        from variable29 import design
+        rates=set()
+        for r in design():
+            t=r['cfg']['t90']
+            self.assertAlmostEqual(deficit(t,r),.1)
+            rates.add((r['fast'],r['fraction']))
+        self.assertEqual(len(rates),120)
+
+    def test_shared_start(self):
+        from evaluar_inicio29 import design,verify,group_by_scene
+        groups=group_by_scene(list(design()))
+        self.assertEqual(len(groups),144)
+        for group in groups:
+            verify(group)
+        group=groups[0]
+        group['comun2']['equal']=False
+        self.assertRaises(ValueError,verify,group)
+
+    def test_twins(self):
+        from gemelos29 import experiment
+        result=experiment(20)
+        self.assertEqual(result['global']['mean'],.50)
+        self.assertEqual(result['pulpejo']['tipMinusShaft'],.50)
+        self.assertEqual(result['indistinguible']['alpha'],.50)
+
     def test_pair(self):
         index=torch.tensor([0,0,0,1,1])
         count=torch.tensor([3,2])
