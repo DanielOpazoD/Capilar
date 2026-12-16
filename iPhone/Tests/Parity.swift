@@ -98,6 +98,7 @@ enum Parity {
     let m = reading.measurement
     if fixed {
       try check(SourceRisk.bundled != nil, "modelo de revisión experimental")
+      try check(SourceRisk.crossingModel != nil, "modelo de concordancia del cruce")
       let selected = f.name == "Ejemplo" || f.name == "Lento"
       try check(m.halfSecondCandidate == selected, "comparación sin modificar el resultado en " + f.name)
     }

@@ -6,8 +6,7 @@ import numpy as np
 from datos import vector
 
 ROOT=Path(__file__).resolve().parents[2]
-FILE=Path(__file__).with_name('CrossingRisk.json')
-if not FILE.exists(): FILE=ROOT/'Resources'/FILE.name
+FILE=ROOT/'Resources/CrossingRisk.json'
 FOREST=json.loads(FILE.read_text())['model']
 
 def score(x,c):
@@ -21,14 +20,14 @@ def score(x,c):
         total+=tree[i][4]
     return 1/(1+math.exp(-total))
 
-def support(times, zones, rgb, c):
+def evidence(times, zones, rgb, c):
     t=np.array(times)
     fresh=np.max(np.abs(np.diff(np.asarray(rgb),axis=1)),axis=2)>1e-5
     window=np.abs(t[1:]-c)<=.35
-    if not window.any():return False
+    if not window.any():return 'sin_ventana'
     unstuck=t[1:][fresh.any(axis=0)]
-    if not ((unstuck<=c)&(unstuck>=c-.10)).any():return False
-    if not ((unstuck>c)&(unstuck<=c+.10)).any():return False
+    if not ((unstuck<=c)&(unstuck>=c-.10)).any():return 'pausa'
+    if not ((unstuck>c)&(unstuck<=c+.10)).any():return 'pausa'
     votes=0
     for v,z in zip(fresh,zones,strict=True):
         if np.mean(v[window])<.20:continue
@@ -36,7 +35,10 @@ def support(times, zones, rgb, c):
         if j==0:continue
         tc=t[j-1]+(t[j]-t[j-1])*(z[j-1]-.10)/(z[j-1]-z[j])
         if abs(tc-c)<=.15:votes+=1
-    return votes>=3
+    return 'apoyo' if votes>=3 else 'zonas'
+
+def support(times, zones, rgb, c):
+    return evidence(times,zones,rgb,c)=='apoyo'
 
 def addition(r):
     if r.get('old') or not r.get('x'):return False

@@ -10,11 +10,10 @@ import Foundation
         let m=reading.measurement
         let old=SourceRisk.bundled?.review(m)?.accepted == true
         let added = !old && model.crossingSupported(m)
-        #if INTEGRATED
         precondition((m.halfSecondCandidate == true) == (old || added))
-        #endif
         let row:[String:Any]=["id":url.deletingPathExtension().lastPathComponent,
             "t":reading.quality.crossing.value,"old":old,"extra":added,
+            "supported":m.crossingEvidence?.supported == true,
             "onset":m.clockStart,"point":reading.seconds != nil]
         print(String(decoding:try JSONSerialization.data(withJSONObject:row),as:UTF8.self))
       }

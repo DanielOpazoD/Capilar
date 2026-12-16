@@ -2,7 +2,7 @@
 import sys, json, gzip, os, subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-from regla import addition
+from regla import addition, support
 
 def verify(batch):
     output=subprocess.check_output([sys.argv[1],*[v[0] for v in batch]],text=True)
@@ -19,9 +19,9 @@ if __name__=='__main__':
         for r in map(json.loads,gzip.open(file)):
             if 't' not in r:continue
             extra=addition(r)
-            if extra or r['old'] or r['point'] or int(r['id'])%10==0:
-                expected={k:r[k] for k in ('id','t','old','onset','point')}
-                cases.append((Path('build',fmt,r['id']+'.mp4'),dict(expected,extra=extra)))
+            supported = 'z' in r and support(r['times'],r['z'],r['rgb'],r['t'])
+            expected={k:r[k] for k in ('id','t','old','onset','point')}
+            cases.append((Path('build',fmt,r['id']+'.mp4'),dict(expected,extra=extra,supported=supported)))
     if not cases:raise ValueError('Sin mediciones')
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(verify,[cases[i:i+12] for i in range(0,len(cases),12)]))

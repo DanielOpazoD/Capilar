@@ -1,7 +1,7 @@
 """Riesgo de error del cruce previo. El tiempo nunca se sustituye por una predicción."""
 import numpy as np
 from sklearn.ensemble import GradientBoostingClassifier
-from datos import training,vector,export,HERE,json
+from datos import training,vector,export,ROOT,json
 
 def fit():
     X,y=[],[]
@@ -17,4 +17,4 @@ def fit():
 if __name__=='__main__':
     model,X=fit()
     print('Entrenamiento',X.shape)
-    (HERE/'CrossingRisk.json').write_text(json.dumps(export(model,X),separators=(',',':'),allow_nan=False)+'\n')
+    (ROOT/'Resources/CrossingRisk.json').write_text(json.dumps(export(model,X),separators=(',',':'),allow_nan=False)+'\n')

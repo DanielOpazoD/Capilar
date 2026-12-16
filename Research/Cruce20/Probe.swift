@@ -13,7 +13,7 @@ import Foundation
           row["shown"]=PhoneReading.format(q.crossing.value)
           row["onset"]=m.clockStart
           row["point"]=reading.seconds != nil
-          row["old"]=m.halfSecondCandidate == true
+          row["old"]=SourceRisk.bundled?.review(m)?.accepted == true
           row["limits"]=q.limitations.map(\.rawValue)
           row["state"]=q.state.rawValue
           row["light"]=m.colorEstimate?.light
