@@ -31,11 +31,11 @@ def reference(bank):
                 base={k:b[k] for k in ('prior','keep','score')}
             v,_=read(bank,keys)
         else:
-            base=baseline(f['x'])
+            base=baseline(f['x'],historical=bank=='transferencia')
             v=predictions(f['raw'])
     q=fixed(base,info,v)
     before=np.zeros(len(keys),bool)
-    if bank not in HIST:
+    if bank not in HIST and bank!='transferencia':
         # Comprobar también candidatos prudentes para la recuperación independiente.
         possible=q['add']|(~q['keep']&(q['strength']>1.)&(q['score']> -5.))
         for j in np.flatnonzero(possible):
