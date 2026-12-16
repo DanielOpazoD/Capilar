@@ -69,12 +69,12 @@ def track(im,x,y,r):
         cv.remap(im[k:k+150].reshape(-1,90,3),mx[k:k+150],my[k:k+150]-k*160,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE) for k in range(0,len(im),150)])
     return colors.reshape(len(im),7,-1,3).mean(axis=2,dtype='f'),np.asarray(qs),xx[:,0],yy[:,0]
 
-def traces(t,im,start,fps,contact=None):
+def traces(t,im,start,fps,contact=None,*,anchor=None):
     start=onset(t,im,start)
     if start<1 or start>=len(t)-3:return None
     pre=im[max(0,start-3):start].mean(axis=0)
     final=im[-1]
-    candidates=tips(final)
+    candidates=tips(final) if anchor is None else [anchor]
     if not candidates:return None
     def coverage(p):
         x,y,r=p;d=max(3,int(r*.65))

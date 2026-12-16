@@ -31,9 +31,9 @@ def observe(path,model):
     return observe_samples(sample(path),model)
 
 
-def observe_samples(frames,model):
+def observe_samples(frames,model,*,anchor=None):
     t,im,seed,fps=frames
-    z=traces(t,im,seed,fps,contact=contact_order)
+    z=traces(t,im,seed,fps,contact=contact_order,anchor=anchor)
     if z is None:
         return {}
     r,_,_,_,_,x,y=z['geometry']
