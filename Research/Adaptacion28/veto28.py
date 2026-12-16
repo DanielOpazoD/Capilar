@@ -69,15 +69,19 @@ def attach(h,z,s,rows):
         digest,old,new=evidence[r['key']]
         if digest!=r['hash']:
             raise ValueError('El detector ha cambiado de escena')
-        p.update(signal=float(new),signal27=float(old))
-        if old>=threshold['cuts']['cauto']:
-            p['27B']=p['combined']
-        if new>=info['limit']:
-            p['guarded']=p['adapted']
-            if '27B' in p:
-                p['both']=p['adapted']
-        if new>=info['strict']:
-            p['strict']=p['adapted']
+        apply(p,old,new,threshold,info)
+
+
+def apply(p,old,new,threshold,info):
+    p.update(signal=float(new),signal27=float(old))
+    if old>=threshold['cuts']['cauto']:
+        p['27B']=p['combined']
+    if new>=info['limit']:
+        p['guarded']=p['adapted']
+        if '27B' in p:
+            p['both']=p['adapted']
+    if new>=info['strict']:
+        p['strict']=p['adapted']
 
 
 if __name__=='__main__':
