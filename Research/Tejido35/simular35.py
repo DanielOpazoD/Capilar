@@ -90,6 +90,9 @@ class Moving(Light):
                        .79*r['extent']*np.cos(r['turn']*angle)-r['shift']],1)
         return ix,x,y,a,path.astype(F)
 
+    def profile(self,t,r):
+        return deficit(t,r)
+
     def render(self,r,dest):
         h,w=self.d.shape[:2]
         fps=r['fps']
@@ -97,7 +100,7 @@ class Moving(Light):
         t=np.arange(-round(r['start']*fps),round(r.get('length',15)*fps))/fps
         u=np.maximum(0.,t)
         pulse=np.clip((t+1.6)/.35,0,1)
-        sig=(r['amp']*deficit(t,r)*pulse).astype(F)
+        sig=(r['amp']*self.profile(t,r)*pulse).astype(F)
         other=(remaining(t,r['other'],1.24)*pulse*.94).astype(F)
         occ=np.clip(np.maximum((-1.67-t)/.39,t/r['release']),0,1)
         # El foco adicional surge con la retirada. Nunca se congela encendido en reposo.
