@@ -17,6 +17,7 @@ from simular33 import deficit
 
 ROOT = Path(__file__).resolve().parents[2] / 'build/r37'
 BANKS = {'desarrollo': (920001, 120), 'examen': (930001, 240), 'tension': (940001, 96)}
+BANKS.update(mesetaDev=(950001, 48), mesetaTest=(960001, 96))
 EXTRA = (1., 3., 4.5)
 
 
@@ -52,7 +53,7 @@ def spec(bank, seed):
                     tint=g.uniform(.81, 1.19, 3).tolist())
     elif j % 7 == 0:
         base.update(spot=0., sweep=0.)
-    for slot in range(1 + int(j % 4 == 0 and bank != 'tension')):
+    for slot in range(1 + int(j % 4 == 0 and bank in ('desarrollo', 'examen'))):
         lo = 6. + 2. * (j % 3)
         t = float(g.uniform(1., 6.) if slot else g.uniform(lo, lo + 2.))
         mixed = bool(test and g.random() < .25)
@@ -62,7 +63,12 @@ def spec(bank, seed):
                  neighbor=bool(g.integers(2)), shape=float(g.uniform(.75, 1.75) if g.random() < .8 else 0.),
                  mixed=mixed, noise=370000000 + 2*seed + slot, replica=False)
         r['spot'] *= 1.6
-        if bank == 'tension':
+        if bank.startswith('meseta'):
+            r.update(tempo=g.uniform(3., 6.), floor=g.uniform(.14, .30),
+                     neighbor=bool(g.integers(2)), common=False)
+            stops = {'fijo_'+str(b): b for b in (12, 16, 20)}
+            kinds = ['incompleto', 'control']
+        elif bank == 'tension':
             r.update(tempo=g.uniform(5., 13.), floor=g.uniform(.13, .35),
                      neighbor=True, common=False, T=g.uniform(12.2, 19.))
             stops = {'fijo_'+str(b): b for b in (6, 9, 12)}
@@ -115,9 +121,16 @@ def one(job):
     dst.with_suffix('.part').replace(dst)
 
 
-def stream(bank):
+def stream(bank, wait=False):
     for seed in seeds(bank):
-        with np.load(ROOT/bank/f'{seed}.npz') as f:
+        path = ROOT/bank/f'{seed}.npz'
+        if wait:
+            start = time.monotonic()
+            while not path.is_file():
+                if time.monotonic()-start > 1200:
+                    raise TimeoutError(path)
+                time.sleep(2.)
+        with np.load(path) as f:
             entries, mats = json.loads(str(f['records'])), iter(f['matrices'])
         for item in entries:
             yield item, next(mats) if not item['reason'] else None
