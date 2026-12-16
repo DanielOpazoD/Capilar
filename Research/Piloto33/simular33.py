@@ -17,7 +17,7 @@ from extraer33 import ROOT
 
 F=np.float32
 BANK={'aprende':(510001,288),'elige':(520001,96),'calibra':(530001,120),
-      'examen':(540001,192),'reto':(550001,200)}
+      'examen':(540001,192),'reto':(550001,200),'lento':(560001,96)}
 
 
 def deficit(t,r):
@@ -27,6 +27,9 @@ def deficit(t,r):
     if r['common']:
         # Dos pulsos idénticos en la fase inicial, con separación solo después del nudo.
         k,p,T=r['knot'],r['pivot'],r['T']
+        if r['kind']=='inicio':
+            # Distinta velocidad inicial. La curva y la derivada se reúnen en k.
+            u=u+.34*k*np.sin(np.pi*np.minimum(u/k,1.))**2/np.pi
         x=np.maximum(0.,u-k)/(T-k)
         slope=(T-k)/(p-k)
         if r['law']=='rational':
@@ -57,6 +60,16 @@ def design(seed,bank):
               spot=rng.uniform(.015,.22),other=rng.uniform(1.,9.8),release=rng.uniform(.23,.47),
               wb=rng.uniform(-.065,.065),flicker=rng.uniform(0.,.006))
     limits=[(.85,3.),(3.,5.95),(6.,7.95),(8.,9.85),(4.25,5.9),(8.,9.85)]
+    if bank=='lento':
+        a=rng.uniform(8.,10.4)
+        b=a+rng.uniform(.5,1.5)
+        meta.update(shape=rng.uniform(.72,1.72),pivot=a+.45,knot=rng.uniform(4.,5.6),
+                    length=rng.integers(14*fps,21*fps).item()/fps)
+        for i,(kind,T) in enumerate([('base',a),('tardia',b),('inicio',a)]):
+            yield dict(meta,key=sha256(f'e0/{seed}/{i}'.encode()).hexdigest()[:22],
+                       kind=kind,T=T,common=True,neighbor=bool(seed%2),replica=False,
+                       noise=100000000+seed*2)
+        return
     rows=[]
     for i,(low,high) in enumerate(limits):
         rows.append((f't{i}',float(rng.uniform(low,high)),i>=4,bool((seed+(0 if i>=4 else i))%2)))
@@ -150,7 +163,7 @@ class Scene:
         h,w=self.d.shape[:2]
         fps=r['fps']
         rng=np.random.default_rng(r['noise'])
-        t=np.arange(-round(r['start']*fps),15*fps)/fps
+        t=np.arange(-round(r['start']*fps),round(r.get('length',15)*fps))/fps
         u=np.maximum(0.,t)
         pulse=np.clip((t+1.6)/.35,0,1)
         sig=(r['amp']*deficit(t,r)*pulse).astype(F)
@@ -169,6 +182,9 @@ class Scene:
         cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pixel_format','rgb24',
              '-s',f'{w}x{h}','-r',str(fps),'-i','pipe:0','-an','-c:v','libx264',
              '-threads','1','-preset','veryfast','-crf',str(r['crf']),'-pix_fmt','yuv420p',str(path)]
+        if 'length' in r:
+            # En los contrastes finos un bloque futuro no debe alterar el prefijo H.264.
+            cmd[-1:-1]=['-tune','zerolatency','-x264-params','bframes=0:rc-lookahead=0:mbtree=0:scenecut=0']
         # Tabular la respuesta del sensor en luz lineal a 16 bits para acelerar el render.
         lut=np.rint(255*np.linspace(0.,1.,65536)**(1./self.gamma)).astype('uint8')
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
