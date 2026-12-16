@@ -10,6 +10,10 @@ El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versi�
 
 En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muestra cuántas zonas del pulpejo coinciden y si faltan cambios de color alrededor del cruce. El objetivo de error inferior a 0,50 s se estudió con videos simulados. El error de la toma concreta es desconocido. Un reflejo puede simular la recuperación en varias zonas a la vez. [Resultados de concordancia y compresión](Research/Local21/README.md) · [Ronda anterior](Research/Cruce20/README.md).
 
+## Laboratorio de representación del pulpejo
+
+El [laboratorio de la ronda 22](Research/Curva22/README.md) analiza nueve zonas, la luz, el movimiento y el dedo vecino. Incluye pruebas con intervenciones emparejadas y un estimador independiente que permanece fuera de la aplicación.
+
 ## Alcance de esta versión
 
 La compilación 36 mantiene el **T90 del pulpejo**. El reloj arranca al empezar a retirarse el dedo que presiona. El cruce ocurre cuando el color recorre el 90 % del camino desde el tono más pálido visible hasta el color final estimado. Si el vídeo termina demasiado pronto puede parecer que el pulpejo se recuperó antes. Graba 1 a 2 s con el pulpejo descubierto antes de presionar y al menos 10 s después de soltar. Si a los 5 s sigue cambiando, graba 15 s después de soltar.
