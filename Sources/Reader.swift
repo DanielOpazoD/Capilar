@@ -159,8 +159,9 @@ enum Reader {
           // La frecuencia nominal solo propone un tamaño, nunca fija tiempos.
           if probe, pts == 0, cache, duration <= 40.001 {
             let fps = Double(track.nominalFrameRate)
-            let estimate = (duration * fps).rounded()
-            if (15...(1 / 0.012)).contains(fps), estimate > 32,
+            // El audio puede continuar después de la última imagen.
+            let estimate = (track.timeRange.duration.seconds * fps).rounded()
+            if (15...(1 / 0.012)).contains(fps), estimate.isFinite, (33...3334).contains(estimate),
                PalmFrames.scale(size, count: Int(estimate)) < usual {
               throw ReducedPass(count: Int(estimate))
             }
