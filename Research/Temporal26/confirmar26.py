@@ -85,13 +85,13 @@ def export(rows,factor,path):
     with path.open('w',newline='',encoding='utf-8-sig') as f:
         w = csv.writer(f)
         w.writerow(['escena','id','camara','guante','vecino','variante','control','t90_s','brillo_s',
-                    'T25_s','T26a_s','T26b_s','inferior_s','superior_s','error25_s','error26a_s','error26b_s',
+                    'T25_s','T26A_s','T26B_s','inferior_s','superior_s','error25_s','error26A_s','error26B_s',
                     'motivo','sha256'])
         for r in rows:
             c,p = r['cfg'],r['p']
             lo,hi = bounds(dict(value=p['candidate'],scale=p['risk']),factor) if 'candidate' in p else (None,None)
             err = [error(r,k) if p.get(k) is not None and not r['control'] else None for k in ARM]
-            w.writerow([r['group'],r['key'],r['camera'],int(c['glove']),int(c['neighbor']),r['variant'],
+            w.writerow([r['group']+1,r['key'],r['camera'],int(c['glove']),int(c['neighbor']),r['variant'],
                         int(r['control']),None if r['control'] else c['t90'],r['gloss'],*[p.get(k) for k in ARM],
                         lo,hi,*err,p.get('reason','sin soporte'),r['hash']])
 

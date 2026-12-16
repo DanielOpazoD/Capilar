@@ -16,6 +16,13 @@ from red26 import sample,integrate,TIMES
 from campo26 import valid
 from lector26 import combine
 from confirmar26 import decide
+import camaras26,sensores26,desafio26,cruzados26
+from relojes26 import slope,corr_stats
+from auditoria26 import guard
+from respuesta26 import tone
+from tonos26 import merge
+from contraste26 import amplitude
+from evidencia26 import rescue
 from protegido25 import protected
 
 
@@ -23,7 +30,11 @@ class Contratos(unittest.TestCase):
     def test_disjuntos(self):
         seen=set()
         for s,(n,m) in COUNTS.items():
-            if s in ('contraste','umbral'):
+            if s=='cruzados':
+                rows=list(cruzados26.design())
+            elif s in ('camaras','sensores','auditoria'):
+                rows=list({'camaras':camaras26,'sensores':sensores26,'auditoria':desafio26}[s].design())
+            elif s in ('contraste','umbral'):
                 rows=list(nulos26.design(s))
             elif s=='replica':
                 rows=list(replica26.design())
@@ -113,6 +124,65 @@ class Contratos(unittest.TestCase):
         self.assertEqual(bounds(rows[0]['p'],2.),(0.,3.))
         with self.assertRaises(ValueError):
             calibration(rows[:4])
+
+    def test_veto(self):
+        p=dict(tone=3.,spread=.2,net=3.,chromatic=.91)
+        self.assertFalse(guard(p,.91))
+        self.assertEqual(guard(p,.86)['safe'],3.)
+        self.assertFalse(guard(dict(p,chromatic=np.nan),.86))
+        self.assertFalse(guard(dict(p,tone=None),.86))
+
+    def test_rescate(self):
+        p=dict(net=2.,old=None,chromatic=.97)
+        self.assertIsNone(merge(p,2.,2.5,2.,.90))
+        self.assertIsNone(merge(dict(p,old=6.),2.,2.,2.,.90))
+        self.assertIsNone(rescue(p,{},dict(net=2.5),1.,.9,1.,.9))
+        self.assertIsNone(rescue(p,{},dict(net=2.),1.,.9,.9,.9))
+        self.assertEqual(rescue(p,{},dict(net=2.),1.,.9,1.,.9),2.)
+        self.assertFalse(amplitude(dict(t=np.linspace(0,12,128),aligned=np.full((128,25,3),130.))))
+
+    def test_gris(self):
+        gray=np.repeat(np.arange(256)[:,None],3,axis=1)
+        out=tone(gray)
+        self.assertTrue(np.all(np.isfinite(out)))
+        self.assertTrue(np.all(np.diff(out,axis=0)>=0))
+        self.assertEqual(np.ptp(out,axis=1).max(),0.)
+        self.assertTrue(np.all((out>=0)&(out<=255)))
+
+    def test_pares_de_camara(self):
+        data=list(camaras26.design())
+        for first,second in zip(data[::2],data[1::2]):
+            self.assertEqual({k for k in first if first[k]!=second[k]},{'camera','key'})
+
+    def test_nulos_extra(self):
+        for r in desafio26.design():
+            if r['control']:
+                for t in (0.,.5,3.4,6.,12.):
+                    self.assertEqual(desafio26.light(t,r)[0],0.)
+
+    def test_cruces(self):
+        rows=list(cruzados26.design())
+        self.assertEqual(len(set(r['noiseSeed'] for r in rows)),1680)
+        for g in group_by_scene(rows):
+            self.assertEqual(g['ab']['gloss'],g['ba']['cfg']['t90'])
+            self.assertEqual(g['ab']['cfg']['t90'],g['ba']['gloss'])
+            self.assertEqual(g['ab']['cfg'],g['limpio']['cfg'])
+            for x,y in [('ab','ceroB'),('ba','ceroA')]:
+                u=cruzados26.light(1.,g[x])
+                v=cruzados26.light(1.,g[y])
+                self.assertAlmostEqual(u[1],v[1])
+                self.assertEqual(v[0],0.)
+                self.assertAlmostEqual(cruzados26.light(g[x]['gloss'],g[x])[1],.1)
+
+    def test_pendientes(self):
+        rows=list(cruzados26.design())
+        for r in rows:
+            r['p']=dict(a=r['cfg']['t90'],b=r['gloss'])
+        groups=group_by_scene(rows)
+        weights=np.ones((3,len(groups)))
+        self.assertEqual(slope(groups,'a',weights)['params'],[0.,1.,0.])
+        self.assertEqual(slope(groups,'b',weights)['params'],[0.,0.,1.])
+        self.assertEqual(corr_stats(groups,'b',weights)['pearson'],1.)
 
     def test_integridad(self):
         with TemporaryDirectory() as tmp:

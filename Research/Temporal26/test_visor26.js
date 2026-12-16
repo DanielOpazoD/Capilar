@@ -6,10 +6,10 @@ els.clock.value=.55;
 const env={document:{getElementById:k=>els[k]??=element()},Option:class {constructor(t,v){this.value=v}},
            cancelAnimationFrame(){},requestAnimationFrame(){}};
 vm.runInNewContext(script,env);
-assert.equal(els.scene.opts.length,96);
+const count=els.scene.opts.length; assert.equal(count,process.argv[2].endsWith('/Replica.html')?96:120);
 let pairs=0;
 const videos=new Set();
-for(let i=0;i<96;i++){
+for(let i=0;i<count;i++){
  els.scene.value=i;els.scene.onchange();
  for(let m=0;m<3;m++){
   els['m'+m].onclick();
@@ -32,8 +32,8 @@ for(let i=0;i<96;i++){
   }
  }
 }
-assert.equal(els.rows.innerHTML.match(/<tr>/g).length,3);
+assert.equal(els.rows.innerHTML.match(/<tr>/g).length,count===96?3:6);
 assert.equal(els.bins.innerHTML.match(/<tr>/g).length,5);
-els.next.onclick();assert.equal(+els.scene.value,0);els.prev.onclick();assert.equal(+els.scene.value,95);
+els.next.onclick();assert.equal(+els.scene.value,0);els.prev.onclick();assert.equal(+els.scene.value,count-1);
 els.zero.onclick();assert.equal(+els.clock.value,0);
 console.log('Vídeos únicos',videos.size,'parejas',pairs,'posiciones sincronizadas',pairs*4);

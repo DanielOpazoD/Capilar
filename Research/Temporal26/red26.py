@@ -19,7 +19,7 @@ class Block(nn.Module):
 
 
 class Crossing(nn.Module):
-    """Dos canales. Déficit y probabilidad suavizada de no haber llegado al T90."""
+    """Dos canales. Probabilidad suavizada de no haber llegado al T90 y déficit."""
     def __init__(self,n,width=32):
         super().__init__()
         self.start = nn.Sequential(nn.Conv1d(n,width,1),nn.BatchNorm1d(width),nn.SiLU())

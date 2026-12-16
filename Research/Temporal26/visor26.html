@@ -73,7 +73,7 @@ th{font-weight:600;color:var(--dim)}
 <input id="clock" type="range" aria-label="Segundos desde la retirada" min="-1.5" max="14.9" step=".01" value=".55">
 <output id="time"></output></div>
 <div id="hint" aria-live="polite"></div>
-<small>Las curvas muestran la simulación de origen. El verde indica el déficit de sangre y el naranja, el brillo de la fuente. Las cifras son estimaciones de cada lector. La raya indica abstención.</small>
+<small>Las curvas muestran la simulación de origen. El verde indica el déficit de sangre y el naranja, el brillo de la fuente. Las cifras son estimaciones de cada lector. La raya indica abstención. La tabla usa todos los casos, incluidas las escenas sin lectura.</small>
 <section class="detail"><h2>Resultados de la réplica completa</h2>
 <p>96 escenas con siete recuperaciones y tres controles cada una. La mitad incluye cambios de balance de blancos y movimiento irregular.</p>
 <div class="wrap"><table><thead><tr><th>Método</th><th>Lecturas</th><th>Error medio absoluto</th><th>Aciertos / señales</th><th>Aciertos / lecturas</th><th>Falsos positivos</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -90,11 +90,11 @@ const a=M.total.old,b=M.total.candidate;
 const card=(label,data,sub)=>'<section><small>'+label+'</small><b>'+data+'</b><small>'+sub+'</small></section>';
 $('summary').innerHTML=card('Aciertos con error < 0,50 s',a.hits+' → '+b.hits,'Sobre '+b.n+' señales')+card('Error medio absoluto',fmt(a.mae,3)+' → '+fmt(b.mae,3)+' s','En las lecturas emitidas')+card('Cobertura de 26B',pct(b.read,b.n),b.read+' de '+b.n+' recuperaciones')+card('Falsos positivos',a.fp+' → '+b.fp,'Sobre '+b.controls+' controles');
 const row=c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
-$('rows').innerHTML=[['Capilar 25',a],['26A · Curvas',M.total.value],['26B · Duración',b]].map(([label,r])=>row([label,r.read+' / '+r.n,fmt(r.mae,3)+' s',r.hits+' / '+r.n,pct(r.hits,r.read),r.fp+' / '+r.controls])).join('');
+$('rows').innerHTML=[['Capilar 25',a],['26A · Curvas',M.total.value],...M.other,['26B · Duración',b]].map(([label,r])=>row([label,r.read+' / '+r.n,fmt(r.mae,3)+' s',r.hits+' / '+r.n,pct(r.hits,r.read),r.fp+' / '+r.controls])).join('');
 $('bins').innerHTML=Object.entries(M.by.duracion).map(([n,z])=>row([n+' s',z.old.n,z.candidate.read,z.old.hits,z.candidate.hits,sec(z.candidate.mae)])).join('');
 const cx=M.contrasts.candidate,ca=cx['rapido-lento'],cb=cx['otroRapido-otroLento'];
-$('notes').textContent='Al variar solo el reflejo, la diferencia mediana entre lecturas de 26B fue '+sec(ca.medianAbs)+' en '+ca.n+' parejas y '+sec(cb.medianAbs)+' en '+cb.n+' parejas con el segundo tiempo. La meta es ≤ 0,20 s en ambas. Los intervalos experimentales incluyeron el T90 simulado en '+M.interval.inside+' de '+M.interval.n+' lecturas y su anchura mediana fue '+sec(M.interval.medianWidth)+'. Los videos relacionados de cada escena se evaluaron juntos.';
-const names={fija:'fija',auto:'automática',calida:'cálida',desconocida:'con mezcla de color',variable:'con balance variable'};
+$('notes').textContent='Al variar solo el reflejo, la diferencia mediana entre lecturas de 26B fue '+fmt(ca.medianAbs,3)+' s'+' en '+ca.n+' parejas y '+fmt(cb.medianAbs,3)+' s'+' en '+cb.n+' parejas con el segundo tiempo. La meta es ≤ 0,20 s en ambas. Los intervalos experimentales incluyeron el T90 simulado en '+M.interval.inside+' de '+M.interval.n+' lecturas y su anchura mediana fue '+sec(M.interval.medianWidth)+'. El tiempo de referencia corresponde al 90 % de recuperación de la fracción de sangre simulada. Los videos de la misma escena están relacionados.';
+const names={curva:'con curva de luminancia',fija:'fija',auto:'automática',calida:'cálida',desconocida:'con mezcla de color',variable:'con balance variable'};
 S.forEach((s,i)=>$('scene').add(new Option('Escena '+String(s.id+1).padStart(2,'0')+' / '+S.length,i)));
 let mode=0,alt=false,running=false,handle=0,scene,pair;
 function graph(r,i){

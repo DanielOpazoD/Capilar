@@ -1,7 +1,6 @@
 """Entrenamiento por grupos enteros. La supervisión se une después de extraer el vídeo."""
 from pathlib import Path
 import sys
-import json
 import time
 import numpy as np
 import torch
@@ -10,11 +9,15 @@ from red26 import Crossing,TIMES,sample,integrate
 
 
 def examples(root,features=None):
-    labels = {r['key']:r for r in map(json.loads,(root/'aprender/truth.jsonl').read_text().splitlines())}
+    from integridad26 import verify
+    from evaluar26 import read
+    verify(root,'aprender')
+    labels = read(root/'aprender/truth.jsonl',1440)
     with np.load((features or root)/'aprender.npz') as data:
         x = data['x']
         rows = [labels[k] for k in data['keys']]
-        if len(labels)!=1440 or any(r['hash']!=h for r,h in zip(rows,data['hashes'])):
+        if (len(data['keys'])!=len(x) or len(data['hashes'])!=len(x) or len(set(data['keys']))!=len(x)
+                or any(r['hash']!=h for r,h in zip(rows,data['hashes']))):
             raise ValueError('Entrenamiento incompleto')
     # No usar el tiempo observado de aparición del blanco para cambiar el reloj.
     duration = np.array([r['cfg']['t90'] if not r['control'] else 0 for r in rows],dtype='f')
@@ -70,6 +73,7 @@ def train(root,seed,epochs=58,paired=True,device='cpu',features=None):
                 # Si cambia el T90 real, se exige el mismo cambio en la predicción.
                 mask = (names[None,:]==names[:,None]) & (duration[:,None]>0) & (duration[None,:]>0)
                 paircost = torch.sqrt((err[None,:]-err[:,None]).square()+.04)-.2
+                # Normalización original de 26A, incluye la diagonal en el divisor.
                 cost = cost+.65*(mask*paircost).sum()/mask.sum().clamp(min=1)
             opt.zero_grad(set_to_none=True)
             cost.backward()

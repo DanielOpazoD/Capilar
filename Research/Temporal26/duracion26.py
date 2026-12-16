@@ -12,6 +12,8 @@ from entrenar26 import targets
 def examples(root):
     data,groups,times,shape = [],[],[],[]
     for split,n in [('aprender',1440),('luces',1600),('contraste',576)]:
+        from integridad26 import verify
+        verify(root,split)
         labels = read(root/split/'truth.jsonl',n)
         with np.load(root/(split+'.npz')) as part:
             x = part['x']
@@ -39,7 +41,7 @@ def interpolate(z,equal):
     return torch.lerp(z,z[k],weights)
 
 
-def train(root,seed,epochs=64):
+def train(root,seed,epochs=64,paired=True):
     torch.set_num_threads(4)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -62,7 +64,9 @@ def train(root,seed,epochs=64):
             equal = same & (duration[:,None]==duration[None,:])
             z = (sample(x[ix],clock,factor)/rms).clamp(-5,5)
             if epoch%3!=0:
-                z = interpolate(z,equal)
+                augmented = interpolate(z,equal)
+                if paired:
+                    z = augmented
             z = z*(1+.065*torch.randn_like(z[:,:1]))+.014*torch.randn_like(z)
             result = model(z)
             pred = integrate(result,clock)
@@ -72,7 +76,9 @@ def train(root,seed,epochs=64):
             dif = (err[:,None]-err[None,:]).square()
             paircost = torch.sqrt(dif+.0225)-.15
             weight = (.5*same+.9*equal).fill_diagonal_(0.)
-            loss = loss+(weight*paircost).sum()/same.sum().clamp_min(1)
+            # Conservar la normalización histórica en la comparación congelada.
+            if paired:
+                loss = loss+(weight*paircost).sum()/same.sum().clamp_min(1)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(),2.)
@@ -81,10 +87,10 @@ def train(root,seed,epochs=64):
         schedule.step()
         if (epoch+1)%8==0:
             print(epoch+1,float(torch.stack(logs).mean()),flush=True)
-    path = root/'duracion'
+    path = root/('duracion' if paired else 'ablacion')
     path.mkdir(exist_ok=True)
     torch.save(dict(net=model.state_dict(),rms=rms,seed=seed),path/f'red-{seed}.pt')
 
 
 if __name__=='__main__':
-    train(Path(sys.argv[1]),int(sys.argv[2]))
+    train(Path(sys.argv[1]),int(sys.argv[2]),paired='--sin-pares' not in sys.argv)

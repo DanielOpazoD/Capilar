@@ -95,7 +95,7 @@ def export(rows,path):
                     'T26C_s','rescate','evidencia_temporal','evidencia_color','sha256'])
         for r in rows:
             p=r['p']
-            w.writerow([r['group'],r['key'],int(r['camera']=='variable'),r['variant'],int(r['control']),
+            w.writerow([r['group']+1,r['key'],int(r['camera']=='variable'),r['variant'],int(r['control']),
                         None if r['control'] else r['cfg']['t90'],*[p.get(k) for k in METHODS],
                         int('dual' in p and 'candidate' not in p),p.get('score'),p.get('chromatic'),r['hash']])
 

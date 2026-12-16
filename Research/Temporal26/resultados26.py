@@ -76,7 +76,7 @@ def export(rows,factor,output):
                 p,c = r['p'],r['cfg']
                 lo,hi = bounds(p,factor) if 'value' in p else (None,None)
                 errors = [error(r,k) if p.get(k) is not None and not r['control'] else None for k in ('old','value')]
-                w.writerow([s,r['group'],r['key'],r['variant'],r['camera'],int(c['glove']),int(c['neighbor']),
+                w.writerow([s,r['group']+1,r['key'],r['variant'],r['camera'],int(c['glove']),int(c['neighbor']),
                             int(r['control']),None if r['control'] else c['t90'],r['gloss'],p['old'],p.get('value'),
                             lo,hi,*errors,p.get('extended') if p['old'] is None else None,r['why'],r['hash']])
 
