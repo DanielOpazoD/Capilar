@@ -38,4 +38,5 @@ predict ajuste
 predict confirma codec
 "$p" contraste33.py confirmar
 "$p" ruido33.py
+"$p" posterior33.py
 "$p" coste33.py

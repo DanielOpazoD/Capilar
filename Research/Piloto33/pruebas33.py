@@ -102,6 +102,27 @@ class Test(unittest.TestCase):
                 self.assertIsNone(p['t90_s'])
         self.assertIsNone(analyze(source('elige')/'clips'/(chosen[1]['key']+'.mp4'))['t90_s'])
 
+    def test_no_reuse(self):
+        seen=set()
+        for bank in (*TRAIN,*DEV,'calibra',*EXAM,*REPLAY,'lento','contraste','ajuste','confirma','codec'):
+            with np.load(ROOT/'series'/(bank+'.npz')) as f:
+                hashes=f['hashes'].tolist()
+            self.assertEqual(len(hashes),len(set(hashes)))
+            self.assertTrue(seen.isdisjoint(hashes))
+            seen.update(hashes)
+        self.assertEqual(len(seen),21556)
+
+    def test_secondary(self):
+        import contraste33
+        p=json.loads(Path('datos/PoliticaB.json').read_text())
+        self.assertEqual(p['weights'],contraste33.checksum())
+        rows=contraste33.inferred('ajuste')
+        contraste33.measure(rows,p['selected'])
+        r=next(r for r in rows if r.get('total',0)>8.)
+        result=analyze(source('ajuste')/'clips'/(r['key']+'.mp4'),True,True)
+        self.assertAlmostEqual(result['comparacion_33B']['t90_s'],r['second'],places=4)
+        self.assertIsNone(result['comparacion_33B']['intervalo_s'])
+
     def test_invalid_file(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'vacio.mp4'
