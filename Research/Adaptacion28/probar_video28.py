@@ -8,7 +8,8 @@ from analizar28 import analyze
 from contexto28 import bounds as boundsB,predict
 from selector28 import bounds
 from evaluar26 import read
-from replica28 import register,FRESH
+from replica28 import FRESH
+from recuperacion28 import register
 from datos28 import TOTAL
 import joblib
 
@@ -20,10 +21,11 @@ def verify(h,z):
     paramsB=json.loads((h/'modeloB.json').read_text())
     seen=set()
     checked=0
-    for s in ['ciego','cambio','general',*FRESH]:
+    for s in ['ciego','cambio','general',*FRESH,'repuntes','limpieza']:
         truth=read(h/s/'truth.jsonl',TOTAL[s])
-        if s in FRESH:
-            bank=read(h/s/'pred28B.jsonl',TOTAL[s])
+        if s in (*FRESH,'repuntes','limpieza'):
+            method={'repuntes':'pred28C.jsonl','limpieza':'pred28D.jsonl'}.get(s,'pred28B.jsonl')
+            bank=read(h/s/method,TOTAL[s])
         else:
             bank=predict(h,z,s,joblib.load(h/'contexto.joblib'))
         for find in [lambda r,p:'context' in p and r['cfg']['glove'] and r['cfg']['neighbor'],
@@ -43,9 +45,19 @@ def verify(h,z):
                     raise AssertionError((s,k,x,y,a))
                 checked+=1
             for name,field in [('tiempo27_s','combined'),('tiempo28_s','adapted'),('tiempo28B_s','context'),
-                               ('con_veto_s','guardB'),('con_veto_estricto_s','strictB'),('con_doble_veto_s','doubleB')]:
+                               ('tiempo28B_con_veto_s','guardB'),('tiempo28B_estricto_s','strictB'),('tiempo28B_doble_veto_s','doubleB')]:
                 compare(a[name],p.get(field))
+            if s in ('repuntes','limpieza'):
+                compare(a['tiempo28C_s'],p.get('transient'))
+            if s=='limpieza':
+                for key,column in [('tiempo28D_s','clean'),('tiempo28D_con_veto_s','guardD'),
+                                   ('tiempo28D_estricto_s','strictD'),('tiempo28D_doble_veto_s','doubleD')]:
+                    compare(a[key],p.get(column))
             if 'context' in p:
+                if s in ('repuntes','limpieza'):
+                    compare(a['indice_de_destello'],p['flash'])
+                    compare(a['coincidencia_con_destellos'],p['sharedC'])
+                    compare(a['pesos28D']['asistido'],p['shaftC'])
                 for left,right in [(a['intervalo28_s'],bounds(p,params)),(a['intervalo28B_s'],boundsB(p,paramsB))]:
                     for x,y in zip(left,right,strict=True):
                         compare(x,y)
@@ -54,7 +66,7 @@ def verify(h,z):
                 for name,key in [('lector27','baseWeight'),('pulpejo','pulpWeight'),('asistido','shaftWeight')]:
                     compare(a['pesos28B'][name],p[key])
         print(s,len(seen),checked,flush=True)
-    if len(seen)<20:
+    if len(seen)<28:
         raise AssertionError('Muy pocos videos para comprobar la lectura de archivos individuales')
 
 

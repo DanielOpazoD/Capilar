@@ -19,7 +19,7 @@ from campo26 import valid,observations
 from combinar27 import decision
 from entrenar27 import models,predict
 from optica27 import decompose,encode
-import fuente27,veto27,veto28,contexto28
+import fuente27,veto27,veto28,contexto28,transitorios28,limpiar28
 from detector28 import light_score
 from expertos28 import bundle
 from iluminacion28 import pair
@@ -44,7 +44,8 @@ def infer(o,data,prior,z,h):
     x=features(o)[None]
     rgb=fuente27.features(s)[None]
     p['clock']=float(light_score(joblib.load(h/'reloj.joblib'),x)[0])
-    row=dict(p=p,optics=x[0],light=clocks(h,pair(o)[None])[0])
+    regions=pair(o)[None]
+    row=dict(p=p,optics=x[0],light=clocks(h,regions)[0])
     params=json.loads((h/'modelo.json').read_text())
     score(joblib.load(h/'selector.joblib'),params,[row])
     earlier,threshold=joblib.load(z/'fuente.joblib')
@@ -52,13 +53,18 @@ def infer(o,data,prior,z,h):
     veto28.apply(p,veto27.score(earlier,rgb)[0],veto28.support(models28,x,rgb)[0],threshold,info)
     focus=veto28.support(joblib.load(h/'contexto.joblib'),x,rgb)
     contexto28.apply(p,focus[0],x[0])
+    pulse=transitorios28.scores(joblib.load(h/'pulso.joblib'),transitorios28.descriptor(regions))[0]
+    transitorios28.adjust(p,pulse)
+    lo,hi=limpiar28.infer(h,z,[a[None] for a in limpiar28.views(o)])
+    limpiar28.adjust(p,lo[0],hi[0])
     return p
 
 
 def analyze(path,base=BASE,h=None):
     h=h or base/'r28'
-    out=dict(aviso=NOTICE,tiempo27_s=None,tiempo28_s=None,tiempo28B_s=None,
-             intervalo28_s=None,intervalo28B_s=None,con_veto_s=None,con_veto_estricto_s=None,con_doble_veto_s=None)
+    out=dict(aviso=NOTICE,tiempo27_s=None,tiempo28_s=None,tiempo28B_s=None,tiempo28C_s=None,tiempo28D_s=None,
+             tiempo28D_con_veto_s=None,tiempo28D_estricto_s=None,tiempo28D_doble_veto_s=None,
+             intervalo28_s=None,intervalo28B_s=None,tiempo28B_con_veto_s=None,tiempo28B_estricto_s=None,tiempo28B_doble_veto_s=None)
     try:
         obs,why=read_video(path,base)
     except ValueError as exc:
@@ -82,9 +88,14 @@ def analyze(path,base=BASE,h=None):
     p=infer(obs,data,earlier,base/'r27',h)
     return dict(out,motivo='Lectura experimental',tiempo27_s=p['combined'],
                 tiempo28_s=p['adapted'],tiempo28B_s=p['context'],
+                tiempo28C_s=p['transient'],tiempo28D_s=p['clean'],tiempo28D_con_veto_s=p.get('guardD'),
+                tiempo28D_estricto_s=p.get('strictD'),tiempo28D_doble_veto_s=p.get('doubleD'),
+                indice_de_destello=p['flash'],coincidencia_con_destellos=p['sharedC'],
+                pesos28D=dict(lector27=p['baseWeight'],pulpejo=p['localWeight']-p['shaftC'],asistido=p['shaftC']),
                 intervalo28_s=bounds(p,json.loads((h/'modelo.json').read_text())),
                 intervalo28B_s=contexto28.bounds(p,json.loads((h/'modeloB.json').read_text())),
-                con_veto_s=p.get('guardB'),con_veto_estricto_s=p.get('strictB'),con_doble_veto_s=p.get('doubleB'),
+                tiempo28B_con_veto_s=p.get('guardB'),tiempo28B_estricto_s=p.get('strictB'),
+                tiempo28B_doble_veto_s=p.get('doubleB'),
                 indice_de_foco=p['focus'],indice_de_coincidencia=p['shared'],referencia_recortada=p['clipped'],
                 pesos28B=dict(lector27=p['baseWeight'],pulpejo=p['pulpWeight'],asistido=p['shaftWeight']),
                 peso_asistido28=p['weight'],advertencia_de_luz='doubleB' not in p or 'strictB' not in p)
