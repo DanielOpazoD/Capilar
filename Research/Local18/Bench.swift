@@ -3,6 +3,7 @@ import CryptoKit
 
 @main struct Bench {
   static func main() throws {
+    let audit = ProcessInfo.processInfo.environment["CAPILAR_AUDIT"] == "1"
     let timing = ProcessInfo.processInfo.environment["CAPILAR_TIMING"] == "1"
     for path in CommandLine.arguments.dropFirst() {
       try autoreleasepool {
@@ -10,7 +11,24 @@ import CryptoKit
         var row: [String:Any] = ["id": file.deletingPathExtension().lastPathComponent]
         let start = DispatchTime.now().uptimeNanoseconds
         do {
-          let raw = try PhoneReading.analyze(file)
+          let raw: PhoneReading
+          if audit {
+            var progress = 0.0
+            let clip = try Reader.read(file,preparingPulp:true) { value in
+              precondition(value >= progress)
+              progress = value
+            }
+            row["cache"] = clip.palm != nil
+            row["frames"] = clip.time.count
+            row["offset"] = clip.offset
+            raw = try PhoneReading.evaluate(clip,url:file,hdr:false)
+            row["glareVotes"] = raw.quality.glareVotes
+            row["light"] = raw.measurement.colorEstimate?.light
+            row["compensated"] = raw.measurement.pulp?.gains != nil
+            row["warnings"] = raw.warnings
+          } else {
+            raw = try PhoneReading.analyze(file)
+          }
           let visible = try? raw.forPresentation()
           row["ms"] = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e6
           row["kind"] = visible == nil ? "reflejo" : visible?.seconds == nil ? "intervalo" : "cifra"

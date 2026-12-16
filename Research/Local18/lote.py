@@ -11,7 +11,7 @@ def process(files):
 
 if __name__ == '__main__':
     exe, dest, *names = sys.argv[1:]
-    for key in ['CAPILAR_TIMING', 'CAPILAR_REFERENCE_215', 'PULP_DIAG', 'CAPILAR_PAUSAS']:
+    for key in ['CAPILAR_AUDIT', 'CAPILAR_TIMING', 'CAPILAR_REFERENCE_215', 'PULP_DIAG', 'CAPILAR_PAUSAS']:
         os.environ.pop(key, None)
     Path(dest).mkdir(exist_ok=True)
     for name in names:
@@ -23,5 +23,5 @@ if __name__ == '__main__':
             for block in pool.map(process, [files[i:i+20] for i in range(0,len(files),20)]):
                 f.write(block)
                 f.flush()
-        f = out.with_suffix('.tmp').replace(out)
+        out.with_suffix('.tmp').replace(out)
         print(name, len(files), flush=True)
