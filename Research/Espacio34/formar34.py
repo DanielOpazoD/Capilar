@@ -74,7 +74,7 @@ def prepare(data,arm,dev):
     return [z.to(dev) for z in sub],stats,dims,pairs
 
 
-def learn(arm,seed,data,dev,epochs=18):
+def learn(arm,seed,data,dev,epochs=18,ordinary=None):
     dest=ROOT/'pesos'/f'{arm}-{seed}.pt'
     if dest.is_file():
         return
@@ -84,7 +84,7 @@ def learn(arm,seed,data,dev,epochs=18):
     net=Field(*dims,dynamic=arm!='fijo').to(dev)
     opt=torch.optim.AdamW(net.parameters(),lr=.0033,weight_decay=.015)
     schedule=torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs,eta_min=.00014)
-    n=len(g)
+    n=len(g) if ordinary is None else ordinary
     bs=160
     seen=time.monotonic()
     print(arm,seed,n,'parámetros',sum(p.numel() for p in net.parameters()),dev,flush=True)
@@ -94,6 +94,10 @@ def learn(arm,seed,data,dev,epochs=18):
             j=order[k:k+bs]
             if len(j)<bs:
                 j=np.r_[j,order[:bs-len(j)]]
+            if arm=='estable':
+                # Los gemelos solo entran emparejados. El presupuesto por época no cambia.
+                link=pairs[rng.integers(0,len(pairs),size=20)]
+                j=np.r_[j[:-40],link[:,0],link[:,1]]
             if arm=='parejas':
                 # Las dos predicciones se calculan por separado. No se revela el delta al lector.
                 link=pairs[rng.integers(0,len(pairs),size=32)]
@@ -112,6 +116,9 @@ def learn(arm,seed,data,dev,epochs=18):
                 error=distribution(res,time_axis)[0]-ref
                 delta=error[-32:]-error[-64:-32]
                 loss=loss+.45*F.smooth_l1_loss(delta,torch.zeros_like(delta),beta=.32)
+            if arm=='estable':
+                pred=distribution(res,time_axis)[0]
+                loss=loss+.85*F.smooth_l1_loss(pred[-20:],pred[-40:-20],beta=.18)
             # Evitar saltos oportunistas de sitio para las variantes adaptativas.
             loss=loss+.018*(focus[:,1:]-focus[:,:-1]).abs().sum(2).mean()
             loss.backward()
@@ -133,6 +140,8 @@ if __name__=='__main__':
     device='mps' if torch.backends.mps.is_available() else 'cpu'
     data=collect()
     for arm in (sys.argv[1:] or ARMS):
+        if arm not in ARMS:
+            raise ValueError("Brazo principal desconocido")
         if all((ROOT/'pesos'/f'{arm}-{s}.pt').exists() for s in SEEDS):
             continue
         start=time.monotonic()

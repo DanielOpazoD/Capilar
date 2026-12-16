@@ -137,7 +137,7 @@ def infer(grid,arm,seeds=SEEDS,attention=False):
     out=[]
     maps=[]
     for subset in np.array_split(grid,(len(grid)+95)//96):
-        g,v=map(torch.from_numpy,representation(subset,arm))
+        g,v=map(torch.from_numpy,representation(subset,"mapa" if arm=="estable" else arm))
         t=torch.from_numpy(subset[:,:,-1])
         mask=torch.from_numpy(subset[:,:,-2])
         trials=[]
