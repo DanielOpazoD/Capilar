@@ -30,7 +30,7 @@ def write(h,out):
                                      **{k:p.get(k) for k in ['clean','combined','transient','flash','sharedC',
                                                             'guardD','strictD','doubleD','shaftC','baseWeight']})
         cases.append(scene)
-    bundle=dict(results=results,cases=cases)
+    bundle=dict(results=results,cases=cases,summary=json.loads((out/'Resumen.json').read_text()))
     raw=Path(__file__).with_name('visor28.html').read_text()
     (out/'Capilar.html').write_text(raw.replace('@@DATA@@',json.dumps(bundle,separators=(',',':'),allow_nan=False)))
 

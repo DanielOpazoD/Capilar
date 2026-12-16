@@ -71,10 +71,9 @@ def adjust(p,lo,hi):
             p[dst]=p['clean']
 
 
-def predict(h,z):
+def predict(h,z,s=NAME):
     import torch
     torch.set_num_threads(3)
-    s=NAME
     pred=contexto28.predict(h,z,s,joblib.load(h/'contexto.joblib'))
     keys,hashes,x=transitorios28.load(h,s)
     scores=transitorios28.scores(joblib.load(h/'pulso.joblib'),x)

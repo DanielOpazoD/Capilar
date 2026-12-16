@@ -42,4 +42,5 @@ for mode in video cache leer; do "$p" destellos28.py "$h" "$z" "$mode" destellos
 "$p" transitorios28.py "$h" "$z" predecir
 for mode in video cache leer; do "$p" recuperacion28.py "$h" "$z" "$mode"; done
 "$p" limpiar28.py "$h" "$z"
+"$p" replicar_final28.py "$h" "$z"
 ./verificar.sh "$h" "$out" --replica

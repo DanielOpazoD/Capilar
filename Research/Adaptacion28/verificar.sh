@@ -15,12 +15,13 @@ done
 for script in evaluar28 confirmar28 evaluar_destellos28 validar28; do
   "$p" "$script.py" "$h" "$z" "$out"
 done
+"$p" resumen28.py "$h" "$out"
 "$p" proyeccion28.py "$h" "$out"
 "$p" permutar28.py "$h" "$out"
 "$p" probar_video28.py "$h" "$z"
 if [[ "${3:-}" != '--replica' ]]; then
   for name in modelo modeloB; do cmp "$h/$name.json" "datos/$name.json"; done
-  for name in Resultados Confirmacion Destellos Correccion Permutaciones Proyeccion; do
+  for name in Resultados Confirmacion Destellos Correccion Permutaciones Proyeccion Resumen; do
     file=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')
     cmp "$out/$name.json" "datos/$file.json"
   done

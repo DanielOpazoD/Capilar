@@ -27,21 +27,27 @@ summary{cursor:pointer;font-weight:600}details{margin-top:12px}details p{margin:
 <main>
 <header><div class="mark"><i></i>Capilar <span class="eyebrow">Laboratorio 28</span></div><div class="eyebrow">Simulación · Sin validación clínica</div></header>
 <h1>¿Cuándo ayuda la luz de la falange?</h1>
-<p class="intro">El mismo pulpejo bajo distintas luces. Explora 180 escenas y 1.440 videos del ensayo final.</p>
+<p class="intro">Compara siete bancos simulados y reproduce las 180 escenas del ensayo final.</p>
 <section class="block"><div class="row"><h2>Rendimiento del conteo</h2>
-<nav aria-label="Señales analizadas"><button data-set="total">Todas</button><button data-set="withFlash">Con destello</button><button data-set="withoutFlash">Sin destello</button></nav></div>
+<select id="scope" aria-label="Grupo de videos"><option value="final">Ensayo final · 1.440 videos</option>
+<option value="pooled">Siete bancos · 9.516 videos</option><optgroup label="T90 simulado en los siete bancos">
+<option value="0–3">Menos de 3 segundos</option><option value="3–4">3 a menos de 4 segundos</option>
+<option value="4–5">4 a menos de 5 segundos</option><option value="5–6">5 a menos de 6 segundos</option>
+<option value="6+">6 segundos o más</option></optgroup></select>
+<nav id="sets" aria-label="Señales analizadas"><button data-set="total">Todas</button><button data-set="withFlash">Con destello</button><button data-set="withoutFlash">Sin destello</button></nav></div>
 <div class="scroll"><table><thead><tr><th>Lectura</th><th>Leídos</th><th>Error medio</th><th>Aciertos &lt; 0,50 s</th><th>Falsos positivos</th></tr></thead><tbody id="metrics"></tbody></table></div>
 <div id="effect"></div>
-<p class="hint">El error absoluto medio incluye solo lecturas emitidas. Los aciertos se comparan con todas las señales, incluidas las rechazadas. Los 360 controles carecen de relleno y siempre se muestran completos.</p>
+<p class="hint" id="denominator"></p>
+<p class="hint">El error absoluto medio incluye solo lecturas emitidas. Los aciertos se comparan con todas las señales, incluidas las rechazadas.</p>
 </section>
-<section class="block"><div class="row"><h2>Dos videos de una misma escena</h2><div class="tools"><button id="back" aria-label="Escena anterior">‹</button><select id="scene" aria-label="Escena"></select><button id="next" aria-label="Escena siguiente">›</button></div></div>
+<section class="block"><div class="row"><h2>Ensayo final · Dos videos de una escena</h2><div class="tools"><button id="back" aria-label="Escena anterior">‹</button><select id="scene" aria-label="Escena"></select><button id="next" aria-label="Escena siguiente">›</button></div></div>
 <p class="info" id="info"></p>
 <div class="compare">
 <article><select id="left" aria-label="Primera variante"></select><div class="unit"><video id="a" playsinline muted preload="auto"></video><div class="reading" id="aResult"></div></div></article>
 <article><select id="right" aria-label="Segunda variante"></select><div class="unit"><video id="b" playsinline muted preload="auto"></video><div class="reading" id="bResult"></div></div></article>
 </div>
 <div class="clock"><button id="play">Reproducir</button><button id="release">Ir a retirada</button><input aria-label="Posición en ambos videos" id="position" type="range" min="0" max="17" step=".005" value="0"><output id="elapsed"></output></div>
-<p id="protocol">La cifra grande corresponde a 28D. El reloj comienza con la retirada del operador. El T90 simulado marca el 90 % de recuperación. Los controles no tienen T90. Los tiempos del reproductor usan la retirada del simulador. El modelo la estima desde el video.</p>
+<p id="protocol">La cifra grande corresponde a 28D. A y B identifican dos momentos posibles del destello. La primera letra corresponde al pulpejo y la segunda a la falange. El reloj comienza con la retirada del operador. El T90 simulado marca el 90 % de recuperación. Los controles no tienen T90. Los tiempos del reproductor usan la retirada del simulador. El modelo la estima desde el video.</p>
 <details><summary>Cómo interpretar la comparación</summary>
 <p>El índice de coincidencia estima si los cambios de luz siguen el mismo ritmo en la falange y el pulpejo. El índice de destello estima si aparece un aumento breve del brillo. Ninguno mide la probabilidad de que el T90 sea correcto.</p>
 <p>27 es el lector de referencia. 28B pondera el lector del pulpejo y el asistido por la falange. 28C incorpora la coincidencia de los destellos. 28D también corrige los aumentos breves de brillo antes de contar. El filtro estricto retira lecturas de señal dudosa.</p>
@@ -56,14 +62,25 @@ const names={AA:'Destellos simultáneos · A y A',AB:'Destellos separados · A y
 const labels={combined:'27 · Referencia',context:'28B · Luz local',transient:'28C · Coincidencia',clean:'28D · Corrección por video',strictD:'28D · Filtro estricto'};
 const num=(x,n=2)=>x.toFixed(n).replace('.',','), time=x=>x==null?'Sin lectura':num(x)+' s', percent=x=>x==null?'—':num(x*100,0)+' %';
 function summary(key){
- const block=data.results[key],base=data.results.total.total;
+ const scope=$('scope').value, final=scope==='final',pooled=scope==='pooled';
+ const block=final?data.results[key]:data.summary,base=final?data.results.total.total:data.summary.total;
+ const source=final||pooled?block.total:data.summary.duration[scope];
+ $('sets').style.display=final?'flex':'none';
  document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===key)));
  $('metrics').innerHTML=Object.entries(labels).map(([name,label])=>{
- const v=block.total[name],f=base[name];
+ const v=source[name],f=base[name];
  return '<tr class="'+(name==='clean'?'now':'')+'"><td>'+label+'</td><td>'+v.read+' / '+v.n+' · '+percent(v.read/v.n)+'</td><td>'+num(v.mae,3)+' s</td><td>'+v.hits+' / '+v.n+' · '+percent(v.hits/v.n)+'</td><td>'+f.fp+' / '+f.controls+'</td></tr>'}).join('');
- const d=block.change.transient, [lo,hi]=d.maeCI;
- $('effect').textContent='Cambio del error con 28D frente a 28C de '+(d.delta>0?'+':'')+num(d.delta,3)+' s. Intervalo del 95 % por escena de '+num(lo,3)+' a '+num(hi,3)+' s.';
+ if(final||pooled){
+  const d=block.change[final?'transient':'combined'],[lo,hi]=d.maeCI;
+  $('effect').textContent='Cambio del error de 28D frente a '+(final?'28C':'27')+' de '+(d.delta>0?'+':'')+num(d.delta,3)+' s. Intervalo del 95 % por escena de '+num(lo,3)+' a '+num(hi,3)+' s.';
+ }else{
+  const delta=source.clean.hits-source.combined.hits;
+  $('effect').textContent='En este grupo, 28D obtuvo '+Math.abs(delta)+' aciertos '+(delta>=0?'más':'menos')+' que 27.';
+ }
+ $('denominator').textContent=final?'Se muestran los 360 controles completos del ensayo final.':'Comparación retrospectiva. Los falsos positivos se calculan sobre los 2.868 controles de los siete bancos. Los controles no tienen T90.';
 }
+$('scope').value='final';
+$('scope').onchange=()=>summary('total');
 function bar(label,x,css=''){return '<div class="row">'+label+'<strong>'+percent(x)+'</strong></div><div class="track '+css+'"><b style="width:'+100*(x||0)+'%"></b></div>'}
 function render(s,v){
  const err=v.clean==null?null:Math.abs(v.clean-s.t90),bad=v.clean!=null&&(v.control||err>=.5);

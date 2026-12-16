@@ -5,7 +5,7 @@ const html = fs.readFileSync(process.argv[2], 'utf8')
 const raw = html.split('id="dataset">')[1].split('</script>')[0]
 const elements = {}
 function el(id) {
-  if (!elements[id]) elements[id] = {id, value: '', currentTime: 0, paused: true,
+  if (!elements[id]) elements[id] = {id, style: {}, value: '', currentTime: 0, paused: true,
     pause() { this.paused=true }, async play(){ this.paused=false }, setAttribute(k,v){ this[k]=v }}
   return elements[id]
 }
@@ -51,5 +51,15 @@ for(const el of document.querySelectorAll('[data-set]')){
   assert.ok($('metrics').innerHTML.includes(' / '+data.results[el.dataset.set].total.clean.n+' ·'))
   assert.equal(el['aria-pressed'],'true')
 }
+for(const k of ['pooled','0–3','3–4','4–5','5–6','6+']){
+  $('scope').value=k
+  $('scope').onchange()
+  const v=k==='pooled'?data.summary.total.clean:data.summary.duration[k].clean
+  assert.ok($('metrics').innerHTML.includes(v.hits+' / '+v.n))
+  assert.equal($('sets').style.display,'none')
+}
+$('scope').value='final'
+$('scope').onchange()
+assert.equal($('sets').style.display,'flex')
 `,env)
 console.log('Visor de 1.440 clips verificado, incluidos navegación, reloj, avisos y filtros.')
