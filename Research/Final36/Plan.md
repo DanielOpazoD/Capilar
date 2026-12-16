@@ -10,3 +10,9 @@ Se mantiene T90 sobre el pulpejo desde el primer movimiento de retirada. El tiem
 ## Comprobaciones adicionales antes de puntuar el examen
 
 Gemini Neon señaló que una referencia basada en el final puede hacer que el tiempo estimado siga a la duración del video. Comprobar también T90 +2, +4,5, +5 y +10 s en las mismas manos de examen. Registrar la mediana de la variación absoluta entre +3 y +10 s y de la pendiente por mano cuando se emiten ambas cifras. Objetivos de hasta 0,25 s y 0,05 s/s. Comprobar también que tipos diferentes de relleno nunca visto hasta su fin no se declaren terminados. Generar 64 familias desde 880001, con un relleno muy lento de T90 entre 12 y 18 s y una rampa que todavía no se estabiliza, cortados a los 5, 8 y 10 s. El ensayo adicional no interviene en la elección del modelo.
+
+## Elección antes del examen
+
+Los tres relojes de prefijo y los dos causales usan exclusivamente formación previa. Se eligió la media de ambas estimaciones y un límite de dispersión de 0,60 con las primeras 64 manos de desarrollo. Se registra el resultado que habría sin límite de dispersión para cuantificar lo que se sacrifica. De las últimas 32 manos de desarrollo, 19 aportan al menos una cifra pos-T99 para calibrar los intervalos con el peor error relativo por mano. El resultado de calibración incluyó un final anticipado en el corte T90 −0,5 s. Se mantiene el criterio principal sin reajustarlo con esas manos.
+
+Antes de la prueba se fija además una variante conservadora. Exigir que ambas ramas consideren más probable haber llegado al 99 % que seguir en recuperación y que todo el intervalo de incertidumbre quepa en la parte observada. Mostrar por separado el efecto de estos requisitos sobre las lecturas y salidas prematuras. Las métricas de las dos variantes se mantendrán separadas.
