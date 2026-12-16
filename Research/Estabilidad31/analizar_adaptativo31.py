@@ -2,8 +2,7 @@
 import argparse
 from pathlib import Path
 import json
-import torch
-from analizar31 import ROOT
+from analizar31 import ROOT,torch
 from observar30 import pose
 from ventana31 import observe_windows
 from adaptar31 import predict

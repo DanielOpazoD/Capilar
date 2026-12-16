@@ -74,5 +74,53 @@ class Tests(unittest.TestCase):
         self.assertEqual(sum(map(total,NAMES)),6116)
 
 
+    def test_end_cannot_change_early_samples(self):
+        from ventana31 import read_short
+        t=np.arange(540)/20.
+        x=np.zeros((len(t),16,9,3),dtype='uint8')
+        x[50:56]=255
+        x[57:]=65
+        y=x.copy()
+        y[380:]=210
+        a,sa=read_short(t,x)
+        c,sc=read_short(t,y)
+        self.assertEqual(sa,sc)
+        for l,r in zip(a,c,strict=True):
+            np.testing.assert_array_equal(l,r)
+
+    def test_unchanged_rest(self):
+        from senal30 import features
+        t=np.arange(3,241)/16.
+        n=len(t)
+        rng=np.random.default_rng(31205)
+        raw=rng.uniform(65.,213.,(n,87,3))
+        o=dict(t=t,aligned=raw[:,:25],central=raw[:,25:50],shaft=raw[:,50:86],
+               background=raw[:,86],tip=np.array([43.,70.,12.]),
+               xy=np.ones((n,2)),quality=np.ones(n))
+        ref=np.median(np.log(raw[t>=t[-1]-1.4]/255.),axis=0)
+        x=features(o)
+        np.testing.assert_array_equal(x,features(o,reference=ref))
+        z=features(o,reference=ref+.01)
+        self.assertFalse(np.array_equal(x,z))
+        np.testing.assert_array_equal(x[:,107:114],z[:,107:114])
+        with self.assertRaises(ValueError):
+            features(o,reference=np.zeros((86,3)))
+
+    def test_two_windows(self):
+        from adaptar31 import blend
+        x=np.array([[2.,4.],[5.,1.],[8.,9.]])
+        p=dict(x=x,short=x[:,0],long=x[:,1],sa=np.ones(3),sb=np.ones(3),ok=np.array([1,1,0],bool))
+        model=('fijo',(np.zeros(0),np.ones(0),np.array([0.])))
+        pred,_,w=blend(model,p)
+        np.testing.assert_array_equal(w,[.5,.5,0.])
+        np.testing.assert_array_equal(pred,[3.,3.,8.])
+
+    def test_absent_recovery(self):
+        from adaptar31 import predict
+        with patch('adaptar31.observe',return_value=None):
+            out=predict(None,None,(np.zeros(1),np.zeros(1),True,14.,1.,24.))
+        self.assertIsNone(out['t90_s'])
+
+
 if __name__=='__main__':
     unittest.main()
