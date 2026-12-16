@@ -86,6 +86,7 @@ struct PulpTrace {
 struct Measurement {
   // Comparación voluntaria. No altera el cruce, el intervalo ni el CSV.
   var halfSecondCandidate: Bool? = nil
+  var crossingEvidence: CrossingEvidence? = nil
   var pointSupport: PointSupport.Result? = nil
   var colorEstimate: ColorEnvelope.Output? = nil
   var motorReview: MotorReview? = nil

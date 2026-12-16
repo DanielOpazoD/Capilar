@@ -178,3 +178,55 @@ enum GlareReview {
     return votes
   }
 }
+
+struct CrossingEvidence {
+  // El reloj puede seguir avanzando aunque el color permanezca congelado.
+  // Exigir soporte temporal alrededor del cruce y concordancia local en 3/4 zonas.
+  let zones: Int
+  let changesOnBothSides: Bool
+  var supported: Bool { changesOnBothSides && zones >= 3 }
+
+  var explanation: String {
+    if !changesOnBothSides {
+      return "Faltan cambios de color en los 0,10 s anteriores o posteriores al cruce. Puede haber cuadros repetidos."
+    }
+    if zones < 3 {
+      return "Solo "+String(zones)+" de 4 zonas respaldan el cruce. La recuperación no coincide en suficiente superficie."
+    }
+    return String(zones)+" de 4 zonas muestran cambios y cruzan el 90 % a 0,15 s o menos del cruce conjunto."
+  }
+
+  static func evaluate(_ time:[Double], _ zones:[[Double]], _ rgb:[[RGB]], at c:Double) -> Self? {
+    guard c.isFinite, time.count >= 3, zones.count == 4, rgb.count == 4,
+          zones.allSatisfy({ $0.count == time.count }),
+          rgb.allSatisfy({ $0.count == time.count }) else { return nil }
+    let window = time.indices.dropFirst().filter { abs(time[$0]-c) <= 0.35 }
+    guard !window.isEmpty else { return nil }
+    var before = false, after = false, votes = 0
+    for (z,colors) in zip(zones,rgb) {
+      var changes = 0
+      for i in window {
+        let a = colors[i-1], b = colors[i]
+        if max(abs(a.r-b.r),abs(a.g-b.g),abs(a.b-b.b)) > 1e-5 {
+          changes += 1
+          if time[i] <= c && time[i] >= c-0.10 { before = true }
+          if time[i] > c && time[i] <= c+0.10 { after = true }
+        }
+      }
+      guard changes*5 >= window.count,
+            let j = z.firstIndex(where: { $0 <= 0.10 }), j > 0 else { continue }
+      let tc = time[j-1] + (time[j]-time[j-1])*(z[j-1]-0.10)/(z[j-1]-z[j])
+      if abs(tc-c) <= 0.15 { votes += 1 }
+    }
+    return Self(zones:votes, changesOnBothSides:before && after)
+  }
+
+  static func evaluate(_ m:Measurement) -> Self? {
+    guard let q=m.quality, let trace=m.pulp, let span=m.shot,
+          span.contains(m.c.start), m.t.indices.contains(m.c.start) else { return nil }
+    let start = m.c.start - span.lowerBound
+    return evaluate(m.t[m.c.start...].map { $0-m.clockStart },
+                    trace.quadrants.map { Array($0.dropFirst(start)) },
+                    trace.sectorRGB.map { Array($0.dropFirst(start)) }, at:q.crossing.value)
+  }
+}

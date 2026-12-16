@@ -98,6 +98,7 @@ enum Decision {
       // Las fuentes fuera de la cadencia estudiada conservan la pantalla anterior.
       if let q = result.quality, (1.0/37...1.0/19).contains(q.frame),
          let model = SourceRisk.bundled {
+        result.crossingEvidence = CrossingEvidence.evaluate(result)
         result.halfSecondCandidate = model.review(result)?.accepted ?? false
       }
       return result

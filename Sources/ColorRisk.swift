@@ -161,12 +161,18 @@ struct SourceRisk: Decodable {
           (0...0.25).contains(x[0]) else { return nil }
     let c = q.crossing.value
     guard (0.5...10).contains(c) else { return nil }
+    guard let value = score(x,at:c) else { return nil }
+    return Review(score:value, threshold:x[18] >= 0.30 ? 0.90 : 0.80)
+  }
+
+  func score(_ x:[Double], at c:Double) -> Double? {
+    guard schema == 1, count == 57, x.count == 43 else { return nil }
     let extra = [c,abs(x[7])*c,abs(x[12]),x[19]*c,x[14]*c,x[13]*c,
                  x[0]*c,abs(x[10]),abs(x[11]),abs(x[24])*c,abs(x[25])*c,
                  abs(x[17]),x[9]*c,x[42]*x[31]]
     let v = (x+extra).map { Double(Float($0)) }
     guard v.count == count, v.allSatisfy(\.isFinite),
           let margin = model.score(v), margin.isFinite else { return nil }
-    return Review(score:1/(1+exp(-margin)), threshold:x[18] >= 0.30 ? 0.90 : 0.80)
+    return 1/(1+exp(-margin))
   }
 }

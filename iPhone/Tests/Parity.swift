@@ -155,6 +155,30 @@ enum Parity {
     return differences
   }
 
+  static func localSupport() throws {
+    let t = (0...40).map { Double($0)/20 }
+    let good = t.map { 0.10 + (1-$0)*0.1 }
+    let late = t.map { 0.10 + (1.3-$0)*0.1 }
+    let mixed = [good,good,good,late]
+    func evaluate(_ z:[[Double]], frozen: ClosedRange<Double>? = nil) -> CrossingEvidence? {
+      let pixels = t.map { x in
+        let value = frozen.map { $0.contains(x) ? $0.lowerBound : x } ?? x
+        return RGB(r:100 + value,g:80,b:70)
+      }
+      return CrossingEvidence.evaluate(t,z,Array(repeating:pixels,count:4),at:1)
+    }
+    let three = evaluate(mixed)
+    try check(three?.zones == 3 && three?.supported == true,"Tres zonas coinciden")
+    let two = evaluate([good,good,late,late])
+    try check(two?.zones == 2 && two?.supported == false,"Dos zonas tardías")
+    for pause in [0.8...1.0,1.0...1.15] {
+      let result = evaluate(mixed,frozen:pause)
+      try check(result?.zones == 3 && result?.changesOnBothSides == false,"Pausa junto al cruce")
+    }
+    try check(evaluate(mixed,frozen:0.05...0.40)?.supported == true,"Pausa distante")
+    try check(evaluate([good,good,good,[]]) == nil,"Faltan muestras de una zona")
+  }
+
   static func pixelMapping() throws {
     let size = CGSize(width: 18, height: 6)
     var plain = FrameMapper(sz: size, orient: .identity, w: 18, h: 6)
@@ -194,6 +218,7 @@ enum Parity {
 
 #if os(iOS)
 final class PhoneParityTests: XCTestCase {
+  func testCrossingSupport() throws { try Parity.localSupport() }
   func testPixelMapping() throws { try Parity.pixelMapping() }
   func testRGB() throws { XCTAssertEqual(try Parity.run(Bundle(for:Self.self),fixed:true),0) }
   func testVideoDecisions() throws {
@@ -213,6 +238,7 @@ final class PhoneParityTests: XCTestCase {
 #else
 @main enum Reference {
   static func main() throws {
+    try Parity.localSupport()
     try Parity.pixelMapping()
     try Parity.temporaryFiles()
     _ = try Parity.run(Bundle.main,fixed:true)

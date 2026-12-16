@@ -110,6 +110,9 @@ struct RecoveryPlot: View {
             Text(accepted ? "T90 observado de " + PhoneReading.format(reading.quality.crossing.value) + " s"
                           : "Esta revisión solo admite el intervalo de " + reading.interval)
               .font(.headline.monospacedDigit())
+            if let evidence = reading.measurement.crossingEvidence {
+              Text(evidence.explanation).font(.footnote).fixedSize(horizontal:false,vertical:true)
+            }
             Text("El objetivo es un error inferior a 0,50 s. Solo se ha evaluado en simulaciones. Se desconoce el error de esta toma y se conserva el resultado principal.")
           }.font(.footnote).frame(maxWidth: .infinity, alignment: .leading).padding(.vertical,6)
         }.font(.subheadline.bold())
