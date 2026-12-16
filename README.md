@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 30](Research/Ritmo30/README.md) estudia la recuperación tardía, la repetibilidad y el costo de cálculo. En dos exámenes simulados con 5.400 recuperaciones, los aciertos con error inferior a 0,50 s aumentaron de 1.479 a 1.593. En 3.264 controles, los falsos positivos bajaron de 291 a 62. La cobertura pasó del 63,1 % al 62,4 %. La ventaja en las recuperaciones lentas no se reprodujo de manera consistente. El lector permanece fuera de las aplicaciones de macOS y iPhone.
+
 La [ronda 29](Research/Temporal29/README.md) estudia por qué se adelantaba la medición de rellenos lentos. En cuatro exámenes simulados, entre 2.181 señales de 6 s o más se leyeron las mismas 1.486. Los aciertos con error inferior a 0,50 s aumentaron de 391 a 543 y el error absoluto medio bajó de 1,288 a 1,113 s. Se conservaron los 95 falsos positivos en 1.548 controles. Por debajo de 6 s hubo 13 aciertos menos. El nuevo estimador sigue dependiendo del inicio de la recuperación y permanece en el laboratorio.
 
 La [ronda 28](Research/Adaptacion28/README.md) adapta el uso de la luz de la falange a cada video. En el ensayo final de 1.440 simulaciones, 28D obtuvo 272 aciertos con error inferior a 0,50 s frente a 256 de 27, con las mismas 663 lecturas de 1.080 señales y 42 falsos positivos en 360 controles. La relectura de siete bancos detectó un retroceso en los tiempos de 6 s o más. El modelo sigue en investigación.
