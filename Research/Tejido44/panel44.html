@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 44 · T90 del pulpejo</title>
+<style>
+:root{color-scheme:light;--t:#00685e;--ink:#142f42;--weak:#496071;--amber:#984810;--line:#d5e1df;--paper:#f2f6f4}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1110px,94%);margin:34px auto 70px}h1,h2,p{margin:0}h1{font-size:clamp(31px,5vw,52px);line-height:1.12;letter-spacing:-.048em;margin:.32em 0}h2{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}p{max-width:79ch}header{border-top:4px solid var(--t);padding:18px 0 22px}.tag,label{font-weight:650;font-size:13px;letter-spacing:.015em}.tag{color:var(--t);text-transform:uppercase;letter-spacing:.1em}small,.detail,.fine{color:var(--weak)}small,.fine{font-size:13px}.detail{font-size:15px}a{color:var(--t);text-underline-offset:3px}
+.controls,.cards,.bodygrid{display:grid;gap:13px}.controls{grid-template-columns:1.3fr 1.2fr 1fr;margin-bottom:16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}label{display:grid;gap:6px;min-width:0}select{font:inherit;font-size:15px;color:var(--ink);border:1px solid #afc4bf;background:white;padding:11px;border-radius:8px;width:100%;min-width:0}select:focus-visible,a:focus-visible{outline:3px solid #c49141}section,.card{border-radius:14px;border:1px solid var(--line);background:white;padding:20px;min-width:0}.card{padding:16px 20px}.card b{display:block;font-size:clamp(25px,3vw,33px);letter-spacing:-.04em;color:var(--t);padding:3px 0}.card:last-child b{color:var(--amber)}.card span{font-weight:600;font-size:14px}.card small{display:block}
+.scroll{overflow:auto;margin:10px 0 15px}table{border-collapse:collapse;width:100%;min-width:735px;font-size:14px}td,th{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--weak);font-weight:600}tr.focus{background:#e2f4ef;color:#025952;font-weight:700}.bodygrid{grid-template-columns:1.2fr 1fr;margin:14px 0}#graph{display:block;width:100%;height:auto}#numbers{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}#n{color:var(--t);font-weight:600}.key{display:flex;gap:18px;flex-wrap:wrap}.key i{background:var(--t);display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.key span+span i{background:#cb7020}
+#times{margin:18px 0}.bar{height:10px;border-radius:3px;background:#e7eeec;margin:6px 0 13px;overflow:hidden}.bar div{height:100%;background:var(--t)}.row{display:flex;justify-content:space-between;font-size:14px}.guide{display:grid;grid-template-columns:1fr 1fr;gap:16px 34px}footer{margin:16px 0}footer p{margin:10px 0}.note{padding:14px;background:#fcf3e5;border-left:3px solid #c27226;color:#6a3e1c;margin-top:15px;font-size:14px}
+@media(max-width:730px){main{margin:12px auto 38px;width:94%}.controls,.bodygrid,.guide{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr;gap:8px}.card,section{padding:13px}.card span{font-size:13px}.card small{font-size:12px}table{font-size:13px}td,th{padding:10px 8px}td:first-child,th:first-child{position:sticky;left:0;background:#fff}tr.focus td:first-child{background:#e2f4ef}h2{font-size:18px}.tag{font-size:11px}}
+@media print{body{background:white}section{break-inside:avoid}.scroll{overflow:visible}table{min-width:0}td,th{font-size:10px;padding:6px}}
+</style>
+<main>
+<header><div class="tag">Capilar 44 · Laboratorio de video</div>
+<h1>¿Cuándo se recuperó el color?</h1>
+<p class="detail">El T90 empieza cuando se retira el dedo que comprime y termina al recuperar el 90 % del color del mismo pulpejo. El simulador conoce ese instante. El lector solo ve el video.</p>
+<div class="note">Resultados de investigación en videos sintéticos. Sin validación clínica. Una medición confirmada puede tener un error grande.</div></header>
+<div class="controls">
+<label>Serie de prueba<select id="trial"><option value="main">Examen y réplica</option><option value="first">Primer examen</option><option value="second">Réplica independiente</option><option value="third">Tercera serie · Referencia fija</option><option value="fourth">Cuarta serie · Seguridad</option><option value="brief">Tres primeras series rápidas</option><option value="rapid">Cuatro series rápidas</option><option value="all">Total descriptivo · 3.180 videos</option></select></label>
+<label>Grupo<select id="group"></select></label>
+<label>Plazo tras el T90 real<select id="time"><option value="100">Video completo</option><option value="1">Hasta 1 s</option><option value="3">Hasta 3 s</option><option value="4.5">Hasta 4,5 s</option><option value="10">Hasta 10 s</option></select></label>
+</div>
+<div class="cards" id="cards"></div>
+<section>
+<div id="numbers"><h2>Comparación en las mismas tomas</h2><div class="fine" id="n"></div></div>
+<div class="scroll"><table><thead><tr><th>Motor</th><th>Válidas</th><th>Cobertura</th><th>Error medio</th><th>Aciertos<br>&lt; 0,5 s</th><th>Error<br>≥ 1 s</th><th>Falsos sin<br>cruce</th><th>Prematuras</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="fine">La cobertura divide las cifras válidas por los videos con T90 real. El error medio absoluto usa solo esas cifras. El plazo limita los aciertos y las cifras válidas. Las dos columnas de seguridad cuentan todos los errores de cierre del grupo, incluso con el video completo.</p>
+</section>
+<div class="bodygrid">
+<section><h2>T90 estimado y real · <span id="focus">44</span></h2><p class="fine">Cada punto corresponde a una cifra válida. La diagonal representa una medición exacta.</p>
+<svg id="graph" role="img" aria-label="Tiempo estimado en relación con el tiempo real" viewBox="0 0 460 310"></svg>
+<div class="key fine"><span><i></i>Error &lt; 0,5 s</span><span><i></i>Error ≥ 0,5 s</span></div></section>
+<section><h2>Tiempo adicional necesario</h2><p class="fine">Aciertos acumulados del motor destacado entre todos los videos con cruce real. La escala representa el 100 % de esos videos.</p><div id="times"></div><p id="branch" class="detail"></p><p id="placebo" class="fine" style="margin-top:10px"></p></section>
+</div>
+<section><h2>Cómo interpretar la prueba</h2>
+<div class="guide detail">
+<p><strong>La referencia espacial.</strong> Se conserva la zona localizada al principio. Otra lectura comprueba la identidad. Una posición estable aún puede tener el color equivocado.</p>
+<p><strong>El motor rápido.</strong> Busca recuperaciones breves y exige acuerdo con otros relojes. Cuando está disponible, la fila «44 sin rápido» muestra qué habría ocurrido al desactivar esa vía.</p>
+<p><strong>Dos errores distintos.</strong> Hay un falso positivo si se informa un tiempo sin cruce real o si se confirma antes de alcanzarlo. Un error de un segundo después del cruce se registra aparte.</p>
+<p><strong>Las muestras.</strong> Las copias de una mano comparten luz y movimiento. La tercera serie compara además 44C, que fija el color de la falange. La cuarta prueba el motor fijo junto con 43 y destaca 44S. Los totales descriptivos se superponen con las pruebas individuales y dan mayor peso a los rellenos rápidos.</p>
+</div></section>
+<footer class="fine"><p>Los plazos se calculan desde el cruce real simulado hasta la primera confirmación. Se desconoce ese cruce durante el análisis. No son instrucciones para interrumpir una grabación.</p>
+<a href="Mediciones44.csv" download>Descargar resultados por video</a> · <a href="Informe44.md">Informe técnico</a> · <a href="Fable-44.md">Revisión de Fable</a> · <a href="Neon-44.md">Revisión de Neon</a></footer>
+</main>
+<script>
+const data=__CAPILAR__,get=id=>document.getElementById(id)
+const fmt=(v,n=1)=>v==null?'—':v.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n}),pct=(v,t)=>t?fmt(100*v/t)+' %':'—',sec=v=>v==null?'—':fmt(v,3)+' s'
+const names={total:'Todos',breves:'Serie rápida · 1 a 4 s',mixto:'Serie mixta',normal:'Recuperación continua',parcial:'Meseta antes del 90 %',control:'Sin blanqueamiento',retoma:'Pausa y reanudación',supera:'Pausa tras el cruce',guante:'Operador con guante',piel:'Operador sin guante',dos:'Dos dedos',tres:'Tres dedos',uno:'T90 de 1 a < 2 s',dos_s:'T90 de 2 a < 3 s',tres_s:'T90 de 3 a 4 s',rapidos:'T90 de 1 a 4 s',medio:'T90 de > 4 a 10 s',lentos:'T90 mayor de 10 s',larga:'T90 mayor de 18 s'}
+function select(){
+ const d=data[get('trial').value],old=get('group').value
+ get('group').replaceChildren(...Object.keys(d.metrics).map(k=>new Option(names[k],k)))
+ if(d.metrics[old])get('group').value=old
+ refresh()
+}
+function refresh(){
+ const d=data[get('trial').value],g=get('group').value,s=d.metrics[g],t=+get('time').value
+ const mode=s['44S']?'44S':'44'
+ get('focus').textContent=mode
+ const points=d.values.filter(q=>q[0].includes(g)&&q[4]<=t+1.e-7)
+ const p=s[mode],a=points.filter(q=>q[1]===mode),good=a.filter(q=>Math.abs(q[2]-q[3])<.5).length
+ get('cards').innerHTML=[['Cobertura de '+mode,pct(a.length,p.positive),a.length+' de '+p.positive+' cruces'],['Aciertos de '+mode,good,pct(good,a.length)+' de las cifras válidas'],['Error medio de '+mode,sec(a.length?a.reduce((x,q)=>x+Math.abs(q[2]-q[3]),0)/a.length:null),'Entre cifras válidas'],['Falsos positivos',p.fp,p.negative_fp+' sin cruce · '+p.early+' antes de tiempo']].map(q=>'<div class="card"><span>'+q[0]+'</span><b>'+q[1]+'</b><small>'+q[2]+'</small></div>').join('')
+ get('n').textContent=fmt(p.n,0)+' videos · '+fmt(p.positive,0)+' con cruce y '+fmt(p.negative,0)+' sin cruce'
+ get('rows').innerHTML=['41C','43','sin_rapido','44','44C','44S'].filter(m=>s[m]).map(m=>{
+ const z=s[m],r=points.filter(q=>q[1]===m),v=r.map(q=>Math.abs(q[3]-q[2]))
+ const cells=[m==='sin_rapido'?'44 sin rápido':m,r.length,pct(r.length,z.positive),sec(v.length?v.reduce((x,y)=>x+y,0)/v.length:null),v.filter(x=>x<.5).length,v.filter(x=>x>=1).length,z.negative?z.negative_fp:'—',z.positive?z.early:'—']
+ return '<tr class="'+(m===mode?'focus':'')+'">'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>'}).join('')
+ get('times').innerHTML=[1,3,4.5,10,100].map(l=>{const n=l===100?p.hits:p.limits[l.toFixed(1)][1]
+ return '<div class="row"><span>'+(l===100?'Todo el video':fmt(l)+' s')+'</span><strong>'+n+' / '+p.positive+'</strong></div><div class="bar"><div style="width:'+(100*n/(p.positive||1))+'%"></div></div>'}).join('')
+ const q=a.filter(x=>x[5])
+ get('branch').textContent='El motor rápido aportó '+q.length+' cifras válidas dentro del plazo. En '+q.filter(x=>Math.abs(x[2]-x[3])<.5).length+' el error fue menor de medio segundo.'
+ get('placebo').textContent=a.length?'En las mismas '+a.length+' tomas aceptadas, responder siempre 2,5 s habría acertado '+a.filter(x=>Math.abs(x[2]-2.5)<.5).length+' veces.':'No hay cifras válidas para comparar en esta selección.'
+ draw(a)
+}
+function draw(a){
+ const ceiling=Math.max(5,Math.ceil(Math.max(0,...a.flatMap(q=>[q[2],q[3]]))/5)*5)
+ const x=v=>50+385*v/ceiling,y=v=>262-230*v/ceiling
+ let s='<g fill="#496071" font-size="13" font-family="system-ui"><text x="47" y="18">Estimado (s)</text><text x="434" y="302" text-anchor="end">Real (s)</text>'
+ for(let i=0;i<=5;i++){const v=ceiling*i/5;s+='<path stroke="#dae4e4" d="M'+x(v)+' 32V262 M50 '+y(v)+'H435"/><text x="38" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text><text x="'+x(v)+'" y="281" text-anchor="middle">'+v+'</text>'}
+ s+='<path d="M50 262L435 32" stroke="#586e7d" stroke-dasharray="4 4" stroke-width="1.5"/>'
+ for(const r of a)s+='<circle r="4.2" fill="'+(Math.abs(r[2]-r[3])<.5?'#00786a':'#cb7020')+'" opacity=".76" cx="'+x(r[2])+'" cy="'+y(r[3])+'"><title>Real '+fmt(r[2],2)+' s · estimado '+fmt(r[3],2)+' s · mano '+r[6]+'</title></circle>'
+ if(!a.length)s+='<text x="243" y="150" text-anchor="middle">Sin mediciones válidas</text>'
+ get('graph').innerHTML=s+'</g>'
+}
+get('trial').onchange=select
+get('group').onchange=get('time').onchange=refresh
+select()
+</script></html>
