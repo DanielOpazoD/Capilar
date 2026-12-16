@@ -4,6 +4,8 @@ from copy import deepcopy
 import numpy as np
 from sklearn.metrics import roc_auc_score
 from laboratorio27 import sample
+from limpiar28 import excess,adjust as clean
+from recuperacion28 import design as final_design,envelope as last_envelope
 from iluminacion28 import pair
 from transferir28 import features
 from selector28 import bounds
@@ -132,6 +134,37 @@ class Tests(unittest.TestCase):
         vals.extend([dict(control=False,p={},cfg=dict(t90=3.)),dict(control=True,p=dict(value=4.))])
         r=performance(vals,'value')
         self.assertEqual([r[k] for k in ['n','read','hits','fp']],[4,3,1,1])
+
+    def test_opening(self):
+        t=np.arange(.20,12.2,.04)
+        for v in [np.ones_like(t),np.exp(-.50*t),-np.exp(-.50*t)]:
+            self.assertLess(np.max(excess(t,v[:,None,None])),1.e-6)
+        v=np.exp(-.5*((t-4.)/.20)**2)
+        self.assertGreater(np.max(excess(t,v[:,None,None])),.80)
+
+    def test_blend(self):
+        p=estimate()
+        apply(p,.6,np.ones(594))
+        adjust(p,[1.,0.,0.])
+        clean(p,9.,10.)
+        self.assertEqual(p['clean'],p['transient'])
+        adjust(p,[0.,1.,0.])
+        clean(p,2.,7.)
+        self.assertAlmostEqual(p['clean'],.4*4.+.6*2.)
+        self.assertNotIn('guardD',p)
+
+    def test_quiet(self):
+        it=final_design()
+        g={r['variant']:r for r in (next(it) for _ in range(8))}
+        r=g['AA']
+        t=r['bumpA']
+        a=last_envelope(t,r)
+        b=last_envelope(t,g['continuo'])
+        c=last_envelope(t,g['limpio'])
+        self.assertEqual(a[0],b[0])
+        self.assertEqual(a[0],c[0])
+        self.assertGreater(a[1],b[1])
+        self.assertEqual(c[1:],(0.,0.))
 
     def test_bootstrap(self):
         rng=np.random.default_rng(281)

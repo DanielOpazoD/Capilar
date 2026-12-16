@@ -18,8 +18,11 @@ def excess(t,field):
     grid=np.arange(t[0],t[-1]+.02,.04)
     signal=interp1d(t,field,axis=0,bounds_error=False,fill_value=(field[0],field[-1]))(grid)
     smooth=gaussian_filter1d(signal.astype(float),2.5,axis=0,mode='nearest')
-    low=minimum_filter1d(smooth,61,axis=0,mode='nearest')
-    baseline=maximum_filter1d(low,61,axis=0,mode='nearest')
+    # Extender ANTES de erosionar. Replicar luego el primer mínimo borraría
+    # la parte inicial de una recuperación perfectamente monótona.
+    pad=[(60,60)]+[(0,0)]*(smooth.ndim-1)
+    low=minimum_filter1d(np.pad(smooth,pad,mode='edge'),61,axis=0,mode='nearest')
+    baseline=maximum_filter1d(low,61,axis=0,mode='nearest')[60:-60]
     diff=np.maximum(0.,smooth-baseline)
     return interp1d(grid,diff,axis=0,bounds_error=False,fill_value=(diff[0],diff[-1]))(t)
 

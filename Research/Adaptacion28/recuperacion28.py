@@ -30,7 +30,7 @@ def design():
         r=dict(r,echo=echo,skew=skew,width=width,peak=peak)
         yield r
         if r['variant']=='AB_n':
-            for j,tag in enumerate(['continuo','limpio'],6):
+            for j,tag in enumerate(['continuo','limpio'],4):
                 key=sha256(f'calma/{seed}/{r["group"]}/{tag}'.encode()).hexdigest()[:20]
                 yield dict(r,key=key,variant=tag,control=False,noiseSeed=seed*100000+r['group']*10+j,
                            gloss=None if tag=='limpio' else r['gloss'])
