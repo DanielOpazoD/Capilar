@@ -9,9 +9,9 @@ from torch.nn import functional as F
 from red26 import Crossing,TIMES,sample,integrate
 
 
-def examples(root):
+def examples(root,features=None):
     labels = {r['key']:r for r in map(json.loads,(root/'aprender/truth.jsonl').read_text().splitlines())}
-    with np.load(root/'aprender.npz') as data:
+    with np.load((features or root)/'aprender.npz') as data:
         x = data['x']
         rows = [labels[k] for k in data['keys']]
         if len(labels)!=1440 or any(r['hash']!=h for r,h in zip(rows,data['hashes'])):
@@ -36,10 +36,10 @@ def targets(t,duration,shape):
     return torch.stack([progress*mask,b*mask],dim=-1)
 
 
-def train(root,seed,epochs=58,paired=True,device='cpu'):
+def train(root,seed,epochs=58,paired=True,device='cpu',features=None):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
-    x,y,shape,members = examples(root)
+    x,y,shape,members = examples(root,features)
     print('Observaciones, grupos y nulos',x.shape,len(members),sum(y==0),flush=True)
     x,y,shape = [torch.as_tensor(a,device=device) for a in (x,y,shape)]
     rms = torch.sqrt(x.square().mean(dim=(0,1))+.000025)
@@ -80,9 +80,11 @@ def train(root,seed,epochs=58,paired=True,device='cpu'):
         if epoch in (0,4,14,29,epochs-1):
             print(epoch+1,round(float(torch.stack(logs).mean()),4),round(time.monotonic()-begin,1),flush=True)
     torch.save(dict(net=model.cpu().state_dict(),rms=rms.cpu(),seed=seed,paired=paired),
-               root/f'red-{seed}{"-libre" if not paired else ""}.pt')
+               (features or root)/f'red-{seed}{"-libre" if not paired else ""}.pt')
 
 
 if __name__=='__main__':
     torch.set_num_threads(4)
-    train(Path(sys.argv[1]),int(sys.argv[2]),paired='--libre' not in sys.argv)
+    root = Path(sys.argv[1])
+    train(root,int(sys.argv[2]),paired='--libre' not in sys.argv,
+          features=root/'espectral' if '--espectral' in sys.argv else None)
