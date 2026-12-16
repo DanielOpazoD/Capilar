@@ -21,7 +21,7 @@ def owner(xy,scene):
     return scene.owner[p[...,1].clip(0,h-1),p[...,0].clip(0,w-1)]
 
 
-def check(r,s,bank):
+def check(r,s,bank,spatial=False):
     path=ROOT/'trazas'/bank/(r['key']+'.npz')
     with np.load(path) as old:
         if str(old['reason']):
@@ -37,6 +37,7 @@ def check(r,s,bank):
             raise ValueError('No hay cuadros expuestos')
         offset=motion(t[mask],r)*[1.,r['width']*160/(90*s.owner.shape[0])]
         xy=f['xy'][mask]-offset
+        relative=f['t'][mask]
         rad=f['tip'][2]
         _,_,angle,dx,dy=f['pose']
     center=xy+[dx*rad,dy*rad]
@@ -52,9 +53,18 @@ def check(r,s,bank):
     p=np.column_stack([gx,gy])
     m=np.array([[np.cos(th),np.sin(th)],[-np.sin(th),np.cos(th)]])
     support=[]
+    cells=[]
     for origin,delta in [(center,p@m),(xy+[0.,.13*rad],p)]:
         patch=owner(origin[:,None,:]+rad*delta,s)
         support.append((patch==s.target).mean(1))
+        if spatial:
+            uv=(origin[:,None,:]+rad*delta+.5)*[w/90,h/160]-.5
+            ux,vy=np.moveaxis(np.rint(uv).astype('i'),-1,0)
+            field=s.footprint[vy.clip(0,h-1),ux.clip(0,w-1)]
+            cells.append(np.stack([patch==s.target,field>=.50,(patch>=0)&(patch!=s.target)],-1)
+                         .reshape(len(q),25,16,3).mean(2))
+    if spatial:
+        return relative,np.stack(cells,1)
     return dict(center=bool(np.all(q==s.target)),neighbor=bool(np.any((q>=0)&(q!=s.target))),
                 support=float(np.min(support)),frames=len(q),low=float(weight.min()),
                 first=float(weight[0]),last=float(weight[-1]),inside=int(sum(weight>=.5)))

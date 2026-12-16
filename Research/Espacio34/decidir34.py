@@ -95,4 +95,6 @@ def direct(path,o,policy,renewed=False,attention=False):
     q['timing']=np.array([False])
     if renewed or (q['rest'][0] and not q['admit'][0]):
         q['timing'][0]=confirm(path,o['onset'])['ok']
-    return predict(q,np.stack(trials,1),policy,renewed=renewed),maps,q
+    out=predict(q,np.stack(trials,1),policy,renewed=renewed)
+    out['mapa']=trials[ARMS.index('mapa')][:,:,0].mean(1)
+    return out,maps,q

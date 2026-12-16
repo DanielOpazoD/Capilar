@@ -134,6 +134,14 @@ class Pilot(unittest.TestCase):
         with tempfile.NamedTemporaryFile(suffix='.mp4') as f:
             self.assertNotIn('t90_s',read(f.name)[0])
 
+    def test_comparison(self):
+        path=self.path/(self.base['key']+'.mp4')
+        result,_=read(path,contrast=True)
+        self.assertAlmostEqual(result['comparacion']['mapa_s'],self.base['mapa'],places=4)
+        self.assertGreater(result['comparacion']['estable_s'],0.)
+        self.assertAlmostEqual(result['t90_s'],self.base['comun'],places=4)
+        self.assertNotIn('intervalo_simulado_s',result['comparacion'])
+
     def test_early_motion(self):
         a=attach(metadata('calibracion'),'calibracion')
         controls=[r for r in a if r['group']==630076 and not r['T']]

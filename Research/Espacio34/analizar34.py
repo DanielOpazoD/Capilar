@@ -11,7 +11,7 @@ from decidir34 import direct,load
 from rejilla34 import grid
 
 
-def read(path,*,rescue=False,contour=False,attention=False):
+def read(path,*,rescue=False,contour=False,attention=False,contrast=False):
     path=Path(path)
     def reject(reason):
         return dict(estado='sin cifra',motivo=str(reason),experimental=True),None
@@ -41,6 +41,11 @@ def read(path,*,rescue=False,contour=False,attention=False):
     result=dict(estado='estimación experimental',experimental=True,via=via,
                 retirada_s=onset,t90_s=t,fin_s=onset+t,
                 intervalo_simulado_s=[max(0.,t-radius),t+radius])
+    if contrast:
+        from red34 import infer
+        stable=float(infer(grid(o)[None],'estable')[0,:,0].mean())
+        result['comparacion']=dict(mapa_s=float(out['mapa'][0]),estable_s=stable,
+                                    nota='Relojes experimentales sin intervalo propio.')
     maps=None
     if w is not None:
         g=grid(o)
@@ -54,10 +59,12 @@ if __name__=='__main__':
     p.add_argument('video',type=Path)
     p.add_argument('--rescate',action='store_true',help='Probar recuperación experimental por señal')
     p.add_argument('--contorno',action='store_true',help='Probar seguimiento experimental por contorno')
+    p.add_argument('--comparar',action='store_true',help='Adjuntar los relojes de mapa y estabilidad')
     p.add_argument('--mapa',type=Path,help='Exportar los pesos espaciales a un JSON nuevo')
     args=p.parse_args()
     torch.set_num_threads(2)
-    result,maps=read(args.video,rescue=args.rescate,contour=args.contorno,attention=bool(args.mapa))
+    result,maps=read(args.video,rescue=args.rescate,contour=args.contorno,attention=bool(args.mapa),
+                     contrast=args.comparar)
     if args.mapa and maps:
         try:
             with args.mapa.open('x') as f:

@@ -34,6 +34,7 @@ exams=(prueba desafio examen reto lento confirma mezcla31 final31 camara31 habit
 "$p" evaluar34.py
 "$p" auditar34.py
 "$p" sitios34.py
+"$p" atencion34.py
 "$p" finales34.py lento prueba
 "$p" simular34.py gemelos
 "$p" preparar34.py gemelos

@@ -1,5 +1,5 @@
 """Reconstruir el lector 33 completo, incluido el rescate. Nunca usa T ni la escena simulada."""
-from hashlib import sha256
+from concurrent.futures import ProcessPoolExecutor
 import os
 import sys
 import numpy as np
@@ -17,6 +17,12 @@ def fixed(base,info,pred):
     time,add,radius=apply(**base,info=info,pred=pred,policy=load())
     strength,spread,_=evidence(base['score'],pred)
     return dict(**base,clock=time,add=add,radius=radius,strength=strength,spread=spread,info=info)
+
+
+def check_rest(job):
+    path,trace=job
+    with np.load(trace) as f:
+        return rest(path,f)
 
 
 def reference(bank):
@@ -38,10 +44,11 @@ def reference(bank):
     if bank not in HIST and bank!='transferencia':
         # Comprobar también candidatos prudentes para la recuperación independiente.
         possible=q['add']|(~q['keep']&(q['strength']>1.)&(q['score']> -5.))
-        for j in np.flatnonzero(possible):
-            key=keys[j]
-            with np.load(path/'trazas'/bank/(key+'.npz')) as f:
-                before[j]=rest(source(bank)/'clips'/(key+'.mp4'),f)
+        jobs=[(source(bank)/'clips'/(key+'.mp4'),path/'trazas'/bank/(key+'.npz'))
+              for key in keys[possible]]
+        if jobs:
+            with ProcessPoolExecutor(int(os.getenv('NREST','4'))) as pool:
+                before[possible]=list(pool.map(check_rest,jobs,chunksize=3))
     dst=ROOT/'referencia'
     dst.mkdir(exist_ok=True)
     with (dst/(bank+'.part')).open('wb') as f:
