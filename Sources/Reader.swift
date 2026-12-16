@@ -117,7 +117,7 @@ enum Reader {
     var traces = Array(repeating: [RGB](), count: preparingPulp ? 0 : nx * ny)
     // La cuadrícula fina cubre hasta 36 celdas por lado corto. Se conserva la suma
     // entera de cada celda original para la comparación pareada y el modo general.
-    let ratio = duration <= 40 && min(size.width, size.height) * scale > 108 ? 3 : 2
+    let ratio = duration <= 40 && min(size.width, size.height) * usual > 108 ? 3 : 2
     let fx = nx * ratio
     let fy = ny * ratio
     var fine = Array(repeating: [RGB](), count: preparingPulp ? 0 : fx * fy)
