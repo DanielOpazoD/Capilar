@@ -8,7 +8,7 @@ El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versi�
 
 ## Revisión experimental de 0,50 s
 
-En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muestra cuántas zonas del pulpejo coinciden y si faltan cambios de color alrededor del cruce. El objetivo de error inferior a 0,50 s se estudió con videos simulados. El error de la toma concreta es desconocido. [Resultados por duración, guantes, dedos y compresión](Research/Cruce20/README.md).
+En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muestra cuántas zonas del pulpejo coinciden y si faltan cambios de color alrededor del cruce. El objetivo de error inferior a 0,50 s se estudió con videos simulados. El error de la toma concreta es desconocido. Un reflejo puede simular la recuperación en varias zonas a la vez. [Resultados de concordancia y compresión](Research/Local21/README.md) · [Ronda anterior](Research/Cruce20/README.md).
 
 ## Alcance de esta versión
 
