@@ -49,6 +49,35 @@ enum Reader {
   }
 
   static func read(_ url: URL, preparingPulp: Bool = false, progress: (Double) -> Void = { _ in }) throws -> Clip {
+    do {
+      return try autoreleasepool {
+        try decode(url, preparingPulp: preparingPulp, probe: true, progress: progress)
+      }
+    } catch let plan as ReducedPass {
+      // El primer lector ya se cerró y desbloqueó su búfer. Mantener solo
+      // un decodificador activo, incluso durante la vuelta a la ruta original.
+      var last = 0.0
+      func advance(_ value: Double) {
+        if value > last { last = value; progress(value) }
+      }
+      try Task.checkCancellation()
+      if let clip = try? autoreleasepool(invoking: {
+        try decode(url, preparingPulp: true, predicted: plan.count, progress: advance)
+      }) {
+        return clip
+      }
+      try Task.checkCancellation()
+      return try decode(url, preparingPulp: true, progress: advance)
+    }
+  }
+
+  // Una pista larga puede superar el presupuesto RGB. Intentar directamente
+  // el tamaño de la segunda lectura, pero solo aceptar si el recuento real
+  // coincide, no se omitió ningún cuadro y el reloj empieza en cero.
+  private struct ReducedPass: Error { let count: Int }
+
+  private static func decode(_ url: URL, preparingPulp: Bool, probe: Bool = false,
+                             predicted: Int? = nil, progress: (Double) -> Void) throws -> Clip {
     let asset = AVURLAsset(url: url)
     guard let track = asset.tracks(withMediaType: .video).first else {
       throw Problem(
@@ -65,7 +94,8 @@ enum Reader {
     guard (0.23...4.3).contains(aspect), min(size.width, size.height) >= 64 else {
       throw Problem("Resolución o proporciones incompatibles.")
     }
-    let scale = min(1, 320 / max(size.width, size.height))
+    let usual = min(1, 320 / max(size.width, size.height))
+    let scale = predicted.map { PalmFrames.scale(size, count: $0) } ?? usual
     let originalW = 2 * Int(size.width * scale / 2)
     let originalH = 2 * Int(size.height * scale / 2)
     let rotated = abs(transform.b) > 0.5
@@ -97,13 +127,23 @@ enum Reader {
     var times = [Double]()
     var offset = 0.0
     defer { if reader.status == .reading { reader.cancelReading() } }
+    let mismatch = Problem("Se necesita la lectura completa de la pista.")
+    if predicted != nil && !cache { throw mismatch }
     while let sample = out.copyNextSampleBuffer() {
       if Task.isCancelled { throw CancellationError() }
       let pts = CMSampleBufferGetPresentationTimeStamp(sample).seconds
       guard pts.isFinite else { throw Problem("La pista no tiene tiempos válidos.") }
+      if let predicted {
+        guard times.count < predicted, times.isEmpty ? pts == 0 : pts - times.last! >= 0.012 else {
+          throw mismatch
+        }
+      }
       if times.isEmpty { offset = pts }
       if let prev = times.last, pts - offset - prev < 0.012 { continue }
-      guard let pb = CMSampleBufferGetImageBuffer(sample) else { continue }
+      guard let pb = CMSampleBufferGetImageBuffer(sample) else {
+        if predicted != nil { throw mismatch }
+        continue
+      }
       CVPixelBufferLockBaseAddress(pb, .readOnly)
       defer { CVPixelBufferUnlockBaseAddress(pb, .readOnly) }
       guard let ptr = CVPixelBufferGetBaseAddress(pb)?.assumingMemoryBound(to: UInt8.self) else {
@@ -113,8 +153,18 @@ enum Reader {
       let height = CVPixelBufferGetHeight(pb)
       let strideB = CVPixelBufferGetBytesPerRow(pb)
       if preparingPulp {
-        if times.isEmpty && !hasImage(ptr,width: width,height: height,strideB: strideB,nx: nx,ny: ny) {
-          continue
+        if times.isEmpty && predicted == nil {
+          guard hasImage(ptr,width: width,height: height,strideB: strideB,nx: nx,ny: ny) else { continue }
+          // El primer negro se comprueba siempre a la resolución original.
+          // La frecuencia nominal solo propone un tamaño, nunca fija tiempos.
+          if probe, pts == 0, cache, duration <= 40.001 {
+            let fps = Double(track.nominalFrameRate)
+            let estimate = (duration * fps).rounded()
+            if (15...(1 / 0.012)).contains(fps), estimate > 32,
+               PalmFrames.scale(size, count: Int(estimate)) < usual {
+              throw ReducedPass(count: Int(estimate))
+            }
+          }
         }
         // El tamaño definitivo de las tomas largas depende del número real de
         // muestras. Descartar la caché si se requerirá una escala menor.
@@ -177,6 +227,7 @@ enum Reader {
       times.append(pts - offset)
       if times.count % 15 == 0 { progress(min(0.94, (pts - offset) / duration)) }
     }
+    if let predicted, times.count != predicted || frames.count != predicted { throw mismatch }
     guard reader.status == .completed, times.count > 32, times.last! > 2 else {
       throw Problem("Video incompleto o demasiado breve. Verifica el formato y la duración.")
     }

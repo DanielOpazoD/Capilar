@@ -79,6 +79,12 @@ struct Trajectory {
 // El búfer pertenece al vídeo abierto. No se serializa ni se comparte entre clips.
 struct PalmFrames {
   static let pixelLimit = 42_000_000
+
+  static func scale(_ size: CGSize, count: Int) -> Double {
+    let budget = sqrt(Double(pixelLimit) / Double(count) / (size.width * size.height))
+    return min(1, 320 / max(size.width, size.height), budget)
+  }
+
   let url: URL
   let frames: [PixelFrame]
 }
@@ -146,8 +152,7 @@ struct Footage {
     }
     let sz = track.naturalSize
     let orient = palmar ? track.preferredTransform : CGAffineTransform.identity
-    let budget = sqrt(Double(PalmFrames.pixelLimit) / Double(clip.time.count) / (sz.width * sz.height))
-    let scale = palmar ? min(1, 320 / max(sz.width,sz.height),budget) : min(1, 448 / max(sz.width, sz.height))
+    let scale = palmar ? PalmFrames.scale(sz, count: clip.time.count) : min(1, 448 / max(sz.width, sz.height))
     let originalW = 2 * Int(sz.width * scale / 2)
     let originalH = 2 * Int(sz.height * scale / 2)
     let dims: [String: Any] = [
