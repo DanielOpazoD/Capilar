@@ -15,7 +15,7 @@ from extraer33 import BUILD
 
 ROOT=BUILD/'r35'
 SETS={'forma':(710001,160),'elige':(720001,64),'ajusta':(730001,48),
-      'examen':(740001,160),'reto':(750001,160)}
+      'examen':(740001,160),'reto':(750001,160),'focos':(760001,64)}
 cv.setNumThreads(1)
 
 
@@ -27,7 +27,7 @@ def design(seed,bank):
     if original['width']==240 and seed%8==5:
         original['width']=144
     test=bank in ('examen','reto')
-    stress=bank=='reto'
+    stress=bank in ('reto','focos')
     mid=u(7.65,10.7)
     a=mid-u(.5,1.45)
     c=mid+u(.5,1.45)
@@ -55,10 +55,12 @@ def design(seed,bank):
           ('largo',u(6.,11.8),False,bool(rng.integers(2))),
           ('a',a,True,n),('b',mid,True,n),('c',c,True,n),
           ('sinFoco',mid,True,n),('ruido',mid,True,n)]
-    if stress:
+    if bank=='reto':
         rows=[('vecino',None,False,True)]
     rows.extend([('foco',None,False,False),('doble',None,False,True),('quieto',None,False,False)])
     for j,(kind,T,common,neighbor) in enumerate(rows):
+        if bank=='focos' and kind not in ('rapido','largo','b','foco','doble'):
+            continue
         row=dict(r,kind=kind,key=sha256(f'cap35/{seed}/{j}'.encode()).hexdigest()[:24],
                  T=T,common=common,neighbor=neighbor,replica=kind in ('sinFoco','ruido'))
         if kind in ('sinFoco','quieto','vecino'):
