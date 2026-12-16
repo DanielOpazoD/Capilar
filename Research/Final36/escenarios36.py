@@ -18,9 +18,10 @@ LABELS=['antes','t90_1','t90_3','independiente']+['t99_'+str(t) for t in POST]
 
 
 def design(bank,seed):
-    test=bank=='examen'
+    test=bank in ('examen','serie')
     g=np.random.default_rng([36026,seed])
-    start,count=STUDY[bank]
+    sequential=bank=='serie'
+    start,count=(890001,80) if sequential else STUDY[bank]
     assert start<=seed<start+count
     original=next(prior(seed,'examen' if test else 'forma'))
     intense=bool(g.random()<.25)
@@ -28,7 +29,8 @@ def design(bank,seed):
         original.update(sweep=g.uniform(.12,.40),peak=g.uniform(.1,2.5),tint=g.uniform(.81,1.19,3).tolist())
     # Una duración corta o intermedia y una larga por mano. Alternar estratos.
     j=seed-start
-    for n,group in enumerate((j%2,2+((j//2)%2))):
+    strata=(j%2,2+(j%2 if sequential else (j//2)%2))
+    for n,group in enumerate(strata):
         a,b=[(1.05,2.99),(3.,4.99),(5.,6.99),(7.,10.85)][group]
         t=float(g.uniform(a,b))
         fixed=float(g.uniform(3.25,17.25))

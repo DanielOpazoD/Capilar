@@ -29,6 +29,10 @@ def observe(t,im,precise):
         x=grid(obs,minimum=MIN,samples=10)
         meta=dict(reason='',onset=float(o['onset']),last=float(o['t'][-1]),
                   **{k:float(v) for k,v in stats.items()})
+        j=np.argmin(abs(o['t']-.65))
+        radius=float(o['tip'][2])
+        center=o['xy'][j]+np.asarray(o['pose'][3:5])*radius
+        meta.update(contact=center.tolist(),radius_px=radius)
         return meta,x
     except (ValueError,cv.error,IndexError) as e:
         return dict(reason='señal insuficiente',detail=str(e)[:128]),None
