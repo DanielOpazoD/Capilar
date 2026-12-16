@@ -22,4 +22,8 @@ export NCPU="${NCPU:-6}" VECLIB_MAXIMUM_THREADS=1
 "$p" adicionales36.py estres demora
 "$p" contrastes36.py estres demora
 "$p" evaluar36.py
+"$p" desglose36.py
+"$p" probar_secuencia36.py
+"$p" revisar_parada36.py
+"$p" tiempo36.py
 "$p" pruebas36.py
