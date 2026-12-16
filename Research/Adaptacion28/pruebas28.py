@@ -154,6 +154,7 @@ class Tests(unittest.TestCase):
         self.assertNotIn('guardD',p)
 
     def test_quiet(self):
+        self.assertEqual(len({r["noiseSeed"] for r in final_design()}),1440)
         it=final_design()
         g={r['variant']:r for r in (next(it) for _ in range(8))}
         r=g['AA']
