@@ -17,6 +17,11 @@ if __name__=='__main__':
     Path('salida').mkdir(exist_ok=True)
     sizes={n+s:c//(4 if s else 1) for n,c in zip(SEEDS,[800,400])
            for s in ('',*['_'+f for f in FORMATS])}
+    if sys.argv[1:]==['alta']:
+        sizes={'alta':280}
+        os.environ['FUENTES_ALTA']='1'
+    else:
+        os.environ.pop('FUENTES_ALTA',None)
     for name in sys.argv[1:] or sizes:
         files=sorted(Path('build',name).glob('*.mp4'))
         if len(files)!=sizes[name]:

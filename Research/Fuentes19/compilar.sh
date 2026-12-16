@@ -10,4 +10,4 @@ for file in Sources/*.swift; do
   if [[ $file != Sources/App.swift ]]; then core+=("$file"); fi
 done
 swiftc -O -j 5 -suppress-warnings -target arm64-apple-macos14 \
-  "${core[@]}" iPhone/App/PhoneAnalysis.swift "$here"/{SourceRisk,Trial}.swift -o "$app/MacOS/Fuentes"
+  "${core[@]}" iPhone/App/PhoneAnalysis.swift "$here"/{SourceRisk,HighRate,Trial}.swift -o "$app/MacOS/Fuentes"

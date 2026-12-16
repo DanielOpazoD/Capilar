@@ -1,5 +1,5 @@
 """Prueba de formatos con escenas nuevas. Usar un directorio vacío."""
-import sys, os, csv, subprocess, json
+import sys, os, subprocess, json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
@@ -31,7 +31,8 @@ def convert(src):
                           '-preset','ultrafast','-crf','20','-tag:v','hvc1'])
     tmp=root.parent/(root.name+src.stem+'tmp.mp4')
     encode(src,tmp,['-vf','transpose=clock',*opts,'-crf','12'])
-    encode(tmp,target[1],['-c:v','copy','-metadata:s:v:0','rotate=90'])
+    subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-display_rotation:v:0','90',
+                    '-i',tmp,'-c:v','copy',target[1]],check=True)
     tmp.unlink()
     encode(src,target[2],[*opts,'-crf','24'])
     ref=check(src)
@@ -41,7 +42,7 @@ def convert(src):
 
 if __name__=='__main__':
     for name in SEEDS:
-        generate(name,scenes(name))
+        if not Path("build",name+".csv").exists():generate(name,scenes(name))
         for ext in FORMATS: (Path('build')/(name+'_'+ext)).mkdir()
         files=sorted(Path('build',name).glob('*.mp4'))[::4]
         with ThreadPoolExecutor(int(os.getenv('THREADS','5'))) as worker:

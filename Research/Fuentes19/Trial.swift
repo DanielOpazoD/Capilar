@@ -26,6 +26,10 @@ import Foundation
           row["candidate"] = candidate?.accepted == true
           row["score"] = candidate?.score
           row["cut"] = candidate?.threshold
+          if ProcessInfo.processInfo.environment["FUENTES_ALTA"] == "1" {
+            do { row["high"] = try HighRate.check(reading,file:file,model:model) }
+            catch let problem as Problem { row["high"] = false; row["highReason"] = problem.message }
+          }
           if candidate != nil { row["x"] = ColorRisk.features(reading.measurement) }
         } catch let e as Problem {
           row["reason"] = e.message
