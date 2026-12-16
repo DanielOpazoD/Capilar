@@ -1,10 +1,10 @@
 """Emparejar las lecturas congeladas y separar la información del simulador."""
-from functools import lru_cache
 import json
 import numpy as np
 from red41 import ROOT,hashes
 from politicaC39 import first as older
-from politicaC40 import admit,config as old_config
+from politicaC40 import admit
+from perfil41 import profile
 from inferir40 import hashes as old_hashes
 from contraste40 import proposals
 from referencia41 import source,DEV,TEST,CAL
@@ -33,7 +33,18 @@ def link(hist,previous,values):
     return out
 
 
-def bank(name,trial=False,details=False):
+def add_profiles(seq,grids):
+    it = iter(grids)
+    for x in seq:
+        if not x['m']['reason']:
+            grid = next(it)
+            if 'net' in x and x['q']['signal']>2. and x['q']['witness']>1.5:
+                x['profile'] = profile(grid,x['color'])
+    assert next(it,None) is None
+    return seq
+
+
+def bank(name,trial=False,details=False,profiles=True):
     if trial and name not in DEV:
         raise ValueError(name)
     base,specs = source(name)
@@ -47,9 +58,14 @@ def bank(name,trial=False,details=False):
         with np.load(base/'vistas'/(s['key']+'.npz'),allow_pickle=False) as f:
             hist = json.loads(str(f['history']))
             cuts = json.loads(str(f['cuts'])) if details else None
+            if profiles:
+                grids = f['x']
         values = load(dest/name/name_json)
         previous = load(base/'modelo'/name_json)
-        yield s,link(hist,previous,values),older(hist) if details else None,cuts
+        seq = link(hist,previous,values)
+        if profiles:
+            add_profiles(seq,grids)
+        yield s,seq,older(hist) if details else None,cuts
 
 
 def training(trial=False):
