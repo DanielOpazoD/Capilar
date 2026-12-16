@@ -9,6 +9,12 @@ import os
 work=Path(os.environ['WORK40'])
 raw=(work.parents[2]/'outputs/Capilar-40/Capilar40.html').read_text()
 page=raw.replace('</script>',"""
+for(let j=0;j<3;j++){
+ byId('baseC').children[j].click()
+ const stats=j===0?historical.locks['40C'].stats:historical[j===1?'t90':'t99'].files['40C']
+ if(+byId('historicTable').querySelector('.focus').children[3].textContent!==stats.hits)throw Error('histórico')
+}
+historic(0)
 for(let b=0;b<2;b++)for(let r=0;r<2;r++)for(let m=0;m<5;m++){
  byId('bank').children[b].click()
  byId('ref').children[r].click()
@@ -43,9 +49,16 @@ document.title='Verificado40'
 (work/'screen.html').write_text(page)
 (work/'movil.html').write_text('<body style="margin:0"><iframe style="border:none" src="screen.html" width="390" height="2500" onload="document.title=this.contentDocument.title"></iframe></body>')
 PY
+# Un perfil temporal independiente evita que se reutilice la sesión del navegador personal.
+profile="$(mktemp -d "$work/vista.XXXXXXXX")"
+trap 'rm -rf "$profile"' EXIT
+browser="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+for shell in "$HOME"/Library/Caches/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-*/chrome-headless-shell; do
+ if test -x "$shell"; then browser="$shell"; fi
+done
 for item in 'screen 1150,2080' 'movil 520,1920'; do
  read -r page size <<< "$item"
- "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --disable-background-networking --no-first-run --user-data-dir="$work/chrome" --allow-file-access-from-files --window-size="$size" --screenshot="$work/$page.png" --dump-dom "file://$work/$page.html" > "$work/dom-$page.txt" 2>"$work/screen-$page.log"
+ "$browser" --headless --disable-gpu --disable-background-networking --no-first-run --user-data-dir="$profile/$page" --allow-file-access-from-files --window-size="$size" --dump-dom "file://$work/$page.html" > "$work/dom-$page.txt" 2>"$work/screen-$page.log"
  grep -q '<title>Verificado40</title>' "$work/dom-$page.txt"
  echo "Vistas verificadas en $page"
 done

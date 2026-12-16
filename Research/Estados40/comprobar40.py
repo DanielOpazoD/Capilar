@@ -56,10 +56,10 @@ def matched(items):
         stalled_after=any(v['state']==STALLED and v['at']>end for v in traces[1]))
 
 
-def replay(row,reader=inspect):
+def replay(row,reader=inspect,root=ROOT):
     torch.set_num_threads(1)
     known = row['value']
-    path = ROOT/row['bank']/'clips'/(row['key']+'.mp4')
+    path = root/row['bank']/'clips'/(row['key']+'.mp4')
     t,im,precise = decode(path)
     rest = initial_frame(path)
     n = round(known['at']/np.median(np.diff(t)))+1

@@ -23,11 +23,27 @@ summary{font-size:14px;font-weight:620;color:var(--sea);cursor:pointer;margin:14
 #graph{width:100%;display:block;max-height:280px}#slider{width:100%;accent-color:var(--sea);cursor:pointer}.twins{display:grid;grid-template-columns:1fr 1fr;gap:13px}.twins section{background:var(--muted);border-radius:10px;padding:14px}.twins b{font-size:17px;display:block;margin:6px 0 3px}.twins a,footer a{font-size:13px;color:var(--sea);text-decoration:underline;text-underline-offset:3px}
 footer{margin-top:22px}#sample{max-width:100%}footer a{display:inline-block;margin-right:14px}.space{margin-top:15px}#pop{color:var(--soft);font-size:14px}strong{color:var(--ink)}
 @media(max-width:690px){body{font-size:14px}main{width:94%;padding-top:13px}.card{padding:15px 13px;margin:12px 0}.metrics{gap:6px}.kpi{padding:11px 8px}.kpi b{font-size:22px}.kpi span,small,.note{font-size:12px}.eyebrow{font-size:10px;letter-spacing:.3px}.tag{font-size:9px}button{padding:7px 8px;font-size:12px}h2{font-size:19px}th,td{padding:8px 6px}.bar{grid-template-columns:86px minmax(48px,1fr) 103px;font-size:12px;gap:5px}.legend{gap:7px}.twins section{padding:10px}.twins{gap:6px}.twins b{font-size:15px}#graph{min-height:108px}h1{letter-spacing:-.8px}}
+@media(max-width:690px){
+.grid table.readings,.readings tbody{display:block;width:100%}.readings thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
+.readings tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;padding:10px;margin-top:8px;border:1px solid var(--border);border-radius:9px}
+.readings td{border:0;padding:0;text-align:left;display:flex;flex-direction:column;white-space:normal}
+.readings td:first-child{font-weight:700;grid-column:1/-1}
+.readings td:not(:first-child)::before{content:attr(data-label);font-size:11px;font-weight:450;color:var(--soft)}
+#graph text{font-size:16px}
+.grid table:not(.readings) tr>*:first-child{position:sticky;left:0;background:white}
+}
 </style></head>
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 23L5 23C10 23 7 5 24 5" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5.5" r="3.1" fill="#fec479"/></svg>Capilar 40</div><span class="tag">Simulación · Sin validación clínica</span></header>
 <h1>¿Sigue cambiando el color del pulpejo?</h1>
 <p class="lead">El T90 va desde el primer movimiento de retirada del operador hasta que el color del mismo pulpejo se ha recuperado un 90 %. La confirmación puede llegar después.</p>
+<details class="card" id="archive"><summary style="font-size:16px;margin:0">40C · Contraste retrospectivo en 1.220 videos anteriores</summary>
+<p class="note">Esta última variante usa la red para vetar cifras de 39C o 38c. Se probó en los videos simulados de la ronda 39, que ya conocíamos. La comparación es exploratoria.</p>
+<div class="line space"><div class="tabs" id="baseC"><button>Todo el video</button><button>Tras T90</button><button>Tras T99</button></div></div>
+<div class="grid"><table><thead><tr><th>Lector</th><th>Medidos</th><th>Cobertura</th><th>Error &lt; 0,50 s</th><th>Acierto entre cifras</th><th>Error medio</th><th>Error ≥ 1 s</th></tr></thead><tbody id="historicTable"></tbody></table></div>
+<p class="note" id="scopeC"></p>
+<p class="note"><strong>Los mismos dos cierres falsos en ambos lectores.</strong> Un relleno nunca llegó al 90 %. En otro, el reloj entregó 10,50 s para un T90 real de 16,61 s antes de que se alcanzara ese punto. La cantidad de errores de un segundo o más aumentó en el conjunto de videos completos.</p>
+<p class="note"><a href="cortesC.csv">Descargar cortes del contraste histórico</a></p></details>
 <div class="line"><div class="tabs" id="bank"><button>40 · Prueba inicial</button><button>40B · Réplica</button></div><span id="pop"></span></div>
 <div id="cards" class="metrics" aria-live="polite"></div>
 <div class="card">
@@ -68,6 +84,25 @@ footer{margin-top:22px}#sample{max-width:100%}footer a{display:inline-block;marg
 <script>
 const banks=__DATOS__, byId=id=>document.getElementById(id), num=(n,d=0)=>n==null?'—':n.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}), pct=n=>n==null?'—':num(n*100,1)+' %'
 const labels=['Activo','Terminado','Estancado','Sin señal','Indeterminado']
+function mobile(id){
+ const section=byId(id),table=section.closest('table')
+ table.classList.add('readings')
+ for(const row of section.rows)for(const cell of row.cells)cell.dataset.label=table.tHead.rows[0].cells[cell.cellIndex].textContent
+}
+const historical=__HISTORICO__
+function historic(i){
+ const h=[null,historical.t90,historical.t99][i]
+ Array.from(byId('baseC').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ byId('historicTable').innerHTML=['39C','40C'].map(k=>{
+  const x=h?h.files[k]:historical.locks[k].stats
+  return '<tr class="'+(k==='40C'?'focus':'')+'"><td>Capilar '+k+'</td><td>'+x.measured+' / '+x.n+'</td><td>'+pct(x.coverage)+'</td><td>'+x.hits+'</td><td>'+pct(x.accuracy)+'</td><td>'+num(x.mae,2)+' s</td><td>'+x.over1+'</td></tr>'
+ }).join('')
+ mobile('historicTable')
+ const a=h?h.paired.common:null
+ byId('scopeC').textContent=h?'Primera cifra en los tres cortes de cada video con T90 de 10 a 18 s. En los '+a['39C'].measured+' que ambos midieron, el error medio pasó de '+num(a['39C'].mae,3)+' a '+num(a['40C'].mae,3)+' s.':'Se cuentan solo las cifras emitidas después del cruce en los 620 videos con recuperación de cualquier duración. Los otros 600 fueron controles o no alcanzaron el 90 %. El error medio depende de qué videos acepta cada lector.'
+}
+Array.from(byId('baseC').children).forEach((b,i)=>b.onclick=()=>historic(i))
+historic(0)
 const setting={bank:0,mode:0,ref:0}
 for(const [key] of Object.entries(setting))Array.from(byId(key).children).forEach((button,i)=>button.onclick=()=>{setting[key]=i;update(key==='bank')})
 function card(title,value,note){return '<div class="kpi"><div class="eyebrow">'+title+'</div><b>'+value+'</b><span>'+note+'</span></div>'}
@@ -80,6 +115,7 @@ function renderData(){
  const explanation=['Primera cifra disponible en los tres cortes de cada video.','Un segundo adicional.','Tres segundos adicionales.','Cuatro segundos y medio adicionales.','Se cuentan por separado los cortes a 1, 3 y 4,5 s.'][m]
  byId('definition').textContent='T90 simulado de 10 a 18 s. '+explanation+' La ventana empieza al recuperar el '+(setting.ref?'99':'90')+' % del color. '+(setting.ref?stats.excluded+' cortes de '+stats.planned+' excedieron la grabación.':'')
  byId('table').innerHTML=Object.entries(tab).sort(([x],[y])=>parseInt(x)-parseInt(y)||x.localeCompare(y)).map(([key,r])=>'<tr class="'+(key===k?'focus':'')+'"><td>Capilar '+key+'</td><td>'+r.measured+' / '+r.n+'</td><td>'+pct(r.coverage)+'</td><td>'+r.hits+'</td><td>'+pct(r.accuracy)+'</td><td>'+num(r.mae,2)+' s</td><td>'+r.over1+'</td></tr>').join('')
+ mobile('table')
  const diff=(m===0?stats.paired_files:stats.paired)['39C'],ci=diff.coverage_pp
  byId('delta').textContent=m===0||m===4?'Diferencia de cobertura frente a 39C de '+num(ci.d,1)+' puntos porcentuales. Intervalo del 95 % por remuestreo de manos de '+num(ci.ci[0],1)+' a '+num(ci.ci[1],1)+' puntos.':'Cada video aporta como máximo una observación en este corte.'
  const strata={...Object.fromEntries(Object.entries(stats.times).map(([s,row])=>[s+' a '+(Number(s)+2)+' s',row])),...stats.conditions}

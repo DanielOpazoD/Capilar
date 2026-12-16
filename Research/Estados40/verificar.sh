@@ -8,8 +8,8 @@ export PYTHON="${PYTHON:-$PWD/../../../work/env/bin/python}"
 (cd "$base/r37"; shasum -a 256 -c "$lento/congelado37.sha256")
 (cd "$base/r38"; shasum -a 256 -c "$prolongado/congelado38.sha256")
 (cd "$base/r39"; shasum -a 256 -c "$anclaje/congelado39.sha256")
-(cd "$work"; shasum -a 256 -c "$estados/congelado40.sha256"; shasum -a 256 -c "$estados/congeladoB40.sha256")
-for item in codigo40 codigoB40; do
+(cd "$work"; shasum -a 256 -c "$estados/congelado40.sha256"; shasum -a 256 -c "$estados/congeladoB40.sha256"; shasum -a 256 -c "$estados/congeladoC40.sha256")
+for item in codigo40 codigoB40 codigoC40; do
     shasum -a 256 -c "$item.sha256"
 done
 for item in datos/*.json; do

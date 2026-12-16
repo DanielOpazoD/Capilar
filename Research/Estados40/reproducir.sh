@@ -11,7 +11,7 @@ fi
 export NCPU="${NCPU:-7}"
 mkdir -p "$work"
 (cd "$base/r39"; shasum -a 256 -c "$anclaje/congelado39.sha256")
-for item in codigo40 codigoB40; do shasum -a 256 -c "$item.sha256"; done
+for item in codigo40 codigoB40 codigoC40; do shasum -a 256 -c "$item.sha256"; done
 "$p" aprender40.py formar escuela
 "$p" datos40.py curso formar escuela
 "$p" entrenar40.py
@@ -28,5 +28,11 @@ for item in codigo40 codigoB40; do shasum -a 256 -c "$item.sha256"; done
 "$p" inferir40.py replica estres gemelos
 "$p" evaluarB40.py
 "$p" comprobarB40.py
+"$p" atribuir40.py
+"$p" fijarC40.py
+(cd "$work"; shasum -a 256 politicaC.json > "$estados/congeladoC40.sha256")
+"$p" contraste40.py
+"$p" evaluarC40.py
+"$p" comprobarC40.py
 "$p" pruebas40.py
 "$p" informe40.py

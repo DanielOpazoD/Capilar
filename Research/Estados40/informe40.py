@@ -46,7 +46,11 @@ def render(final=True):
         banks += banks
     raw = Path(__file__).with_name('informe40.html').read_text()
     output = raw.replace('__DATOS__',json.dumps(banks,ensure_ascii=False,allow_nan=False,separators=(',',':')))
+    c = json.loads((ROOT/'resultadoC.json').read_text())['ambas']
+    output = output.replace('__HISTORICO__',json.dumps(c,ensure_ascii=False,allow_nan=False))
     (DEST/'Capilar40.html').write_text(output)
+    shutil.copy2(Path(__file__).with_name('Capilar40C.command'),DEST/'Capilar40C.command')
+    shutil.copyfile(ROOT/'cortesC.csv',DEST/'cortesC.csv')
     for suffix in (('','B') if final else ('',)):
         for name in ('estados','cortes'):
             f = ROOT/(name+suffix+'.csv')

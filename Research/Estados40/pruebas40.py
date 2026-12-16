@@ -2,18 +2,18 @@
 import csv
 import json
 from pathlib import Path
-from collections import Counter
 import unittest
 import tempfile
 import numpy as np
 from banco40 import ROOT,SETS,TEST,curve,frames
 from banco39 import frames as history
-from replica40 import GROUPS,scenes
+from replica40 import GROUPS
 from representacion40 import state,ACTIVE,DONE,STALLED,EMPTY
 from politica40 import first,series,policy,timeline,times,veto
 from politicaB40 import config,clock,timeline_b
 from analizar40 import read
 from analizarB40 import read as read_b
+from analizarC40 import read as read_c
 
 
 def load(name):
@@ -137,13 +137,41 @@ class Test40(unittest.TestCase):
                         self.assertEqual(item['state'],DONE)
                         self.assertLess(event['instant'],event['at'])
 
+    def test_history(self):
+        from politicaC40 import config as cfg
+        cfg()
+        rows = load('cierresC')
+        self.assertEqual(len(rows),2440)
+        self.assertEqual(len({r['key'] for r in rows}),1220)
+        fp = {}
+        for k in ('39C','40C'):
+            fp[k] = {r['key'] for r in rows if r['arm']==k and r['false']}
+            measured = [r for r in rows if r['arm']==k and r['value'] and not r['false']]
+            g = load('resultadoC')['ambas']['locks'][k]
+            self.assertEqual(len(measured),g['stats']['measured'])
+            self.assertEqual(len(fp[k]),g['false'])
+            self.assertEqual(g['stats']['hits'],sum(abs(r['value']['t90']-r['T'])<.5 for r in measured))
+        self.assertEqual(fp['39C'],fp['40C'])
+        recorded = load('relecturaC')
+        self.assertEqual({v['key'] for v in recorded},
+                         {r['key'] for r in rows if r['arm']=='40C' and r['value']})
+        self.assertTrue(all(a['shortened'] and a['tail'] and a['matches'] for a in recorded))
+
+    def test_crossing_audit(self):
+        for k in ('40','40B'):
+            a = load('atribucion')[k]['todos']
+            event = load('resultado'+k[2:])['locks'][k]
+            self.assertEqual(a['n'],event['eligible'])
+            self.assertAlmostEqual(a['measured']['mae'],event['mae'])
+            self.assertEqual(a['measured']['hit'],event['hit'])
+
     def test_no_video(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)/'corto.mp4'
-            for fn in (read,read_b):
+            for fn in (read,read_b,read_c):
                 self.assertNotIn('t90_s',fn(path))
             path.write_bytes(b'')
-            for fn in (read,read_b):
+            for fn in (read,read_b,read_c):
                 self.assertNotIn('t90_s',fn(path))
 
 
