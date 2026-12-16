@@ -81,13 +81,13 @@ def one(item):
     return path.stem,observe_windows(path,MODEL)
 
 
-def collect(d):
-    src=d/NAME
+def collect(d,name=NAME,count=SIZE*10,dest="ventana31.npz"):
+    src=d/name
     done=set()
     data={}
     deadline=time.monotonic()+1100
     with ProcessPoolExecutor(5,initializer=init,initargs=(d.parent/'r24',)) as pool:
-        while len(done)<SIZE*10:
+        while len(done)<count:
             if time.monotonic()>deadline:
                 raise TimeoutError('Banco incompleto')
             truth=src/'truth.jsonl'
@@ -106,7 +106,7 @@ def collect(d):
     keys=sorted(data)
     digest={r['key']:r['hash'] for r in files}
     x,z,ok,last,onset,end=zip(*(data[k] for k in keys),strict=True)
-    with (d/'ventana31.npz').open('xb') as f:
+    with (d/dest).open('xb') as f:
         np.savez(f,keys=keys,hashes=[digest[k] for k in keys],short=np.stack(x),
                  long=np.stack(z),available=ok,last=last,onset=onset,end=end)
 
