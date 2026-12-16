@@ -8,6 +8,7 @@ from banco37 import ROOT
 from base37 import paired
 from inferir37 import batch, initial_frame, stability
 from politica36 import load, decision
+from politica37 import filter_base, policy
 
 
 def eligible(q):
@@ -16,19 +17,27 @@ def eligible(q):
 
 
 def compute(bank):
+    exam = bank not in ('desarrollo', 'mesetaDev')
+    if exam:
+        policy()
+    def needed(q):
+        if not exam:
+            return eligible(q)
+        base = decision(q,load())
+        return 'final' not in base and not filter_base(q,base)
     dest = ROOT/(bank+'-senales.jsonl')
     def flush(group, f):
-        valid = [x for r,q,x in group if eligible(q)]
+        valid = [x for r,q,x in group if needed(q)]
         it = iter(batch(np.stack(valid)) if valid else [])
         for r,q,_ in group:
-            z = next(it) if eligible(q) else {}
+            z = next(it) if needed(q) else {}
             print(json.dumps(dict(row=r,q=q,z=z), allow_nan=False), file=f)
         group.clear()
     current, ref = None, None
     group = []
     with dest.with_suffix('.part').open('w') as f:
         for r,q,x in paired(bank):
-            if eligible(q):
+            if needed(q):
                 if current != r['key']:
                     current = r['key']
                     ref = initial_frame(ROOT/bank/'clips'/(current+'.mp4'))
@@ -48,6 +57,6 @@ def read(bank):
 
 
 if __name__ == '__main__':
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     for name in sys.argv[1:]:
         compute(name)
