@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Capilar 24 · Distinguir el brillo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#14343b;font:16px/1.5 system-ui,sans-serif;--sea:#006958;--line:#d6ded9;--soft:#4c6569}main{max-width:1120px;padding:30px 24px 46px;margin:auto}
+header,.row,.choice{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}header strong{font-size:21px;color:var(--sea)}
+small,header span{font-size:12px;text-transform:uppercase;letter-spacing:.10em;font-weight:660;color:var(--soft)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.048em;line-height:1.12;margin:26px 0 12px}
+h2{font-size:25px;letter-spacing:-.028em;margin-bottom:8px}h3{font-size:17px}p{color:var(--soft);max-width:795px}.note{font-size:14px}
+section{margin:24px 0;background:white;border:1px solid var(--line);padding:22px;border-radius:18px}
+.box{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;margin-top:18px}
+.choice{justify-content:flex-start}label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+select,button{font:inherit;font-size:14px;font-weight:580;padding:9px 12px;border-radius:9px;border:1px solid #bfcec9;background:#fafbf9;color:#123b39;cursor:pointer;max-width:100%}
+button{border:0;background:#145c56;color:white}button:hover{background:#12423f}
+.picture{border-radius:13px;overflow:hidden;position:relative;background:#152931;aspect-ratio:9/16}
+.picture img,.picture svg{width:100%;display:block;position:absolute;inset:0}.caps{display:flex;gap:14px;flex-wrap:wrap;padding-top:10px;color:var(--soft);font-size:13px}
+.caps b{color:var(--sea)}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.readout div{background:#edf4f0;border-radius:10px;padding:12px}.readout strong{display:block;font-size:clamp(18px,2.1vw,25px);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.twins{display:grid;grid-template-columns:1fr 1fr 1.42fr;gap:17px;padding:18px 0 12px;border-top:1px solid var(--line);margin-top:17px}
+.map{width:100%;max-width:168px;display:block;margin:10px 0}.dim{font-size:13px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 7px;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}th{color:var(--soft);font-weight:550;font-size:13px}
+#angles{font-size:14px}#angles td,#angles th{padding:7px 4px}
+.scroll{overflow:auto}#status{min-height:25px;font-weight:600;color:var(--sea)}
+footer{font-size:13px;color:var(--soft)}.tint{color:#a95017}#summary{margin:12px 0}
+@media(max-width:870px){.box{grid-template-columns:170px 1fr;gap:17px}.twins{grid-template-columns:1fr 1fr}.twins>div:last-child{grid-column:1/-1}.readout{grid-template-columns:1fr}.readout div{display:flex;align-items:center;justify-content:space-between}.picture{align-self:start}}
+@media(max-width:650px){main,section{padding:14px}.box{grid-template-columns:1fr}.picture{max-width:185px;margin:auto}label{flex-wrap:wrap}header span{font-size:10px}.readout{gap:6px}.readout div{padding:9px}button{width:100%}}
+</style></head><body><main>
+<header><strong>◉ &nbsp;Capilar</strong><span>Laboratorio 24 &nbsp; · &nbsp; Simulación</span></header>
+<h1>¿Reflejo o recuperación?</h1>
+<p>Explora 72 escenas y 12 versiones de cada una. Compara el mismo pulpejo con y sin relleno, cambia la cámara o modifica cuánto dura el reflejo.</p>
+<section><div class="row"><div class="choice">
+<label>Escena <select id="group"></select></label>
+<label>Condición <select id="variant"></select></label></div>
+<button id="fail">Ver el falso positivo</button></div>
+<div class="box"><div><div class="picture"><img id="photo" alt="Fotograma sintético del pulpejo"><svg id="marks" viewBox="0 0 90 160" aria-label="Centro real, centro estimado y normal proyectada"></svg></div>
+<div class="caps"><span>＋ Real</span><b>○ Estimado</b></div></div>
+<div><div class="readout" id="readout"></div><div id="status"></div>
+<p id="context" class="note"></p>
+<div class="twins"><div><h3>Componente tisular</h3><svg class="map" id="blood" viewBox="0 0 100 100"></svg><div class="dim">Déficit inicial estimado</div></div>
+<div><h3 class="tint">Reflejo</h3><svg class="map" id="shine" viewBox="0 0 100 100"></svg><div class="dim">Brillo inicial estimado</div></div>
+<div><h3>Orientación 3D</h3><table id="angles"></table><p class="dim">La flecha muestra la normal proyectada de la superficie. La anchura de los intervalos se calibró en otras 72 tomas.</p></div></div>
+<p class="note">Fotograma a 0,42 s de la retirada. Los mapas resumen las primeras muestras visibles en 25 zonas. Un tono más intenso indica mayor señal dentro de cada escala. Las escalas son distintas.</p></div></div></section>
+<section><small>Evaluación por video</small><div class="row"><h2>Dos pruebas con escenas distintas</h2>
+<select id="bank" aria-label="Banco de resultados"><option>Primera prueba</option><option>Confirmación con tiempos continuos</option></select></div>
+<p id="summary"></p><div class="scroll"><table><thead><tr><th>Método</th><th>Cifras / 504</th><th>Aciertos / 504</th><th>Error medio</th><th>Falsos / 360</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="caution" class="note"></p></section>
+<footer>Las 864 imágenes del explorador corresponden a la primera prueba. Cada banco tiene 72 escenas relacionadas por variantes. Referencia de sangre simulada, sin validación en humanos. La aplicación conserva el T90 por cambio de color. Estos ángulos dependen de la iluminación simulada. Con luz lateral opuesta el error de giro superó 35° en una prueba adicional.</footer>
+</main><script>
+const d=/*DATOS*/;
+const $=id=>document.getElementById(id),fmt=(v,n=2)=>v==null?'—':v.toFixed(n).replace('.',','),s=v=>v==null?'Sin cifra':fmt(v)+' s';
+const labels={limpia:'Sin brillo adicional',rapido:'Reflejo rápido',igual:'Reflejo al ritmo del relleno',lento:'Reflejo lento',auto:'Cámara automática',calida:'Cámara cálida',desconocida:'Cámara nueva',brillo:'Control · Reflejo',brilloAuto:'Control · Cámara automática',brilloCalido:'Control · Cámara cálida',brilloNuevo:'Control · Cámara nueva',sinCambio:'Control · Sin cambio local'};
+for(let i=0;i<72;i++)$('group').add(new Option(String(i+1).padStart(2,'0'),i));
+for(let [key,title] of Object.entries(labels))$('variant').add(new Option(title,key));
+function map(id,values,rgb,max){
+ $(id).innerHTML=Array.from({length:25},(_,i)=>'<rect x="'+20*(i%5)+'" y="'+20*Math.floor(i/5)+'" height="18" width="18" rx="3" fill="'+(values?rgb:'#ccc')+'" opacity="'+(values?.length? .09+.91*Math.min(1,Math.max(0,values[i]/max)):.15)+'"/>').join('');
+}
+function show(){
+ const r=d.scenes.find(x=>x.case==+$('group').value&&x.condition==$('variant').value);
+ $('photo').src=r.source;
+ let [x,y]=r.point,svg='<path stroke="#fff" stroke-width="1" d="M'+(x-3)+' '+y+'h6M'+x+' '+(y-3)+'v6"/>';
+ if(r.center){let [a,b]=r.center,[u,v]=r.normal;
+  svg+='<g stroke="#4ffada" fill="none" stroke-width=".85"><circle cx="'+a+'" cy="'+b+'" r="4"/><path d="M'+a+' '+b+'l'+u*24+' '+v*24+'"/><circle fill="#4ffada" cx="'+(a+24*u)+'" cy="'+(b+24*v)+'" r=".9"/></g>'}
+ $('marks').innerHTML=svg;
+ $('readout').innerHTML=[['Programado',r.control?'Sin relleno':s(r.time)],['Lector 23',s(r.previous)],['Lector 24',s(r.value)]].map(a=>'<div><small>'+a[0]+'</small><strong>'+a[1]+'</strong></div>').join('');
+ $('status').textContent=r.value==null?'Abstención · '+r.reason:r.control?'Falso positivo en control':'Error absoluto de '+s(Math.abs(r.value-r.time));
+ $('context').textContent=r.condition==='sinCambio'?'Control sin blanqueamiento ni reflejo añadido.':r.condition==='limpia'?'Iluminación sin destello adicional.':'El reflejo pierde el 90 % de su intensidad en '+s(r.condition==='rapido'?1.1:r.condition==='lento'?7.2:r.time)+'.';
+ map('blood',r.mapBlood,'#006958',.9);map('shine',r.mapGloss,'#df651b',.35);
+ $('angles').innerHTML='<tr><th>Ángulo</th><th>Real</th><th>Estimado</th></tr>'+['Giro','Inclinación','Eje'].map((name,i)=>'<tr><td>'+name+'</td><td>'+fmt(r.truth[i],1)+'°</td><td>'+(r.angles?fmt(r.angles[i],1)+'° ± '+fmt(d.first.pose.radii[i],1)+'°':'—')+'</td></tr>').join('');
+}
+function score(){
+ let next=$('bank').selectedIndex===1;
+ const rows=next?[['Lector 23',d.second.previous.all],['Selector 24',d.second.value.all],['Compensación continua',d.second.adapted.all],['Proyección de color',d.second.orthogonal.all]]:[['Lector 23',d.first.overall.previous],['Selector 24',d.first.overall.value]];
+ $('results').innerHTML=rows.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v.read+'</td><td>'+v.correct+'</td><td>'+s(v.mae)+'</td><td>'+v.false+'</td></tr>').join('');
+ $('summary').textContent=(next?'La compensación continua se eligió antes de medir este segundo banco. ':'El explorador muestra el selector de la primera prueba. ')+'Cada acierto exige un error inferior a 0,5 s. El error absoluto medio solo incluye las cifras emitidas.';
+ $('caution').textContent=next?'Al variar solo la duración del reflejo, la estimación con compensación continua cambió una mediana de '+s(d.second.adapted.drift)+' en '+d.second.adapted.paired+' pares con dos lecturas. Objetivo ≤ 0,20 s.':'Los cinco falsos positivos de la ronda anterior fueron rechazados al volver a leer esos archivos. Aquí se muestran exclusivamente los resultados de las escenas nuevas.';
+}
+$('fail').onclick=()=>{let r=d.scenes.find(x=>x.control&&x.value!=null);$('group').value=r.case;$('variant').value=r.condition;show()};
+$('group').value=3;$('variant').value='igual';$('group').onchange=show;$('variant').onchange=show;$('bank').onchange=score;show();score();
+</script></body></html>

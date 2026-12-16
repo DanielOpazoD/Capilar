@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 24](Research/Optica24/README.md) estima la orientación 3D, separa dos componentes de color y compara la compensación de cámara en dos bancos sintéticos. El error con reflejos lentos y la sensibilidad al lado de la luz mantienen el lector en investigación.
+
 El [laboratorio de la ronda 23](Research/Optica23/README.md) simula la superficie 3D del dedo, la absorción de luz por el tejido y la respuesta de la cámara. Distingue el T90 del color del T90 de la sangre simulada. El lector experimental se mantiene fuera de la aplicación por los errores con reflejos.
 
 El [laboratorio de la ronda 22](Research/Curva22/README.md) analiza nueve zonas, la luz, el movimiento y el dedo vecino. Incluye pruebas con intervenciones emparejadas y un estimador independiente que permanece fuera de la aplicación.
