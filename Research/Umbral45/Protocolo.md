@@ -7,3 +7,9 @@ Los datos históricos hasta 44 pasan a desarrollo y formación. El examen nuevo 
 Dos bancos de 96 manos nuevas y cuatro videos por mano. El primer banco detiene de golpe la recuperación y la réplica desacelera gradualmente. Cada familia contiene recuperación continua con T90 entre 10 y 24 s, detención al 88 o 89 %, detención al 90 o 91 % y una reanudación o un control sin blanqueamiento. Se comprueba la igualdad de píxeles en los tramos comunes y se reabren las cifras de 45 con recorte físico y sustitución de cola. Se separa un cruce exacto al 90 % sin recuperación adicional. No se completarán medidas por tiempo transcurrido.
 
 Los resultados son de simulación. La aceptación requiere mejorar la cobertura sin incrementar falsos ni deteriorar precisión. Se publicarán pérdidas y falsos por caso incluso si disminuyen en total. El análisis de variantes sobre datos ya abiertos es exploratorio y no cambia el examen original.
+
+## Antes de abrir los resultados
+
+Se compara también la ablación `solo_veto`, que comprueba los cierres heredados de más de 5 s sin incorporar las nuevas propuestas. El análisis principal usa la regla de `sellar45.py`. La escala del error se calibra en las otras 180 manos de la ronda 44. La regresión temporal auxiliar queda con peso cero al no demostrar una ventaja clara. La ventana de 4,5 s conserva el criterio de las rondas previas. Además se cuenta estrictamente < 5 s.
+
+Para el problema específico se cuentan tanto los aciertos de decisión por pareja (acepta al hermano con cruce y se abstiene en el que queda al 88–89 %) como las emisiones en ambos y las abstenciones dobles. Los cierres previos a la divergencia de dos videos se interpretan según el fenómeno de cada hermano. En particular, la rama que alcanza el 91 % puede compartir fotogramas posteriores al T90 con la continua. La igualdad de píxeles no implica por sí misma un error. No se considerará que una doble abstención resuelve la frontera.
