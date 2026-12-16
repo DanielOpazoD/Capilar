@@ -42,13 +42,13 @@ def integrity(h,z):
         for r in rows.values():
             if sha256((folder/'clips'/(r['key']+'.mp4')).read_bytes()).hexdigest()!=r['hash']:
                 raise ValueError('Video cambiado')
-        if split in ('aprende','ajuste','ciego','cambio'):
+        if split in ('aprende','ajuste','ciego','cambio','recalibrar','contraste28'):
             for g in groups:
                 for tag in PAIRS:
                     if any(g[tag][k]!=g['AA'][k] for k in ('cfg','camera','truthXY','onset','lightA','lightB',
                                         'lightShape','tint','amount','widths','position','rho','source','strength')):
                         raise ValueError('Más de una intervención en la pareja')
-                if split in TEST:
+                if split in TEST or split=='contraste28':
                     for tag in ('AA','AB'):
                         positive,negative=g[tag],g[tag+'_n']
                         if positive['control'] or not negative['control'] or any(
@@ -75,14 +75,14 @@ def labeled(h,s):
     return list(rows.values())
 
 
-def contrast(groups,k,weights):
+def contrast(groups,k,weights,method='adapted'):
     matrix=[]
     for g in groups:
         sig=[r for r in g.values() if not r['control']]
-        selected=[r for r in sig if 'adapted' in r['p']]
-        delta=[error(r,'adapted')-error(r,k) for r in selected]
-        gain=sum(error(r,'adapted')<.5<=error(r,k) for r in selected)
-        loss=sum(error(r,k)<.5<=error(r,'adapted') for r in selected)
+        selected=[r for r in sig if method in r['p']]
+        delta=[error(r,method)-error(r,k) for r in selected]
+        gain=sum(error(r,method)<.5<=error(r,k) for r in selected)
+        loss=sum(error(r,k)<.5<=error(r,method) for r in selected)
         matrix.append([sum(delta),len(delta),gain,loss,len(sig)])
     values=weights@np.array(matrix)
     totals=np.sum(matrix,axis=0)
