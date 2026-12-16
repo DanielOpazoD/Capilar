@@ -89,3 +89,30 @@ def diagnostic(s):
     if not p or p['index'] in (0,len(GRID)-1) or p['information']<.08 or p['explained']<.4:
         return None
     return p['fit']
+
+
+def restricted(s):
+    """Perfil de color sobre parches con evidencia diferencial verde-rojo.
+
+    Selección fija antes del ajuste. La subbase de iluminación no se proyecta
+    de nuevo sobre la señal si puede tener la misma cinética que la sangre.
+    """
+    t,y,ok=s['t'],s['y'],s['ok']
+    a=(t>=max(.30,t[0]))&(t<max(.30,t[0])+.48)
+    if a.sum()<3:
+        return {}
+    red,green,blue=np.median(y[a],axis=0).T
+    mask=((green-red>.018)&(blue-red>.006)&(red<.41*green)
+          &(np.mean(ok[a,:,:2],axis=(0,2))>=.75))
+    if mask.sum()<8 or np.sum(mask[INNER])<2:
+        return {}
+    # No utilizar el brillo de otras regiones para inferir el tiempo de esta señal.
+    z=dict(s,ok=ok&mask[None,:,None],q=np.empty((len(t),0)))
+    p=profile(z)
+    if p and p['explained']>=.48 and p['index'] not in (0,len(GRID)-1):
+        return dict(optical=p['fit'],kept=int(mask.sum()),fraction=p['explained'])
+    return {}
+
+
+def summary(s):
+    return dict(profile(s),**restricted(s))

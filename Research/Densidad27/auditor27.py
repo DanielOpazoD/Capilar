@@ -5,7 +5,7 @@ import json
 import sys
 import numpy as np
 from optica27 import decompose,valid
-from perfil27 import cross_reference,profile
+from perfil27 import cross_reference,summary
 
 
 def one(path):
@@ -14,7 +14,7 @@ def one(path):
     data=dict(key=path.stem,hash=str(obs['digest']))
     if valid(obs):
         s=decompose(obs)
-        data.update(profile(s),check=cross_reference(obs,s))
+        data.update(summary(s),check=cross_reference(obs,s))
     return data
 
 
@@ -22,7 +22,7 @@ def run(z,src,s):
     paths=sorted((src/s/'cache').glob('*.npz'))
     if not paths:
         raise ValueError('Sin entradas')
-    with (z/(s+'-perfil.jsonl')).open('x') as f,ProcessPoolExecutor(6) as pool:
+    with (z/(s+'-fisica.jsonl')).open('x') as f,ProcessPoolExecutor(5) as pool:
         for r in pool.map(one,paths,chunksize=5):
             print(json.dumps(r,allow_nan=False),file=f)
     print(s,len(paths),flush=True)
