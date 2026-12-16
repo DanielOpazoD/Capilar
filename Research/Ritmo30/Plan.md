@@ -1,0 +1,42 @@
+# Capilar 30 · Plan de trabajo
+
+**Objetivo de Daniel.** Estimar el T90 del pulpejo desde el primer movimiento de retirada del operador. Excluir el dedo que comprime. En simulaciones con y sin guantes, con dedos vecinos y cámaras heterogéneas se busca emitir una cifra en al menos el 90 % de las recuperaciones y tener error absoluto menor de 0,50 s en al menos el 90 % de las cifras, también entre las lentas (T90 de 6 s o más). El error absoluto medio debe ser inferior a 0,25 s y la proporción de controles sin relleno que reciben una cifra inferior al 1 %. El 81 % de aciertos sobre el total es una consecuencia de las dos primeras metas y se informa por separado. Ninguna combinación de métricas reemplaza los criterios individuales.
+
+El propósito es localizar y reducir los errores sin cambiar ni el hecho físico que se mide ni el origen del reloj. Trabajar en el laboratorio con videos sintéticos locales. La reserva 2.1.5 sigue excluida. No calibrar con exámenes de rondas previas. El teléfono y la validación con referencia independiente requieren comprobaciones propias.
+
+## Secuencia de decisiones
+
+1. **Costo.** Compartir decodificación, seguimiento y parches entre ramas. Comprobar con Capilar 29 que se conservan los campos de observación y los resultados. Comparar tiempos con calentamiento y orden alternado de los métodos. Cronometrar por separado las lecturas y los rechazos y repetir en 1080p. Revisar si un cambio de escala o compresión altera las cifras. Un archivo ampliado sólo aproxima carga de cálculo.
+2. **Identificación del final.** Entrenar con recuperaciones cuyo inicio es idéntico y cambia la fase tardía. Usar cronologías independientes para la iluminación y el movimiento. Incorporar contraste espacial, forma y amplitud de la señal y estimar la incertidumbre en cada archivo. Contrastar con la corrección lineal previa. Un aumento uniforme de todos los tiempos no resuelve esta prueba.
+3. **Cobertura segura.** Separar la detección de una recuperación de la estimación del tiempo. Entrenar con negativos iluminados, medir el efecto de los cambios en los mismos identificadores y congelar el criterio de admisión antes de puntuar los exámenes. Conservar un brazo con las admisiones antiguas. La cifra en cualquier control cuenta como falso positivo. Conservar una alternativa restrictiva para comparar el costo en cobertura.
+4. **Evaluación separada.** Congelar pesos e hiperparámetros. Evaluar todos los clips, informar también los que no se pudieron seguir. Las familias completas se asignan a una sola partición. Calcular diferencias emparejadas con intervalos de 95 % por remuestreo de familias dentro de cada banco. La comparación principal es la proporción de aciertos sobre todas las recuperaciones, incluidos rechazos. Comparar además errores sobre lecturas comunes, cambios de sesgo, latencia y respuesta al cambio tardío. No promover una versión que aumente los falsos positivos. Un mal resultado se conserva en el informe.
+
+## Bancos previstos antes de entrenar
+
+| Banco | Escenas | Clips por escena | Uso |
+|---|---:|---:|---|
+| Formación | 420 | 8 | Tiempos, verificación y controles |
+| Selección | 132 | 8 | Comparación de candidatos y política |
+| Calibración | 120 | 8 | Incertidumbre y control de falsas admisiones |
+| Mezcla | 144 | 10 | Tiempos cruzados con iluminación independiente |
+| Habitual | 144 | 7 | Distribución sin forzar tiempos lentos |
+| Final | 120 | 8 | Inicio igual y final diferente |
+| Cámaras | 120 | 10 | Cambio de respuesta de color y curvas fuera de distribución |
+| Señuelos | 120 | 6 | Sólo controles con perturbaciones de luz |
+
+Se permiten datos de entrenamiento de rondas anteriores. No pasar al lector la referencia, semilla, identidad de escena, duración verdadera, pertenencia al grupo o al control, modelo de cámara o forma del simulador. Cada predicción debe poder reproducirse partiendo de un solo MP4. Si se decide iterar después del examen, se requieren otras escenas para el nuevo contraste.
+
+## Pasos posteriores según resultados
+
+* Si la sensibilidad a la fase tardía sigue baja, contrastar la información recuperable de pares con la de las observaciones ya reducidas. Concentrar el aprendizaje en las diferencias que se pierden en el procesamiento.
+* Si fallan la estabilidad o la tasa de controles, aislar luces locales, cambios de escala, sombras y movimiento. Los cambios deben mejorar sobre datos nuevos.
+* Para el iPhone, medir costo de decodificación, memoria, consumo y latencia de una implementación reducida frente al lector completo, conservando decisiones y tolerancias. Conservar el prototipo instalado hasta tener evidencia de equivalencia.
+* Para grabaciones reales, separar por participante, dispositivo y sesión. Usar referencias temporales independientes, análisis ciego, controles y un conjunto reservado de personas nuevas. Conservar incertidumbre y abstención. La simulación no acredita utilidad clínica.
+
+## Separación y responsables
+
+Astra coordina los experimentos, implementa y audita las decisiones. La revisión de Fable 5.2 se limita a código y datos sintéticos. No se proporciona ninguna grabación privada.
+
+Se programan 10.704 videos en 1.320 familias. Los 5.376 de desarrollo se separan en formación, selección y calibración. En los 5.328 de evaluación hay 3.408 recuperaciones y 1.920 controles. Entre las recuperaciones hay 1.668 lentas. Las semillas se comprueban frente a los generadores de las rondas 26 a 29. Los perfiles con inicio compartido emplean un reloj racional en desarrollo y una interpolación de Hermite en la evaluación. Se calcula un reloj a partir de los píxeles de cada archivo. La referencia del simulador se conserva solo para supervisar y evaluar.
+
+La comparación con Capilar 29 comparte las observaciones espaciales para aislar las decisiones temporales y evitar duplicación de cálculo. Antes de aceptar una equivalencia se comprueba el recorrido original desde el archivo. El nuevo motor se evalúa también con su propia política de admisión, incluyendo los casos que el lector anterior rechazaba.
