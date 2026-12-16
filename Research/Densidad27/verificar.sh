@@ -11,13 +11,15 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 mkdir -p "$out"
 (cd ../.. && shasum -a 256 -c Research/Temporal26/congelado.sha256)
 (cd "$z" && shasum -a 256 -c congelado.sha256 && shasum -a 256 -c congeladoB.sha256)
-"$p" -m unittest pruebas27 pruebas27b
+"$p" -m unittest pruebas27 pruebas27b pruebas27c
 "$p" nulos27.py "$out/Control.json"
 "$p" evaluar27.py "$z" "$w" "$out"
 "$p" veto27.py "$z" "$w" "$out"
 "$p" precision27.py "$z" "$out"
 "$p" visibilidad27.py "$z" "$w" "$out"
 "$p" sincronizacion27.py "$z" "$out"
+"$p" gemelos27.py "$z" "$out"
+"$p" suave27.py "$z" "$out"
 "$p" probar_video27.py "$z" "$w" "$out"
 "$p" visor27.py "$z" "$out"
 for name in Examen Laboratorio Focos; do
@@ -34,6 +36,8 @@ if [[ "${3:-}" != "--replica" ]]; then
     cmp "$out/Precision.json" datos/precision.json
     cmp "$out/Visibilidad.json" datos/visibilidad.json
     cmp "$out/Sincronia.json" datos/sincronia.json
+    cmp "$out/Conjunto.json" datos/conjunto.json
+    cmp "$out/Suavizado.json" datos/suavizado.json
     cmp "$out/Focos.json" datos/focos.json
     echo "Coinciden pesos, calibraciones y resultados archivados."
 fi

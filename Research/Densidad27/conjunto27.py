@@ -43,7 +43,7 @@ def source_basis(x,y,motion):
     return q[:,:start+k],k,float(objective[k])
 
 
-def components(obs):
+def components(obs,smooth=False):
     t=obs['t']
     time=t>=.36
     t=t[time]
@@ -56,9 +56,16 @@ def components(obs):
     gain=center(np.median(shaft[:,FIT],axis=1),tail)
     v=shaft-gain[:,None]
     options=[]
-    for gamma in GAMMAS:
+    if smooth:
+        # Filtro en segundos que respeta los intervalos irregulares del video.
+        kernel=np.exp(-.5*((t[:,None]-t[None,:])/.24)**2)*w[None,:]**2
+        kernel/=kernel.sum(axis=1,keepdims=True)
+    for gamma in ((2.2,) if smooth else GAMMAS):
         light=np.exp(gamma*rest)*np.expm1(gamma*v)
-        q,k,score=source_basis(flatten(light[:,FIT],w),flatten(light[:,SELECT],w),motion)
+        source=light[:,FIT]
+        if smooth:
+            source=(kernel@source.reshape(len(t),-1)).reshape(source.shape)
+        q,k,score=source_basis(flatten(source,w),flatten(light[:,SELECT],w),motion)
         options.append((score,gamma,k,q))
     best=min(options,key=lambda a:a[0])
     if options[0][0]-best[0]<.01:
@@ -115,14 +122,35 @@ def profile(state):
     return best
 
 
-def analyze(obs):
+def spectral_support(s,p):
+    # Para modos que tienen prácticamente el mismo reloj, comprobar cuánto
+    # color de tejido queda fuera de la dirección del modo. No utilizar CHECK.
+    if not s['rank']:
+        return 1.
+    base=np.median(s['base'][s['keep']],axis=0)*KAPPA
+    base/=max(1.e-12,np.linalg.norm(base))
+    v=center(remaining(s['t'],p['fit'],p['shape']),s['tail'])*s['w']
+    v/=max(1.e-12,np.linalg.norm(v))
+    support=1.
+    for column in s['q'][:,-s['rank']:].T:
+        u,_,b=np.linalg.svd(column.reshape(-1,3),full_matrices=False)
+        if abs(u[:,0]@v)>.90:
+            support=min(support,1.-float(b[0]@base)**2)
+    return support
+
+
+def analyze(obs,smooth=False):
     if not valid(obs):
         return {}
-    state=components(obs)
+    state=components(obs,smooth)
     p=profile(state)
     out={k:state[k] for k in ('rank','gamma','loss','held')}
     if p:
         out.update(p)
+        if smooth:
+            out['colorInformation']=spectral_support(state,p)
+            if out['colorInformation']<=.10:
+                return out
         # Corte exploratorio fijo. Nunca reemplaza una salida de 27 o 27B.
         if (not p['edge'] and p['information']>.10 and p['explained']>=.45 and p['amplitude']>.035):
             out['joint']=p['fit']

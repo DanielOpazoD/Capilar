@@ -28,4 +28,5 @@ for v in x plain prior; do "$p" entrenar27.py "$z" "$w" "$v"; done
 "$p" veto27.py "$z" fit
 (cd "$z" && shasum -a 256 fuente.joblib > congeladoB.sha256)
 "$p" testigo27.py "$z" "$a" "$b" "$w"
+"$p" conjunto27.py "$z" examen interferencia reto visibilidad
 ./verificar.sh "$z" "$out" --replica
