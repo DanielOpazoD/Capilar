@@ -7,7 +7,7 @@ from scipy.ndimage import gaussian_filter1d
 from extraer33 import ROOT as PREV,BUILD,source as original
 
 ROOT=BUILD/'r34'
-NEW={'aula','seleccion','calibracion','prueba','desafio','transferencia'}
+NEW={'aula','seleccion','calibracion','prueba','desafio','transferencia','gemelos','replica','adversos'}
 N=72
 HORIZON=14.
 

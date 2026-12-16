@@ -14,10 +14,17 @@ from simular33 import Scene,deficit,motion,remaining,F,design as design33
 from extraer33 import BUILD
 ROOT=BUILD/'r34'
 SETS={'aula':(610001,160),'seleccion':(620001,72),'calibracion':(630001,96),
-      'prueba':(640001,192),'desafio':(650001,168)}
+      'prueba':(640001,192),'desafio':(650001,168),'gemelos':(610001,160),
+      'replica':(660001,128),'adversos':(670001,96)}
 
 
 def design(seed,bank):
+    if bank=='gemelos':
+        for r in design(seed,'aula'):
+            if r['T']:
+                yield dict(r,key=sha256(('gemelo/'+r['key']).encode()).hexdigest()[:22],
+                           twin=r['key'],noise=r['noise']+1)
+        return
     src=next(design33(seed,'examen'))
     rng=np.random.default_rng(np.random.SeedSequence([34001,seed]))
     u=rng.uniform
@@ -34,14 +41,14 @@ def design(seed,bank):
     times=(u(.78,2.97),u(3.,5.95),u(6.,7.93),u(.8,2.94) if rng.random()<.5 else u(8.,10.1),start,end)
     neighbors=list(rng.integers(2,size=5).astype(bool))
     rows=[(f't{j}',T,j>=4,bool(neighbors[min(j,4)])) for j,T in enumerate(times)]
-    if bank=='desafio':
+    if bank in ('desafio','adversos'):
         rows=[]
         src.update(sweep=u(.06,.22),spot=u(.01,.31),pulse=u(-.07,.07),move=u(.2,5.2))
     for k in ('nulo','brillo','vecino','doble'):
         if bank=='aula' and k=='nulo':
             continue
         rows.append((k,None,False,k in ('vecino','doble')))
-    if bank in ('seleccion','prueba'):
+    if bank in ('seleccion','prueba','replica'):
         rows.extend([rows[2],rows[5]])
     for i,(k,T,common,neighbor) in enumerate(rows):
         rep=i>=10
