@@ -46,7 +46,7 @@ def contrast(groups):
                       for g,d in zip(complete,delta,strict=True)])
         return num.sum(0)/(delta@delta), (w@num)/(w@(delta**2))[:,None]
     values={}
-    for key in ['clean','combined','time29','simple']:
+    for key in ['clean','combined','time29','simple','base','par','yema','doble','color','masa','rgb','cola','bosque']:
         beta,rep=slopes(key)
         values[key]=beta,rep
         out[key]=dict(slope=beta.round(5).tolist(),drop=round(float(beta[0]-beta[1]),5),
@@ -75,6 +75,14 @@ def evaluate(g,h,out):
     params=json.loads((g/'modelo29.json').read_text())
     report=summarize(rows,NAME,params,(NAME,))
     report.update(integrity=integrity,paired=contrast(groups))
+    for status in [0,1,2]:
+        # 0 sin recorte, 1 todos recortados, 2 mixtos. No extraer conclusiones
+        # de una pendiente calculada con menos de diez familias completas.
+        def clipped(g):
+            flags={g[k]['p'].get('clipped') for pair in PAIR for k in pair}
+            return 2 if len(flags)>1 else int(bool(flags.pop()))
+        subset=[g for g in groups if all('time29' in g[k]['p'] for pair in PAIR for k in pair) and clipped(g)==status]
+        report['clipped'+str(status)]=contrast(subset) if len(subset)>=10 else dict(quartets=len(subset))
     for light in [False,True]:
         report['lamp'+str(int(light))]=contrast([g for g in groups if g['libre2']['lit']==light])
     for equal in [False,True]:
