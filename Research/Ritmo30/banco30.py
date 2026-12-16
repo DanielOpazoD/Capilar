@@ -25,7 +25,12 @@ def design(s):
     seed,n,m=SETS[s]
     if s=='habitual30':
         escenas27.SETS[s]=SETS[s]
-        yield from escenas27.design(s)
+        # escenas27.make localiza la lámpara después del diseño inicial.
+        # Replicar esa intervención sólo al reconstruir el diseño esperado.
+        for r in escenas27.design(s):
+            if r['variant']=='ceroLocal':
+                r['source']=dict(r['source'],x=.02,y=-.01,rough=.085,level=.55)
+            yield r
         return
     rng=np.random.default_rng(seed+17)
     for r in banco29.design(s):
