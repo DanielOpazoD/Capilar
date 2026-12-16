@@ -18,10 +18,10 @@ const context={document:{getElementById:el}}
 vm.createContext(context)
 vm.runInContext(html.split('<script>')[1].split('</script>')[0],context)
 const banks=['','mezcla30','habitual30','final30','camara30','negativos30']
-const exams=process.argv.length===3?2:1
+const exams=3
 let combinations=0
 for(let e=0;e<exams;e++){
-  const name=e?'Comprobacion.json':'Resultados.json'
+  const name=e===2?'Resumen.json':e?'Comprobacion.json':'Resultados.json'
   const expected=JSON.parse(fs.readFileSync(path.join(folder,name),'utf8')).summary
   el('exam').value=String(e)
   for(const bank of banks){
@@ -33,11 +33,11 @@ for(let e=0;e<exams;e++){
         el('neighbor').value=v
         const rows=context.refresh()
         assert.ok(!/NaN|undefined|Infinity/.test(el('metrics').innerHTML))
-        assert.equal(rows.length,e?4:5)
+        assert.equal(rows.length,e===2?2:e?4:5)
         assert.ok(rows.every(x=>x.h<=x.m&&x.m<=x.n))
         combinations++
         if(!g&&!v&&(!band||(!bank&&band==='6,100'))){
-          const keys=e?['old','main','contrast','joint']:['old','main','same','relaxed','compact']
+          const keys=e===2?['old','main']:e?['old','main','contrast','joint']:['old','main','same','relaxed','compact']
           rows.forEach((x,i)=>{
             const ref=expected[bank||(band?'slow':'total')][keys[i]]
             assert.equal(x.n,ref.n)
@@ -51,7 +51,7 @@ for(let e=0;e<exams;e++){
   }
 }
 el('reset').onclick()
-assert.equal(el('exam').value,'0')
+assert.equal(el('exam').value,'2')
 const data=JSON.parse(raw)
 assert.equal(data.demo.length,6)
 for(let i=0;i<data.demo.length;i++){

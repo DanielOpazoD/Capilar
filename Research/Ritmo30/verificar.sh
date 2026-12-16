@@ -23,11 +23,13 @@ done
 "$p" contraste30.py "$v" verificar "$b"
 "$p" examenB30.py "$b" "$v" "$out" "$manifest"
 "$p" auditar30.py segunda "$out"
+"$p" resumen30.py "$out"
+"$p" probar_archivo30.py "$b" "$v" "$out"
 cp "$b/coste30.json" "$out/Coste.json"
 "$p" visor30.py "$b" "$out"
 node test_visor30.js "$out"
 if [[ "$manifest" == "$here" ]]; then
-  for f in diagnostico Resultados Retirada Comprobacion; do cmp "$out/$f.json" "datos/$f.json"; done
+  for f in diagnostico Resultados Retirada Comprobacion Resumen; do cmp "$out/$f.json" "datos/$f.json"; done
   for f in modelo30 seleccion30 brillo30 integridad30; do cmp "$b/$f.json" "datos/$f.json"; done
   cmp "$v/integridad30.json" datos/integridadB30.json
 fi

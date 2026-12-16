@@ -16,9 +16,9 @@ def read(out,second):
                      key=r['id'],digest=r['sha256']) for r in csv.DictReader(f)]
 
 
-def generate(b,out,include_second=True):
+def generate(b,out):
     main=read(out,False)
-    other=read(out,True) if include_second else []
+    other=read(out,True)
     demo=[]
     for name,select in [
         ('Con guante y dedo vecino',lambda r,t,v:t is not None and t>=6 and v and abs(v-t)<.5 and r['glove'] and r['neighbor']),
@@ -46,4 +46,4 @@ def generate(b,out,include_second=True):
 
 
 if __name__=='__main__':
-    generate(Path(sys.argv[1]),Path(sys.argv[2]),len(sys.argv)==3)
+    generate(Path(sys.argv[1]),Path(sys.argv[2]))

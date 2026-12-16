@@ -11,7 +11,7 @@
 <p>Un acierto exige que el tiempo al 90 % de recuperación del pulpejo quede a menos de medio segundo de la referencia simulada. El reloj comienza cuando el operador empieza a retirar el dedo.</p>
 <section>
 <div class="filters">
-<label>Examen<select id="exam"><option value="0">Principal</option><option value="1">Comprobación nueva</option></select></label>
+<label>Examen<select id="exam"><option value="2" selected>Ambos exámenes</option><option value="0">Principal</option><option value="1">Comprobación nueva</option></select></label>
 <label>Escenario<select id="bank"><option value="">Todos</option><option value="mezcla30">Tiempos y luz</option><option value="habitual30">Habitual</option><option value="final30">Inicio idéntico</option><option value="camara30">Otras cámaras</option><option value="negativos30">Solo señuelos</option></select></label>
 <label>T90 simulado<select id="band"><option value="">Todos</option><option value="0,3">Menos de 3 s</option><option value="3,4">3 a menos de 4 s</option><option value="4,5">4 a menos de 5 s</option><option value="5,6">5 a menos de 6 s</option><option value="6,8">6 a menos de 8 s</option><option value="8,100">8 s o más</option><option value="6,100">6 s o más</option></select></label>
 <label>Operador<select id="glove"><option value="">Todos</option><option value="1">Con guante</option><option value="0">Sin guante</option></select></label>
@@ -46,6 +46,7 @@ const $=id=>document.getElementById(id)
 const fmt=(v,k=2)=>v.toLocaleString('es-CL',{minimumFractionDigits:k,maximumFractionDigits:k})
 const pct=(n,d)=>d?fmt(100*n/d,1)+' %':'—'
 const str=v=>v==null?'Sin cifra':fmt(v)+' s'
+data.exams.push(data.exams[0].concat(data.exams[1]))
 const filters=['exam','bank','band','glove','neighbor']
 function refresh(){
  const ex=Number($('exam').value||0)
@@ -53,9 +54,9 @@ function refresh(){
  const range=$('band').value.split(',').map(Number)
  const pos=rows.filter(r=>r.t!=null&&(!$('band').value||(r.t>=range[0]&&r.t<range[1])))
  const ctrl=rows.filter(r=>r.t==null)
- const names=['Capilar 29','Capilar 30',...(ex?['Contraste de brillo','Intersección']:['Admisión de 29','Más permisivo','Compacto'])]
+ const names=['Capilar 29','Capilar 30',...(ex===2?[]:ex?['Contraste de brillo','Intersección']:['Admisión de 29','Más permisivo','Compacto'])]
  $('title').textContent='Capilar 30 en '+pos.length+' recuperaciones y '+ctrl.length+' controles'
- $('definition').textContent=ex?'El contraste de brillo comprueba el color en varias zonas. La intersección exige que 29 y 30 acepten el mismo video. Ambos conservan el tiempo de 30.':'La fila «Admisión de 29» calcula el tiempo nuevo en los videos que aceptaba 29. Los lectores permisivo y compacto son alternativas experimentales.'
+ $('definition').textContent=ex===2?'Resumen descriptivo de los dos exámenes independientes. Solo se incluyen los dos lectores que permanecieron sin cambios.':ex?'El contraste de brillo comprueba el color en varias zonas. La intersección exige que 29 y 30 acepten el mismo video. Ambos conservan el tiempo de 30.':'La fila «Admisión de 29» calcula el tiempo nuevo en los videos que aceptaba 29. Los lectores permisivo y compacto son alternativas experimentales.'
  const results=names.map((name,i)=>{
   const e=pos.filter(r=>r.times[i]!=null).map(r=>Math.abs(r.t-r.times[i]))
   const h=e.filter(d=>d<.5).length
@@ -82,7 +83,7 @@ $('clip').innerHTML=data.demo.map((r,i)=>'<option value="'+i+'">'+r.name+'</opti
 $('clip').onchange=show
 $('start').onclick=()=>{const v=$('video');v.currentTime=data.demo[Number($('clip').value||0)].onset;v.play().catch(()=>{})}
 filters.forEach(id=>$(id).onchange=refresh)
-$('reset').onclick=()=>{filters.forEach(id=>$(id).value=id==='exam'?'0':'');refresh()}
+$('reset').onclick=()=>{filters.forEach(id=>$(id).value=id==='exam'?'2':'');refresh()}
 refresh()
 show()
 </script>
