@@ -11,7 +11,7 @@ import sensores26
 import observar26
 from fisica import remaining
 
-SETS={'estudio':(27110,420,3),'margen':(27120,144,2),'examen':(27130,300,7)}
+SETS={'estudio':(27110,420,3),'margen':(27120,144,2),'examen':(27130,300,7),'interferencia':(27140,96,6)}
 PROFILES=['auto','fija','calida','desconocida','variable','curva']
 
 

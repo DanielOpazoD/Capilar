@@ -18,3 +18,7 @@ El brazo secundario de recuperación exige rechazo previo a 25, evidencia tempor
 Un acierto requiere error absoluto < 0,50 s. Las abstenciones en señal son objetivos incumplidos. Cualquier cifra en un nulo es falso positivo. Informar rendimiento entre lecturas y entre todas las señales. Remuestrear 10.000 veces por escena. Comparar errores, P90, aciertos, cobertura, falsos positivos, intervalos, guantes, presencia del vecino, cámara, duración y estado de iluminación. No tratar variantes de una misma escena como muestras independientes.
 
 Se heredan los objetivos exigentes del examen de 26. Diferencia de aciertos con límite inferior positivo, sin nuevos falsos positivos, sin caída de aciertos por cámara, sin pérdida en limpio, desplazamiento mediano ≤ 0,20 s entre A con y sin brillo, ≥ 95 % de orden correcto en al menos 100 pares intercambiados, pendiente de sangre entre 0,95 y 1,05 y el intervalo de pendiente de brillo dentro de ±0,10. Se añade la meta de error absoluto medio < 0,50 s. Se comunican todos los fallos. Nada se promociona a la aplicación en esta ronda.
+
+### Ensayo adversario separado
+
+96 escenas adicionales, 288 señales y 288 nulos. En cada escena se compara el mismo relleno sin foco añadido, con una franja de luz sobre la falange y con un foco coloreado sobre la punta. Se repite sin relleno. La iluminación es artificial y sus intensidades de pico no se han medido en dedos reales. Medir qué cambia cuando los testigos de referencia reciben la interferencia y cuando sólo la recibe el pulpejo. El conjunto no determina ningún umbral.
