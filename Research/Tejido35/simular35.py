@@ -15,11 +15,16 @@ from extraer33 import BUILD
 
 ROOT=BUILD/'r35'
 SETS={'forma':(710001,160),'elige':(720001,64),'ajusta':(730001,48),
-      'examen':(740001,160),'reto':(750001,160),'focos':(760001,64)}
+      'examen':(740001,160),'reto':(750001,160),'focos':(760001,64),'destellos':(780001,280)}
 cv.setNumThreads(1)
 
 
 def design(seed,bank):
+    if bank=='destellos':
+        for row in design(seed,'reto'):
+            if row['kind'] in ('foco','doble'):
+                yield row
+        return
     original=next(design34(seed,'prueba'))
     rng=np.random.default_rng([35001,seed])
     u=rng.uniform

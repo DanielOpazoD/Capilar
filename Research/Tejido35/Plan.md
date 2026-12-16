@@ -15,3 +15,9 @@ Añadir 64 familias de iluminación intensa desde 760001, con foco móvil reforz
 ## Comparación secundaria de brillo fijada en desarrollo
 
 En las familias de desarrollo quedaron dos controles aceptados con reflejo fuerte y muy poco soporte de las zonas corregidas. Como alternativa, exigir que se conserve al menos el 5 % del peso inicial entre 0,50 y 1,65 s o al menos el 20 % del peso en la ventana de 0,50 a 10 s. En desarrollo la regla retiraría 17 maniobras positivas y dos falsas alarmas. Compararla aparte en el examen por sus efectos sobre alarmas, cobertura y aciertos. No usarla para elegir la política principal. Se probaron también en desarrollo variantes con 4 % inicial o con 18, 25 y 30 % en la otra ventana.
+
+## Controles y verificaciones complementarios tras congelar el motor
+
+La revisión de Fable solicitó más controles móviles y una medición de la información que sobrevive a la compresión. Sin revisar las puntuaciones del examen principal ni cambiar la política, añadir 280 familias de dos controles con foco móvil desde 780001. Informar las 560 observaciones por separado y junto a los 640 controles móviles del examen. Medir por clave cualquier alarma nueva. Los 480 controles sin foco del examen se mantienen en sus denominadores originales.
+
+Como comprobación ideal, simular en las primeras 64 familias del examen una referencia adicional al 10 % de déficit durante la recuperación, con la misma geometría, cámara, vecino, foco e intensidad y otra realización de ruido. Medir el cruce monótono frente a esa referencia conocida sobre el área real del pulpejo. Es un diagnóstico artificial con información privilegiada, ajeno al modelo por archivo. Comprobar también qué se observa si se interrumpe el video antes del cruce.
