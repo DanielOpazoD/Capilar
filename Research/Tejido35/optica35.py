@@ -64,9 +64,7 @@ def spectral(lin,base,mask,unclipped):
     return diff.clip(-1.2,2.5),shine.clip(-.6,2.),residual.clip(0.,1.),a,b,(det/(aa*bb))
 
 
-def encode(x,mode='tejido',end=21.3,diagnostics=False):
-    if mode not in MODES:
-        raise ValueError('Vista desconocida')
+def corrected(x,end):
     z=np.log(x[:,:,:261].reshape(len(x),len(AXIS),87,3).clip(.025,.99))
     valid=x[:,:,-1:]*(T<=end)
     duration=(T*valid).max(1,keepdims=True)
@@ -83,6 +81,13 @@ def encode(x,mode='tejido',end=21.3,diagnostics=False):
     ref=proximal+.32*np.clip(far-proximal,-.040,.040)+.14*np.clip(back-proximal,-.030,.030)
     light=change[:,:,:50]-ref[:,:,None]
     base=tail[:,:,:50]
+    return z,valid,change,proximal,far,back,ref,light,base
+
+
+def encode(x,mode='tejido',end=21.3,diagnostics=False):
+    if mode not in MODES:
+        raise ValueError('Vista desconocida')
+    z,valid,change,proximal,far,back,ref,light,base=corrected(x,end)
     dr,dg,db=np.moveaxis(light,3,0)
     h=dg-dr
     k=db-dr

@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 import numpy as np
 from sklearn.ensemble import ExtraTreesClassifier
-from campos35 import ROOT,AXIS,source,TEST
+from campos35 import ROOT,AXIS,TEST
+from arboles35 import store,predict as score_forest
 from laboratorio35 import manifest,save,gather,report,join
 from decidir35 import signals,load
 from evaluar35 import apply
@@ -43,35 +44,15 @@ def train():
     model=ExtraTreesClassifier(n_estimators=256,random_state=35095,min_samples_leaf=3,
                               max_features='sqrt',class_weight='balanced',n_jobs=2)
     model.fit(np.vstack(x),y)
-    # Formato numérico reproducible. No cargar objetos serializados de Python.
-    packed={}
-    for i,tree in enumerate(model.estimators_):
-        a=tree.tree_
-        packed[str(i)]=np.column_stack([a.feature,a.threshold,a.children_left,a.children_right,
-                                        a.value[:,0,1]/a.value[:,0].sum(1)])
     file=ROOT/'sombra.npz'
-    np.savez_compressed(file,**packed)
+    store(model,file)
     print('Formación',len(y),sum(y),sha256(file.read_bytes()).hexdigest(),flush=True)
     keys,z=features('elige')
     np.testing.assert_allclose(predict(z),model.predict_proba(z)[:,1],atol=1.e-7)
 
 
 def predict(z):
-    scores=[]
-    with np.load(ROOT/'sombra.npz') as f:
-        for k in f.files:
-            a=f[k]
-            ix=np.zeros(len(z),int)
-            while True:
-                q=a[ix]
-                valid=q[:,2]>=0
-                if not valid.any():
-                    break
-                v=q[valid]
-                yes=z[valid,v[:,0].astype(int)]<=v[:,1]
-                ix[valid]=np.where(yes,v[:,2],v[:,3]).astype(int)
-            scores.append(a[ix,4])
-    return np.mean(scores,0)
+    return score_forest(z,ROOT/'sombra.npz')
 
 
 def compare(bank):
