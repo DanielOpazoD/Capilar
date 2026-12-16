@@ -25,3 +25,13 @@ Como comprobación ideal, simular en las primeras 64 familias del examen una ref
 ## Dos verificaciones exploratorias tras la consulta de Fable
 
 Sin modificar 35 ni consultar el examen nuevo, probar dos alternativas. Primero, imponer descenso monótono al déficit medio que predicen las seis redes con separación óptica y localizar el 10 % por interpolación, sin promediar los relojes. Solo se considera un cruce si la curva observada lo encierra. Comprobar efecto del truncamiento en los mismos pares. Segundo, entrenar un detector adicional de luz con estadísticas temporales de las dos vistas de formación y las familias intensas de desarrollo, usando árboles aleatorios. Solo puede vetar una lectura de 35 con señal de luz y probabilidad de tejido por debajo de 0,50. Mantenerlo como experimento complementario y cuantificar cuántos aciertos cuesta por alarma evitada.
+
+## Diagnóstico posterior a la puntuación
+
+La comprobación del cruce isotónico en trayectorias cortas mostró cruces prematuros. Repetir el análisis de extremo a extremo, retirando del archivo los cuadros posteriores al T90 real menos 1 s y, como contraste, más 1 s. Usar las mismas 392 lecturas lentas completas. Volver a detectar el dedo en cada MP4. Comprobar si el límite superior del intervalo ya calibrado supera el último instante seguido. Es un aviso descriptivo por archivo, sin cambiar el reloj, el intervalo, la admisión o los resultados principales. Un intervalo que cabe en la grabación tampoco garantiza la meseta.
+
+## Protección del lector de investigación posterior al examen
+
+Al recortar los MP4 se observaron 17 cifras prematuras entre 392 casos cortados antes del T90. El límite del intervalo alertó en dos. Para que la herramienta por archivo distinga cuándo está fuera del régimen del nuevo examen, su salida normal exigirá soporte hasta el último instante de su malla de estudio (21,25 s desde la retirada estimada). Esta medida de precaución posterior no se atribuye al algoritmo congelado. Separar sus efectos de las cifras del examen original y dejar disponible el método original para reproducción interna.
+
+Evaluar el coste con 48 familias nuevas desde 790001, una maniobra rápida o media y dos lentas por mano, y 48 familias distintas de controles de foco intenso desde 791001 con dos controles por mano. Cortar cada grabación a 12, 15 y 18 s después de la retirada real, además de la duración original. Volver a procesar el MP4 sin pasar etiquetas a la red. Publicar cifras, aciertos, error y alarmas del reloj congelado, cambios frente al video completo y lecturas que conservaría la protección. No seleccionar el límite con estos datos.
