@@ -27,7 +27,7 @@ def build(seed):
     u = np.maximum(0.,t-truth+rng.uniform(.29,.6))
     # La cámara comienza a moverse antes que el operador y vuelve al reposo.
     offset = np.column_stack([np.sin(17*u),np.sin(11*u+phase)-np.sin(phase)])
-    offset *= rng.uniform(.8,2.6)*np.minimum(1.,9*u)*np.exp(-u/.56)[:,None]
+    offset *= rng.uniform(.8,2.6)*(np.minimum(1.,9*u)*np.exp(-u/.56))[:,None]
     jitter = im.copy()
     fake = np.repeat(im[np.argmin(abs(t-truth+.21))][None],len(t),axis=0)
     for k in np.flatnonzero(np.max(abs(offset),1)>.01):
