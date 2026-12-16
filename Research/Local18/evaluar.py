@@ -82,9 +82,14 @@ def report(rows,pairs):
         groups[str(i)] = [r for r in rows if r['registro']=='completo' and int(float(r['t90']))==i]
     result = {k:summary(v) for k,v in groups.items()}
     result['pares'] = pairs
-    result['errores_por_familia'] = {k:precision([r for r in rows if r['familia']==k
-        and r['registro']=='completo' and r['kind']=='cifra']) for k in sorted(
-            {r['familia'] for r in rows if r['registro']=='completo'})}
+    for key in ['familia','retencion','fps']:
+        def by_factor(label):
+            group = [r for r in rows if r['registro']=='completo' and r[key]==label]
+            return dict(n=len(group), cifras=precision([r for r in group if r['kind']=='cifra']),
+                        extras=precision([r for r in group if 'extra' in r]),
+                        intervalos=sum(r['kind']=='intervalo' for r in group))
+        result[key] = {v:by_factor(v) for v in sorted(
+            {r[key] for r in rows if r['registro']=='completo'})}
     result['extra_por_metodo'] = {k:precision([r for r in rows if r['registro']=='completo'
         and r.get('extra')==k]) for k in ('color_repetido','cruce_y_ajuste')}
     result['controles_aceptados'] = [{k:r[k] for k in ['lote','id','scene','brillo','kind']}
