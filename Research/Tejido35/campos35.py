@@ -22,9 +22,9 @@ def source(bank):
     return ROOT/bank if bank in SETS else previous(bank)
 
 
-def grid(o):
+def grid(o,*,minimum=9.99,samples=36):
     t=np.asarray(o['t'])
-    if t.ndim!=1 or len(t)<24 or t[-1]<9.99 or t[0]>.85 or not np.all(np.diff(t)>0):
+    if t.ndim!=1 or len(t)<24 or t[-1]<minimum or t[0]>.85 or not np.all(np.diff(t)>0):
         raise ValueError('Trayectoria insuficiente')
     use=t<=21.45
     t=t[use]
@@ -36,7 +36,7 @@ def grid(o):
     w=np.clip((AXIS-t[j-1])/(t[j]-t[j-1]),0.,1.).astype('f')[:,None]
     a=y[j-1]*(1.-w)+y[j]*w
     seen=(np.minimum(abs(t[j]-AXIS),abs(t[j-1]-AXIS))<.12)&(AXIS<=t[-1]+1.e-5)&(AXIS>=t[0]-1.e-5)
-    if seen.sum()<36 or not np.isfinite(a).all():
+    if seen.sum()<samples or not np.isfinite(a).all():
         raise ValueError('Color o soporte insuficiente')
     return np.column_stack([a,seen]).astype('f')
 

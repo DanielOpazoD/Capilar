@@ -74,7 +74,7 @@ def raw(o):
     return np.concatenate([o['aligned'],o['central'],o['shaft'],o['background'][:,None]],1)
 
 
-def paired(t,precise,o):
+def paired(t,precise,o,*,with_legacy=True):
     # Interpolar posición solo a distancias cortas. No aceptar tiempos nuevos
     # durante huecos ni suavizar la retirada o adelantar la primera observación.
     ts=o['t']+o['onset']
@@ -92,11 +92,11 @@ def paired(t,precise,o):
     # Separar el recálculo en coma flotante de la incorporación de muestras.
     avg=np.add.reduceat(rgb,np.r_[0,np.flatnonzero(np.diff(ids))+1],axis=0)
     avg/=np.bincount(ids).astype('f')[:,None,None]
-    return dict(u=raw(o),f=fp,a=avg,n_raw=int(keep.sum()),t=o['t'],x=features(o),
+    return dict(u=raw(o),f=fp,a=avg,n_raw=int(keep.sum()),t=o['t'],x=features(o) if with_legacy else None,
                 onset=o['onset'],quality=o['quality'],xy=o['xy'],tip=o['tip'],pose=o['pose'])
 
 
-def anatomy(frames,base):
+def anatomy(frames,base,*,eligible=usable):
     # La aplicación del testigo se puede comprobar aunque el detector original
     # no emita cifra. No se le facilita duración, identidad ni etiquetas.
     from seguir32 import pose,localize,load,observe_samples,anchor,identity
@@ -108,7 +108,7 @@ def anatomy(frames,base):
     if tip is None:
         return None,'sin punta',{}
     o=observe_samples(frames,pose(base.parent/'r24'),anchor=tip)
-    if not usable(o):
+    if not eligible(o):
         return None,'seguimiento',{}
     reasons=identity(o,z)
     c,m=witness(frames[1][z['pre']],load(base/'testigo32.pt'))
