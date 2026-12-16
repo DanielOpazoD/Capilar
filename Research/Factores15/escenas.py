@@ -272,9 +272,9 @@ class Camera:
         self.pixels.update(pixels)
 
 
-def render(task,extra=()):
+def render(task,extra=(),camera_type=Camera):
     name,i,a=task
-    camera=Camera(a)
+    camera=camera_type(a)
     camera.extra=extra
     observed=a.kind!='control'
     if observed:

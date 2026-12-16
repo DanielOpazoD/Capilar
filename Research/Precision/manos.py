@@ -154,6 +154,7 @@ def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recor
     im=base+gain*((1-a1)*g+a1*g2)
 
    if k in ['otro_dedo','vecino_cambia','dos_pulsos','dos_dedos']:im+=other*g
+   if getattr(stress,'neighbor_pulse',False):im+=other*g
    if k=='varios':im+=gain*math.exp(-25*(q-.87)**2)
    im=cv.warpAffine(im,np.float32([[1,0,dx],[0,1,dy]]),(w,h),borderMode=cv.BORDER_REPLICATE)
    offset=max(0,(start-t)/.13,q/lag)

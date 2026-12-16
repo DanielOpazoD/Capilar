@@ -69,7 +69,7 @@ def track(im,x,y,r):
         cv.remap(im[k:k+150].reshape(-1,90,3),mx[k:k+150],my[k:k+150]-k*160,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE) for k in range(0,len(im),150)])
     return colors.reshape(len(im),7,-1,3).mean(axis=2,dtype='f'),np.asarray(qs),xx[:,0],yy[:,0]
 
-def traces(t,im,start,fps):
+def traces(t,im,start,fps,contact=None):
     start=onset(t,im,start)
     if start<1 or start>=len(t)-3:return None
     pre=im[max(0,start-3):start].mean(axis=0)
@@ -81,6 +81,8 @@ def traces(t,im,start,fps):
         a=np.s_[y-d:y+d+1,x-d:x+d+1]
         return np.mean(abs(pre[a]-final[a]))
     ordered=sorted(candidates,key=coverage,reverse=True)
+    if contact is not None:
+        ordered=contact(t,im,start,ordered)
     x,y,r=ordered[0]
     colors,q,u,v=track(im[start:],x,y,r)
     return dict(t=t[start:]-t[start],onset=t[start],c=colors,q=q,u=u,v=v,
