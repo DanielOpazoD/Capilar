@@ -41,7 +41,7 @@ def usable(o):
             ('aligned','central','shaft','background','tip','xy','quality')) and o['tip'][2]>1)
 
 
-def features(o):
+def features(o,*,reference=None):
     if not usable(o):
         raise ValueError('Seguimiento insuficiente')
     t=np.asarray(o['t'],float)
@@ -51,7 +51,9 @@ def features(o):
         initial=np.arange(len(t))<3
     raw=np.concatenate([o['aligned'],o['central'],o['shaft'],o['background'][:,None]],1).astype(float)/255.
     rgb=np.log(np.clip(raw,.04,.98))
-    rest=np.median(rgb[last],axis=0)
+    rest=np.median(rgb[last],axis=0) if reference is None else reference
+    if rest.shape!=rgb.shape[1:] or not np.isfinite(rest).all():
+        raise ValueError('Referencia de color incompatible')
     z=rgb-rest
     shaft=z[:,50:86]
     # Reservar una franja de la falange para contrastar la referencia.

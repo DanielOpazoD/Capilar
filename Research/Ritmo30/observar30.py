@@ -28,7 +28,11 @@ def pose(root):
 def observe(path,model):
     # Los archivos anteriores están congelados por sus manifiestos. Reunir
     # aquí los dos grupos de medidas sin cambiar las referencias históricas.
-    t,im,seed,fps=sample(path)
+    return observe_samples(sample(path),model)
+
+
+def observe_samples(frames,model):
+    t,im,seed,fps=frames
     z=traces(t,im,seed,fps,contact=contact_order)
     if z is None:
         return {}
