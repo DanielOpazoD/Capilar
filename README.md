@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 26](Research/Temporal26/README.md) intercambia los tiempos de relleno y reflejo con ruido independiente. En 1.008 señales simuladas, 26C aumentó los aciertos con error inferior a medio segundo de 295 a 382. La sensibilidad al reflejo sigue por encima de la meta de 0,20 s. El laboratorio permanece separado de la app.
+
 La [ronda 25](Research/Temporal25/README.md) analiza el cambio de color, la iluminación y el movimiento conjuntamente. La confirmación sintética mejoró los aciertos en las mismas lecturas. La sensibilidad al reflejo lento sigue por encima del objetivo. Se mantiene fuera de la app.
 
 La [ronda 24](Research/Optica24/README.md) estima la orientación 3D, separa dos componentes de color y compara la compensación de cámara en dos bancos sintéticos. El error con reflejos lentos y la sensibilidad al lado de la luz mantienen el lector en investigación.

@@ -6,16 +6,18 @@ els.clock.value=.55;
 const env={document:{getElementById:k=>els[k]??=element()},Option:class {constructor(t,v){this.value=v}},
            cancelAnimationFrame(){},requestAnimationFrame(){}};
 vm.runInNewContext(script,env);
-const count=els.scene.opts.length; assert.equal(count,process.argv[2].endsWith('/Replica.html')?96:120);
+const cross=process.argv[2].endsWith('/Relojes.html');
+const count=els.scene.opts.length; assert.equal(count,process.argv[2].endsWith('/Replica.html')?96:cross?336:120);
 let pairs=0;
 const videos=new Set();
 for(let i=0;i<count;i++){
  els.scene.value=i;els.scene.onchange();
  for(let m=0;m<3;m++){
   els['m'+m].onclick();
-  for(let a=0;a<(m===2?1:2);a++){
+  const disabled=cross?m!==2:m===2;
+  for(let a=0;a<(disabled?1:2);a++){
    if(a)els.alt.onclick();
-   assert.equal(els.alt.disabled,m===2);
+   assert.equal(els.alt.disabled,disabled);
    assert.equal(els['m'+m]['aria-pressed'],'true');
    for(let v of [els.v0,els.v1]){
     v.onloadedmetadata();
