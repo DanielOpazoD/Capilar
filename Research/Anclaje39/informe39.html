@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 39 · ¿Cambia el T90 si sigo grabando?</title>
+<style>
+:root{--ink:#132f3d;--paper:#f5f7f4;--mute:#4d6571;--rule:#d3dfdf;--blue:#123c50;--mint:#e5f5ee;--green:#00735d;--bad:#b95132;--none:#dce4e5}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(980px,94%);margin:0 auto 56px}h1,h2,p{margin:0}h1{font-size:clamp(29px,4vw,42px);line-height:1.12;letter-spacing:-1.3px;margin:20px 0 12px}h2{font-size:21px;letter-spacing:-.4px;line-height:1.25;margin-bottom:8px}p{color:var(--mute);margin-bottom:12px}header{padding:26px 0 16px}header p{font-size:17px;max-width:84ch;color:var(--ink)}.top,.controls,.group,.legend,.cap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top,.cap{justify-content:space-between}.top{padding-bottom:12px;border-bottom:1px solid var(--rule)}.sup{font-size:12px;color:var(--green);font-weight:750;letter-spacing:1.6px}.label,.note,.cap,small,footer{color:var(--mute);font-size:13px}.label{font-weight:600}.group{gap:4px}.controls{justify-content:space-between;margin:15px 0}button{border:1px solid var(--rule);border-radius:7px;padding:9px 12px;color:var(--ink);background:white;font:600 14px -apple-system,sans-serif;cursor:pointer}button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}select{border:1px solid var(--rule);border-radius:6px;font:inherit;color:var(--ink);background:white;padding:6px}button:hover{border-color:var(--green)}button:focus-visible,a:focus-visible{outline:3px solid #dba739;outline-offset:2px}
+section,details{background:white;border:1px solid var(--rule);border-radius:15px;padding:21px 24px;margin:14px 0}.key{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#386071;color:white;border-radius:12px;overflow:hidden}.key div{background:var(--blue);padding:18px 22px}.key b{font-size:30px;letter-spacing:-1px;display:block;color:#acf0d7}.key span{display:block;font-size:14px}.note{margin:10px 0 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:7px 0 5px;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #e1e9e7}th:first-child,td:first-child{text-align:left}thead th{color:var(--mute);font-size:12px}tbody th{font-weight:650}.new{background:var(--mint)}.legend{gap:14px;margin-top:18px;color:var(--mute);font-size:13px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--color);margin-right:6px}.bar{height:17px;border-radius:4px;display:flex;overflow:hidden}.track{display:grid;grid-template-columns:92px 1fr 160px;gap:12px;align-items:center;margin:9px 0;font-size:14px}.track span:last-child{text-align:right;font-size:13px;color:var(--mute)}.good{background:var(--green)}.bad{background:var(--bad)}.none{background:var(--none)}.explain{background:#f4f7f6;border-left:3px solid var(--green);padding:12px 15px;font-size:14px;color:var(--ink);margin:16px 0 0}.caution{color:#943a20}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair section{margin:0;min-width:0}.pair td,.pair th{padding:8px 6px}summary{font-weight:650;cursor:pointer}details p{margin:12px 0 0}a{color:var(--green);font-weight:600}footer{padding:5px}
+#compact,#pan{display:none}
+@media(max-width:650px){#metrics{display:none}#compact,#pan{display:block}table{font-size:13px}#compact th,#compact td{padding:7px}#compact tbody td:last-child{background:var(--mint)}.scroll th:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--rule)}.scroll .new th:first-child{background:var(--mint)}}
+@media(max-width:770px){main{width:94%}.pair{grid-template-columns:1fr}.key div{padding:12px}.key span{font-size:12px}.key b{font-size:24px}section,details{padding:16px}button{font-size:13px;padding:8px 10px}.track{grid-template-columns:78px 1fr;gap:4px}.track span:last-child{grid-column:2;text-align:left}.legend{gap:10px}.top{gap:2px}th,td{padding:8px}.controls{gap:12px}.key{grid-template-columns:1fr 1fr}.key div:first-child{grid-column:span 2}.key b{line-height:1.2;margin-bottom:4px}}
+@media print{body{background:white}section,details,.pair,.key{break-inside:avoid}*{-webkit-print-color-adjust:exact}button[aria-pressed=false]{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><span class="sup">CAPILAR &nbsp; / &nbsp; LABORATORIO 39</span><span class="label">16 dic 2026 &nbsp; · &nbsp; Solo simulaciones</span></div>
+<h1>¿Cambia el T90 si sigo grabando?</h1>
+<p>Una vez confirmada la cifra, permanece igual al añadir cuadros al final. El riesgo es fijar demasiado pronto un tiempo equivocado.</p>
+<div class="cap"><div class="group" id="bank" aria-label="Experimento"><button>Examen 39</button><button>Prueba 39B</button><button>Prueba 39C</button></div><span id="context"></span></div>
+</header>
+<div class="key" id="headline" aria-live="polite"></div>
+<p class="note" id="evidence"></p>
+<section>
+<h2>Precisión y cobertura en rellenos de 10 a 18 s</h2>
+<p>El T90 es el tiempo desde el primer movimiento de retirada hasta el 90 % de recuperación del color del pulpejo. El T99 solo indica un momento posterior simulado, cerca del reposo.</p>
+<div class="controls"><div class="group" id="ref" aria-label="Punto de corte"><button>Tras el T90</button><button>Tras el T99</button></div>
+<div class="group" id="dt" aria-label="Tiempo de grabación adicional"><button>Los 3 cortes</button><button>+1 s</button><button>+3 s</button><button>+4,5 s</button></div></div>
+<p class="note" id="denom"></p>
+<div class="legend"><span style="--color:var(--green)">Error &lt; 0,50 s</span><span style="--color:var(--bad)">Error ≥ 0,50 s</span><span style="--color:var(--none)">Sin cifra</span></div>
+<div id="bars"></div>
+<div class="scroll" id="metrics"></div><div id="compact"></div><p class="note" id="unique"></p>
+<p class="note">La cobertura divide las cifras por los cortes disponibles. La precisión indica cuántas cifras tienen error menor de 0,50 s. El error medio es absoluto y solo incluye cifras emitidas.</p>
+<div class="explain" id="shared"></div>
+</section>
+<div class="pair">
+<section><h2>Al alargar la grabación</h2><p>Seguimiento de las cifras emitidas a los 20 s de la retirada al extender el video hasta los 35 s.</p><div id="stable" class="scroll"></div><p id="drift" class="note"></p></section>
+<section><h2>Falsas alarmas</h2><p id="negatives"></p><div id="safety" class="scroll"></div><p id="files" class="note"></p></section>
+</div>
+<section>
+<div class="cap"><h2>Una misma mano, varios finales</h2><label>Mano simulada &nbsp;<select id="sample"></select></label></div>
+<p id="selected"></p><small id="pan">Desliza la tabla para ver todos los finales →</small><div id="example" class="scroll"></div>
+<p class="note">Cada columna es una copia de la misma grabación hasta el tiempo indicado, contado desde la retirada. El guion indica que el lector no dio una cifra en ese corte. El selector incluye todos los casos de 10 a 18 s por orden de generación. Se abre en la primera mano leída por ambos a los 20 s, si la hay.</p>
+</section>
+<section>
+<h2>Cuándo se fijó la cifra</h2><p id="when"></p>
+<div class="scroll" id="timing"></div><div id="errors"></div>
+</section>
+<details><summary>Otros tiempos, guantes y varios dedos</summary>
+<p id="contextGroups"></p><div id="subgroups" class="scroll"></div>
+<p>Para los tiempos de hasta 10 s se agrupan los seis cortes tras T90 y T99. Las demás filas usan los tres cortes de la referencia seleccionada. Los grupos se superponen.</p></details>
+<details><summary>Método, límites y archivos</summary>
+<p>En cada instante el lector vuelve a localizar el pulpejo usando solo los cuadros disponibles hasta entonces. Comprueba la posición del contacto y el comienzo de la retirada. La primera confirmación queda fija aunque cambie la luz o el seguimiento más tarde. El color anterior a la presión se usa para comprobar coherencia.</p>
+<p>La estabilidad se aplica cuando se conservan los cuadros iniciales y sus marcas de tiempo. En el examen 39, añadir medio segundo de reposo al inicio hizo perder 23 de 79 cifras y cambió otras 12 en al menos 0,50 s. No se ha demostrado estabilidad al recodificar ni al cambiar de cámara.</p>
+<p>El lector de comparación es Capilar 38 con confirmación. Las pruebas usan familias de manos distintas del mismo entorno de simulación. Cada archivo admite varios cortes correlacionados. Los intervalos del 95 % se calcularon remuestreando 5.000 veces las familias completas.</p>
+<p>Las pruebas B y C se diseñaron una después de otra, con nuevas manos simuladas. Cada modelo se compara con 38 en su propio banco. La reserva 2.1.5 quedó fuera. No hay validación clínica ni indicación para interrumpir la grabación.</p>
+<p id="demo39"></p>
+<p><a href="Cortes39.csv">Cortes de 39</a> &nbsp; · &nbsp; <a href="Cortes39B.csv">Cortes de 39B</a> &nbsp; · &nbsp; <a href="Cortes39C.csv">Cortes de 39C</a> &nbsp; · &nbsp; <a href="Revision-Neon.md">Revisión de Gemini Neon</a></p>
+</details>
+<footer>Capilar · Investigación local en video sintetizado. Las aplicaciones de Mac y iPhone conservan su motor anterior.</footer>
+</main>
+<script>
+const data=__DATA39__;
+const id=s=>document.getElementById(s), put=(k,v)=>id(k).innerHTML=v;
+const num=(x,n=0)=>x==null?'—':Number(x).toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>x==null?'—':num(x*100,1)+' %', sec=x=>x==null?'—':num(x,2)+' s';
+const state={bank:0,ref:0,dt:0};
+function table(keys,rows){return '<table><thead><tr>'+keys.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(String(r[0]).startsWith('39')?'new':'')+'"><th scope="row">'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function detail(){
+ const test=data[state.bank],v=test.files[Number(id('sample').value)],key=['39','39B','39C'][state.bank];
+ const order=['antes','t90_1','t90_3','t90_4.5','f20','f27','f35'].map(x=>v.views[x]).filter(r=>r[0]!=null).sort((a,b)=>a[0]-b[0]);
+ put('selected','El T90 simulado de esta mano es <b>'+sec(v.t)+'</b>.');
+ put('example',table(['Fin del video',...order.map(r=>sec(r[0]))],[['38 conf.',...order.map(r=>sec(r[1]))],[key,...order.map(r=>sec(r[2]))]]));
+}
+id('sample').onchange=detail;
+function draw(){
+ for(const k of Object.keys(state))Array.from(id(k).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===state[k]));
+ const test=data[state.bank],a=test.metrics,key=['39','39B','39C'][state.bank],modes=['38c',key],ref=state.ref?'t99':'t90',w=a[ref],m=state.dt?w.windows[ref+'_'+['','1','3','4.5'][state.dt]]:w.pooled;
+ if(id('sample').dataset.bank!==key){
+  put('sample',test.files.map((v,i)=>'<option value="'+i+'">'+(i+1)+' · '+sec(v.t)+'</option>').join(''));
+  id('sample').dataset.bank=key;
+  id('sample').value=String(Math.max(0,test.files.findIndex(v=>v.views.f20[1]!=null&&v.views.f20[2]!=null)));
+ }
+ detail();
+ const label=k=>k=='38c'?'38 conf.':k;
+ const v=test.video,fp=a.safety,cn=fp.all,eligible=a.audit[key].long;
+ put('context',num(a.total.files)+' videos · '+num(a.total.hands)+' familias · '+num(a.total.cuts)+' cortes programados');
+ put('headline',[[v.identical+' de '+v.n,'cifras idénticas al reabrir el MP4 cortado y el completo'],[num(v.tail)+' de '+v.n,'sin cambios con el final en blanco'],[cn['38c'].files+' → '+cn[key].files,'videos con falsa alarma de 38 a '+key]].map(r=>'<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join(''));
+ put('evidence','Se comprobaron todas las cifras emitidas, incluidas las prematuras. La estabilidad de una cifra no garantiza su exactitud. Se mantiene el motor anterior en las aplicaciones.');
+ put('denom',num(m[key].n)+' cortes disponibles de '+num(eligible*(state.dt?1:3))+' posibles en '+eligible+' videos.'+(eligible*(state.dt?1:3)>m[key].n?' El límite de 40 s deja fuera '+num(eligible*(state.dt?1:3)-m[key].n)+'.':''));
+ put('bars',modes.map(k=>{const s=m[k],counts=[s.hits,s.measured-s.hits,s.n-s.measured];return '<div class="track"><b>'+label(k)+'</b><div class="bar">'+counts.map((n,j)=>'<div class="'+['good','bad','none'][j]+'" style="width:'+n*100/s.n+'%" title="'+num(n)+' de '+num(s.n)+'"></div>').join('')+'</div><span>'+counts.map(n=>num(n)).join(' &nbsp; / &nbsp; ')+'</span></div>'}).join(''));
+ put('metrics',table(['Lector','Cifras','Cobertura','Aciertos','Precisión','Error medio','Error ≥ 1 s'],modes.map(k=>{const x=m[k];return [label(k),x.measured,pct(x.coverage),x.hits,pct(x.accuracy),sec(x.mae),x.over1]})));
+ const rows=Array.from(id('metrics').querySelectorAll('tr')).map(r=>Array.from(r.cells,c=>c.textContent));
+ put('compact',table(['Indicador',label('38c'),key],rows[0].slice(1).map((name,i)=>[name,rows[1][i+1],rows[2][i+1]])));
+ if(!state.dt){
+  const count=state.ref?w.paired.hands:eligible;
+  put('unique','Al contar una sola vez cada video con al menos un corte disponible, 38 dio una cifra en <b>'+m['38c'].clips+' de '+count+'</b> y '+key+' en <b>'+m[key].clips+' de '+count+'</b>. Al menos un corte resultó acertado en '+m['38c'].hit_clips+' y '+m[key].hit_clips+' videos, respectivamente.');
+ }else put('unique','');
+ const p=w.paired,all=p.common,ic=p.hits_pp;
+ put('shared',state.dt?'Por cada 100 cortes disponibles, 38 acierta '+num(m['38c'].hits*100/m['38c'].n,1)+' y '+key+' acierta '+num(m[key].hits*100/m[key].n,1)+'.':
+ 'En los '+all[key].measured+' cortes medidos por ambos lectores, el error medio pasa de <b>'+sec(all['38c'].mae)+'</b> a <b>'+sec(all[key].mae)+'</b>. La diferencia de aciertos por 100 cortes disponibles es '+num(ic.d,1)+' (intervalo del 95 % de '+num(ic.ci[0],1)+' a '+num(ic.ci[1],1)+').');
+ const d=a.stability['f20-f35'],late=a.stability['t99_1-t99_4.5'];
+ put('stable',table(['Lector','Iniciales','Iguales','Cambian','Perdidas'],modes.map(k=>[label(k),d[k].issued,d[k].kept,d[k].n-d[k].kept,d[k].lost])));
+ put('drift','Entre +1 y +4,5 s tras el T99, '+key+' conservó '+late[key].kept+' de '+late[key].issued+' cifras intactas. En 38, '+late['38c'].lost+' de '+late['38c'].issued+' dejaron de emitirse.');
+ put('negatives',num(cn.tested.cuts)+' cortes en controles, estancamientos o antes del cruce real simulado. Cada video puede aportar varios cortes.');
+ put('safety',table(['Situación','Cortes','38 conf.',key],[['control','Control óptico'],['incompleto','Se estanca'],['antes','Antes del T90'],['all','Total']].map(([k,l])=>[l,num(fp[k].tested.cuts),fp[k]['38c'].cuts,fp[k][key].cuts])));
+ put('files','Las familias con al menos una falsa alarma pasaron de '+cn['38c'].hands+' a '+cn[key].hands+' sobre '+cn.tested.hands+'.');
+ const u=a.audit[key];
+ put('when','De '+u.long+' videos prolongados, '+u.delay.n+' recibieron cifra después del T90 verdadero. En estos, la espera mediana fue '+sec(u.delay.median)+'. Las demás grabaciones quedaron sin cifra o se confirmaron antes de tiempo.');
+ put('timing',table(['Después del T90','+1 s','+3 s','+4,5 s','+5 s','+10 s'],[['Cifras acumuladas',...['1.0','3.0','4.5','5.0','10.0'].map(j=>u.by_time[j])]]));
+ put('errors',u.premature?'<p class="note caution">Al revisar todos los instantes de decisión de '+key+' se encontraron '+u.premature+' cierres indebidos. Una cifra puede haberse fijado antes del cruce aunque el corte evaluado ya sea posterior.</p><div class="scroll">'+table(['T90 simulado','T90 estimado','Cierre desde retirada','Adelanto del cierre'],u.cases.map(c=>[c.T?sec(c.T):'Sin cruce',sec(c.t90),sec(c.at-c.start),c.T?sec(c.T+c.start-c.at):'—']))+'</div>':'<p class="note">No se detectaron cierres indebidos en este banco. El riesgo en otras grabaciones sigue abierto.</p>');
+ const entries=[['Hasta 8 s',a.short],['Más de 8 a 10 s',a.middle],...[['10a12','10 a 12 s'],['12a14','12 a 14 s'],['14a16','14 a 16 s'],['16a18','16 a 18 s'],['guante','Con guantes'],['sinGuante','Sin guantes'],['tres','Tres dedos'],['vecino','Dedo vecino'],['intenso','Reflejos intensos']].map(([k,l])=>[l,w.groups[k]])];
+ put('contextGroups','Cada columna compara 38 con confirmación y '+key+'. Los aciertos requieren un error inferior a 0,50 s.');
+ put('subgroups',table(['Grupo','Disponibles','Cifras','Aciertos','Error medio'],entries.map(([l,x])=>[l,x[key].n,...['measured','hits','mae'].map(f=>modes.map(k=>f=='mae'?sec(x[k][f]):x[k][f]).join(' → '))])));
+}
+for(const k of Object.keys(state))Array.from(id(k).children).forEach((b,i)=>b.onclick=()=>{state[k]=i;draw()});
+draw();
+</script>
+</body>
+</html>
