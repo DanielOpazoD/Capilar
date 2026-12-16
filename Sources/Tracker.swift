@@ -1,4 +1,5 @@
 import AVFoundation
+import Accelerate
 import Foundation
 
 // Plantilla de textura sobre el rojo. El color de recuperación se estima
@@ -96,6 +97,7 @@ struct FrameMapper {
   let orient: CGAffineTransform
   let w, h: Int
   private var lut = [Int]()
+  private var direct = false
   private var previousStride = 0, previousWidth = 0, previousHeight = 0
 
   init(sz: CGSize, orient: CGAffineTransform, w: Int, h: Int) {
@@ -110,6 +112,7 @@ struct FrameMapper {
       let bounds = CGRect(origin: .zero, size: sz).applying(orient)
       lut.removeAll(keepingCapacity: true)
       let inverse = orient.inverted()
+      direct = width == w && height == h
       for y in 0..<h {
         for x in 0..<w {
           let display = CGPoint(
@@ -118,6 +121,7 @@ struct FrameMapper {
           let raw = display.applying(inverse)
           let col = max(0, min(width - 1, Int(raw.x * Double(width) / sz.width)))
           let line = max(0, min(height - 1, Int(raw.y * Double(height) / sz.height)))
+          if line != y || col != x { direct = false }
           lut.append(line * row + col * 4)
         }
       }
@@ -126,6 +130,17 @@ struct FrameMapper {
       previousHeight = height
     }
     var buffer = [UInt8](repeating: 0, count: 3 * w * h)
+    // Usar SIMD solo si cada centro de píxel coincide con la tabla exacta.
+    // Conservar el paso de fila de Core Video y descartar alfa sin desmultiplicar.
+    if direct {
+      var src = vImage_Buffer(data: UnsafeMutableRawPointer(mutating: ptr),
+                              height: vImagePixelCount(h), width: vImagePixelCount(w), rowBytes: row)
+      let status = buffer.withUnsafeMutableBytes { bytes in
+        var dst = vImage_Buffer(data: bytes.baseAddress, height: src.height, width: src.width, rowBytes: w * 3)
+        return vImageConvert_BGRA8888toRGB888(&src, &dst, vImage_Flags(kvImageDoNotTile))
+      }
+      if status == kvImageNoError { return PixelFrame(bytes: buffer, width: w, height: h) }
+    }
     for k in lut.indices {
       let p = ptr.advanced(by: lut[k])
       buffer[3 * k] = p[2]
