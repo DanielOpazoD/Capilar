@@ -18,3 +18,5 @@ make_case '240fps' -vf 'setpts=0.15*PTS' -r 240 -c:v libx264 -crf 12 -threads 2
 # El audio hace que duración total × fps no sea el número de imágenes.
 make_case 'audio' -f lavfi -i anullsrc=r=48000:cl=mono -t 32.3 -c:v copy -c:a aac
 make_case 'audio1' -f lavfi -i anullsrc=r=48000:cl=mono -t 31.30556 -c:v copy -c:a aac
+# Un par de PTS separados menos de 12 ms al final de una pista de 36 fps.
+make_case 'rafaga' -vf "setpts='if(eq(N,1100),PTS-0.022/TB,PTS)'" -enc_time_base:v 1:3600 -fps_mode passthrough -c:v libx264 -crf 12 -threads 2

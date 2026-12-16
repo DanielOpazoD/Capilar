@@ -12,7 +12,7 @@ GROUPS = {
     'habitual': [FIX/'Ejemplo.mp4', REPO/'Resources/Pulpejo.mp4', FIX/'Destello.mp4'],
     'largo': [FIX/'Lento.mp4', Path('bordes/cuadros901.mp4'), Path('bordes/rotado.mp4')],
     'audio_extendido': [Path('bordes/audio.mp4'), Path('bordes/audio1.mp4')],
-    'otros': [Path(f'bordes/{k}.mp4') for k in ['desfase','negro','variable','120fps','240fps','cuadros900']]
+    'otros': [Path(f'bordes/{k}.mp4') for k in ['desfase','negro','variable','120fps','240fps','cuadros900','rafaga']]
 }
 
 def bench(binary, files):
@@ -29,7 +29,7 @@ def bench(binary, files):
     return rows, {'ms':times,'mib':peak/(1024**2)}
 
 def main():
-    binaries = ['base18','track18']
+    binaries = ['base18','seguro18']
     files = sum(GROUPS.values(),[])
     seen = {}
     runs = {b:[] for b in binaries}

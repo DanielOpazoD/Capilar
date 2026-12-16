@@ -4,7 +4,7 @@ import Foundation
 // Auditoría de la estimación de tamaño. Los tiempos de referencia no entran en el lector.
 @main struct Pistas {
   static func main() throws {
-    print("grupo,id,fps,estimacion_archivo,estimacion_pista,umbral,desfase")
+    print("grupo,id,fps,estimacion_archivo,estimacion_pista,umbral,desfase,paso_minimo")
     for path in CommandLine.arguments.dropFirst() {
       try autoreleasepool {
         let url = URL(fileURLWithPath:path)
@@ -16,7 +16,7 @@ import Foundation
         let fps = Double(track.nominalFrameRate)
         let estimated = Int((asset.duration.seconds * fps).rounded())
         let video = Int((track.timeRange.duration.seconds * fps).rounded())
-        print("\(url.deletingLastPathComponent().lastPathComponent),\(url.deletingPathExtension().lastPathComponent),\(fps),\(estimated),\(video),\(limit),\(track.timeRange.start.seconds)")
+        print("\(url.deletingLastPathComponent().lastPathComponent),\(url.deletingPathExtension().lastPathComponent),\(fps),\(estimated),\(video),\(limit),\(track.timeRange.start.seconds),\(track.minFrameDuration.seconds)")
       }
     }
   }

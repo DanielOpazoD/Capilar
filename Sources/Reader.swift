@@ -30,6 +30,8 @@ struct SensorGrid {
 }
 
 enum Reader {
+  private static let minimumSpacing = 0.012
+
   // Misma regla de negro inicial que la rejilla gruesa. Basta una
   // celda con media verde >= 4. Se conserva el instante del primer cuadro útil.
   private static func hasImage(_ ptr: UnsafePointer<UInt8>, width: Int, height: Int,
@@ -134,12 +136,12 @@ enum Reader {
       let pts = CMSampleBufferGetPresentationTimeStamp(sample).seconds
       guard pts.isFinite else { throw Problem("La pista no tiene tiempos válidos.") }
       if let predicted {
-        guard times.count < predicted, times.isEmpty ? pts == 0 : pts - times.last! >= 0.012 else {
+        guard times.count < predicted, times.isEmpty ? pts == 0 : pts - times.last! >= minimumSpacing else {
           throw mismatch
         }
       }
       if times.isEmpty { offset = pts }
-      if let prev = times.last, pts - offset - prev < 0.012 { continue }
+      if let prev = times.last, pts - offset - prev < minimumSpacing { continue }
       guard let pb = CMSampleBufferGetImageBuffer(sample) else {
         if predicted != nil { throw mismatch }
         continue
@@ -161,7 +163,10 @@ enum Reader {
             let fps = Double(track.nominalFrameRate)
             // El audio puede continuar después de la última imagen.
             let estimate = (track.timeRange.duration.seconds * fps).rounded()
-            if (15...(1 / 0.012)).contains(fps), estimate.isFinite, (33...3334).contains(estimate),
+            // Una ráfaga se submuestrea. La pista puede anticipar ese caso
+            // aunque la cadencia media sea baja. Verificar igualmente cada PTS.
+            if (15...(1 / minimumSpacing)).contains(fps), track.minFrameDuration.seconds >= minimumSpacing,
+               estimate.isFinite, estimate > 32, estimate <= 1 + duration / minimumSpacing,
                PalmFrames.scale(size, count: Int(estimate)) < usual {
               throw ReducedPass(count: Int(estimate))
             }
