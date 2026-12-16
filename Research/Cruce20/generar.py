@@ -16,7 +16,7 @@ def scenes(seed=SEED):
         rows.append(('original',i,t))
     return rows
 
-def transcode(src):
+def transcode(src,second=False):
     def timeline(path):
         data = subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
                  'packet=pts_time','-of','json',path])
@@ -28,12 +28,16 @@ def transcode(src):
         codec=['-c:v','libx265','-x265-params','pools=none:frame-threads=1:log-level=error',
                '-preset','ultrafast','-tag:v','hvc1','-crf','20' if hard else '14'] if fmt=='hevc' else [
                '-c:v','libx264','-threads','1','-preset','veryfast','-crf','24' if hard else '16']
+        if second and not hard:
+            codec[-1]='16' if fmt=='hevc' else '12'
+            codec=['-vf','scale=324:576:flags=bicubic',*codec]
         subprocess.run(['ffmpeg','-loglevel','error','-nostdin','-i',src,*codec,path],check=True)
         if timeline(path)!=ref:raise ValueError('Reloj distinto '+str(path))
 
 if __name__=='__main__':
-    generate('original',scenes(int(sys.argv[1]) if len(sys.argv)>1 else SEED))
+    seed=int(sys.argv[1]) if len(sys.argv)>1 else SEED
+    generate('original',scenes(seed))
     for fmt in FORMATS[1:]: Path('build',fmt).mkdir()
     with ThreadPoolExecutor(int(os.getenv('THREADS','5'))) as pool:
-        for i,_ in enumerate(pool.map(transcode,sorted(Path('build/original').glob('*.mp4'))[::2]),1):
+        for i,_ in enumerate(pool.map(lambda p:transcode(p,seed==3941000041),sorted(Path('build/original').glob('*.mp4'))[::2]),1):
             if i%100==0:print('copias',i,flush=True)
