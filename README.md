@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 43](Research/Evidencia43/README.md) compara el cambio de color con el simple paso del tiempo en 1.248 videos sintéticos. Los cierres falsos bajaron de 12 a 6, con 70 mediciones válidas frente a 81 y 21 aciertos por debajo de 0,50 s frente a 25. Se conserva 41C como referencia de laboratorio. La nueva lógica sigue en investigación y carece de validación clínica.
+
 El [piloto de la ronda 42](Research/Pausas42/README.md) compara tres reglas para distinguir pausas de recuperación completa en 180 videos simulados. 41C y la regla combinada obtuvieron tres aciertos con error menor de 0,50 s y ningún cierre falso. La combinación perdió una medición válida. Se conserva 41C como referencia experimental.
 
 La [ronda 41](Research/Color41/README.md) estima el color final del pulpejo y su incertidumbre. En 528 videos simulados, 41C redujo el error medio de 1,48 a 1,13 s en los 22 rellenos de 10 a 18 s que ambos motores midieron con hasta 4,5 s adicionales. En el video completo pasó de 61 a 59 cifras válidas sobre 280 y de 19 a 21 aciertos con error menor de 0,50 s. Persistió un cierre falso. El resultado es experimental y no modifica las aplicaciones.

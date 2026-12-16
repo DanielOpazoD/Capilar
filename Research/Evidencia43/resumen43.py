@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from banco43 import ROOT,save
 from replica43 import DEST
+from confirmacion43 import DEST as LAST
 
 OUT = Path(__file__).resolve().parents[3]/'outputs'/'Capilar-43'
 
@@ -123,12 +124,16 @@ def run():
     rows = [r for r in data if r['bank']=='examen']
     soft = [r for r in data if r['bank']=='suave']
     replica = get(DEST/'cierres.json')
+    final = get(LAST/'cierres.json')
+    pooled = [dict(r,predictions={k:r['predictions'][k] for k in ('41C','43')})
+              for r in data+replica+final]
     report = dict(main=section(rows),smooth=section(soft),replica=section(replica),
+                  last=section(final),pooled=section(pooled),
                   signal=get(ROOT/'senales.json'),copy=get(ROOT/'copia_resumen.json'),
-                  checks=[audits(ROOT),audits(DEST)],selection=get(ROOT/'seleccion.json'),
+                  checks=[audits(ROOT),audits(DEST),audits(LAST)],selection=get(ROOT/'seleccion.json'),
                   training=get(ROOT/'formacion.json'))
     save(ROOT/'Resultados43.json',report)
-    write([('examen',rows),('suave',soft),('replica',replica)])
+    write([('examen',rows),('suave',soft),('replica',replica),('confirmacion',final)])
 
 
 if __name__=='__main__':
