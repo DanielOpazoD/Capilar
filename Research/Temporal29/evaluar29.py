@@ -33,11 +33,11 @@ def table(rows,methods=KEYS):
     return result
 
 
-def bootstrap(groups):
+def bootstrap(groups,series=ALL):
     # Dentro de cada banco se muestrean familias enteras. Las variantes de
     # una escena y las lecturas de los dos algoritmos nunca se separan.
     w=np.zeros((10000,len(groups)),dtype=np.int16)
-    for s in ALL:
+    for s in series:
         idx=[j for j,g in enumerate(groups) if next(iter(g.values()))['series']==s]
         if idx:
             rng=np.random.default_rng(SETS[s][0]+23)
@@ -120,9 +120,9 @@ def uncertainty(groups,params):
     return dict(n=len(widths),inside=sum(inside),medianWidth=q(widths),groups=len(families),allInside=sum(families))
 
 
-def summarize(rows,s,params):
+def summarize(rows,s,params,series=ALL):
     groups=group_by_scene(rows)
-    w=bootstrap(groups)
+    w=bootstrap(groups,series)
     def delta(band):
         return {k:compare(groups,w,band,k) for k in ('combined','clean','simple')}
     results=dict(total=table(rows,REPORT),uncertainty=uncertainty(groups,params),change=delta(None),

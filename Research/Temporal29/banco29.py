@@ -88,6 +88,10 @@ def design(s):
 def deficit(t,r):
     c=r['cfg']
     u=max(0.,t)/c['t90']
+    if r['curve']=='variable':
+        a,k=r['fraction'],r['fast']
+        slow=-np.log((.1-a*np.exp(-k))/(1.-a))
+        return a*np.exp(-k*u)+(1.-a)*np.exp(-slow*u)
     if r['curve']=='larga':
         return 1./(1.+9.*u**c['shape'])
     if r['curve']=='bifasica':

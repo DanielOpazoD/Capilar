@@ -22,3 +22,7 @@ Las predicciones de referencia se pueden generar sin abrir etiquetas de rendimie
 ## Control inverso añadido durante el entrenamiento
 
 A propuesta de la revisión independiente de Fable 5.2, antes de puntuar exámenes se añade una cuarta prueba de 120 escenas. Para el mismo pulpejo se cruzan tres duraciones reales con dos velocidades del contexto. El foco y la trayectoria del dedo examinado evolucionan a 0,70 o 1,35 veces su velocidad. El T90, la retirada y la frecuencia de adquisición no cambian entre ambas velocidades. El tramo superior alcanza los 10 s. Hay dos controles sin relleno por familia. Medir el cambio de lectura dentro de cada par y la pendiente de respuesta al cambio de T90 con iluminación fija, sobre las parejas admitidas por ambos lectores. El criterio principal de la ronda se conserva.
+
+## Comprobación suplementaria después de los cuatro exámenes
+
+La segunda revisión de Fable advirtió que una mezcla fija de dos exponenciales deja predecir el T90 a partir de una tasa prefijada. Con los pesos de 0c3ae0c congelados, generar 120 familias nuevas de ocho videos, cada una con fracción rápida uniforme entre 0,35 y 0,76 y tasa rápida adimensional entre 3,35 y 6,90. Recalcular la tasa lenta para llegar al 90 % exactamente en el tiempo de referencia. Usar los tres tramos superiores del banco Lentos con dos luces y dos controles. Informar esta prueba por separado, incluida la comparación con una corrección lineal de 28D. Mantener intactos los cuatro exámenes y el criterio principal.
