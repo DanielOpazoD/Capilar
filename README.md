@@ -12,6 +12,10 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 47](Research/Innovacion47/README.md) centra la evaluación en los primeros 10 s desde la retirada. En dos series con 1.920 videos simulados, 47 confirmó 251 de 960 cruces frente a 244 con 46. Hubo 140 y 132 aciertos con error inferior a 0,50 s y los mismos 13 cierres falsos. Tras una pausa solo 2 de 288 casos alcanzaron esa precisión con 47. El [mapa y los límites de la medición](Research/Innovacion47/Criterio.md) explican qué podemos inferir a partir del color. El pronóstico de 47 permanece en investigación.
+
+El resumen del pulpejo en el código de Mac e iPhone limita los tiempos prolongados a **≥10 s** o **≥8 s** si el registro termina entre los dos plazos. Solo se muestra ese límite si lo respaldan el cruce y el ajuste, con meseta y señal aceptadas. Una lectura sin confirmar no implica que se haya superado el plazo. Los detalles de la curva y el CSV conservan los datos técnicos. Esta presentación no cambia las indicaciones de grabación.
+
 La [ronda 46](Research/Frontera46/README.md) separa el pronóstico de la confirmación del T90. En 192 parejas simuladas al 89 y 90 %, el reloj conservó la cobertura y los falsos de 45E, pero el error medio pasó de 1,54 a 1,59 s. En otras 60 mediciones comunes bajó de 2,03 a 1,92 s. La variante rápida perdió cobertura y produjo cierres prematuros. El [estudio del criterio visual](Research/Frontera46/Evidencia.md) incluye un protocolo para registrar el fotograma en que una persona detiene el cronómetro. Las aplicaciones mantienen su motor.
 
 La [ronda 45](Research/Umbral45/README.md) estudia recuperaciones lentas que se detienen entre el 88 y el 91 %. En la última prueba con 192 pares simulados, 45E confirmó 19 cruces frente a 13 de 44. Ambos sumaron nueve falsos positivos. Al considerar solo videos sin cruce, los falsos pasaron de ocho a nueve. El error absoluto medio aumentó de 1,59 a 2,14 s. En 48 parejas que se diferenciaban únicamente entre 89 % y 90 %, 45E distinguió una. Los lectores permanecen en investigación.
