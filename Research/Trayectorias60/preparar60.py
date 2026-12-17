@@ -9,10 +9,10 @@ def build(start=0):
     with np.load(ROOT/'anterior.npz') as z:
         keys,origin,c = (z[k] for k in ('key','origin','times'))
     for i in reversed(range(start,len(keys),180)):
-        dest = ROOT/f'curvas-{i}.npz'
+        dest = ROOT/f'alineadas-{i}.npz'
         if dest.exists():
             continue
-        f = ROOT/f'zonas-{i}.npz'
+        f = ROOT/f'material-{i}.npz'
         while not f.exists() or time.time()-f.stat().st_mtime<.5:
             time.sleep(1.)
         with np.load(f) as z:
@@ -34,7 +34,7 @@ def read(start=0):
         data = {k:z[k][start:] for k in z.files}
     seq = []
     for i in range(start,len(data['y'])+start,180):
-        with np.load(ROOT/f'curvas-{i}.npz') as z:
+        with np.load(ROOT/f'alineadas-{i}.npz') as z:
             seq.append(dict(z))
     out = {k:np.concatenate([x[k] for x in seq]) for k in seq[0]}
     assert np.array_equal(out['key'],data['key'])

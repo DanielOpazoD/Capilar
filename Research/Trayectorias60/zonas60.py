@@ -83,7 +83,8 @@ def inputs(t,raw,z,at):
 def register(t,raw,z,at,detail=False):
     frames,pos,ref,ids,times,stamps = inputs(t,raw,z,at)
     m = z['m']
-    delta,q = follow(frames,pos,m['radius'],ref)
+    from soporte60 import follow as supported
+    delta,q = supported(frames,pos,m['radius'],ref)
     def median(v):
         return np.median(v[ids],axis=1)
     # Pares idénticos salvo el desplazamiento de cada zona. Con confianza

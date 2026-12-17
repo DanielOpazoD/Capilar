@@ -8,7 +8,8 @@ from candidato59 import prev
 from banco45 import load_track
 from banco60 import ROOT,HERE,save,pool_init
 from lateral59 import HANDS,FOLDER
-from zonas60 import grid,follow
+from zonas60 import grid
+from soporte60 import follow
 
 def source(seed):
     rows = json.loads((FOLDER/f'{seed}.json').read_text())
