@@ -36,7 +36,7 @@ def pack(name,n):
     for i in range(n):
         with np.load(ROOT/f'{name}-{i}.npz') as a:
             for k,v in a.items():
-                if k in ('mu','sd'):
+                if k in ('mu','sd') and name=='luz57':
                     assert i==0 or np.array_equal(state[k],v)
                     state[k] = v
                 else:
@@ -66,7 +66,7 @@ def models(name):
             model = Counterfactual(len(p['mu']))
         else:
             from tiempo57 import Timer
-            model = Timer(len(p['mu']))
+            model = Timer(len(p[str(i)+'mu']))
         model.load_state_dict({k:torch.tensor(p[str(i)+k]) for k in model.state_dict()})
         nets.append(model.eval())
     return p,nets
