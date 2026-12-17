@@ -13,3 +13,7 @@ El comparador principal es 46. Se conservan también 45E y 46B. Se mide en el pu
 - Informar por separado el número de confirmaciones rápidas y precisas (espera <5 s, error <0,50 s), y las parejas resueltas sin cerrar el negativo. Comparación por mano con 5.000 remuestreos emparejados. Informar guante, dedos vecinos, duración y trayectoria.
 - Predecir el desplazamiento del contraste óptico a 1, 2 y 4 s. Comparar a igual muestra con conservar el último color y prolongar la pendiente reciente. Los errores solo pueden entrar al lector cuando venció el plazo del pronóstico. Incluir una ablación para distinguir el aporte de la comprobación continua del de otros cambios de representación.
 - Comprobar recorte causal, sustitución del futuro, contacto anatómico y cronología. Publicar también resultados negativos. Congelar pesos y reglas antes de puntuar.
+
+### Prueba de estrés declarada sin abrir el examen principal
+
+Añadir 96 manos (1472001–1472096) con un máximo de reflejo entre 8 y 23 s tras retirar el dedo, sin vincularlo al T90. Para cada mano generar un positivo (continuo o reanudado) y un negativo (sin cambio o detenido). Variar también la compresión. Evaluar por separado falsos nuevos, cobertura y precisión. No usar esta serie para compensar un fallo en el examen principal ni modificar el modelo con sus resultados.
