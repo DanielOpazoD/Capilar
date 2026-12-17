@@ -1,0 +1,17 @@
+# Piloto de aceleración y aprendizaje con Capilar 60
+
+Se congela el lector de Capilar 60. El piloto compara relojes en simulación. El inicio sigue siendo la retirada del operador y el objetivo es el T90 del pulpejo en los diez primeros segundos. No se emplea la reserva 2.1.5.
+
+## Antes de entrenar
+
+- Usar los pliegues históricos por mano 0, 1 y 2 para entrenar, el 3 para selección y el 4 para contraste interno. Todos estos casos ya pertenecen al desarrollo de Capilar. Las redes nuevas ignoran las salidas de referencia al entrenar. Los relojes antiguos y sus características pueden contener conocimiento histórico.
+- Contrastar solo relojes, solo contexto, solo óptica y combinaciones de las trayectorias con los relojes y el contexto. Variar la función de pérdida y la inicialización. Entrenar una distribución del tiempo respecto del reloj de referencia y una salida de cruce. Comparar en la misma tarea CUDA y Metal con precisión simple. Distinguir entrenamiento, arranque y transporte. No acelerar sustituyendo casos.
+- Seleccionar en 3 por aciertos de error absoluto estrictamente menor a medio segundo, con penalización por error medio. Comparar también una corrección parcial y una opción de mantener el tiempo. Conservar el conjunto de emisiones y los instantes de decisión. Si cambia la visita, el reloj no se puede usar. Nunca emitir en un rechazo. Sin extrapolación del futuro. Reportar por separado cualquier prueba de ampliar cobertura.
+- Prueba externa al ajuste con 80 manos inéditas, semillas 1697001–1697080. Veinte MP4 por mano siguiendo el ensayo cruzado, con dos formas de relleno y nueve tiempos de 1 a 9 s, además de ausencia de blanqueamiento y detención al 89 %. Conservar las manos agrupadas en los intervalos de remuestreo. No consultar resultados de este banco hasta fijar los pesos y la regla de decisión. Se compara con el lector 60, en cada video, incluida toda abstención y emisión prematura.
+- Una mejora descriptiva no basta para incorporar el cambio a la app. Exigir más aciertos, menor error medio, igual o mayor cobertura y cero falsos nuevos. Si la incertidumbre por manos incluye un perjuicio, mantener la versión publicada. Usar la evaluación para diseñar una futura réplica independiente. Sin validación clínica.
+
+## Matriz y selección antes de abrir el contraste nuevo
+
+Ocho representaciones, dos funciones objetivo, cuatro inicializaciones y anchos de 96, 192 y 384. En cada combinación se entrenan 64 épocas con lotes de 512 y precisión simple. La red predice 41 probabilidades sobre los residuos del reloj, más la probabilidad de cruce. Comparar por separado la entropía cruzada y una versión que recompensa la masa de probabilidad a menos de 0,50 s del objetivo. Para combinar las cuatro inicializaciones se promedian las distribuciones. La opción elegida maximiza la proporción de aciertos menos 0,25 veces el error absoluto medio en segundos. Las correcciones consideradas son la mitad o la totalidad de la mediana estimada, o ninguna corrección.
+
+La rotación principal entrena con los pliegues 0–2, selecciona con 3 y contrasta con 4. Solo de esta rotación se guardan pesos para los MP4 nuevos. Las otras cuatro rotaciones repiten el procedimiento para estimar estabilidad interna. Se calculan 960 ajustes por dispositivo, con 64 redes simultáneas. El candidato principal es el de CUDA. El de Metal es una comparación de ingeniería. Se excluye el tiempo de generación de los videos de la medición del acelerador. No se interpreta una discrepancia de tiempo como discrepancia de cobertura.
