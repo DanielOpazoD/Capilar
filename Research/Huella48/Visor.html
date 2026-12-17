@@ -44,7 +44,7 @@ summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{padding-top:8p
 @media(prefers-color-scheme:dark){body{--ink:#e9f4f5;--sub:#abc2ce;--line:#36515c;--paper:#162b34;--back:#0d2029;--a:#65ccbb;--b:#ffad78}#play,button[aria-pressed=true]{color:#10282b}.logo{background:#006e66}}
 </style></head><body><main>
 <header><b><svg class="logo" width="31" height="31" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 17C10 17 6 5 15 5H20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Capilar 48</b><small>Laboratorio · Videos simulados · 0–10 s</small></header>
-<div class="intro"><div class="row"><h1>Huella del pulpejo</h1><select id="which" aria-label="Comparación"></select></div><p id="note"></p></div>
+<div class="intro"><div class="row"><h1>Huella del pulpejo</h1><div class="row"><select id="which" aria-label="Comparación"></select><select id="version" aria-label="Versión del motor"><option value="47">Capilar 47</option><option selected value="48">Capilar 48</option><option value="48B">Capilar 48B</option></select></div></div><p id="note"></p></div>
 <div class="pair" id="pair"></div>
 <section>
 <div class="legend"><h2 id="chartTitle">Contraste de color frente a la falange</h2><div class="segment"><button id="tone" aria-pressed="true">Color</button><button id="light" aria-pressed="false">Brillo</button></div></div>
@@ -54,16 +54,17 @@ summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{padding-top:8p
 </section>
 <details><summary>Cómo leer la comparación</summary>
 <p>La barra empieza cuando se inicia la retirada simulada. La cuadrícula acompaña al dedo en las dos tomas. Cada celda corresponde a un parche del contacto. El mapa resume el último bloque completo de aproximadamente medio segundo. Los puntos quedan sin valor cuando falta apoyo. La gráfica compara la mediana de los 25 parches y muestra toda la toma para revisión retrospectiva.</p>
+<p>En 48B, los nueve puntos interiores aparecen en verde y el anillo exterior en ámbar. La nueva vía comprueba qué sucede al retirarlo. Las curvas y los mapas muestran siempre la huella completa, como referencia común de las tres versiones. Algunos cierres se heredan de motores anteriores.</p>
 <p>El color es un cambio de contraste logarítmico de rojo frente a azul y verde. El brillo se aproxima por el cambio logarítmico de rojo. Se resta el cambio de la falange y se toma el primer bloque visible como cero. Las unidades son relativas y la escala de color se recorta para facilitar la comparación. Estas magnitudes no indican un porcentaje de sangre. Las dos referencias de la falange no están dibujadas.</p>
 <p>El T90 simulado es conocido porque se generó la escena. El T90 estimado se muestra cuando el motor lo emite. La hora de emisión puede ser posterior al valor estimado. Una toma sin cifra al final permanece indeterminada. Un cierre en un control o antes del cruce real cuenta como falso positivo.</p>
 </details>
-<footer id="meta"></footer><footer>Seis comparaciones seleccionadas para mostrar aciertos y fallos. Uso exclusivo de investigación sin validación clínica.</footer>
+<footer id="meta"></footer><footer>Ocho comparaciones seleccionadas para mostrar aciertos y fallos. Uso exclusivo de investigación sin validación clínica.</footer>
 </main>
 <script>
 const cases=/*DATOS*/;
 const $=id=>document.getElementById(id),fmt=(v,d=2)=>v.toLocaleString('es-CL',{maximumFractionDigits:d,minimumFractionDigits:d});
 let selected=0,mode='tone',timer=0;
-for(let i=0;i<2;i++) $('pair').insertAdjacentHTML('beforeend','<article id="side'+i+'"><figure><video muted playsinline preload="auto" id="video'+i+'"></video><svg id="overlay'+i+'" viewBox="0 0 90 160"></svg></figure><div><h2 id="name'+i+'"></h2><div class="caption" id="caption'+i+'"></div><div id="heat'+i+'" class="heat"></div><div class="foot"><div><small>T90 simulado</small><b id="truth'+i+'"></b></div><div><small>Capilar 48</small><b id="answer'+i+'"></b></div></div></div></article>');
+for(let i=0;i<2;i++) $('pair').insertAdjacentHTML('beforeend','<article id="side'+i+'"><figure><video muted playsinline preload="auto" id="video'+i+'"></video><svg id="overlay'+i+'" viewBox="0 0 90 160"></svg></figure><div><h2 id="name'+i+'"></h2><div class="caption" id="caption'+i+'"></div><div id="heat'+i+'" class="heat"></div><div class="foot"><div><small>T90 simulado</small><b id="truth'+i+'"></b></div><div><small id="method'+i+'">Capilar 48</small><b id="answer'+i+'"></b></div></div></div></article>');
 cases.forEach((c,i)=>$('which').add(new Option(c.title,i)));
 const label=i=>'<i class="mark '+(i?'b':'')+'"></i>'+cases[selected].legend[i];
 function sync(i){const video=$('video'+i),v=cases[selected].clips[i];if(video.readyState>=1){const t=v.start+Number($('time').value);if(Math.abs(video.currentTime-t)>.012)video.currentTime=t}}
@@ -73,7 +74,7 @@ function render(){
  c.clips.forEach((v,i)=>{
  sync(i);
  const point=v.points.findLast(x=>x.at<=sec+.0001),show=point&&sec-point.at<.21;
- $('overlay'+i).innerHTML=show?point.xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".85" fill="#bafff4" stroke="#063c40" stroke-width=".33"/>').join(''):'';
+ $('overlay'+i).innerHTML=show?point.xy.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r=".85" fill="'+($('version').value==='48B'&&![6,7,8,11,12,13,16,17,18].includes(j)?'#f3c086':'#bafff4')+'" stroke="#063c40" stroke-width=".33"/>').join(''):'';
  const k=v.t.findLastIndex(t=>t<=sec+.0001),usable=k>=0&&sec-v.t[k]<.82;
  $('caption'+i).textContent=usable?'Bloque hasta '+fmt(v.t[k])+' s':'Sin bloque visible';
  const scale=mode==='tone'?16:24;
@@ -81,10 +82,12 @@ function render(){
  const x=usable?v[mode][k][j]:0,frac=Math.min(1,Math.abs(x)/scale);
  const col=x<0?[186,107,31]:[0,104,95],rgb=col.map((u,n)=>Math.round([241,243,245][n]*(1-frac)+u*frac));
  return '<div class="cell" style="background:rgb('+rgb.join(',')+');color:'+(frac>(x<0?.88:.66)?'#fff':'#182e3b')+'">'+(usable?fmt(Math.round(x)||0,0):'·')+'</div>'}).join('');
- const shown=v.at!==null&&sec>=v.at-.0001;
+ const engine=$('version').value,est=v.versions[engine];
+ $('method'+i).textContent='Capilar '+engine;
+ const shown=est.at!==null&&sec>=est.at-.0001;
  $('truth'+i).textContent=v.T===null?'Sin cruce':fmt(v.T)+' s';
- $('answer'+i).textContent=shown?fmt(v.value)+' s'+(v.fp?' · falso':''):sec>=10?'Sin cifra':'Pendiente';
- $('answer'+i).className=shown&&v.fp?'bad':'';
+ $('answer'+i).textContent=shown?fmt(est.value)+' s'+(est.fp?' · falso':''):sec>=10?'Sin cifra':'Pendiente';
+ $('answer'+i).className=shown&&est.fp?'bad':'';
  });
  const mark=$('cursor');if(mark){const x=41+($('plot').clientWidth-64)*sec/10;mark.setAttribute('x1',x);mark.setAttribute('x2',x)}
 }
@@ -106,13 +109,13 @@ function graph(){
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Reproducir'}
 function choose(){
  stop();selected=Number($('which').value);const c=cases[selected];$('note').textContent=c.note;
- $('time').value=selected===3?10:3;
+ $('time').value=selected===3||selected>=6?10:3;
  c.clips.forEach((v,i)=>{const vid=$('video'+i);vid.onloadedmetadata=()=>sync(i);vid.src=v.src;
  $('name'+i).innerHTML=label(i);$(i?'b':'a').innerHTML=label(i)});
  const v=c.clips[0];$('meta').textContent='Mano '+c.seed+' · '+v.n+' dedos · Operador '+(v.glove?'con':'sin')+' guante · '+v.fps+' fps · Tiempo desde la retirada';
  graph()
 }
-$('time').oninput=()=>{stop();render()};$('which').onchange=choose;
+$('time').oninput=()=>{stop();render()};$('which').onchange=choose;$('version').onchange=render;
 $('play').onclick=()=>{if(timer){stop();return}if(+$('time').value>=10)$('time').value=0;
  $('play').textContent='Pausar';timer=setInterval(()=>{$('time').value=Number($('time').value)+.1;render();if(+$('time').value===10)stop()},100)};
 $('end').onclick=()=>{stop();$('time').value=10;render()};

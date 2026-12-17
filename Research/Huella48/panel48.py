@@ -8,6 +8,7 @@ from banco45 import load_track
 from huella47 import grid
 from observar48 import field,evidence,checkpoint
 from examen48 import read,sealed
+from nucleo48 import validate,weights
 
 CASES = [
  (1484050,'directo','luz','Mismo relleno, distinta luz','Luz de base','Reflejo y sombra',
@@ -21,10 +22,14 @@ CASES = [
  (1484035,'luz','nulo','Tejido o solo reflejo','Con recuperación','Solo reflejo',
   'El reflejo recorre ambas tomas. Solo la primera tiene blanqueamiento del tejido seguido de recuperación.'),
  (1484014,'directo','luz','Tres dedos y guante','Luz de base','Con reflejo',
-  'Una misma mano con tres dedos visibles. El modelo puede abstenerse cuando cambia la iluminación.')]
+  'Una misma mano con tres dedos visibles. El modelo puede abstenerse cuando cambia la iluminación.'),
+ (1487189,'despues','plana89','Error de 48 · Meseta plana','Recuperación completa','Detención plana',
+  'Capilar 48 informó un tiempo en ambas tomas. Cambia a 48B para revisar la decisión al retirar el borde.'),
+ (1487204,'antes','suave89','Error de 48 · Meseta gradual','Recuperación completa','Detención suave',
+  'La segunda señal se aproxima al 89 % sin un frenado brusco. Compara el cierre falso de 48 con la abstención de 48B.')]
 def clip(r):
     stem = r['key']
-    root = ROOT/'espacio'
+    root = ROOT/r['source']
     path = root/'clips'/(stem+'.mp4')
     assert sha256(path.read_bytes()).hexdigest()==r['sha256']
     shutil.copyfile(path,OUT/'clips'/path.name)
@@ -39,15 +44,22 @@ def clip(r):
                   xy=grid(z['m'],z['delta'][i])[:25].round(2).tolist()) for i in ids]
     p = r['predictions']['48']
     event = p['value']
+    old = r['predictions']['47']
+    b,h = validate(old['value'],z,event,r['diagnostico'],weights())
+    def outcome(e,fp):
+        return dict(at=e['at']-start if e else None,value=e['t90'] if e else None,fp=bool(fp))
+    from examenB45 import isolated
+    versions = {'47':outcome(old['value'],old['fp']),'48':outcome(event,p['fp']),
+                '48B':outcome(b,isolated(b,r)['fp'])}
     return dict(src='clips/'+path.name,start=start,t=times,points=positions,glove=r['glove'],n=r['n'],
-         T=r['T'],at=event['at']-start if event else None,value=event['t90'] if event else None,
+         T=r['T'],versions=versions,central=h.get('apoyo_central'),score=h.get('indice'),
          fp=p['fp'],tone=v['x'].round(2).tolist(),light=v['light'].round(2).tolist(),
          support=e['visible'].tolist(),cause=r['diagnostico']['motivo'],fps=r['fps'])
 
 if __name__=='__main__':
     sealed()
     (OUT/'clips').mkdir(exist_ok=True,parents=True)
-    lookup = {(r['seed'],r['variant']):r for r in read('espacio')}
+    lookup = {(r['seed'],r['variant']):r for k in ('espacio','contraste') for r in read(k)}
     cases = [dict(seed=n,title=title,legend=[a,b],note=note,clips=[clip(lookup[n,k]) for k in (x,y)])
              for n,x,y,title,a,b,note in CASES]
     src = (HERE/'Visor.html').read_text()
