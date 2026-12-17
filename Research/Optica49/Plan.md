@@ -19,3 +19,11 @@ Los nuevos videos pueden generarse de antemano sin evaluar el candidato hasta fi
 ## Decisión
 
 Comparador principal 48T, secundario 48C y control sin corrección de reflejos. Los análisis incluyen todos los rechazos en la cobertura de cruces. Cualquier respuesta sin cruce en la ventana o emitida antes del cruce es falsa. Nunca se compensan falsos nuevos con otros evitados. Comparar error absoluto medio en los casos comunes y en la selección completa, aciertos, cierre con menos de cinco segundos adicionales y subgrupos. Informar los cambios con 5.000 remuestreos emparejados por mano. Si se añaden falsos, la ampliación no se incorpora como opción predeterminada. Exigir para proponerla también más cobertura y aciertos, sin pérdidas de cifras válidas ni mayor error común. Comprobar físicamente los prefijos de las nuevas respuestas. Una mejora sobre los videos sintéticos no autoriza activar el motor en Mac o iPhone.
+
+## Cierre del diseño, antes de leer los tres bancos finales
+
+Se comparan los mismos videos con 48T, 48C, 49T (solo corrección de tiempos), 49 (corrección y ampliación) y bruto (misma arquitectura de reloj y veto reentrenada sin la red correctora). La ablación mantiene las referencias de falange y la máscara local. En desarrollo y en el piloto se eligió corregir 60 % del residuo predicho con un máximo de ±0,55 s, sin mover la emisión. Si 49 falla los criterios, 49T solo se propone como alternativa de investigación si conserva las respuestas de 48T y mejora error común y aciertos.
+
+Para la oportunidad de 9,8 s se promedian dos medianas (árboles y cuatro redes de distribución). Se exige reposo disponible, amplitud >4 unidades, índice de decisión ≥0,995, dispersión entre árboles <1,32 s y mínimo de 0,95 en ambas perturbaciones del reposo. Son reglas técnicas elegidas en desarrollo, sin interpretación probabilística. Se toma siempre la primera emisión. Los casos al plazo sin evidencia son indeterminados.
+
+Se evalúa el cambio del contraste frente al video sin reflejo en 31 instantes por mano. Se informa también el costo de corregir una toma sin reflejo, la concordancia de T90 en parejas con respuesta válida en ambas y cuántas parejas quedan fuera. El efecto propio de la corrección se estima respecto a bruto. Se comprobará la reproducción física de cada cierre de 49, incluidos los que hereda.
