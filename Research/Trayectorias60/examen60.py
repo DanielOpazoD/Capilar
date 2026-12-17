@@ -10,7 +10,7 @@ from previa60b import obtain as other
 from lectura59 import tag as original
 from examen58b import equivalent,isolated,load_track
 from resumen49 import overview,compare
-from candidato60 import earlier,inspect,prev,wants,compute,decide,ARMS,BASE
+from candidato60 import earlier,prev,decide,ARMS,BASE,visit
 WEIGHTS = ('curva60','selector60')
 
 def sealed():
@@ -26,10 +26,8 @@ def sealed():
 
 def per_video(task):
     folder,k,r,arms = task
-    m = r['reader']
-    path,track = files(folder,r)
-    z = load_track(track) if wants(m) else None
-    _,v,l,x,w = inspect(m,z)
+    path = files(folder,r)[0]
+    m,v,l,x,w,pack = visit(path,control='comun' in arms)
     retry = not equivalent(prev.decide(m,v,l)[0],r['predictions']['57']['value'])
     if retry:
         # Un bosque puede elegir una hoja vecina por redondeo en lote.
@@ -40,7 +38,6 @@ def per_video(task):
         assert equivalent(prev.decide(m,v,l)[0],single57(path)[0]),r['key']
         assert exact59(earlier(m,v,l,x,w,BASE)[0],single59(path,BASE)[0]),r['key']
         print('recalculado individualmente',r['key'],flush=True)
-    pack = compute(z,lambda:prev.decode(path),m,v,l,x,w,control='comun' in arms)
     pred = {}
     e0,d0 = earlier(m,v,l,x,w,BASE)
     for key in arms:
@@ -52,7 +49,7 @@ def per_video(task):
         if not e0 and e:
             assert key in ('60','extra') and not d0['wait'] and 'veto_at' not in d0
         pred[key] = isolated(e,r)
-    return dict(r,replay57=retry,obs56=v,obs57=l,x=x,w=w,pack=pack,predictions=pred,bank=k)
+    return dict(r,reader=m,replay57=retry,obs56=v,obs57=l,x=x,w=w,pack=pack,predictions=pred,bank=k)
 
 def results(root,k,h):
     data = json.loads((root/f'resultados-{k}.json').read_text())

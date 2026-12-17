@@ -80,7 +80,7 @@ def observe(path,m,control=False):
     args = inspect(m,z)
     return *args,compute(z,data,*args,control=control)
 
-def run(path,arm='60'):
+def visit(path,arm='60',control=False):
     m = prev.first(path,prev.analyze(path,prev.SPACE),prev.SPACE)
     if conflict(m):
         t = prev.decode(path)[0]
@@ -92,7 +92,11 @@ def run(path,arm='60'):
             if not 0<n<len(t) or len(times)!=n or not np.allclose(times,t[:n],rtol=0.,atol=.0001):
                 raise ValueError('No se pudo verificar la visita previa')
             early = prev.first(short,prev.analyze(short,prev.SPACE),prev.SPACE)
-            e,d = decide(*observe(short,early,arm=='comun'),arm)
+            first = observe(short,early,control)
+            e,d = decide(*first,arm)
             if e or d['wait']:
-                return e,d
-    return decide(*observe(path,m,arm=='comun'),arm)
+                return first
+    return observe(path,m,control)
+
+def run(path,arm='60'):
+    return decide(*visit(path,arm,arm=='comun'),arm)

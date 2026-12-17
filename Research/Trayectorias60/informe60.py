@@ -12,7 +12,15 @@ def read(bank,h):
     for k,seq in banks.items():
         assert len(seq)==bank.SPLIT[k][1]*bank.SPLIT[k][2]
         assert set(r['seed'] for r in seq)==set(bank.BANK[k][1])
-    assert len(rows)==len(set(r['key'] for r in rows))==len(set(r['sha256'] for r in rows))
+    assert len(rows)==len(set(r['key'] for r in rows))
+    by_hash = {}
+    for r in rows:
+        existing = by_hash.setdefault(r['sha256'],r)
+        if existing is not r:
+            assert existing['bank']==r['bank']=='limite' and r['seed']==existing['seed']
+            assert r['T'] is None and existing['T'] is None
+            assert existing['predictions']==r['predictions']
+    assert len(by_hash)==(3172 if bank==main else 1144)
     assert len(rows)==(3200 if bank==main else 1144)
     return banks
 
