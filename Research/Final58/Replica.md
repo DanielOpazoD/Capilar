@@ -1,0 +1,7 @@
+# Comprobación independiente 58B
+
+El examen de 3.904 videos eligió el brazo reloj. Se conserva su resultado. La vigilancia y ampliación juntas perdieron una lectura neta. La prueba de geometría mostró que la recuperación y las pausas no siempre se distinguen por la posición de los puntos. La hipótesis siguiente es que conviene conservar todo el lector elegido y pedir una segunda comprobación únicamente para las abstenciones sin veto. No volver a puntuar variantes en aquellas 512 manos.
+
+Generar otros 1.584 videos, sin mirar sus resultados al desarrollar la comprobación. Incluir 64 manos de la serie principal, 32 con pausas, 32 en el entorno del 90 %, 32 con luz móvil, 16 con dos destellos y 24 con final alternativo. Las 200 manos proceden de bloques disjuntos a partir de 1598001. Usar desarrollo histórico anterior a 58. No tocar la reserva 2.1.5 ni 48C.
+
+Congelar la segunda comprobación antes de puntuar. Comparar 57, el lector 58 elegido y 58B en toda la réplica. Para aceptar 58B exigir más válidas y más aciertos que ambos, ningún falso nuevo por video frente a ambos, menor error medio que 57 y error medio que no supere al de 58. Conservar exactamente cada lectura que 58 ya emite. Si la prueba falla, se conserva la elección inicial y se documenta el fallo. Remuestrear por manos y volver a comprobar físicamente las cifras. Los resultados de los dos exámenes se informan por separado.
