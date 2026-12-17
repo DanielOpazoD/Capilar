@@ -1,0 +1,3 @@
+# Réplica de frontera sin reajuste de D
+
+El primer desafío de 96 manos dejó 15 mediciones tras el cruce y cinco falsos positivos para D frente a 12 y nueve para 44. La incertidumbre de esa diferencia de cobertura motiva una réplica fijada en 192 manos adicionales (1454001 a 1454192). Se mantiene exactamente la misma función de generación y evaluación de pares, pesos, calibración y reglas. Se informa por separado y en conjunto con el primer desafío de frontera. Esta réplica se decidió después de conocer el primer resultado y antes de producir los videos de réplica. No se combinará con los datos de desarrollo.
