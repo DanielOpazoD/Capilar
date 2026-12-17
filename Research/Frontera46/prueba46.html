@@ -1,0 +1,182 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Capilar · Prueba de observación</title>
+<style>
+:root{font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#18323a;background:#eff4f3;--a:#05675e;--b:#536971}
+*{box-sizing:border-box}body{max-width:930px;margin:auto;padding:24px}header,.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+header{padding:8px 0 18px}.logo{font-weight:730;font-size:19px;letter-spacing:-.5px}.dot{color:#038676;font-size:23px}
+small,p,li{line-height:1.5;color:var(--b)}small{font-size:14px}
+main,section{background:#fff;padding:clamp(18px,4vw,40px);border-radius:22px;border:1px solid #dce6e5}
+h1,h2{font-weight:650;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(27px,4.7vw,43px);margin:0 0 16px}h2{margin:5px 0;font-size:24px}
+p{max-width:72ch;margin:12px 0 20px}li{padding:5px}ol{padding-left:21px}
+button{touch-action:manipulation;cursor:pointer;min-height:46px;padding:11px 17px;border:1px solid #bccdce;font-size:15px;background:#fff;border-radius:12px;color:var(--a);font-weight:640}
+button.main{background:var(--a);color:white;border-color:var(--a)}button:disabled{opacity:.52;cursor:default}button:focus-visible{outline:3px solid #e89b34}
+button:active{transform:translateY(1px)}[hidden]{display:none!important}
+.stage{display:grid;grid-template-columns:minmax(200px,.92fr) 1fr;align-items:center;gap:28px}
+video{display:block;background:#131718;width:100%;height:min(65vh,560px);object-fit:contain;border-radius:14px;pointer-events:none}
+#read{font-size:clamp(38px,6vw,60px);font-weight:570;font-variant-numeric:tabular-nums;letter-spacing:-.05em;padding:10px 0}
+#mark{width:100%;font-size:19px;min-height:60px;margin:6px 0 18px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+#reaction{width:100%;height:210px;display:grid;place-items:center;background:#e5eceb;margin:20px 0}
+#reaction.lit{background:#087364;color:white}
+table{border-collapse:collapse;font-size:15px;width:100%}td,th{padding:11px 5px;border-bottom:1px solid #dfebea;text-align:right}td:first-child,th:first-child{text-align:left}
+.g{padding:16px 0}.tag{font-size:13px;letter-spacing:1.5px;color:var(--a);font-weight:bold;text-transform:uppercase}.bar{background:#deebe6;height:6px;overflow:hidden;border-radius:3px;margin-bottom:18px}#done{background:#008676;height:100%}
+footer{font-size:13px;line-height:1.45;padding:18px 0;color:var(--b)}
+@media(max-width:650px){body{padding:10px}header{padding:0 0 8px}.stage{grid-template-columns:1fr;gap:10px}video{height:40svh}#read{font-size:34px;padding:1px}#mark{min-height:48px;margin-bottom:8px}.stage p{margin:4px 0;font-size:14px}.stage h2{font-size:19px}button{font-size:14px;padding:9px 10px}td,th{font-size:13px}}
+</style></head><body>
+<header><span class="logo"><span class="dot">●</span> Capilar <small> / Observación 46</small></span><small id="count"></small></header>
+<div class="bar"><div id="done"></div></div>
+<main id="intro"><p class="tag">Experimento local · Videos simulados</p>
+<h1 id="heading">¿Cuándo vuelve el color?</h1>
+<p>Observa el pulpejo del dedo que recibe la presión. Fíjate en el color que tenía antes. Usa la barra espaciadora o el botón grande.</p>
+<ol><li>Pulsa por primera vez cuando el dedo que presiona <b>empiece a retirarse</b>.</li>
+<li>Vuelve a pulsar cuando te parezca que el pulpejo <b>recuperó su color habitual</b>. El cronómetro estará a la vista.</li>
+<li>Si termina sin recuperarse, elige «No volvió». Si no logras seguir el pulpejo o te equivocas, marca «No interpretable».</li></ol>
+<p id="tip">Puedes descansar entre videos. Al inicio hay cinco pulsaciones de práctica para estimar tu tiempo de reacción. Verás los resultados al terminar el conjunto.</p>
+<div class="row"><button class="main" id="start">Comenzar</button><button class="download" hidden>Guardar respuestas parciales</button></div></main>
+<section id="cal" hidden><p class="tag">Práctica de pulsación</p><h2>Pulsa cuando cambie el recuadro</h2>
+<p>Usa el mismo botón o la misma tecla durante todo el experimento. Espera la señal antes de pulsar.</p><button id="reaction">Espera…</button><small id="round"></small></section>
+<section id="test" hidden><div class="stage">
+<video muted playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+<div><div class="tag" id="phase">Observación</div><div id="read">0,00 s</div>
+<h2 id="step">Observa el color inicial</h2><p id="hint">Marca la retirada en cuanto empiece.</p>
+<button id="mark" class="main" disabled>Marcar retirada</button>
+<div class="choices"><button id="none" disabled>No volvió</button><button id="skip">No interpretable</button></div>
+<small id="warning" role="status"></small></div></div></section>
+<section id="report" hidden><p class="tag">Resultado individual</p><h1>Tu criterio visual</h1>
+<div id="findings"></div><button class="download main">Descargar CSV</button></section>
+<footer id="foot">Sin uso clínico. Tus respuestas se guardan en este navegador. No se envían a ningún servidor.</footer>
+<script>
+'use strict';
+const data=/*DATA*/null, $=id=>document.getElementById(id), video=document.querySelector('video');
+const saved='capilar-46-obs-1', total=data.order.length;
+let result={practice:[],answers:[]},state='intro',started=null,frames=[],serial=0,ready=false,alarm=0,flash=0,seen=0,skipped=0,buffered=false;
+try {const v=JSON.parse(localStorage.getItem(saved));if(v&&v.answers?.every((r,i)=>r.id===data.order[i])&&Array.isArray(v.practice)) result=v;}catch{}
+const fixed=(x,n=2)=>Number.isFinite(x)?x.toFixed(n).replace('.',','):'—';
+function save(){try{localStorage.setItem(saved,JSON.stringify(result))}catch{$('foot').textContent='El navegador bloquea el guardado local. Descarga el CSV antes de salir.'}}
+function view(key){
+ state=key;
+ for(const id of ['intro','test','report','cal'])$(id).hidden=key!==id;
+ $('count').textContent=result.answers.length+' de '+total+' videos';
+ $('done').style.width=(100*result.answers.length/total)+'%';
+ document.querySelectorAll('.download').forEach(b=>b.hidden=!result.answers.length);
+}
+function intro(){
+ if(result.answers.length===total){report();return}
+ view('intro');
+ if(result.practice.length===5){
+   $('start').textContent='Reproducir video '+(result.answers.length+1);
+   $('heading').textContent=result.answers.length?'Respuesta guardada':'Práctica terminada';
+   $('tip').textContent='Continúa cuando estés listo. Mantén la ventana visible, la misma distancia y el mismo brillo de pantalla.';
+ }
+}
+function practice(){
+ view('cal');flash=0;
+ $('reaction').classList.remove('lit');$('reaction').textContent='Espera…';
+ $('round').textContent='Práctica '+(result.practice.length+1)+' de 5';
+ clearTimeout(alarm);
+ alarm=setTimeout(()=>requestAnimationFrame(t=>{
+  if(state!=='cal')return;
+  flash=performance.now();$('reaction').classList.add('lit');$('reaction').textContent='Pulsa ahora';
+ }),900+Math.random()*1800);
+}
+function stamp(e){return Math.abs(e.timeStamp-performance.now())<60000?e.timeStamp:performance.now()}
+function press(e){
+ const t=stamp(e);
+ if(state==='cal'){
+  if(!flash||t-flash<90||t-flash>1100){practice();return}
+  result.practice.push(t-flash);save();
+  if(result.practice.length<5)practice();else intro();return
+ }
+ if(state!=='test'||!ready||video.ended||video.paused)return;
+ const v=[...frames].reverse().find(a=>a.display<=t);
+ if(video.requestVideoFrameCallback&&!v)return;
+ const q={s:v?v.time:video.currentTime,ms:t,lag:v?t-v.display:null,mode:v?'cuadro':'cursor'};
+ if(!started){
+   started=q;$('step').textContent='Sigue el mismo pulpejo';$('hint').textContent='Marca el regreso a su color habitual.';$('mark').textContent='Marcar el regreso del color';
+ }else if(q.s>started.s && q.ms-started.ms>120)finish('volvio',q)
+}
+function watch(id){
+ if(id!==serial||state!=='test')return;
+ if(started)$('read').textContent=fixed(Math.max(0,(performance.now()-started.ms)/1000))+' s';
+ requestAnimationFrame(()=>watch(id))
+}
+function listen(id){
+ if(!video.requestVideoFrameCallback)return;
+ video.requestVideoFrameCallback((_,m)=>{
+  if(id!==serial||state!=='test')return;
+  if(seen)skipped+=Math.max(0,m.presentedFrames-seen-1);
+  seen=m.presentedFrames;frames.push({time:m.mediaTime,display:m.expectedDisplayTime});if(frames.length>180)frames.shift();
+  listen(id)
+ })
+}
+function play(){
+ view('test');const id=++serial;
+ started=null;frames=[];ready=false;seen=0;skipped=0;buffered=false;
+ $('phase').textContent='Video '+(result.answers.length+1)+' de '+total;
+ $('warning').textContent='';$('mark').disabled=true;$('none').disabled=true;$('read').textContent='0,00 s';
+ $('step').textContent='Observa el color inicial';$('mark').textContent='Marcar retirada';$('hint').textContent='Marca la retirada en cuanto empiece.';
+ video.src='estimulos/'+data.order[result.answers.length]+'.mp4';
+ video.onplaying=()=>{if(id===serial){ready=true;$('mark').disabled=false}};
+ video.onwaiting=()=>{if(ready){buffered=true;$('mark').disabled=true}};
+ video.onended=()=>{if(id!==serial)return;ready=false;$('mark').disabled=true;$('none').disabled=false;$('step').textContent='Terminó el video';$('hint').textContent='Elige la opción que mejor describe lo observado.'};
+ listen(id);watch(id);
+ video.play().catch(()=>{if(id!==serial)return;view('intro');$('tip').textContent='No se pudo reproducir. Abre este HTML en Chrome junto a la carpeta estimulos y vuelve a intentarlo.'})
+}
+function finish(reason,end=null){
+ if(state!=='test')return;
+ const id=data.order[result.answers.length],quality=video.getVideoPlaybackQuality?.();
+ result.answers.push({id,reason,started,end,skipped,dropped:quality?.droppedVideoFrames??null,buffered,repeat:result.answers.some(r=>r.id===id)});
+ ++serial;video.pause();save();intro()
+}
+function quantile(arr,q){
+ if(!arr.length)return null;
+ const b=[...arr].sort((a,b)=>a-b),p=(b.length-1)*q,i=Math.floor(p);
+ return b[i]+(p-i)*(b[Math.min(i+1,b.length-1)]-b[i])
+}
+function measure(r){
+ const k=data.key[r.id],rtime=quantile(result.practice,.5)/1000;
+ const at=s=>s==null?null:k.values[Math.max(0,Math.round(s*k.fps))]??null;
+ const f=r.end?.s??null,t=r.started?.s??null;
+ return {grupo:k.group,guante:k.glove,dedos:k.n,meseta:k.plateau,t90:k.t90,inicio_real:k.start,
+   desviacion_inicio_s:t==null?null:t-k.start,fin_relativo_s:f==null?null:f-k.start,
+   nivel_pulsacion:at(f),nivel_sensibilidad:at(f==null?null:f-rtime),
+   error_cronometro_s:f!=null&&k.t90!=null?(r.end.ms-r.started.ms)/1000-k.t90:null,
+   error_fin_s:f!=null&&k.t90!=null?f-k.start-k.t90:null}
+}
+function report(){
+ view('report');
+ const rows=result.answers.map(r=>({...r,...measure(r)})),first=rows.filter(r=>!r.repeat);
+ const eligible=first.filter(r=>r.grupo==='normal'&&r.end&&r.end.mode==='cuadro'&&r.nivel_pulsacion!=null&&!r.buffered);
+ const arr=eligible.map(r=>r.nivel_pulsacion);
+ const med=quantile(arr,.5),lo=quantile(arr,.25),hi=quantile(arr,.75);
+ const table=['normal','retoma','parcial','frontera','control'].map((g,i)=>{
+  const a=first.filter(r=>r.grupo===g),b=a.filter(r=>r.end);
+  return '<tr><td>'+['Continua','Con pausa','Se detiene antes del 90 %','Se detiene en el 90 % o más','Sin blanqueamiento'][i]+'</td><td>'+b.length+' / '+a.length+'</td><td>'+a.filter(r=>r.reason==='no_volvio').length+'</td><td>'+a.filter(r=>!r.end&&r.reason!=='no_volvio').length+'</td></tr>'
+ }).join('');
+ const pairs=rows.filter(r=>r.repeat&&r.end&&first.find(a=>a.id===r.id)?.end).map(r=>Math.abs(r.end.s-first.find(a=>a.id===r.id).end.s));
+ $('findings').innerHTML='<h2>'+(arr.length?fixed(med,1)+' % al pulsar':'Sin retornos continuos con fotograma fiable')+'</h2>'+
+ '<p>Mediana de '+arr.length+' recuperaciones continuas con una primera respuesta y fotograma registrado sin interrupción. El 50 % central va de '+fixed(lo,1)+' a '+fixed(hi,1)+' %. Las repeticiones se analizan aparte.</p>'+
+ '<table><tr><th>Trayectoria</th><th>Marcaste regreso</th><th>No volvió</th><th>Sin lectura</th></tr>'+table+'</table>'+
+ '<p>La diferencia mediana entre finales en las '+pairs.length+' repeticiones con dos respuestas fue de '+fixed(quantile(pairs,.5))+' s.</p>'+
+ '<p>La reacción al cambio de recuadro tardó '+fixed(quantile(result.practice,.5),0)+' ms de mediana. Si restamos ese tiempo como ensayo, el nivel mediano pasa a '+fixed(quantile(eligible.map(r=>r.nivel_sensibilidad).filter(Number.isFinite),.5),1)+' %. Una señal repentina es distinta de una recuperación gradual.</p>'+
+ '<p>El porcentaje pertenece al modelo simulado en el cuadro mostrado. No identifica el instante de tu decisión mental, el flujo sanguíneo real ni el comportamiento de otras personas.</p>'
+}
+function download(){
+ const complete=result.answers.length===total;
+ const records=result.answers.map((r,i)=>({orden:i+1,id:r.id,repite:r.repeat,respuesta:r.reason,
+    retirada_s:r.started?.s,fin_s:r.end?.s,cronometro_s:r.end?(r.end.ms-r.started.ms)/1000:null,modo:r.end?.mode,
+    desfase_ms:r.end?.lag,saltos:r.skipped,perdidos:r.dropped,pausa:r.buffered,practica_ms:result.practice.join('|'),
+    ...(complete?measure(r):{})}));
+ if(!records.length)return;
+ const txt=[Object.keys(records[0]).join(','),...records.map(r=>Object.values(r).join(','))].join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));
+ a.download='Capilar-observacion-46-'+records.length+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1600)
+}
+$('start').onclick=()=>result.practice.length<5?practice():play();
+for(const id of ['mark','reaction'])$(id).onpointerdown=e=>{if(e.isPrimary&&e.button===0){e.preventDefault();press(e)}};
+$('skip').onclick=()=>finish('no_interpretable');$('none').onclick=()=>finish('no_volvio');
+for(const b of document.querySelectorAll('.download'))b.onclick=download;
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&(state==='cal'||state==='test')){e.preventDefault();if(!e.repeat)press(e)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='test')finish('oculto')});
+intro();
+</script></body></html>
