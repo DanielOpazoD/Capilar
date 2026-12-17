@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar · ¿Es representativo el simulador?</title>
+<style>
+:root{--ink:#172e38;--muted:#526974;--teal:#00685d;--mint:#def4eb;--warm:#a6401d;--line:#d5e1df}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f4;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1016px;margin:auto;padding:24px 26px 50px}header,.row,.actions,.cap,.keys{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:2px 0 18px;border-bottom:1px solid var(--line);font-weight:650}.badge,.tag{font-size:.8rem;font-weight:650;letter-spacing:.04em;color:var(--teal)}.badge{background:var(--mint);padding:6px 10px;border-radius:8px}.tag{text-transform:uppercase;letter-spacing:.1em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(33px,5vw,53px);line-height:1.06;letter-spacing:-.045em;max-width:810px;margin:32px 0 16px;text-wrap:balance}h2{font-size:clamp(22px,3.3vw,29px);line-height:1.18;letter-spacing:-.028em;margin:7px 0 14px}h3{font-size:1.08rem;margin:14px 0 5px}p{max-width:86ch;margin:10px 0}.intro{max-width:78ch;font-size:1.12rem;color:var(--muted)}section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,30px);margin:22px 0}small,.note,footer{color:var(--muted);font-size:.88rem}.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0 31px}.shelf>div{border-top:2px solid #b4cfc9;padding-top:7px}.big{display:block;font-size:1.7rem;letter-spacing:-.035em;line-height:1.3}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 12px}.pane{min-width:0}.screen{border-radius:12px;overflow:hidden;height:clamp(155px,34vw,354px);background:#18272e;display:flex;justify-content:center}video{width:100%;height:100%;object-fit:contain}button,select{font:inherit;font-size:.93rem;border-radius:9px;border:1px solid #adc4c1;padding:9px 14px;cursor:pointer;color:var(--ink);background:white;max-width:100%;min-height:43px}button:hover,select:hover{background:#edf7f4}.primary{color:white;background:var(--teal);border-color:var(--teal)}.primary:hover{background:#00524a}.cap{display:block;text-align:center;margin-top:8px}.cap b,.cap span{display:block}.cap span{font-size:.91rem}.pass{color:var(--teal)}.err{color:var(--warm);font-weight:600}
+input{width:100%;accent-color:var(--teal);height:28px;cursor:pointer;margin:8px 0}.actions{justify-content:start;gap:6px}.lab{background:#edf5f3;padding:14px 16px;border-radius:11px;margin:12px 0}output{font-weight:650;color:var(--teal)}.tableBox{overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:3px}th{color:var(--muted);font-weight:600;background:#f6f9f8}.keys{justify-content:start;font-size:.88rem;margin:10px 0;gap:17px}.dot:before{content:"";width:.78em;height:.78em;margin-right:6px;background:var(--c);display:inline-block;border-radius:50%}.progress{height:14px;background:#eff3f1;border-radius:3px;overflow:hidden}.progress div{height:100%;background:var(--c);border-radius:3px}.bar{display:grid;grid-template-columns:minmax(122px,1fr) 3fr 80px;align-items:center;gap:12px;padding:7px 0}.bar b{text-align:right}.spot{font-size:.93rem;border-left:3px solid var(--teal);padding:3px 0 3px 16px;margin:18px 0 6px}svg{display:block;width:100%;height:auto}a{color:var(--teal);text-underline-offset:3px}details{margin-top:15px}summary{cursor:pointer;color:var(--teal);font-weight:600}footer{padding:12px 2px}
+@media(max-width:620px){main{padding:16px 12px 32px}.shelf{grid-template-columns:1fr 1fr}.grid{gap:5px}.cap,.cap span{font-size:.79rem}.screen{height:44vw;border-radius:6px}.actions button{font-size:.84rem;padding:7px 10px}.bar{grid-template-columns:96px 1fr 62px;gap:7px;font-size:.84rem}.intro{font-size:1rem}table{font-size:.84rem}section{border-radius:13px}header{font-size:.95rem}.badge{font-size:.74rem}h1{font-size:34px}}
+</style></head>
+<body><main>
+<header><div>Capilar <span style="font-weight:400"> / Laboratorio 64</span></div><span class="badge">Investigación · 17 dic 2026</span></header>
+<h1>¿Qué tan bien representa el simulador al dedo real?</h1>
+<p class="intro">Permite aislar cambios de luz, textura y movimiento. Quedan diferencias visibles en la piel y falta comprobar en personas cómo evoluciona el color durante la recuperación.</p>
+<div class="shelf"><div><b class="big">2.880</b><small>videos simulados</small></div><div><b class="big">160</b><small>manos simuladas distintas</small></div><div><b class="big">70</b><small>personas en fotografías</small></div><div><b class="big">1</b><small>video real de presión directa</small></div></div>
+<section>
+<div class="tag">01 · Comparación sincronizada</div>
+<h2>La misma recuperación en tres versiones de una mano</h2>
+<p>En cada ejemplo mantuve fija la curva de recuperación. Cambié la apariencia de la piel y pasé las tres grabaciones por Capilar 63 sin entrenarlo de nuevo.</p>
+<div class="row"><select id="case" aria-label="Ejemplo"></select><small id="meta"></small></div>
+<div class="grid" id="clips"></div>
+<div class="lab"><div class="row"><b id="truth"></b><output id="clock"></output></div><input id="time" aria-label="Tiempo de video" type="range" min="0" value="0" step="1">
+<div class="actions"><button id="play" class="primary">Reproducir</button><button id="rest">Reposo</button><button id="press">Presión</button><button id="zero">Retirada</button><button id="after">+2 s</button></div></div>
+<p id="explain"></p><p class="note">Las cifras bajo cada imagen resumen el análisis de la toma completa. Los tres videos son simulados. El primer ejemplo se eligió para mostrar un fallo. El contador parte al comenzar la retirada.</p>
+</section>
+<section>
+<div class="row"><div class="tag">02 · Anatomía visible</div><select id="width" aria-label="Píxeles por ancho del dedo"><option value="48">48 píxeles por dedo</option><option value="32">32 píxeles por dedo</option><option value="18" selected>18 píxeles por dedo</option><option value="12">12 píxeles por dedo</option></select></div>
+<h2>¿Aparece el primer pliegue donde lo esperamos?</h2>
+<p>El buscador compara una banda oscura con sus dos bordes en cinco columnas. Acepté una localización si quedaba a una distancia máxima de 0,12 anchos de dedo de la referencia.</p>
+<div id="bars"></div>
+<p class="note">Se reservan 40 fotos para la comparación. En 37 pude señalar un pliegue. Las otras 3 quedaron indeterminadas. En las simulaciones usé la posición proyectada del surco. Solo entran las manos cuyo contorno pudo medirse. La prueba aproxima el buscador de la app.</p>
+<div class="spot" id="texture"></div>
+<details><summary>Qué mide el clasificador</summary><p>Una regresión logística trata de identificar la procedencia de la imagen a partir de siete medidas de textura del canal verde. Se recortó el interior del pulpejo a una escala común de 24 píxeles por ancho del dedo y se descontaron la iluminación media y su gradiente lineal. Cada prueba usa 40 personas y 40 manos sintéticas separadas de su ajuste. El resultado también puede reflejar la calidad de imagen y la cámara.</p></details>
+</section>
+<section id="local" hidden>
+<div class="tag">03 · Observación en una toma real</div>
+<h2>El borde del pulgar puede parecer un pliegue</h2>
+<p>La zona sombreada corresponde al periodo inicial con la punta cubierta. La línea naranja cae sobre el borde del dedo que presiona. La verde sigue parches de la falange desde un fotograma despejado, marcado a mano.</p>
+<div class="keys"><span class="dot" style="--c:#007263">Seguimiento</span><span class="dot" style="--c:#bf5126">Línea más marcada</span><span class="dot" style="--c:#192d42">11 referencias visuales</span></div>
+<div id="chart"></div><p class="note">El eje vertical mide distancia desde una punta de referencia en anchos de dedo. Los cortes indican abstención. La franja es una delimitación visual aproximada.</p>
+<p id="caseText"></p><p class="spot">La toma dura 3,66 s. La rama experimental busca su primera referencia a los 7 s de video y necesita 9,8 s tras la retirada. Su mensaje «sin blanco» en este caso se explica por la duración. El ensayo anatómico no asigna T90.</p>
+</section>
+<section>
+<div class="tag">04 · Resultados del lector sin modificar</div>
+<h2>Cuántas mediciones entrega y cuántas acierta</h2>
+<select id="group" aria-label="Serie de pruebas"></select>
+<div class="tableBox"><table><thead><tr><th>Piel simulada</th><th>Con cifra válida</th><th>Error &lt; 0,5 s</th><th>Error medio*</th><th>Falsos positivos</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note">*Error absoluto medio entre lecturas válidas. Cada fila incluye 160 recuperaciones con cruce y 160 controles sin cruce. Una lectura válida requiere que el T90 ya haya ocurrido. La columna de aciertos usa todas las recuperaciones como denominador.</p>
+<div class="spot" id="interpret"></div>
+<h3>Qué errores se repitieron</h3>
+<p>Los 18 falsos positivos aparecieron entre los 720 controles detenidos al 89,5 %. Se concentraron en nueve manos. En los 720 controles sin relleno hubo cero. Cada mano aparece varias veces.</p>
+<p>Entre las 720 variantes rápidas hubo 199 aciertos con error inferior a 0,5 s. Entre las 720 lentas hubo 39. La mayoría de los casos lentos quedó sin cifra.</p>
+<h3>Cuánto influye la compresión</h3>
+<p>En 25 recuperaciones con cifra válida en las cuatro combinaciones de pliegues y codificación, variar los pliegues cambió el T90 al menos medio segundo en 6 casos de la serie A y en 1 de la serie B. El efecto observado combina anatomía, procesamiento de imagen y lectura.</p>
+<details><summary>Por qué se perdió la referencia</summary><p>Al revisar el último intento de los 434 casos etiquetados «sin blanco», hubo 219 con huecos de más de 0,85 s entre muestras útiles, 72 con inicio útil tardío, 50 con menos de 24 muestras y 93 con otros vetos de identidad, localización o continuidad.</p></details>
+<details><summary>Cómo se hicieron las pruebas</summary><p>Hay 80 manos por serie y cuatro trayectorias por mano. Una rápida, una lenta, una que se frena en el 89,5 % y un control sin relleno. Dos series comparten las manos para estudiar la codificación. La tercera emplea otras 80. La compresión mínima utiliza CRF 0 conservando el muestreo de color 4:2:0. No equivale a la captura cruda de un teléfono.</p><p>Se preservan los motivos de abstención y la protección de Capilar 63. Las cifras se refieren a estas escenas y permiten detectar fragilidad. Estimar la exactitud clínica exigirá grabaciones reales independientes y una referencia temporal externa.</p></details>
+</section>
+<section>
+<div class="tag">05 · Decisión de diseño</div>
+<h2>Usar el pliegue como una pista más</h2>
+<p>Localizarlo después de la retirada, seguir hacia atrás la textura de varias zonas, verificar los dos bordes del dedo y confirmar que el cambio de color esté dentro de la huella comprimida. La falange puede orientar la búsqueda aunque la piel de la punta se deforme de manera distinta.</p>
+<p>Para contrastarlo en personas hace falta registrar una vista estable antes de la presión y otra después, con distintos dedos, tonos de piel, cámaras, guantes, reflejos y operadores. La referencia temporal debe ser independiente de Capilar.</p>
+<p class="note">Las fotos proceden del subconjunto de entrenamiento de <a href="https://sites.google.com/view/11khands/home">11K Hands</a>. La <a href="https://pubmed.ncbi.nlm.nih.gov/8222413/">anatomía de los pliegues</a> y la <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4780562/">deformación local durante el contacto</a> orientan esta hipótesis. Los experimentos publicados usan condiciones distintas de esta maniobra.</p>
+</section>
+<footer>Capilar · Investigación técnica. Sin validación clínica. La aplicación instalada se mantiene sin cambios. Este informe funciona sin conexión y no envía datos.</footer></main>
+<script>
+const {data,cases,private:real}=/*__PAYLOAD__*/;
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>Number(x).toFixed(d).replace('.',',');
+const names={original:'Original',liso:'Sin pliegues',variable:'Pliegues variables',textura:'Pliegues y textura',fotos:'Fotos reales'};
+const banks=['ensayo64','fino64','trama64'].filter(n=>data[n]);
+const titles=['A · Video habitual y con reflejos','B · Mismas escenas con CRF 0','C · Textura nueva en otras 80 manos'];
+let current, vids=[], playing=false, raf;
+function choose(i){
+ stop();current=cases[i];
+ $('clips').innerHTML=current.clips.map(v=>{
+  const invalid=v.t!==null&&current.goal===null;
+  const value=v.t==null?'Sin cifra':(invalid?'Falso positivo · ':'')+fmt(v.t)+' s';
+  return '<div class="pane"><div class="screen"><video muted playsinline preload="auto" aria-label="Simulación con '+names[v.arm]+'"></video></div><div class="cap"><b>'+names[v.arm]+'</b><span class="'+(invalid?'err':'')+'">'+value+'</span></div></div>'
+ }).join('');
+ vids=[...document.querySelectorAll('video')];
+ const f=current.fps;
+ $('time').max=Math.round((current.start+10)*f);$('time').value=0;
+ vids.forEach((v,j)=>{v.muted=true;v.src='data:video/mp4;base64,'+current.clips[j].src;v.onloadedmetadata=()=>{v.currentTime=Number($('time').value)/f}});
+ $('meta').textContent='Mano '+current.seed+' · '+f+' fps';
+ $('truth').textContent=current.goal===null?'La recuperación se detiene en 89,5 %':'T90 simulado de '+fmt(current.goal)+' s';
+ $('explain').textContent=['El pliegue desaparece en la imagen central. El motor entrega allí una cifra aunque la recuperación se detenga antes del 90 %. La intervención cambia también lo que comprime el códec.','En este ejemplo, compara la zona de la primera articulación y la punta al comenzar la retirada. El inicio de la curva es el mismo en las tres versiones.','En la última imagen la textura cambia con la superficie. El algoritmo aún puede abstenerse en una recuperación lenta.'][i];
+ show(0)
+}
+function label(t){
+ const s=t-current.start;
+ $('clock').textContent=Math.abs(s)<.0001?'0,00 s · Retirada':s<0?fmt(-s)+' s antes de retirar':'+'+fmt(s)+' s tras iniciar la retirada';
+}
+function show(t){$('time').value=Math.round(t*current.fps);for(const v of vids)if(v.readyState>=1)v.currentTime=t;label(t)}
+function stop(){playing=false;cancelAnimationFrame(raf);for(const v of vids)v.pause();$('play').textContent='Reproducir'}
+function seek(t){stop();show(t)}
+function sync(){
+ if(!playing)return;
+ const t=vids[0].currentTime;
+ $('time').value=Math.round(t*current.fps);label(t);
+ for(const v of vids.slice(1))if(Math.abs(v.currentTime-t)>.075)v.currentTime=t;
+ if(t>=current.start+10-.01||vids[0].ended){stop();show(current.start+10);return}
+ raf=requestAnimationFrame(sync)
+}
+$('play').onclick=async()=>{
+ if(playing){stop();return}
+ if(Number($('time').value)>=Number($('time').max)-1)show(0);
+ playing=true;$('play').textContent='Pausar';
+ try{await Promise.all(vids.map(v=>v.play()));sync()}catch(e){if(playing){stop();$('clock').textContent='Revisa la compatibilidad con video H.264.'}}
+};
+$('time').oninput=e=>seek(Number(e.target.value)/current.fps);
+$('rest').onclick=()=>seek(0);$('press').onclick=()=>seek(current.start-.8);
+$('zero').onclick=()=>seek(current.start);$('after').onclick=()=>seek(current.start+2);
+cases.forEach((v,i)=>$('case').add(new Option(['01 · Control detenido','02 · Recuperación rápida','03 · Recuperación lenta'][i],i)));
+$('case').onchange=e=>choose(Number(e.target.value));choose(0);
+function draw(){
+ const scale=$('width').value;
+ const items=[['ensayo64','fotos','#193f54'],['ensayo64','original','#93a7b0'],['ensayo64','variable','#007465']];
+ if(data.trama64)items.push(['trama64','textura','#63893d']);
+ $('bars').innerHTML=items.map(([n,k,c])=>{
+  const v=data[n].bandas[k][scale], p=100*v.near/v.nRef;
+  return '<div class="bar"><span>'+names[k]+'</span><div class="progress"><div style="width:'+p+'%;--c:'+c+'"></div></div><b>'+v.near+' / '+v.nRef+'</b></div>'
+ }).join('');
+ const orig=data.ensayo64.origen.original.pulpejo[0].correct;
+ let msg='Un clasificador que solo ve el pulpejo distinguió las fotos de la simulación original en '+orig+' de 80 recortes.';
+ if(data.trama64){
+  const c=data.trama64.origen;
+  msg+=' En la serie nueva acertó '+c.original.pulpejo[0].correct+'/80 con el patrón original y '+c.textura.pulpejo[0].correct+'/80 al añadir textura. Un resultado próximo a 40/80 sería compatible con el azar en esta prueba equilibrada.';
+ }
+ $('texture').textContent=msg
+}
+$('width').onchange=draw;draw();
+function results(n){
+ const m=data[n].motor;
+ $('results').innerHTML=Object.entries(m.summary).map(([k,b])=>{
+  const r=b.total;
+  return '<tr><td>'+names[k]+'</td><td>'+r.valid+' / '+r.crossings+' · '+fmt(r.coverage*100,1)+' %</td><td>'+r.hit+' / '+r.crossings+'</td><td>'+fmt(r.mae,3)+' s</td><td class="'+(r.fp?'err':'pass')+'">'+r.fp+' / '+r.controls+'</td></tr>'
+ }).join('');
+ const pair=m.paired[n==='trama64'?'textura':'variable'];
+ const pre=n==='trama64'?'Al variar los pliegues y la textura':'Al variar los pliegues';
+ $('interpret').textContent=pre+', se ganaron '+pair.gained+' lecturas válidas y se perdieron '+pair.lost+' frente al original. En las '+pair.validBoth+' recuperaciones con dos mediciones válidas, la mediana del cambio absoluto de T90 fue de '+fmt(pair.timeChange.median,3)+' s, con un máximo de '+fmt(pair.timeChange.max,2)+' s.';
+}
+banks.forEach((b,i)=>$('group').add(new Option(titles[i],b)));
+$('group').onchange=e=>results(e.target.value);results('ensayo64');
+if(real){
+ $('local').hidden=false;
+ const chart=()=>{
+ const w=Math.max(300,Math.floor($('chart').clientWidth)),h=220;
+ const x=i=>44+real.t[i]*(w-65)/real.t.at(-1), y=a=>14+(1.35-a)*370;
+ let s='<svg role="img" aria-label="Distancia del primer pliegue a lo largo del video, en anchos de dedo" viewBox="0 0 '+w+' '+h+'"><rect x="44" y="14" width="'+(x(51)-44)+'" height="167" fill="#fff3e7"/>';
+ for(const v of [.9,1,1.1,1.2,1.3])s+='<path stroke="#d8e1e3" d="M44 '+y(v)+'H'+(w-20)+'"/><text x="35" text-anchor="end" y="'+(y(v)+4)+'" style="font-size:12px;fill:#47616d">'+fmt(v,1)+'</text>';
+ for(const i of [0,30,60,90,108])s+='<text x="'+x(i)+'" y="205" text-anchor="middle" style="font-size:12px;fill:#47616d">'+fmt(real.t[i],1)+' s</text>';
+ for(const [k,c] of [['line','#bf5126'],['guided','#007263']]){
+ let d='',pen='M';
+ real[k].forEach((v,i)=>{if(v==null){pen='M';return}d+=pen+x(i)+' '+y(v)+' ';pen='L'});
+ s+='<path fill="none" stroke="'+c+'" stroke-width="2.4" d="'+d+'"/>';
+ }
+ for(const [i,v] of real.marks)s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="#192d42" stroke="white"/>';
+ $('chart').innerHTML=s+'</svg>';
+ };
+ chart();window.addEventListener('resize',chart);
+ const a=real.check;
+ $('caseText').textContent='En los 11 fotogramas revisados, la búsqueda de la línea más marcada acertó '+a.linea.check.correct+', se equivocó en '+a.linea.check.off+' y se abstuvo en '+a.linea.check.absent+'. El seguimiento acertó '+a.seguimiento.check.correct+' y mantener la marca inmóvil acertó '+a.quieto.check.correct+'. El dedo apenas se desplazó. Esta toma permite ver la confusión, pero no demuestra superioridad del seguimiento.';
+}
+</script></body></html>
