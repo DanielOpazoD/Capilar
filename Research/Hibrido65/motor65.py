@@ -157,6 +157,28 @@ def render(folder, h, rec, ref, *, refine=False):
     return meta, cam, truth
 
 
+def contact(h, ix, q, strength):
+    """Sombra local en la interfaz, en unidades del ancho proyectado. Hipótesis de estrés."""
+    assert 0.0 <= strength < 1.0 and 0.0 <= q <= 1.0
+    if not hasattr(h, "contactShadow"):
+        h.contactShadow = {}
+    if q not in h.contactShadow:
+        mask = np.zeros(h.depth.shape, "uint8")
+        mask.flat[ix] = 1
+        dist = (
+            vision.distanceTransform(mask, vision.DIST_L2, 5)
+            + vision.distanceTransform(1 - mask, vision.DIST_L2, 5)
+            - 0.5
+        )
+        diameter = 48.0 * mask.shape[1] / h.point[2]
+        # La parte del borde sobre el fondo queda fuera. El factor cae al alejarse el operador.
+        zone = h.owner == h.target
+        h.contactShadow[q] = (
+            np.exp(-0.5 * (dist / (0.055 * diameter)) ** 2 - (q / 0.23) ** 2).astype("f") * zone
+        )
+    return 1.0 - strength * h.contactShadow[q]
+
+
 # Ruta de color y cámara adaptada de Eleccion54/onda54.py. Mantener el punto de intervención explícito.
 def paint(self, r, dest, cv, fields):
     h, w = self.d.shape[:2]
@@ -250,6 +272,8 @@ def paint(self, r, dest, cv, fields):
                 ix, color, shade = self.operator(occ[k])
                 rgb *= shade[:, :, None]
                 flat[ix] = color
+                if r.get("contact65", 0):
+                    rgb *= contact(self, ix, occ[k], r["contact65"])[..., None]
             rgb = cv.GaussianBlur(rgb, (0, 0), self.sigma)
             if sec > 0.0:
                 x, y = shift[k]

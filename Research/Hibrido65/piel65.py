@@ -25,26 +25,26 @@ def bundle(rep, pilot):
 
 
 def sample(a, xy):
-    if len(xy)>=30000:
-        return np.concatenate([sample(a,xy[i:i+29000]) for i in range(0,len(xy),29000)])
+    if len(xy) >= 30000:
+        return np.concatenate([sample(a, xy[i : i + 29000]) for i in range(0, len(xy), 29000)])
     d = a.shape[1]
     v = np.asarray(xy, "f").reshape(-1, 1, 2) * d - 0.5
-    return cv.remap(np.asarray(a,dtype=np.float32), v, None, cv.INTER_LINEAR, borderMode=cv.BORDER_REFLECT_101).reshape(
-        len(xy), -1
-    )
+    return cv.remap(
+        np.asarray(a, dtype=np.float32), v, None, cv.INTER_LINEAR, borderMode=cv.BORDER_REFLECT_101
+    ).reshape(len(xy), -1)
 
 
 def plate(stage, seed, arm, pilot, custom=None):
     assert arm in ARMS
     if custom is None:
         j0 = seed - (2100001 if pilot else 2101001)
-        assert 0 <= j0 < (4 if pilot else 80)
+        assert 0 <= j0 < (4 if pilot else 108)
         rep = j0 % 3
         n0 = (j0 // 3) * 3 + (0 if pilot else 12)
         library = bundle(rep, pilot)
     else:
-        rep,library=custom
-        n0=0
+        rep, library = custom
+        n0 = 0
     record = []
     original = centro50.original
     native = escena.intersect

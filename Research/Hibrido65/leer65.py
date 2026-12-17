@@ -30,7 +30,7 @@ def quant(data):
     )
 
 
-def evaluate(name):
+def decode_bank(name):
     p = check()
     torch.set_num_threads(2)
     rows = json.loads((ROOT / (name + ".json")).read_text())
@@ -47,6 +47,12 @@ def evaluate(name):
     raw = [predict(obs["z"], paths(k), old.DEVICE) for k in STAGES]
     q = evidence(obs, a, b, raw)
     out = protect(obs, raw[1], q, base, apply63(blind, obs, base, q, p))
+    return rows, out, z, raw, prev, q
+
+
+def evaluate(name):
+    rows, out, z, raw, prev, q = decode_bank(name)
+    index = z["index"]
     # Solo tras emitir o abstenerse se abren etiquetas y correspondencias.
     geo = geometry(z, raw[1], prev)
     results = []
