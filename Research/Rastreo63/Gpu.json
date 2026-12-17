@@ -1,0 +1,68 @@
+{
+  "build": 449.838899,
+  "stages": [
+    {
+      "phase": "pre",
+      "jobs": 3,
+      "seconds": 175.581257,
+      "client": 305.5193449999206,
+      "models": 3,
+      "accelerator": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clips": 1075,
+      "sequences": 1324800,
+      "pairs": null,
+      "parameters": {
+        "batch": 64,
+        "steps": 6900,
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2"
+      },
+      "sequencesPerSecondPerGPU": 5275.492038380807
+    },
+    {
+      "phase": "fin",
+      "jobs": 3,
+      "seconds": 195.479956,
+      "client": 207.38586245803162,
+      "models": 9,
+      "accelerator": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clips": 3054,
+      "sequences": 1296000,
+      "pairs": null,
+      "parameters": {
+        "batch": 64,
+        "steps": 2250,
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2"
+      },
+      "sequencesPerSecondPerGPU": 5077.649128807473
+    },
+    {
+      "phase": "rev",
+      "jobs": 3,
+      "seconds": 193.068321,
+      "client": 209.1342932919506,
+      "models": 3,
+      "accelerator": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "clips": 3054,
+      "sequences": 1113600,
+      "pairs": 7895,
+      "parameters": {
+        "batch": 64,
+        "steps": 5800,
+        "torch": "2.15.0+cu132",
+        "cuda": "13.2"
+      },
+      "sequencesPerSecondPerGPU": 4658.120377011813
+    }
+  ],
+  "models": 15,
+  "seen": 3734400,
+  "estimateUSD": 1.9624753104614867,
+  "runUSDperSecond": 0.0008852199999999999,
+  "buildUSDperMinute": 0.006,
+  "sources": [
+    "https://cloud.google.com/run/pricing",
+    "https://cloud.google.com/build/pricing"
+  ]
+}
