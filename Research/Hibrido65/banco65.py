@@ -19,6 +19,8 @@ from motor65 import render
 from piel65 import ARMS, plate
 
 IDS = {"piloto65": range(2100001, 2100005), "prueba65": range(2101001, 2101081)}
+# Repetición técnica posterior. Las únicas cinco manos con residuo superior a 0,12 px.
+IDS["correccion65"] = (2101013, 2101040, 2101041, 2101058, 2101072)
 KINDS = ["rapido", "lento", "detenido", "nulo", "dobleTiempo"]
 
 
@@ -60,7 +62,9 @@ def work(args):
             rec = dict(cfg, key=identifier, law61=law, goal=y, virtual=v, limit61=0.105)
             if j == 4:
                 rec["delay54"] *= 2
-            meta, cam, truth = render(dest / "clips", h, rec, ref)
+            meta, cam, truth = render(
+                dest / "clips", h, rec, ref, refine=name == "correccion65" and arm == "movil"
+            )
             if j == 0:
                 fast = truth
             if j == 4:

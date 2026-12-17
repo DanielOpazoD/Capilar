@@ -32,6 +32,8 @@ class Mechanics(Tissue):
         super().__init__(r, h)
         self.h = h
         self.active = h.p65["arm"] == "movil"
+        self.refine = False
+        self.events = []
         self.maxMotion = 0.0
         self.maxResidual = 0.0
         if not self.active:
@@ -71,6 +73,26 @@ class Mechanics(Tissue):
         for _ in range(4):
             at = self.orig[:, None, :] - warp(at)
         error = np.linalg.norm(at + warp(at) - self.orig[:, None, :], axis=-1)
+        if self.refine and error.max() > 0.12:
+            # Se usa el mismo remuestreador bilineal del render. Conservar solo correcciones
+            # que mejoren la composición directa/inversa. No se consulta la perfusión.
+            selected = np.flatnonzero(error[:, 0] > 0.12)
+            target = self.orig[selected, None, :]
+            best = at[selected].copy()
+            attempt = best.copy()
+            before = float(error.max())
+            for _ in range(28):
+                attempt -= 0.57 * (attempt + warp(attempt) - target)
+                residual = np.linalg.norm(attempt + warp(attempt) - target, axis=-1)
+                chosen = residual[:, 0] < error[selected, 0]
+                error[selected[chosen]] = residual[chosen]
+                best[chosen] = attempt[chosen]
+                if error.max() <= 0.025:
+                    break
+            at[selected] = best
+            self.events.append(
+                dict(t=float(t), pixels=len(selected), before=before, after=float(error.max()))
+            )
         delta = at[:, 0] - self.orig
         shade = (a * self.grads[0] + b * self.grads[1]).clip(-0.14, 0.14)
         return delta, shade, float(np.max(np.linalg.norm(glide, axis=-1))), float(error.max())
@@ -113,8 +135,14 @@ class Mechanics(Tissue):
         return CameraMotion.warpAffine(self, im, affine, size, **kwargs)
 
 
-def render(folder, h, rec, ref):
+def render(folder, h, rec, ref, *, refine=False):
+    if getattr(h, "refined", None) != refine:
+        h.compression = {}
+        h.lookup62 = {}
+        h.baseMaps = {}
+        h.refined = refine
     cam = Mechanics(rec, h)
+    cam.refine = refine
     if not hasattr(h, "baseMaps"):
         h.baseMaps = {}
     truth = []
