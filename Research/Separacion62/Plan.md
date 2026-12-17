@@ -1,0 +1,18 @@
+# Capilar 62 · ¿Qué parte del cambio corresponde al pulpejo?
+
+Protocolo previo a leer las predicciones de los exámenes. Todo el estudio es técnico y simulado. Reserva 2.1.5 y grabaciones personales fuera del estudio.
+
+## Hipótesis y criterio de éxito
+
+Una red que aprende a atribuir cambios al tejido, al reflejo, al movimiento de la superficie visible y a la luz común podría reconocer mejor la recuperación en presencia de perturbaciones. Reconstruir colores y reconocer un cruce son tareas distintas. El éxito en la primera no implica el segundo.
+
+* Medir el T90 de la recuperación simulada de la región comprimida desde el primer movimiento de retirada. La rama nueva ve 64 instantes entre 0,35 y 9,80 s de la retirada detectada, pulpejo y falange registrados. Puede proponer un tiempo entre 5,5 y 9,1 s, siempre dentro de lo visto y en un máximo de 10 s. Solo el video alimenta la inferencia. El reposo sirve como comprobación. No hay cifras extrapoladas.
+* Comparación pareada con 60 y con la propuesta 61 congelada. Conservar exactamente todas sus cifras y los vetos de seguridad de 60. Añadir una hipótesis solo donde ambos se abstuvieron. En la aplicación se mantiene el lector anterior. Contar toda emisión sin cruce o anterior al cruce real como falso positivo, también los heredados. El error absoluto menor de 0,50 s define el acierto entre las emisiones válidas. Informar también cobertura y aciertos sobre TODOS los cruces reales, con y sin anclaje.
+* Usar solo entrenamiento y desarrollo para elegir fórmulas y umbrales. Entrenar tres ramas con los mismos fondos y los mismos sorteos, temporal, separación óptica y separación óptica con geometría. Comparar por separado y en conjunto. La propuesta principal debe incluir geometría. Conservar la abstención si en desarrollo no se obtiene ningún punto seguro. Buscar más aciertos con cero falsos nuevos, al menos dos tercios de rescates acertados, sin empeorar fracción de aciertos ni error absoluto medio global o lento. No eliminar casos difíciles.
+* Fijar código, pesos, política y cortes antes de comparar las tres pruebas. Para recomendar avanzar exigir en cada banco cero falsos nuevos por clip, mejora de aciertos, de cobertura y ausencia de pérdidas de precisión y error medio en global y en lentos frente a 61. Exigir límite inferior positivo para la ganancia de aciertos lentos por mano al 95 % con 10.000 remuestreos. Desglosar también los cambios frente a 60. Los diagnósticos de intervenciones o subgrupos no eligen la política tras el examen. Publicar fallos y abstenciones aunque no se logre la meta.
+
+## División por manos
+
+Entrenamiento con 320 manos del desarrollo de 61 y 100 nuevas, más pares generados en GPU. Para explorar y calibrar hay 4 manos de ensayo, 80 de ajuste y 200 con dos controles negativos especialmente cercanos al corte. Ninguna de las manos del examen se ve en el entrenamiento. Tres pruebas nuevas con 96 manos habituales, 80 de estrés con movimiento, reflejo tardío y compresión, y 96 de réplica con otra mezcla de códecs y cámara. Doce videos por mano con tres cruces antes de 6 s, cinco de 6 a 9,5 s y cuatro controles, sin señal, parcial, detenido y aún activo al cierre. Detenciones al 89 % o al 89,5 % en estrés.
+
+Separar la exactitud de la reconstrucción al intervenir en el mundo tensorial y la transferencia a MP4 completos. Auditar quitar movimiento y brillo por separado, medir curva y pose contra las etiquetas reservadas para evaluación y probar el efecto de destruir la señal temporal. La geometría es una estimación monocular parcial. Las imágenes generadas no demuestran que el problema sea identificable en personas.
