@@ -2,10 +2,10 @@
 set -e
 inicio="$PWD"
 carpeta="${0:A:h}"
-if [[ ! -f "$carpeta/laboratorio62.py" ]]; then
+if [[ ! -f "$carpeta/lector62.py" ]]; then
   carpeta="$carpeta/../../Capilar/Research/Separacion62"
 fi
-if [[ ! -f "$carpeta/laboratorio62.py" ]]; then
+if [[ ! -f "$carpeta/lector62.py" ]]; then
   echo 'Falta la carpeta de código. Extrae el ZIP completo o abre Informe.html para revisar las simulaciones.'
   exit 2
 fi
@@ -33,4 +33,4 @@ sys.exit(any(find_spec(lib) is None for lib in ("cv2","torch","scipy","numpy","s
   exit 2
 fi
 echo 'Capilar 62 · Cargando el motor local. La primera apertura puede tardar un minuto.'
-exec "$PYTHON" -u laboratorio62.py "$@"
+exec "$PYTHON" -u lector62.py "$@"
