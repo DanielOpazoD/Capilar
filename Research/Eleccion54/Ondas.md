@@ -1,0 +1,11 @@
+# Falsación espacial adicional
+
+Se evaluará si la dirección de una diferencia de tiempos locales puede distinguirse de un cambio uniforme, manteniendo idénticas la curva media ponderada del simulador y su T90. Se usarán 96 manos nuevas 1557001–1557096 con cuatro tomas por mano. Se comparan actividad simultánea y actividad con una demora que recorre el tejido, con y sin reflejo móvil. La demora máxima se reparte entre 0,30, 0,75 y 1,50 s. Es una intervención artificial, sin suponer estos mecanismos ni valores en pacientes.
+
+Cada parche estima un tiempo relativo por el área bajo su curva de déficit normalizado entre la primera observación y la cola. Se obtiene un vector de retraso espacial mediante las diferencias horizontales y verticales entre parches. La estimación ignora el ángulo programado. Solo para puntuar se proyecta el vector sobre la dirección conocida. En pares observables se informan el signo de la proyección, el contraste con el control uniforme y la capacidad de distinguirlos por la magnitud del vector sin conocer la dirección. Se comparará también el canal rojo como testigo. Si solo se recupera la dirección con ayuda de la referencia, esto no bastará para reconocer una onda en un video aislado. No se cambian los pesos, las decisiones ni los umbrales de Capilar.
+
+## Prueba de reaparición entre vecinos
+
+La magnitud original ordenó correctamente 73 de 137 pares. En esos mismos pares exploramos diez variantes y elegimos la de mayor acierto sin orientación verdadera, con 87 pares. Resta la componente del contraste asociada a la variación diferencial del rojo. Compara parches contiguos y separados por dos celdas con retardos de 0,3, 0,6 y 1,0 s. La asimetría de las correlaciones estima si lo que sucede en una zona reaparece en otra. El código de secuencia54.py define el procedimiento.
+
+La segunda prueba usará 96 manos nuevas 1558001–1558096, sin haber visto sus respuestas. La medida principal compara la magnitud corregida de los vectores entre los dos miembros del par sin orientación verdadera. Se comparará con el procedimiento original y con la misma secuencia sin corrección del rojo. Remuestrear 5.000 veces por mano. Las tomas son positivas para recuperación y tienen la misma curva media en ambos miembros. El ejercicio distingue distribución temporal uniforme o con desfase. No evalúa si hubo cruce de T90.
