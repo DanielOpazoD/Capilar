@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 57](Research/Contrafactual57/README.md) reconstruye cómo habría cambiado el contraste del pulpejo sin el destello. En 4.880 videos simulados las válidas pasaron de 569 a 575, los aciertos a menos de medio segundo de 405 a 408 y el error medio de 0,444 a 0,437 s. Persistieron los mismos ocho falsos positivos. El [estudio de gradientes](Research/Contrafactual57/Densidad.md) compara 25, 49 y 81 puntos, con un ensayo independiente que incluye recuperación parcial. La detección de cambio por sí sola no autoriza un T90. Solo investigación local.
+
 La [ronda 56](Research/Persistencia56/README.md) compara un cambio persistente con un brillo que se desplaza. En 5.056 videos simulados, las lecturas válidas pasaron de 569 a 583 y los aciertos con error inferior a medio segundo de 395 a 417. Los mismos 13 videos produjeron falsos positivos. La [inversión de la luz](Research/Persistencia56/Optica.md) todavía altera el T90. Es un lector local de investigación, separado de las aplicaciones de macOS y iPhone.
 
 La [ronda 55](Research/Propagacion55/README.md) estudia cómo se propaga el color entre 25 zonas. En cinco exámenes con 5.216 videos simulados, las cifras válidas pasaron de 607 a 625 y los aciertos de 403 a 425, con los mismos 12 falsos positivos. Al invertir un reflejo sin cambiar el tejido, [la dirección estimada cambió con la luz](Research/Propagacion55/Gradientes.md) en 34 de 36 manos comparables con onda. La versión de investigación se distribuye por separado de las aplicaciones.
