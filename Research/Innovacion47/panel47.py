@@ -1,31 +1,35 @@
-"""Construir un visor local con ejemplos contrastantes seleccionados de los exámenes."""
+"""Visor del dominio de 0 a 10 s con coordenadas de los parches de la toma."""
 from hashlib import sha256
 from pathlib import Path
 import json,shutil
+import numpy as np
 import torch
 from banco47 import ROOT,OUT,curve
 from banco45 import load_track
-from auditar47 import read_trace,agreement
+from examenB45 import isolated
+from huella47 import grid
 from seguimiento47 import chronology,packet,predict
 
-CASES = [('examen',1471133,'retoma',24.5,'01  ·  Pausa y reanudación'),
-         ('examen',1471133,'parcial',24.5,'02  ·  Misma mano, sin reanudación'),
-         ('examen',1471132,'normal',16.,'03  ·  Operador con guante'),
-         ('reflejo',1472029,'retoma',8.,'04  ·  Cierre prematuro'),
-         ('reflejo',1472029,'parcial',8.,'05  ·  Detención con reflejo')]
+CASES = [('mapa',1475067,2,'01  ·  Relleno sin reflejo añadido'),
+         ('mapa',1475067,3,'02  ·  Relleno y reflejo'),
+         ('mapa',1475067,1,'03  ·  Solo reflejo'),
+         ('mapa',1475067,0,'04  ·  Sin ambos cambios'),
+         ('mapa',1475052,2,'05  ·  Rápido con tres dedos'),
+         ('plazo',1476001,2,'06  ·  Detención al 89 %'),
+         ('plazo',1476001,1,'07  ·  Pausa y reanudación')]
 
-def sample(bank,hand,kind,at,label):
+def sample(bank,hand,num,label):
     folder = ROOT/bank
-    r = next(v for v in json.loads((folder/'resultados.json').read_text()) if
-              v['seed']==hand and v['group']==kind)
+    r = json.loads((folder/f'{hand}.json').read_text())[num]
     key = r['key']
     path = folder/'clips'/(key+'.mp4')
     assert sha256(path.read_bytes()).hexdigest()==r['sha256']
     filename = 'clips/'+path.name
     shutil.copyfile(path,OUT/filename)
-    s = packet(load_track(folder/'estable'/(key+'.npz')),39.94)
+    z = load_track(folder/(key+'.npz'))
+    start = r['start']
+    s = packet(z,start+10.)
     seq = chronology(s,predict(s))
-    assert agreement([{k:v for k,v in q.items() if k!='simulador'} for q in seq],read_trace(folder,key))
     compact = []
     for q in seq:
         time = q['at']
@@ -33,16 +37,21 @@ def sample(bank,hand,kind,at,label):
         for h in ['1','2','4']:
             a,b = q['future'][h],q['simulador'][h]
             data[h] = [a['change'][0],a['half90'][0],*b['points'],*b['crossing']]
-        truth = 100.*(1.-float(curve(time-r['start'],r)))
-        compact.append(dict(t=time,y=q['observed'][0],state=q['state'],truth=truth,f=data))
+        truth = 100.*(1.-float(curve(time-start,r))) if r['group']!='control' else 0.
+        ix = np.searchsorted(z['at'],time+1.e-7,side='right')-1
+        assert ix>=0
+        valid = z['support'][ix]>=.4 and z['spread'][ix]<1.25 and time-z['at'][ix]<.26
+        coords = grid(z['m'],z['delta'][ix]).round(3).tolist() if valid else []
+        compact.append(dict(t=time,y=q['observed'][0],state=q['state'],truth=truth,f=data,xy=coords))
     assert all(abs(a['t']+.5-b['t'])<1.e-6 for a,b in zip(compact,compact[1:]))
+    assert len(seq)>8 and compact[0]['t']<=start+6.
     decisions = {}
     for k in ('46','47'):
-        a = r['predictions'][k]
-        e = a['value']
+        e = r['cuts']['10'][k]
+        a = isolated(e,r)
         decisions[k] = dict(t=e['at'],t90=e['t90'],fp=a['fp'],early=a['early']) if e else None
-    return dict(src=filename,title=label,id=hand,fps=r['fps'],initial=at,start=r['start'],truth=r['T'],
-                decisions=decisions,seq=compact)
+    return dict(src=filename,title=label,id=hand,fps=r['fps'],initial=compact[0]['t'],start=start,
+                truth=r['T'],decisions=decisions,seq=compact,glove=r['glove'],fingers=r['n'])
 
 def build():
     torch.set_num_threads(1)

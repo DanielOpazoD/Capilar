@@ -12,7 +12,7 @@ button:hover{border-color:#086e65}button:focus-visible,select:focus-visible,inpu
 .tabs{gap:3px;border:1px solid #d5e1e2;padding:3px;border-radius:10px;background:#f5f8fa}.tabs button{background:transparent;border:0;padding:5px 12px;font-size:14px;border-radius:7px}
 .tabs [aria-pressed=true],#go{background:#066b60;color:white}#go{border-color:#066b60}section{background:white;border:1px solid #dae3e7;border-radius:18px;padding:20px;min-width:0}
 .grid{display:grid;grid-template-columns:285px 1fr;gap:16px}.screen{border-radius:11px;overflow:hidden;background:#102d3b;position:relative}
-video{width:100%;aspect-ratio:1.18;display:block;object-fit:contain;background:#162e3a}.screen span{position:absolute;bottom:8px;left:8px;background:#112e3de0;padding:4px 8px;border-radius:5px;color:white;font-size:13px}
+video{width:100%;aspect-ratio:1.10;display:block;object-fit:contain;background:#162e3a}.screen span{position:absolute;bottom:8px;left:8px;background:#112e3de0;padding:4px 8px;border-radius:5px;color:white;font-size:13px}
 #state{font-weight:650;margin:3px 0 8px}aside{margin-top:14px}.legend{gap:18px;justify-content:flex-start;font-size:13px;margin-top:12px;color:#526878}
 .legend span:before{content:'';display:inline-block;height:3px;width:17px;margin:0 5px 4px 0;background:#00786a}.legend .f:before{border-top:2px dashed #a85c12;background:none;height:0}
 .legend .b:before{height:10px;margin-bottom:0;background:#f6dcb4}.chart{width:100%;display:block;height:216px}#time{font-weight:650;white-space:nowrap}
@@ -25,15 +25,22 @@ footer{padding:15px 3px;color:#5a707b;font-size:13px}.row .sub{margin:0}#play{pa
 @media(max-width:820px){main{padding:14px}.grid{grid-template-columns:1fr;gap:10px}.media{display:flex;gap:15px;align-items:center}.screen{width:38%;flex-shrink:0}aside{margin-top:0}
 section{padding:15px}.metrics{grid-template-columns:1fr}.metric b{font-size:21px}.metric{padding:12px}.results{grid-template-columns:1fr}#note{max-width:none}.bar{justify-content:flex-start}.chart{height:186px}header{margin-bottom:15px;padding-bottom:13px}
 #which{width:100%}.legend{gap:10px;font-size:12px}#range{order:4;flex-basis:100%;margin:12px 0}h2{font-size:16px}.screen span{font-size:11px}#go{flex:1}#play{min-width:91px}}
+
+#map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#legendMap{font-size:12px;line-height:1.5;color:#526878;margin-top:5px}
+#overlay{font-size:13px;cursor:pointer;font-weight:550}
+#frame{max-width:90%;font-size:11px}
+#rewind{font-size:13px;padding:8px 10px}
+@media(max-width:820px){.media{align-items:center}.screen{width:42%}video{aspect-ratio:.65}#frame{left:2px!important;bottom:2px!important}}
 </style></head>
 <body><main><header><b><span class="mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15C8 15 7 5 13 5H18" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></span>Capilar 47</b><span class="tag">Laboratorio · Video simulado</span></header>
-<nav><div><h1>¿Cómo seguirá el relleno?</h1><p>Elige un plazo y avanza para comprobar lo que predijo el modelo.</p></div><select aria-label="Ejemplo simulado" id="which"></select></nav>
-<div class="grid"><section class="media"><div class="screen"><video id="video" muted playsinline preload="auto" aria-label="Fotograma de la simulación"></video><span id="frame"></span></div>
-<aside><small id="hand"></small><p id="state"></p><div class="sub" id="origin"></div></aside></section>
+<nav><div><h1>Los primeros 10 segundos</h1><p>El reloj empieza cuando se retira el dedo. Comprueba el pronóstico paso a paso.</p></div><select aria-label="Ejemplo simulado" id="which"></select></nav>
+<div class="grid"><section class="media"><div class="screen"><video id="video" muted playsinline preload="auto" aria-label="Fotograma de la simulación"></video><svg id="map" viewBox="0 0 90 160" role="img" aria-label="Puntos seguidos en el dedo"></svg><span id="frame"></span></div>
+<aside><small id="hand"></small><p id="state"></p><div class="sub" id="origin"></div><label id="overlay"><input type="checkbox" id="sites" checked> Ver mapa del pulpejo</label><div id="legendMap">Amarillo · contacto<br>Celeste · punta<br>Blanco · falange</div></aside></section>
 <section><div class="row"><h2>Contraste en el pulpejo</h2><div class="tabs" aria-label="Plazo del pronóstico"><button data-h="1">1 s</button><button data-h="2">2 s</button><button data-h="4">4 s</button></div></div>
 <div class="legend"><span>Observado</span><span class="f">Pronóstico</span><span class="b">Banda del 90 %</span></div>
 <svg id="chart" class="chart" role="img" aria-label="Contraste óptico según segundos de video y pronóstico al plazo elegido"></svg>
-<div class="controls"><button id="prev" aria-label="Retroceder medio segundo">−</button><span id="time"></span><input type="range" min="0" step="1" id="range" aria-label="Instante del video"><button id="next" aria-label="Avanzar medio segundo">+</button><button id="end">Ver final</button></div>
+<div class="controls"><button id="prev" aria-label="Retroceder medio segundo">−</button><span id="time"></span><input type="range" min="0" step="1" id="range" aria-label="Instante del video"><button id="next" aria-label="Avanzar medio segundo">+</button><button id="rewind">Ver retirada</button><button id="end">Ver final</button></div>
 <div class="bar"><small id="note"></small><button id="play">Reproducir</button><button id="go">Comprobar</button></div>
 </section></div>
 <section class="result"><div class="row"><h2 id="issued"></h2><span id="check" aria-live="polite"></span></div>
@@ -45,19 +52,19 @@ section{padding:15px}.metrics{grid-template-columns:1fr}.metric b{font-size:21px
 <details><summary>Cómo leer esta prueba</summary>
 <p>La línea verde muestra el contraste de color en la zona de contacto. La variación se calcula mediante relaciones logarítmicas de los canales RGB. La recta discontinua conecta la emisión y el valor previsto en un único plazo. La barra vertical ilustra la banda nominal del 90 % para ese valor. Puede fallar ante reflejos.</p>
 <p>En el simulador podemos conocer el avance de la recuperación en puntos porcentuales y si cruza el 90 % en ese intervalo. El reloj solo conoce la edad desde la retirada estimada y las visitas disponibles. Las predicciones son experimentales y carecen de validación clínica. Un pronóstico nunca autoriza por sí solo una lectura.</p>
-<p>El eje horizontal indica segundos desde el comienzo del archivo. El T90 se cuenta desde la retirada del dedo que presiona. El gráfico se actualiza cada medio segundo. Al comprobar, se conserva el pronóstico anterior para compararlo con lo observado. Mover la barra permite lanzar otro.</p></details>
-</section><footer>Cinco ejemplos seleccionados para mostrar aciertos y fallos. Las parejas 01–02 y 04–05 comparten el inicio. La frecuencia de aciertos en estos ejemplos no representa el rendimiento global. Uso exclusivo de investigación.</footer>
+<p>El eje horizontal indica segundos desde la retirada programada. La primera predicción aparece cuando el modelo ya ha identificado el dedo. Los puntos indican los centros de los parches seguidos, en el último cuadro de seguimiento disponible. Las dos rejillas del pulpejo se pueden superponer. El T90 se cuenta desde la retirada del dedo que presiona. El gráfico se actualiza cada medio segundo. Al comprobar, se conserva el pronóstico anterior para compararlo con lo observado. Mover la barra permite lanzar otro.</p></details>
+</section><footer>Siete ejemplos seleccionados para mostrar aciertos y fallos. Los casos 01 a 04 muestran la misma mano con y sin recuperación y con y sin reflejo añadido. Los casos 06 y 07 comparten la misma pausa inicial. La frecuencia de aciertos en estos ejemplos no representa el rendimiento global. Uso exclusivo de investigación.</footer>
 </main><script>
 const data=/*DATOS*/null;
 const $=id=>document.getElementById(id);
 const fmt=(n,d=2)=>n.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sec=(n,d=1)=>fmt(n,d)+' s', pct=n=>fmt(n*100,1)+' %';
-let sample,seq,idx,h=4,checked=false,play=null;
+let sample,seq,idx,h=4,checked=false,play=null,preview=false;
 const last=()=>seq.length-1;
 data.forEach((s,i)=>$('which').add(new Option(s.title,String(i))));
 function stop(){clearInterval(play);play=null;$('play').textContent='Reproducir'}
 function jump(i,verify=false){
- idx=Math.max(0,Math.min(last(),i));checked=verify;$('range').value=idx;
+ preview=false;$('video').pause();idx=Math.max(0,Math.min(last(),i));checked=verify;$('range').value=idx;
  const v=$('video'),pos=seq[idx].t;
  if(v.readyState>=1)v.currentTime=pos;
  draw();
@@ -73,7 +80,7 @@ function chart(now,from,due,level,band){
  const svg=$('chart'),w=svg.clientWidth||600,z=svg.clientHeight||216;
  const seen=seq.slice(0,idx+1),values=seen.map(q=>q.y);
  const lo=Math.min(...values,level-band,0),hi=Math.max(...values,level+band,1),span=hi-lo;
- const left=36,right=w-22,top=20,end=z-32,l=seq[0].t,r=Math.max(seq[last()].t,due);
+ const left=36,right=w-22,top=20,end=z-32,l=sample.start,r=sample.start+10;
  const x=t=>left+(right-left)*(t-l)/(r-l),y=n=>end-(end-top)*(n-lo)/span;
  const line=(a,b,c,d,style)=>'<path d="M'+a+' '+b+'L'+c+' '+d+'" '+style+'/>';
  const label=(a,b,s,anchor='middle')=>'<text x="'+a+'" y="'+b+'" fill="#4c6877" text-anchor="'+anchor+'" font-size="11">'+s+'</text>';
@@ -82,13 +89,13 @@ function chart(now,from,due,level,band){
   let v=lo+span*i/4;
   out+=line(left,y(v),right,y(v),'stroke="#e1eaef"')+label(left-8,y(v)+4,fmt(v,1),'end')
  }
- for(let i=10;i<=r;i+=w<460?10:5)out+=label(x(i),z-11,i+' s');
+ for(let i=0;i<=10;i+=2)out+=label(x(l+i),z-11,i+' s');
  out+=line(x(now.t),top-8,x(now.t),end,'stroke="#7ba8a3" stroke-dasharray="2 3"');
- out+='<rect x="'+(x(due)-7)+'" y="'+y(level+band)+'" width="14" height="'+(y(level-band)-y(level+band))+'" rx="4" fill="#f8d9a2" opacity=".85"/>';
+ if(due<=seq[last()].t)out+='<rect x="'+(x(due)-7)+'" y="'+y(level+band)+'" width="14" height="'+(y(level-band)-y(level+band))+'" rx="4" fill="#f8d9a2" opacity=".85"/>';
  out+='<polyline points="'+seen.map(q=>x(q.t)+','+y(q.y)).join(' ')+'" fill="none" stroke="#08766b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
- out+=line(x(from.t),y(from.y),x(due),y(level),'stroke="#b26813" stroke-width="2.4" stroke-dasharray="4 4"');
+ if(due<=seq[last()].t)out+=line(x(from.t),y(from.y),x(due),y(level),'stroke="#b26813" stroke-width="2.4" stroke-dasharray="4 4"');
  for(const [a,b,color] of [[due,level,'#b26813'],[now.t,now.y,'#08766b']]){
-  out+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="4.5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+  if(a<=seq[last()].t)out+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="4.5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
  }
  svg.innerHTML=out;
 }
@@ -96,14 +103,17 @@ function draw(){
  const now=seq[idx],from=checked?seq[idx-h*2]:now,due=from.t+h;
  const [inc,band,advance,base,prob,clock]=from.f[h];
  const truthAt=sample.truth===null?Infinity:sample.start+sample.truth;
- const available=due<=seq[last()].t,level=from.y+inc;
+ const available=due<=seq[last()].t,level=available?from.y+inc:from.y;
+ const age=now.t-sample.start;
+ $('map').innerHTML=$('sites').checked&&!preview?now.xy.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i<25?1.16:.84)+'" fill="'+(i<25?'#ffdc50':i<50?'#55f6ff':'#fff')+'" stroke="#153547" stroke-width=".26"/>').join(''):'';
+ $('legendMap').hidden=!$('sites').checked;
  const within=Math.abs(now.y-level)<=band;
- $('range').value=idx;$('time').textContent=sec(now.t);
- $('frame').textContent=sec(now.t)+' de 40 s';
+ $('range').value=idx;$('time').textContent=sec(age,2);
+ $('frame').textContent='+'+sec(age,2);
  $('hand').textContent='Mano '+sample.id+' · '+sample.fps+' fps';
- $('origin').textContent='Han pasado '+sec(now.t-sample.start,2)+' desde que el operador comenzó a retirar el dedo.';
+ $('origin').textContent=sample.fingers+' dedos · '+(sample.glove?'Con guante':'Sin guante');
  $('state').textContent=now.state[0].toUpperCase()+now.state.slice(1);
- $('issued').textContent='Pronóstico de '+sec(from.t)+' a '+sec(due);
+ $('issued').textContent=available?'Pronóstico de '+sec(from.t-sample.start,2)+' a '+sec(due-sample.start,2):'Fin de la ventana para este plazo';
  $('prev').disabled=idx===0;$('next').disabled=idx===last();
  $('go').disabled=!available&&!checked;
  $('go').textContent=checked?'Nuevo pronóstico':'Comprobar +'+h+' s';
@@ -118,21 +128,38 @@ function draw(){
  $('event').textContent=checked?(from.t<truthAt&&now.t>=truthAt?'Cruzó en este plazo':from.t>=truthAt?'Ya había cruzado':'Sin cruce en este plazo'):'';
  for(const [arm,id] of [['46','old'],['47','new']]){
   const e=sample.decisions[arm],visible=e&&e.t<=now.t;
-  $(id).textContent=visible?sec(e.t90,2)+(e.early?' · prematuro':e.fp?' · falso positivo':' · emitido a '+sec(e.t)):idx===last()?'Sin medición':'Sin confirmar';
+  $(id).textContent=visible?sec(e.t90,2)+(e.early?' · prematuro':e.fp?' · falso positivo':' · emitido a '+sec(e.t-sample.start,2)):idx===last()?'Sin confirmación':'Sin confirmar';
   $(id).classList.toggle('red',Boolean(visible&&e.fp));
  }
  $('truth').textContent=truthAt<=now.t?sec(sample.truth,2):idx===last()?'Sin cruce':'Aún sin cruce';
  document.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.h===h)));
- chart(now,from,due,level,band);
+ if(!available){
+  for(const id of ['color','advance','chance'])$(id).textContent='—';
+  for(const id of ['band','clock','baseline'])$(id).textContent='Sin plazo suficiente';
+ }
+ chart(now,from,due,level,available?band:0);
 }
 $('which').onchange=loadCase;
+$('sites').onchange=draw;
+$('rewind').onclick=()=>{
+ stop();jump(0);preview=true;
+ const v=$('video');v.currentTime=Math.max(0,sample.start-1.1);v.playbackRate=1;
+ $('map').innerHTML='';$('frame').textContent='Retirada';$('state').textContent='Repetición de la maniobra';
+ v.play().catch(()=>{jump(0)});
+};
+$('video').ontimeupdate=()=>{
+ if(!preview)return;
+ const delta=$('video').currentTime-sample.start;
+ $('frame').textContent=delta<0?'Presión':'+'+sec(delta);
+ if($('video').currentTime>=seq[0].t)jump(0);
+};
 $('range').oninput=e=>{stop();jump(+e.target.value)};
 $('prev').onclick=()=>{stop();jump(idx-1)};
 $('next').onclick=()=>{stop();jump(idx+1)};
 $('end').onclick=()=>{stop();jump(last())};
 $('go').onclick=()=>{stop();checked?jump(idx):jump(idx+h*2,true)};
 $('play').onclick=()=>{
- if(play)return stop();
+ if(play)return stop();if(preview)jump(0);
  if(idx===last())jump(0);
  $('play').textContent='Pausa';
  play=setInterval(()=>{jump(idx+1);if(idx===last())stop()},500)
