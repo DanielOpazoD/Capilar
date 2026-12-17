@@ -1,0 +1,7 @@
+# Sonda de arquitectura, posterior al examen
+
+Esta prueba estudia si cambiar cómo interactúan las capas basta para recuperar información. No cambia el lector ni sus umbrales. Es exploratoria porque hemos observado el rendimiento de otros métodos sobre los mismos bancos. Se conserva el lector elegido y se excluyen todos los bancos 59 de la sonda.
+
+Entrenar de cero con visitas de 55 y 56. Evaluar en 57 y de nuevo en 58. Nunca mezclar manos. Mismas 46 observaciones RGB disponibles en cada visita. Comparar solo tiempos de muestra y máscara, perceptrón que concatena instantes, convolución temporal dilatada y la misma convolución con modulación por la luz de falange. Una quinta variante aprende a soportar oclusión artificial de las primeras muestras. Dos inicializaciones por modelo con 14 épocas fijas. Datos ópticos y de posición idénticos en los cuatro modelos con imagen. Sin reposo previo como entrada.
+
+Medir Brier de cruce ya ocurrido, error absoluto medio y aciertos inferiores a 0,50 s del tiempo condicional sobre todas las visitas con cruce ocurrido. Repetir ocultando las muestras iniciales durante 0,60 s, sin cambiar la malla temporal. Separar los casos con reflejos. El cambio absoluto entre predicciones mide estabilidad y debe acompañarse de error. La visita y su duración ya fueron seleccionadas por el lector histórico. El control de tiempo permite estimar cuánta información procede de esa selección. No se trata de una prueba de emisión en vivo. Ninguna variante concede una cifra.
