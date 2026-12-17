@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 56](Research/Persistencia56/README.md) compara un cambio persistente con un brillo que se desplaza. En 5.056 videos simulados, las lecturas válidas pasaron de 569 a 583 y los aciertos con error inferior a medio segundo de 395 a 417. Los mismos 13 videos produjeron falsos positivos. La [inversión de la luz](Research/Persistencia56/Optica.md) todavía altera el T90. Es un lector local de investigación, separado de las aplicaciones de macOS y iPhone.
+
 La [ronda 55](Research/Propagacion55/README.md) estudia cómo se propaga el color entre 25 zonas. En cinco exámenes con 5.216 videos simulados, las cifras válidas pasaron de 607 a 625 y los aciertos de 403 a 425, con los mismos 12 falsos positivos. Al invertir un reflejo sin cambiar el tejido, [la dirección estimada cambió con la luz](Research/Propagacion55/Gradientes.md) en 34 de 36 manos comparables con onda. La versión de investigación se distribuye por separado de las aplicaciones.
 
 La [ronda 54](Research/Eleccion54/README.md) compara la estimación de 53 con una lectura anatómica del centro y el borde del pulpejo. En el examen principal de 2.880 simulaciones pasó de 453 a 470 cifras válidas y de 294 a 337 aciertos con error absoluto inferior a 0,50 s. Se mantuvieron los mismos cinco falsos positivos. El primer ensayo de transferencia empeoró en error medio y su réplica mejoró. El [estudio de gradientes](Research/Eleccion54/Hallazgos.md) separa la velocidad local de la propagación entre vecinos. Estos experimentos se ejecutan fuera de las aplicaciones y carecen de validación clínica.
