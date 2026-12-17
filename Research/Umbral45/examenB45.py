@@ -32,7 +32,8 @@ def controls(p,visits,models):
         t = e['t90']
         if v and e['t90']>5. and v['t']>=5. and abs(v['t']-t)<=2.:
             x = evidence(v,visits)
-            delta = regress(x[:2] if k=='tiempo' else x[2:],m)
+            features = {'tiempo':x[:2],'color':x[2:],'optica':x}[k]
+            delta = regress(features,m)
             a = .1*t+.9*(v['t']+float(delta.mean()))
             adjusted = float(np.clip(a,max(4.50,t-3.),min(t+6.,v['end']-.5)))
             if 4.50<=adjusted<v['end']:
