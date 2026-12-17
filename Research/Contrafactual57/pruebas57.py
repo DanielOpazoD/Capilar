@@ -115,6 +115,35 @@ class Reader(unittest.TestCase):
             v['check']['margins'][0] = .3
             self.assertFalse(admit(m,v,x))
 
+    def test_mallas(self):
+        from gradiente57 import ALL,grids,vector,field
+        from malla57 import COARSE
+        g = np.random.default_rng(578).normal(size=(3,46,len(ALL)))
+        pos = grids(g)
+        self.assertEqual([len(set(i)) for i in pos.values()],[25,49,49,81])
+        self.assertTrue(set(COARSE).issubset(set(pos['adaptativa49'])))
+        for j in pos.values():
+            self.assertTrue(np.isfinite(vector(g,j)).all())
+            self.assertAlmostEqual(float(field(g,j)[-1].sum()),1.)
+        # Nunca seleccionar ubicaciones consultando las candidatas por medir.
+        g[:,:,np.setdiff1d(np.arange(len(ALL)),COARSE)] = np.nan
+        np.testing.assert_array_equal(grids(g)['adaptativa49'],pos['adaptativa49'])
+
+    def test_gradiente_constante(self):
+        from gradiente57 import grids,field,ALL,vector
+        g = np.ones((3,46,len(ALL)))
+        for ids in grids(g).values():
+            self.assertTrue(np.isfinite(vector(g,ids)).all())
+            self.assertEqual(abs(field(g,ids)[2]).max(),0.)
+
+    def test_gradiente_control(self):
+        from patrones57 import seal
+        from perfil57 import report
+        record = json.loads((HERE/'datos/Gradientes.json').read_text())
+        self.assertEqual(record['seal'],seal())
+        self.assertEqual(record['maps'],sum(record['counts'].values()))
+        self.assertIn('adaptativa49',report(OUT/'Ejemplo-simulado.mp4'))
+
     def test_ejemplo(self):
         path = OUT/'Ejemplo-simulado.mp4'
         r = json.loads((HERE/'datos/Ejemplo.json').read_text())
