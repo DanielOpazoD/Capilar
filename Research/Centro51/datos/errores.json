@@ -1,0 +1,182 @@
+{
+ "twins": [
+  {
+   "hand": 1522100,
+   "keys": [
+    "bd68ace9b00401751e11f91f",
+    "9c09a0765c130df2c8aa6b4b"
+   ],
+   "frames": 265,
+   "identical": 277,
+   "sha256": "ce74e3c1aab3efebc40f86f443e63f2892afcbab171bd4497905b4cea89dbabb",
+   "at": 7.75,
+   "until": 8.291666666666666,
+   "t90": 5.135421969033778,
+   "trueT": 8.28545266602186,
+   "stop": 5.744838770226005,
+   "resume": 8.11159706048759,
+   "fps": 24
+  },
+  {
+   "hand": 1522108,
+   "keys": [
+    "0dbb05f875fdb9380294b379",
+    "ab1d5e072013306a351ccc1a"
+   ],
+   "frames": 181,
+   "identical": 194,
+   "sha256": "428106bce988e839ccc10a6a33ef815b48986b00ca70f54003664aef3913cda5",
+   "at": 5.65,
+   "until": 6.35,
+   "t90": 2.6084508721186457,
+   "trueT": 6.426921897813877,
+   "stop": 2.99658777864746,
+   "resume": 6.332773714884221,
+   "fps": 20
+  }
+ ],
+ "counts": {
+  "activo": {
+   "abstención sin cruce": 240
+  },
+  "normal": {
+   "abstención con cruce": 1105,
+   "acierto": 231,
+   "sobreestima": 65,
+   "subestima": 39
+  },
+  "nulo": {
+   "abstención sin cruce": 240
+  },
+  "parcial": {
+   "abstención sin cruce": 474,
+   "sin cruce": 6
+  },
+  "reanuda": {
+   "abstención con cruce": 406,
+   "subestima": 60,
+   "acierto": 11,
+   "prematuro": 3
+  }
+ },
+ "order": [
+  "previo",
+  "correccion",
+  "cruce",
+  "red espacial"
+ ],
+ "family": {
+  "continuo": {
+   "n": 278,
+   "all_wrong": 26,
+   "all_early": 9,
+   "all_late": 13,
+   "mae": [
+    0.4418416628942272,
+    0.4048477392829642,
+    0.8521663160274662,
+    0.38695977714740354
+   ],
+   "hits": [
+    183,
+    188,
+    126,
+    208
+   ]
+  },
+  "pausa": {
+   "n": 62,
+   "all_wrong": 33,
+   "all_early": 27,
+   "all_late": 0,
+   "mae": [
+    1.8270002678590205,
+    1.702088775813772,
+    1.2209729770246336,
+    1.7201543841371143
+   ],
+   "hits": [
+    6,
+    8,
+    20,
+    8
+   ]
+  },
+  "con reflejo": {
+   "n": 50,
+   "all_wrong": 15,
+   "all_early": 6,
+   "all_late": 5,
+   "mae": [
+    0.8242252766212208,
+    0.792494685718964,
+    1.6193571774357018,
+    0.8732507434007881
+   ],
+   "hits": [
+    21,
+    21,
+    11,
+    21
+   ]
+  },
+  "sin reflejo": {
+   "n": 290,
+   "all_wrong": 44,
+   "all_early": 30,
+   "all_late": 8,
+   "mae": [
+    0.6720508105544599,
+    0.615353245983344,
+    0.7987403502047509,
+    0.5881443196325514
+   ],
+   "hits": [
+    168,
+    175,
+    135,
+    195
+   ]
+  },
+  "sitio cercano": {
+   "n": 302,
+   "all_wrong": 50,
+   "all_early": 32,
+   "all_late": 10,
+   "mae": [
+    0.6807967832776897,
+    0.6282407082511662,
+    0.8509169966434075,
+    0.6072892531168339
+   ],
+   "hits": [
+    170,
+    178,
+    138,
+    200
+   ]
+  },
+  "sitio lejano": {
+   "n": 38,
+   "all_wrong": 9,
+   "all_early": 4,
+   "all_late": 3,
+   "mae": [
+    0.8027729037366346,
+    0.7460126770859425,
+    1.463832301180364,
+    0.8111325111104045
+   ],
+   "hits": [
+    19,
+    18,
+    8,
+    16
+   ]
+  }
+ },
+ "branches": {
+  "rápido": 7,
+  "color y fase 40C": 2
+ }
+}
