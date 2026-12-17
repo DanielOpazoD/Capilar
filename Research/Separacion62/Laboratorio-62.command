@@ -1,6 +1,11 @@
 #!/bin/zsh
 set -e
 inicio="$PWD"
+lector=lector62.py
+if [[ "$1" == "--consenso" ]]; then
+  lector=consenso62.py
+  shift
+fi
 carpeta="${0:A:h}"
 if [[ ! -f "$carpeta/lector62.py" ]]; then
   carpeta="$carpeta/../../Capilar/Research/Separacion62"
@@ -33,4 +38,4 @@ sys.exit(any(find_spec(lib) is None for lib in ("cv2","torch","scipy","numpy","s
   exit 2
 fi
 echo 'Capilar 62 · Cargando el motor local. La primera apertura puede tardar un minuto.'
-exec "$PYTHON" -u lector62.py "$@"
+exec "$PYTHON" -u "$lector" "$@"

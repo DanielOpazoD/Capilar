@@ -1,6 +1,6 @@
 """Distribución de investigación. Lista cerrada de salidas y pesos numéricos, sin configuración de cuentas."""
 from zipfile import ZipFile,ZIP_DEFLATED,ZIP_STORED
-import json,shutil,subprocess
+import csv,json,shutil,subprocess
 from inferir62 import HERE,ROOT,OUT,weights,digest
 from reposo62 import check2
 
@@ -13,7 +13,12 @@ def main():
           'Pares.json','Confirmacion.json','Orientacion.json','Combinacion.md','Combinacion.json']
     for f in copy:shutil.copy2(HERE/f,OUT/f)
     shutil.copy2(HERE.parent/'Trayectorias60/requisitos.txt',OUT/'requisitos.txt')
-    names=copy+['Informe.html','Decisiones.csv','Confirmacion.csv','Retrospectiva.csv','Controles.csv','Combinacion.csv',
+    with (OUT/'Combinacion.csv').open(encoding='utf-8-sig') as f:
+        first=next(row for row in csv.DictReader(f) if row['complemento']=='1')
+    src=ROOT/first['banco']/'clips'/(first['clip']+'.mp4')
+    assert digest(src)==first['sha256']
+    shutil.copy2(src,OUT/'ejemplo-consenso.mp4')
+    names=copy+['ejemplo-consenso.mp4','Informe.html','Decisiones.csv','Confirmacion.csv','Retrospectiva.csv','Controles.csv','Combinacion.csv',
          'requisitos.txt']+json.loads((ROOT/'samples.json').read_text())
     allow=subprocess.check_output(['git','ls-files','-z','--','.'],cwd=HERE).decode().split(chr(0))
     files=[HERE/f for f in allow if f]+[OUT/f for f in names]

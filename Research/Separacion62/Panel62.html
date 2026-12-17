@@ -28,13 +28,24 @@ th{color:#516876;font-size:12px}td:first-child,th:first-child{text-align:left}tr
 #time{font-variant-numeric:tabular-nums;font-weight:600}summary{cursor:pointer;font-weight:650}details{margin-top:12px}
 #cases{max-width:100%}footer{padding:22px 4px 44px}#bank{flex-wrap:nowrap}#bank button{padding:8px 10px}.labels{color:#435e6e;font-size:14px;margin:9px 0}
 @media(max-width:810px){.viewer{grid-template-columns:1fr}section{padding:16px}main,header{padding-left:14px;padding-right:14px}.card{min-width:44%}.card strong{font-size:24px}.tag{font-size:11px}.tiles{max-width:390px;margin:auto;width:100%}header{height:62px}.brand{font-size:16px;gap:7px}#bank button{font-size:12px;padding:7px}.filters{gap:4px}.ctrl{gap:8px}.line select{width:100%}.card{padding:12px}td,th{padding:7px}#readouts{gap:12px}.tag{padding:4px 6px}#bank{flex-wrap:wrap}}
+@media(max-width:640px){
+ .scroll table,.scroll tbody{display:block;white-space:normal}
+ .scroll thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .scroll tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dde7e9;border-radius:10px;padding:10px;gap:8px 5px;margin-bottom:10px}
+ .scroll tbody td{padding:0;border:0;text-align:left;font-size:15px}
+ .scroll tbody td:first-child{grid-column:1/-1;font-size:14px;font-weight:700}
+ .scroll tbody td:not(:first-child):before{display:block;content:attr(data-title);font-size:11px;line-height:1.2;color:#526877;margin-bottom:2px}
+ .scroll tbody tr.focus{border-color:#89bdb4}
+ .scroll table:has(#parts) tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #chart text{font-size:15px}
+}
 </style>
 <header><div class="brand"><div class="logo"><svg width="25" height="25" viewBox="0 0 25 25"><path d="M4 19Q9 19 11 13T20 7" stroke="white" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div>Capilar 62</div><span class="tag">Investigación · Videos simulados</span></header>
 <main>
 <div class="intro"><h1>¿Cuánto tarda en volver el color?</h1><p>Desde el primer movimiento de retirada hasta el 90 % de recuperación del pulpejo. Observamos hasta 10 segundos.</p></div>
 <section>
 <div class="line"><h2>Comparación de lectores</h2><div id="bank" class="filters"></div></div>
-<div class="line sub"><select id="study" aria-label="Estudio"><option value="fresh">Confirmación independiente · 1.536 videos</option><option value="union">Prueba de combinación · 1.152 videos</option><option value="retrospective">Revisión retrospectiva · 3.264 videos</option><option value="initial">Estudio inicial · 3.264 videos</option></select></div>
+<div class="line sub"><select id="study" aria-label="Estudio"><option value="fresh">Confirmación · 1.536 videos</option><option value="union">Combinación · 1.152 videos</option><option value="retrospective">Retrospectiva · 3.264 videos</option><option value="initial">Estudio inicial · 3.264 videos</option></select></div>
 <p id="warning"></p>
 <div id="filters" class="line"><select id="group" aria-label="Grupo de videos"></select><p id="sample"></p></div>
 <div id="cards" class="row"></div>
@@ -73,7 +84,10 @@ let bank='todos'
 const data=()=>$('study').value==='initial'?D.banks:D.studies[$('study').value]
 $('study').onchange=()=>choose('todos')
 $('ctrl').textContent='Prueba del lector de 62, sin combinación con 61, sobre 600 controles de 200 manos distintas. Emitió '+D.control.first+' falsos antes del veto y '+D.control.final+' después. Esta prueba no entra en la tabla.'
-const row=(arr,cls='')=>'<tr class="'+cls+'"><td>'+arr.join('</td><td>')+'</td></tr>'
+function row(arr,cls=''){
+ const heads=arr.length===7?['','Lecturas','Cobertura','Aciertos','Precisión','Error medio','Falsos']:arr.length===6?['','Comparables','Error forzado','Aciertos','Válidas','Falsos']:['','Sin estimar','Primer ajuste','Revisión']
+ return '<tr class="'+cls+'">'+arr.map((text,i)=>'<td data-title="'+heads[i]+'">'+text+'</td>').join('')+'</tr>'
+}
 const options=(obj)=>Object.entries(obj).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
 function show(){
  const b=data()[bank],t=b.values[$('group').value],a=t[0],init=$('study').value==='initial',joint=$('study').value==='union',pos=init?2:3,v=t[pos]
