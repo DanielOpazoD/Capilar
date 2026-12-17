@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 48 · Huella del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172e3a;--sub:#4c6273;--line:#d6e2e6;--a:#006e66;--b:#b45229;--paper:#fff;--back:#f3f7f7;margin:0;color:var(--ink);background:var(--back);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:22px 24px 36px}
+header,.row,.controls,.legend,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.legend{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header b{font-size:18px;display:flex;gap:10px;align-items:center}
+.logo{background:var(--a);border-radius:9px;padding:5px}
+h1{font-size:clamp(24px,3.2vw,36px);line-height:1.12;letter-spacing:-.035em;margin:0}
+h2{font-size:16px;margin:0}p{margin:0}small,footer,.sub,.key{color:var(--sub);font-size:13px}
+.intro{margin:20px 0 16px}.intro p{margin-top:7px;color:var(--sub)}
+select,button,input{font:inherit;accent-color:var(--a)}button,select{border-radius:9px;min-height:39px;border:1px solid #afc3cc;background:var(--paper);color:var(--ink);padding:5px 12px;font-weight:550;cursor:pointer;max-width:100%;font-size:14px}
+button[aria-pressed=true],#play{background:var(--a);color:white;border-color:var(--a)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article,section{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:18px}
+article{display:grid;grid-template-columns:34% minmax(0,1fr);gap:18px}
+figure{margin:0;background:#15252c;overflow:hidden;position:relative;border-radius:10px;aspect-ratio:9/16;align-self:center}
+video,figure svg{width:100%;height:100%;position:absolute;left:0;top:0;object-fit:cover}
+figure svg{pointer-events:none}
+.mark{display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--a);border-radius:50%}
+#side1 .mark,.mark.b{background:var(--b);border-radius:2px}
+.heat{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:194px;min-height:70px;margin:10px auto;aspect-ratio:1.14}
+.cell{display:grid;place-items:center;border-radius:4px;font-size:12px;font-weight:550}
+.caption{font-size:12px;color:var(--sub);margin-top:2px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:9px}
+.foot b{display:block;font-size:17px;line-height:1.32}
+.bad{color:var(--b)}
+section{margin:14px 0}
+.controls{flex-wrap:nowrap;gap:14px;padding-top:10px;border-top:1px solid var(--line)}
+#play{min-width:110px}#time{flex:1;min-width:32px;margin:0}
+#elapsed{font-weight:650;white-space:nowrap}
+#plot{display:block;width:100%;height:154px;margin:4px 0 6px}
+#plot text{fill:var(--sub);font-size:12px}
+.segment{display:flex;gap:5px}.legend{padding-bottom:2px}.key{margin-top:8px;line-height:1.6}
+.scale{height:10px;width:90px;display:inline-block;border-radius:3px;background:linear-gradient(to right,#c27a30,#f1f3f5,#00685f)}
+details{padding:7px 0 14px;color:var(--sub);font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{padding-top:8px}
+@media(max-width:800px){main{padding:16px 12px}article,section{padding:12px}article{gap:10px;grid-template-columns:36% 1fr}.pair{gap:9px}.foot b{font-size:15px}.cell{font-size:11px}.heat{gap:2px}.controls{gap:7px}}
+@media(max-width:680px){.pair{grid-template-columns:1fr}article{grid-template-columns:minmax(90px,32%) 1fr;gap:16px}figure{max-height:230px;justify-self:center;width:100%;max-width:130px}.heat{max-width:152px;margin:7px auto}button,select{min-height:44px;font-size:14px}#play{min-width:85px;padding:4px 8px}#end{display:none}.intro{margin:14px 0}.key{gap:7px}.foot b{font-size:14px}}
+@media(prefers-color-scheme:dark){body{--ink:#e9f4f5;--sub:#abc2ce;--line:#36515c;--paper:#162b34;--back:#0d2029;--a:#65ccbb;--b:#ffad78}#play,button[aria-pressed=true]{color:#10282b}.logo{background:#006e66}}
+</style></head><body><main>
+<header><b><svg class="logo" width="31" height="31" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 17C10 17 6 5 15 5H20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Capilar 48</b><small>Laboratorio · Videos simulados · 0–10 s</small></header>
+<div class="intro"><div class="row"><h1>Huella del pulpejo</h1><select id="which" aria-label="Comparación"></select></div><p id="note"></p></div>
+<div class="pair" id="pair"></div>
+<section>
+<div class="legend"><h2 id="chartTitle">Contraste de color frente a la falange</h2><div class="segment"><button id="tone" aria-pressed="true">Color</button><button id="light" aria-pressed="false">Brillo</button></div></div>
+<div class="key"><span id="a"></span><span id="b"></span><span>Menor</span><span class="scale"></span><span>Mayor</span><span id="extent"></span></div>
+<svg id="plot" role="img" aria-label="Mediana de los 25 puntos en cada toma desde la retirada"></svg>
+<div class="controls"><button id="play">Reproducir</button><output id="elapsed">0 s</output><input type="range" aria-label="Tiempo desde la retirada en segundos" id="time" min="0" max="10" step=".05" value="3"><button id="end">Ver final</button></div>
+</section>
+<details><summary>Cómo leer la comparación</summary>
+<p>La barra empieza cuando se inicia la retirada simulada. La cuadrícula acompaña al dedo en las dos tomas. Cada celda corresponde a un parche del contacto. El mapa resume el último bloque completo de aproximadamente medio segundo. Los puntos quedan sin valor cuando falta apoyo. La gráfica compara la mediana de los 25 parches y muestra toda la toma para revisión retrospectiva.</p>
+<p>El color es un cambio de contraste logarítmico de rojo frente a azul y verde. El brillo se aproxima por el cambio logarítmico de rojo. Se resta el cambio de la falange y se toma el primer bloque visible como cero. Las unidades son relativas y la escala de color se recorta para facilitar la comparación. Estas magnitudes no indican un porcentaje de sangre. Las dos referencias de la falange no están dibujadas.</p>
+<p>El T90 simulado es conocido porque se generó la escena. El T90 estimado se muestra cuando el motor lo emite. La hora de emisión puede ser posterior al valor estimado. Una toma sin cifra al final permanece indeterminada. Un cierre en un control o antes del cruce real cuenta como falso positivo.</p>
+</details>
+<footer id="meta"></footer><footer>Seis comparaciones seleccionadas para mostrar aciertos y fallos. Uso exclusivo de investigación sin validación clínica.</footer>
+</main>
+<script>
+const cases=/*DATOS*/;
+const $=id=>document.getElementById(id),fmt=(v,d=2)=>v.toLocaleString('es-CL',{maximumFractionDigits:d,minimumFractionDigits:d});
+let selected=0,mode='tone',timer=0;
+for(let i=0;i<2;i++) $('pair').insertAdjacentHTML('beforeend','<article id="side'+i+'"><figure><video muted playsinline preload="auto" id="video'+i+'"></video><svg id="overlay'+i+'" viewBox="0 0 90 160"></svg></figure><div><h2 id="name'+i+'"></h2><div class="caption" id="caption'+i+'"></div><div id="heat'+i+'" class="heat"></div><div class="foot"><div><small>T90 simulado</small><b id="truth'+i+'"></b></div><div><small>Capilar 48</small><b id="answer'+i+'"></b></div></div></div></article>');
+cases.forEach((c,i)=>$('which').add(new Option(c.title,i)));
+const label=i=>'<i class="mark '+(i?'b':'')+'"></i>'+cases[selected].legend[i];
+function sync(i){const video=$('video'+i),v=cases[selected].clips[i];if(video.readyState>=1){const t=v.start+Number($('time').value);if(Math.abs(video.currentTime-t)>.012)video.currentTime=t}}
+function render(){
+ const c=cases[selected],sec=Number($('time').value);
+ $('elapsed').textContent=fmt(sec,2)+' s';
+ c.clips.forEach((v,i)=>{
+ sync(i);
+ const point=v.points.findLast(x=>x.at<=sec+.0001),show=point&&sec-point.at<.21;
+ $('overlay'+i).innerHTML=show?point.xy.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".85" fill="#bafff4" stroke="#063c40" stroke-width=".33"/>').join(''):'';
+ const k=v.t.findLastIndex(t=>t<=sec+.0001),usable=k>=0&&sec-v.t[k]<.82;
+ $('caption'+i).textContent=usable?'Bloque hasta '+fmt(v.t[k])+' s':'Sin bloque visible';
+ const scale=mode==='tone'?16:24;
+ $('heat'+i).innerHTML=Array.from({length:25},(_,j)=>{
+ const x=usable?v[mode][k][j]:0,frac=Math.min(1,Math.abs(x)/scale);
+ const col=x<0?[186,107,31]:[0,104,95],rgb=col.map((u,n)=>Math.round([241,243,245][n]*(1-frac)+u*frac));
+ return '<div class="cell" style="background:rgb('+rgb.join(',')+');color:'+(frac>(x<0?.88:.66)?'#fff':'#182e3b')+'">'+(usable?fmt(Math.round(x)||0,0):'·')+'</div>'}).join('');
+ const shown=v.at!==null&&sec>=v.at-.0001;
+ $('truth'+i).textContent=v.T===null?'Sin cruce':fmt(v.T)+' s';
+ $('answer'+i).textContent=shown?fmt(v.value)+' s'+(v.fp?' · falso':''):sec>=10?'Sin cifra':'Pendiente';
+ $('answer'+i).className=shown&&v.fp?'bad':'';
+ });
+ const mark=$('cursor');if(mark){const x=41+($('plot').clientWidth-64)*sec/10;mark.setAttribute('x1',x);mark.setAttribute('x2',x)}
+}
+function graph(){
+ const svg=$('plot'),w=svg.clientWidth,c=cases[selected];
+ const m=c.clips.map(v=>v[mode].map(row=>row.slice().sort((a,b)=>a-b)[12]));
+ const max=Math.max(5,Math.ceil(Math.max(...m.flat())/5)*5),min=Math.min(0,Math.floor(Math.min(...m.flat())/5)*5);
+ const x=t=>41+(w-64)*t/10,y=a=>121-107*(a-min)/(max-min);
+ let s='';
+ for(let i=0;i<=4;i++){const val=min+i*(max-min)/4;
+ s+='<path d="M41 '+y(val)+'H'+(w-23)+'" stroke="var(--line)"/><text x="33" y="'+(y(val)+4)+'" text-anchor="end">'+fmt(val,Number.isInteger(val)?0:1)+'</text>'}
+ for(let t=0;t<=10;t+=2)s+='<text x="'+x(t)+'" y="145" text-anchor="middle">'+t+' s</text>';
+ m.forEach((a,i)=>{s+='<path d="'+a.map((v,j)=>(j?'L':'M')+x(c.clips[i].t[j])+','+y(v)).join(' ')+'" fill="none" stroke="var(--'+(i?'b':'a')+')" stroke-width="2.6" stroke-linejoin="round" '+(i?'stroke-dasharray="6 4"':'')+'/>'});
+ svg.innerHTML=s+'<line id="cursor" y1="6" y2="125" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="2 3"/>';
+ $('chartTitle').textContent=mode==='tone'?'Contraste de color frente a la falange':'Cambio de brillo frente a la falange';
+ $('extent').textContent=mode==='tone'?'−16 a +16 unidades':'−24 a +24 unidades';
+ render();
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Reproducir'}
+function choose(){
+ stop();selected=Number($('which').value);const c=cases[selected];$('note').textContent=c.note;
+ $('time').value=selected===3?10:3;
+ c.clips.forEach((v,i)=>{const vid=$('video'+i);vid.onloadedmetadata=()=>sync(i);vid.src=v.src;
+ $('name'+i).innerHTML=label(i);$(i?'b':'a').innerHTML=label(i)});
+ const v=c.clips[0];$('meta').textContent='Mano '+c.seed+' · '+v.n+' dedos · Operador '+(v.glove?'con':'sin')+' guante · '+v.fps+' fps · Tiempo desde la retirada';
+ graph()
+}
+$('time').oninput=()=>{stop();render()};$('which').onchange=choose;
+$('play').onclick=()=>{if(timer){stop();return}if(+$('time').value>=10)$('time').value=0;
+ $('play').textContent='Pausar';timer=setInterval(()=>{$('time').value=Number($('time').value)+.1;render();if(+$('time').value===10)stop()},100)};
+$('end').onclick=()=>{stop();$('time').value=10;render()};
+for(const k of ['tone','light'])$(k).onclick=()=>{mode=k;for(const n of ['tone','light'])$(n).setAttribute('aria-pressed',k===n);graph()};
+window.addEventListener('resize',graph);choose();
+</script></body></html>
