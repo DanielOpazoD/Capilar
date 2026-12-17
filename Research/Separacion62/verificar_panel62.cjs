@@ -12,7 +12,8 @@ const { pathToFileURL } = require('node:url')
     await page.goto(pathToFileURL(join(process.env.O62,'Informe.html')).href)
     await page.screenshot({path:join(process.env.E,'informe.png'),fullPage:true})
     let checks=0
-    for(const key of ['todos','examen','estres','replica']){
+    for(const set of ['initial','retrospective','union','fresh']) for(const key of ['todos','examen','estres','replica']){
+      await page.locator('#study').selectOption(set)
       await page.locator('#tab'+key).click()
       const options=await page.locator('#group option').evaluateAll(opts=>opts.map(v=>v.value))
       for(const k of options){

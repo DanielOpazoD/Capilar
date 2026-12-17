@@ -33,16 +33,19 @@ th{color:#516876;font-size:12px}td:first-child,th:first-child{text-align:left}tr
 <main>
 <div class="intro"><h1>¿Cuánto tarda en volver el color?</h1><p>Desde el primer movimiento de retirada hasta el 90 % de recuperación del pulpejo. Observamos hasta 10 segundos.</p></div>
 <section>
-<div class="line"><h2>Resultados en videos nuevos</h2><div id="bank" class="filters"></div></div>
+<div class="line"><h2>Comparación de lectores</h2><div id="bank" class="filters"></div></div>
+<div class="line sub"><select id="study" aria-label="Estudio"><option value="fresh">Confirmación independiente · 1.536 videos</option><option value="union">Prueba de combinación · 1.152 videos</option><option value="retrospective">Revisión retrospectiva · 3.264 videos</option><option value="initial">Estudio inicial · 3.264 videos</option></select></div>
+<p id="warning"></p>
 <div id="filters" class="line"><select id="group" aria-label="Grupo de videos"></select><p id="sample"></p></div>
 <div id="cards" class="row"></div>
 <div class="scroll"><table><thead><tr><th>Lector</th><th>Lecturas válidas</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>Falsos</th></tr></thead><tbody id="scores"></tbody></table></div>
 <p id="summary" class="note"></p>
+<p class="sub" id="ctrl"></p>
 <details><summary>Cómo interpretar las cuatro filas</summary>
-<p class="sub">60 es la referencia. La propuesta 61 y la ruta directa de 62 respetan sus decisiones. La ruta acumulada acepta también todas las cifras previas de 61. La tabla cuenta las mismas escenas en cada fila. Una lectura válida se emitió después de un cruce real. Es un acierto si el error absoluto fue menor de 0,50 s. La precisión se calcula entre lecturas válidas y la cobertura entre todos los cruces reales, incluidos los videos sin seguimiento.</p>
+<p class="sub">60 es la referencia. 61 y ambas versiones de 62 respetan sus decisiones. La versión corregida añade el veto del reposo. La ruta acumulada del primer estudio conserva también las cifras de 61. La prueba de combinación estudia otra regla y aprovecha solo acuerdos cercanos. La tabla cuenta las mismas escenas en cada fila. Una lectura válida se emitió después de un cruce real. Es un acierto si el error absoluto fue menor de 0,50 s. La precisión se calcula entre lecturas válidas y la cobertura entre todos los cruces reales, incluidos los videos sin seguimiento.</p>
 <p>Un falso positivo es una emisión sin cruce o antes del cruce. Los controles carecen de T90, por eso se evalúan en el grupo completo. Los subgrupos de duración excluyen los controles. Las abstenciones no indican por sí solas una recuperación prolongada. Los ejemplos proceden de un simulador y la frecuencia de casos la fijamos para estudiar el método.</p></details>
 </section>
-<section><div class="line"><h2>El mismo tejido, cuadro a cuadro</h2><select id="cases" aria-label="Ejemplo"></select></div>
+<section><div class="line"><h2>Primer estudio · cuadro a cuadro</h2><select id="cases" aria-label="Ejemplo"></select></div>
 <p id="scene" class="labels"></p>
 <div class="viewer">
 <div><div class="tiles" id="tiles"></div><p class="small sub">La imagen tiene 12 × 24 píxeles. Los mapas estiman la intensidad de cada cambio en 18 celdas. La zona inferior corresponde a la falange. Más luz en el mapa indica mayor amplitud.</p></div>
@@ -51,12 +54,12 @@ th{color:#516876;font-size:12px}td:first-child,th:first-child{text-align:left}tr
 <div class="legend"><span style="--c:#07776b">Verdad simulada</span><span style="--c:#6553be">Curva estimada</span><span style="--c:#c07322">Umbral del 90 %</span></div>
 </div></div>
 <div class="ctrl"><button id="play">Reproducir</button><span id="time"></span><input id="frame" type="range" min="0" max="63" value="16" aria-label="Momento de la recuperación"><a id="mp4">Abrir MP4</a></div>
-<p class="sub" id="context"></p><p>El mapa de tejido muestra el cambio atribuido al blanqueo residual. El mapa de movimiento incluye cambios de sombreado. Son hipótesis de la red 3D revisada. El tiempo se decide con otra salida entrenada para fechar el cruce, por lo que puede diferir del cruce visual de la curva.</p></section>
+<p class="sub" id="context"></p><p>Los ángulos 3D no se pudieron estimar con fiabilidad. El mapa de tejido muestra el cambio atribuido al blanqueo residual. El mapa de movimiento incluye cambios de sombreado. Son hipótesis de la red 3D revisada. El tiempo se decide con otra salida entrenada para fechar el cruce, por lo que puede diferir del cruce visual de la curva.</p></section>
 <section><h2>¿Qué pasa si quitamos la perturbación?</h2><p class="sub">Las mismas 192 escenas se renderizaron de cuatro maneras. La recuperación programada se mantuvo intacta. Para comparar los errores forzamos una estimación interna sobre las escenas con cruce visibles en las cuatro versiones, aunque el sistema se abstuviera.</p>
 <div class="scroll"><table><thead><tr><th>Versión</th><th>Comparables</th><th>Error forzado</th><th>Aciertos forzados</th><th>Emitidas válidas</th><th>Falsos</th></tr></thead><tbody id="pairs"></tbody></table></div>
-<p>Las dos últimas columnas corresponden al lector tardío aislado, sin los vetos ni las cifras de Capilar 60. El movimiento de cámara, la compresión y la respuesta automática de la cámara permanecen activos.</p>
+<p>Las dos últimas columnas corresponden al lector tardío inicial aislado, sin los vetos ni las cifras de Capilar 60. El movimiento de cámara, la compresión y la respuesta automática de la cámara permanecen activos.</p>
 <details><summary>Qué aprendió el separador de imágenes</summary><div class="scroll"><table><thead><tr><th>Componente</th><th>Sin estimar</th><th>Primer ajuste</th><th>Revisión</th></tr></thead><tbody id="parts"></tbody></table></div><p>Errores absolutos medios del cambio en niveles de color por canal sobre 576 secuencias de diagnóstico generadas por otra rutina. Una cifra menor es mejor. Esta descomposición depende de supuestos del simulador y de la vista disponible.</p></details></section>
-<footer>Solo investigación, sin validación clínica. <a href="README.md">Método y limitaciones</a> · <a href="Decisiones.csv" download>Descargar decisiones</a> · <a href="Balance.json">Resultados detallados</a></footer>
+<footer>Solo investigación, sin validación clínica. <a href="README.md">Método y limitaciones</a> · <a href="Decisiones.csv" download>Primer estudio</a> · <a href="Retrospectiva.csv">Retrospectiva</a> · <a href="Confirmacion.csv">Confirmación</a> · <a href="Controles.csv">Controles</a> · <a href="Combinacion.csv">Combinación</a></footer>
 </main>
 <script>
 const D=__PAYLOAD__
@@ -67,21 +70,25 @@ const sec=x=>x==null?'Sin cifra':n(x)+' s'
 const names={todos:'Todos',examen:'Examen',estres:'Estrés',replica:'Réplica'}
 const groups={total:'Todos los videos',lentos:'Lentos · 6 a 9,5 s',rapidos:'Menos de 6 s','6-7':'6 a menos de 7 s','7-8':'7 a menos de 8 s','8-9':'8 a menos de 9 s','9+':'9 a 9,5 s',guante:'Lentos · con guante',sinGuante:'Lentos · sin guante',reflejo:'Lentos · con brillo añadido',sinReflejo:'Lentos · sin brillo añadido',conGiro:'Lentos · giro local',sinGiro:'Lentos · sin giro local',ambos:'Lentos · giro y brillo',sinAmbos:'Lentos · sin giro ni brillo añadido',simple:'Curva simple',doble:'Curva doble',pausa:'Curva con pausa',detenido:'Control · detenido',parcial:'Control · parcial',activo:'Control · aún activo',nulo:'Control · sin señal'}
 let bank='todos'
+const data=()=>$('study').value==='initial'?D.banks:D.studies[$('study').value]
+$('study').onchange=()=>choose('todos')
+$('ctrl').textContent='Prueba del lector de 62, sin combinación con 61, sobre 600 controles de 200 manos distintas. Emitió '+D.control.first+' falsos antes del veto y '+D.control.final+' después. Esta prueba no entra en la tabla.'
 const row=(arr,cls='')=>'<tr class="'+cls+'"><td>'+arr.join('</td><td>')+'</td></tr>'
 const options=(obj)=>Object.entries(obj).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
 function show(){
- const b=D.banks[bank],t=b.values[$('group').value],a=t[0],v=t[2]
+ const b=data()[bank],t=b.values[$('group').value],a=t[0],init=$('study').value==='initial',joint=$('study').value==='union',pos=init?2:3,v=t[pos]
+ $('warning').textContent=joint?'En otras 96 manos se probó sumar una lectura de 61 únicamente cuando la curva respaldaba el cruce y ambos tiempos diferían en menos de 0,50 s. Es una hipótesis complementaria.':init?'El lector inicial añadió dos falsos positivos en la réplica. Para corregirlos se añadió una comprobación de reposo.':$('study').value==='fresh'?'La regla corregida se fijó antes de evaluar estas 128 manos simuladas. '+(D.passed?'Se cumplieron los criterios técnicos por banco.':'No se cumplieron todos los criterios por banco. El modelo sigue en investigación.'):'Los fallos de estas tomas motivaron el veto. Son las mismas manos del primer estudio.'
  $('sample').textContent=n(v.total,0)+' videos · '+n(v.crossings,0)+' cruces · '+n(v.controls,0)+' controles'
- $('scores').innerHTML=t.map((e,i)=>row([['Capilar 60','Candidato 61','Capilar 62 · directa','62 · acumulada'][i],e.valid,pct(e.coverage),e.hit,pct(e.precision),e.mae==null?'—':sec(e.mae),e.fp],i===2?'focus':'')).join('')
+ $('scores').innerHTML=t.map((e,i)=>row([(joint?['Capilar 60','Candidato 61','Capilar 62 · corregida','62 + 61 · consenso']:init?['Capilar 60','Candidato 61','Capilar 62 · inicial','62 · acumulada']:['Capilar 60','Candidato 61','Capilar 62 · inicial','62 · corregida'])[i],e.valid,pct(e.coverage),e.hit,pct(e.precision),e.mae==null?'—':sec(e.mae),e.fp],i===pos?'focus':'')).join('')
  const tot=b.values.total
- const metrics=[['Cobertura de 62',pct(v.coverage),v.valid+' de '+v.crossings+' cruces'],['Aciertos de 62',v.hit,(v.hit-a.hit)+' adicionales frente a 60'],['Error medio',v.mae==null?'—':sec(v.mae),'Entre las lecturas válidas'],['Falsos en el banco',tot[2].fp,(tot[2].fp-tot[0].fp)+' nuevos frente a 60']]
+ const metrics=[['Cobertura de 62',pct(v.coverage),n(v.valid,0)+' de '+n(v.crossings,0)+' cruces'],['Aciertos de 62',v.hit,(v.hit-a.hit)+' adicionales frente a 60'],['Error medio',v.mae==null?'—':sec(v.mae),'Entre las lecturas válidas'],['Falsos en el banco',tot[pos].fp,(tot[pos].fp-tot[0].fp)+' nuevos frente a 60 · '+n(tot[pos].controls,0)+' controles']]
  $('cards').innerHTML=metrics.map(([title,num,sub])=>'<div class="card"><span>'+title+'</span><strong>'+num+'</strong><small>'+sub+'</small></div>').join('')
- $('summary').textContent='En '+(bank==='todos'?'los tres bancos':names[bank])+', la ruta directa añadió '+b.gain.valid+' lecturas lentas y '+b.gain.hit+' aciertos lentos frente a 60. Ganancia estimada por cada 100 cruces lentos de '+n(100*b.gain.hit/b.values.lentos[0].crossings)+' (intervalo del 95 % de '+n(b.ci[0]*100)+' a '+n(b.ci[1]*100)+' al remuestrear manos).'
+ $('summary').textContent='En '+(bank==='todos'?'los tres bancos':names[bank])+', la fila destacada añadió '+b.gain.valid+' lecturas lentas y '+b.gain.hit+' aciertos lentos frente a 60. Ganancia estimada por cada 100 cruces lentos de '+n(100*b.gain.hit/b.values.lentos[0].crossings)+' (intervalo del 95 % de '+n(b.ci[0]*100)+' a '+n(b.ci[1]*100)+' al remuestrear manos).'
 }
 function choose(k){
  bank=k;const prev=$('group').value
- $('group').innerHTML=options(Object.fromEntries(Object.entries(groups).filter(([label])=>D.banks[k].values[label])))
- $('group').value=D.banks[k].values[prev]?prev:'lentos'
+ $('group').innerHTML=options(Object.fromEntries(Object.entries(groups).filter(([label])=>data()[k].values[label])))
+ $('group').value=data()[k].values[prev]?prev:'lentos'
  for(const s of Object.keys(names))$('tab'+s).setAttribute('aria-pressed',s===k?'true':'false')
  show()
 }
@@ -103,9 +110,9 @@ function scene(){
  video=atob(current.rgb);maps=atob(current.fields)
  const c=current
  $('scene').textContent=[names[c.bank],groups[c.type],c.glove?'Con guante':'Sin guante',c.turn?'Con giro local':'Sin giro local',c.shine?'Brillo añadido':'Sin brillo añadido'].join(' · ')
- $('context').textContent='Caso '+c.code.slice(0,8)+' · '+c.status+'. '+(c.observed?'Se decidió tras observar '+sec(c.observed)+' desde la retirada.':'La ruta directa se abstuvo. Motivo de la revisión de 62 indicado en el CSV.')+' El selector incluye ejemplos de los tres bancos y es independiente de la tabla.'
+ $('context').textContent='Caso '+c.code.slice(0,8)+' · '+c.status+'. '+(c.observed?'La lectura inicial se emitió tras observar '+sec(c.observed)+' desde la retirada.':'La ruta directa se abstuvo. Motivo de la revisión de 62 indicado en el CSV.')+' El selector muestra el primer estudio y es independiente de la tabla.'
  $('mp4').hidden=!c.file;if(c.file)$('mp4').href=c.file
- $('readouts').innerHTML=[['T90 real',c.truth==null?'Sin cruce':sec(c.truth)],['Candidato 61',sec(c.old)],['62 directa',sec(c.time)]].map(a=>'<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('')
+ $('readouts').innerHTML=[['T90 real',c.truth==null?'Sin cruce':sec(c.truth)],['62 inicial',sec(c.time)],['62 corregida',sec(c.revised)]].map(a=>'<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('')
  $('frame').value=24;draw()
 }
 function draw(){

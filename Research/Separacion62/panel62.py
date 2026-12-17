@@ -70,7 +70,34 @@ def prepare():
                 trueD=z['aux'][j,:,0].astype(float).round(4).tolist(),
                 est=out['d'][:,pos].mean(0).astype(float).round(4).tolist()))
     banks={k:compact(load(k if k!='todos' else 'Balance')) for k in ['todos',*TEST]}
-    payload=dict(banks=banks,cases=data,pairs=load('Pares'),gpu={k:load('Gpu')[k] for k in
+    followup=load('Confirmacion')
+    def combined(d):
+        groups={}
+        for k,r in d['revised'].items():
+            if not isinstance(r,dict) or 'candidate' not in r:continue
+            groups[k]=[r['base'],d['v61'][k]['candidate'],d['initial'][k]['candidate'],r['candidate']]
+        return dict(values=groups,ci=d['revised']['intervalo'],gain=d['revised']['lentos']['added'])
+    studies={}
+    for f in ['fresh','retrospective']:
+        block=followup[f]
+        studies[f]=dict(todos=combined(block['all']),**{n:combined(v) for n,v in zip(TEST,block['banks'].values())})
+    another=load('Combinacion')
+    def combo(d):
+        groups={}
+        for k,r in d['combined'].items():
+            if not isinstance(r,dict) or 'candidate' not in r:continue
+            groups[k]=[r['base'],d['v61'][k]['candidate'],d['revised'][k]['candidate'],r['candidate']]
+        return dict(values=groups,ci=d['combined']['intervalo'],gain=d['combined']['lentos']['added'])
+    studies['union']=dict(todos=combo(another['all']),**{n:combo(v) for n,v in zip(TEST,another['banks'].values())})
+    import csv
+    with (OUT/'Retrospectiva.csv').open(encoding='utf-8-sig') as f:
+        review={r['clip']:r for r in csv.DictReader(f)}
+    for c in data:
+        row=review[c['code']]
+        c['revised']=float(row['T90_62_final']) if row['T90_62_final'] else None
+        c['veto']=int(row['veto_adicional'])
+        if c['veto']:c['status']+=' · vetado'
+    payload=dict(studies=studies,control=followup['controls'],passed=followup['passes'],banks=banks,cases=data,pairs=load('Pares'),gpu={k:load('Gpu')[k] for k in
                  ['diagnostic','revision','estimateUSD','seen']},policy=load('Balance')['selected'])
     html=(HERE/'Panel62.html').read_text().replace('__PAYLOAD__',json.dumps(payload,ensure_ascii=False,
                 allow_nan=False,separators=(',',':')).replace('</','<\\/'))
