@@ -30,7 +30,16 @@ def per_video(task):
     path,track = files(folder,r)
     z = load_track(track) if wants(m) else None
     _,v,l,x,w = inspect(m,z)
-    assert equivalent(prev.decide(m,v,l)[0],r['predictions']['57']['value']),r['key']
+    retry = not equivalent(prev.decide(m,v,l)[0],r['predictions']['57']['value'])
+    if retry:
+        # Un bosque puede elegir una hoja vecina por redondeo en lote.
+        # Verificar el ejecutable unitario en las dos versiones heredadas.
+        from orden57 import run as single57
+        from candidato59 import run as single59
+        from verificar59 import equivalent as exact59
+        assert equivalent(prev.decide(m,v,l)[0],single57(path)[0]),r['key']
+        assert exact59(earlier(m,v,l,x,w,BASE)[0],single59(path,BASE)[0]),r['key']
+        print('recalculado individualmente',r['key'],flush=True)
     pack = compute(z,lambda:prev.decode(path),m,v,l,x,w,control='comun' in arms)
     pred = {}
     e0,d0 = earlier(m,v,l,x,w,BASE)
@@ -43,7 +52,7 @@ def per_video(task):
         if not e0 and e:
             assert key in ('60','extra') and not d0['wait'] and 'veto_at' not in d0
         pred[key] = isolated(e,r)
-    return dict(r,obs56=v,obs57=l,x=x,w=w,pack=pack,predictions=pred,bank=k)
+    return dict(r,replay57=retry,obs56=v,obs57=l,x=x,w=w,pack=pack,predictions=pred,bank=k)
 
 def results(root,k,h):
     data = json.loads((root/f'resultados-{k}.json').read_text())
