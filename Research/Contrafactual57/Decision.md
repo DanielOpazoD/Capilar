@@ -1,0 +1,10 @@
+# Decisión antes de abrir las seis series
+
+Se mantiene el protocolo de Plan.md. La versión 56 es la referencia. El lector solo ve una grabación. Ningún archivo emparejado, dato del simulador ni etiqueta de examen participa en el cálculo individual.
+
+1. El brazo «reloj» conserva las mismas admisiones y el mismo momento de emisión. Si el modelo detecta foco con puntuación mayor de 0,50, combina el T90 previo con el desplazamiento del reloj reconstruido y dos predicciones del error esperado. Sin esa evidencia de foco, requiere ventaja estimada del punto medio. Una corrección fuera del intervalo observado se descarta. Sin mapas comparables se mantiene la lectura previa.
+2. «Vigilancia» también suspende una cifra fuera del tiempo observado y exige revisión si coinciden apoyo al cruce inferior a 0,75 y visibilidad mínima inferior a 0,45. La suspensión es una abstención.
+3. El candidato «57» añade una oportunidad entre 9,8 y 10 s tras la retirada estimada, exclusivamente en una huella previamente localizada, con señal suficiente, recuperación corroborada, dos grupos espaciales, estabilidad al cambiar el reposo y baja saturación. Exige puntuación de cruce superior a 0,95 y de acierto del punto medio superior a 0,53. La fecha en esos rescates es la media de los dos relojes de 56. La nueva evidencia solo da permiso para comunicarla. Los valores exactos están en candidato57.py.
+4. Los cuatro brazos se conservan y se publican en conjunto. Se elige con resumen57.election según Plan.md. El error óptico y la comparación de relojes internos se informan aunque el lector completo falle. La banda óptica abarca la media espacial en los 46 instantes de las parejas disponibles de cada mano. Su cobertura se vuelve a medir en el examen. No representa segundos ni seguridad clínica.
+
+En los dos pilotos de desarrollo hubo 176 cruces programados entre 288 videos. Ambos lectores confirmaron 32. Los aciertos pasaron de 21 a 25, sin falsos. Los pilotos no prueban que la cobertura vaya a subir. Se congelan los archivos antes de abrir los resultados de las series nuevas.
