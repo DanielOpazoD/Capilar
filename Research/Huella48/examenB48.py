@@ -1,5 +1,6 @@
 """Cierre independiente con lectura desde MP4, seguimiento almacenado y verificación de cifras nuevas."""
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 from hashlib import sha256
 from collections import Counter
 import csv,json,os,sys,tempfile
