@@ -12,6 +12,10 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 50](Research/Densidad50/README.md) compara entre 9 y 1.089 posiciones sobre el pulpejo, tres cadencias y hasta 153 referencias de luz. En 1.152 videos simulados añadió 19 mediciones y 13 aciertos con los mismos dos falsos que 49. El error medio pasó de 0,517 a 0,524 s. En otras 576 tomas se detectó una limitación de localización con presión lateral. El [centro basado en el cambio de color](Research/Densidad50/PlanCentro.md) se evalúa por separado y todavía no interviene en el T90.
+
+La [ronda 49](Research/Optica49/README.md) incorpora una red correctora del brillo, una comparación de relojes y pruebas controladas de compresión. En 3.696 escenarios simulados de 1.032 manos añadió 31 mediciones y 26 aciertos con los mismos 38 falsos que 48T. Los lectores experimentales de 49 y 50 se ejecutan localmente en Python. Las aplicaciones instaladas conservan sus motores.
+
 La [ronda 48](Research/Huella48/README.md) estudia los primeros 10 s con 25 puntos de contacto, controles de luz y una segunda lectura de los 9 puntos interiores. Las pruebas separan la precisión del reloj, la cobertura y los cierres falsos. El [método](Research/Huella48/Metodo.md) y los lectores experimentales se ejecutan localmente en Python. Las aplicaciones de Mac e iPhone conservan su motor.
 
 La [ronda 47](Research/Innovacion47/README.md) centra la evaluación en los primeros 10 s desde la retirada. En dos series con 1.920 videos simulados, 47 confirmó 251 de 960 cruces frente a 244 con 46. Hubo 140 y 132 aciertos con error inferior a 0,50 s y los mismos 13 cierres falsos. Tras una pausa solo 2 de 288 casos alcanzaron esa precisión con 47. El [mapa y los límites de la medición](Research/Innovacion47/Criterio.md) explican qué podemos inferir a partir del color. El pronóstico de 47 permanece en investigación.
