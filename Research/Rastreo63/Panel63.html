@@ -1,0 +1,121 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 63 · Seguimiento del pulpejo</title>
+<style>
+:root{--t:#006d66;--i:#153443;--m:#536b76;--l:#d7e4e5;--b:#eff5f5;--a:#a5500d}
+*{box-sizing:border-box}body{font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#f2f6f6;color:var(--i);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:0 28px 28px}header,.line,.tools,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--l);padding:19px 0;font-weight:730;font-size:19px}header svg{background:var(--t);border-radius:10px;padding:4px}header span{margin-left:auto;color:var(--m);font-size:13px;font-weight:550}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.13;letter-spacing:-1.2px;margin:26px 0 7px}h2{margin:0;font-size:20px;letter-spacing:-.38px}
+p{margin:6px 0 12px;color:var(--m)}.sub{font-size:16px;max-width:870px}button,select{background:white;color:var(--i);border:1px solid #bfd1d5;border-radius:8px;padding:9px 13px;font:inherit;font-weight:550;font-size:14px;cursor:pointer;max-width:100%}button:hover{border-color:var(--t)}button[aria-pressed=true],#play{background:var(--t);color:white;border-color:var(--t)}
+section{margin-top:18px;padding:20px 22px;border-radius:16px;background:white;border:1px solid var(--l)}.line{justify-content:space-between}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0}.tile{background:var(--b);padding:13px;border-radius:10px;color:var(--m);font-size:13px}
+.tile b{display:block;color:var(--t);font-size:clamp(23px,3vw,31px);letter-spacing:-1px;margin:1px 0}
+strong{color:var(--i)}.note{padding:12px 15px;border-radius:8px;background:#fcf3e5;color:#713b11;margin-top:13px;font-size:14px}.note b{color:#7b3b09}
+.graphic{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-top:16px}.left{position:relative;border-radius:10px;overflow:hidden;background:#142c34;align-self:start}
+canvas{display:block;width:100%;height:auto}#hand{aspect-ratio:9/16}.right{min-width:0}.tools{margin-top:6px;gap:7px}.tools input{min-width:74px;flex:1;accent-color:var(--t)}.tools button{padding:7px 11px}output{font-weight:650;min-width:52px;text-align:right}#play{min-width:66px}
+.legend{color:var(--m);font-size:13px;gap:16px;margin:6px 0}.dot:before{content:"";display:inline-block;background:var(--c);width:10px;height:10px;border-radius:50%;margin-right:5px}
+#curve{height:194px}.chips{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin:15px 0 3px}.chips div{padding:0 8px 0 0;font-size:13px;color:var(--m)}.chips b{display:block;margin-top:2px;font-size:17px;color:var(--i)}
+#why{margin:12px 0 0;color:var(--i)}.fine,details p,footer{color:var(--m);font-size:13px}summary{cursor:pointer;color:var(--t);font-weight:650}details{margin-top:13px}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{padding:10px 8px;text-align:right;border-bottom:1px solid var(--l)}td:first-child,th:first-child{text-align:left;padding-left:0}th{color:var(--m);font-weight:550}.scroll{overflow-x:auto}footer{padding-top:18px}
+.bar{height:8px;background:#e2eded;border-radius:10px;overflow:hidden;margin:7px 0 13px}.bar i{height:100%;background:var(--t);display:block}.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}.bars b{float:right}.bars div{font-size:14px}.bars div:first-child i{background:#8396a5}
+a{color:var(--t)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c37122;outline-offset:3px}
+@media(max-width:730px){main{padding:0 12px 18px}header{font-size:17px}header span{font-size:11px}section{padding:15px}.metrics{grid-template-columns:1fr 1fr}.graphic{grid-template-columns:1fr;gap:10px}.left{width:165px;justify-self:center}.chips b{font-size:15px}.legend{gap:8px}.tools{gap:5px}.tools button{padding:6px 8px}.bars{grid-template-columns:1fr;gap:0}#curve{height:175px}.tile{padding:11px}#tabs button{font-size:13px;padding:8px}.sub{font-size:15px}}
+</style>
+<main>
+<header><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 19 C12 19 9 7 17 7 L23 7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar 63<span>Laboratorio · Simulación</span></header>
+<h1>¿Seguimos el mismo tejido al girar?</h1>
+<p class="sub">La red estima el movimiento de 48 puntos del dedo y vigila el color de 12 zonas del pulpejo. El examen distingue el brillo que aparece en el video del que tapa la recuperación justo al medir.</p>
+<section>
+<div class="line"><h2>Comparación con Capilar 62</h2><div id="tabs"></div></div>
+<div id="summary" class="fine"></div><div id="metrics" class="metrics"></div><div id="caution" class="note"></div>
+<details><summary>Cómo se cuentan los aciertos y los falsos positivos</summary>
+<p>El T90 va desde el primer movimiento de retirada hasta el 90 % de recuperación de la región simulada. La cobertura divide las cifras válidas por todos los cruces, incluidos los videos sin anclaje. La precisión es el porcentaje de cifras válidas con error absoluto inferior a 0,50 s.</p>
+<p>Cada emisión sin cruce o anterior al cruce físico cuenta como falso positivo. Un error de tiempo de 0,50 s o más en una emisión válida reduce la precisión. Se conservan todas las emisiones de 62 con consenso. El rescate de 63 quedó limitado a hipótesis de 0,8 a 4 s. El límite general sigue en 10 s.</p></details>
+</section>
+<section>
+<div class="line"><h2>Seguimiento punto a punto</h2><select id="case" aria-label="Elegir ejemplo"></select></div>
+<div class="graphic">
+<div class="left"><canvas id="hand" width="360" height="640" aria-label="Video simulado con los puntos del pulpejo"></canvas></div>
+<div class="right">
+<div class="legend"><span class="dot" style="--c:#009e95">Predicción</span><span>○ Posición real simulada</span><span class="dot" style="--c:#d28318">Reflejo estimado</span><span id="dist"></span></div>
+<div class="legend"><span style="color:#07685f">━ Recuperación estimada</span><span style="color:#506181">┄ Real simulada</span><span style="color:#a15c08">▰ Luz añadida</span></div>
+<canvas id="curve" aria-label="Evolución de la recuperación a lo largo de 10 segundos"></canvas>
+<div class="tools"><button id="play">Ver</button><button id="back" aria-label="Anterior">−</button><input type="range" min="0" max="63" id="frame" value="16" aria-label="Muestra temporal"><button id="next" aria-label="Siguiente">+</button><output id="time"></output></div>
+<div class="chips" id="readings"></div>
+</div></div>
+<p id="why"></p><details><summary>Qué representa la gráfica</summary><p>Se muestran 64 instantes entre 0,35 y 9,80 s desde la retirada detectada. El círculo blanco corresponde al punto físico visible del simulador. El punto de color corresponde al seguimiento local. El error en píxeles se mide sobre la imagen de 90 píxeles de ancho. La verdad geométrica sirve para evaluar.</p>
+<p>La curva verde resume el déficit estimado por nueve redes. El T90 que se informa también requiere el acuerdo de las otras etapas, color observable y una comprobación sostenida con el reposo. La zona ámbar muestra la luz simulada media en las 12 zonas, en una escala independiente. La gráfica es retrospectiva. Cada ejemplo usa la ventana observada completa. Son casos ilustrativos seleccionados.</p></details>
+</section>
+<section><h2>Precisión del seguimiento con reflejos intensos</h2><div class="bars" id="bars"></div><p id="geom"></p>
+<div class="scroll"><table><thead><tr><th>Serie de prueba</th><th>Cruces</th><th>Válidos 62 → 63</th><th>Aciertos</th><th>Falsos</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p id="note" class="fine"></p></section>
+<section><h2>Cuando el brillo coincide con el cruce</h2><p id="direct"></p><p class="fine" id="probe"></p><div class="note" id="veto"></div>
+<h2 style="margin-top:21px">Réplica independiente con la protección activada</h2>
+<div class="scroll"><table><thead><tr><th>80 manos nuevas</th><th>Válidos 62 → 63</th><th>Aciertos</th><th>Falsos</th></tr></thead><tbody id="second"></tbody></table></div>
+<p id="replica"></p><p id="uncertainty" class="fine"></p></section>
+<footer>Estudio técnico · 17 de diciembre de 2026 · Datos simulados · Sin validación clínica. No usar para decisiones clínicas.<p><a href="Decisiones.csv">Decisiones por video</a> · <a href="Coincidencia.csv">Prueba de coincidencia</a> · <a href="Replica.csv">Réplica</a> · <a href="README.md">Método y límites</a></p></footer>
+</main>
+<script>
+const R=__CAPILAR__, G=R.groups, $=id=>document.getElementById(id), n=(x,k=0)=>x==null?'—':x.toLocaleString('es-CL',{minimumFractionDigits:k,maximumFractionDigits:k}),pct=(x,k=1)=>n(x*100,k)+' %',sec=x=>x==null?'Sin cifra':n(x,2)+' s'
+const groups={intenso:'Reflejos intensos',usual:'Luz habitual',total:'Todo el examen'}
+function render(key){
+ const g=G[key],a=g.all.base,b=g.all.candidate
+ $('summary').textContent=n(b.total)+' videos · '+n(b.crossings)+' cruces · '+n(b.controls)+' controles · '+g.uncertainty.hands+' manos simuladas'
+ $('metrics').innerHTML=[['Cobertura',pct(b.coverage,2),n(b.valid)+' válidos · antes '+n(a.valid)],['Aciertos < 0,50 s',n(b.hit)+' de '+n(b.valid),'Antes '+n(a.hit)+' de '+n(a.valid)],['Precisión',pct(b.precision),'Antes '+pct(a.precision)],['Falsos positivos',n(b.fp),g.all.newfp+' nuevos · antes '+a.fp]].map(([l,v,f])=>'<div class="tile">'+l+'<b>'+v+'</b>'+f+'</div>').join('')
+ $('caution').innerHTML='<b>Error absoluto medio de '+n(a.mae,3)+' a '+n(b.mae,3)+' s.</b> '+(key==='intenso'?'Los 17 rescates ocurrieron sin brillo intenso simultáneo. En 346 cruces con brillo superpuesto hubo cero aciertos.':'En recuperaciones de 6 s o más se añadieron '+g.slow.added.valid+' tiempos válidos.')
+ for(const btn of $('tabs').children)btn.setAttribute('aria-pressed',btn.dataset.key===key?'true':'false')
+}
+for(const [k,v] of Object.entries(groups)){const b=document.createElement('button');b.textContent=v;b.dataset.key=k;b.onclick=()=>render(k);$('tabs').append(b)}render('intenso')
+const g=G.intenso.geometry,f=G.intenso.flowGain
+$('bars').innerHTML=[['Solo registro global',g.all.globalOnly],['Seguimiento local',g.all.local]].map(([l,v])=>'<div>'+l+'<b>'+pct(v.within)+'</b><div class="bar"><i style="width:'+100*v.within+'%"></i></div>Dentro de 1 píxel · error medio de '+n(v.mean,2)+' px</div>').join('')
+$('geom').textContent='El error de proyección bajó en '+f.better+' de '+f.n+' manos evaluables. El simulador aporta la profundidad real para evaluar. El video solo permite estimar la orientación y la trayectoria proyectada.'
+for(const [label,v] of [['Barrido intenso',G.brillo.all],['Giro y brillo tardío',G.giro.all],['Ambos grupos intensos',G.intenso.all],['Luz habitual',G.usual.all],['Examen completo',G.total.all],['Solo lentos ≥ 6 s',G.total.slow]]){
+ const a=v.base,b=v.candidate;$('compare').innerHTML+='<tr><td>'+label+'</td><td>'+n(b.crossings)+'</td>'+['valid','hit','fp'].map(k=>'<td>'+a[k]+' → '+b[k]+'</td>').join('')+'</tr>'
+}
+$('note').textContent='La fila de lentos es un subconjunto del examen. En otros '+R.negativeTest.total+' controles difíciles, '+R.negativeTest.anchored+' con anclaje, la rama nueva produjo '+R.negativeTest.false+' propuestas falsas.'
+const d=R.direct,caseList=R.cases,sel=$('case'),slide=$('frame'),picture=new Image(),hand=$('hand'),ctx=hand.getContext('2d')
+$('direct').textContent='Con la regla inicial de 63, en 48 manos se repitió la misma recuperación. Sin barrido hubo '+d['sin barrido'].candidate.hit+' aciertos. Con el destello centrado en el cruce hubo '+d['en el cruce'].candidate.hit+'. En 48 controles asociados hubo '+d['sin cruce'].candidate.fp+' falsos positivos.'
+$('probe').textContent='Al descontar parte del brillo estimado en los '+R.probe.original.n+' pares con anclaje, el error medio del predictor sin filtros cambió de '+n(R.probe.original.mae,2)+' a '+n(R.probe.subtracted.mae,2)+' s. Esta prueba exploratoria quedó fuera del lector.'
+$('veto').innerHTML='<b>La primera regla añadió dos tiempos erróneos con brillo en el cruce.</b> La protección posterior descartó ambos. Las cifras de la prueba principal se mantuvieron intactas.'
+for(const [label,k] of [['Destello tardío','tardío'],['Destello en el cruce','en el cruce'],['Control con destello tardío','control tardío'],['Control con destello temprano','control en el cruce'],['Total de la réplica','global']]){
+ const v=R.protection.fresh[k].protected,a=v.base,b=v.candidate
+ $('second').innerHTML+='<tr><td>'+label+'</td>'+['valid','hit','fp'].map(t=>'<td>'+a[t]+' → '+b[t]+'</td>').join('')+'</tr>'
+}
+$('replica').textContent='En 320 videos nuevos la protección descartó otras dos cifras erróneas con brillo temprano. Ganó cinco aciertos con brillo tardío. Con brillo centrado en el cruce, ambas versiones acertaron solo 2 de 80 veces.'
+const u=G.intenso.uncertainty
+$('uncertainty').textContent='En el grupo intenso la ganancia de cobertura fue de '+n(100*(G.intenso.all.candidate.coverage-G.intenso.all.base.coverage),2)+' puntos porcentuales. Intervalo descriptivo del 95 % de '+n(u.coverage[0]*100,2)+' a '+n(u.coverage[1]*100,2)+' puntos, con 6.000 remuestreos por mano.'
+let current,timer
+function chart(i){
+ const c=$('curve'),w=c.clientWidth,h=c.clientHeight,b=c.getContext('2d');c.width=w*2;c.height=h*2;b.scale(2,2)
+ const X=t=>39+(w-55)*t/10,Y=f=>h-24-(h-35)*f
+ b.font='11px system-ui';b.textAlign='right';b.fillStyle='#506673'
+ for(const y of [0,.5,.9]){b.fillText(y*100+' %',34,Y(y)+4);b.beginPath();b.strokeStyle=y===.9?'#9badae':'#dbe4e7';b.moveTo(X(0),Y(y));b.lineTo(X(10),Y(y));b.stroke()}
+ b.textAlign='center';for(let k=0;k<=10;k+=2)b.fillText(k+' s',X(k),h-5)
+ function line(arr,stroke,width,dash,fill=false){b.beginPath();b.setLineDash(dash);arr.forEach((v,k)=>b.lineTo(X(.35+.15*k),Y(v)));if(fill){b.lineTo(X(9.8),Y(0));b.lineTo(X(.35),Y(0));b.fillStyle=stroke;b.fill()}else{b.strokeStyle=stroke;b.lineWidth=width;b.stroke()}}
+ line(current.shine.map(v=>Math.min(.65,v*1.7)),'#ffdda5',0,[],true);line(current.real,'#526784',2,[5,4]);line(current.model,'#00756d',2.4,[])
+ b.beginPath();b.moveTo(X(.35+i*.15),Y(0));b.lineTo(X(.35+i*.15),Y(1));b.strokeStyle='#008878';b.lineWidth=1;b.stroke()
+ b.beginPath();b.arc(X(.35+i*.15),Y(current.model[i]),4,0,7);b.fillStyle='#0a756e';b.fill()
+}
+function draw(){
+ if(!current||!picture.naturalWidth)return
+ const i=+slide.value;$('time').textContent=sec(.35+.15*i);chart(i);ctx.drawImage(picture,i%8*90,Math.floor(i/8)*160,90,160,0,0,360,640)
+ let sum=0,j=0
+ for(const [x,y,u,v,h,k,vis,gl,q] of current.points[i]){
+ if(!vis)continue
+ sum+=Math.hypot(x-u,y-v);j++
+ ctx.beginPath();ctx.moveTo(x*4,y*4);ctx.lineTo(u*4,v*4);ctx.strokeStyle='#ffffffdd';ctx.lineWidth=2;ctx.stroke()
+ ctx.beginPath();ctx.arc(4*u,4*v,8.6,0,7);ctx.strokeStyle='white';ctx.lineWidth=2.3;ctx.stroke()
+ ctx.beginPath();ctx.arc(4*x,4*y,5.6,0,7);ctx.fillStyle=gl>=.095?'#ffae34':'#15ecd2';ctx.fill();ctx.strokeStyle='#163640';ctx.lineWidth=1.8;ctx.stroke()
+ }
+ $('dist').textContent=j?'Desvío medio de '+n(sum/j,2)+' px':'Sin puntos de referencia'
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Ver'}
+function choose(){stop();current=caseList[+sel.value];slide.value=Math.max(0,Math.min(63,Math.round(((current.at||3)+current.delta-.35)/.15)))
+ $('readings').innerHTML=[['T90 simulado',current.at==null?'Sin cruce':sec(current.at)],['Capilar 62',sec(current.prior)],['Capilar 63',sec(current.now)]].map(([l,v])=>'<div>'+l+'<b>'+v+'</b></div>').join('')
+ $('why').textContent='Mano '+current.seed+' · '+current.decision+'. '+(current.now&&current.at?'Error absoluto de '+sec(Math.abs(current.now-current.at))+'.':current.now?'Se emitió un tiempo en un control sin recuperación completa.':'El lector se abstuvo.')
+ picture.onload=draw;picture.src='data:image/webp;base64,'+current.image}
+caseList.forEach((t,k)=>sel.add(new Option(t.title,k)));sel.onchange=choose
+slide.oninput=()=>{stop();draw()};$('back').onclick=()=>{stop();slide.stepDown();draw()};$('next').onclick=()=>{stop();slide.stepUp();draw()}
+$('play').onclick=()=>{if(timer)return stop();if(+slide.value===63)slide.value=0;$('play').textContent='Pausa';timer=setInterval(()=>{slide.stepUp();draw();if(+slide.value===63)stop()},150)}
+window.onresize=draw;choose()
+</script></html>
