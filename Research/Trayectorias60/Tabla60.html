@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 60 · Rendimiento</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f7;color:#133343;font:14px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1050px,94%);margin:auto}header,.row,nav,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding:19px 0;border-bottom:1px solid #d4e2e5;font-size:17px;font-weight:740;letter-spacing:-.4px}
+header span{color:#00776e}a{font-size:14px;color:#006b61;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{letter-spacing:-1.3px;font-size:clamp(25px,3vw,34px)}h2{font-size:18px;letter-spacing:-.45px}
+.row{margin:20px 0 10px}p,small,summary,footer{color:#526f7b}p{line-height:1.55}summary{cursor:pointer;font-weight:650}
+button,select{border:1px solid #cfdee1;border-radius:8px;background:white;font:inherit;font-weight:580;color:#1c3945;padding:8px 13px;cursor:pointer}
+button:hover{border-color:#00766c}button[aria-pressed=true]{background:#006d64;color:white;border-color:#006d64}
+nav,.legend{justify-content:flex-start;gap:7px}nav{margin:17px 0}section,.v{background:white;border:1px solid #d6e3e7;border-radius:15px;padding:18px;margin-bottom:14px}
+.v{margin:0;padding:15px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+.v b{display:block;font-size:28px;letter-spacing:-1px;margin:5px 0 0}.v span{font-weight:600;color:#4d6874}.v small{display:block;margin-top:3px}.v:first-child{background:#e3f3ef;border-color:#c4e4dc}
+table{border-collapse:collapse;width:100%;margin:11px 0 4px}td,th{text-align:right;border-bottom:1px solid #e4ecef;padding:9px 4px}th{font-size:12px;color:#486674;font-weight:620}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}tbody tr:last-child td{border:0}.hi td{color:#00685e;font-weight:630}
+.wrap{overflow-x:auto}#note{margin-top:6px;font-size:13px}.legend{gap:16px;font-size:12px;margin:12px 0}.legend span:before{display:inline-block;content:'';width:10px;height:10px;margin-right:5px;background:var(--color);border-radius:3px}
+.bar{height:11px;display:flex;overflow:hidden;border-radius:5px;background:#dce6eb}.bar i{display:block;height:100%}.pair{display:grid;grid-template-columns:112px 1fr minmax(105px,auto);align-items:center;gap:4px 12px;margin-top:10px}
+.pair>strong{grid-row:span 2;font-size:14px}.pair small{text-align:right}.line{display:flex;align-items:center;gap:10px}.line b{font-size:12px;min-width:18px}.line .bar{flex:1}
+details{border-top:1px solid #deeaed;padding-top:12px;margin-top:16px}details p{margin-top:9px}footer{font-size:12px;padding:0 0 25px}
+@media(max-width:660px){.cards{grid-template-columns:repeat(2,1fr);gap:8px}.v{padding:12px}.v b{font-size:23px}.v span,small{font-size:12px}section{padding:13px}nav button{padding:7px 9px;font-size:12px}.pair{grid-template-columns:64px 1fr 82px;gap:4px}.pair>strong{font-size:12px}.pair small{font-size:11px}.legend{gap:7px}td,th{font-size:12px;padding:7px 4px}table{min-width:560px}header{font-size:16px}}
+</style>
+<main><header><div><span>Capilar 60</span> · Rendimiento</div><a href="Explorar.html">Explorar las 25 zonas ↗</a></header>
+<div class="row"><h1>¿Cuántos rellenos pudo medir?</h1></div>
+<p id="count"></p>
+<nav id="samples" aria-label="Muestras"><button>Conjunto</button><button>Examen</button><button>Réplica</button><button>Archivos únicos</button></nav>
+<div class="cards" id="cards"></div>
+<section><h2>Mismos videos, dos lectores</h2><div class="wrap"><table><thead><tr><th>Lector</th><th>Cifras válidas</th><th>Aciertos</th><th>Error medio<br>absoluto</th><th>Falsos<br>positivos</th><th>Sin cifra</th><th>Cruces<br>acertados</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<p id="note"></p></section>
+<section>
+<div class="row" style="margin:0"><h2 id="sub">Duración del T90 simulado</h2>
+<select id="mode" aria-label="Comparar por"><option>Duración</option><option>Reflejo</option><option>Guante</option><option>Dedos</option></select></div>
+<div class="legend"><span style="--color:#087c71">Error &lt; 0,50 s</span><span style="--color:#d89342">Error ≥ 0,50 s</span><span style="--color:#dce6eb">Sin medición válida</span></div>
+<div id="groups"></div>
+<p style="margin-top:15px;font-size:13px">Cada barra representa todos los cruces del grupo. A la derecha figuran los aciertos sobre el total de cruces. Las filas 59 y 60 corresponden a los dos lectores.</p>
+<details><summary>Cómo interpretar las cifras</summary>
+<p>Un cruce es el instante programado en que se recupera el 90 % del cambio óptico. El reloj parte del primer movimiento estimado de retirada. Una cifra válida se emite cuando el cruce ya ocurrió. Un acierto exige además un error absoluto inferior a 0,50 s. La cobertura cuenta las mediciones válidas, incluso si tienen un error mayor.</p>
+<p id="neg"></p><p id="interval"></p>
+<p>Examen y réplica usan manos simuladas distintas. Se eligió la variante con el examen y se repitió la comparación con la réplica. En la serie límite, 28 copias de controles solo difieren fuera del plazo de observación. «Archivos únicos» agrupa por contenido idéntico. Las pruebas de deformación se informan aparte.</p></details></section>
+<section id="expertos">
+<div class="row" style="margin:0"><h2>¿Había un reloj que acertara?</h2>
+<select id="where" aria-label="Contexto de los relojes"></select></div>
+<p id="basis" style="margin:7px 0 13px"></p>
+<div class="cards" id="room"></div>
+<div id="clocksTable" class="wrap"><table><thead><tr><th>Reloj</th><th>Aciertos</th><th>En el margen</th><th>Error absoluto<br>medio</th><th>Peso medio</th><th>Mayor peso<br>en la toma</th><th>Fuera del<br>plazo</th></tr></thead><tbody id="clocks"></tbody></table></div>
+<p id="finding" style="margin-top:12px"></p>
+<details><summary>Qué significa cada columna</summary>
+<p>Son diagnósticos de un subconjunto de las simulaciones. Solo se incluyen mediciones ya válidas de Capilar 59 con las once propuestas disponibles. La muestra cambia al seleccionar otro banco arriba. «Aciertos» y «En el margen» expresan el número y el porcentaje de tiempos positivos de cada reloj dentro del plazo observado, con error menor de 0,50 s. El error medio incluye también las estimaciones internas fuera del plazo. Esas estimaciones por sí solas no pueden publicarse.</p>
+<p>El peso es la contribución media a la mezcla antes de la corrección de sesgo y el límite de cambio. «Mayor peso» cuenta las veces que la propuesta recibió el coeficiente más alto. Los empates favorecen al primero en el orden interno. Los relojes pueden compartir datos y resultados. El lector aprende a combinar estimaciones. Elegir siempre la más influyente da otro resultado.</p>
+<p>«Se podía elegir» cuenta los fallos en que al menos un reloj acertó. Saber cuál acertó requiere mirar la referencia simulada, que el lector desconoce. «Fallaron todos» agrupa los casos en que fallaron la combinación y sus once propuestas. Las filas se ordenan por aciertos y después por error. La comparación es exploratoria y el orden puede variar con la muestra.</p>
+</details></section>
+<footer>Resultados de simulación. No se ha demostrado la precisión en pacientes ni una ventaja sobre el conteo humano. El límite de 10 s es una decisión de diseño.</footer></main>
+<script>
+const data=/*DATOS*/{};
+const $=id=>document.getElementById(id),number=(x,d=1)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),pct=(x,y)=>y?number(100*x/y)+' %':'—',s=x=>x==null?'—':number(x,3)+' s',integer=x=>number(x,0);
+const buttons=Array.from(document.querySelectorAll('nav button'));let choice=0;
+const options=Object.keys(data.clocks[0])
+options.forEach(label=>$('where').add(new Option(label,label)))
+function diagnostics(){
+ const x=data.clocks[choice===3?0:choice][$('where').value];
+ if(!x){$('basis').textContent='Sin casos en este grupo.';$('clocksTable').hidden=true;$('room').innerHTML='';$('finding').textContent='';return}
+ $('clocksTable').hidden=false;
+ $('basis').textContent=buttons[choice].textContent+' · '+x.n+' mediciones válidas de 59 con once propuestas disponibles, de '+x.manos+' manos simuladas.';
+ const cards=[['Acertó Capilar 60',x.lector.aciertos,'de '+x.n+' mediciones'],['Se podía elegir',x.posibles_perdidos,'fallos con otra opción válida'],['Fallaron todos',x.sin_acierto,'incluida la combinación'],['Solo acertó la mezcla',x.solo_mezcla,'incluidos en los aciertos']];
+ $('room').innerHTML=cards.map(([a,b,c])=>'<div class="v"><span>'+a+'</span><b>'+integer(b)+'</b><small>'+c+'</small></div>').join('');
+ const sorted=x.tabla.slice().sort((a,b)=>b.aciertos-a.aciertos||a.mae-b.mae);
+ function row(a){
+  let name=a.nombre==='sin reflejo'?'Filtrado':a.nombre.charAt(0).toUpperCase()+a.nombre.slice(1)
+  return '<tr><td>'+name+'</td><td>'+a.aciertos+'</td><td>'+pct(a.aciertos,x.n)+'</td><td>'+s(a.mae)+'</td><td><span style="display:inline-block;height:7px;background:#7cd0bf;border-radius:4px;margin-right:9px;width:'+Math.round(a.peso*225)+'px"></span>'+pct(a.peso,1)+'</td><td>'+a.principal+'</td><td>'+a.fuera+'</td></tr>'
+ }
+ $('clocks').innerHTML=sorted.map(row).join('')
+ $('finding').textContent='La combinación obtuvo un error medio de '+s(x.lector.mae)+'. Elegir solo el reloj con mayor peso habría dado '+x.mayor_peso+' aciertos. En '+x.uno_o_mas+' videos hubo al menos una propuesta dentro del margen.'
+}
+$('where').onchange=diagnostics;
+function show(){
+ diagnostics();
+ let k=data.motor,group=data.groups[choice],u=group.resumen['59'],v=group.resumen[k],d=group.diferencias;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',choice===i));
+ $('count').textContent=integer(v.n)+' videos simulados de '+integer(group.manos)+' manos. Hubo '+integer(v.yes)+' cruces dentro de los diez segundos y '+integer(v.n-v.yes)+' controles sin cruce.';
+ let cards=[['Cobertura válida',pct(v.ok,v.yes),integer(v.ok)+' de '+integer(v.yes)+' cruces'],['Aciertos entre válidas',pct(v.hits,v.ok),integer(v.hits)+' de '+integer(v.ok)+' cifras'],['Error medio absoluto',s(v.mae),'Solo entre las válidas'],['Falsos nuevos',d.newfp,v.fp+' falsos en total']];
+ $('cards').innerHTML=cards.map(([x,y,z])=>'<div class="v"><span>'+x+'</span><b>'+y+'</b><small>'+z+'</small></div>').join('');
+ $('comparison').innerHTML=[u,v].map((a,i)=>'<tr class="'+(i?'hi':'')+'"><td>Capilar '+(59+i)+'</td><td>'+integer(a.ok)+'</td><td>'+integer(a.hits)+'</td><td>'+s(a.mae)+'</td><td>'+a.fp+'</td><td>'+integer(a.silent)+'</td><td>'+pct(a.hits,a.yes)+'</td></tr>').join('');
+ $('note').textContent='Con Capilar 60 se ganaron '+d.aciertos_ganados+' aciertos y se perdieron '+d.aciertos_perdidos+'. De los '+d.gained+' casos adicionales, '+d.aciertos_adicionales+' quedaron dentro del margen.';
+ let mode=$('mode').selectedIndex;
+ let z=[['0','< 3 s'],['3','3 a < 5 s'],['5','5 a < 8 s'],['8','8 a 10 s']];
+ if(mode)z=[[],[['brillo','Con reflejo'],['sin_brillo','Sin reflejo']], [['guante','Con guante'],['sin_guante','Sin guante']],[['dos_dedos','Dos dedos'],['tres_dedos','Tres dedos']]][mode];
+ $('sub').textContent=['Duración del T90 simulado','Reflejo móvil','Dedo del operador','Dedos visibles'][mode];
+ function bar(a,j){
+  let green=100*a.hits/a.yes||0,amber=100*(a.ok-a.hits)/a.yes||0;
+  return '<div class="line"><b>'+j+'</b><div class="bar"><i style="background:#087c71;width:'+green+'%"></i><i style="background:#d89342;width:'+amber+'%"></i></div></div><small>'+integer(a.hits)+' / '+integer(a.yes)+'</small>'
+ }
+ $('groups').innerHTML=z.map(([name,label])=>{let a=(mode?group.grupos:group.estratos)[name];return '<div class="pair"><strong>'+label+'</strong>'+bar(a['59'],59)+bar(a[k],60)+'</div>'}).join('');
+ $('neg').textContent='Capilar 60 emitió '+(v.ok+v.fp)+' cifras en total. Hubo '+v.neg_fp+' emisiones falsas entre '+(v.n-v.yes)+' controles sin cruce ('+pct(v.neg_fp,v.n-v.yes)+') y '+v.early+' emisiones prematuras. Los errores grandes tras el cruce se registran aparte. Una abstención no permite inferir que el relleno haya durado más de diez segundos.';
+ $('interval').textContent='En las '+d.common+' mediciones comunes, el error medio pasó de '+s(d.maes[0])+' a '+s(d.maes[1])+'. El intervalo de remuestreo del 95 % por mano para el cambio del error va de '+s(d.mae_ci[0])+' a '+s(d.mae_ci[1])+'. Para el cambio de aciertos va de '+d.delta.aciertos.ci.map(x=>number(x,0)).join(' a ')+'.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{choice=i;show()});$('mode').onchange=show;show();
+</script></html>
