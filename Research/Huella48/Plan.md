@@ -16,3 +16,9 @@ Se adopta la observabilidad. Medir el primer soporte después de despejar el ded
 En 96 manos de aprendizaje y otras 96 diferentes de examen (1483001–1483096 y 1484001–1484096), generar seis videos por mano. En cada píxel del objetivo aplicar un déficit local d × (1 + g × (1 − d)), con −1 < g < 1 y media de g igual a cero ponderada por la respuesta óptica de los píxeles. La media ponderada sigue siendo d. Comparar direcciones opuestas con idéntica recuperación global e iluminación. En otra copia alterar solo la luz, con reflejo local, sombra y exposición. Incluir una pausa con reanudación, una detención al 89 % y una toma sin blanqueamiento. Las dos primeras comparten los fotogramas antes de la reanudación. El gradiente es una hipótesis de simulación, sin atribuir una dirección fisiológica a priori.
 
 La prueba de dirección se puntúa por mano sobre los pares directo e inverso. Informar cuántos permiten comparar las dos orientaciones y cuántas veces ordena correctamente las dos. La orientación verdadera solo interviene al puntuar. Publicar también las decisiones con luz cambiada y los resultados con todas las tomas, aun sin mapa.
+
+### Detenciones y observación incompleta
+
+En una serie de estrés de 96 manos distintas (1485001–1485096) se comparan cuatro destinos con el mismo ruido y luz por mano. Hay recuperación continua, asíntota suave del 89 %, cruce entre 8,01 y 9,94 s y señal aún activa a los 10 s. El último caso se censura al cerrar la ventana. No se imputa un tiempo final. La función de déficit de la detención es 0,11 + 0,89 × d(t). En la mitad de las manos cambia la iluminación. Este examen también cuenta al decidir si hay falsos positivos nuevos.
+
+Se agregan 240 manos independientes de apoyo al aprendizaje (1486001–1486240) con dos ritmos completos, detención asintótica de nivel variable y un caso activo. Comparten una configuración de luz por mano. Ninguna mano de examen interviene en la selección ni el entrenamiento.
