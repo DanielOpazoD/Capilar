@@ -8,7 +8,8 @@ from banco45 import load_track
 from huella47 import grid
 from observar48 import field,evidence,checkpoint
 from examen48 import read,sealed
-from nucleo48 import validate,weights
+from referencia48 import variants
+from examenB48 import read as read_b
 
 CASES = [
  (1484050,'directo','luz','Mismo relleno, distinta luz','Luz de base','Reflejo y sombra',
@@ -26,7 +27,11 @@ CASES = [
  (1487189,'despues','plana89','Error de 48 · Meseta plana','Recuperación completa','Detención plana',
   'Capilar 48 informó un tiempo en ambas tomas. Cambia a 48B para revisar la decisión al retirar el borde.'),
  (1487204,'antes','suave89','Error de 48 · Meseta gradual','Recuperación completa','Detención suave',
-  'La segunda señal se aproxima al 89 % sin un frenado brusco. Compara el cierre falso de 48 con la abstención de 48B.')]
+  'La segunda señal se aproxima al 89 % sin un frenado brusco. Compara el cierre falso de 48 con la abstención de 48B.'),
+ (1490245,'antes','plana89','Error de 48B · Color previo','Recuperación completa','Detención plana',
+  '48B aceptó ambas tomas. Al variar el color previo, 48C evita el falso positivo y pierde una recuperación real.'),
+ (1487385,'antes','despues','Velocidad del tejido','Recuperación más rápida','Recuperación más lenta',
+  'Solo se modificó la velocidad programada. El control más estricto de 48C pierde la cifra de la recuperación lenta.')]
 def clip(r):
     stem = r['key']
     root = ROOT/r['source']
@@ -42,24 +47,21 @@ def clip(r):
     ids = np.flatnonzero((z['support']>=.4)&(z['spread']<1.25))
     positions = [dict(at=round(float(z['at'][i]-start),4),
                   xy=grid(z['m'],z['delta'][i])[:25].round(2).tolist()) for i in ids]
-    p = r['predictions']['48']
-    event = p['value']
-    old = r['predictions']['47']
-    b,h = validate(old['value'],z,event,r['diagnostico'],weights())
+    events,h = variants(r['predictions']['47']['value'],z)
     def outcome(e,fp):
         return dict(at=e['at']-start if e else None,value=e['t90'] if e else None,fp=bool(fp))
     from examenB45 import isolated
-    versions = {'47':outcome(old['value'],old['fp']),'48':outcome(event,p['fp']),
-                '48B':outcome(b,isolated(b,r)['fp'])}
+    versions = {k:outcome(u,isolated(u,r)['fp']) for k,u in events.items()}
     return dict(src='clips/'+path.name,start=start,t=times,points=positions,glove=r['glove'],n=r['n'],
          T=r['T'],versions=versions,central=h.get('apoyo_central'),score=h.get('indice'),
-         fp=p['fp'],tone=v['x'].round(2).tolist(),light=v['light'].round(2).tolist(),
-         support=e['visible'].tolist(),cause=r['diagnostico']['motivo'],fps=r['fps'])
+         tone=v['x'].round(2).tolist(),light=v['light'].round(2).tolist(),
+         support=e['visible'].tolist(),cause=h['motivo'],fps=r['fps'])
 
 if __name__=='__main__':
     sealed()
     (OUT/'clips').mkdir(exist_ok=True,parents=True)
     lookup = {(r['seed'],r['variant']):r for k in ('espacio','contraste') for r in read(k)}
+    lookup.update({(r['seed'],r['variant']):r for r in read_b('limite')})
     cases = [dict(seed=n,title=title,legend=[a,b],note=note,clips=[clip(lookup[n,k]) for k in (x,y)])
              for n,x,y,title,a,b,note in CASES]
     src = (HERE/'Visor.html').read_text()

@@ -44,7 +44,7 @@ summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{padding-top:8p
 @media(prefers-color-scheme:dark){body{--ink:#e9f4f5;--sub:#abc2ce;--line:#36515c;--paper:#162b34;--back:#0d2029;--a:#65ccbb;--b:#ffad78}#play,button[aria-pressed=true]{color:#10282b}.logo{background:#006e66}}
 </style></head><body><main>
 <header><b><svg class="logo" width="31" height="31" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 17C10 17 6 5 15 5H20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Capilar 48</b><small>Laboratorio · Videos simulados · 0–10 s</small></header>
-<div class="intro"><div class="row"><h1>Huella del pulpejo</h1><div class="row"><select id="which" aria-label="Comparación"></select><select id="version" aria-label="Versión del motor"><option value="47">Capilar 47</option><option selected value="48">Capilar 48</option><option value="48B">Capilar 48B</option></select></div></div><p id="note"></p></div>
+<div class="intro"><div class="row"><h1>Huella del pulpejo</h1><div class="row"><select id="which" aria-label="Comparación"></select><select id="version" aria-label="Versión del motor"><option value="47">Capilar 47</option><option selected value="48">Capilar 48</option><option value="48B">Capilar 48B</option><option value="48C">Capilar 48C</option><option value="48T">Capilar 48T</option></select></div></div><p id="note"></p></div>
 <div class="pair" id="pair"></div>
 <section>
 <div class="legend"><h2 id="chartTitle">Contraste de color frente a la falange</h2><div class="segment"><button id="tone" aria-pressed="true">Color</button><button id="light" aria-pressed="false">Brillo</button></div></div>
@@ -54,11 +54,11 @@ summary{cursor:pointer;font-weight:600;color:var(--ink)}details p{padding-top:8p
 </section>
 <details><summary>Cómo leer la comparación</summary>
 <p>La barra empieza cuando se inicia la retirada simulada. La cuadrícula acompaña al dedo en las dos tomas. Cada celda corresponde a un parche del contacto. El mapa resume el último bloque completo de aproximadamente medio segundo. Los puntos quedan sin valor cuando falta apoyo. La gráfica compara la mediana de los 25 parches y muestra toda la toma para revisión retrospectiva.</p>
-<p>En 48B, los nueve puntos interiores aparecen en verde y el anillo exterior en ámbar. La nueva vía comprueba qué sucede al retirarlo. Las curvas y los mapas muestran siempre la huella completa, como referencia común de las tres versiones. Algunos cierres se heredan de motores anteriores.</p>
+<p>En 48B y 48C, los nueve puntos interiores aparecen en verde y el anillo exterior en ámbar. La nueva vía comprueba qué sucede al retirarlo. Las curvas y los mapas muestran siempre la huella completa, como referencia común de las cinco versiones. 48T solo aplica la corrección del reloj rápido. 48C mantiene el control del núcleo de 48B e incorpora la prueba del color previo. Algunos cierres se heredan de motores anteriores.</p>
 <p>El color es un cambio de contraste logarítmico de rojo frente a azul y verde. El brillo se aproxima por el cambio logarítmico de rojo. Se resta el cambio de la falange y se toma el primer bloque visible como cero. Las unidades son relativas y la escala de color se recorta para facilitar la comparación. Estas magnitudes no indican un porcentaje de sangre. Las dos referencias de la falange no están dibujadas.</p>
 <p>El T90 simulado es conocido porque se generó la escena. El T90 estimado se muestra cuando el motor lo emite. La hora de emisión puede ser posterior al valor estimado. Una toma sin cifra al final permanece indeterminada. Un cierre en un control o antes del cruce real cuenta como falso positivo.</p>
 </details>
-<footer id="meta"></footer><footer>Ocho comparaciones seleccionadas para mostrar aciertos y fallos. Uso exclusivo de investigación sin validación clínica.</footer>
+<footer id="meta"></footer><footer>Diez comparaciones seleccionadas para mostrar aciertos y fallos. Uso exclusivo de investigación sin validación clínica.</footer>
 </main>
 <script>
 const cases=/*DATOS*/;
@@ -74,7 +74,7 @@ function render(){
  c.clips.forEach((v,i)=>{
  sync(i);
  const point=v.points.findLast(x=>x.at<=sec+.0001),show=point&&sec-point.at<.21;
- $('overlay'+i).innerHTML=show?point.xy.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r=".85" fill="'+($('version').value==='48B'&&![6,7,8,11,12,13,16,17,18].includes(j)?'#f3c086':'#bafff4')+'" stroke="#063c40" stroke-width=".33"/>').join(''):'';
+ $('overlay'+i).innerHTML=show?point.xy.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r=".85" fill="'+(['48B','48C'].includes($('version').value)&&![6,7,8,11,12,13,16,17,18].includes(j)?'#f3c086':'#bafff4')+'" stroke="#063c40" stroke-width=".33"/>').join(''):'';
  const k=v.t.findLastIndex(t=>t<=sec+.0001),usable=k>=0&&sec-v.t[k]<.82;
  $('caption'+i).textContent=usable?'Bloque hasta '+fmt(v.t[k])+' s':'Sin bloque visible';
  const scale=mode==='tone'?16:24;

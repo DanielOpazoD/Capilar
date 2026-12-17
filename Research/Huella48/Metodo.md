@@ -40,7 +40,7 @@ for paso in banco frentes suave apoyo contraste muestreo entrenar
 do
   "$PYTHON" "${paso}48.py" || break
 done
-for paso in examen auditar anatomia resumen pruebas panel
+for paso in examen auditar anatomia resumen pruebas
 do
   "$PYTHON" "${paso}48.py" || break
 done
@@ -49,3 +49,33 @@ done
 El lector individual se ejecuta con `"$PYTHON" analizar48.py archivo.mp4`. Se requiere el archivo de parámetros modelo48.npz en build/r48 y los motores anteriores. Si se usa el paquete local, copiar el archivo de parámetros incluido en vez de entrenar. La comprobación rechaza un archivo de parámetros distinto del fijado. El visor se abre localmente con su carpeta clips al lado. Para sus pruebas se utilizan Node, playwright-core y Chrome con las variables Y y U apuntando a la entrega y al directorio de trabajo.
 
 Los mapas y los tiempos programados que aparecen en el visor son retrospectivos. Las escenas se eligieron para ilustrar errores y aciertos. La evaluación cuantitativa incluye las manos sin seguimiento y todas las abstenciones.
+
+Para regenerar los controles posteriores y la réplica con 48B, manteniendo intacta la salida de 48, se agregan estos pasos después de la secuencia anterior.
+
+```sh
+shasum -a 256 -c revision.sha256
+for paso in limites48 retrospectivo48 replica48 examenB48 luz48 comprobarB48 panel48
+do
+  "$PYTHON" "${paso}.py" || break
+done
+```
+
+El visor necesita tanto los videos iniciales como los de esta réplica. El lector de la variante B se llama con `"$PYTHON" analizarB48.py archivo.mp4`. El archivo Replica48B.csv contiene los cuatro brazos comparados. La columna de prefijo nuevo verificado se rellena cuando la vía adicional de 48B dio una cifra. Se conserva en blanco cuando no se utilizó esa vía.
+
+Las 460 manos con mapas de entrenamiento del estimador de tiempo y del veto aportaron 1.783 registros utilizables. Solo se entrenó el reloj con cruces programados. El modelo de orientación recibió 181 mapas de las variantes con gradiente directo e inverso. Se utilizaron 1.189 mapas para las comparaciones de desarrollo del reloj y los controles. La banda de las nuevas cifras de 48 tiene semiancho de 1,70 s. En 48B se conserva como referencia descriptiva de 48. El cambio en la selección impide trasladar una garantía de cobertura a 48B. La única información asociada a etiquetas del generador utilizada para puntuar el lector se incorpora tras calcular su propuesta. Las etiquetas de entrenamiento se usaron antes, en manos diferentes.
+
+Si se vuelve a generar el paquete de entrega, primero se comprueba el visor con `node panel48.cjs`, con Chrome, playwright-core y las variables Y y U configuradas. Luego se ejecuta `"$PYTHON" entrega48.py`. El ZIP reúne los clips del visor, tres CSV, los documentos, resultados, código de la ronda y parámetros adicionales. Las dependencias de investigación anteriores permanecen en el proyecto local.
+
+## Último examen y motor conservador
+
+El último paso es repetir la comparación completa en otra población de 840 manos. Desde el mismo directorio se comprueba el sello y se ejecutan los dos programas.
+
+```sh
+shasum -a 256 -c final.sha256
+"$PYTHON" bancoC48.py
+"$PYTHON" examenC48.py
+```
+
+La ejecución normal de `"$PYTHON" lector48.py archivo.mp4` utiliza **48T**. Esta variante mantiene las decisiones de 47 dentro de la ventana y corrige el reloj rápido. La opción `--motor 48C` evalúa además la vía espacial con el control de sensibilidad al reposo. En el CSV Final48C.csv se comparan los cinco brazos. En esa prueba se vuelve a ejecutar sobre un MP4 cortado cada cifra adicional de 48C y se exige coincidencia con la lectura del archivo original. Una segunda comprobación quita el reposo y una tercera modifica las muestras posteriores. El modelo no requiere etiquetas del generador para analizar un archivo nuevo.
+
+Para generar la entrega con las tres series completas, utilizar panel48.py, la prueba del visor y entrega48.py después del último examen. La entrega conserva la versión de solo reloj como opción predeterminada del lector. Los parámetros son adicionales a los modelos previos del repositorio.
