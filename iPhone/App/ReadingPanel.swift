@@ -9,7 +9,11 @@ struct ReadingSummary: View {
       VStack(alignment: .leading, spacing: 8) {
         Text(simulation ? "SIMULACIÓN  ·  PULPEJO" : "PULPEJO  ·  T90")
           .font(.caption.bold()).tracking(1.45).foregroundStyle(Palette.jade)
-        if let s = reading.seconds {
+        let window = reading.measurement.pulpWindow
+        if let title = window.title, let note = window.note {
+          value(title)
+          Text(note).font(.subheadline)
+        } else if let s = reading.seconds {
           value(PhoneReading.format(s) + " s")
           Text("Intervalo estimado de " + reading.interval).font(.subheadline)
         } else {
@@ -17,7 +21,7 @@ struct ReadingSummary: View {
           Text("Solo intervalo estimado").font(.subheadline)
         }
         Divider().overlay(Color.white.opacity(0.3))
-        Label(reading.status,systemImage: "waveform.path.ecg").font(.subheadline.bold())
+        Label(window == .ordinary ? reading.status : "Desde la retirada · experimental",systemImage: "waveform.path.ecg").font(.subheadline.bold())
           .foregroundStyle(Palette.jade)
       }.monospacedDigit().padding(21).frame(maxWidth: .infinity,alignment: .leading)
         .foregroundStyle(.white).background(Palette.ink,in: RoundedRectangle(cornerRadius: 22))

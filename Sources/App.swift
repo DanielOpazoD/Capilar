@@ -1030,9 +1030,9 @@ struct Content: View {
     VStack(alignment: .leading, spacing: s.result?.pulp != nil ? 7 : 10) {
       if let m=s.result,let detail=m.pulp,let span=m.shot,let q=m.quality {
         Text("Pulpejo · T90 desde la retirada").font(.headline).foregroundStyle(mint)
-        Text(q.state == .changing ? "Meseta no alcanzada" :
+        Text(m.pulpWindow.title ?? (q.state == .changing ? "Meseta no alcanzada" :
              q.state == .uncertain ? "Meseta sin confirmar" :
-             q.reportPoint ? "Meseta observada" : "Precisión limitada")
+             q.reportPoint ? "Meseta observada" : "Precisión limitada"))
           .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
           .lineLimit(1).minimumScaleFactor(0.8)
         if q.glareWarning && m.colorEstimate?.light == true {
@@ -1044,6 +1044,8 @@ struct Content: View {
         } else if m.colorEstimate?.light == true {
           Text("Posible reflejo fijo. Revisa el color en Ver T90 y motores.")
             .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if let note = m.pulpWindow.note {
+          Text(note).font(.callout).fixedSize(horizontal:false,vertical:true)
         } else if q.reportPoint && m.pointSupport != nil {
           Text("Cifra con revisión adicional en simulaciones. Revisa el intervalo y los motores.")
             .font(.callout).foregroundStyle(.yellow).fixedSize(horizontal:false,vertical:true)
@@ -1074,7 +1076,7 @@ struct Content: View {
            }.frame(width:385).frame(maxHeight:610)
          }
         Divider().background(.white.opacity(0.35))
-        Text("Posiciones en el vídeo").font(.callout.bold()).foregroundStyle(mint)
+        Text("Posiciones en el vídeo · no son duraciones").font(.callout.bold()).foregroundStyle(mint)
         if let start=q.stableFrom {
           Button {s.seek(m.clockStart+start)} label: {
             HStack {

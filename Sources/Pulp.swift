@@ -1463,3 +1463,12 @@ extension Measurement {
     return rows.joined(separator:"\n")+"\n"
   }
 }
+
+extension Measurement {
+  var pulpWindow: PulpWindow {
+    guard pulp != nil, let quality, let last = t.last else { return .ordinary }
+    let conflict = colorEstimate?.light == true || motorReview?.lightConflict == true ||
+      motorReview?.follow.state == .variable || motorReview?.localStatus == .conflict
+    return quality.window(elapsed: last - clockStart, conflict: conflict)
+  }
+}

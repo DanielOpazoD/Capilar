@@ -170,7 +170,7 @@ struct Instructions: View {
           step(2, "Graba el reposo", "Deja la yema descubierta durante 1 a 2 s al comenzar. Solo el dedo que presiona puede llevar guante.")
           step(3, "Presiona y suelta", "Aplica la presión de tu protocolo. Retira el dedo sin arrastrar el que observas. El reloj comienza con el primer movimiento de retirada.")
           step(4, "Espera antes de parar", "Mantén el encuadre 10 s después de soltar. Si el color aún cambia a los 5 s, graba 15 s tras soltar. Máximo total de 40 s.")
-          step(5, "Revisa el resultado", "El T90 mide el tiempo hasta recuperar el 90 % del cambio de color estimado. Revisa el círculo sobre la yema. Si el motor duda, puede mostrar solo un intervalo o descartar la toma.")
+          step(5, "Revisa el resultado", "El T90 mide el tiempo hasta recuperar el 90 % del cambio de color estimado. Revisa el círculo sobre la yema. El resumen limita las cifras prolongadas a 10 s, o a 8 s si la toma termina antes de los 10 s. Una lectura sin confirmar no demuestra un relleno prolongado.")
           Text("Uso de investigación. No uses el resultado para tomar decisiones clínicas. El intervalo puede excluir el tiempo real.").font(.callout.bold())
           Text("Capilar analiza el video en este dispositivo y descarta su copia temporal al cerrar la lectura. Fotos o Archivos pueden descargar el original desde iCloud. Exporta datos solo si tienes autorización.")
             .font(.footnote).foregroundStyle(Palette.muted)

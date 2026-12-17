@@ -389,3 +389,51 @@ extension RecoveryQuality {
     return row
   }
 }
+
+// Límite de presentación, en segundos desde el primer movimiento de retirada.
+// No modifica el T90 técnico ni convierte una abstención en tiempo prolongado.
+enum PulpWindow: Equatable {
+  case ordinary, lowerBound(Int), unresolved(Int), unusable
+
+  static func classify(elapsed: Double, band: TimeBand, fit: TimeBand?,
+                       point: Bool, reliable: Bool) -> Self {
+    guard elapsed.isFinite, elapsed >= 0, band.value.isFinite, band.lower.isFinite,
+          band.upper.isFinite, band.lower <= band.value, band.value <= band.upper,
+          band.value >= 0, band.value <= elapsed + 1e-6 else { return .unusable }
+    guard elapsed >= 8 else { return .ordinary }
+    let limit = elapsed >= 10 ? 10 : 8
+    let time = Double(limit)
+    guard band.value >= time || (!point && band.upper >= time) else { return .ordinary }
+    guard reliable else { return .unusable }
+    guard point, band.lower >= time, let fit, fit.lower.isFinite, fit.value.isFinite,
+          fit.lower <= fit.value, fit.lower >= time else { return .unresolved(limit) }
+    return .lowerBound(limit)
+  }
+
+  var title: String? {
+    switch self {
+    case .ordinary: return nil
+    case .lowerBound(let limit): return "≥\(limit) s"
+    case .unresolved(let limit): return "Sin confirmar a los \(limit) s"
+    case .unusable: return "No evaluable"
+    }
+  }
+
+  var note: String? {
+    switch self {
+    case .ordinary: return nil
+    case .lowerBound: return "Relleno prolongado según el modelo. Límite de presentación."
+    case .unresolved: return "No se pudo precisar si el color alcanzó el 90 % dentro del plazo."
+    case .unusable: return "No se puede establecer la duración con esta señal."
+    }
+  }
+}
+
+extension RecoveryQuality {
+  func window(elapsed: Double, conflict: Bool) -> PulpWindow {
+    guard observed.count == 4 else { return .unusable }
+    let clean = !conflict && !glareWarning && identity?.conflict == nil
+    return PulpWindow.classify(elapsed: elapsed, band: crossing, fit: fitted,
+                               point: reportPoint && state == .stable, reliable: clean)
+  }
+}
