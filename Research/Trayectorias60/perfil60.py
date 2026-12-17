@@ -12,6 +12,8 @@ from zonas60 import register
 from contraste60 import curves
 
 def sample(t,raw,z,event):
+    if not len(t) or t[-1]<7.:
+        raise ValueError('Faltan imágenes para seguir las 25 zonas. Graba al menos 10 s tras soltar.')
     f = extract(z,event)
     if not f:
         raise ValueError('Sin una trayectoria continua en la visita solicitada.')

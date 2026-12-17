@@ -179,6 +179,19 @@ class Pruebas(unittest.TestCase):
             self.assertEqual(result[key]['aciertos'][1]-result[key]['aciertos'][0],
                              result[key]['mejora']-result[key]['pierde'])
 
+    def test_recorte_corto_sin_cifra(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp)/'corto.mp4'
+            subprocess.run(['ffmpeg','-v','error','-nostdin','-i',str(self.path),'-map','0:v:0',
+                 '-t','3.66','-c:v','copy',str(clip)],check=True)
+            msg = checked(clip)
+            self.assertIn('Sin T90 confirmado',msg)
+            self.assertIn('demasiado corto',msg)
+            self.assertNotIn('sin fecha',msg)
+            with self.assertRaisesRegex(ValueError,'Faltan imágenes'):
+                profile(clip)
+
     def test_cota(self):
         rng = np.random.default_rng(60)
         c,p = rng.uniform(1.,9.,(32,11)),rng.normal(size=(32,40))
