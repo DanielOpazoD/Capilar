@@ -20,6 +20,7 @@ def inspect(task):
 
 if __name__=='__main__':
     seal = examen53.sealed()
+    (ROOT/'evaluadas').mkdir(exist_ok=True)
     (ROOT/'incidencias').mkdir(exist_ok=True)
     tasks = [(name,s,seal) for name in (sys.argv[1:] or EXAMS) for s in BANK[name][1] if not examen53.path(s).exists()]
     with ProcessPoolExecutor(int(os.getenv('NCPU','7')),initializer=pool_init) as pool:
