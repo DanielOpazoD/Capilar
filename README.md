@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+El [laboratorio 61](Research/Secuencias61/README.md) entrenó redes con secuencias de imágenes en tres GPU. En 1.420 rellenos lentos simulados, frente a 60 pasó de 73 a 85 aciertos a menos de medio segundo. Hubo cuatro falsos positivos en ambos lectores sobre 1.136 controles. La versión 61 quedó en investigación porque falló el banco de estrés.
+
 La [ronda 60](Research/Trayectorias60/README.md) sigue 25 zonas del pulpejo y aprende a ponderar once estimaciones del T90. En 4.344 escenarios simulados, frente a 59 en los mismos archivos, las válidas pasaron de 654 a 665 y los aciertos de 439 a 458. El error medio bajó de 0,506 a 0,483 s, con los mismos 23 falsos. Entre 8 y 10 s hubo un único acierto de 238 cruces. El [lector de investigación](Research/Trayectorias60/Metodo.md) permanece separado de las aplicaciones Swift.
 
 La [ronda 59](Research/Huella59/README.md) reconstruye la huella de compresión en 25 zonas y mide cuánto persiste. En 4.344 MP4 simulados, las válidas pasaron de 618 a 621 y los aciertos de 426 a 429, con los mismos 13 falsos de 58B. Las tres incorporaciones se concentraron en el primer examen. La réplica no añadió cifras. El [tratado](Research/Huella59/Tratado.md) compara las políticas 50 a 59, cinco arquitecturas y [fuentes externas](Research/Huella59/datos/Referencias.json). El laboratorio es independiente de las aplicaciones Swift.
