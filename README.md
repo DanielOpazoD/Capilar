@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 59](Research/Huella59/README.md) reconstruye la huella de compresión en 25 zonas y mide cuánto persiste. En 4.344 MP4 simulados, las válidas pasaron de 618 a 621 y los aciertos de 426 a 429, con los mismos 13 falsos de 58B. Las tres incorporaciones se concentraron en el primer examen. La réplica no añadió cifras. El [tratado](Research/Huella59/Tratado.md) compara las políticas 50 a 59, cinco arquitecturas y [fuentes externas](Research/Huella59/datos/Referencias.json). El laboratorio es independiente de las aplicaciones Swift.
+
 La [ronda 58](Research/Final58/README.md) estudia [cómo cambian los gradientes](Research/Final58/Gradientes.md) entre 25 zonas del pulpejo. En 3.904 videos simulados, el reloj redujo el error medio de 0,451 a 0,445 s con las mismas 521 válidas y nueve falsos. En otra serie de 1.584 videos, 58B pasó de 218 a 219 válidas y de 151 a 152 aciertos con los mismos dos falsos que 57. La ganancia de cobertura depende de un solo caso. Prototipo local de investigación sin validación clínica.
 
 La [ronda 57](Research/Contrafactual57/README.md) reconstruye cómo habría cambiado el contraste del pulpejo sin el destello. En 4.880 videos simulados las válidas pasaron de 569 a 575, los aciertos a menos de medio segundo de 405 a 408 y el error medio de 0,444 a 0,437 s. Persistieron los mismos ocho falsos positivos. El [estudio de gradientes](Research/Contrafactual57/Densidad.md) compara 25, 49 y 81 puntos, con un ensayo independiente que incluye recuperación parcial. La detección de cambio por sí sola no autoriza un T90. Solo investigación local.
