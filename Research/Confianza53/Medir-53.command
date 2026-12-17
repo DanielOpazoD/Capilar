@@ -3,10 +3,10 @@
 set -e
 inicio="$PWD"
 carpeta="${0:A:h}"
-if [[ ! -f "$carpeta/probar53.py" ]]; then
+if [[ ! -f "$carpeta/leer53.py" ]]; then
   carpeta="$carpeta/../../Capilar/Research/Confianza53"
 fi
-if [[ ! -f "$carpeta/probar53.py" ]]; then
+if [[ ! -f "$carpeta/leer53.py" ]]; then
   echo 'No se encontró el proyecto local de Capilar. Abre el visor Explorar.html para ver las simulaciones.'
   exit 2
 fi
@@ -15,4 +15,4 @@ if [[ $# -gt 0 && "$1" != /* ]]; then
 fi
 cd "$carpeta"
 source ./entorno.sh
-exec "$PYTHON" probar53.py "$@"
+exec "$PYTHON" leer53.py "$@"
