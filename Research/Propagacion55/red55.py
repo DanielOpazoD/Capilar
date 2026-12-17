@@ -37,7 +37,11 @@ def load(name):
         p = dict(arch)
     models = []
     for i in range(int(p['count'].item())):
-        net = Clock(len(p['mu']))
+        if name in ('onda','curva'):
+            from dinamica55 import Phase
+            net = Phase(len(p['mu']))
+        else:
+            net = Clock(len(p['mu']))
         net.load_state_dict({k:torch.tensor(p[str(i)+k]) for k in net.state_dict()})
         models.append(net.eval())
     return p,models
@@ -46,7 +50,7 @@ def load(name):
 def predict(x,name='espacio'):
     p,nets = load(name)
     inputs = standard(x,p)
-    y,aux = [torch.stack(v).numpy() for v in zip(*[(q.softmax(1),f.sigmoid()) for q,f in
+    y,aux = [torch.stack(v).numpy() for v in zip(*[(q.softmax(1),f.sigmoid()) for q,f,*_ in
                       [net(inputs) for net in nets]])]
     post = y.mean(axis=0)
     def quantile(q):

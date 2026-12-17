@@ -29,7 +29,9 @@ def forecast(ms,obs,names):
     for j,(m,i) in enumerate(ptr):
         m['estimaciones'][i] = {k:a[j] for k,a in result.items()}
 
-def populate(rows,k,pool):
+NAMES = ('espacio','temporal','onda','curva')
+
+def populate(rows,k,pool,names=NAMES):
     if k=='desarrollo':
         x = np.load(ROOT/f'campo-{k}.npy')
         with np.load(ROOT/f'{k}.npz') as archive:
@@ -38,7 +40,7 @@ def populate(rows,k,pool):
         for m in lookup.values():
             m['estimaciones'] = [None]*len(m['calls'])
         for i in range(0,len(labels),128):
-            parts = {k:predict(x[i:i+128],k) for k in ('espacio','temporal')}
+            parts = {k:predict(x[i:i+128],k) for k in names}
             for j,(_,key,t,idx,*_) in enumerate(labels[i:i+128]):
                 if idx>=0:
                     m = lookup[key]
@@ -50,11 +52,11 @@ def populate(rows,k,pool):
         sub = rows[i:i+64]
         jobs = [(files(folder,r)[1],[p['at'] for p in r['reader']['calls']]) for r in sub]
         data = pool.map(frames,jobs) if pool else map(frames,jobs)
-        forecast([r['reader'] for r in sub],data,('espacio','temporal'))
+        forecast([r['reader'] for r in sub],data,names)
 
 def dev(k):
     assert k in ('desarrollo','piloto','ensayo')
-    path = ROOT/f'calcula-{k}.json'
+    path = ROOT/f'fase-{k}.json'
     if not path.exists():
         a = obtain(k)
         populate(a,k,None)
