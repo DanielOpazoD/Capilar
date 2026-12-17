@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 45](Research/Umbral45/README.md) estudia recuperaciones lentas que se detienen entre el 88 y el 91 %. En la última prueba con 192 pares simulados, 45E confirmó 19 cruces frente a 13 de 44. Ambos sumaron nueve falsos positivos. Al considerar solo videos sin cruce, los falsos pasaron de ocho a nueve. El error absoluto medio aumentó de 1,59 a 2,14 s. En 48 parejas que se diferenciaban únicamente entre 89 % y 90 %, 45E distinguió una. Los lectores permanecen en investigación.
+
 La [ronda 44](Research/Tejido44/README.md) fija la región del pulpejo y añade un reloj para recuperaciones rápidas. En 2.280 videos sintéticos obtuvo 82 aciertos con error menor de 0,50 s y 10 falsos cierres frente a 76 y 12 de 41C. La cobertura global pasó de 190 a 188 mediciones válidas entre 1.020 cruces. En las dos series rápidas, con hasta 4,5 s adicionales, los aciertos pasaron de 10 a 24. Sigue en investigación y no modifica la app.
 
 La [ronda 43](Research/Evidencia43/README.md) compara el cambio de color con el simple paso del tiempo en 1.248 videos sintéticos. Los cierres falsos bajaron de 12 a 6, con 70 mediciones válidas frente a 81 y 21 aciertos por debajo de 0,50 s frente a 25. Se conserva 41C como referencia de laboratorio. La nueva lógica sigue en investigación y carece de validación clínica.
