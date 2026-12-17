@@ -93,6 +93,10 @@ En 75 pares con cifra válida en las dos copias, el cambio absoluto medio ante l
 
 En [74 pares con registro adicional en ambas copias](datos/Material.json), el error de seguimiento con deformación fue 0,729 píxeles en la malla inicial, 0,601 con el contorno y 0,611 con la corrección por punto. Esta última superó al contorno en 25 de 74. Al sustituir la geometría por el desplazamiento conocido, la cifra cambió 0,012 s en promedio en las copias deformadas. Hubo un acierto ganado y otro perdido. Estos 74 casos excluyen las pérdidas de cobertura. Su resultado no explica por sí solo la pérdida de seguimiento en las otras escenas.
 
+### Controles sin presión
+
+[Doce pruebas posteriores](datos/Controles.json) parten de un cuadro fijo de cada uno de los tres ejemplos del paquete. Para cada mano se generó una copia inmóvil, una con cambio de exposición, otra con cambio de balance de color y otra con un punto brillante móvil. Ningún lector emitió una cifra. Estos controles simples se puntúan aparte. Los casos con compresión seguida de recuperación parcial siguen generando falsas confirmaciones.
+
 ## Decisión de ingeniería
 
 Se conserva **60** como lector experimental local. En las seis comparaciones del [examen](datos/Examen.json), la combinación completa cumplió la regla previa. En la réplica no añadió falsos ni perdió casos. No se recalibró con los resultados. La prioridad para el siguiente experimento es distinguir, antes de combinar las curvas, qué regiones contienen información sobre el final del relleno y cuáles solo muestran movimiento o iluminación. Conviene comparar contra la corrección de sesgo sola y contra pesos fijos, con pruebas nuevas por mano.

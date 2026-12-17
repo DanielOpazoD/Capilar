@@ -164,6 +164,21 @@ class Pruebas(unittest.TestCase):
             with self.assertRaises(ValueError):
                 checked(self.path)
 
+    def test_controles_y_geometria_conocida(self):
+        v = data('Controles')
+        self.assertEqual(v['sello'],tag())
+        controls = v['pruebas']
+        self.assertEqual(len(controls),12)
+        self.assertEqual(len({(r['ejemplo'],r['condicion']) for r in controls}),12)
+        self.assertFalse(any(row[k] for row in controls for k in ['59',SELECTED]))
+        result = data('PosicionConocida')
+        self.assertEqual(result['sello'],tag())
+        self.assertEqual(result['examen']['n'],data('Asignacion')['n'])
+        for key in ('fijo','elastico'):
+            self.assertEqual(result[key]['n'],data('Material')[key]['total']['n'])
+            self.assertEqual(result[key]['aciertos'][1]-result[key]['aciertos'][0],
+                             result[key]['mejora']-result[key]['pierde'])
+
     def test_cota(self):
         rng = np.random.default_rng(60)
         c,p = rng.uniform(1.,9.,(32,11)),rng.normal(size=(32,40))

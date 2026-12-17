@@ -12,7 +12,7 @@ Para una grabación propia autorizada usa la cara del pulpejo, deja 1–2 s de r
 
 ### Lector de investigación en Mac
 
-Extrae el ZIP completo. Usa Python 3.12 con las versiones incluidas y FFmpeg con ffprobe en la ruta de búsqueda. Con uv, desde la carpeta que contiene Capilar y outputs, se puede preparar el entorno y ensayar los lanzadores.
+Extrae el ZIP completo. La primera carga de bibliotecas puede tardar un minuto antes de mostrar el selector de archivo. Usa Python 3.12 con las versiones incluidas y FFmpeg con ffprobe en la ruta de búsqueda. Con uv, desde la carpeta que contiene Capilar y outputs, se puede preparar el entorno y ensayar los lanzadores.
 
 ```sh
 uv venv --python 3.12 .venv
@@ -64,6 +64,6 @@ El ZIP contiene los lectores, los pesos para inferencia, tres ejemplos simulados
 4. Ejecutar examen60.py piloto y verificar60.py 60 piloto. Tras fijar la versión, ejecutar examen60.py e informe60.py elegir. Usar la clave de datos/Examen.json en verificar60.py y a continuación informe60.py. Repetir con examen60.py replica, verificar60.py seguido de la misma clave y replica, e informe60.py replica. posicion60.py evalúa el registro en el examen.
 5. Para las pruebas de movimiento ejecutar estres60.py render y después estres60.py. material60.py invierte el movimiento de cámara y aplica el mapa de deformación del generador sobre los puntos estimados. posicion_conocida60.py hace la prueba opuesta. Invierte numéricamente el mapa para muestrear las posiciones conocidas y conserva la confianza original. Estas dos auditorías usan la geometría verdadera y quedan fuera del lector, la selección y el entrenamiento.
 6. Ejecutar componentes60.py para aislar el movimiento residual y asignacion60.py para separar corrección y pesos. Esta última usa los pesos medios de las validaciones de desarrollo con trayectoria. El contraste con pesos intercambiados usa permutaciones circulares que excluyen la misma mano. Las diferencias principales usan 5.000 remuestreos de manos. La prueba exploratoria de pesos usa 4.000 y solo incluye manos de las 483 visitas de interés.
-7. Ejecutar auditar60.py, barreras60.py y radiografia60.py para diagnósticos, coste60.py para el tiempo de inferencia y tabla60.py y panel60.py para los visores. Los archivos de comprobación panel60.cjs y tabla60.cjs usan Chrome y playwright-core sin conexión. pruebas60.py comprueba la entrega extraída. Elegido.csv y Replica.csv son los registros por caso. Relojes.csv contiene cálculos internos, incluso cuando se deniega la emisión.
+7. Ejecutar auditar60.py, barreras60.py y radiografia60.py para diagnósticos, coste60.py para el tiempo de inferencia y tabla60.py y panel60.py para los visores. Los archivos de comprobación panel60.cjs y tabla60.cjs usan Chrome y playwright-core sin conexión. controles60.py reproduce las doce pruebas negativas usando los ejemplos. pruebas60.py comprueba la entrega extraída. Elegido.csv y Replica.csv son los registros por caso. Relojes.csv contiene cálculos internos, incluso cuando se deniega la emisión.
 
 Prototipo técnico de investigación. No se estableció equivalencia con la medición visual humana, el flujo microvascular ni el pronóstico de pacientes.

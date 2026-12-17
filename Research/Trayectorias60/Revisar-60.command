@@ -32,4 +32,5 @@ sys.exit(any(find_spec(lib) is None for lib in ("cv2","torch","scipy","numpy","s
   echo 'Faltan bibliotecas de Python. Consulta Metodo.md para preparar el entorno.'
   exit 2
 fi
-exec "$PYTHON" revisar60.py "$@"
+echo 'Capilar 60 · Cargando el motor local. La primera apertura puede tardar un minuto.'
+exec "$PYTHON" -u revisar60.py "$@"
