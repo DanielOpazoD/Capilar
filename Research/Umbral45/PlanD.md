@@ -1,0 +1,7 @@
+# Confirmación independiente del límite
+
+En las dos series abiertas de 45 hubo 12 cifras oportunas de 192 con detención en 90–91 %, frente a 17 de 44. El mejor orden de dos puntuaciones dentro de la misma familia es insuficiente para decidir ante un solo video. El desarrollo de D utiliza las dos series abiertas. Quedan congeladas las evaluaciones anteriores.
+
+D evalúa una propuesta ya aceptada por 44 con respaldo óptico o requiere dos observaciones concordantes. Un nuevo veto comprueba si persiste la huella de blanqueamiento en dos bandas cromáticas al descontar regiones de la falange. El reposo únicamente puede bloquear. La estimación del T90 conserva el reloj de B y se recalibra el ancho de la banda en 44. No se reentrenan las redes. Una propuesta rechazada por 44 requiere dos visitas propias.
+
+Se evalúan 96 manos nuevas (1453001–1453096), con 192 videos de detenciones pareadas. El diseño distribuye los porcentajes con permutación, combina frenado gradual y brusco y mantiene los relojes independientes de la luz. Se contrasta D frente a 44 y 45B en cobertura, falsos positivos totales y nuevos, demora, precisión y parejas resueltas. Se incluye la ablación de D sin veto de huella. Esta prueba solo examina la frontera. No permite inferir su rendimiento en recuperaciones continuas, pausas que se reanudan, ausencia de blanqueamiento o situaciones reales. No se suman sus cifras al primer examen.
