@@ -1,0 +1,12 @@
+# La base ya contiene el trabajador CPU y los 13 archivos explícitos de entrada.
+ARG BASE_CPU
+FROM ${BASE_CPU}
+USER root
+RUN python -m pip install --no-cache-dir --only-binary=:all: --disable-pip-version-check torch==2.15.0 && python -c "import torch,numpy;print(torch.__version__,torch.version.cuda,numpy.__version__);assert torch.version.cuda"
+ENV OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+RUN python -m pip install --no-cache-dir --only-binary=:all: --disable-pip-version-check google-cloud-storage==3.18.2
+COPY --chown=65532:65532 acelerador.py /piloto/
+RUN chmod 0444 /piloto/acelerador.py
+WORKDIR /piloto
+USER 65532:65532
+CMD ["python", "-B", "-u", "acelerador.py"]
