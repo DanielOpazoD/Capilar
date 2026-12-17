@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 65 · Laboratorio del pulpejo</title>
+<style>
+:root{--ink:#122f38;--slate:#4c646d;--light:#dde6e4;--jade:#006e60;--teal:#158174;--mint:#e3f4ec;--orange:#ac4b1f;--pale:#f1f6f5;--blue:#4264a0}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:20px 28px 54px}
+header,.flex,.intro,.buttons,.toolbar,.ticks,.legend,.brand,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ccdcd7;padding:0 0 17px}.brand{gap:9px;font-size:1.18rem;letter-spacing:-.04em}.brand svg{width:32px;height:32px}
+small,.muted,.fine,footer{font-size:.88rem;color:var(--slate)}a{color:var(--jade);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.15;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(28px,3.6vw,40px)}h2{font-size:clamp(21px,3vw,28px);margin-bottom:10px}h3{font-size:1.06rem;margin:14px 0 7px}p{margin:7px 0;max-width:83ch}nav{justify-content:start;gap:21px}nav a{text-decoration:none;color:var(--slate);font-weight:550}nav a:hover,nav a:focus{text-decoration:underline}.intro{margin:24px 0 12px}.sub{color:var(--slate);font-size:1rem}
+.tag{background:var(--mint);color:var(--jade);padding:5px 10px;border-radius:7px;font-size:.82rem;font-weight:650}
+button,select{max-width:100%;font:inherit;font-weight:550;background:#fff;color:var(--ink);border-radius:8px;border:1px solid #bfd1ce;padding:9px 13px;cursor:pointer;min-height:42px}
+button:hover,select:hover{background:#f4f9f7}.main{color:#fff;background:var(--jade);border-color:var(--jade);min-width:122px}.main:hover{background:#004f44}.card{padding:23px;background:white;border:1px solid var(--light);border-radius:16px;margin:18px 0}
+#lab{padding:17px}.body{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:22px}.toolbar{padding-bottom:15px}.toolbar select{min-width:min(295px,100%)}.frames{display:grid;grid-template-columns:1fr 1fr;gap:12px}.frame{position:relative;background:#142e36;border-radius:11px;overflow:hidden}.frame video{display:block;width:100%;height:clamp(266px,31vw,360px);object-fit:contain}.clip{min-width:0}.name{font-weight:650;font-size:.91rem;margin-bottom:6px}.caption{font-size:.87rem;margin:7px 0 0;min-height:22px;line-height:1.3}.dim{color:var(--slate)}.good{color:var(--jade);font-weight:600}.bad{color:var(--orange);font-weight:600}.cross{position:absolute;border-radius:50%;border:2px dashed white;box-shadow:0 0 0 1px #183131aa;pointer-events:none;transform:translate(-50%,-50%)}
+.pane{min-width:0;padding:4px 6px 0 0}.truth{background:#ebf5f1;padding:14px 16px;border-radius:9px}.truth strong{display:block;font-size:1.33rem;color:var(--jade);line-height:1.3;letter-spacing:-.02em}.smallcap{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:650;display:block;margin-bottom:6px}
+.legend{justify-content:start;font-size:.84rem;color:var(--slate);gap:14px;margin:12px 0 5px}.legend span:before{content:"";display:inline-block;background:var(--c);height:3px;border-radius:3px;width:16px;vertical-align:middle;margin-right:5px}
+#plot{width:100%;display:block;height:auto}label{cursor:pointer}input{accent-color:var(--jade)}.controls{border-top:1px solid var(--light);margin-top:16px;padding-top:15px}input[type=range]{width:100%;cursor:pointer;margin:6px 0 4px;height:22px}.ticks{font-size:.83rem;color:var(--slate)}#clock{font-weight:650;color:var(--jade)}.buttons{gap:7px;justify-content:start}.aside{font-size:.9rem;color:var(--slate);margin:12px 0 2px}.paint{padding:16px 18px;background:#f3f7f6;border-radius:10px;margin:14px 0 3px}.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0 25px}.kv>div{border-top:2px solid #b4cec6;padding-top:9px}.kv b{display:block;font-size:1.58rem;letter-spacing:-.04em}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:25px}.bar{display:grid;grid-template-columns:126px 1fr 70px;align-items:center;gap:9px;margin:11px 0;font-size:.92rem}.bar b{text-align:right}.rail{height:12px;background:#eff2f3;border-radius:3px;overflow:hidden}.rail i{display:block;background:var(--c);height:100%}.table{overflow:auto;margin:16px 0}table{border-collapse:collapse;min-width:100%;font-size:.93rem;white-space:nowrap}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--light)}th{color:var(--slate);background:#f4f8f7;font-weight:600}td:first-child,th:first-child{text-align:left}tbody tr:last-child{background:#f0f8f4}td:first-child{font-weight:600}
+details{margin:13px 0 4px;color:var(--slate)}summary{color:var(--jade);font-weight:600;cursor:pointer}footer{padding:0 4px}.pair{display:grid;gap:10px;grid-template-columns:1fr 1fr}.pill{color:var(--jade)}.head{margin-bottom:16px}.head h2{margin:0}.tiny{font-size:.82rem}
+@media(max-width:800px){.body,.twocol{grid-template-columns:1fr;gap:16px}.frame video{height:clamp(224px,62vw,398px)}.pane{padding:0}.truth strong{font-size:1.22rem}#plot{max-height:210px}.kv{grid-template-columns:1fr 1fr}.toolbar{gap:8px}.card{padding:16px}.bar{grid-template-columns:115px 1fr 64px}main{padding:16px 14px 42px}}
+@media(max-width:545px){header{padding-bottom:13px}nav{gap:16px;font-size:.91rem}.intro{margin-top:18px}.intro .tag{display:none}.toolbar select{width:100%;font-size:.91rem}.toolbar small{font-size:.8rem}.buttons button{font-size:.87rem;padding:7px 9px}.main{min-width:102px}.frames{gap:7px}.caption{font-size:.78rem}.name{font-size:.86rem}#lab{padding:13px}.card{margin-top:14px}.kv{gap:11px}.pair{grid-template-columns:1fr}.twocol{gap:5px}.legend{gap:10px;font-size:.8rem}.bar{grid-template-columns:109px 1fr 60px;font-size:.87rem}}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px auto;max-width:655px}
+.contact img{display:block;width:100%;background:#16323b;aspect-ratio:9/16;border-radius:8px}
+.contact figure{margin:0 auto;width:100%;text-align:center;min-width:0}
+.contact figcaption{font-size:.88rem;font-weight:600;margin-top:5px}
+#shadowPanel select{min-width:144px}
+@media(max-width:545px){.contact{gap:6px}.contact figcaption{font-size:.79rem}#shadowPanel select{min-width:120px;font-size:.83rem;padding:6px}}
+@media(max-width:805px){
+ .table,table,tbody{display:block;width:100%;white-space:normal}
+ .table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .table tr{display:block;border-bottom:1px solid var(--light);padding:7px 9px}
+ .table tr:nth-child(2n){background:#f3f7f6}
+ .table td{display:flex;align-items:baseline;justify-content:space-between;gap:5px;border:none;font-weight:600;padding:2px 0}
+ .table td:first-child{color:var(--jade);font-size:1.06em;margin:2px 0 3px}
+ .table td:not(:first-child):before{content:attr(data-title);font-weight:400;font-size:.96em;color:var(--slate);text-align:left}
+}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#007366"/><path d="M7 24 C14 24 12 12 21 12 H29" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><b>Capilar 65</b></div>
+<nav><a href="#lab">Simulador</a><a href="#realismo">Realismo</a><a href="#shadowPanel">Contacto</a><a href="#reloj">Medición</a></nav></header>
+<div class="intro"><h1>Un mismo relleno, dos apariencias</h1><span class="tag">Laboratorio · Solo simulación</span></div>
+<p class="sub">Elige una maniobra y compara qué ocurre al cambiar la forma, la piel o el movimiento. La curva de recuperación es idéntica en ambos videos.</p>
+<section id="lab" class="card">
+<div class="toolbar"><select id="case" aria-label="Maniobra simulada"></select><select id="arm" aria-label="Versión de la derecha"><option value="3">65 · Piel y deformación</option><option value="2">65 · Piel sin retroceso añadido</option><option value="1">65 · Solo cambia el contorno</option></select><small id="meta"></small></div>
+<div class="body">
+<div><div class="frames">
+<div class="clip"><div class="name">64 · Referencia</div><div class="frame"><video muted playsinline preload="auto" aria-label="Capilar 64"></video><span class="cross" hidden></span></div><div class="caption"></div></div>
+<div class="clip"><div class="name" id="armtitle"></div><div class="frame"><video muted playsinline preload="auto" aria-label="Capilar 65"></video><span class="cross" hidden></span></div><div class="caption"></div></div>
+</div><div class="flex aside"><label><input id="mark" type="checkbox" checked> Señalar la zona al inicio</label><span id="scene"></span></div></div>
+<div class="pane">
+<div class="truth"><span class="smallcap">Referencia del simulador</span><strong id="truth"></strong><span class="fine" id="type"></span></div>
+<div class="legend"><span style="--c:#007466" id="recovery">Recuperación</span><span style="--c:#ac4b1f">Deformación restante</span></div>
+<svg id="plot" viewBox="0 0 430 214" role="img" aria-label="Curva simulada de recuperación y relajación lenta después de la retirada"></svg>
+<p class="fine" id="hint"></p>
+</div></div>
+<div class="controls">
+<div class="flex"><b id="phase"></b><output id="clock"></output></div>
+<input id="time" type="range" min="0" step="1" value="0" aria-label="Fotograma de las dos películas">
+<div class="flex"><div class="buttons"><button id="play" class="main">Reproducir</button><button id="start">Reposo</button><button id="press">Presión</button><button id="zero">Retirada</button><button id="end">Final</button></div>
+<small id="where"></small></div>
+</div>
+<p class="aside">El círculo muestra la zona objetivo que conoce el simulador antes de la presión. Las cifras bajo los videos corresponden al análisis completo del lector de 63. El gráfico muestra las curvas programadas, sin estimar una señal humana.</p>
+</section>
+<div class="kv"><div><b>1.600</b><small>Videos de evaluación</small></div><div><b>80</b><small>Manos simuladas nuevas</small></div><div><b>40</b><small>Personas para comparar fotos</small></div><div><b>3 GPU</b><small>RTX PRO 6000 Blackwell</small></div></div>
+<section class="card" id="realismo"><span class="smallcap">Evaluador de realismo · Imagen en reposo</span>
+<h2>¿Qué señales distinguen una foto de una simulación?</h2>
+<p>El ajuste usa solo estadísticas de otras 30 personas de <a href="https://sites.google.com/view/11khands/home">11K Hands</a>. Aquí se comprueban la posición del pliegue y la textura interior de la punta. Las fotos no contienen una maniobra de presión.</p>
+<div class="twocol">
+<div><h3>Localización del primer pliegue</h3>
+<select id="scale" aria-label="Escala para detectar el pliegue"><option value="18">18 píxeles por ancho del dedo</option><option value="32">32 píxeles por ancho del dedo</option><option value="48">48 píxeles por ancho del dedo</option></select>
+<div id="folds"></div><p class="fine">Una localización se considera próxima a la referencia si dista como máximo 0,12 anchos de dedo. Tres fotos sin marca clara quedan fuera de este cálculo.</p></div>
+<div><h3>Lectura correcta del origen</h3>
+<div class="flex"><select id="channel" aria-label="Canal de imagen"><option value="igualado">Canal común H.264</option><option value="previo">Antes de codificar</option><option value="mp4">Foto y MP4 nativo</option></select>
+<select id="feature" aria-label="Método del evaluador"><option value="orientacion">Orientación</option><option value="gradientes">Gradientes</option></select></div>
+<div id="domain"></div><p class="fine">40/80 es el promedio esperado por azar. Acercarse a ese valor indica que al evaluador le cuesta distinguir los orígenes. No es un porcentaje de realismo.</p></div></div>
+<div class="paint" id="domainNote"></div>
+<p class="aside">El contorno de la punta se acercó al de las fotos y el pliegue se volvió más visible. Su posición a lo largo del dedo quedó algo más alejada de la distribución observada.</p>
+<details><summary>Cómo se hizo la comparación</summary><p>Se compararon 40 personas con 40 manos simuladas en cinco particiones. Cada predicción procede de un modelo que no vio ese sujeto al ajustarse. La escala, el canal y el encuadre son comunes al elegir H.264. La piel con y sin nueva deformación se ve igual durante el reposo. Estos participantes ya se habían analizado en Capilar 64.</p></details>
+</section>
+<section class="card" id="shadowPanel">
+<span class="smallcap">Prueba adicional · 28 manos nuevas y 420 videos</span>
+<h2>¿El borde del operador parece un pliegue?</h2>
+<p>Con el dedo presionado, una línea oscura puede aparecer más cerca de la punta que el pliegue. Aquí solo cambia la sombra en la zona de contacto.</p>
+<div class="flex" style="margin-top:14px"><select id="cover" aria-label="Tipo de operador"><option value="failure">Falso positivo</option><option value="bare">Sin guante</option><option value="glove">Con guante</option></select>
+<select id="phase2" aria-label="Momento de la presión"><option value="0">Presión</option><option value="1">Tras la retirada</option></select></div>
+<div class="contact" id="contactImages"></div>
+<p id="shadowExample" class="paint"></p>
+<p class="fine">Se muestra el fotograma más cercano a 0,60 s antes o a 0,85 s después de iniciar la retirada. Los resultados de la tabla corresponden a las 28 manos. Dos tomas por condición carecen de contorno estable para el análisis de la línea.</p>
+<div class="table"><table><thead><tr><th>Sombra</th><th id="which">Contraste</th><th>Línea hacia la punta</th><th>Aciertos &lt; 0,5 s</th><th>FP en controles</th></tr></thead><tbody id="shadowRows"></tbody></table></div>
+<p class="fine">Se muestra la mediana del contraste de la línea más marcada. Se cuentan las manos en que esa línea apareció a más de 0,12 anchos de dedo hacia la punta en la mayoría de los fotogramas muestreados. El T90 se evalúa con el video completo.</p>
+</section>
+<section class="card" id="reloj">
+<span class="smallcap">Resultados de la cadena de lectura de Capilar 63</span>
+<div class="flex head"><h2>¿Cambia el tiempo que informa el lector?</h2>
+<select id="group" aria-label="Subgrupo de evaluación"><option value="total">Todos los casos</option><option value="rapido">Rápidos</option><option value="dobleTiempo">Tiempo duplicado</option><option value="lento">Lentos</option><option value="detenido">Detenidos al 89,5 %</option><option value="nulo">Sin recuperación</option><option value="giro">Giro y reflejo intenso</option><option value="usual">Uso habitual</option><option value="glove">Con guante</option><option value="bare">Sin guante</option></select></div>
+<div class="table"><table><thead><tr><th>Versión</th><th>Cifras válidas</th><th>Aciertos &lt; 0,5 s</th><th>Error medio*</th><th>FP en controles</th><th>Anticipaciones</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="fine">*Error absoluto medio entre las cifras válidas. Los aciertos se dividen por todos los cruces. FP significa que hubo una cifra en una toma sin cruce. Una anticipación ocurre si el lector informa antes de alcanzar el 90 %.</p>
+<div class="paint" id="effect"></div>
+<p class="aside">En las 80 manos, los tres falsos positivos con piel y movimiento ocurrieron en controles distintos de los cinco que fallaron con la referencia. Todos se detuvieron al 89,5 %. El lector continúa en evaluación.</p>
+<details><summary>Por qué 1.600 videos no son 1.600 manos</summary><p>Cada mano aparece en cuatro versiones y con cinco trayectorias. Duplicamos la duración de la rápida sin cambiar la mecánica. También hay una recuperación lenta, una detenida al 89,5 % y otra sin cambio fisiológico. En los controles se conservan la presión, la retirada y los cambios de iluminación.</p></details>
+</section>
+<footer>Capilar 65 · 17 de diciembre de 2026. Solo investigación. Los videos principales se eligieron por tamaño de archivo y maniobra. No se muestran imágenes personales ni se envían datos. Para crear otro caso en este Mac, abre <b>Simular-65.command</b> en la misma carpeta.</footer>
+</main>
+<script>
+const {result:R,cases,shadow}=/*DATOS*/;
+const $=id=>document.getElementById(id), list=s=>[...document.querySelectorAll(s)];
+const fmt=(n,k=2)=>Number(n).toFixed(k).replace('.',',');
+const keys=['base64','forma','piel','movil'], labels=['64 · Textura','65 · Contorno','65 · Piel','65 · Piel y movimiento'];
+const colors=['#718691','#5265a1','#178377','#005a52'];
+const modes=['Rápido','Lento','Detenido al 89,5 %','Sin recuperación','El rápido al doble de tiempo'];
+const videos=list('video');let scene,frame=0,playing=false,raf;
+function marks(){
+ videos.forEach((v,i)=>{
+ const tag=list('.cross')[i];
+ tag.hidden=!$('mark').checked||frame/scene.fps>=scene.start-2.06;
+ const w=Math.min(v.clientWidth,v.clientHeight*9/16),h=w*16/9;
+ Object.assign(tag.style,{width:w*.175+'px',height:w*.175+'px',left:(v.clientWidth/2+(scene.xy[0]-.5)*w)+'px',top:(v.clientHeight/2+(scene.xy[1]-.5)*h)+'px'});
+ })
+}
+const xx=t=>40+37.6*t,yy=p=>177-1.57*p;
+function plot(){
+ const points=new Array(10*scene.fps+1).fill(0).map((v,i)=>i/scene.fps);
+ let g='';
+ for(let p of [0,25,50,75,90,100]){
+ g+='<path stroke="'+(p===90?'#96b9b5':'#dae4e3')+'" stroke-dasharray="'+(p===90?'4 4':'none')+'" d="M40 '+yy(p)+'H416"/><text x="32" y="'+(yy(p)+4)+'" fill="#48626a" text-anchor="end" font-size="12">'+p+'%</text>';
+ }
+ for(let s of [0,2,4,6,8,10])g+='<text x="'+xx(s)+'" y="199" text-anchor="middle" font-size="12" fill="#49646b">'+s+' s</text>';
+ const line=(data,color,dash)=>'<polyline stroke="'+color+'" stroke-dasharray="'+dash+'" points="'+points.map((t,i)=>xx(t)+','+yy(data[i])).join(' ')+'" fill="none" stroke-linecap="round" stroke-width="2.8"/>';
+ if(scene.curve)g+=line(scene.curve,'#007466','none');
+ if($('arm').value==='3')g+=line(points.map(t=>100*Math.exp(-t/scene.tau[1])),'#ac4b1f','5 3');
+ if(scene.goal!=null)g+='<circle cx="'+xx(scene.goal)+'" cy="'+yy(90)+'" r="5" fill="#0b7364" stroke="white" stroke-width="2"/>';
+ g+='<path id="cursor" d="M0 12 V178" stroke="#16323a" stroke-width="1.5"/>';
+ $('plot').innerHTML=g;
+ $('recovery').hidden=!scene.curve;
+ list('.legend span')[1].hidden=$('arm').value!=='3';
+ $('hint').textContent=$('arm').value==='3'?'La curva naranja muestra la relajación del componente mecánico lento. El tiempo cero marca el primer movimiento de retirada.':scene.curve?'La curva verde muestra la recuperación programada, normalizada al 100 %.':'En este control no existe un cambio de perfusión que normalizar.';
+}
+function show(t,seek=true){
+ frame=Math.round(t*scene.fps);$('time').value=frame;
+ let s=frame/scene.fps-scene.start;if(Math.abs(s)<1e-6)s=0;
+ if(seek)for(const v of videos)if(v.readyState>=1)v.currentTime=frame/scene.fps;
+ $('clock').textContent=s<0?fmt(-s)+' s antes de la retirada':s===0?'0,00 s · Inicio de la retirada':'+'+fmt(s)+' s desde la retirada';
+ $('where').textContent='Fotograma '+(frame+1)+' de '+(Number($('time').max)+1);
+ $('phase').textContent=s< -2.06?'Reposo':s<0?'Contacto y presión':s<scene.release?'Retirada del operador':scene.curve?'Recuperación programada · '+fmt(scene.curve[Math.min(scene.curve.length-1,Math.round(s*scene.fps))],1)+' %':'Sin cambio de perfusión';
+ $('cursor').setAttribute('transform','translate('+xx(Math.max(0,s))+' 0)');$('cursor').setAttribute('visibility',s<0?'hidden':'visible');marks();
+}
+function pause(){playing=false;cancelAnimationFrame(raf);for(const v of videos)v.pause();$('play').textContent='Reproducir'}
+function seek(t){pause();show(t)}
+function update(){
+ if(!playing)return;
+ const v=videos[0],t=v.currentTime;
+ if(v.ended||t>=scene.start+10){seek(scene.start+10);return}
+ if(Math.abs(videos[1].currentTime-t)>.066)videos[1].currentTime=t;
+ show(t,false);raf=requestAnimationFrame(update);
+}
+function choose(keep=false){
+ pause();scene=cases[+$('case').value];const arm=+$('arm').value;
+ if(!keep)frame=0;
+ $('time').max=Math.round((scene.start+10)*scene.fps);
+ $('meta').textContent=scene.width+' px · '+scene.fps+' fps · CRF '+scene.crf;
+ $('scene').textContent=scene.n+' dedos · '+(scene.glove?'Con guante':'Sin guante');
+ $('armtitle').textContent=labels[arm];
+ $('truth').textContent=scene.goal==null?(scene.curve?'Se detiene antes del 90 %':'Sin recuperación'):'T90 de '+fmt(scene.goal)+' s';
+ $('type').textContent={simple:'Curva continua',pausa:'Pausa y reanudación',doble:'Recuperación en dos fases',detenido:'El color llega al 89,5 % y se mantiene',nulo:'Hay movimiento sin un evento de relleno'}[scene.law];
+ videos.forEach((v,i)=>{
+ const item=scene.videos[i?arm:0];v.muted=true;
+ v.onloadedmetadata=()=>{v.currentTime=frame/scene.fps;marks()};
+ v.src='data:video/mp4;base64,'+item.mp4;
+ const text=item.seconds==null?'Sin cifra':fmt(item.seconds)+' s · '+(item.fp?'Falso positivo':item.hit?'Error < 0,5 s':'Error ≥ 0,5 s');
+ list('.caption')[i].innerHTML='<span class="'+(item.seconds==null?'dim':item.hit?'good':'bad')+'">'+text+'</span>';
+ });plot();show(frame/scene.fps,false);
+}
+modes.forEach((m,i)=>$('case').add(new Option('0'+(i+1)+'  ·  '+m,i)));
+$('case').onchange=()=>choose(false);$('arm').onchange=()=>choose(true);
+$('mark').onchange=marks;window.addEventListener('resize',marks);
+$('time').oninput=e=>seek(e.target.value/scene.fps);
+$('start').onclick=()=>seek(0);$('press').onclick=()=>seek(scene.start-.6);
+$('zero').onclick=()=>seek(scene.start);$('end').onclick=()=>seek(scene.start+10);
+$('play').onclick=async()=>{
+ if(playing){pause();show(frame/scene.fps);return}
+ if(frame>=Number($('time').max)-1)show(0);
+ playing=true;$('play').textContent='Pausar';
+ try{await Promise.all(videos.map(v=>v.play()));update()}catch(e){if(playing){pause();$('clock').textContent='Se necesita un navegador con video H.264.'}}
+};
+function bar(name,n,d,color){return '<div class="bar"><span>'+name+'</span><div class="rail"><i style="background:'+color+';width:'+(100*n/d)+'%"></i></div><b>'+n+' / '+d+'</b></div>'}
+function realism(){
+ const v=R.realismo;
+ const d=$('scale').value,channel=$('channel').value,family=$('feature').value;
+ const a=v.probe[channel][family];
+ $('folds').innerHTML=['fotos',...keys.slice(0,3)].map((k,i)=>{const c=v.render[k][d];return bar(i?labels[i-1]:'Fotos reales',c.near,c.nRef,i?colors[i-1]:'#173e4e')}).join('');
+ $('domain').innerHTML=keys.slice(0,3).map((k,i)=>bar(labels[i],a[k].correct,80,colors[i])).join('');
+ const metric=a.piel;
+ $('domainNote').textContent='Al comparar las mismas fotografías antes y después de codificarlas, el clasificador acertó '+v.channel[family].correct+' de 80. En la comparación elegida, el cambio de aciertos entre la referencia y la nueva piel fue de '+fmt(metric.delta*100,1)+' puntos porcentuales. Intervalo exploratorio del 95 % de '+fmt(metric.limits[0]*100,1)+' a '+fmt(metric.limits[1]*100,1)+' puntos.';
+}
+function labelsForTable(id){
+ const body=$(id),headers=body.closest('table').querySelectorAll('th');
+ for(const row of body.rows)for(const cell of row.cells)cell.dataset.title=headers[cell.cellIndex].textContent;
+}
+function contact(){
+ const ix=Number($('phase2').value),group=ix?'open':'pressed',bank=shadow.frames[$('cover').value];
+ const levels=['suave','contacto','profunda'], names=['Suave','De contacto','Profunda'];
+ $('contactImages').innerHTML=levels.map((k,i)=>'<figure><img alt="Sombra '+names[i].toLowerCase()+'" src="data:image/png;base64,'+bank[k][ix]+'"><figcaption>'+names[i]+'</figcaption></figure>').join('');
+ $('shadowExample').textContent=$('cover').value==='failure'?'Ejemplo seleccionado por el error. La recuperación se detiene al 89,5 %. Con la sombra intermedia el lector informó 2,88 s. Con las otras dos sombras se abstuvo. En las tres tomas detectó el inicio a los 5,20 s del video.':'Primera mano de este grupo con contorno medible. La sombra depende de la distancia al operador y disminuye cuando este se aleja.';
+ $('which').textContent=ix?'Contraste al soltar':'Contraste en presión';
+ $('shadowRows').innerHTML=levels.map((k,i)=>{
+  const t=shadow.report.metrics[k],d=t[group],s=t.total;
+  return '<tr><td>'+names[i]+'</td><td>'+fmt(d.strength[1],1)+' %</td><td>'+d.closer+' / '+d.n+'</td><td>'+s.hit+' / '+s.crossings+'</td><td>'+s.false_control+' / '+s.controls+'</td></tr>';
+ }).join('');
+ labelsForTable('shadowRows');
+}
+$('cover').onchange=contact;$('phase2').onchange=contact;contact();
+function results(){
+ const m=R.motor,sub=$('group').value,frac=(a,b)=>b?a+' / '+b:'—';
+ $('rows').innerHTML=keys.map((k,i)=>{const r=m.summary[k][sub];return '<tr><td>'+labels[i]+'</td><td>'+frac(r.valid,r.crossings)+'</td><td>'+frac(r.hit,r.crossings)+'</td><td>'+(r.mae==null?'—':fmt(r.mae,3)+' s')+'</td><td>'+frac(r.false_control,r.controls)+'</td><td>'+frac(r.early,r.crossings)+'</td></tr>'}).join('');
+ labelsForTable('rows');
+ const f=m.mobility;
+ $('effect').textContent='En el conjunto completo hubo '+f.n+' recuperaciones con cifras válidas antes y después de añadir la deformación. En '+f.over+' el T90 cambió al menos medio segundo. Al activar la deformación aparecieron '+f.fpGained+' falsos positivos y se evitaron '+f.fpLost+' en otros casos.';
+}
+for(const k of ['scale','channel','feature'])$(k).onchange=realism;
+$('group').onchange=results;choose();realism();results();
+</script>
+</body></html>
