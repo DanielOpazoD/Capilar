@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 51](Research/Centro51/README.md) incorpora al T90 el centro óptico del blanqueamiento y sigue la misma región estimada de piel. En 2.880 videos simulados obtuvo 406 mediciones válidas entre 1.920 cruces, frente a 384 con 50. El error absoluto medio bajó de 0,705 a 0,612 s y los aciertos bajo 0,50 s subieron de 209 a 242. Persistieron los mismos nueve falsos. La [auditoría de los errores](Research/Centro51/datos/errores.json) encontró dos pares de videos con píxeles idénticos al responder y desenlaces distintos. Es un prototipo local de investigación separado de las apps nativas.
+
 La [ronda 50](Research/Densidad50/README.md) compara entre 9 y 1.089 posiciones sobre el pulpejo, tres cadencias y hasta 153 referencias de luz. En 1.152 videos simulados añadió 19 mediciones y 13 aciertos con los mismos dos falsos que 49. El error medio pasó de 0,517 a 0,524 s. En otras 576 tomas se detectó una limitación de localización con presión lateral. El [centro basado en el cambio de color](Research/Densidad50/PlanCentro.md) se evalúa por separado y todavía no interviene en el T90.
 
 La [ronda 49](Research/Optica49/README.md) incorpora una red correctora del brillo, una comparación de relojes y pruebas controladas de compresión. En 3.696 escenarios simulados de 1.032 manos añadió 31 mediciones y 26 aciertos con los mismos 38 falsos que 48T. Los lectores experimentales de 49 y 50 se ejecutan localmente en Python. Las aplicaciones instaladas conservan sus motores.
