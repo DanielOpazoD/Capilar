@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 52 · Dos desenlaces</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f4;color:#16323e;font:15px/1.45 -apple-system,system-ui,sans-serif;margin:0}
+main{max-width:984px;margin:0 auto;padding:25px}article,header,nav,section{display:flex;gap:16px;align-items:center}
+header,nav{justify-content:space-between}header{color:#06695e;border-bottom:1px solid #ccdadd;padding-bottom:14px}
+a{color:#06695e;font-weight:600;text-decoration:none}h1{font-size:31px;letter-spacing:-.8px;line-height:1.14;margin:22px 0 10px}
+h2{font-size:18px;margin:3px 0 8px}p{margin:0;color:#496173}select,button{cursor:pointer;border:1px solid #b6cbd1;border-radius:8px;color:#193647;background:white;padding:9px;font:600 14px system-ui}
+button:first-child{background:#006d60;color:white;border-color:#006d60}
+article{padding:21px;margin:17px 0 14px;align-items:stretch;gap:23px;border-radius:17px;background:white;border:1px solid #d6e3e4}
+section{flex:1;align-items:start;gap:9px}
+figure{margin:0;text-align:center;flex:1;min-width:0}
+video{width:100%;height:294px;background:#132a32;display:block;border-radius:12px;object-fit:contain}
+figcaption{font-size:13px;font-weight:600;margin:10px 0}
+#pa b{color:#ad5d22}#pb b{color:#086f64}figcaption b{display:block;font-size:23px;letter-spacing:-.6px}
+aside{flex:1.12;min-width:0}
+#status{display:inline-block;background:#e6f3ee;color:#056a5f;padding:6px 10px;font-size:13px;border-radius:7px;font-weight:650;margin:5px 0 10px}
+#status.after{background:#fcf0e4;color:#955526}
+#range{width:100%;accent-color:#076c61;margin:16px 0 10px;display:block}
+canvas{display:block;width:100%;height:138px}
+small,footer{font-size:12px;color:#506c7b}
+#note{background:#fff;border-radius:15px;padding:17px 20px;border:1px solid #d6e3e4;margin:14px 0}
+#time{font-size:17px;font-variant-numeric:tabular-nums}
+nav{gap:6px;flex-wrap:wrap}
+@media(max-width:780px){main{padding:15px}article{display:block;padding:12px}header{flex-wrap:wrap}video{height:245px}h1{font-size:25px}button,select{font-size:12px}section{margin:0 0 10px}#time{font-size:15px}}
+</style>
+<main>
+<header><a href="Explorar.html">← Capilar 52 · Volver al examen</a><select id="which" aria-label="Par de videos"><option value="0">01 · Respuesta prematura</option><option value="1">02 · Espera y nueva lectura</option></select></header>
+<h1>La misma imagen, dos desenlaces</h1><p>Los píxeles son idénticos en la primera decisión. Avanza hasta el primer cambio o compara el otro par.</p>
+<article>
+<section>
+<figure id="pa"><video id="va" playsinline muted preload="auto"></video><figcaption>A · Se detiene<b id="ca"></b></figcaption></figure>
+<figure id="pb"><video id="vb" playsinline muted preload="auto"></video><figcaption>B · Se reanuda<b id="cb"></b></figcaption></figure>
+</section>
+<aside><h2>Recuperación del simulador</h2><small>Ampliación del tramo final · 85 a 100 %</small>
+<canvas id="chart"></canvas><label for="range"><b id="time"></b></label>
+<input id="range" aria-label="Segundos desde la retirada" type="range" min="0" max="10" step=".001">
+<nav><button id="answer">Primera decisión</button><button id="diff">Primer cambio</button><button id="end">Ver final</button></nav>
+<div id="status"></div><p id="details"></p>
+</aside></article>
+<div id="note"></div>
+<footer>Se compararon todos los píxeles de los fotogramas decodificados en el laboratorio. Los porcentajes provienen del simulador. Investigación sin validación clínica.</footer>
+</main>
+<script>
+const pairs=/*PARES*/;
+const $=id=>document.getElementById(id),s=() => pairs[+$('which').value],ff=(n,d=2)=>n.toFixed(d).replace('.',','),sec=t=>ff(t)+' s';
+const videos=[$('va'),$('vb')];
+const tick=()=>Math.min(10*s().fps,Math.round(+$('range').value*s().fps));
+function paint(){
+ const p=s(),k=tick(),t=k/p.fps,vs=p.clips.map(c=>c.truth[k]);
+ $('ca').textContent=ff(vs[0],1)+' %';$('cb').textContent=ff(vs[1],1)+' %';
+ $('time').textContent=sec(t)+' tras la retirada';
+ const before=t<p.until-.00001;
+ $('status').textContent=before?'Mismos píxeles':'Los píxeles ya difieren';
+ $('status').className=before?'':'after';
+ $('details').textContent='Los primeros '+p.frames+' cuadros coinciden. La primera diferencia aparece a los '+sec(p.until)+'.';
+ const canvas=$('chart'),w=canvas.clientWidth,h=canvas.clientHeight,ctx=canvas.getContext('2d');canvas.width=2*w;canvas.height=h*2;ctx.scale(2,2);
+ const x=u=>38+(w-54)*u/10,y=a=>h-26-(h-44)*(a-85)/15;
+ function stroke(ax,col,size=1,dash=[]){ctx.lineWidth=size;ctx.strokeStyle=col;ctx.setLineDash(dash);ctx.beginPath();ax.forEach(([j,i],k)=>{k?ctx.lineTo(j,i):ctx.moveTo(j,i)});ctx.stroke()}
+ ctx.font='11px system-ui';ctx.fillStyle='#3c5565';ctx.textAlign='right';
+ for(const m of [85,90,95,100]){stroke([[x(0),y(m)],[x(10),y(m)]],m==90?'#6d7c83':'#dce5ea',1,m==90?[4,3]:[]);ctx.fillText(m+'%',34,y(m)+3)}
+ ctx.textAlign='center';for(let j=0;j<=10;j+=2)ctx.fillText(j+' s',x(j),h-6);
+ ctx.save();ctx.beginPath();ctx.rect(37,15,w-51,h-40);ctx.clip();
+ for(const j of [0,1])stroke(p.clips[j].truth.map((m,i)=>[x(i/p.fps),y(m)]),j?'#067367':'#bd6728',j?2.3:3.6,j?[4,2]:[]);
+ stroke([[x(t),15],[x(t),h-26]],'#143a52',1.6);ctx.restore();
+}
+function seek(){videos.forEach((v,j)=>{if(v.readyState)v.currentTime=s().clips[j].start+tick()/s().fps});paint()}
+function set(t){$('range').value=t;seek()}
+function choose(){
+ const p=s();$('range').value=p.at;
+ videos.forEach((v,j)=>{v.onloadedmetadata=()=>{v.currentTime=p.clips[j].start+tick()/p.fps};v.src=p.clips[j].src;v.load()});
+ $('note').innerHTML='<h2>'+p.title+'</h2><p>'+p.note+'</p><p style="margin-top:9px">En A el color se detiene al '+ff(p.level,1)+' %. En B alcanza el 90 % a los '+sec(p.trueT)+'.</p>';
+ paint()
+}
+$('which').onchange=choose;$('range').oninput=seek;$('answer').onclick=()=>set(s().at);$('diff').onclick=()=>set(s().until);$('end').onclick=()=>set(10);window.addEventListener('resize',paint);choose();
+</script>
+</html>

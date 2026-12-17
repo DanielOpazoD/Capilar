@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuándo esperar · Capilar 52</title>
+<style>
+:root{--ink:#162e3b;--text:#4d6573;--green:#006e61;--line:#d9e3e4;--paper:white;--amber:#a54c16;--mint:#e0f4eb;--blue:#425aa4}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1050px;margin:auto;padding:0 26px}header,.row,.toolbar,.heading,.key,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:66px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;font-weight:750;letter-spacing:-.5px;font-size:19px;gap:10px}.logo svg{width:31px}header>span,.tag{color:var(--green);font-size:12px;font-weight:650;background:var(--mint);border-radius:6px;padding:6px 10px}
+.heading{padding:23px 0 20px}h1,h2,p{margin:0}h1{letter-spacing:-1.4px;font-size:clamp(26px,4vw,34px);line-height:1.15}h2{font-size:17px;font-weight:690;letter-spacing:-.35px}p,.sub{color:var(--text);font-size:14px}.heading p{margin-top:6px}
+button,select{font:inherit;font-weight:590;color:var(--ink);background:white;border:1px solid #bfd0d1;border-radius:8px;padding:9px 14px;cursor:pointer}button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df964d;outline-offset:2px}select{min-width:298px;max-width:100%;text-overflow:ellipsis}button:disabled{opacity:.5;cursor:default}
+.card{border:1px solid var(--line);border-radius:17px;background:white;padding:20px}.stage{display:grid;grid-template-columns:202px 1fr;gap:24px;align-items:start}
+.film{width:100%;height:254px;border-radius:11px;overflow:hidden;background:#1b323b;position:relative;display:flex;justify-content:center}.film canvas{height:100%;max-width:100%}.film output{position:absolute;bottom:8px;left:9px;font-size:13px;background:#0a2331da;color:white;padding:3px 8px;border-radius:5px}
+label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;color:var(--text)}input{accent-color:var(--green);margin:0}aside label{margin-top:11px;color:var(--ink);font-weight:580}aside p{margin-top:5px;font-size:12px}.toolbar{margin:0 0 10px}.tabs{background:#edf3f3;display:flex;border-radius:10px;padding:4px;gap:3px}.tabs button{padding:7px 11px;font-size:13px;border:0;background:transparent}.tabs button[aria-pressed=true],#play{background:var(--green);color:white}
+.key{justify-content:start;flex-wrap:wrap;gap:5px 18px}.key span{font-size:13px;color:var(--text)}.key i{display:inline-block;width:17px;border-top:3px solid var(--green);vertical-align:middle;margin-right:6px}i.ref{border-color:#c26b30}.chart{width:100%;height:186px;display:block;margin:6px 0}.actions{gap:10px}.actions input{min-width:20px;flex:1}.actions button{padding:8px 13px;font-size:14px}.actions output{font-size:14px;width:54px;font-weight:650}
+.chartbox{min-width:0}.note{margin-top:16px;background:#eef6f5;padding:15px 17px;border-radius:10px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.note strong{font-size:16px;white-space:nowrap;color:var(--green)}.note p{color:#314e56}
+.result{margin-top:15px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.tiles div{padding:13px 16px;background:#f2f5f6;border-radius:10px}.tiles div:nth-child(2){background:#e3f4ee;color:#09594e}.tiles small,.clock small{display:block;color:var(--text);font-size:13px}.tiles b{display:block;font-size:25px;letter-spacing:-.6px}.tiles em{display:block;font-size:13px;font-style:normal}#score.bad{background:#fff0e2;color:#973904}.clocks{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:13px 0}.clock{border-left:2px solid #b2cfca;padding:0 9px}.clock b{font-size:17px}.clock small{font-weight:540}details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:610;font-size:14px}footer{padding:17px 0 25px;color:var(--text);font-size:12px}footer a{color:var(--green)}
+@media(max-width:810px){.heading{align-items:stretch;flex-direction:column}.stage{grid-template-columns:155px 1fr;gap:16px}main,header{padding:0 18px}.toolbar{align-items:start;flex-direction:column;gap:6px}.chart{height:165px}.tiles div{padding:11px}.card{padding:16px}.tiles b{font-size:22px}.key{gap:5px 10px}.tag{max-width:60%}}
+@media(max-width:635px){.stage{display:block}.film{height:166px;width:119px;grid-row:span 2}aside{display:grid;grid-template-columns:119px 1fr;gap:6px 14px;margin-bottom:14px;align-items:end}aside p{align-self:start}header{height:54px}.logo{font-size:16px;gap:6px}.logo svg{width:24px}header>span{font-size:10px}.heading{padding:15px 0}.toolbar{align-items:stretch}.tabs button{flex:1}.note{grid-template-columns:1fr;gap:3px}.tiles{grid-template-columns:1fr;gap:7px}.tiles div{display:grid;grid-template-columns:1fr 1fr;align-items:center}.tiles b{text-align:right;font-size:20px}.tiles em{grid-column:span 2}.clocks{grid-template-columns:1fr 1fr}.actions{gap:7px}.actions button{font-size:13px;padding:8px}.chart{height:151px}.actions output{width:46px;font-size:13px}h2{font-size:16px}main,header{padding:0 12px}select{min-width:0;width:100%}.card{padding:12px}.key span{font-size:12px}.tabs button{padding:7px 3px}.row{gap:6px}.heading p{font-size:13px}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#006e61"/><path d="M7 22C15 22 13 11 20 11H25" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 52</div><span>Investigación · Simulación</span></header>
+<main><div class="heading"><div><h1>¿Cuándo conviene esperar?</h1><p>Compara la primera lectura con lo que se ve al seguir grabando.</p></div><select aria-label="Video simulado" id="which"></select></div>
+<section class="card"><div class="stage"><aside>
+<div class="film"><canvas id="image" width="360" height="640" aria-label="Fotograma del pulpejo con su centro óptico"></canvas><output id="stamp"></output></div>
+<label><input type="checkbox" id="spot" checked> Centro óptico</label><p id="features"></p></aside>
+<div class="chartbox">
+<div class="toolbar"><h2>Color del pulpejo</h2><div class="tabs"><button id="first" aria-pressed="false">Primera lectura</button><button id="last" aria-pressed="true">Segunda lectura</button></div></div>
+<div class="key"><span><i></i>Cambio de color</span><span><i class="ref"></i>Canal rojo</span><label><input type="checkbox" id="truth" checked> T90 simulado</label></div>
+<canvas id="plot" class="chart" aria-label="Variación del contraste desde la primera muestra. Eje de tiempo de cero a diez segundos."></canvas>
+<div class="actions"><button id="play">Reproducir</button><input id="seek" type="range" min="0" max="10" step=".001" aria-label="Segundos desde el inicio estimado de la retirada"><output id="clock"></output><button id="end">Ir al corte</button></div>
+</div></div>
+<div class="note" aria-live="polite"><strong id="action"></strong><p id="explain"></p></div></section>
+<section class="card result"><div class="row"><h2>Lectura a los <span id="at"></span></h2><span class="tag" id="score"></span></div>
+<div class="tiles"><div><small>Capilar 51</small><b id="prev"></b><em>Propuesta anterior</em></div><div><small>Capilar 52</small><b id="current"></b><em id="mix"></em></div><div><small>T90 del simulador</small><b id="real"></b><em id="comparison"></em></div></div>
+<details id="details"><summary>Ver los relojes y cómo se interpreta la curva</summary><div class="clocks" id="models"></div>
+<p>Los relojes proponen tiempos para el 90 % de recuperación del color. Pueden equivocarse juntos. El verde representa la variación del contraste cromático y el naranja la del canal rojo respecto al inicio visible, en unidades logarítmicas. El rojo puede reflejar cambios de luz. Ninguna línea es un porcentaje de perfusión.</p>
+<p style="margin-top:8px">La barra mueve el fotograma dentro del tramo elegido. La cifra corresponde al corte seleccionado. El eje parte de la retirada estimada por el programa. La marca simulada se sitúa según el inicio verdadero y puede diferir ligeramente por el error al detectar la retirada. La cruz localiza el centro estimado en los fotogramas registrados.</p></details>
+</section>
+<footer><a href="Pares.html">Comparar dos desenlaces con el mismo inicio →</a><br>Ejemplos seleccionados de aciertos y fallos. Su frecuencia aquí no representa el rendimiento global. Uso exclusivo de investigación, sin validación clínica. <span id="identity"></span></footer></main>
+<script>
+const data=/*DATOS*/;
+const $=id=>document.getElementById(id),v=document.createElement('video'),fmt=x=>x==null?'Sin cifra':x.toFixed(2).replace('.',',')+' s';
+let scene=0,idx=0,playing=false,raf=0,lastTime=0,dt=0;
+const item=()=>data[scene],state=()=>item().states[idx],cursor=()=>+$('seek').value;
+function draw(){
+ const c=$('plot'),r=c.getBoundingClientRect(),w=r.width,h=r.height,d=window.devicePixelRatio||1;
+ if(w<10)return;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
+ const a=state(),ex=item(),l=32,t=15,b=h-28,m=w-17,x=z=>l+z/10*(m-l);
+ const vals=a.line.flatMap(p=>p.slice(1)),lo=Math.floor(Math.min(...vals,0)/5)*5,hi=Math.max(5,Math.ceil(Math.max(...vals)/5)*5),y=z=>b-(z-lo)/(hi-lo)*(b-t);
+ function line(pts,col,width=1,dash=[]){g.beginPath();g.lineJoin='round';g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=width;pts.forEach(([u,z],j)=>j?g.lineTo(u,z):g.moveTo(u,z));g.stroke();g.setLineDash([])}
+ g.font='11px -apple-system,system-ui';g.fillStyle='#516979';g.textAlign='right';
+ for(let i=0;i<=4;i++){let n=lo+i/4*(hi-lo);line([[l,y(n)],[m,y(n)]],'#e3ebec');g.fillText(String(+n.toFixed(1)).replace('.',','),l-6,y(n)+4)}
+ g.textAlign='center';for(let i=0;i<=10;i+=2)g.fillText(i+' s',x(i),b+18);
+ if(a.at<10){g.fillStyle='#f0f4f5b8';g.fillRect(x(a.at),t,m-x(a.at),b-t)}
+ for(let [i,col] of [[2,'#bf6a2a'],[1,'#007668']])line(a.line.map(p=>[x(p[0]),y(p[i])]),col,i===1?2.35:1.6);
+ if($('truth').checked&&ex.T){const pos=x(ex.T+ex.start-ex.onset);line([[pos,t],[pos,b]],'#485ca8',1.6,[4,3]);g.fillStyle='#485ca8';g.fillText('T90',pos,t-4)}
+ const u=x(cursor());line([[u,t],[u,b]],'#213c48',1.1);
+ let s=a.line.findLast(p=>p[0]<=cursor());if(s&&cursor()-s[0]<.37){g.beginPath();g.fillStyle='#007668';g.arc(u,y(s[1]),4,0,Math.PI*2);g.fill()}
+}
+function frame(){
+ if(v.readyState<2)return;const c=$('image'),g=c.getContext('2d');g.drawImage(v,0,0,360,640);
+ const t=v.currentTime-item().onset,xy=state().xy.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
+ if($('spot').checked&&Math.abs(t-xy[0])<.36){
+  const [,x,y,r]=xy;g.save();g.translate((x+.5)*4,(y+.5)*4);
+  g.shadowColor='#0d3438';g.shadowBlur=5;g.strokeStyle='#a5ffdb';g.lineWidth=3.6;g.beginPath();g.arc(0,0,r*4,0,Math.PI*2);g.moveTo(-8,0);g.lineTo(8,0);g.moveTo(0,-8);g.lineTo(0,8);g.stroke();g.restore()
+ }
+}
+function seek(z){
+ $('seek').value=Math.max(0,Math.min(state().at,z));const s=fmt(cursor());
+ $('stamp').textContent=s;$('clock').textContent=s;draw();
+ if(v.readyState>=1)v.currentTime=cursor()+item().onset;
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Reproducir'}
+function tick(time){
+ if(!playing)return;if(!lastTime)lastTime=time;
+ const step=(time-lastTime)/1000;
+ if(step>.032&&!v.seeking){lastTime=time;dt+=step;seek(dt)}
+ if(dt>=state().at){stop();return}raf=requestAnimationFrame(tick)
+}
+function text(){
+ let ex=item(),a=state(),waiting=a.wait&&!idx,shown=$('truth').checked;
+ $('at').textContent=fmt(a.at);$('action').textContent=waiting?'Esperar':a.t90?'Comunicar T90':'Sin confirmación';
+ $('explain').textContent=waiting?'El programa detectó un indicio de duda ('+a.wait+'). Conserva el mismo centro del pulpejo hasta la segunda lectura.':shown?ex.note:'Forma estimada — '+a.phase+'. Decisión — '+a.why+'.';
+ $('mix').textContent=waiting?'Pendiente de otra lectura':a.mix||a.why;$('prev').textContent=fmt(ex.prev);$('current').textContent=waiting?'Pendiente':fmt(a.t90);
+ $('real').textContent=shown?(ex.T?fmt(ex.T):'Sin cruce'):'Oculto';
+ $('comparison').textContent=shown&&a.t90&&ex.error!=null?'Error absoluto de '+fmt(ex.error):'Referencia independiente';
+ $('score').textContent=waiting?'Pospuesta':!shown?'Lectura simulada':ex.fp?'Falso positivo':!a.t90?'Abstención':ex.hit?'Error menor de 0,50 s':'Error de 0,50 s o más';
+ $('score').className='tag'+(shown&&!waiting&&a.t90&&!ex.hit?' bad':'');
+ $('models').replaceChildren();['Continuo','Reanudación','Red temporal','Red espacial'].forEach((s,i)=>{const v=document.createElement('div');v.className='clock';v.innerHTML='<small>'+s+'</small><b>'+fmt(a.clocks[i])+'</b>';$('models').append(v)});
+ $('features').textContent=ex.fingers+' dedos · '+(ex.glove?'con guante':'sin guante')+(ex.reflection?' · reflejo':'')+'. Forma estimada — '+a.phase+'.';
+ $('identity').textContent='Mano '+ex.hand+' · '+ex.fps+' fps · '+ex.id+'.';draw()
+}
+function pick(i){
+ stop();idx=i;$('first').setAttribute('aria-pressed',String(!i));$('last').setAttribute('aria-pressed',String(!!i));$('last').disabled=item().states.length<2;
+ $('seek').max=state().at;text();seek(state().at)
+}
+function load(){stop();scene=+$('which').value;idx=item().states.length-1;v.src=item().file;v.load();pick(idx)}
+data.forEach((x,i)=>$('which').add(new Option(String(i+1).padStart(2,'0')+' · '+x.title,i)));
+v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>seek(state().at);v.onseeked=frame;v.onloadeddata=frame;
+$('which').onchange=load;$('seek').oninput=()=>{stop();seek(cursor())};$('first').onclick=()=>pick(0);$('last').onclick=()=>pick(1);
+$('end').onclick=()=>{stop();seek(state().at)};$('truth').onchange=text;$('spot').onchange=frame;
+$('play').onclick=()=>{if(playing){stop();return}dt=cursor()>state().at-.02?0:cursor();seek(dt);lastTime=0;playing=true;$('play').textContent='Pausar';raf=requestAnimationFrame(tick)};
+window.onresize=draw;load();
+</script></body></html>
