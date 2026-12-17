@@ -1,26 +1,29 @@
 #!/bin/bash
+# Compilar una vez junto a las dependencias reales del lector espacial.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
-swiftc -O Sources/Signal.swift Tests/SignalTest.swift -o build/SignalTest
-build/SignalTest
-swiftc -O Sources/Signal.swift Sources/Stability.swift Tests/StabilityTest.swift -o build/StabilityTest
-build/StabilityTest
-swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/ContextTest.swift -o build/ContextTest
-build/ContextTest
-swiftc -O Sources/{Signal,Spatial}.swift Tests/SpatialTest.swift -o build/SpatialTest
-build/SpatialTest
-swiftc -O Sources/{Signal,Stability,FollowUp}.swift Tests/FollowUpTest.swift -o build/FollowUpTest
-build/FollowUpTest
-swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/OpticalTimingTest.swift -o build/OpticalTimingTest
-build/OpticalTimingTest
-swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/EndpointTest.swift -o build/EndpointTest
-build/EndpointTest
-swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context}.swift Tests/RefreshTest.swift -o build/RefreshTest
-build/RefreshTest
-swiftc -O Sources/{Signal,Stability,Spatial,FollowUp,Context,CurveCheck}.swift Tests/CurveCheckTest.swift -o build/CurveCheckTest
-build/CurveCheckTest
-swiftc -O Sources/ColorEnvelope.swift Tests/ColorEnvelopeTest.swift -o build/ColorEnvelopeTest
-build/ColorEnvelopeTest
-swiftc -O Sources/{ColorEnvelope,PointSupport}.swift Tests/PointSupportTest.swift -o build/PointSupportTest
-build/PointSupportTest
+stage="$(mktemp -d "$PWD/build/signal.XXXXXXXX")"
+trap 'rm -rf "$stage"' EXIT
+tests=(Signal Stability Context Spatial FollowUp OpticalTiming Endpoint Refresh CurveCheck ColorEnvelope PointSupport)
+sources=()
+for source in Sources/*.swift; do
+  if [[ "$source" != "Sources/App.swift" ]]; then
+    sources+=("$source")
+  fi
+done
+# Cada prueba sigue siendo ejecutable por sí sola. Solo las copias temporales
+# comparten una entrada para evitar recompilar el lector once veces.
+{
+  echo '@main struct SignalSuite { static func main() throws {'
+  for test in "${tests[@]}"; do
+    sed 's/^@main[[:space:]]*//' "Tests/${test}Test.swift" > "$stage/${test}Test.swift"
+    case "$test" in
+      Signal|Refresh|PointSupport) echo "try ${test}Test.main()" ;;
+      *) echo "${test}Test.main()" ;;
+    esac
+  done
+  echo '} }'
+} > "$stage/SignalSuite.swift"
+swiftc -j 5 -O -parse-as-library "${sources[@]}" "$stage"/*.swift -o "$stage/SignalSuite"
+"$stage/SignalSuite"
