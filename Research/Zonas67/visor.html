@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 67 · Seguimiento del pulpejo</title>
+<style>
+:root{--ink:#15343e;--muted:#4a656f;--teal:#006e62;--line:#d7e4e4;--rust:#ad4b20}
+*{box-sizing:border-box}body{font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;color:var(--ink);background:#f3f6f5;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:24px 28px 35px}
+nav,header,.row,.brand,.actions,.keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #cbdcdc;padding-bottom:15px;margin-bottom:20px}.brand{font-weight:710;font-size:20px;letter-spacing:-.5px}.tag{font-size:12px;color:#315961;background:#e1eceb;padding:6px 10px;border-radius:7px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.04em}h1{font-size:clamp(29px,3.5vw,39px);text-wrap:balance}h2{font-size:24px;margin-bottom:8px}h3{font-size:18px}p,footer{color:var(--muted)}.intro{margin-top:8px}section{border:1px solid var(--line);border-radius:17px;padding:20px;margin:17px 0;background:white}button,select{font:inherit;cursor:pointer;font-size:14px;min-height:39px;border-radius:8px;border:1px solid #b9cecf;color:var(--ink);background:white;font-weight:560;max-width:100%;padding:8px 12px}
+button:hover,select:hover{background:#ecf6f2}button:focus-visible,select:focus-visible{outline:3px solid #93d6c9}button.active,.primary{color:white;background:var(--teal);border-color:var(--teal)}.primary{min-width:112px}
+a{color:var(--teal);text-underline-offset:3px}output,b{color:var(--teal);font-weight:650}.mini,footer,figcaption{font-size:13px}.mini{color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1.18fr;gap:26px;margin:17px 0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+figcaption{font-weight:600;padding-bottom:6px}canvas{width:100%;height:auto;display:block;border-radius:10px;background:#122f3b}
+.side{align-self:center;min-width:0}.keys{font-size:12px;color:var(--muted);gap:12px;margin:13px 0 5px}.keys span:before{display:inline-block;content:"";width:17px;height:3px;background:var(--c);margin:0 6px 3px 0}
+#chart{width:100%;display:block}.note{padding:13px 15px;border-radius:10px;background:#eef6f3;margin-top:12px}.note p{font-size:13px;margin-top:4px}
+.foot{border-top:1px solid var(--line);padding-top:14px}input{width:100%;margin:8px 0 11px;accent-color:var(--teal);cursor:pointer}#decision{margin-top:13px}.actions{gap:6px}.keys b{font-weight:600}#warning{background:#fff6e7;border-color:#f5d7b9}
+.stats{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin:16px 0 0}.stats p{margin:9px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}td,th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right}th{text-align:right;font-weight:630;background:#f0f6f4;color:var(--muted)}td:last-child{font-weight:650;color:var(--teal)}td:first-child,th:first-child{text-align:left}.kicker{text-transform:uppercase;letter-spacing:.07em;font-size:12px;font-weight:650;color:var(--teal)}[hidden]{display:none!important}
+@media(max-width:870px){.split,.stats{grid-template-columns:1fr;gap:16px}.pair{width:100%;max-width:416px;margin:auto}.side{width:100%;max-width:550px;margin:auto}main{padding:14px}section{padding:16px}.brand{font-size:18px}#chart{max-height:220px}nav{display:none}}
+@media(max-width:525px){main{padding:13px 10px}section{padding:13px}.row{gap:8px}button,select{font-size:13px;padding:7px 8px}.primary{min-width:98px}.mini,footer{font-size:12px}.tag{font-size:11px}h2{font-size:21px}.pair{gap:7px}figcaption{font-size:12px}table{font-size:12px}td,th{padding:8px 4px}.actions{gap:4px}.note{padding:12px}.keys{gap:10px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="31" height="31" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006e61"/><path d="M7 24 C14 24 12 12 21 12 H29" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Capilar 67</div>
+<nav><a href="#look">Seguimiento</a><a href="#study" id="jump">Resultados</a></nav><span class="tag" id="badge">Laboratorio · Simulación</span></header>
+<h1>¿Seguimos el mismo tejido?</h1>
+<p id="intro" class="intro">Elige una de las 13 zonas del pulpejo. El círculo blanco marca la zona seleccionada y la línea muestra su recorrido reciente.</p>
+<section id="warning" hidden><strong>Inspección experimental de un video local</strong><p id="warningText"></p></section>
+<section id="look">
+<div class="row"><select id="case" aria-label="Ejemplo"></select><span class="mini" id="about"></span></div>
+<div class="split">
+<div class="pair"><figure><figcaption id="leftName">Seguimiento de Capilar</figcaption><canvas id="a" width="360" height="640"></canvas></figure>
+<figure><figcaption id="rightName">Tejido del simulador</figcaption><canvas id="b" width="360" height="640"></canvas></figure></div>
+<div class="side">
+<div class="row"><select id="zone" aria-label="Zona del pulpejo"></select><select id="method" aria-label="Seguimiento"><option value="p">Red y contornos</option><option value="raw">Solo red</option><option value="fixed">Punto fijo</option></select></div>
+<div class="row" style="margin-top:15px"><h3 id="metric">Error de posición</h3><output id="status"></output></div>
+<div class="keys"><span style="--c:#00766a" id="key1">Red y contornos</span><span style="--c:#bd5722" id="key2">Solo red</span></div>
+<svg id="chart" viewBox="0 0 460 178" role="img" aria-label="Posición en el tiempo"></svg>
+<p id="metricText" class="mini"></p>
+<div class="note"><strong id="context"></strong><p id="desc"></p></div>
+</div></div>
+<div class="foot">
+<div class="row"><strong id="phase"></strong><output id="clock"></output></div>
+<input id="time" type="range" min="0" step="1" aria-label="Fotograma">
+<div class="row"><div class="actions"><button class="primary" id="play">Reproducir</button><button id="initial">Inicio</button><button id="press">Presión</button><button id="release">Retirada</button><button id="end">Final</button></div><span id="number" class="mini"></span></div>
+</div>
+<p id="decision" class="mini"></p></section>
+<section id="study">
+<div class="row"><div class="kicker">Evaluación por mano</div><select id="cohort" aria-label="Evaluación"><option value="examen">Examen principal</option><option value="camara">Otra cámara</option><option value="replica">Réplica independiente</option><option value="all" selected>Tres pruebas juntas</option></select></div>
+<div class="stats"><div><h2>Mediciones de 6 a 9,5 s</h2><p id="count"></p>
+<table><thead><tr><th>Indicador</th><th>Previo</th><th>Inicial</th><th>Protegido</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="mini">Los aciertos requieren un error menor de medio segundo. El error medio incluye solo las cifras válidas. Los controles sin cruce se cuentan por separado.</p></div>
+<div><h2>Precisión del seguimiento</h2><p id="tracking"></p><div class="note"><strong id="title"></strong><p id="summary"></p></div>
+<p class="mini">La versión inicial estima el inicio de la retirada. La protegida exige que los cinco orígenes posibles mantengan la decisión y que los tiempos difieran a lo sumo medio segundo.</p></div></div>
+<div class="note" id="audit"><strong>¿Cuánto aporta seguir el tejido?</strong><p id="auditText"></p><p id="auditFailure"></p></div></section>
+<footer>Capilar 67 · Investigación sin validación clínica. Este archivo funciona sin conexión y contiene los fotogramas mostrados.</footer></main>
+<script>
+const {cases,results}=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=(x,k=2)=>x.toFixed(k).replace('.',','),time=x=>x==null?'sin cifra':fmt(x)+' s',local=results===null;
+let s,idx=0,zone=0,mode='p',imgs=[],version=0,timer=null,ref=0,zero=0;
+const labels=['Centro','Interior derecho','Interior proximal','Interior izquierdo','Interior distal','Borde derecho','Borde proximal derecho','Borde proximal','Borde proximal izquierdo','Borde izquierdo','Borde distal izquierdo','Borde distal','Borde distal derecho'];
+const colors=['#fff','#49e3cc','#ffd167','#78e9ff','#ff9689','#49e3cc','#49e3cc','#ffd167','#ffd167','#78e9ff','#78e9ff','#ff9689','#ff9689'];
+cases.forEach((v,i)=>$('case').add(new Option((i+1)+' · '+v.caption,i)));
+labels.forEach((v,i)=>$('zone').add(new Option((i+1)+' · '+v,i)));
+if(local){
+ for(const id of ['case','study','jump','press'])$(id).hidden=true;
+ $('badge').textContent='Laboratorio · Video local';$('warning').hidden=false;
+ $('metric').textContent='Desplazamiento en la imagen';$('rightName').textContent='Video original';
+ $('warningText').textContent=(cases[0].covered?'La presión parece estar aplicada al inicio. Falta una referencia de reposo fiable. ':'')+'La identificación del tejido en una grabación real puede fallar. El visor muestra posiciones estimadas y no calcula un T90 humano.';
+}
+function xy(k,j,which=mode){return which==='fixed'?s.p[ref][j]:s[which][k][j]}
+function visible(k,j){
+ if(local&&s.start==null)return false;
+ const t=s.t[k]-zero;
+ return (t< -1.65||t>=0)&&s.p[k][j][2]>=.55;
+}
+function post(k){return s.t[k]>=zero+(local ? .5 : s.release)}
+function gap(k,which){
+ let a=xy(k,zone,which),b=local?s.p[ref][zone]:s.gt[k][zone];return Math.hypot(a[0]-b[0],a[1]-b[1]);
+}
+function paint(id,which){
+ const im=imgs[idx];if(!im?.naturalWidth)return;
+ const c=$(id).getContext('2d');c.drawImage(im,0,0,360,640);
+ if(which==='plain')return;
+ function point(k,j){const v=xy(k,j,which);return [(v[0]+.5)*7.5,(v[1]+.5)*8]}
+ const allowed=(k,j)=>which==='gt'?s.gt[k][j][2]>.55:visible(k,j);
+ if(allowed(idx,zone)){
+  c.beginPath();for(let k=Math.max(0,idx-7);k<=idx;k++){
+   if(!allowed(k,zone))continue;
+   if(!k||k===idx-7||!allowed(k-1,zone))c.moveTo(...point(k,zone));else c.lineTo(...point(k,zone))
+  }
+  c.strokeStyle='#11243699';c.lineWidth=6;c.stroke();c.lineWidth=3;c.strokeStyle='white';c.stroke()
+ }
+ for(let j=0;j<13;j++){
+  if(!allowed(idx,j))continue;
+  let [x,y]=point(idx,j);c.beginPath();c.arc(x,y,j===zone?7.4:4.9,0,Math.PI*2);
+  c.lineWidth=j===zone?3.2:2;c.strokeStyle='#0f333c';c.stroke();c.fillStyle=colors[j];c.fill();
+  if(j===zone){c.beginPath();c.arc(x,y,11.5,0,Math.PI*2);c.strokeStyle='white';c.lineWidth=2.5;c.stroke()}
+ }
+}
+function graph(){
+ const xs=s.t, x=v=>36+406*(v-xs[0])/(xs.at(-1)-xs[0]);
+ let both=['p','raw'].map(method=>xs.map((v,k)=>post(k)&&visible(k,zone)?gap(k,method):null));
+ const max=Math.max(2,Math.ceil(Math.max(...both.flat().filter(v=>v!==null))));
+ const y=v=>145-127*v/max;
+ let svg='';
+ for(let i of [0,max/2,max])svg+='<path d="M36 '+y(i)+'H442" stroke="#d9e3e4"/><text x="27" y="'+(y(i)+4)+'" text-anchor="end" font-size="12" fill="#4a656f">'+fmt(i,i%1?1:0)+'</text>';
+ for(let j=Math.ceil(xs[0]-zero);j<=xs.at(-1)-zero;j++){if(j%2&&xs.at(-1)>6)continue;svg+='<text x="'+x(j+zero)+'" y="166" text-anchor="middle" fill="#4a656f" font-size="12">'+j+' s</text>'}
+ both.forEach((a,j)=>{
+  let d='';a.forEach((u,k)=>{if(u!==null)d+=(!k||a[k-1]===null?'M':'L')+x(xs[k])+' '+y(u)+' '});
+  if(d)svg+='<path d="'+d+'" fill="none" stroke="'+(j?'#b95822':'#00766a')+'" stroke-width="2.6" stroke-dasharray="'+(j?'5 3':'none')+'"/>'
+ });
+ $('chart').innerHTML=svg+'<path id="marker" d="M0 10V145" stroke="#1b343d" stroke-width="1.5"/>';
+ s.x=x;
+ $('metricText').textContent=local?'Distancia en píxeles respecto a la primera posición descubierta. No hay coordenadas reales para evaluar el error.':'Distancia al centro simulado de la zona, en píxeles de la entrada de 48 × 80. Menos es mejor. La gráfica compara el seguimiento con y sin corrección por contornos.';
+}
+function show(k){
+ idx=Math.max(0,Math.min(+k,s.t.length-1));$('time').value=idx;
+ let t=s.t[idx]-zero;
+ $('marker').setAttribute('transform','translate('+s.x(s.t[idx])+' 0)');
+ $('phase').textContent=local&&s.start==null?'Retirada incierta':t< -2.06?'Reposo · posición reconstruida':t< -1.65?'Aproximación':t<0?'Presión · sin medir color':!post(idx)?'Retirada':'Pulpejo descubierto';
+ if(local){
+  if(s.start!=null && t<0)$('phase').textContent=s.covered?'Pulpejo cubierto al inicio':'Antes de la retirada estimada';
+  if(s.start!=null && t>=0)$('phase').textContent=visible(idx,zone)?'Zona estimada':'Zona sin seguimiento fiable';
+ }
+ $('clock').textContent=fmt(t)+' s'+(local&&s.start==null?' de grabación':local?' respecto a la retirada estimada':' respecto a la retirada');
+ $('number').textContent='Muestra '+(idx+1)+' de '+s.t.length;
+ $('status').textContent=post(idx)&&visible(idx,zone)?fmt(gap(idx,mode))+' px':'Sin evaluar';
+ paint('a',mode);paint('b',local?'plain':'gt');
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function go(k){stop();show(k)}
+function choose(){
+ stop();const n=++version;
+ s=cases[+$('case').value];zero=local?(s.start??0):s.gtStart;
+ ref=s.t.findIndex(t=>t>=(s.start??zero)+.5);if(ref===-1)ref=0;
+ $('release').hidden=local&&s.start==null;
+ $('about').textContent=local?'Hasta 16 segundos · Procesamiento local':(s.glove?'Con guante':'Sin guante')+' · '+(s.T==null?'Sin cruce del 90 %':'T90 simulado de '+time(s.T));
+ $('time').max=s.t.length-1;
+ $('context').textContent=local?'Seguimiento exploratorio':s.T!=null?'Recuperación hasta el 90 %':s.kind==='activo'?'Sigue activo a los 10 s':s.kind==='nulo'?'Sin blanqueamiento':'Recuperación detenida al 89,5 %';
+ $('desc').textContent=local?'Se omiten los puntos cuando falta evidencia de visibilidad. La trayectoria puede saltar de dedo.':'Resultado al terminar el video. Lector previo, '+time(s.base)+'. Versión inicial, '+time(s.first)+'. Con cinco orígenes, '+time(s.value)+'. '+(s.fp?'Aquí persiste un falso positivo.':s.error!=null?'Error absoluto de '+time(s.error)+'.':s.first!=null?'La comprobación de estabilidad descartó la cifra.':'El lector se abstuvo.');
+ $('decision').textContent=local?'El archivo contiene imágenes personales. Consérvalo en un lugar privado.':'Las muestras iniciales de los dos primeros videos son idénticas hasta que en el segundo se detiene el cambio de color. Ejemplos elegidos para inspeccionar aciertos y fallos. Los resultados globales incluyen también las abstenciones.';
+ imgs=s.frames.map((v,j)=>{const im=new Image();im.onload=()=>{if(n===version&&j===idx)show(idx)};im.src='data:image/jpeg;base64,'+v;return im});
+ graph();show(local?0:Math.max(0,s.t.findIndex(t=>t>=zero+6.5)));
+}
+$('case').onchange=choose;
+$('zone').onchange=()=>{zone=+$('zone').value;graph();show(idx)};
+$('method').onchange=()=>{mode=$('method').value;$('leftName').textContent=$('method').selectedOptions[0].textContent;show(idx)};
+$('time').oninput=e=>go(e.target.value);
+$('end').onclick=()=>go(s.t.length-1);$('initial').onclick=()=>go(0);
+$('press').onclick=()=>go(s.t.findIndex(t=>t>=zero-.85));$('release').onclick=()=>go(s.t.findIndex(t=>t>=zero));
+$('play').onclick=()=>{if(timer){stop();return}if(idx===s.t.length-1)show(0);$('play').textContent='Pausar';timer=setInterval(()=>{if(idx===s.t.length-1)stop();else show(idx+1)},250)};
+function compare(){
+ const audit=results.opticalAudit;
+ $('audit').hidden=$('cohort').value!=='all';
+ $('auditText').textContent='Con los mismos criterios, las zonas fijas aportaron '+audit.fijo.added.hit+' aciertos nuevos. La red sola aportó '+audit.red.added.hit+' y la red con contornos, '+audit.anclado.added.hit+'. Al sustituir las posiciones por las coordenadas conocidas del simulador se obtuvieron '+audit.simulador.added.hit+'. Esta última prueba solo sirve para estudiar los errores.';
+ const g=audit.anclado.diagnostic.giro;
+ $('auditFailure').textContent='Con giro y reflejos intensos quedaron '+g.previouslyUnmeasured+' rellenos lentos sin cifra. En '+g.failedChecks.vuelta+' de ellos el color final no concordó con el reposo según los criterios del lector.';
+ const r=results.groups[$('cohort').value],a=r.slow;
+ $('count').textContent=r.hands+' manos simuladas. Cada una aporta un relleno lento, uno más corto y cuatro controles sin cruce.';
+ $('rows').innerHTML=[['Cifras válidas',v=>v.valid+'/'+v.crossings],['Cobertura',v=>fmt(100*v.coverage,1)+' %'],['Aciertos',v=>v.hit+'/'+v.crossings],['Error medio',v=>v.mae==null?'—':fmt(v.mae,3)+' s'],['Falsos positivos',v=>v.falseControl+'/'+v.controls],['Anticipaciones',v=>v.early]].map(([label,f],j)=>'<tr><td>'+label+'</td>'+['base','first','zonas'].map(k=>'<td>'+f((j<4?a:r.total)[k])+'</td>').join('')+'</tr>').join('');
+ $('tracking').textContent='Error medio en la imagen de 48 × 80 píxeles. Con la red sola, '+fmt(r.track.raw.mean)+' px. Al dejar las zonas fijas, '+fmt(r.track.still.mean)+' px. Con la red y los contornos, '+fmt(r.track.e.mean)+' px.';
+ $('title').textContent=r.extra.zonas.hit===1?'El filtro conservó un acierto nuevo':'El filtro conservó '+r.extra.zonas.hit+' aciertos nuevos';
+ $('summary').textContent='Hubo '+r.uncertainty.newErrors+' falsos positivos nuevos. Quedan '+r.total.zonas.fp+' en total. '+(r.extra.zonas.valid?'El error medio de las cifras válidas añadidas fue de '+fmt(r.extra.zonas.mae,3)+' s.':'No se añadieron cifras válidas.');
+}
+$('cohort').onchange=compare;if(!local)compare();choose();
+</script></body></html>
