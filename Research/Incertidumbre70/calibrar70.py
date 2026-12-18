@@ -5,10 +5,14 @@ from evaluar61 import score
 
 from bandas70 import calibration, supervised
 from lotes70 import table
-from politica70 import POLICY, decide, profile, sources
+from politica70 import POLICY, decide, expanded, profile, sources
 
 
-def build():
+def build(preview=False):
+    from banco70 import SETS
+    from seguridad70 import IDS, NAME
+
+    SETS[NAME] = IDS
     if POLICY.exists():
         raise FileExistsError("La política ya está cerrada")
     # Una guarda frente al máximo de los controles con señal suficiente de desarrollo.
@@ -28,7 +32,7 @@ def build():
         record = r["seed"], target, a["p"]
         regular.append(record)
         if a["tier"]:
-            specific.append(record)
+            specific.append((r["seed"], target, expanded(a, p["signal"])))
     assert len({r[0] for r in regular}) == 144
     general = calibration(regular)
     try:
@@ -48,16 +52,22 @@ def build():
         fallback=fallback,
         checks={},
     )
-    for name in ("69-ajuste", "verifica", "calibra", "69-limites"):
+    partitions = ["69-ajuste", "verifica", "calibra", "69-limites"]
+    if not preview:
+        partitions.append(NAME)
+    for name in partitions:
         checks = []
         for r, _, p in table(name):
             trial, why = decide(p["reference"], p["signal"], cfg)
             checks.append(score(r, trial))
         cfg["checks"][name] = {k: sum(e[k] for e in checks) for k in ("valid", "hit", "fp")}
     cfg["enabled"] = not any(s["fp"] for s in cfg["checks"].values())
-    save(POLICY, cfg)
+    if not preview:
+        save(POLICY, cfg)
     print({k: v for k, v in cfg.items() if k != "sources"})
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+
+    build("--previa" in sys.argv)

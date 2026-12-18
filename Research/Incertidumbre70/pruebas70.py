@@ -16,7 +16,9 @@ from politica70 import decide
 
 
 def splits():
-    sections = [*banco69.SETS.values(), *FRESH.values(), *SETS.values()]
+    from seguridad70 import IDS
+
+    sections = [IDS, *banco69.SETS.values(), *FRESH.values(), *SETS.values()]
     keys = [item for group in sections for item in group]
     assert len(keys) == len(set(keys))
     assert quantile(range(1, 145)) == 131

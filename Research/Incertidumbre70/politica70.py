@@ -18,6 +18,10 @@ def sources():
     names = [
         "Plan.md",
         "Contrastes.md",
+        "RevisionB.md",
+        "PoliticaA.json",
+        "seguridad70.py",
+        "pruebas70.py",
         "banco70.py",
         "referencia70.py",
         "extraer70.py",
@@ -78,6 +82,18 @@ def profile(v, s):
     )
 
 
+def expanded(a, s):
+    """Aumentar la escala superior ante residuos contradictorios y cambios por debajo del ruido."""
+    w = s["sample"]
+    p = a["p"].copy()
+    d, lo, hi, std = p["d"]
+    r = np.array(w["end"]) / np.maximum(1.0, w["first"])
+    drift = max(0.0, max(r[0], r[2], r[3]) - d)
+    slope = max(0.0, w["noise"][2] - w["tail"][2]) / max(1.0, w["first"][2])
+    p["d"] = [d, lo, hi + drift + slope, std]
+    return p
+
+
 def decide(v, s, cfg):
     if v is None or s is None:
         return None, "sin seguimiento"
@@ -92,17 +108,22 @@ def decide(v, s, cfg):
         return None, "referencia óptica débil"
     if a["value"] <= cfg["threshold"]:
         return None, "riesgo de detención"
-    if abs(a["t"] - a["old"]) > 0.75 or max(a["t"], a["old"]) > 9.45:
+    if abs(a["t"] - a["old"]) > 0.50 or max(a["t"], a["old"]) > 9.45:
         return None, "relojes discordantes"
     w = s["sample"]
+    if w["first"][0] > 1.25 * a["amp"]:
+        return None, "excursión óptica excesiva"
     if (
-        w["tail"][2] <= 0
+        w["tail"][2] <= max(0.20, w["noise"][2])
         or w["regions"][2] < 9
         or min(w["first"][1:3]) < 4
         or abs(w["end"][2]) > 0.20 * w["first"][2]
     ):
         return None, "falange y pulpejo discordantes"
-    b = intervals(a["p"], cfg["tier"])
+    # Dos testigos independientes del reloj conservan simultáneamente un residuo positivo.
+    if all(w["end"][j] > max(0.5, w["noise"][j]) for j in (0, 2)):
+        return None, "residuo visible en ambas señales"
+    b = intervals(expanded(a, s), cfg["tier"])
     if b["d"]["upper"] >= 0.10:
         return None, "déficit incierto"
     if b["g"]["upper"] >= 0.17 * a["amp"]:

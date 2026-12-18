@@ -8,11 +8,11 @@ from capas66 import save
 from confirmar69 import proposal
 from decision69 import checked as rule69
 from evaluar61 import score, stats
-from politica70 import checked, decide
 
 from banco70 import HERE, TEST
 from bandas70 import AXES, audit, components, intervals, supervised
 from lotes70 import PAST, table
+from politica70 import checked, decide, expanded, profile
 
 
 def batch(name, config):
@@ -27,6 +27,9 @@ def batch(name, config):
             assert new is base
         comp = components(s) if s else None
         bands = intervals(comp, config["calibration"]) if comp else {}
+        a = profile(v, s) if s else None
+        tier = expanded(a, s) if a and a["tier"] else None
+        conditional = intervals(tier, config["tier"]) if tier else {}
         screen = None
         if s and np.mean(s["z"]) > 0:
             screen = dict(t90=comp["t"][0], at=v["start"] + 9.90)
@@ -42,6 +45,8 @@ def batch(name, config):
             why=reason,
             state=p["state"],
             comp=comp,
+            tier=tier,
+            conditional=conditional,
             bands=bands,
             truth=target,
             detected=v and v["start"],
@@ -144,6 +149,9 @@ def export(data):
                 "veredicto_70",
                 "retirada_real",
                 "retirada_estimada",
+                "d_cota_grupo",
+                "g_cota_grupo",
+                "t_cota_grupo",
                 *[
                     k + "_" + v
                     for k in AXES
@@ -168,6 +176,7 @@ def export(data):
                 a["why"],
                 r["start"],
                 a["detected"],
+                *[a["conditional"].get(k, {}).get("upper") for k in AXES],
             ]
             for k in AXES:
                 z = a["bands"].get(k, {})
@@ -189,8 +198,18 @@ def run():
         print(name, metrics(data)["added"], flush=True)
     fresh = groups["examen"] + groups["replica"]
     hist = sum([groups[k] for k in PAST], [])
-    export(fresh + groups["borde"] + hist)
+    export(fresh + groups["borde"] + groups["escalera"] + hist)
     calibration["total"] = compare(fresh, config["calibration"])
+    for key, subset in [(k, groups[k]) for k in TEST] + [("total", fresh)]:
+        for label, records in [
+            ("estrato", subset),
+            ("estrato_control", [v for v in subset if v["r"]["T"] is None]),
+            ("estrato_rescate", [v for v in subset if v["extra"]]),
+        ]:
+            calibration[key][label] = {
+                k: audit([(v["r"], v["tier"], v["truth"]) for v in records], k, config["tier"])
+                for k in AXES
+            }
     allrows = {**groups, "total": fresh, "previos": hist}
     for attr in ("glove", "auto", "amplitude", "fingers", "law", "condition", "pressure"):
         for x in sorted(set(v["r"][attr] for v in fresh)):

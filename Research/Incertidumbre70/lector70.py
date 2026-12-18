@@ -4,7 +4,7 @@ from lector_b69 import LectorB69
 
 from bandas70 import components, intervals
 from inferir70 import load, predict
-from politica70 import checked, decide
+from politica70 import checked, decide, expanded, profile
 
 
 class Lector70(LectorB69):
@@ -21,6 +21,8 @@ class Lector70(LectorB69):
         s = predict(self.ensemble, result["obs"])[0]
         bands = intervals(components(s), self.policy["calibration"])
         proposal, why = decide(result["vote"], s, self.policy)
+        a = profile(result["vote"], s)
+        result["conditional"] = intervals(expanded(a, s), self.policy["tier"]) if a["tier"] else None
         result.update(signal=s, intervals=bands, proposal=proposal, why=why, previous=result["event"])
         if result["event"] is None:
             result.update(event=proposal, reason=why)
