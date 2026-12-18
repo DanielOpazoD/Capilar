@@ -15,16 +15,30 @@ from textura71 import extract
 from bancos76 import HERE, HOME, NEW  # isort: skip
 from banco74 import series
 from base74 import read
-from evaluar76 import evaluate
-from lector76 import Lector76
 
+from evaluar_b76 import GROUP, additional
 from inferir76 import predict
+from lector76 import Lector76
+from politica_b76 import verify
 
 OUT = HERE.parents[2] / "outputs" / "Capilar-76"
 
 
 def examples(rows):
     choices = [
+        (
+            "76B · Cruce con rebote",
+            lambda r: r["group"] != GROUP and r["branch"] and r["T"] > 4,
+        ),
+        (
+            "76B · Cruce rápido",
+            lambda r: r["group"] != GROUP and r["branch"] and r["T"] < 4,
+        ),
+        (
+            "Comprobación · Error nuevo",
+            lambda r: r["group"] == GROUP and r["75C"]["hit"] and not r["76"]["hit"],
+        ),
+        ("Comprobación · Acierto", lambda r: r["group"] == GROUP and r["76"]["hit"]),
         ("Nueva cifra acertada", lambda r: not r["before"] and r["76"]["hit"]),
         (
             "Corrección del tiempo",
@@ -94,6 +108,8 @@ def film(reader, r):
         after=r["76"]["seconds"],
         why=r["why"],
         fp=r["76"]["fp"],
+        final=r["76B"]["seconds"],
+        branch=r["branch"],
         weights=r["route"]["weights"],
         clocks=d["clock"],
         mix=r["route"]["mix"],
@@ -110,7 +126,8 @@ def film(reader, r):
 def main():
     torch.set_num_threads(2)
     cv.setNumThreads(1)
-    rows = [r for g in NEW for r in evaluate(g) if r["name"] in ("examen", "replica")]
+    verify()
+    rows = [r for g in NEW for r in additional(g) if r["name"] in ("examen", "replica")]
     reader = Lector76()
     pairs = []
     for title, a, b in examples(rows):
@@ -124,10 +141,10 @@ def main():
             )
         )
     assert len(pairs) >= 3
-    res = read(HERE / "Resultados.json")
+    res = read(HERE / "ResultadosB.json")
 
     data = dict(
-        groups={k: res["groups"][k] for k in ("nuevas", *NEW)},
+        groups={k: res["groups"][k] for k in ("examen76", *NEW)},
         pairs=pairs,
     )
     dst = OUT / "Laboratorio-76.html"

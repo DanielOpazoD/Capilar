@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 76](Research/Luz76/README.md) separó la luz vecina del color del pulpejo y calibró cuatro relojes. En 640 cruces simulados pasó de 44 a 47 aciertos a menos de medio segundo con las mismas 68 cifras. En la comprobación de 76B, con otros 240 cruces, mantuvo 25 cifras y bajó de 18 a 17 aciertos. No hubo falsos nuevos en 44.320 registros. La cobertura no mejoró en las manos independientes y el lector instalado sigue igual.
+
 La [ronda 75](Research/Especialistas75/README.md) comparó cuatro relojes y un selector aprendido. En 720 cruces simulados conservó las 83 cifras válidas de 74B y pasó de 57 a 58 aciertos sin nuevos falsos. La prueba adicional de 75C mantuvo 32 de 320 cifras válidas. No se confirmó un aumento de cobertura y se conserva la aplicación sin cambios.
 
 La [ronda 74](Research/Revision74/README.md) entrenó 33 redes con tiempos mixtos y añadió una prueba temprana de luz. En la confirmación con 240 cruces simulados, 74B mantuvo las 20 cifras válidas de 73R y pasó de 9 a 11 aciertos a menos de medio segundo. El error medio bajó de 0,576 a 0,496 s. No añadió falsos positivos, pero la cobertura se mantuvo en 8,33 %. El lector continúa en investigación.

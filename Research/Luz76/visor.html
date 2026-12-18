@@ -9,6 +9,8 @@
 .cells span{border-radius:6px;padding:9px 1px;text-align:center;display:grid;gap:6px;font-size:13px}.cells b{font-size:11px}
 @media(max-width:850px){.cells{grid-template-columns:repeat(7,minmax(0,1fr))}}
 @media(max-width:490px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}#layer{width:100%;min-width:0}}
+.card+.card{margin-top:16px}.numbers{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:690px){.numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.columns table{font-size:12px}}
 </style>
 <main>
 <header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#00746c"/><path d="M6 22C17 22 12 10 21 10H26" stroke="white" fill="none" stroke-width="3"/></svg> Capilar 76</strong><span>Laboratorio · Simulación</span></header>
@@ -20,15 +22,15 @@
 <div class="legend"><span>Reconstrucción</span><span>Simulador</span><span>90 %</span></div>
 <svg id="curve" viewBox="0 0 650 194" role="img" aria-label="Porcentaje recuperado durante los diez segundos desde la retirada"></svg>
 <div class="ctrl"><button id="play" class="primary">Reproducir</button><button id="prev" aria-label="Retroceder 0,25 s">−</button><input type="range" id="scrub" min="-1.5" max="9.89" step=".01" aria-label="Segundos desde la retirada"><button id="next" aria-label="Avanzar 0,25 s">+</button><button id="zero">Retirada</button></div>
-<div class="numbers"><div>T90 simulado<b id="truth"></b></div><div>Capilar 75C<b id="old"></b></div><div>Capilar 76<b id="current"></b></div></div>
+<div class="numbers"><div>T90 simulado<b id="truth"></b></div><div>Capilar 75C<b id="old"></b></div><div>Capilar 76<b id="current"></b></div><div>Capilar 76B<b id="final"></b></div></div>
 <p id="comment"></p></div></div>
 <p class="foot note">Las cifras corresponden al análisis completo. El control de tiempo recorre la grabación desde 1,5 s antes de la retirada. El 90 % se refiere a la recuperación del color del tejido comprimido.</p>
 </section>
 <section class="card"><div class="spread"><h2>Las 13 zonas en este instante</h2><select id="layer" aria-label="Capa de análisis"><option value="spatial">Recuperación estimada</option><option value="reference">Luz estimada desde los vecinos</option><option value="signal">Señal corregida del tejido</option></select></div>
 <div class="cells" id="cells"></div><p id="keys"></p></section>
 <div class="columns"><section class="card"><h2>Cómo se combinan los relojes</h2><p class="key">El selector pondera cada reloj tras comparar sus errores en otras manos.</p><table><thead><tr><th>Reloj</th><th>Tiempo</th><th>Peso</th><th>Error previsto</th></tr></thead><tbody id="votes"></tbody></table><p id="explain"></p></section>
-<section class="card"><div class="spread"><h2>Pruebas nuevas</h2><select id="group" aria-label="Conjunto de prueba"><option value="nuevas">Conjunto</option><option value="prueba76">Principal</option><option value="replica76">Réplica</option></select></div>
-<table><thead><tr><th>Resultado</th><th>75C</th><th>76</th></tr></thead><tbody id="results"></tbody></table><p id="summary"></p></section></div>
+<section class="card"><div class="spread"><h2>Pruebas nuevas</h2><select id="group" aria-label="Conjunto de prueba"><option value="examen76">Dos pruebas iniciales</option><option value="prueba76">Principal</option><option value="replica76">Réplica</option><option value="extra76">Comprobación adicional</option></select></div>
+<table><thead><tr><th>Resultado</th><th>75C</th><th>76</th><th>76B</th></tr></thead><tbody id="results"></tbody></table><p id="summary"></p></section></div>
 <section class="card" id="luz"><h2>¿Qué cambiaría con otra iluminación?</h2>
 <p>Se modifica la señal extraída de la película elegida para comprobar si la estimación se mantiene. Cada fila muestra la mezcla neuronal antes del ajuste del selector.</p>
 <table><thead><tr><th>Prueba</th><th>Mezcla</th><th>Cambio absoluto</th></tr></thead><tbody id="stress"></tbody></table>
@@ -41,10 +43,10 @@ const $=s=>document.getElementById(s), V=$('clip'), fmt=(x,p=2)=>Number(x).toFix
 let pair=0,arm=0,film,elapsed=2;
 const names=['Rápido','Intermedio','Lento','General'];
 function result(){
- const g=data.groups[$('group').value],r=g.ordinarios,b=r['75C'],c=r['76'];
- function line(k,a,b){return '<tr><td>'+k+'</td><td>'+a+'</td><td>'+b+'</td></tr>'}
- $('results').innerHTML=line('Cifras válidas',b.valid+' / '+b.crossings,c.valid+' / '+c.crossings)+line('Cobertura',rate(b.coverage),rate(c.coverage))+line('Aciertos < 0,50 s',b.hit,c.hit)+line('Error medio absoluto',fmt(b.mae,3)+' s',fmt(c.mae,3)+' s')+line('Falsos en controles',b.false_control+' / '+b.controls,c.false_control+' / '+c.controls)+line('Emisiones prematuras',b.early,c.early);
- $('summary').textContent='Falsos nuevos en tomas ordinarias, con luz temprana y con luz tardía, respectivamente, '+[r,g.temprana,g.reto].map(x=>x.newFP.length).join(', ')+'. Las pruebas de luz incluyen '+(g.temprana['76'].total+g.reto['76'].total)+' variantes.';
+ const k=$('group').value,g=data.groups[k],r=g.ordinarios,ms=['75C','76','76B'];
+ function line(label,value){return '<tr><td>'+label+'</td>'+ms.map(m=>'<td>'+value(r[m])+'</td>').join('')+'</tr>'}
+ $('results').innerHTML=line('Cifras válidas',v=>v.valid+' / '+v.crossings)+line('Cobertura',v=>rate(v.coverage))+line('Aciertos < 0,50 s',v=>v.hit)+line('Aciertos entre cifras',v=>rate(v.precision))+line('Error medio',v=>fmt(v.mae,3)+' s')+line('Falsos ordinarios',v=>v.false_control+' / '+v.controls)+line('Falsos con luz alterada',v=>(g.temprana['76B'].fp+g.reto['76B'].fp)+' / '+(g.temprana['76B'].total+g.reto['76B'].total));
+ $('summary').textContent=(k==='extra76'?'Estas 120 manos se mantuvieron apartadas al desarrollar 76B.':'76 se fijó antes de estas pruebas. Los resultados de 76B aquí son exploratorios porque ya se habían visto estas manos.')+' Falsos adicionales de 76B en todos los controles de este grupo, '+[r,g.temprana,g.reto].reduce((n,v)=>n+v.newFP.length,0)+'.';
 }
 function axes(){
  const X=t=>38+59.2*t,Y=p=>162-Math.min(118,Math.max(-7,p))*1.21;
@@ -80,10 +82,10 @@ function change(a,initial=false){
  const p=data.pairs[pair];film=p.films[arm];
  const t=initial?Math.min(9.6,p.films[0].T+.4):elapsed;
  $('truth').textContent=film.T?sec(film.T):'Sin cruce';
- $('old').textContent=sec(film.before);$('current').textContent=sec(film.after);
+ $('old').textContent=sec(film.before);$('current').textContent=sec(film.after);$('final').textContent=sec(film.final);
  $('comment').className=film.fp?'warn':'';
- $('comment').textContent=film.fp?'Falso positivo. Se emitió una cifra sin cruce observado.':film.after!=null?('Error absoluto de '+sec(Math.abs(film.after-film.T))+'. '+(film.before==null?'75C se había abstenido.':film.why==='lectura conservada'?'Se conserva la lectura de 75C.':'Esta cifra revisa la anterior.')):('Sin medición por '+film.why+'.');
- $('source').textContent=(p.group==='prueba76'?'Prueba principal':'Réplica')+' · Mano '+p.seed+' · '+(film.glove?'Con guante':'Sin guante');
+ $('comment').textContent=film.branch?'76B añade una cifra exploratoria por '+film.branch+'. Error absoluto de '+sec(Math.abs(film.final-film.T))+'.':film.fp?'Falso positivo. Se emitió una cifra sin cruce observado.':film.after!=null?('Error absoluto de '+sec(Math.abs(film.after-film.T))+'. '+(film.before==null?'75C se había abstenido.':film.why==='lectura conservada'?'Se conserva la lectura de 75C.':'Esta cifra revisa la anterior.')):('Sin medición por '+film.why+'.');
+ $('source').textContent=(p.group==='prueba76'?'Prueba principal':p.group==='replica76'?'Réplica':'Comprobación adicional')+' · Mano '+p.seed+' · '+(film.glove?'Con guante':'Sin guante');
  $('votes').innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td><td>'+sec(film.clocks[i])+'</td><td><span class="bar"><i style="width:'+film.weights[i]*100+'%"></i></span>'+fmt(100*film.weights[i],0)+' %</td><td>'+sec(film.risk[i])+'</td></tr>').join('');
  $('explain').textContent='La mezcla del selector propone '+sec(film.mix)+'. Tras corregir el sesgo propone '+sec(film.candidate)+'. Estos tiempos presuponen un cruce. La decisión de emitir o conservar una cifra se toma por separado.';
  const tests=['Rampa inicial','Rampa intermedia','Rampa tardía','Pulso inicial','Pulso intermedio','Pulso tardío'];
