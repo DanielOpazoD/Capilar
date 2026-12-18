@@ -58,7 +58,6 @@ if __name__ in ("__main__", "__mp_main__"):
     setup()
 
 if __name__ == "__main__":
-
     mode = sys.argv.pop(1)
     if mode == "pintar":
         sim.main()
