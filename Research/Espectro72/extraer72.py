@@ -13,9 +13,9 @@ import numpy as np
 from capas66 import save, sha
 from muestras69 import decoder, first, load, pack, run
 from reposo69 import points
+from textura71 import extract
 
 from banco72 import ROOT, SETS
-from textura71 import extract
 
 
 def init():
