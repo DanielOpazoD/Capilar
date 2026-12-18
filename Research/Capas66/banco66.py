@@ -19,6 +19,8 @@ SETS = dict(
     verifica=(2302001, 32),
     ajuste=(2303001, 96),
     examen=(2304001, 160),
+    estable=(2305001, 128),
+    camara=(2306001, 96),
 )
 TRAIN = ("entrena", "verifica")
 
@@ -52,7 +54,20 @@ def work(arg):
     name, seed = arg
     folder = ROOT / name
     stage = "giro" if (seed % 4 in (0, 3)) else "usual"
+    if name in ("estable", "camara"):
+        stage = "usual"
     cfg, h = scene(seed, stage)
+    if name in ("estable", "camara"):
+        cfg.update(
+            move=0.35 * cfg["move"],
+            tilt=0.25 * cfg["tilt"],
+            roll51=0.0,
+            zoom51=0.0,
+            depth62=0.25 * cfg["depth62"],
+            shine62=0.0,
+        )
+        if name == "camara":
+            cfg.update(lag=1.9 if seed % 2 else 0.11, auto=True, crf=17 if seed % 4 < 2 else 25)
     rows = []
     rgb = []
     maps = []
