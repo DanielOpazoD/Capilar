@@ -59,7 +59,7 @@ def run():
                 else:
                     _, ambient, clean, _, _ = m.maps(batch)
                     vals.append(torch.stack([ambient[..., 0], clean[..., 0]]))
-            outputs.append(torch.stack(vals).median(0).values.cpu().numpy())
+            outputs.append(torch.stack(vals).cpu().median(0).values.numpy())
         return np.concatenate(outputs, 1)
 
     ambient, clean, regional, vote = compute(x, True)
