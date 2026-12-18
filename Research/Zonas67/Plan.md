@@ -1,0 +1,16 @@
+# Capilar 67 · Protocolo previo al entrenamiento
+
+17 de diciembre de 2026. Investigación sintética. El comparador es el lector 63 protegido que sigue en uso en el laboratorio tras 65 y 66. Conservar todas sus cifras e instantes. Estudiar por separado un segundo lector para sus abstenciones. El veto 66 no fue promovido. No consultar la reserva 2.1.5 ni enviar videos reales.
+
+## Medidas y límites
+
+- T90 desde el primer movimiento de retirada hasta que la masa de tejido comprimido recupera el 90 %. Observar hasta 10 s tras el inicio de la retirada. Solo muestrear desde el comienzo del video. Excluir el instante real, la duración total, la identidad y las etiquetas de las entradas de inferencia. No inferir la retirada restando diez segundos al final.
+- Distinguir 13 regiones fijas de tejido de las 13 bandas de demora del generador, cuyo eje es aleatorio. Registrar movimiento y visibilidad con referencia al material de la piel. Una zona cubierta carece de evidencia de color. Antes de identificar el dedo, las coordenadas iniciales solo se podrán recuperar retrospectivamente. Comprobar la identidad por error de posición y visibilidad, frente a dejar inmóvil la referencia. Entrenar también con inicios recortados. No afirmar identidad desde el reposo cuando varios dedos son indistinguibles.
+- Nueva decisión solo con imágenes observadas disponibles en ese instante. Preservar la abstención en ausencia de apoyo. Ningún caso puede compensar un error de otro caso. Se cuenta como falso positivo cualquier nueva cifra en un control o emitida antes del cruce real. Registrar también las emitidas tras el cruce con error de tiempo de 0,5 s o más. Un acierto exige error absoluto estrictamente inferior a 0,5 s.
+- Informar cobertura y aciertos sobre todos los cruces, errores sobre las cifras válidas, falsos positivos sobre los controles y anticipaciones por separado. Desglosar 6 a 9,5 s, condiciones de cámara y guantes. Conservar las mediciones previas. Para proponer el cambio exigir cero nuevos falsos positivos en cada examen, más aciertos y mayor cobertura en lentos, sin elevar el error medio. Si falla, mantener el lector anterior y describir los errores sin recalibrar con el examen.
+
+## Bancos
+
+Entrenamiento y verificación con semillas diferentes. En desarrollo fijar todas las reglas, incluido qué hacer si no se encuentra un umbral útil. Separar 144 manos para examen principal y 80 para otra exposición y compresión. Generar por mano dos cruces, un gemelo del lento que se detiene al 89,5 %, otro detenido de curso más corto, uno sin cambio de absorción y otro que sigue activo a los 10 s. Las parejas lentas comparten anatomía, demora, cámara y ley de recuperación hasta el punto de interrupción. Los fotogramas del prefijo deberán coincidir antes de la bifurcación. Separar manos completas, no fotogramas, entre usos. Los resultados anteriores de 66 sirven como referencia histórica. Los dos exámenes de esta ronda se abren solo después de fijar la política.
+
+Pruebas adicionales de recorte, cambio del futuro, retirada estimada, uso de las señales por zona y comparación con una regla basada en el reloj. No aceptar una mejora basada solo en la duración del archivo. Los controles con recuperación detenida cerca del 90 % son una prueba del instrumento, sin atribuir valor clínico a diferencias de décimas porcentuales.
