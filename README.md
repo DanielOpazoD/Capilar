@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 69](Research/Reposo69/README.md) separa la referencia de color de la compresión y mide el tiempo desde la retirada. En la confirmación independiente con 1.536 videos simulados, el candidato 69B añadió tres mediciones con error inferior a 0,5 s sin falsos positivos nuevos. No hubo ganancias en los rellenos de seis segundos o más. Sigue en investigación.
+
 El [laboratorio 61](Research/Secuencias61/README.md) entrenó redes con secuencias de imágenes en tres GPU. En 1.420 rellenos lentos simulados, frente a 60 pasó de 73 a 85 aciertos a menos de medio segundo. Hubo cuatro falsos positivos en ambos lectores sobre 1.136 controles. La versión 61 quedó en investigación porque falló el banco de estrés.
 
 La [ronda 60](Research/Trayectorias60/README.md) sigue 25 zonas del pulpejo y aprende a ponderar once estimaciones del T90. En 4.344 escenarios simulados, frente a 59 en los mismos archivos, las válidas pasaron de 654 a 665 y los aciertos de 439 a 458. El error medio bajó de 0,506 a 0,483 s, con los mismos 23 falsos. Entre 8 y 10 s hubo un único acierto de 238 cruces. El [lector de investigación](Research/Trayectorias60/Metodo.md) permanece separado de las aplicaciones Swift.

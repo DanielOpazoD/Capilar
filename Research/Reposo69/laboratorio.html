@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 69 · El color en reposo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f5;color:#183640;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1090px;margin:auto;padding:0 24px 44px}header,.row,.tools{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid #c7d8d9}header b{font-size:19px}header b i{display:inline-block;width:22px;height:22px;border-radius:50% 50% 50% 5%;background:#00756b;vertical-align:-3px;margin-right:9px}small,.hint{color:#496671;font-size:14px}header small{font-weight:600}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px;line-height:1.13;margin:24px 0 9px}p{margin:6px 0 14px}h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 10px}.panel{padding:21px;margin:18px 0;background:white;border:1px solid #d1e0e1;border-radius:18px}.case{display:grid;grid-template-columns:242px minmax(0,1fr);gap:26px;margin-top:17px}.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}figure{margin:0}figcaption{font-weight:600;font-size:13px;margin:0 0 6px}figure svg,figure img{display:block;border-radius:9px;width:100%;background:#132e36;aspect-ratio:3/5}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.legend span:before{content:"";display:inline-block;width:22px;vertical-align:4px;border-top:3px solid #00796c;margin-right:6px}.legend span+span:before{border-top:3px dashed #aa561a}#graph{width:100%;display:block;min-height:185px}select,button{font:inherit;font-weight:600;font-size:15px;border:1px solid #abc0c4;border-radius:9px;color:inherit;background:white;padding:10px 13px;max-width:100%}button{background:#006c63;color:#fff;cursor:pointer;border:0;min-width:88px}input{accent-color:#006c63;min-width:70px;width:100%;flex:1;cursor:pointer}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 12px}.results div{background:#edf5f5;border-radius:12px;padding:14px}.results b{display:block;font-size:21px;margin-top:1px}.note{padding:12px 15px;border-left:4px solid #a95c20;background:#fff7ee;color:#643c22;margin:12px 0 0}.pill{font-size:14px;padding:7px 12px;background:#d9efeb;border-radius:20px;color:#00564e;font-weight:650}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #deeaeb}th:first-child,td:first-child{text-align:left;padding-left:0}th{color:#44616c;font-size:14px}a{color:#006d68}summary{font-weight:600;cursor:pointer}details{margin-top:18px}.tools{gap:12px}.tools output{width:65px;font-weight:bold}.text{max-width:82ch}#facts{margin-top:12px;line-height:1.55}footer{padding:2px 0 12px}.gap{margin-top:24px}code{font-size:14px}
+@media(max-width:765px){main{padding:0 13px 20px}.case{grid-template-columns:minmax(0,1fr);gap:15px}.left{display:flex;gap:14px;align-items:center}.photos{width:53%;flex-shrink:0}.results{gap:6px}.results b{font-size:16px}.results div{padding:9px}.panel{padding:14px}header{gap:6px}#facts{margin-top:8px}.tools button{padding:9px}.legend{gap:12px}.results small{font-size:12px}select{width:100%}#graph{min-height:145px}}
+@media(max-width:420px){.results{grid-template-columns:1fr}.results div{display:flex;align-items:center;justify-content:space-between}.left{align-items:flex-start;flex-direction:column;gap:0}.photos{width:100%;max-width:204px}.legend{font-size:12px}.tools{gap:3px}header small{font-size:12px}}
+</style>
+<main>
+<header><b><i></i>Capilar 69</b><small>Investigación técnica · Videos simulados</small></header>
+<h1>¿Volvió el color del pulpejo?</h1>
+<p class="text">El reloj arranca con el primer movimiento de retirada del operador. El modelo sigue 13 zonas del pulpejo y comprueba el cambio de color hasta 9,9 segundos después.</p>
+<section class="panel"><div class="row"><h2>Explora la señal</h2><select id="case" aria-label="Secuencia simulada"></select></div>
+<div class="case"><div class="left"><div class="photos">
+<figure><figcaption>Reposo</figcaption><svg viewBox="0 0 48 80"><image id="pre" width="48" height="80"/><circle id="center" r="2.4" fill="none" stroke="#6bfede" stroke-width=".8"/></svg></figure>
+<figure><figcaption id="time">Tras soltar</figcaption><svg viewBox="0 0 48 80"><image id="current" width="48" height="80"/><g id="zones"></g></svg></figure></div>
+<div id="facts" class="hint"></div></div>
+<div><h3>Verde respecto al reposo · Niveles RGB</h3>
+<div class="legend"><span>Cámara</span><span>Reconstrucción</span></div>
+<svg id="graph" role="img" aria-label="Señal verde observada y reconstruida desde la retirada"></svg>
+<div class="tools"><button id="play">Reproducir</button><input aria-label="Segundos desde la retirada" id="slider" type="range" min="0" max="37" value="8"><output id="clock"></output></div>
+<small>El eje empieza en la retirada. Las muestras visibles comienzan a los 0,5 s. La línea horizontal en cero marca el reposo.</small></div></div>
+<div class="results"><div><small>T90 simulado</small><b id="real"></b></div><div><small>Propuesta de 69A</small><b id="old"></b></div><div><small>Propuesta de 69B</small><b id="new"></b></div></div>
+<p id="explanation" class="note"></p>
+</section>
+<section class="panel"><h2>¿Cuántos videos pudo medir?</h2>
+<p>Estos ensayos incluyen dos cruces y cuatro controles por mano. Los resultados de 69B en el primer banco son exploratorios porque su diseño ya conocía un error de ese banco.</p>
+<div class="table"><table><thead><tr><th>6.144 videos</th><th>Cifras válidas</th><th>Cobertura</th><th>Error &lt; 0,5 s</th><th>Falsos positivos</th><th>Error medio</th></tr></thead><tbody id="first"></tbody></table></div>
+<p class="hint">Cobertura entre 2.048 cruces. El error medio se calcula sobre las cifras válidas. Una emisión en un control o antes del cruce cuenta como falso positivo.</p>
+<h2 class="gap">Prueba independiente de 69B</h2><p id="held"></p><p id="absolute" class="note"></p>
+<div class="table"><table><thead><tr><th>Serie</th><th>Cruces</th><th>Cifras nuevas</th><th>Aciertos nuevos</th><th>FP nuevos</th><th>Ganancia</th></tr></thead><tbody id="second"></tbody></table></div>
+<p class="hint">Una ganancia de tres cifras sobre 512 cruces equivale a 0,59 puntos porcentuales. El intervalo del 95 % por remuestreo de manos abarca de 0 a 1,37 puntos. Las mediciones anteriores se conservan.</p></section>
+<section class="panel"><h2>¿Qué cambió en el reposo?</h2>
+<p>El criterio anterior incluía cuadros de presión. El nuevo separa la llegada del operador de su retirada y usa una ventana visible antes del contacto.</p>
+<div class="table"><table><thead><tr><th>Presión</th><th>Videos</th><th>Contacto incluido antes</th><th>Ahora</th><th>Seguimiento</th></tr></thead><tbody id="phase"></tbody></table></div>
+<p class="hint">Datos de las 352 manos con duración de presión variable. Se reconstruyó la antigua ventana de reposo con el mismo inicio estimado. Las frecuencias de muestreo son distintas.</p>
+<details><summary>Cómo leer las curvas y las abstenciones</summary><p>La línea verde muestra el promedio observado en el tejido respecto de su referencia. La línea discontinua es una estimación con luz constante. Ninguna línea expresa directamente el porcentaje de relleno. Un valor de cero en verde no confirma por sí solo el T90.</p>
+<p>La verdad del simulador es el instante en que la recuperación ponderada del pulpejo alcanza el 90 %. En la detención al 89,5 % no existe ese instante. Las redes ven la ventana completa antes de proponer una cifra. Los ejemplos se eligieron por su valor explicativo.</p></details></section>
+<footer><small>Capilar · 17 de diciembre de 2026 · Sin validación clínica. Este informe funciona localmente. <a href="Comparacion.csv">Descargar comparación</a> · <a href="Confirmacion-69B.csv">Descargar confirmación</a> · <a href="Banco-independiente.csv">Ver todo el banco independiente</a></small></footer>
+</main>
+<script>
+const data=/*DATOS*/,el=id=>document.getElementById(id),n=(a,d=2)=>a.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),seconds=a=>a===null?'Sin cifra':n(a)+' s';
+const choice=el('case'),bar=el('slider');let timer=null;
+data.demo.forEach((d,k)=>choice.add(new Option((k+1)+' · '+d.title,k)));
+function draw(){
+ const d=data.demo[+choice.value],j=+bar.value,t=d.t[j];
+ el('current').setAttribute('href',d.frames[j]);el('clock').textContent=seconds(t);el('time').textContent=seconds(t);
+ el('zones').innerHTML=d.pos[j].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i?'.64':'1.4')+'" fill="'+(i?'#9affe4':'#ffdc79')+'" stroke="#003530" stroke-width=".26"/>').join('');
+ const svg=el('graph'),W=Math.max(240,svg.clientWidth||640),H=W<440?194:224;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+ let vals=[...d.g,...d.corrected,0],lo=Math.floor(Math.min(...vals)/2)*2,hi=Math.max(2,Math.ceil(Math.max(...vals)/2)*2),x=i=>33+(W-54)*i/10,y=v=>H-32-(H-48)*(v-lo)/(hi-lo);
+ let s='<g font-size="12" fill="#4c6872">';
+ for(let a=0;a<=4;a++){let v=lo+(hi-lo)*a/4;s+='<line x1="33" x2="'+(W-16)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#deeaec"/><text x="27" y="'+(y(v)+4)+'" text-anchor="end">'+n(v,v%1?1:0)+'</text>'}
+ for(let a=0;a<=10;a+=2)s+='<text text-anchor="middle" x="'+x(a)+'" y="'+(H-10)+'">'+a+' s</text>';
+ s+='</g><path d="M33 '+y(0)+'H'+(W-16)+'" stroke="#96aab0"/><path d="M'+x(t)+' 10V'+(H-32)+'" stroke="#688b93" stroke-dasharray="3 3"/>';
+ for(let [series,color,dash] of [[d.corrected,'#aa561a','6 4'],[d.g,'#00796c','none']]){
+  s+='<path stroke-linejoin="round" stroke-width="2.6" fill="none" stroke="'+color+'" stroke-dasharray="'+dash+'" d="'+series.map((v,i)=>(i?'L':'M')+x(d.t[i])+' '+y(v)).join(' ')+'"/><circle cx="'+x(t)+'" cy="'+y(series[j])+'" r="4.3" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+ }
+ svg.innerHTML=s;
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Reproducir'}
+function change(){
+ stop();const d=data.demo[+choice.value];bar.value=8;
+ el('pre').setAttribute('href',d.refFrame);el('center').setAttribute('cx',d.origin[0]);el('center').setAttribute('cy',d.origin[1]);
+ el('facts').innerHTML='Presión de '+n(d.pressure,d.pressure%1?1:0)+' s '+(d.glove?'con':'sin')+' guante.<br>Retirada estimada en '+seconds(d.start)+' del archivo.';
+ for(let k of ['old','new','real'])el(k).textContent=(k==='real'&&d[k]===null)?'Sin cruce':seconds(d[k]);
+ el('explanation').textContent=[ 'La recuperación se detuvo al 89,5 %. Entre 0,75 y 1,25 s el verde promedió '+n(d.green)+' niveles sobre el reposo. Con una variación tardía de '+n(d.noise)+' niveles, 69B descarta la cifra que propuso 69A.', 'El lector previo se abstuvo. La señal de la cámara y la reconstruida apoyan la recuperación. El error absoluto de 69B es '+seconds(Math.abs(d.real-d.new))+'.', 'Esta recuperación sí llega al 90 %. Los tres relojes discrepan sobre el tiempo. La abstención evita dar una cifra incierta, pero reduce la cobertura.' ][+choice.value];
+ draw()
+}
+bar.oninput=()=>{stop();draw()};choice.onchange=change;window.addEventListener('resize',draw);
+el('play').onclick=()=>{if(timer){stop();return}if(+bar.value===37)bar.value=0;el('play').textContent='Pausa';timer=setInterval(()=>{bar.value=+bar.value+1;draw();if(+bar.value===37)stop()},250)};
+const row=(name,vals)=>'<tr><th>'+name+'</th>'+vals.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+for(let [name,r] of [['67 · Referencia',data.total.base],['69A',data.total.new],['69B · Exploratorio',data.b.exploratory.total.new]])el('first').innerHTML+=row(name,[r.valid,n(100*r.coverage)+' %',r.hit,r.fp,seconds(r.mae)]);
+const r=data.b.total.B;
+el('held').textContent='En 1.536 videos de 256 manos nuevas, 69B añadió tres mediciones. Las tres tuvieron un error inferior a medio segundo y correspondían a rellenos de menos de seis segundos sin guante. En la segunda serie, con otra óptica, la cobertura se mantuvo igual.';
+if(data.complete){
+ const {base:a,new:b}=data.complete.total;
+ el('absolute').textContent='La cobertura pasó del '+n(100*a.coverage)+' % al '+n(100*b.coverage)+' % ('+a.valid+' a '+b.valid+' cifras entre 512 cruces). Los falsos positivos se mantuvieron en '+b.fp+'. El error absoluto medio pasó de '+n(a.mae,3)+' a '+n(b.mae,3)+' s.';
+}
+for(let k of ['serieA','serieB','total']){let p=data.b[k].B; el('second').innerHTML+=row(({serieA:'General',serieB:'Otra óptica',total:'Total'})[k],[p.alone.crossings,p.added.valid,p.added.hit,p.fp,n(p.pp)+' pp'])}
+for(let [k,v] of Object.entries(data.pressure))el('phase').innerHTML+=row(n(+k,+k%1?1:0)+' s',[v.films,n(100*v.badLegacy/v.legacy,1)+' %',n(100*v.bad/v.selected,1)+' %',n(100*v.tracked/v.films,1)+' %']);
+change()
+</script></html>
