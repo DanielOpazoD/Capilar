@@ -1,0 +1,2798 @@
+{
+  "policy": {
+    "feature": "concordancia",
+    "above": 0.37057176729043323,
+    "removed": 5,
+    "lostValid": 6,
+    "lostHit": 3,
+    "affected": 4
+  },
+  "run": {
+    "restored": true,
+    "computeEstimateUSD": 0.7919029925546471,
+    "build": 585.700638,
+    "stages": [
+      {
+        "phase": "gpu",
+        "jobs": 3,
+        "seconds": 147.582285,
+        "client": 276.1396145420149
+      }
+    ]
+  },
+  "sets": {
+    "entrena": {
+      "hands": 256,
+      "files": 512,
+      "samples": 29608,
+      "minFPS": 20,
+      "maxFPS": 30
+    },
+    "verifica": {
+      "hands": 32,
+      "files": 64,
+      "samples": 3748,
+      "minFPS": 20,
+      "maxFPS": 30
+    },
+    "ajuste": {
+      "hands": 96,
+      "files": 576,
+      "samples": 33306,
+      "minFPS": 20,
+      "maxFPS": 30
+    },
+    "estable": {
+      "hands": 128,
+      "files": 768,
+      "samples": 44406,
+      "minFPS": 20,
+      "maxFPS": 30
+    },
+    "examen": {
+      "hands": 160,
+      "files": 960,
+      "samples": 55392,
+      "minFPS": 20,
+      "maxFPS": 30
+    },
+    "camara": {
+      "hands": 96,
+      "files": 576,
+      "samples": 33126,
+      "minFPS": 20,
+      "maxFPS": 30
+    }
+  },
+  "ajuste": {
+    "reader": {
+      "total": {
+        "base": {
+          "total": 576,
+          "crossings": 288,
+          "controls": 288,
+          "valid": 30,
+          "coverage": 0.10416666666666667,
+          "hit": 18,
+          "precision": 0.6,
+          "yield_hits": 0.0625,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.4827669074797916,
+          "p90": 1.0302016197893566
+        },
+        "red": {
+          "total": 576,
+          "crossings": 288,
+          "controls": 288,
+          "valid": 30,
+          "coverage": 0.10416666666666667,
+          "hit": 18,
+          "precision": 0.6,
+          "yield_hits": 0.0625,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.4827669074797916,
+          "p90": 1.0302016197893566
+        }
+      },
+      "hands": 96,
+      "identical": 34,
+      "held": [
+        {
+          "seed": 2303090,
+          "case": "detenido",
+          "score": 0.37894011040528613,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 1.7621106606337515
+          }
+        }
+      ],
+      "interval": {
+        "coverage": [
+          0.0,
+          0.0
+        ],
+        "hits": [
+          0.0,
+          0.0
+        ],
+        "fpPerControl": [
+          -0.010416666666666668,
+          0.0
+        ],
+        "mae": [
+          0.0,
+          0.0
+        ],
+        "handsWithFP": [
+          4,
+          3
+        ],
+        "handsWithHitLoss": 0
+      },
+      "rapido": {
+        "base": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 18,
+          "coverage": 0.1875,
+          "hit": 13,
+          "precision": 0.7222222222222222,
+          "yield_hits": 0.13541666666666666,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.34485279453128054,
+          "p90": 0.8531163854486856
+        },
+        "red": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 18,
+          "coverage": 0.1875,
+          "hit": 13,
+          "precision": 0.7222222222222222,
+          "yield_hits": 0.13541666666666666,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.34485279453128054,
+          "p90": 0.8531163854486856
+        }
+      },
+      "medio": {
+        "base": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 11,
+          "coverage": 0.11458333333333333,
+          "hit": 5,
+          "precision": 0.45454545454545453,
+          "yield_hits": 0.052083333333333336,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.6892981961654242,
+          "p90": 1.1994387089795415
+        },
+        "red": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 11,
+          "coverage": 0.11458333333333333,
+          "hit": 5,
+          "precision": 0.45454545454545453,
+          "yield_hits": 0.052083333333333336,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.6892981961654242,
+          "p90": 1.1994387089795415
+        }
+      },
+      "lento": {
+        "base": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 0.010416666666666666,
+          "hit": 0,
+          "precision": 0.0,
+          "yield_hits": 0.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.6933767650110356,
+          "p90": 0.6933767650110356
+        },
+        "red": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 0.010416666666666666,
+          "hit": 0,
+          "precision": 0.0,
+          "yield_hits": 0.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.6933767650110356,
+          "p90": 0.6933767650110356
+        }
+      },
+      "nulo": {
+        "base": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "detenido": {
+        "base": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "contacto": {
+        "base": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "giro": {
+        "base": {
+          "total": 288,
+          "crossings": 144,
+          "controls": 144,
+          "valid": 3,
+          "coverage": 0.020833333333333332,
+          "hit": 1,
+          "precision": 0.3333333333333333,
+          "yield_hits": 0.006944444444444444,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.6211948228968142,
+          "p90": 0.9176689294225076
+        },
+        "red": {
+          "total": 288,
+          "crossings": 144,
+          "controls": 144,
+          "valid": 3,
+          "coverage": 0.020833333333333332,
+          "hit": 1,
+          "precision": 0.3333333333333333,
+          "yield_hits": 0.006944444444444444,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.6211948228968142,
+          "p90": 0.9176689294225076
+        }
+      },
+      "usual": {
+        "base": {
+          "total": 288,
+          "crossings": 144,
+          "controls": 144,
+          "valid": 27,
+          "coverage": 0.1875,
+          "hit": 17,
+          "precision": 0.6296296296296297,
+          "yield_hits": 0.11805555555555555,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.4673860279890114,
+          "p90": 1.0812686798082494
+        },
+        "red": {
+          "total": 288,
+          "crossings": 144,
+          "controls": 144,
+          "valid": 27,
+          "coverage": 0.1875,
+          "hit": 17,
+          "precision": 0.6296296296296297,
+          "yield_hits": 0.11805555555555555,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.4673860279890114,
+          "p90": 1.0812686798082494
+        }
+      },
+      "guante": {
+        "base": {
+          "total": 282,
+          "crossings": 141,
+          "controls": 141,
+          "valid": 13,
+          "coverage": 0.09219858156028368,
+          "hit": 8,
+          "precision": 0.6153846153846154,
+          "yield_hits": 0.05673758865248227,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.4534484591849563,
+          "p90": 0.9446233066859665
+        },
+        "red": {
+          "total": 282,
+          "crossings": 141,
+          "controls": 141,
+          "valid": 13,
+          "coverage": 0.09219858156028368,
+          "hit": 8,
+          "precision": 0.6153846153846154,
+          "yield_hits": 0.05673758865248227,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.4534484591849563,
+          "p90": 0.9446233066859665
+        }
+      },
+      "sinGuante": {
+        "base": {
+          "total": 294,
+          "crossings": 147,
+          "controls": 147,
+          "valid": 17,
+          "coverage": 0.11564625850340136,
+          "hit": 10,
+          "precision": 0.5882352941176471,
+          "yield_hits": 0.06802721088435375,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.5051868973523128,
+          "p90": 1.0812686798082491
+        },
+        "red": {
+          "total": 294,
+          "crossings": 147,
+          "controls": 147,
+          "valid": 17,
+          "coverage": 0.11564625850340136,
+          "hit": 10,
+          "precision": 0.5882352941176471,
+          "yield_hits": 0.06802721088435375,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.5051868973523128,
+          "p90": 1.0812686798082491
+        }
+      },
+      "pass": true
+    },
+    "maps": {
+      "foto": {
+        "channels": {
+          "tejido": {
+            "dice": 0.98777745538526,
+            "precision": 0.9873857482256763,
+            "recall": 0.9881694734575592,
+            "positiveMAE": 0.019240511736327834,
+            "truth": 16998060,
+            "predicted": 17011552
+          },
+          "operador": {
+            "dice": 0.9733465223719445,
+            "precision": 0.9634002625789193,
+            "recall": 0.9835002973331504,
+            "positiveMAE": 0.027543184453061118,
+            "truth": 655830,
+            "predicted": 669513
+          },
+          "sombra": {
+            "dice": 0.7514835787089468,
+            "precision": 0.7446359637310351,
+            "recall": 0.7584583028529627,
+            "positiveMAE": 0.05183170426621492,
+            "truth": 65616,
+            "predicted": 66834
+          },
+          "reflejo": {
+            "dice": 0.8348892988205624,
+            "precision": 0.7815472808527598,
+            "recall": 0.8960460663539056,
+            "positiveMAE": 0.09205448303552198,
+            "truth": 1542818,
+            "predicted": 1768845
+          },
+          "huella": {
+            "dice": 0.6654286896984376,
+            "precision": 0.6512923300694796,
+            "recall": 0.6801923263924479,
+            "positiveMAE": 0.2420073860638072,
+            "truth": 760998,
+            "predicted": 794766
+          },
+          "deficit": {
+            "dice": 0.5970624261130327,
+            "precision": 0.5797626750979259,
+            "recall": 0.615426358863043,
+            "positiveMAE": 0.0721788615713621,
+            "truth": 409092,
+            "predicted": 434257
+          },
+          "relleno": {
+            "dice": 0.5494235682143367,
+            "precision": 0.5253776997003203,
+            "recall": 0.5757761077060372,
+            "positiveMAE": 0.05311631669704354,
+            "truth": 220749,
+            "predicted": 241925
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.041448763571321205,
+        "nullActivity": 0.02353927015531501,
+        "shadowDelta": 0.004119731299700409
+      },
+      "temporal": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9866639557627926,
+            "precision": 0.9846758383318669,
+            "recall": 0.9886601176840181,
+            "positiveMAE": 0.018728913831919918,
+            "truth": 16998060,
+            "predicted": 17066839
+          },
+          "operador": {
+            "dice": 0.9780319741486255,
+            "precision": 0.9781535444059256,
+            "recall": 0.9779104341063996,
+            "positiveMAE": 0.02955882097154716,
+            "truth": 655830,
+            "predicted": 655667
+          },
+          "sombra": {
+            "dice": 0.7972148048981017,
+            "precision": 0.7627567003132614,
+            "recall": 0.834933552792002,
+            "positiveMAE": 0.04051344694378492,
+            "truth": 65616,
+            "predicted": 71825
+          },
+          "reflejo": {
+            "dice": 0.8396040006363119,
+            "precision": 0.8229426340782071,
+            "recall": 0.8569539634616656,
+            "positiveMAE": 0.08029925341821308,
+            "truth": 1542818,
+            "predicted": 1606581
+          },
+          "huella": {
+            "dice": 0.8956362534603621,
+            "precision": 0.8826983887968679,
+            "recall": 0.9089590248594609,
+            "positiveMAE": 0.1130668111170658,
+            "truth": 760998,
+            "predicted": 783638
+          },
+          "deficit": {
+            "dice": 0.7510922525362125,
+            "precision": 0.6496634931057124,
+            "recall": 0.8900516265289959,
+            "positiveMAE": 0.06820320512158538,
+            "truth": 409092,
+            "predicted": 560464
+          },
+          "relleno": {
+            "dice": 0.7425121340144434,
+            "precision": 0.6621179426754304,
+            "recall": 0.8451272712447169,
+            "positiveMAE": 0.03036091703511663,
+            "truth": 220749,
+            "predicted": 281764
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.07077372428690276,
+        "nullActivity": 0.02577918997044944,
+        "shadowDelta": 0.0040857106481174315
+      },
+      "cromatico": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9874521387021632,
+            "precision": 0.9873146731060789,
+            "recall": 0.9875896425827418,
+            "positiveMAE": 0.017183957165495558,
+            "truth": 16998060,
+            "predicted": 17002794
+          },
+          "operador": {
+            "dice": 0.9811612558555673,
+            "precision": 0.9766381189637018,
+            "recall": 0.9857264839973774,
+            "positiveMAE": 0.02458135421839248,
+            "truth": 655830,
+            "predicted": 661933
+          },
+          "sombra": {
+            "dice": 0.7893934876941933,
+            "precision": 0.8643815741748277,
+            "recall": 0.7263777127529871,
+            "positiveMAE": 0.043998757918210646,
+            "truth": 65616,
+            "predicted": 55140
+          },
+          "reflejo": {
+            "dice": 0.8390777611131249,
+            "precision": 0.8616006425299069,
+            "recall": 0.8177024120797138,
+            "positiveMAE": 0.08050480098266968,
+            "truth": 1542818,
+            "predicted": 1464212
+          },
+          "huella": {
+            "dice": 0.8944933023096844,
+            "precision": 0.8948320800818493,
+            "recall": 0.8941547809586885,
+            "positiveMAE": 0.1110503112870446,
+            "truth": 760998,
+            "predicted": 760422
+          },
+          "deficit": {
+            "dice": 0.7590970633720342,
+            "precision": 0.7568989610547421,
+            "recall": 0.7613079698454137,
+            "positiveMAE": 0.05097200054757916,
+            "truth": 409092,
+            "predicted": 411475
+          },
+          "relleno": {
+            "dice": 0.787439028220903,
+            "precision": 0.7800879310421474,
+            "recall": 0.7949299883578181,
+            "positiveMAE": 0.030451668817682503,
+            "truth": 220749,
+            "predicted": 224949
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.0735936061880632,
+        "nullActivity": 0.004947633517700489,
+        "shadowDelta": 0.003716123229726994
+      },
+      "conjunto": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9887425240350846,
+            "precision": 0.9876945567465016,
+            "recall": 0.9897927175218819,
+            "positiveMAE": 0.016518689632242407,
+            "truth": 16998060,
+            "predicted": 17034169
+          },
+          "operador": {
+            "dice": 0.9821392851302685,
+            "precision": 0.9798104574667466,
+            "recall": 0.9844792095512557,
+            "positiveMAE": 0.02476853267029329,
+            "truth": 655830,
+            "predicted": 658955
+          },
+          "sombra": {
+            "dice": 0.819344218812167,
+            "precision": 0.8393082615436253,
+            "recall": 0.8003078517434772,
+            "positiveMAE": 0.0362733575962602,
+            "truth": 65616,
+            "predicted": 62567
+          },
+          "reflejo": {
+            "dice": 0.8479271050429025,
+            "precision": 0.8524353376981957,
+            "recall": 0.8434663064599972,
+            "positiveMAE": 0.07534099843069351,
+            "truth": 1542818,
+            "predicted": 1526585
+          },
+          "huella": {
+            "dice": 0.9045158166180906,
+            "precision": 0.896102003549026,
+            "recall": 0.9130891276981017,
+            "positiveMAE": 0.10314276245614774,
+            "truth": 760998,
+            "predicted": 775424
+          },
+          "deficit": {
+            "dice": 0.7803838190812469,
+            "precision": 0.7173976767020402,
+            "recall": 0.8554946075699353,
+            "positiveMAE": 0.05217473868006697,
+            "truth": 409092,
+            "predicted": 487841
+          },
+          "relleno": {
+            "dice": 0.781541144614255,
+            "precision": 0.724332873179201,
+            "recall": 0.8485610353840788,
+            "positiveMAE": 0.028477133868376765,
+            "truth": 220749,
+            "predicted": 258609
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.07218366533965122,
+        "nullActivity": 0.013343136562670077,
+        "shadowDelta": 0.0035635222023605215
+      }
+    }
+  },
+  "estable": {
+    "reader": {
+      "total": {
+        "base": {
+          "total": 768,
+          "crossings": 384,
+          "controls": 384,
+          "valid": 220,
+          "coverage": 0.5729166666666666,
+          "hit": 127,
+          "precision": 0.5772727272727273,
+          "yield_hits": 0.3307291666666667,
+          "fp": 17,
+          "early": 0,
+          "false_control": 17,
+          "mae": 0.534466081563156,
+          "p90": 1.222403854930695
+        },
+        "red": {
+          "total": 768,
+          "crossings": 384,
+          "controls": 384,
+          "valid": 214,
+          "coverage": 0.5572916666666666,
+          "hit": 124,
+          "precision": 0.5794392523364486,
+          "yield_hits": 0.3229166666666667,
+          "fp": 13,
+          "early": 0,
+          "false_control": 13,
+          "mae": 0.5341868654498014,
+          "p90": 1.2154257824220052
+        }
+      },
+      "hands": 128,
+      "identical": 227,
+      "held": [
+        {
+          "seed": 2305041,
+          "case": "rapido",
+          "score": 0.41652318835258484,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": false,
+            "error": 0.5198628487230741,
+            "seconds": 2.5036633546223603
+          }
+        },
+        {
+          "seed": 2305056,
+          "case": "detenido",
+          "score": 0.37929413964351016,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 2.535883800583753
+          }
+        },
+        {
+          "seed": 2305079,
+          "case": "rapido",
+          "score": 0.39270148674647015,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": false,
+            "error": 0.5799157637415755,
+            "seconds": 2.9010608231253836
+          }
+        },
+        {
+          "seed": 2305079,
+          "case": "medio",
+          "score": 0.4085427274306615,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": true,
+            "error": 0.268257843077361,
+            "seconds": 4.860513709705253
+          }
+        },
+        {
+          "seed": 2305092,
+          "case": "detenido",
+          "score": 0.43663522849480313,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 1.3132927040431128
+          }
+        },
+        {
+          "seed": 2305095,
+          "case": "lento",
+          "score": 0.38054603338241577,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": true,
+            "error": 0.17982946341544181,
+            "seconds": 6.904354043441121
+          }
+        },
+        {
+          "seed": 2305099,
+          "case": "detenido",
+          "score": 0.4501722902059555,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 2.782623248953705
+          }
+        },
+        {
+          "seed": 2305099,
+          "case": "contacto",
+          "score": 0.448007973531882,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 2.6646437253741424
+          }
+        },
+        {
+          "seed": 2305102,
+          "case": "rapido",
+          "score": 0.4645999576896429,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": false,
+            "error": 1.5073406634338415,
+            "seconds": 3.404618482663584
+          }
+        },
+        {
+          "seed": 2305119,
+          "case": "lento",
+          "score": 0.39017493029435474,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": true,
+            "error": 0.21134215524550015,
+            "seconds": 7.7336711518123655
+          }
+        }
+      ],
+      "interval": {
+        "coverage": [
+          -0.03125,
+          -0.0026041666666667407
+        ],
+        "hits": [
+          -0.01822916666666663,
+          0.0
+        ],
+        "fpPerControl": [
+          -0.023437500000000007,
+          0.0
+        ],
+        "mae": [
+          -0.011899399084280152,
+          0.008193598326015761
+        ],
+        "handsWithFP": [
+          12,
+          10
+        ],
+        "handsWithHitLoss": 3
+      },
+      "rapido": {
+        "base": {
+          "total": 128,
+          "crossings": 128,
+          "controls": 0,
+          "valid": 105,
+          "coverage": 0.8203125,
+          "hit": 70,
+          "precision": 0.6666666666666666,
+          "yield_hits": 0.546875,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.4446245919300276,
+          "p90": 0.9529588225729174
+        },
+        "red": {
+          "total": 128,
+          "crossings": 128,
+          "controls": 0,
+          "valid": 102,
+          "coverage": 0.796875,
+          "hit": 70,
+          "precision": 0.6862745098039216,
+          "yield_hits": 0.546875,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.432141792909357,
+          "p90": 0.9484023652282672
+        }
+      },
+      "medio": {
+        "base": {
+          "total": 128,
+          "crossings": 128,
+          "controls": 0,
+          "valid": 92,
+          "coverage": 0.71875,
+          "hit": 46,
+          "precision": 0.5,
+          "yield_hits": 0.359375,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.5938261126773197,
+          "p90": 1.2537377083608372
+        },
+        "red": {
+          "total": 128,
+          "crossings": 128,
+          "controls": 0,
+          "valid": 91,
+          "coverage": 0.7109375,
+          "hit": 45,
+          "precision": 0.4945054945054945,
+          "yield_hits": 0.3515625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.597403785969627,
+          "p90": 1.2576544400396048
+        }
+      },
+      "lento": {
+        "base": {
+          "total": 128,
+          "crossings": 128,
+          "controls": 0,
+          "valid": 23,
+          "coverage": 0.1796875,
+          "hit": 11,
+          "precision": 0.4782608695652174,
+          "yield_hits": 0.0859375,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.707171888040348,
+          "p90": 1.587045102299921
+        },
+        "red": {
+          "total": 128,
+          "crossings": 128,
+          "controls": 0,
+          "valid": 21,
+          "coverage": 0.1640625,
+          "hit": 9,
+          "precision": 0.42857142857142855,
+          "yield_hits": 0.0703125,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.7558943717270031,
+          "p90": 1.5988575153727833
+        }
+      },
+      "nulo": {
+        "base": {
+          "total": 128,
+          "crossings": 0,
+          "controls": 128,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 128,
+          "crossings": 0,
+          "controls": 128,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "detenido": {
+        "base": {
+          "total": 128,
+          "crossings": 0,
+          "controls": 128,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 9,
+          "early": 0,
+          "false_control": 9,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 128,
+          "crossings": 0,
+          "controls": 128,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 6,
+          "early": 0,
+          "false_control": 6,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "contacto": {
+        "base": {
+          "total": 128,
+          "crossings": 0,
+          "controls": 128,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 8,
+          "early": 0,
+          "false_control": 8,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 128,
+          "crossings": 0,
+          "controls": 128,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 7,
+          "early": 0,
+          "false_control": 7,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "usual": {
+        "base": {
+          "total": 768,
+          "crossings": 384,
+          "controls": 384,
+          "valid": 220,
+          "coverage": 0.5729166666666666,
+          "hit": 127,
+          "precision": 0.5772727272727273,
+          "yield_hits": 0.3307291666666667,
+          "fp": 17,
+          "early": 0,
+          "false_control": 17,
+          "mae": 0.534466081563156,
+          "p90": 1.222403854930695
+        },
+        "red": {
+          "total": 768,
+          "crossings": 384,
+          "controls": 384,
+          "valid": 214,
+          "coverage": 0.5572916666666666,
+          "hit": 124,
+          "precision": 0.5794392523364486,
+          "yield_hits": 0.3229166666666667,
+          "fp": 13,
+          "early": 0,
+          "false_control": 13,
+          "mae": 0.5341868654498014,
+          "p90": 1.2154257824220052
+        }
+      },
+      "guante": {
+        "base": {
+          "total": 360,
+          "crossings": 180,
+          "controls": 180,
+          "valid": 104,
+          "coverage": 0.5777777777777777,
+          "hit": 59,
+          "precision": 0.5673076923076923,
+          "yield_hits": 0.3277777777777778,
+          "fp": 6,
+          "early": 0,
+          "false_control": 6,
+          "mae": 0.5246056101166402,
+          "p90": 0.9753822235254908
+        },
+        "red": {
+          "total": 360,
+          "crossings": 180,
+          "controls": 180,
+          "valid": 103,
+          "coverage": 0.5722222222222222,
+          "hit": 59,
+          "precision": 0.5728155339805825,
+          "yield_hits": 0.3277777777777778,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.515064493094143,
+          "p90": 0.9648604130881142
+        }
+      },
+      "sinGuante": {
+        "base": {
+          "total": 408,
+          "crossings": 204,
+          "controls": 204,
+          "valid": 116,
+          "coverage": 0.5686274509803921,
+          "hit": 68,
+          "precision": 0.5862068965517241,
+          "yield_hits": 0.3333333333333333,
+          "fp": 11,
+          "early": 0,
+          "false_control": 11,
+          "mae": 0.5433065042393427,
+          "p90": 1.3512545946782022
+        },
+        "red": {
+          "total": 408,
+          "crossings": 204,
+          "controls": 204,
+          "valid": 111,
+          "coverage": 0.5441176470588235,
+          "hit": 65,
+          "precision": 0.5855855855855856,
+          "yield_hits": 0.31862745098039214,
+          "fp": 8,
+          "early": 0,
+          "false_control": 8,
+          "mae": 0.5519310488068538,
+          "p90": 1.3561576837628513
+        }
+      },
+      "pass": true
+    }
+  },
+  "examen": {
+    "reader": {
+      "total": {
+        "base": {
+          "total": 960,
+          "crossings": 480,
+          "controls": 480,
+          "valid": 53,
+          "coverage": 0.11041666666666666,
+          "hit": 37,
+          "precision": 0.6981132075471698,
+          "yield_hits": 0.07708333333333334,
+          "fp": 11,
+          "early": 0,
+          "false_control": 11,
+          "mae": 0.40873363628489773,
+          "p90": 0.9722908919995251
+        },
+        "red": {
+          "total": 960,
+          "crossings": 480,
+          "controls": 480,
+          "valid": 53,
+          "coverage": 0.11041666666666666,
+          "hit": 37,
+          "precision": 0.6981132075471698,
+          "yield_hits": 0.07708333333333334,
+          "fp": 8,
+          "early": 0,
+          "false_control": 8,
+          "mae": 0.40873363628489773,
+          "p90": 0.9722908919995251
+        }
+      },
+      "hands": 160,
+      "identical": 61,
+      "held": [
+        {
+          "seed": 2304018,
+          "case": "detenido",
+          "score": 0.41535323361555737,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 2.8700503263772807
+          }
+        },
+        {
+          "seed": 2304046,
+          "case": "detenido",
+          "score": 0.39482592542966205,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 2.023425801460664
+          }
+        },
+        {
+          "seed": 2304141,
+          "case": "detenido",
+          "score": 0.4138298084338506,
+          "before": {
+            "valid": false,
+            "fp": true,
+            "early": false,
+            "hit": false,
+            "error": null,
+            "seconds": 1.8725120622945075
+          }
+        }
+      ],
+      "interval": {
+        "coverage": [
+          0.0,
+          0.0
+        ],
+        "hits": [
+          0.0,
+          0.0
+        ],
+        "fpPerControl": [
+          -0.014583333333333332,
+          0.0
+        ],
+        "mae": [
+          0.0,
+          0.0
+        ],
+        "handsWithFP": [
+          10,
+          8
+        ],
+        "handsWithHitLoss": 0
+      },
+      "rapido": {
+        "base": {
+          "total": 160,
+          "crossings": 160,
+          "controls": 0,
+          "valid": 35,
+          "coverage": 0.21875,
+          "hit": 26,
+          "precision": 0.7428571428571429,
+          "yield_hits": 0.1625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.32739704894325206,
+          "p90": 0.7123261240592118
+        },
+        "red": {
+          "total": 160,
+          "crossings": 160,
+          "controls": 0,
+          "valid": 35,
+          "coverage": 0.21875,
+          "hit": 26,
+          "precision": 0.7428571428571429,
+          "yield_hits": 0.1625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.32739704894325206,
+          "p90": 0.7123261240592118
+        }
+      },
+      "medio": {
+        "base": {
+          "total": 160,
+          "crossings": 160,
+          "controls": 0,
+          "valid": 16,
+          "coverage": 0.1,
+          "hit": 10,
+          "precision": 0.625,
+          "yield_hits": 0.0625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.5652747212118696,
+          "p90": 1.0994667023963027
+        },
+        "red": {
+          "total": 160,
+          "crossings": 160,
+          "controls": 0,
+          "valid": 16,
+          "coverage": 0.1,
+          "hit": 10,
+          "precision": 0.625,
+          "yield_hits": 0.0625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.5652747212118696,
+          "p90": 1.0994667023963027
+        }
+      },
+      "lento": {
+        "base": {
+          "total": 160,
+          "crossings": 160,
+          "controls": 0,
+          "valid": 2,
+          "coverage": 0.0125,
+          "hit": 1,
+          "precision": 0.5,
+          "yield_hits": 0.00625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.5797952353479232,
+          "p90": 0.9975663227105855
+        },
+        "red": {
+          "total": 160,
+          "crossings": 160,
+          "controls": 0,
+          "valid": 2,
+          "coverage": 0.0125,
+          "hit": 1,
+          "precision": 0.5,
+          "yield_hits": 0.00625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.5797952353479232,
+          "p90": 0.9975663227105855
+        }
+      },
+      "nulo": {
+        "base": {
+          "total": 160,
+          "crossings": 0,
+          "controls": 160,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 160,
+          "crossings": 0,
+          "controls": 160,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "detenido": {
+        "base": {
+          "total": 160,
+          "crossings": 0,
+          "controls": 160,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 7,
+          "early": 0,
+          "false_control": 7,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 160,
+          "crossings": 0,
+          "controls": 160,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "contacto": {
+        "base": {
+          "total": 160,
+          "crossings": 0,
+          "controls": 160,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 160,
+          "crossings": 0,
+          "controls": 160,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "giro": {
+        "base": {
+          "total": 480,
+          "crossings": 240,
+          "controls": 240,
+          "valid": 10,
+          "coverage": 0.041666666666666664,
+          "hit": 9,
+          "precision": 0.9,
+          "yield_hits": 0.0375,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.23461009676488148,
+          "p90": 0.46960006159699386
+        },
+        "red": {
+          "total": 480,
+          "crossings": 240,
+          "controls": 240,
+          "valid": 10,
+          "coverage": 0.041666666666666664,
+          "hit": 9,
+          "precision": 0.9,
+          "yield_hits": 0.0375,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.23461009676488148,
+          "p90": 0.46960006159699386
+        }
+      },
+      "usual": {
+        "base": {
+          "total": 480,
+          "crossings": 240,
+          "controls": 240,
+          "valid": 43,
+          "coverage": 0.17916666666666667,
+          "hit": 28,
+          "precision": 0.6511627906976745,
+          "yield_hits": 0.11666666666666667,
+          "fp": 9,
+          "early": 0,
+          "false_control": 9,
+          "mae": 0.4492274826849014,
+          "p90": 0.9979394857984336
+        },
+        "red": {
+          "total": 480,
+          "crossings": 240,
+          "controls": 240,
+          "valid": 43,
+          "coverage": 0.17916666666666667,
+          "hit": 28,
+          "precision": 0.6511627906976745,
+          "yield_hits": 0.11666666666666667,
+          "fp": 6,
+          "early": 0,
+          "false_control": 6,
+          "mae": 0.4492274826849014,
+          "p90": 0.9979394857984336
+        }
+      },
+      "guante": {
+        "base": {
+          "total": 438,
+          "crossings": 219,
+          "controls": 219,
+          "valid": 29,
+          "coverage": 0.1324200913242009,
+          "hit": 17,
+          "precision": 0.5862068965517241,
+          "yield_hits": 0.0776255707762557,
+          "fp": 8,
+          "early": 0,
+          "false_control": 8,
+          "mae": 0.49808409015174815,
+          "p90": 1.049968997047986
+        },
+        "red": {
+          "total": 438,
+          "crossings": 219,
+          "controls": 219,
+          "valid": 29,
+          "coverage": 0.1324200913242009,
+          "hit": 17,
+          "precision": 0.5862068965517241,
+          "yield_hits": 0.0776255707762557,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.49808409015174815,
+          "p90": 1.049968997047986
+        }
+      },
+      "sinGuante": {
+        "base": {
+          "total": 522,
+          "crossings": 261,
+          "controls": 261,
+          "valid": 24,
+          "coverage": 0.09195402298850575,
+          "hit": 20,
+          "precision": 0.8333333333333334,
+          "yield_hits": 0.07662835249042145,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.30076850452912024,
+          "p90": 0.693878019463013
+        },
+        "red": {
+          "total": 522,
+          "crossings": 261,
+          "controls": 261,
+          "valid": 24,
+          "coverage": 0.09195402298850575,
+          "hit": 20,
+          "precision": 0.8333333333333334,
+          "yield_hits": 0.07662835249042145,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.30076850452912024,
+          "p90": 0.693878019463013
+        }
+      },
+      "pass": true
+    },
+    "maps": {
+      "foto": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9862808230644385,
+            "precision": 0.9853902087651094,
+            "recall": 0.9871730487282305,
+            "positiveMAE": 0.02005490580055415,
+            "truth": 28172088,
+            "predicted": 28223059
+          },
+          "operador": {
+            "dice": 0.9730809482134144,
+            "precision": 0.963076683040662,
+            "recall": 0.9832952400741087,
+            "positiveMAE": 0.028142309334982674,
+            "truth": 1155060,
+            "predicted": 1179309
+          },
+          "sombra": {
+            "dice": 0.7502519726507523,
+            "precision": 0.7541276867612833,
+            "recall": 0.7464158920295944,
+            "positiveMAE": 0.051114365922227324,
+            "truth": 110697,
+            "predicted": 109565
+          },
+          "reflejo": {
+            "dice": 0.8318206362499654,
+            "precision": 0.7928705653235859,
+            "recall": 0.8747952907669077,
+            "positiveMAE": 0.09358303894176878,
+            "truth": 2850995,
+            "predicted": 3145579
+          },
+          "huella": {
+            "dice": 0.6632774272424783,
+            "precision": 0.648286857313119,
+            "recall": 0.6789776719047665,
+            "positiveMAE": 0.24426457591697956,
+            "truth": 1224108,
+            "predicted": 1282059
+          },
+          "deficit": {
+            "dice": 0.5988061132946157,
+            "precision": 0.5878217024205215,
+            "recall": 0.6102088649522174,
+            "positiveMAE": 0.07940185445022518,
+            "truth": 673258,
+            "predicted": 698899
+          },
+          "relleno": {
+            "dice": 0.5385420030699277,
+            "precision": 0.5154919516730914,
+            "recall": 0.5637498922506681,
+            "positiveMAE": 0.05130069419830259,
+            "truth": 371232,
+            "predicted": 405985
+          }
+        },
+        "hands": 160,
+        "better": 480,
+        "pairs": 480,
+        "gap": 0.040018103947900216,
+        "nullActivity": 0.025518302792585983,
+        "shadowDelta": 0.003986714811981073
+      },
+      "temporal": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9853941798119734,
+            "precision": 0.9841828975275728,
+            "recall": 0.9866084473397925,
+            "positiveMAE": 0.019519494958538393,
+            "truth": 28172088,
+            "predicted": 28241519
+          },
+          "operador": {
+            "dice": 0.978211000725072,
+            "precision": 0.9793837873395488,
+            "recall": 0.9770410195141378,
+            "positiveMAE": 0.030585132055467704,
+            "truth": 1155060,
+            "predicted": 1152297
+          },
+          "sombra": {
+            "dice": 0.7815989916796824,
+            "precision": 0.7284648287489462,
+            "recall": 0.8430942121286034,
+            "positiveMAE": 0.039296627460360056,
+            "truth": 110697,
+            "predicted": 128116
+          },
+          "reflejo": {
+            "dice": 0.8366027612079875,
+            "precision": 0.8409288074471297,
+            "recall": 0.8323209967046592,
+            "positiveMAE": 0.08154708337986942,
+            "truth": 2850995,
+            "predicted": 2821812
+          },
+          "huella": {
+            "dice": 0.8914705990265878,
+            "precision": 0.8708912542077047,
+            "recall": 0.9130460710983018,
+            "positiveMAE": 0.11797184806365284,
+            "truth": 1224108,
+            "predicted": 1283360
+          },
+          "deficit": {
+            "dice": 0.7525750610927713,
+            "precision": 0.6517121452124404,
+            "recall": 0.8903748637223768,
+            "positiveMAE": 0.06699308271622738,
+            "truth": 673258,
+            "predicted": 919811
+          },
+          "relleno": {
+            "dice": 0.7481405543490929,
+            "precision": 0.6697770490406934,
+            "recall": 0.8472707094216015,
+            "positiveMAE": 0.029203227486818806,
+            "truth": 371232,
+            "predicted": 469610
+          }
+        },
+        "hands": 160,
+        "better": 480,
+        "pairs": 480,
+        "gap": 0.06779428480559249,
+        "nullActivity": 0.016597792297245922,
+        "shadowDelta": 0.004010258139896905
+      },
+      "cromatico": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9860865769638135,
+            "precision": 0.9857564294092096,
+            "recall": 0.9864169457372134,
+            "positiveMAE": 0.017710183520398364,
+            "truth": 28172088,
+            "predicted": 28190965
+          },
+          "operador": {
+            "dice": 0.9784374801182583,
+            "precision": 0.9782609260071814,
+            "recall": 0.9786140979689367,
+            "positiveMAE": 0.028857001606368206,
+            "truth": 1155060,
+            "predicted": 1155477
+          },
+          "sombra": {
+            "dice": 0.7791996198363939,
+            "precision": 0.841055165916466,
+            "recall": 0.7258191278896448,
+            "positiveMAE": 0.04012186017427524,
+            "truth": 110697,
+            "predicted": 95530
+          },
+          "reflejo": {
+            "dice": 0.8285489162943304,
+            "precision": 0.8822477564039067,
+            "recall": 0.7810118923393412,
+            "positiveMAE": 0.08583423682292896,
+            "truth": 2850995,
+            "predicted": 2523850
+          },
+          "huella": {
+            "dice": 0.8908017240577849,
+            "precision": 0.8816376398898084,
+            "recall": 0.9001583193639777,
+            "positiveMAE": 0.11470770978837083,
+            "truth": 1224108,
+            "predicted": 1249823
+          },
+          "deficit": {
+            "dice": 0.7680873122513371,
+            "precision": 0.7742429112772151,
+            "recall": 0.7620288210463151,
+            "positiveMAE": 0.051533531669738473,
+            "truth": 673258,
+            "predicted": 662637
+          },
+          "relleno": {
+            "dice": 0.7916199500642703,
+            "precision": 0.7910971341563476,
+            "recall": 0.7921434574605637,
+            "positiveMAE": 0.029777774337283208,
+            "truth": 371232,
+            "predicted": 371723
+          }
+        },
+        "hands": 160,
+        "better": 480,
+        "pairs": 480,
+        "gap": 0.06997024593338029,
+        "nullActivity": 0.00347212909007164,
+        "shadowDelta": 0.004119597857061308
+      },
+      "conjunto": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9874408980857466,
+            "precision": 0.9866596552251949,
+            "recall": 0.9882233791119778,
+            "positiveMAE": 0.017138536870127778,
+            "truth": 28172088,
+            "predicted": 28216737
+          },
+          "operador": {
+            "dice": 0.9819988241090548,
+            "precision": 0.9821612605419,
+            "recall": 0.9818364413969837,
+            "positiveMAE": 0.027294864366884847,
+            "truth": 1155060,
+            "predicted": 1154678
+          },
+          "sombra": {
+            "dice": 0.805175958398839,
+            "precision": 0.7984915516230479,
+            "recall": 0.8119732242066181,
+            "positiveMAE": 0.033696158552121984,
+            "truth": 110697,
+            "predicted": 112566
+          },
+          "reflejo": {
+            "dice": 0.841666189755958,
+            "precision": 0.8730425376340843,
+            "recall": 0.8124668755995714,
+            "positiveMAE": 0.07863223725923496,
+            "truth": 2850995,
+            "predicted": 2653180
+          },
+          "huella": {
+            "dice": 0.9004601078260005,
+            "precision": 0.8837150403415464,
+            "recall": 0.9178520195930424,
+            "positiveMAE": 0.10783948841193508,
+            "truth": 1224108,
+            "predicted": 1271394
+          },
+          "deficit": {
+            "dice": 0.7833682009082644,
+            "precision": 0.7251271728121408,
+            "recall": 0.8517819320379408,
+            "positiveMAE": 0.05208704183038683,
+            "truth": 673258,
+            "predicted": 790853
+          },
+          "relleno": {
+            "dice": 0.7883027780902035,
+            "precision": 0.7352607947631237,
+            "recall": 0.8495927075252133,
+            "positiveMAE": 0.02756001270389713,
+            "truth": 371232,
+            "predicted": 428958
+          }
+        },
+        "hands": 160,
+        "better": 480,
+        "pairs": 480,
+        "gap": 0.0688822658315243,
+        "nullActivity": 0.009876970711338754,
+        "shadowDelta": 0.0036907439105561936
+      }
+    }
+  },
+  "camara": {
+    "reader": {
+      "total": {
+        "base": {
+          "total": 576,
+          "crossings": 288,
+          "controls": 288,
+          "valid": 154,
+          "coverage": 0.5347222222222222,
+          "hit": 98,
+          "precision": 0.6363636363636364,
+          "yield_hits": 0.3402777777777778,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.4944712852484704,
+          "p90": 1.173476505761675
+        },
+        "red": {
+          "total": 576,
+          "crossings": 288,
+          "controls": 288,
+          "valid": 153,
+          "coverage": 0.53125,
+          "hit": 97,
+          "precision": 0.6339869281045751,
+          "yield_hits": 0.3368055555555556,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.4951701148823136,
+          "p90": 1.1735587611480567
+        }
+      },
+      "hands": 96,
+      "identical": 157,
+      "held": [
+        {
+          "seed": 2306023,
+          "case": "rapido",
+          "score": 0.4493021257221699,
+          "before": {
+            "valid": true,
+            "fp": false,
+            "early": false,
+            "hit": true,
+            "error": 0.38755035127047455,
+            "seconds": 2.9721615198635325
+          }
+        }
+      ],
+      "interval": {
+        "coverage": [
+          -0.01041666666666674,
+          0.0
+        ],
+        "hits": [
+          -0.010416666666666685,
+          0.0
+        ],
+        "fpPerControl": [
+          0.0,
+          0.0
+        ],
+        "mae": [
+          0.0,
+          0.002825888383492514
+        ],
+        "handsWithFP": [
+          3,
+          3
+        ],
+        "handsWithHitLoss": 1
+      },
+      "rapido": {
+        "base": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 79,
+          "coverage": 0.8229166666666666,
+          "hit": 55,
+          "precision": 0.6962025316455697,
+          "yield_hits": 0.5729166666666666,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.456775805526359,
+          "p90": 1.0818481376174511
+        },
+        "red": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 78,
+          "coverage": 0.8125,
+          "hit": 54,
+          "precision": 0.6923076923076923,
+          "yield_hits": 0.5625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.45766331135015237,
+          "p90": 1.0865712777636747
+        }
+      },
+      "medio": {
+        "base": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 61,
+          "coverage": 0.6354166666666666,
+          "hit": 39,
+          "precision": 0.639344262295082,
+          "yield_hits": 0.40625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.4943712884232525,
+          "p90": 1.284571041860859
+        },
+        "red": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 61,
+          "coverage": 0.6354166666666666,
+          "hit": 39,
+          "precision": 0.639344262295082,
+          "yield_hits": 0.40625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.4943712884232525,
+          "p90": 1.284571041860859
+        }
+      },
+      "lento": {
+        "base": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 14,
+          "coverage": 0.14583333333333334,
+          "hit": 4,
+          "precision": 0.2857142857142857,
+          "yield_hits": 0.041666666666666664,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.7076171927045494,
+          "p90": 1.173476505761675
+        },
+        "red": {
+          "total": 96,
+          "crossings": 96,
+          "controls": 0,
+          "valid": 14,
+          "coverage": 0.14583333333333334,
+          "hit": 4,
+          "precision": 0.2857142857142857,
+          "yield_hits": 0.041666666666666664,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.7076171927045494,
+          "p90": 1.173476505761675
+        }
+      },
+      "nulo": {
+        "base": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "detenido": {
+        "base": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "contacto": {
+        "base": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "red": {
+          "total": 96,
+          "crossings": 0,
+          "controls": 96,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "usual": {
+        "base": {
+          "total": 576,
+          "crossings": 288,
+          "controls": 288,
+          "valid": 154,
+          "coverage": 0.5347222222222222,
+          "hit": 98,
+          "precision": 0.6363636363636364,
+          "yield_hits": 0.3402777777777778,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.4944712852484704,
+          "p90": 1.173476505761675
+        },
+        "red": {
+          "total": 576,
+          "crossings": 288,
+          "controls": 288,
+          "valid": 153,
+          "coverage": 0.53125,
+          "hit": 97,
+          "precision": 0.6339869281045751,
+          "yield_hits": 0.3368055555555556,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.4951701148823136,
+          "p90": 1.1735587611480567
+        }
+      },
+      "guante": {
+        "base": {
+          "total": 276,
+          "crossings": 138,
+          "controls": 138,
+          "valid": 69,
+          "coverage": 0.5,
+          "hit": 45,
+          "precision": 0.6521739130434783,
+          "yield_hits": 0.32608695652173914,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.4342641612742226,
+          "p90": 1.0745207563089605
+        },
+        "red": {
+          "total": 276,
+          "crossings": 138,
+          "controls": 138,
+          "valid": 68,
+          "coverage": 0.4927536231884058,
+          "hit": 44,
+          "precision": 0.6470588235294118,
+          "yield_hits": 0.3188405797101449,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.4349511290683954,
+          "p90": 1.0755802058009392
+        }
+      },
+      "sinGuante": {
+        "base": {
+          "total": 300,
+          "crossings": 150,
+          "controls": 150,
+          "valid": 85,
+          "coverage": 0.5666666666666667,
+          "hit": 53,
+          "precision": 0.6235294117647059,
+          "yield_hits": 0.35333333333333333,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.543345303533448,
+          "p90": 1.1947613082754038
+        },
+        "red": {
+          "total": 300,
+          "crossings": 150,
+          "controls": 150,
+          "valid": 85,
+          "coverage": 0.5666666666666667,
+          "hit": 53,
+          "precision": 0.6235294117647059,
+          "yield_hits": 0.35333333333333333,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.543345303533448,
+          "p90": 1.1947613082754038
+        }
+      },
+      "pass": false
+    },
+    "maps": {
+      "foto": {
+        "channels": {
+          "tejido": {
+            "dice": 0.987222665536508,
+            "precision": 0.9847296606493599,
+            "recall": 0.9897283253644605,
+            "positiveMAE": 0.019216382999356255,
+            "truth": 16753938,
+            "predicted": 16838984
+          },
+          "operador": {
+            "dice": 0.9703325342355307,
+            "precision": 0.9556951494727162,
+            "recall": 0.9854252641232232,
+            "positiveMAE": 0.028646702194357845,
+            "truth": 641178,
+            "predicted": 661124
+          },
+          "sombra": {
+            "dice": 0.7270281246827089,
+            "precision": 0.7417388902316909,
+            "recall": 0.7128895231141937,
+            "positiveMAE": 0.05167300698055596,
+            "truth": 60266,
+            "predicted": 57922
+          },
+          "reflejo": {
+            "dice": 0.8194372857505174,
+            "precision": 0.7618681778420112,
+            "recall": 0.8864177426920252,
+            "positiveMAE": 0.08839265222182403,
+            "truth": 1468909,
+            "predicted": 1709045
+          },
+          "huella": {
+            "dice": 0.5277560699274884,
+            "precision": 0.5249512146737257,
+            "recall": 0.5305910593107057,
+            "positiveMAE": 0.3111417082569372,
+            "truth": 703212,
+            "predicted": 710767
+          },
+          "deficit": {
+            "dice": 0.5897300564171423,
+            "precision": 0.6227989360380993,
+            "recall": 0.5599958450731657,
+            "positiveMAE": 0.06906743987173693,
+            "truth": 385085,
+            "predicted": 346253
+          },
+          "relleno": {
+            "dice": 0.5663010115808254,
+            "precision": 0.5325515055467512,
+            "recall": 0.6046175769236305,
+            "positiveMAE": 0.05171117337330311,
+            "truth": 208421,
+            "predicted": 236625
+          }
+        },
+        "hands": 96,
+        "better": 287,
+        "pairs": 288,
+        "gap": 0.0469299114095086,
+        "nullActivity": 0.005840306576204767,
+        "shadowDelta": 0.0037249686780948346
+      },
+      "temporal": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9872338569951673,
+            "precision": 0.9853150415899716,
+            "recall": 0.9891601604351168,
+            "positiveMAE": 0.01784327131205194,
+            "truth": 16753938,
+            "predicted": 16819319
+          },
+          "operador": {
+            "dice": 0.9786097547491701,
+            "precision": 0.9771481529282428,
+            "recall": 0.9800757355991628,
+            "positiveMAE": 0.02891260238616095,
+            "truth": 641178,
+            "predicted": 643099
+          },
+          "sombra": {
+            "dice": 0.7677361366212044,
+            "precision": 0.7256903914064924,
+            "recall": 0.8149537052401022,
+            "positiveMAE": 0.03925430680137829,
+            "truth": 60266,
+            "predicted": 67679
+          },
+          "reflejo": {
+            "dice": 0.8264932965181222,
+            "precision": 0.8289252661240897,
+            "recall": 0.8240755553951946,
+            "positiveMAE": 0.07587295630713657,
+            "truth": 1468909,
+            "predicted": 1460315
+          },
+          "huella": {
+            "dice": 0.8979871740012182,
+            "precision": 0.8805143189838264,
+            "recall": 0.9161675284267049,
+            "positiveMAE": 0.11081082798257873,
+            "truth": 703212,
+            "predicted": 731686
+          },
+          "deficit": {
+            "dice": 0.7749975280762692,
+            "precision": 0.6561321960545692,
+            "recall": 0.946458574081047,
+            "positiveMAE": 0.06774869970557941,
+            "truth": 385085,
+            "predicted": 555478
+          },
+          "relleno": {
+            "dice": 0.7087175680639871,
+            "precision": 0.5853856139637456,
+            "recall": 0.8978893681538809,
+            "positiveMAE": 0.029571726481168598,
+            "truth": 208421,
+            "predicted": 319685
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.07924098705944421,
+        "nullActivity": 0.011983924824826707,
+        "shadowDelta": 0.004734793036429134
+      },
+      "cromatico": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9877153159793534,
+            "precision": 0.9852505990626425,
+            "recall": 0.9901923953640034,
+            "positiveMAE": 0.01666599115646395,
+            "truth": 16753938,
+            "predicted": 16837972
+          },
+          "operador": {
+            "dice": 0.9816568152808982,
+            "precision": 0.975617909160229,
+            "recall": 0.9877709466014117,
+            "positiveMAE": 0.022399324678696524,
+            "truth": 641178,
+            "predicted": 649165
+          },
+          "sombra": {
+            "dice": 0.7731861623367883,
+            "precision": 0.8419160038304442,
+            "recall": 0.7148309162711977,
+            "positiveMAE": 0.04034095824356239,
+            "truth": 60266,
+            "predicted": 51169
+          },
+          "reflejo": {
+            "dice": 0.8170406498954852,
+            "precision": 0.8593104422268497,
+            "recall": 0.7787344212609495,
+            "positiveMAE": 0.08034746138894713,
+            "truth": 1468909,
+            "predicted": 1331172
+          },
+          "huella": {
+            "dice": 0.898297860451922,
+            "precision": 0.9050895217088158,
+            "recall": 0.8916073673373037,
+            "positiveMAE": 0.10730369426699325,
+            "truth": 703212,
+            "predicted": 692737
+          },
+          "deficit": {
+            "dice": 0.813095224019034,
+            "precision": 0.8228319657092412,
+            "recall": 0.8035862212238857,
+            "positiveMAE": 0.04574238952139828,
+            "truth": 385085,
+            "predicted": 376078
+          },
+          "relleno": {
+            "dice": 0.8058179276412838,
+            "precision": 0.7645305899223571,
+            "recall": 0.8518191544997865,
+            "positiveMAE": 0.027372904995371893,
+            "truth": 208421,
+            "predicted": 232217
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.07870213149670716,
+        "nullActivity": 0.0011752391843436883,
+        "shadowDelta": 0.0040070022926859865
+      },
+      "conjunto": {
+        "channels": {
+          "tejido": {
+            "dice": 0.9888661002312715,
+            "precision": 0.9866452028110346,
+            "recall": 0.9910970185039482,
+            "positiveMAE": 0.0160143107276014,
+            "truth": 16753938,
+            "predicted": 16829533
+          },
+          "operador": {
+            "dice": 0.9830896107689535,
+            "precision": 0.9793616250669424,
+            "recall": 0.9868460864221792,
+            "positiveMAE": 0.02313263619934699,
+            "truth": 641178,
+            "predicted": 646078
+          },
+          "sombra": {
+            "dice": 0.7883273736590732,
+            "precision": 0.7920176863684325,
+            "recall": 0.7846712906116218,
+            "positiveMAE": 0.03427077888932106,
+            "truth": 60266,
+            "predicted": 59707
+          },
+          "reflejo": {
+            "dice": 0.8315669251047815,
+            "precision": 0.8563369207686538,
+            "recall": 0.8081896155582136,
+            "positiveMAE": 0.07330840631737336,
+            "truth": 1468909,
+            "predicted": 1386320
+          },
+          "huella": {
+            "dice": 0.9068293807878574,
+            "precision": 0.8995194022959558,
+            "recall": 0.914259142335455,
+            "positiveMAE": 0.10131783769475756,
+            "truth": 703212,
+            "predicted": 714735
+          },
+          "deficit": {
+            "dice": 0.8243001130325074,
+            "precision": 0.7514489051172913,
+            "recall": 0.9127932794058454,
+            "positiveMAE": 0.048089304585382985,
+            "truth": 385085,
+            "predicted": 467767
+          },
+          "relleno": {
+            "dice": 0.7688547514503655,
+            "precision": 0.6684045437629588,
+            "recall": 0.9048368446557689,
+            "positiveMAE": 0.026144480485741483,
+            "truth": 208421,
+            "predicted": 282145
+          }
+        },
+        "hands": 96,
+        "better": 288,
+        "pairs": 288,
+        "gap": 0.07897155997719452,
+        "nullActivity": 0.004510966400700925,
+        "shadowDelta": 0.003995557418723668
+      }
+    }
+  },
+  "networkPrefixes": {
+    "clips": 200,
+    "changed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "short": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "device": "mps"
+  },
+  "renderPrefixes": {
+    "clips": 200,
+    "emissions": 200,
+    "differentClips": 0,
+    "changedFrames": 0,
+    "frames": 59187,
+    "changes": []
+  },
+  "abstentions": {
+    "clips": 48,
+    "emissions": 0,
+    "differentClips": 0,
+    "changedFrames": 0,
+    "frames": 13091,
+    "changes": []
+  },
+  "initialContact": {
+    "ajuste": {
+      "hands": 96,
+      "missed": 0,
+      "falseWarnings": 0,
+      "full": {
+        "pressedDice": 0.9837357127935779,
+        "pixelsAfter": 4
+      },
+      "cropped": {
+        "pressedDice": 0.04463893686151685,
+        "pixelsAfter": 6383
+      },
+      "static": {
+        "pressedDice": 0.9771621671803632,
+        "pixelsAfter": 0
+      }
+    },
+    "examen": {
+      "hands": 160,
+      "missed": 0,
+      "falseWarnings": 0,
+      "full": {
+        "pressedDice": 0.9833045832696465,
+        "pixelsAfter": 6
+      },
+      "cropped": {
+        "pressedDice": 0.030507687145647104,
+        "pixelsAfter": 9692
+      },
+      "static": {
+        "pressedDice": 0.9754970469246912,
+        "pixelsAfter": 0
+      }
+    },
+    "camara": {
+      "hands": 96,
+      "missed": 0,
+      "falseWarnings": 0,
+      "full": {
+        "pressedDice": 0.9840668679327285,
+        "pixelsAfter": 11
+      },
+      "cropped": {
+        "pressedDice": 0.027393890947103042,
+        "pixelsAfter": 6784
+      },
+      "static": {
+        "pressedDice": 0.9737392373923739,
+        "pixelsAfter": 0
+      }
+    }
+  },
+  "previous": {
+    "sombra65": {
+      "videos": 420,
+      "valid": 62,
+      "hit": 34,
+      "lostValid": 0,
+      "lostHit": 0,
+      "known": [
+        {
+          "seed": 2101081,
+          "case": "detenido",
+          "arm": "suave",
+          "risk": 0.47282014042139053,
+          "held": true,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.392412519924554
+        },
+        {
+          "seed": 2101081,
+          "case": "detenido",
+          "arm": "contacto",
+          "risk": 0.16786763072013855,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.633360290866074
+        },
+        {
+          "seed": 2101081,
+          "case": "detenido",
+          "arm": "profunda",
+          "risk": 0.16271003584067026,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 5.149170123929162
+        },
+        {
+          "seed": 2101092,
+          "case": "detenido",
+          "arm": "contacto",
+          "risk": 0.17141314844290415,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.8795427289919537
+        },
+        {
+          "seed": 2101102,
+          "case": "detenido",
+          "arm": "suave",
+          "risk": 0.34607890993356705,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.8464973708589563
+        },
+        {
+          "seed": 2101102,
+          "case": "detenido",
+          "arm": "contacto",
+          "risk": 0.3652063806851705,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.72143914963521
+        },
+        {
+          "seed": 2101102,
+          "case": "detenido",
+          "arm": "profunda",
+          "risk": 0.35378026962280273,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.712946477784084
+        }
+      ],
+      "fp": 7,
+      "blocked": 1
+    },
+    "prueba65": {
+      "videos": 400,
+      "valid": 47,
+      "hit": 28,
+      "lostValid": 2,
+      "lostHit": 2,
+      "known": [
+        {
+          "seed": 2101010,
+          "case": "detenido",
+          "arm": "movil",
+          "risk": 0.13571900005141893,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 3.106817558424371
+        },
+        {
+          "seed": 2101056,
+          "case": "detenido",
+          "arm": "movil",
+          "risk": 0.38516642649968463,
+          "held": true,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 2.7488823383187393
+        },
+        {
+          "seed": 2101066,
+          "case": "detenido",
+          "arm": "movil",
+          "risk": 0.09070519482096036,
+          "held": false,
+          "valid": false,
+          "fp": true,
+          "early": false,
+          "hit": false,
+          "error": null,
+          "seconds": 3.5323777262060823
+        }
+      ],
+      "fp": 3,
+      "blocked": 1
+    }
+  },
+  "optical": {
+    "names": [
+      "ajuste",
+      "estable"
+    ],
+    "hits": 145,
+    "fp": 22,
+    "rules": {
+      "sombra": {
+        "above": 0.3844917118549347,
+        "removed": 1
+      },
+      "destello": {
+        "above": 0.26425254344940186,
+        "removed": 0
+      },
+      "borde": {
+        "above": 0.0,
+        "removed": 0
+      },
+      "interferencia": {
+        "above": 0.26425254344940186,
+        "removed": 0
+      }
+    }
+  },
+  "uniqueHands": 768,
+  "uniqueFilms": 3456,
+  "recommend": false
+}
