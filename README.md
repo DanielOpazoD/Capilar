@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 75](Research/Especialistas75/README.md) comparó cuatro relojes y un selector aprendido. En 720 cruces simulados conservó las 83 cifras válidas de 74B y pasó de 57 a 58 aciertos sin nuevos falsos. La prueba adicional de 75C mantuvo 32 de 320 cifras válidas. No se confirmó un aumento de cobertura y se conserva la aplicación sin cambios.
+
 La [ronda 74](Research/Revision74/README.md) entrenó 33 redes con tiempos mixtos y añadió una prueba temprana de luz. En la confirmación con 240 cruces simulados, 74B mantuvo las 20 cifras válidas de 73R y pasó de 9 a 11 aciertos a menos de medio segundo. El error medio bajó de 0,576 a 0,496 s. No añadió falsos positivos, pero la cobertura se mantuvo en 8,33 %. El lector continúa en investigación.
 
 La [ronda 73](Research/Trayectorias73/README.md) entrenó 33 redes. En una confirmación independiente con 640 cruces simulados de 6 a 9,5 s, 73B pasó de 39 a 41 cifras válidas y de 21 a 23 aciertos a menos de medio segundo. Conservó cero falsos en 1.280 controles ordinarios y los mismos siete en 1.024 perturbaciones de cámara. Por separado, una segunda lectura de las 39 cifras previas redujo el error medio de 0,690 a 0,475 s. La cobertura de 73B sigue en el 6,41 %. Investigación separada de las aplicaciones Swift.
