@@ -1,0 +1,5 @@
+# 75B · Intento adicional tras los dos exámenes
+
+La cobertura no mejoró en ninguno de los exámenes cerrados de 75. Las reglas de esa prueba y sus resultados quedan intactos. Una regla adicional podrá proponer tiempos solo cuando 74B se haya abstenido. No se modifica ningún tiempo de la referencia, ni se aprende de los dos exámenes. Se estudia por separado la habilidad para reconocer la recuperación en señales variables y para elegir un reloj.
+
+Se reserva otra cohorte desde las semillas 3.320.001 y 3.321.001, con 80 manos por cámara. Mismo generador, dos cruces por mano, cuatro controles, prueba de luz temprana en todas las manos y cuatro alteraciones tardías en una de cada cinco. No se mezclará con los dos exámenes de 75. La segunda política se fija antes de evaluarla. Exigir más cifras y más aciertos, error medio no mayor y cero falsos nuevos por identidad. Repetir todos los controles anteriores. Una falla descarta la promoción. El objetivo sigue siendo la lectura de una sola película con información observable.
