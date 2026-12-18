@@ -1,0 +1,16 @@
+# Capilar 68 · Protocolo previo al entrenamiento
+
+17 de diciembre de 2026. Pregunta de ingeniería en simulación. ¿Es posible estimar el color que tendría el tejido comprimido con la luz, la cámara y la orientación constantes y recuperar cifras de T90 donde 67 se abstuvo? El inicio es el primer movimiento de retirada del operador. El T90 es el cruce del 90 % de la recuperación ponderada de la huella. Límite de observación de 10 s tras la retirada. Mantener la reserva 2.1.5 cerrada. No enviar imágenes reales.
+
+## Hipótesis falsables
+
+1. Conservar las trece zonas materiales de 67. El simulador entrega un RGB difuso de referencia para cada zona, sin reflejo especular, bajo iluminación fija, antes de deformación, balance, cámara, ruido y códec. Comparar especialmente el cambio respecto al reposo con el cambio observado y con predecir siempre el color de reposo. Incluir el error tardío, las detenciones y los controles sin blanqueamiento. Una red que solo devuelve el color de reposo puede parecer buena al final.
+2. Comprobar por separado la orientación, el reflejo móvil, la sombra y la exposición. Repetir las 16 combinaciones sobre las mismas manos, con y sin detención. Comparar el error de reconstrucción y la variación entre versiones de la misma recuperación. Una imagen estabilizada sin sensibilidad a la recuperación no demuestra utilidad.
+3. La nueva vía solo puede intervenir tras una abstención de 67. Conservar intactos las cifras, retiradas e instantes previos. Falso positivo si se comunica un T90 en un control o antes de que ocurra. Contabilizar cada nuevo error por identidad de video. Un acierto exige una cifra válida con error absoluto menor de 0,5 s. Medir cobertura y aciertos sobre todos los cruces y error absoluto medio sobre las lecturas válidas. Separar lentos de 6 a 9,5 s y giros intensos.
+4. Mantener siempre juntas las variantes de cada mano. Comprobar identidad de muestras antes de la bifurcación de los gemelos, causalidad ante futuro alterado y lectura de los rescates a partir de MP4 truncados. Informar también el desempeño de la vía sin protecciones. Las estimaciones simuladas no constituyen validación clínica.
+
+## Particiones y decisión
+
+- Nuevas manos para enseñanza (672), selección de pesos (80), calibración (224) y comprobación de límites (128). No mezclar estas cuatro con las evaluaciones finales. El piloto técnico queda excluido. Se pueden utilizar los datos de desarrollo de 67 para diagnóstico.
+- Dos exámenes nuevos de 144 manos con las condiciones de 67 y 96 con otra exposición y compresión. Por mano hay un cruce corto, uno lento, sus gemelos detenidos al 89,5 %, un control sin cambio de absorción y uno aún activo al terminar. Una prueba adicional de 96 manos someterá el modelo a iluminación más difícil. El estudio de factores usa otras 32 manos. Los exámenes históricos de 67 sirven exclusivamente como regresión.
+- Cerrar los pesos y reglas de decisión antes de leer los resultados de examen. Para recomendar una extensión del lector exigir cero falsos positivos nuevos caso a caso en los exámenes, mayor cobertura y más aciertos lentos en conjunto y sin aumento del error medio global. Mantener el lector anterior si falla. Documentar la incertidumbre por mano y las abstenciones. Ningún ajuste con los exámenes.
