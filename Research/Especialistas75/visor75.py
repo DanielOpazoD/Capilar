@@ -110,7 +110,13 @@ def main():
         )
     assert len(pairs) >= 3
     res = read(HERE / "Resultados.json")
-    data = dict(groups={k: res["groups"][k] for k in ("nuevas", *NEW)}, pairs=pairs)
+    from ejemplo75 import attachment
+
+    data = dict(
+        light=attachment(),
+        groups={k: res["groups"][k] for k in ("nuevas", *NEW)},
+        pairs=pairs,
+    )
     dst = OUT / "Laboratorio-75.html"
     OUT.mkdir(exist_ok=True, parents=True)
     dst.write_text(
