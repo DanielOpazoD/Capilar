@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 73 · Laboratorio de recuperación</title>
+<style>
+:root{--ink:#152f3b;--gray:#496270;--line:#d7e3e6;--bg:#f2f6f6;--green:#006d63;--rust:#b55029;--a:#007e73;--b:#bd4b1e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1160px;margin:auto;padding:0 24px}
+header,.row,.tools,.options,.legend,.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding-block:18px;border-bottom:1px solid var(--line)}header strong{font-size:18px;display:flex;align-items:center;gap:10px}header svg{width:34px}header span,.pill{color:#24545d;background:#e2eeef;font-size:12px;padding:6px 11px;border-radius:7px;font-weight:650}
+section{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:17px;background:white}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.1vw,39px);letter-spacing:-1.65px;margin:22px 0 4px;line-height:1.14}h2{font-size:20px;letter-spacing:-.5px}h3{font-size:15px}
+p,small,.muted{color:var(--gray)}p{max-width:98ch}small,.legend,.note{font-size:13px}button,select{min-height:39px;padding:8px 13px;font:600 14px system-ui;color:var(--ink);background:white;border:1px solid #c5d7dc;border-radius:9px;cursor:pointer;max-width:100%}button:focus-visible,select:focus-visible{outline:3px solid #61bed0}button[aria-pressed="true"],#play{color:white;background:var(--green);border-color:var(--green)}
+button:hover,select:hover{border-color:var(--green)}.options{gap:6px}.compare{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;margin:16px 0}.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.video{background:#142f3b;border-radius:11px;height:240px;display:flex;justify-content:center;overflow:hidden}.frame{position:relative;aspect-ratio:9/16;max-width:100%;height:100%}
+.frame>*{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.frame svg{pointer-events:none}.movie h3{padding:7px 0 1px}.movie small{display:block;line-height:1.6}.movie:nth-child(1) h3{color:var(--a)}.movie:nth-child(2) h3{color:var(--b)}
+#plot{width:100%;height:232px;display:block;overflow:visible}.legend{margin:8px 0 0;gap:18px}.legend b{display:inline-block;width:22px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}.chart{min-width:0;align-self:center}
+.slider{gap:9px;flex-wrap:nowrap;margin-top:5px}.slider input{flex:1;min-width:25px;accent-color:var(--green)}output{text-align:right;font-weight:700;min-width:54px}#play{min-width:98px}.note{margin-top:7px;line-height:1.5}.callout{background:#eff7f6;border-radius:10px;padding:14px 16px;display:grid;gap:3px}.callout p{max-width:none;color:#30525b;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.cards div{padding:14px;background:#f1f6f7;border-radius:11px}.cards small{display:block}.cards strong{font-size:24px;letter-spacing:-.8px}table{border-collapse:collapse;font-size:14px;width:100%}tr+tr,tbody{border-top:1px solid var(--line)}td,th{padding:10px 8px;text-align:right;white-space:nowrap}th{font-weight:600;color:var(--gray);font-size:13px}td:first-child,th:first-child{text-align:left;padding-left:4px}.scroll{overflow-x:auto;margin:12px 0}td:first-child{font-weight:650}tbody tr:last-child td{color:var(--green);font-weight:700}.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.subgrid>div{min-width:0}footer{padding:20px 2px 32px;font-size:13px;color:var(--gray)}#verdict{max-width:93ch}#label{color:var(--green)}.tools{justify-content:space-between}
+@media(max-width:910px){.compare{grid-template-columns:300px minmax(0,1fr);gap:14px}.video{height:215px}.subgrid{grid-template-columns:1fr}.cards strong{font-size:20px}#plot{height:218px}}
+@media(max-width:760px){main,header{padding-inline:13px}header{padding-block:12px}header strong{font-size:16px}header svg{width:27px}header span{font-size:11px}section{padding:14px;margin-top:13px}h1{margin-top:18px}.compare{grid-template-columns:1fr;gap:12px}.cards{grid-template-columns:1fr 1fr}.cards div{padding:10px}.video{height:clamp(155px,51vw,232px)}.movie{min-width:0}.movie h3{font-size:14px}small,.note{font-size:12px}.legend{gap:10px;font-size:12px}.slider button{padding:8px}#play{min-width:92px}.slider{gap:5px}select{width:100%}.options button{font-size:13px}#plot{height:191px}.scroll table{font-size:13px}td,th{padding:9px 7px}h2{font-size:18px}}
+#perfcompact{display:none}
+@media(max-width:620px){#performance{display:none}#perfcompact{display:block}#perfcompact th,#perfcompact td{font-size:12px;padding:8px 2px;white-space:normal}#perfcompact td:last-child{color:var(--green);font-weight:700}#perfcompact td:not(:last-child){color:var(--ink);font-weight:500}}
+</style>
+<header><strong><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d63"/><path d="M8 25 Q14 25 17 17 T28 10" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>Capilar 73</strong><span>Laboratorio · Simulación</span></header>
+<main>
+<h1>¿Llegó al 90 % o se detuvo antes?</h1>
+<p>Compara dos videos de la misma mano. El tiempo empieza al primer movimiento de retirada.</p>
+<section>
+<div class="row"><select id="pair" aria-label="Caso simulado"></select><div class="options"><button id="zones" aria-pressed="true">13 zonas</button><button id="zoom" aria-pressed="false">Ampliar el final</button></div></div>
+<div class="compare">
+<div class="videos" id="movies"></div>
+<div class="chart">
+<div class="tools"><h3>Recuperación del pulpejo</h3><div class="options"><button id="ideal" aria-pressed="true">Simulador</button><button id="trace" aria-pressed="false">Redes GRU</button></div></div>
+<div id="legend" class="legend"></div>
+<svg id="plot" role="img" aria-label="Recuperación porcentual en los dos videos desde la retirada"></svg>
+<div class="slider"><button id="play">Reproducir</button><input id="time" type="range" min="0" max="10" step="0.03333333" aria-label="Tiempo desde la retirada"><output id="at" for="time"></output></div>
+<p id="series" class="note"></p>
+</div></div>
+<div class="callout"><strong id="heading"></strong><p id="why"></p></div>
+<p class="note">El punto dorado indica el centro estimado. Los demás puntos muestran zonas cercanas. Cada video se procesa por separado. Los seis ejemplos se eligieron para explicar aciertos y fallos.</p>
+</section>
+<section>
+<div class="row"><h2>Rendimiento por cohorte</h2><select id="cohort" aria-label="Conjunto de evaluación">
+<option value="confirmacion">Confirmación de 73B · nueva</option><option value="examen">Examen inicial de 73</option><option value="segunda">Confirmación de 72B</option><option value="inicial">Examen de 72</option><option value="historico">16 series históricas</option></select></div>
+<div class="cards" id="cards"></div>
+<div class="scroll" id="performance"></div><div class="scroll" id="perfcompact"></div>
+<p class="note" id="verdict"></p>
+<p class="note">Una cifra válida exige un cruce real antes de la emisión. El error se mide desde la retirada hasta el T90. Los falsos positivos incluyen los anticipos y las cifras en videos sin cruce. «Con luz» cuenta los falsos en las pruebas adicionales de cámara.</p>
+</section>
+<section id="timing"><div class="subgrid">
+<div><h2>Segunda lectura del tiempo</h2><div id="retime" class="scroll"></div><p class="note">Solo se revisan los tiempos que 71 ya midió. Se mantienen sus decisiones. Esta revisión retrospectiva puede necesitar imágenes posteriores a su primera respuesta.</p></div>
+<div><h2>¿Dónde se pierden los cruces?</h2><div class="scroll" id="loss"></div><p class="note">Se muestra el primer motivo de descarte de cada cruce. «Ya informado» incluye los anticipos. P90 es el error bajo el cual queda el 90 % de las mediciones válidas. Los controles con otra iluminación se cuentan aparte.</p></div>
+</div><div class="callout" style="margin-top:18px"><strong>Combinación exploratoria</strong><p id="joined"></p></div></section>
+<footer>33 redes entrenadas en Google Cloud · 11 configuraciones por arquitectura · 10 s desde la retirada. Estudio técnico con videos sintéticos. Sin validación clínica. Todas las imágenes de este visor se guardan en el archivo.</footer>
+</main>
+<script>
+const data=/*DATOS*/;
+const $=id=>document.getElementById(id),fmt=(n,d=2)=>n==null?'—':Number(n).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),sec=n=>n==null?'Sin cifra':fmt(n)+' s',pct=(a,b)=>fmt(100*a/b,1)+' %';
+const col=['#007e73','#bd4b1e']; let pair,kind='ideal',t=0,play=false,frame=0;
+const on=k=>$(k).getAttribute('aria-pressed')==='true', set=(k,v)=>$(k).setAttribute('aria-pressed',String(v));
+const videos=()=>Array.from(document.querySelectorAll('video'));
+$('movies').innerHTML=col.map((_,i)=>'<div class="movie"><div class="video"><div class="frame"><video aria-label="Video simulado '+(i+1)+'" playsinline muted preload="auto"></video><svg viewBox="0 0 48 80" preserveAspectRatio="none" id="z'+i+'"></svg></div></div><h3 id="m'+i+'"></h3><small id="s'+i+'"></small></div>').join('');
+function stop(){play=false;cancelAnimationFrame(frame);$('play').textContent='Reproducir';videos().forEach(v=>v.pause())}
+function seek(u,move=true){
+ t=Math.max(0,Math.min(10,u));$('at').textContent=fmt(t)+' s';$('time').value=t;
+ videos().forEach((v,i)=>{let m=pair.members[i],k=Math.round((t-.5-m.offset)*4);
+ if(move&&v.readyState>=1)v.currentTime=Math.min(v.duration-.01,m.start+t);
+ $('z'+i).innerHTML=k<0||!on('zones')?'':m.xy[Math.min(k,37)].map(([x,y],j)=>'<circle cx="'+(x+.5)+'" cy="'+(y+.5)+'" r="'+(j?.5:.95)+'" fill="'+(j?'#aefff1':'#ffcb48')+'" stroke="#173449" stroke-width=".22"/>').join('');
+ });
+ const l=on('zoom')?5.5:0, x=39+($('plot').clientWidth-55)*(t-l)/(10-l);
+ for(const a of ['x1','x2'])$('mark').setAttribute(a,x);
+ $('mark').style.visibility=t<l?'hidden':'visible';
+}
+function draw(){
+ const w=$('plot').clientWidth,h=$('plot').clientHeight,z=on('zoom'),b=z?75:0,l=z?5.5:0,u=z?106:112;
+ let X=x=>39+(w-55)*(x-l)/(10-l),Y=y=>h-27-(h-40)*(y-b)/(u-b);
+ let s='<defs><clipPath id="cut"><rect x="39" y="9" width="'+(w-55)+'" height="'+(h-36)+'"/></clipPath></defs>';
+ for(const y of (z?[75,80,85,90,95,100,105]:[0,25,50,75,90,100])){
+ s+='<path stroke="'+(y===90?'#637b85':'#e4ecee')+'" stroke-dasharray="'+(y===90?'5 4':'none')+'" d="M39 '+Y(y)+'H'+(w-16)+'"/><text text-anchor="end" x="33" y="'+(Y(y)+4)+'">'+y+'%</text>'}
+ for(let x=z?6:0;x<=10;x+=z?1:2)s+='<text text-anchor="middle" x="'+X(x)+'" y="'+(h-6)+'">'+x+' s</text>';
+ pair.members.forEach((m,i)=>{
+ const p=m[kind].map((y,k)=>[X(kind==='ideal'?k/30:.5+k*.25+m.offset),Y(y)].join(',')).join(' ');
+ s+='<polyline clip-path="url(#cut)" points="'+p+'" fill="none" stroke="'+col[i]+'" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="'+(i?'6 4':'none')+'"/>';
+ if(m.truth&&kind==='ideal')s+='<circle cx="'+X(m.truth)+'" cy="'+Y(90)+'" r="4.5" fill="'+col[i]+'" stroke="#fff" stroke-width="1.6"/>'
+ });
+ $('plot').innerHTML='<g font-size="10.5" fill="#496270">'+s+'<line stroke="#243f50" stroke-width="1.3" id="mark" y1="9" y2="'+(h-27)+'"/></g>';
+ $('series').textContent=kind==='ideal'?'Referencia del simulador. El círculo señala el T90.':'Mediana de 11 redes recurrentes. Esta curva auxiliar puede cruzar el 90 % en un control y por sí sola no autoriza un resultado.';
+ seek(t,false)
+}
+function tick(){
+ if(!play)return;
+ let vs=videos(), x=vs[0].currentTime-pair.members[0].start;
+ if(x>=9.94||vs[0].ended){stop();seek(10);return}
+ if(Math.abs(vs[1].currentTime-pair.members[1].start-x)>.09)vs[1].currentTime=x+pair.members[1].start;
+ seek(x,false);frame=requestAnimationFrame(tick)
+}
+$('play').onclick=async()=>{if(play){stop();return}if(t>=9.9)seek(on('zoom')?5.5:0);
+ play=true;$('play').textContent='Pausar';
+ try{await Promise.all(videos().map(v=>v.play()));if(play)tick()}catch(e){stop()}};
+$('time').oninput=e=>{stop();seek(+e.target.value)};
+for (let k of ['ideal','trace']) $(k).onclick=()=>{kind=k;set('ideal',kind==='ideal');set('trace',kind==='trace');draw()};
+$('zones').onclick=()=>{set('zones',!on('zones'));seek(t,false)};
+$('zoom').onclick=()=>{stop();set('zoom',!on('zoom'));$('time').min=on('zoom')?'5.5':'0';draw();if(on('zoom')&&t<5.5)seek(5.5)};
+function show(){
+ stop();pair=data.cases[+$('pair').value];t=Math.min(9.7,pair.members[0].truth+.16);
+ $('heading').textContent=pair.title;$('why').textContent=pair.why;
+ $('legend').innerHTML=pair.members.map((m,i)=>'<span style="color:'+col[i]+'"><b></b>'+m.label+'</span>').join('');
+ videos().forEach((v,i)=>{let m=pair.members[i];$('m'+i).textContent=m.label;$('s'+i).innerHTML='Simulación · '+(m.truth?sec(m.truth):'Sin cruce')+'<br>'+(m.label.includes('rebote')?'':'73 · '+sec(m.a)+'<br>')+'<strong>73B · '+sec(m.b)+'</strong>';
+ v.onloadedmetadata=()=>{v.currentTime=m.start+t};v.src='data:video/mp4;base64,'+m.video;v.load()});
+ draw();
+}
+$('pair').innerHTML=data.cases.map((m,i)=>'<option value="'+i+'">'+(i+1)+' · '+m.title+'</option>').join('');
+$('pair').onchange=show;window.addEventListener('resize',draw);show();
+function table(id,heads,rows){
+ $(id).innerHTML='<table><thead><tr>'+heads.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function results(){
+ const key=$('cohort').value,g=data.b[key],old=data.a[key],a=g.summary['71'],b=g.summary['73'];
+ $('cards').innerHTML=[['Cobertura de 73B',pct(b.valid,b.crossings), b.valid+' de '+fmt(b.crossings,0)+' cruces'],['Aciertos de 73B',b.hit+' de '+b.valid,'Error menor de 0,50 s'],['Error medio de 73B',fmt(b.mae,3)+' s','Solo las cifras válidas'],['Falsos nuevos',g.summary.newFP+(g.stress?g.stress.newFP:0),'Incluye pruebas de luz']].map(r=>'<div><small>'+r[0]+'</small><strong>'+r[1]+'</strong><small>'+r[2]+'</small></div>').join('');
+ let lines=[['71',g,'71'],['72B',g,'72B']];
+ if(old)lines.push(['73',old,'73']);lines.push(['73B',g,'73']);
+ table('performance',['Lector','Válidas','Aciertos','Error medio','Falsos','Anticipos¹','Falsos con luz'],lines.map(([n,x,k])=>{let d=x.summary[k];return [n,d.valid,d.hit,fmt(d.mae,3)+' s',d.fp,d.early,x.stress?x.stress[k].fp+' / '+fmt(x.stress[k].controls,0):'—']}));
+ const plain=lines.map(([n,x,k])=>{let v=x.summary[k];return [v.valid,v.hit,fmt(v.mae,3),v.fp,v.early,x.stress?x.stress[k].fp:'—']});
+ table('perfcompact',['Medición',...lines.map(r=>r[0])],['Válidas','Aciertos','Error (s)','Falsos','Anticipos¹','Con luz'].map((k,i)=>[k,...plain.map(r=>r[i])]));
+ let msg=key==='confirmacion'?(data.passed?'73B cumplió las metas técnicas en esta simulación. Se necesita otra réplica.':'73B no cumplió todas las metas previstas en la prueba independiente.'): 'Los datos de esta serie se usaron para definir 73B. Su resultado es retrospectivo.';
+ $('verdict').textContent=msg+' Se evaluaron '+fmt(b.total,0)+' videos, incluidos '+fmt(b.controls,0)+' sin cruce.'+(g.stress?' Además hubo '+fmt(g.stress['73'].controls,0)+' pruebas de cámara.':'')+' ¹ Los anticipos ya se incluyen en el total de falsos.';
+ const t=data.clocks[key],v=data.access[key];
+ $('timing').hidden=!t;
+ if(!t)return;
+ table('retime',['Reloj','Aciertos','Error medio','P90'],[['71','old'],['Intermedio','half'],['Redes de 73','net']].map(([n,k])=>[n,t[k].hit+' / '+t.valid,fmt(t[k].mae,3)+' s',fmt(t[k].p90,2)+' s']));
+ const j=data.joint[key].total.revision;
+ $('joined').textContent='Al aplicar la segunda lectura a las cifras previas y mantener las nuevas de 73B, se obtuvieron '+j.hit+' aciertos en '+j.n+' mediciones válidas, con un error medio de '+fmt(j.mae,3)+' s. Esta combinación se calculó después de examinar los resultados y necesita confirmación independiente.';
+ let h=v.cruces,prev=h.first['conservada']||0,weak=h.first['señal débil']||0;
+ table('loss',['Situación','Cruces'],[['Ya informado por 71',prev],['Señal débil',weak],['Otros filtros anteriores',h.total-prev-weak-h.access],['73B se abstuvo',h.access-(h.at73B.adicional||0)],['73B añadió una cifra',h.at73B.adicional||0]]);
+}
+$('cohort').onchange=results;results();
+</script></html>

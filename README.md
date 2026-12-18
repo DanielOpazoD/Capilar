@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 73](Research/Trayectorias73/README.md) entrenó 33 redes. En una confirmación independiente con 640 cruces simulados de 6 a 9,5 s, 73B pasó de 39 a 41 cifras válidas y de 21 a 23 aciertos a menos de medio segundo. Conservó cero falsos en 1.280 controles ordinarios y los mismos siete en 1.024 perturbaciones de cámara. Por separado, una segunda lectura de las 39 cifras previas redujo el error medio de 0,690 a 0,475 s. La cobertura de 73B sigue en el 6,41 %. Investigación separada de las aplicaciones Swift.
+
 La [ronda 72](Research/Espectro72/README.md) entrenó nueve redes para comparar las bandas de color del pulpejo. En la confirmación con manos simuladas nuevas, 71 y 72B coincidieron en 37 cifras válidas de 640 rellenos lentos, 21 aciertos con error inferior a 0,50 s y un falso positivo en 1.280 controles. 72A añadió tres cifras y un falso positivo en las pruebas adicionales de iluminación. Ambas variantes permanecen en investigación.
 
 La [ronda 71](Research/Contrastes71/README.md) estudia el registro por textura, el rebote y la separación del tejido y la iluminación. En 640 rellenos lentos nuevos y 1.280 controles simulados, las cifras válidas pasaron de 30 a 37 y los aciertos con menos de 0,5 s de error de 11 a 17. Se conservaron tres falsos positivos. No hubo cifras en los 82 cruces desde los nueve segundos. El prototipo continúa en investigación.
