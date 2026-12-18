@@ -53,7 +53,7 @@ def teacher(pair):
     src = json.loads((root / name / f"{seed}.json").read_text())
     obs = json.loads((folder / f"{seed}.json").read_text())
     cases = legacy(name, seed, src) if old else series(name, seed)
-    t = np.arange(-1, 302) / 30.0
+    t = np.arange(-1, 301) / 30.0
     out = []
     for (r, h, _, _), row, o in zip(cases, src, obs, strict=True):
         assert (

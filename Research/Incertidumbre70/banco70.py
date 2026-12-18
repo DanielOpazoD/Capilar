@@ -29,14 +29,33 @@ SETS = {
             ("examen", 160),
             ("replica", 160),
             ("borde", 96),
+            ("escalera", 80),
         ]
     )
 }
 TRAIN = ("entrena", "verifica")
-TEST = ("examen", "replica", "borde")
+TEST = ("examen", "replica", "borde", "escalera")
 
 
 def series(name, seed):
+    if name == "escalera":
+        # Fijar todo excepto hasta dónde progresa exactamente la misma recuperación.
+        r, h, stage, amp = next(series("examen", seed))
+        for end in (800, 875, 895, 899, 910, 950):
+            key = sha256(f"E/{seed}/{end}".encode()).hexdigest()[:24]
+            yield (
+                dict(
+                    r,
+                    case=f"hasta{end}",
+                    limit61=1 - end / 1000,
+                    goal=r["virtual"] if end > 900 else None,
+                    key=key,
+                ),
+                h,
+                stage,
+                amp,
+            )
+        return
     # Reproducir las mismas fuentes de variación que 69, con dos velocidades independientes.
     rng = np.random.default_rng([seed, 6900])
     pressure = [1.5, 3.0, 5.0, 10.0][(seed // 7 + seed) % 4]
@@ -84,6 +103,16 @@ def series(name, seed):
 
 
 def fields(h, r, t):
+    if r["case"].startswith("hasta"):
+        y, ix, w, d, _ = signals(h, dict(r, case="lento", goal=r["virtual"]), t)
+        frozen = r["limit61"]
+        stop = np.flatnonzero(d < frozen)
+        if len(stop):
+            j = stop[0]
+            y[j:] = y[j - 1] + (y[j] - y[j - 1]) * ((d[j - 1] - frozen) / (d[j - 1] - d[j]))
+            d = y @ np.bincount(ix, weights=w, minlength=13)
+        assert (d.min() < 0.1) == (r["goal"] is not None)
+        return y, ix, w, d, r["goal"]
     if r["case"] not in ("suave", "borde"):
         return signals(h, r, t)
     y, ix, w, d, _ = signals(h, dict(r, case="lento", goal=r["virtual"]), t)
