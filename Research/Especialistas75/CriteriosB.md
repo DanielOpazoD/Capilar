@@ -1,0 +1,9 @@
+# Prueba adicional de 75B
+
+El ensayo principal de 75 no mejoró la cobertura. Su resultado se conserva íntegro. Antes de puntuar la tercera cohorte se deja cerrada una segunda regla. Se reutiliza la referencia de 74B sin retocar ningún tiempo ya emitido. Pueden entrar mediciones que pasen los requisitos de 75 o que obtengan la confirmación adicional descrita aquí.
+
+Un detector auxiliar en el Mac examina la variación espacial del color entre el centro y la periferia, la falange, la corona y la dispersión óptica a lo largo de la película. Se entrena con las 1.184 manos de entrenamiento. Cada secuencia se presenta sin cambios o con una de cuatro variaciones de luz creadas en los sensores. El cambio se aplica también a las detenciones. Varían el inicio, el radio efectivo, el sentido e intensidad de la señal cromática y el pulso. El conjunto de verificación conserva sus 208 manos. Una pérdida compara el voto de cada cruce con su detención emparejada. Los gemelos nunca se necesitan para medir una película.
+
+Se comprueba su voto junto al de los especialistas, la amplitud final, las bandas de color y la sensibilidad al deshacer la iluminación en varias ventanas. Este camino no exige un valor mínimo fijo del contraste inicial. Sus condiciones exactas están en politica_b75.py. Entre control y ajuste aceptó una recuperación de 8,54 s que antes se rechazaba. También conservó las tres incorporaciones de 75. No hubo falsos nuevos en esos grupos de desarrollo.
+
+El cotejo reutiliza los 37.600 registros anteriores únicamente como regresión técnica. El examen independiente consta de 960 tomas ordinarias y 832 variantes de control. La meta exige más tiempos válidos, más aciertos de error absoluto menor de 0,50 s, error medio no mayor y ningún falso nuevo por identidad en ningún bloque. Se muestran los fallos por separado aunque la diferencia neta sea pequeña. No se usa el resultado para ajustar la regla.
