@@ -22,6 +22,10 @@ def source(group):
         weights=sha(HERE / "Entrenamiento.json"),
         model=sha(HERE / "inferir75.py"),
         profiles=sha(HERE / "perfiles75.py"),
+        kinetic=[
+            sha(HERE / name)
+            for name in ("cinetica75.py", "cinetica.npz", "prefijo75.py")
+        ],
         reference=sha(CACHE / f"{group}.json"),
     )
 

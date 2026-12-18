@@ -5,6 +5,7 @@ from inferir73 import challenge
 from sensibilidad74 import alter
 
 from inferir75 import predict
+from prefijo75 import profiles as prefix
 
 GRID = np.arange(38) * 0.25 + 0.50
 
@@ -127,4 +128,6 @@ def signatures(models, xs, step=96):
                     )
                 }
             )
+    for d, kinetic in zip(profiles, prefix(xs), strict=True):
+        d["kinetic"] = kinetic
     return profiles

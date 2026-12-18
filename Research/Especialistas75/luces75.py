@@ -1,6 +1,7 @@
 """Reproducir sobre los cuadros del MP4 los engaños ópticos tempranos de 74."""
 
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from unittest.mock import patch
 
@@ -23,6 +24,7 @@ ROOT = HOME / "temprana"
 
 def tasks():
     for g, (seed, n) in {
+        "ajuste": (3230001, 80),
         "mixto": (3240001, 48),
         "confirmacion": (3260001, 60),
         **NEW,
@@ -92,6 +94,11 @@ if __name__ == "__main__":
     verify()
     ROOT.mkdir(exist_ok=True)
     with ProcessPoolExecutor(int(os.getenv("WORKERS", "4"))) as pool:
-        for i, _ in enumerate(pool.map(run, tasks()), 1):
+        for i, _ in enumerate(
+            pool.map(
+                run, (a for a in tasks() if not sys.argv[1:] or a[0] in sys.argv[1:])
+            ),
+            1,
+        ):
             if i % 24 == 0:
                 print(i, flush=True)
