@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 68 · El color del pulpejo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f3c;--muted:#4b6876;--light:#eef4f5;--hair:#d9e4e7;--green:#006f63;--amber:#b0520c;--indigo:#474696;--fresh:#dcf2e9}
+body{margin:0;background:#f1f5f6;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1120px,93%);margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.04em;line-height:1.14}
+h2{font-size:18px;letter-spacing:-.02em}h3{font-size:14px}p,small,summary{color:var(--muted)}p{font-size:14px}
+header,.row,.intro,.title,.tools,.tabs,.playback,.legend,.id,.control,.pair,.footer{display:flex;align-items:center;gap:12px}
+header,.intro,.title,.tools,.footer{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid #d3e1e5}
+.id{font-size:17px;letter-spacing:-.02em;font-weight:730;gap:9px}.badge{font-size:12px;font-weight:650;color:var(--green);background:var(--fresh);padding:6px 10px;border-radius:7px}
+.intro{margin:23px 0 17px}.intro p{margin-top:7px}button,select{font:inherit;font-weight:580;color:var(--ink);background:#fff;border:1px solid #c9dadd;border-radius:9px;font-size:13px;min-height:38px;padding:0 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green);background:#effaf7}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #119cb9;outline-offset:3px}
+button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+select{max-width:100%;padding-right:10px}#case{min-width:min(310px,100%);height:43px}.card{background:#fff;border:1px solid var(--hair);border-radius:17px;padding:19px;box-shadow:0 2px 3px #243d4810}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;margin-bottom:13px}.tabs{gap:5px}.control{gap:12px;flex-wrap:wrap}.control .tabs{flex-wrap:wrap}.control strong{font-size:13px}
+.controls button{min-height:34px}.row{align-items:stretch;gap:14px}.view{width:247px;display:flex;flex-direction:column;justify-content:space-between;gap:11px;padding:14px}.shot{aspect-ratio:9/16;position:relative;overflow:hidden;background:#152e36;border-radius:12px;isolation:isolate}
+#video,#markers{position:absolute;inset:0;width:100%;height:100%}#markers{cursor:crosshair}
+.clock{background:#092b35dd;color:white;font-weight:580;letter-spacing:.01em;position:absolute;bottom:9px;left:9px;padding:4px 9px;border-radius:5px;font-size:13px}
+.view .footer{font-size:12px;color:var(--muted);gap:6px}.view button{font-size:12px;min-height:32px;padding:0 9px}
+#zones{width:100%;min-height:36px}#explain{font-size:13px;line-height:1.45;margin:9px 0 0;min-height:19px}.chart{flex:1;min-width:0}
+.legend{gap:18px;font-size:13px;margin:9px 0 1px;color:var(--muted);flex-wrap:wrap}.line{display:inline-block;vertical-align:middle;width:19px;border-top:3px solid;margin-right:6px}.sense{border-color:var(--amber)}.rebuild{border-color:var(--green)}.truth{border-top:3px dashed var(--indigo)}
+#curve{display:block;width:100%;height:218px;touch-action:pan-y;cursor:crosshair}.tools h2{font-size:19px}.tools select,.tools button{min-height:33px}
+.playback{gap:11px;display:grid;grid-template-columns:106px 1fr 75px;align-items:center;margin:2px 0 16px}
+input{width:100%;min-width:0;accent-color:var(--green);cursor:pointer;margin:0}output{font-weight:680;font-size:15px;text-align:right}
+.swatches,.scores,.perf,.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.swatch{display:flex;gap:10px;align-items:center;background:#f3f7f8;border-radius:11px;padding:11px}.swatch:nth-child(2){background:#e3f4ef}.chip{width:40px;height:48px;flex-shrink:0;border-radius:8px;box-shadow:0 0 0 1px #0001 inset}
+.swatch small,.scores small{font-size:12px;display:block;font-weight:530}.swatch b{font-size:21px;letter-spacing:-.03em;line-height:1.4}.swatch span{font-size:11px;display:block;color:var(--muted)}
+.scores{margin:14px 0 10px}.scores>div,.perf>div{padding:3px 0 3px 14px;border-left:2px solid var(--hair)}
+.scores b,.perf b{display:block;font-size:21px;letter-spacing:-.025em;color:var(--ink)}.scores .warn b{color:#9b470c}
+.more{margin-top:14px}#note{font-size:14px;padding:10px 13px;border-radius:9px;background:var(--light)}details{margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}summary{font-weight:630;cursor:pointer;font-size:14px}details p{margin-top:10px;max-width:96ch}.perf{margin:15px 0}.perf b{font-size:20px}
+footer{padding:15px 0 30px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:952px){.swatch{padding:9px;gap:7px}.chip{width:26px}.row{gap:9px}.view{width:206px}.control{gap:5px}.controls,.tools{flex-wrap:wrap}.swatch b{font-size:18px}.intro{align-items:flex-start;flex-wrap:wrap}.controls button{padding:0 9px}.control strong{width:100%}#curve{height:190px}.legend{gap:10px}.scores b{font-size:19px}}
+@media(max-width:740px){.intro{margin:16px 0}.view{width:100%;display:grid;align-items:center;grid-template-columns: minmax(108px,35%) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:16px;row-gap:6px}.shot{grid-row:1/4}.view .footer{display:grid}.row{display:block}.chart{margin-top:10px;padding:13px}.view h3{font-size:15px}.control strong{width:auto}.controls{padding:12px;gap:11px}.tabs button{font-size:12px;padding:0 9px}.intro select{width:100%}.legend{gap:12px;font-size:11px}.tools,.tools .tabs{gap:6px}.tools h2{font-size:17px}header{padding:13px 0}#curve{height:204px}.swatch{display:block;padding:8px}.swatch span{font-size:10px}.chip{width:100%;height:32px;margin-bottom:6px}.swatches,.scores,.perf{gap:6px}.swatch small,.scores small{font-size:11px}.swatch b{font-size:18px}.scores,.perf{grid-template-columns:1fr 1fr}.scores>div:last-child,.perf>div:last-child{grid-column:1/-1}.scores b{font-size:17px}.playback{grid-template-columns:88px minmax(0,1fr) 55px;gap:9px}.playback button{font-size:12px;padding:0 3px}.playback output{font-size:14px}.id{font-size:16px}.badge{font-size:11px;padding:6px 7px}.card.more{padding:14px}.footer{flex-wrap:wrap}.control{flex-wrap:wrap;gap:7px}.control strong{width:100%}h1{font-size:29px}#case{min-width:0}}
+</style>
+<main>
+<header>
+ <div class="id"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#006f63"/><path d="M5 22c11 0 5-13 16-13h6M5 26c12 0 9-12 17-12h5" fill="none" stroke="#dbfff3" stroke-width="2.2" stroke-linecap="round"/></svg>Capilar 68</div>
+ <span class="badge">Laboratorio · Simulación</span>
+</header>
+<div class="intro"><div><h1>El color bajo la misma luz</h1><p id="hint">Apaga el reflejo y compara la misma zona del pulpejo en el mismo instante.</p></div><select aria-label="Ejemplo" id="case"></select></div>
+<div class="card controls">
+ <div class="control" id="factors"><strong>Cambios ópticos</strong><div class="tabs"><button data-bit="1">Giro</button><button data-bit="2">Reflejo</button><button data-bit="4">Sombra</button><button data-bit="8">Exposición</button></div></div>
+ <div id="individual" hidden></div>
+ <div class="control"><strong>Recuperación</strong><div class="tabs"><button id="cross">Cruza el 90 %</button><button id="stop">Se detiene al 89,5 %</button></div></div>
+</div>
+<div class="row">
+ <section class="card view">
+   <div class="shot"><img id="video" alt="Pulpejo simulado del video seleccionado"><svg id="markers" viewBox="0 0 144 256" aria-label="Trece zonas seguidas en el dedo"></svg><span class="clock" id="stamp"></span></div>
+   <h3>Tejido observado</h3>
+   <select id="zones" aria-label="Zona del pulpejo"></select>
+   <div class="footer"><span id="hand"></span><button id="dots" aria-pressed="true">Puntos</button></div>
+ </section>
+ <section class="card chart">
+   <div class="tools"><h2>Cambio desde el reposo</h2><div class="tabs"><select id="channel" aria-label="Canal de color"><option value="1">Verde</option><option value="2">Azul</option><option value="0">Rojo</option></select><button id="detail" aria-pressed="false">Ampliar</button></div></div>
+   <div class="legend"><span><i class="line sense"></i>Cámara</span><span><i class="line rebuild"></i>Reconstrucción</span><span><i class="line truth"></i>Referencia ideal</span></div>
+   <svg id="curve" role="img" aria-label="Cambio del canal seleccionado en niveles RGB a lo largo de diez segundos"></svg>
+   <div class="playback"><button class="primary" id="play">Reproducir</button><input type="range" min="0" max="40" id="scrub" aria-label="Tiempo desde el inicio de la retirada"><output id="seconds"></output></div>
+   <div id="swatches" class="swatches"></div>
+   <p id="explain"></p>
+ </section>
+</div>
+<section class="card more">
+ <div class="title"><h2 id="resultTitle">Resultado del video completo</h2><small id="caseType"></small></div>
+ <div class="scores" id="result"></div>
+ <p id="note"></p>
+ <details id="metrics"><summary>Rendimiento del examen principal y límites de la prueba</summary>
+   <div class="perf" id="summary"></div>
+   <p>El examen contiene 336 manos simuladas con 672 cruces y 1.344 controles. Cada valor de la izquierda corresponde a Capilar 67 y el de la derecha al candidato 68. No se añadió ningún acierto lento. El lector de referencia sigue siendo 67.</p>
+   <p>Los ejemplos se eligieron para inspeccionar aciertos y fallos. La animación usa fotogramas del MP4 muestreados cuatro veces por segundo. La película de la izquierda conserva la imagen de la cámara. Las muestras de color muestran las estimaciones de cada zona y el objetivo del simulador. Los puntos son centros de seguimiento estimados. Con el tejido oculto no se muestra color.</p>
+   <p>El gráfico expresa cuánto cambió un canal de 0 a 255 respecto de su propia referencia de reposo. El eje horizontal parte del primer movimiento simulado de retirada. El T90 se define sobre la recuperación ponderada del tejido. El 90 % de un canal de una zona aislada puede ocurrir en otro momento.</p>
+   <p>El modo de 16 combinaciones conserva la mano y la recuperación. Modifica el giro con movimiento, los reflejos, la sombra y la respuesta automática de la cámara. Los resultados de esa prueba corresponden solo a la vía nueva.</p>
+ </details>
+</section>
+<footer>Uso de investigación · Sin validación clínica. Todos los ejemplos son sintéticos y funcionan sin conexión.</footer>
+</main>
+<script>
+'use strict';
+const bank=/*DATOS*/;
+const $=id=>document.getElementById(id),dec=(v,n=2)=>v.toFixed(n).replace('.',','),sec=v=>dec(v)+' s',press=(e,v)=>e.setAttribute('aria-pressed',String(!!v));
+const pal=['#b0520c','#006f63','#474696'],labels=['Cámara','Reconstrucción','Referencia ideal'];
+let current=0,bits=15,twin=0,zone=0,channel=1,index=0,zoom=false,dots=true,loop=null,xMap;
+const group=()=>bank.examples[current],clip=()=>group().data[(group().lab?2*bits:0)+twin],stamp=()=>clip().t[index];
+const closeTo=t=>clip().t.reduce((best,x,i)=>Math.abs(x-t)<Math.abs(clip().t[best]-t)?i:best,0);
+function sample(i){
+ const a=clip(),ok=a.v[i][zone];
+ if(!ok)return null;
+ if(bank.local){
+  const c=a.correction[i][zone],rest=a.base[zone],pixel=a.raw[i][zone];
+  return [[pixel,pixel[channel]-a.ref[zone][channel]],[c.map((x,k)=>x+rest[k]),c[channel]]];
+ }
+ const c=a.correction[i][zone],rest=a.base[zone],pixel=a.raw[i][zone],target=a.clean[i][zone];
+ return [[pixel,pixel[channel]-a.ref[zone][channel]],[c.map((x,k)=>x+rest[k]),c[channel]],[target,target[channel]-a.ideal[zone][channel]]];
+}
+function chart(){
+ const svg=$('curve'),w=svg.clientWidth,h=svg.clientHeight,x0=36,x1=w-12,y0=18,y1=h-27,d=clip(),series=d.t.map((v,i)=>sample(i));
+ const ys=series.flatMap(s=>s?s.slice(zoom?1:0).map(x=>x[1]):[]);
+ const min=Math.min(0,...ys),max=Math.max(1,...ys),range=max-min;
+ const step=[.5,1,2,4,5,10,15,20,25,30,40,50,100,125].find(s=>s*4>=range)||125;
+ const bottom=Math.floor(min/step)*step,top=Math.ceil(max/step)*step;
+ const X=t=>x0+(x1-x0)*t/10,Y=y=>y1-(y-bottom)/(top-bottom)*(y1-y0);
+ xMap=x=>10*(x-x0)/(x1-x0);
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ let s='<defs><clipPath id="box"><rect x="'+x0+'" width="'+(x1-x0)+'" y="'+(y0-4)+'" height="'+(y1-y0+9)+'"/></clipPath></defs>';
+ const line=(a,b,c,d,color,extra='')=>'<line x1="'+a+'" x2="'+c+'" y1="'+b+'" y2="'+d+'" stroke="'+color+'" '+extra+'/>';
+ const txt=(x,y,t,anchor='end')=>'<text x="'+x+'" y="'+y+'" fill="#57707e" font-size="11" text-anchor="'+anchor+'">'+t+'</text>';
+ for(let v=bottom;v<=top;v+=step)s+=line(x0,Y(v),x1,Y(v),v===0?'#9db4bd':'#e2ebee')+txt(x0-6,Y(v)+4,dec(v,step<1?1:0));
+ for(let v=0;v<=10;v+=2)s+=txt(X(v),h-7,v+' s','middle');
+ s+='<g clip-path="url(#box)">';
+ for(const k of (bank.local?[0,1]:[0,1,2])){
+  let path='',draw=false;
+  for(let i=0;i<series.length;i++){
+   if(!series[i]){draw=false;continue;}
+   path+=(draw?' L':' M')+X(d.t[i])+','+Y(series[i][k][1]);draw=true;
+  }
+  s+='<path d="'+path+'" fill="none" stroke="'+pal[k]+'" stroke-width="'+[1.8,3,2][k]+'" stroke-linecap="round" stroke-linejoin="round" '+(k===2?'stroke-dasharray="4 5"':'')+'/>';
+ }
+ s+=line(X(stamp()),y0-4,X(stamp()),y1+3,'#345866','stroke-dasharray="2 3"');
+ if(series[index])series[index].forEach((v,k)=>s+='<circle cx="'+X(stamp())+'" cy="'+Y(v[1])+'" r="4.5" fill="'+pal[k]+'" stroke="#fff" stroke-width="1.7"/>');
+ svg.innerHTML=s+'</g>';
+}
+function show(){
+ const c=clip(),p=sample(index);
+ $('stamp').textContent=sec(stamp());$('seconds').textContent=sec(stamp());$('scrub').value=index;
+ $('video').src='data:image/jpeg;base64,'+c.frames[index];
+ $('markers').innerHTML=!dots?'':c.xyz[index].map(([x,y],k)=>!c.v[index][k]?'':'<circle data-zone="'+k+'" cx="'+((x+.5)*3)+'" cy="'+((y+.5)*3.2)+'" r="'+(zone===k?2.9:1.45)+'" fill="'+(zone===k?'#ffda62':'#f2fffb')+'" stroke="#003a37" stroke-width=".7"/>').join('');
+ $('swatches').innerHTML=labels.slice(0,bank.local?2:3).map((name,k)=>{
+  const rgb=p?p[k][0].map(x=>Math.max(0,Math.min(255,Math.round(x)))):null,v=p?p[k][1]:null;
+  return '<div class="swatch"><div class="chip" style="background:'+(rgb?'rgb('+rgb.join(',')+')':'#d9e4e7')+'"></div><div><small>'+name+'</small><b>'+(p?(v>0?'+':'')+dec(v,1):'—')+'</b><span>'+(rgb?rgb.join(' · '):'Sin muestra')+'</span></div></div>'
+ }).join('');
+ $('explain').textContent=p?'El número grande es el cambio del canal. Abajo se ve el RGB de la zona.'+(zoom?' La ampliación recorta la curva de cámara.':''):'Zona cubierta o sin visibilidad suficiente. Avanza hasta que quede descubierta.';
+ chart();
+}
+function scores(){
+ if(bank.local)return;
+ const c=clip(),g=group(),score=(a,b,flag=false)=>'<div class="'+(flag?'warn':'')+'"><small>'+a+'</small><b>'+b+'</b></div>';
+ $('caseType').textContent=g.lab?'Prueba de óptica':'Ejemplo del examen';
+ $('result').innerHTML=score('T90 del simulador',twin?'Sin cruce':sec(c.truth))+score(g.lab?'Cambios ópticos activos':'Capilar 67',g.lab?bits.toString(2).replace(/0/g,'').length+' de 4':(c.prior===null?'Sin cifra':sec(c.prior)))+score(g.lab?'Vía nueva por sí sola':'Candidato 68',c.proposal===null?'Sin cifra':sec(c.proposal),c.fp||c.err>=.5);
+ let text='';
+ if(g.lab)text=twin?'El relleno se detuvo antes del 90 %. El cambio de brillo puede dar la impresión de que continúa.':'La recuperación simulada sigue siendo la misma al cambiar las luces. El lector se abstuvo en las 16 combinaciones.';
+ else if(c.fp)text='Falso positivo heredado. Capilar 67 dio una cifra para una recuperación que se detuvo. Esta versión conserva todas sus decisiones previas.';
+ else if(c.proposal!==null)text=(c.prior===null?'Lectura añadida por la nueva vía. ':'Lectura conservada de Capilar 67. ')+'El error absoluto fue de '+sec(c.err)+'. La cifra se emitió a los '+sec(c.estimateAt)+' desde el inicio de la retirada.';
+ else text=twin?'Abstención acertada. Este control se detuvo antes de cruzar el 90 %.':'El simulador completó el cruce. El lector no obtuvo evidencia suficiente.';
+ $('note').textContent=text;
+}
+function pause(){clearInterval(loop);loop=null;$('play').textContent='Reproducir'}
+function select(when){
+ pause();const g=group();index=closeTo(when);$('scrub').max=clip().t.length-1;
+ $('factors').hidden=!g.lab;$('individual').hidden=g.lab;$('individual').textContent='Video de examen · Óptica fija para este ejemplo';
+ $('hint').textContent=g.lab?'Apaga el reflejo y compara la misma zona del pulpejo en el mismo instante.':'Compara la recuperación y su versión detenida. Ambas parten de la misma mano.';
+ $('hand').textContent='Mano '+g.seed+' · '+(g.glove?'Con guante':'Sin guante');
+ if(bank.local){
+  $('hint').textContent='Revisa si los puntos permanecen sobre el mismo tejido. Las muestras son estimaciones experimentales.';
+  $('hand').textContent='Toma local · 4 Hz'
+ }
+ document.querySelectorAll('[data-bit]').forEach(b=>press(b,bits&Number(b.dataset.bit)));
+ press($('stop'),twin);press($('cross'),!twin);show();scores()
+}
+bank.examples.forEach((g,i)=>$('case').add(new Option('0'+(i+1)+' · '+g.name,i)));
+for(let k=0;k<13;k++)$('zones').add(new Option(k===0?'Centro':(k<5?'Anillo interior '+k:'Anillo exterior '+(k-4)),k));
+$('case').onchange=e=>{current=+e.target.value;bits=15;twin=current===3?1:0;zone=0;$('zones').value=0;select(group().at)};
+document.querySelectorAll('[data-bit]').forEach(b=>b.onclick=()=>{const t=stamp();bits^=+b.dataset.bit;select(t)});
+for(const [k,id] of ['cross','stop'].entries())$(id).onclick=()=>{const t=stamp();twin=k;select(t)};
+$('channel').onchange=e=>{channel=Number(e.target.value);show()};
+$('zones').onchange=e=>{zone=Number(e.target.value);show()};
+$('dots').onclick=()=>{dots=!dots;press($('dots'),dots);show()};
+$('detail').onclick=()=>{zoom=!zoom;press($('detail'),zoom);$('detail').textContent=zoom?'Escala completa':'Ampliar';show()};
+$('markers').onclick=e=>{if(e.target.dataset.zone!==undefined){zone=+e.target.dataset.zone;$('zones').value=zone;show()}};
+$('curve').onclick=e=>{pause();index=closeTo(xMap(e.clientX-$('curve').getBoundingClientRect().left));show()};
+$('scrub').oninput=e=>{pause();index=+e.target.value;show()};
+$('play').onclick=()=>{if(loop){pause();return}if(index===clip().t.length-1){index=0;show()}$('play').textContent='Pausa';loop=setInterval(()=>{index++;show();if(index===clip().t.length-1)pause()},250)};
+if(bank.local){
+ document.querySelector('.badge').textContent='Vista local · Sin T90';
+ document.querySelector('.legend span:last-child').hidden=true;
+ document.querySelector('.controls').hidden=true;
+ $('case').hidden=true;
+ $('swatches').style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
+ document.querySelector('.more').innerHTML='<h2>Inspección de color, sin medición de T90</h2><p>El eje empieza en la retirada estimada por el seguimiento. Solo hay muestras con suficiente visibilidad y hasta un máximo de 10 segundos después de la retirada. El visor emplea como máximo los primeros 16 segundos del archivo. El modelo se entrenó con simulaciones y puede confundir el tejido, el operador y el fondo.</p>';
+ document.querySelector('footer').textContent='Uso de investigación · Este archivo privado contiene imágenes de tu grabación. Puedes eliminar el HTML local al terminar.';
+}else{
+const stat=bank.stats;
+$('summary').innerHTML=[['Cruces con cifra','valid'],['Errores menores de 0,5 s','hit'],['Falsos positivos','fp']].map(([label,k])=>'<div><small>'+label+'</small><b>'+stat.base[k]+' → '+stat.color[k]+'</b></div>').join('');
+}
+window.addEventListener('resize',chart);select(group().at);
+</script>
+</html>
