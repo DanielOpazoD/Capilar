@@ -49,7 +49,7 @@ button:hover,select:hover{border-color:var(--green)}.options{gap:6px}.compare{di
 <p id="series" class="note"></p>
 </div></div>
 <div class="callout"><strong id="heading"></strong><p id="why"></p></div>
-<p class="note">Mueve el deslizador a la izquierda del cero para ver la retirada. El punto dorado indica el centro estimado. Los demás puntos muestran zonas cercanas. Cada video se procesa por separado. Los ejemplos se eligieron para explicar aciertos y fallos. La lectura se hace al cierre del video.</p>
+<p class="note">Mueve el deslizador a la izquierda del cero para ver la retirada. El punto dorado indica el centro estimado. Los demás puntos muestran zonas cercanas. Cada video se procesa por separado. Los ejemplos proceden de varias pruebas y se eligieron para explicar aciertos y fallos. La lectura se hace al cierre del video.</p>
 </section>
 <section>
 <div class="row" id="actions"><h2>Rendimiento por grupo</h2><select id="cohort" aria-label="Conjunto de evaluación"></select></div>
@@ -86,7 +86,7 @@ function seek(u,move=true){
  $('mark').style.visibility=t<l?'hidden':'visible';
 }
 function draw(){
- const w=$('plot').clientWidth,h=$('plot').clientHeight,z=on('zoom'),b=z?75:0,l=z?5.5:0,u=z?106:112;
+ const w=$('plot').clientWidth,h=$('plot').clientHeight,z=on('zoom'),b=z?75:0,l=z?5.5:0,u=z?108:113;
  let X=x=>39+(w-55)*(x-l)/(10-l),Y=y=>h-27-(h-40)*(y-b)/(u-b);
  let s='<defs><clipPath id="cut"><rect x="39" y="9" width="'+(w-55)+'" height="'+(h-36)+'"/></clipPath></defs>';
  for(const y of (z?[75,80,85,90,95,100,105]:[0,25,50,75,90,100])){
@@ -98,7 +98,7 @@ function draw(){
  if(m.truth&&kind==='ideal'&&m.truth>=l)s+='<circle cx="'+X(m.truth)+'" cy="'+Y(90)+'" r="4.5" fill="'+col[i]+'" stroke="#fff" stroke-width="1.6"/>'
  });
  $('plot').innerHTML='<g font-size="10.5" fill="#496270">'+s+'<line stroke="#243f50" stroke-width="1.3" id="mark" y1="9" y2="'+(h-27)+'"/></g>';
- $('series').textContent=kind==='ideal'?'Referencia del simulador. El círculo señala el T90.':'Mediana de 33 redes en cada ventana. Puede cruzar el 90 % en un control. Para dar una cifra se comprueba también el color, el seguimiento y la concordancia de los relojes.';
+ $('series').textContent=kind==='ideal'?(pair.members.some(m=>m.truth)?'Referencia del simulador. El círculo señala el T90.':'Ninguna de las dos tomas alcanzó el 90 % en la simulación.'):'Mediana de 33 redes en cada ventana. Puede cruzar el 90 % en un control. Para dar una cifra se comprueba también el color, el seguimiento y la concordancia de los relojes.';
  seek(t,false)
 }
 function tick(){
@@ -128,18 +128,18 @@ $('pair').onchange=show;window.addEventListener('resize',draw);show();
 function table(id,heads,rows){
  $(id).innerHTML='<table><thead><tr>'+heads.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
-const groups={nuevas:'Primera prueba · 480 manos',confirmacion:'Confirmación de 74B · 120 manos',mixto:'Mixto · 1,25 a 9,5 s',lento:'Lento · 6 a 9,5 s',anteriores:'Pruebas de 72 y 73',historico:'Histórico compatible',desarrollo:'Ajuste · no independiente'};
+const groups={confirmacion:'Confirmación de 74B · 120 manos',nuevas:'Primera prueba · 480 manos',mixto:'Mixto · 1,25 a 9,5 s',lento:'Lento · 6 a 9,5 s',anteriores:'Pruebas de 72 y 73',historico:'Histórico compatible',desarrollo:'Ajuste · no independiente'};
 const labels=['73B','73R','74A','74'],rate=(a,b)=>b?pct(a,b):'—',f=n=>fmt(n,0),err=z=>z==null?'—':fmt(z,3)+' s';
 $('cohort').innerHTML=Object.keys(groups).filter(k=>data.groups[k]).map(k=>'<option value="'+k+'">'+groups[k]+'</option>').join('');
 function results(){
  const key=$('cohort').value,g=data.groups[key],b=g.main['74'],s=g.stress['74'],n=g.stress.newFP.length+g.main.newFP.length;
- $('cards').innerHTML=[['Cobertura de 74B',rate(b.valid,b.crossings), f(b.valid)+' de '+f(b.crossings)+' cruces'],['Aciertos entre válidas',rate(b.hit,b.valid),b.hit+' a menos de 0,50 s'],['Error absoluto medio',err(b.mae),'Solo cifras válidas'],['Falsos nuevos',n,f(b.fp+s.fp)+' en total, incluida la luz']].map(r=>'<div><small>'+r[0]+'</small><strong>'+r[1]+'</strong><small>'+r[2]+'</small></div>').join('');
- $('scope').textContent=groups[key]+' · '+f(b.total)+' videos simulados y '+f(s.controls)+' variantes ópticas. Elige el grupo en la tabla inferior. Los ejemplos se eligen por separado.';
+ $('cards').innerHTML=[['Cobertura de 74B',rate(b.valid,b.crossings), f(b.valid)+' de '+f(b.crossings)+' cruces'],['Aciertos entre válidas',rate(b.hit,b.valid),b.hit+' a menos de 0,50 s'],['Error absoluto medio',err(b.mae),'Solo cifras válidas'],['Falsos nuevos',n,f(b.fp+s.fp)+' en serie y luz tardía']].map(r=>'<div><small>'+r[0]+'</small><strong>'+r[1]+'</strong><small>'+r[2]+'</small></div>').join('');
+ $('scope').textContent=groups[key]+' · '+f(b.total)+' videos simulados y '+f(s.controls)+' variantes de luz tardía. Elige el grupo en la tabla inferior. Los ejemplos se eligen por separado.';
  const v=labels.map(k=>{let d=g.main[k],h=g.stress[k];return [d.valid,d.hit,rate(d.hit,d.valid),err(d.mae),d.fp,d.early,h.controls?h.fp+' / '+f(h.controls):'—']});
  const heads=['Válidas','Aciertos','% de válidas','Error medio','Falsos','Anticipos','Con luz'];
  table('performance',['Lector',...heads],v.map((a,i)=>[labels[i]==='74'?'74B':labels[i],...a]));
  table('perfcompact',['Medición','73B','73R','74A','74B'],heads.map((k,i)=>[k,...v.map(r=>r[i])]));
- $('verdict').textContent='Sobre '+f(b.controls)+' controles ordinarios hubo '+b.false_control+' falsos. Las variantes de luz se contabilizan aparte. '+(['nuevas','confirmacion'].includes(key)?(data.passed?'Se cumplieron los criterios conjuntos del laboratorio.':'No se cumplieron todos los objetivos en las dos pruebas.'):'');
+ $('verdict').textContent='Sobre '+f(b.controls)+' controles ordinarios hubo '+b.false_control+' falsos. Las variantes de luz se contabilizan aparte. '+(['nuevas','confirmacion'].includes(key)?(data.passed?'Se cumplieron los criterios conjuntos del laboratorio.':'La cobertura no aumentó en la confirmación independiente.'):'');
  const bands={under3:'< 3 s',from3:'3 a <5,5',from55:'5,5 a <6',from6:'6 a <7,5',from75:'≥ 7,5 s'};
  table('retime',['T90','Válidas','Aciertos','Error'],Object.keys(bands).map(k=>{let m=g.detail[k]['74'];return[bands[k],m.valid+' / '+m.crossings,m.hit,err(m.mae)]}));
  const a=g.main.added;

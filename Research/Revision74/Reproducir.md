@@ -68,6 +68,7 @@ python evaluar_b74.py --final
 python repetir74.py --gemelos
 python repetir74.py
 python auditar74.py
+python filtros74.py
 python visor74.py
 ```
 
@@ -80,3 +81,5 @@ En Resultados.json y Comparacion.csv, 74 identifica la primera regla. En Resulta
 El campo passed del primer informe se limita al protocolo original. La prueba de luz temprana añadida después está en LuzTemprana.json y detectó un falso nuevo, por lo que 74A no se acepta. El segundo informe integra este desafío y su repetición. Contraluz.json contiene las repeticiones de los errores añadidos y las 240 intervenciones de la confirmación. La comprobación de los controles anteriores se conserva por identidad.
 
 Representacion.json mide discriminación y relojes internos forzados. Rango.json compara salidas sin filtros y con la misma malla. Intervencion.json e IntervencionB.json miden los efectos de cambiar la amplitud y el rebote. En esta última prueba se usa la misma ruta local sin la decisión previa de 67 para todos los brazos. Estos datos no se agregan a la cobertura principal.
+
+El formato de los 34 módulos Python y las comprobaciones de sintaxis e importaciones básicas pasaron. El perfil ampliado de Ruff señaló 34 sugerencias de estilo en las fuentes ya fijadas por huella, principalmente el uso de dict en vez de literales. Esos archivos se conservan byte por byte para verificar los pesos y el protocolo originales.
