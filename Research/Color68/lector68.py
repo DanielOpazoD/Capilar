@@ -7,6 +7,7 @@ from inferir67 import run as track
 from relevo67 import read
 
 from banco68 import HERE
+from combinar68 import fill
 from decisiones68 import POLICY, apply, manifest
 from evidencia68 import SHIFTS, build, inputs
 from inferir68 import load, run
@@ -53,7 +54,7 @@ class Lector68:
         color = np.where(use[..., None], rgb, np.nan)
         rgbError = np.where(use, 12.0 * est["noise"].mean(0), np.nan)
         args = inputs(p, est, q[0], t)
-        votes = [build(*args, s) for s in SHIFTS]
+        votes = fill([build(*args, s) for s in SHIFTS])
         return dict(
             rgb=color,
             estimatedError=rgbError,

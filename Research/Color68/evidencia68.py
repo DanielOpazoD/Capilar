@@ -8,6 +8,7 @@ from relevo67 import read
 from trayectoria67 import clock
 
 from banco68 import HERE, ROOT, TEST, save, sha
+from combinar68 import FILE, fill, profile
 from inferir68 import groups, weights
 from referencia68 import HISTORY
 
@@ -101,7 +102,10 @@ def build(t, start, vis, xy, pix, rest, delta, d, noise, q, legacy, bias=0.0):
     )
     if not np.isfinite(list(values.values())).all():
         raise ValueError("Indicadores no finitos")
-    return {k: float(v) for k, v in values.items()}
+    out = {k: float(v) for k, v in values.items()}
+    feat = profile(ts, pix[:n], rest, v.mean(0), residual, q, old, noise[:, :n])
+    out["features"] = np.r_[feat, np.array([v for k, v in out.items() if k not in ("start", "at")])]
+    return out
 
 
 def inputs(p, z, q, t):
@@ -121,7 +125,12 @@ def inputs(p, z, q, t):
 
 
 def extract(name):
-    tag = dict(models=weights(), evidence=sha(HERE / "evidencia68.py"))
+    tag = dict(
+        models=weights(),
+        fusion=sha(FILE),
+        formula=sha(HERE / "combinar68.py"),
+        evidence=sha(HERE / "evidencia68.py"),
+    )
     dst = ROOT / f"{name}-evidencia.json"
     if dst.exists():
         frozen = read(dst)
@@ -130,8 +139,22 @@ def extract(name):
     assert read(ROOT / f"color/{name}.json")["files"] == tag["models"]
     meta = read(ROOT / f"{name}.json")
     trials = []
+    buffer = []
+    for r, args in examples(name, meta):
+        votes = [build(*args, shift) for shift in SHIFTS] if args[1] >= 0 else [None] * 5
+        trials.append(dict(key=r["key"], votes=votes))
+        buffer.extend(votes)
+        if len(buffer) >= 200:
+            fill(buffer)
+            buffer = []
+    fill(buffer)
+    save(dst, dict(tag=tag, trials=trials))
+    return trials
+
+
+def examples(name, meta):
     for _, seed, rows in groups(meta):
-        folder = OLD / "pred" if name in HISTORY else ROOT / "red"
+        folder = OLD / "pred" if name in (*HISTORY, "puente") else ROOT / "red"
         with (
             np.load(ROOT / f"color/{seed}.npz", allow_pickle=False) as f,
             np.load(ROOT / f"puntos/{seed}.npz", allow_pickle=False) as a,
@@ -141,10 +164,10 @@ def extract(name):
         for j, r in enumerate(rows):
             stamp = clock(len(p["pix"][j]), r["fps"])
             args = inputs({k: v[j] for k, v in p.items()}, {k: v[j] for k, v in z.items()}, q[j], stamp)
-            votes = [build(*args, shift) for shift in SHIFTS] if p["ok"][j] else [None] * 5
-            trials.append(dict(key=r["key"], votes=votes))
-    save(dst, dict(tag=tag, trials=trials))
-    return trials
+            if p["ok"][j]:
+                yield r, args
+            else:
+                yield r, (args[0], -1.0, *args[2:])
 
 
 if __name__ == "__main__":
