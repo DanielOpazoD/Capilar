@@ -26,13 +26,20 @@ from referencia68 import (
 )
 from registro67 import register
 
-from banco69 import ROOT
+from banco69 import ROOT, SETS
 
 CACHE = ROOT / "anterior"
 
 
 def before(arg):
-    name, i, r = arg
+    name, i = arg
+    seed = SETS[name][i // 6]
+    catalog = ROOT / name / f"{seed}.json"
+    for _ in range(1800):
+        if catalog.is_file() and catalog.stat().st_size > 30:
+            break
+        time.sleep(0.8)
+    r = json.loads(catalog.read_text())[i % 6]
     path = ROOT / name / "clips" / (r["key"] + ".mp4")
     assert sha(path) == r["sha"]
     e, d = decide(*visit(path), "60")
@@ -55,7 +62,7 @@ def before(arg):
 
 
 def prior(name, pool, nets):
-    rows = json.loads((ROOT / f"{name}.json").read_text())
+    count = len(SETS[name]) * 6
     (CACHE / name).mkdir(exist_ok=True, parents=True)
     clips = CACHE / name / "clips"
     if not clips.exists():
@@ -64,11 +71,14 @@ def prior(name, pool, nets):
     obs = []
     meta = []
     movies = []
-    for i, (r, z, x) in enumerate(pool.map(before, [(name, i, r) for i, r in enumerate(rows)])):
+    for i, (r, z, x) in enumerate(pool.map(before, [(name, i) for i in range(count)])):
+        if i % 96 == 95:
+            print(name, i + 1, flush=True)
         meta.append(r)
         movies.append(x)
         if z:
             obs.append(z)
+    rows = meta
     save(CACHE / (name + ".json"), meta)
     np.savez(CACHE / f"{name}-vid.npz", **{k: np.stack([s[k] for s in obs]) for k in obs[0]})
     with patch.object(leer65, "ROOT", CACHE):
@@ -110,7 +120,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.getenv("NCPU", "6")), initializer=pool_init) as pool:
         for name in sys.argv[1:]:
             for _ in range(1800):
-                if (ROOT / (name + ".json")).exists():
+                if (ROOT / name / "clips").is_dir():
                     break
                 time.sleep(1.0)
             start = time.monotonic()
