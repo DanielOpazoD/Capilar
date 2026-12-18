@@ -57,8 +57,20 @@ python -B contraste71.py
 python -B registro71.py
 python -B controles71.py
 python -B sensibilidad71.py
-python -B pruebas71.py
+python -B auditar71.py
+python -B dispositivos71.py --cpu
+python -B dispositivos71.py
+python -B trasplante71.py
+python -B ambiguos71.py
 python -B informe71.py
 ```
 
 Lector71.analizar permite evaluar una ruta de video con el resultado previo opcional de 67. La ruta de servicio medir devuelve el resultado previo sin activar la extensión. Se mantiene sin cambios el lector Swift de producción.
+
+### Paridad de los dispositivos
+
+El lector del lote usa la GPU de Apple mediante MPS para los extractores de las rondas 67 y 68 y la CPU para las tres generaciones siguientes. En la primera ejecución de la prueba estricta en CPU la desviación de una puntuación llegó a 0,00259, por encima de la tolerancia de 0,0015. Cambiar solo el dispositivo todavía dejó una diferencia de 0,00180 en la curva alternativa de cámara. La prueba original se conserva en pruebas71.py. Ejecutarla directamente con el constructor de CPU contrasta dispositivos diferentes y puede fallar por ese motivo.
+
+Para reproducir el lote en este Mac se usa LectorLocal71 de local71.py, que iguala dispositivo y tamaño de entrada de ambos extractores. Se repite seis veces el mismo video y solo se lee el primer resultado. Esta opción de referencia cuesta más cómputo. No hay acceso a sus hermanos. dispositivos71.py configura ese lector y ejecuta las mismas aserciones sin cambiar tolerancias, umbrales ni pesos. Se comprobaron 45 películas con corte exacto, sustitución de cuadros futuros y corte medio segundo antes. La diferencia máxima de tiempo para las siete mediciones añadidas fue inferior a una millonésima de segundo.
+
+Se conservó además la vía individual en CPU. No cambió ninguna decisión de la extensión en 1.920 videos y las 13 propuestas difirieron como máximo en 0,00051 s. En 119 de 273 videos con puntuaciones comparables hubo alguna desviación mayor de 0,0015 en los valores internos. La máxima fue 0,236. Esta prueba no garantiza equivalencia en otros dispositivos o videos.

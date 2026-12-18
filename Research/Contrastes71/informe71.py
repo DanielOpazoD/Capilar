@@ -88,6 +88,8 @@ def build():
             "Contrafactuales",
             "Incertidumbre",
             "Sensibilidad",
+            "Trasplante",
+            "Ambiguos",
         )
     }
     cases = ROOT / "ejemplos.json"
