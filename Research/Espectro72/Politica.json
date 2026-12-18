@@ -1,0 +1,210 @@
+{
+  "threshold": 2.0,
+  "calibration": {
+    "hands": 57,
+    "crossingHands": 57,
+    "level": 0.9,
+    "extra": 0.0,
+    "time": 1.8197396568253925
+  },
+  "development": {
+    "71-ajuste": {
+      "total": 864,
+      "controls": 576,
+      "passed": 8,
+      "strict": 1,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 735,
+        "relojes": 71,
+        "residuo": 23,
+        "contraste": 12,
+        "incertidumbre espectral": 6,
+        "cromatismo": 8,
+        "desacuerdo": 1
+      },
+      "proposals": 7,
+      "afterAbstention": 4,
+      "hits": 4,
+      "mae": 0.3579654052563046
+    },
+    "71-prev-calibra": {
+      "total": 864,
+      "controls": 576,
+      "passed": 8,
+      "strict": 2,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 720,
+        "relojes": 79,
+        "contraste": 7,
+        "incertidumbre espectral": 12,
+        "residuo": 20,
+        "cromatismo": 15,
+        "desacuerdo": 1,
+        "seguimiento": 2
+      },
+      "proposals": 5,
+      "afterAbstention": 2,
+      "hits": 1,
+      "mae": 0.4282862009488504
+    },
+    "71-prev-69-ajuste": {
+      "total": 1152,
+      "controls": 768,
+      "passed": 2,
+      "strict": 0,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 1020,
+        "residuo": 20,
+        "relojes": 80,
+        "contraste": 16,
+        "incertidumbre espectral": 4,
+        "cromatismo": 10
+      },
+      "proposals": 2,
+      "afterAbstention": 0,
+      "hits": 0,
+      "mae": null
+    },
+    "71-seguridad": {
+      "total": 672,
+      "controls": 448,
+      "passed": 2,
+      "strict": 1,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 593,
+        "relojes": 44,
+        "residuo": 11,
+        "cromatismo": 7,
+        "contraste": 10,
+        "incertidumbre espectral": 5
+      },
+      "proposals": 2,
+      "afterAbstention": 0,
+      "hits": 0,
+      "mae": null
+    },
+    "71-prev-seguro": {
+      "total": 1152,
+      "controls": 768,
+      "passed": 6,
+      "strict": 0,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 990,
+        "relojes": 76,
+        "cromatismo": 10,
+        "desacuerdo": 1,
+        "residuo": 36,
+        "contraste": 24,
+        "incertidumbre espectral": 9
+      },
+      "proposals": 6,
+      "afterAbstention": 2,
+      "hits": 2,
+      "mae": 0.17755069815067026
+    },
+    "71-prev-69-limites": {
+      "total": 672,
+      "controls": 448,
+      "passed": 4,
+      "strict": 0,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 626,
+        "relojes": 32,
+        "residuo": 4,
+        "contraste": 3,
+        "incertidumbre espectral": 1,
+        "cromatismo": 2
+      },
+      "proposals": 3,
+      "afterAbstention": 1,
+      "hits": 1,
+      "mae": 0.012421110385979262
+    },
+    "seguridad": {
+      "total": 576,
+      "controls": 384,
+      "passed": 4,
+      "strict": 1,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "inicial": 494,
+        "residuo": 10,
+        "relojes": 35,
+        "contraste": 11,
+        "cromatismo": 17,
+        "incertidumbre espectral": 5
+      },
+      "proposals": 3,
+      "afterAbstention": 2,
+      "hits": 2,
+      "mae": 0.13842476938990345
+    },
+    "estres": {
+      "total": 336,
+      "controls": 336,
+      "passed": 0,
+      "strict": 1,
+      "passedControls": 0,
+      "maxControl": null,
+      "reasons": {
+        "residuo": 40,
+        "relojes": 182,
+        "cromatismo": 68,
+        "contraste": 24,
+        "inicial": 11,
+        "incertidumbre espectral": 11
+      },
+      "proposals": 0,
+      "afterAbstention": 0,
+      "hits": 0,
+      "mae": null
+    }
+  },
+  "sources": {
+    "Plan.md": "e5c54e6d3b47746906d7d434a42ac0fd283a01698016daa66d2b9ad7e07932a1",
+    "Diseno.md": "c0ba53eaf4765785813a4fe5f1c96ccc9e3204f2f6c498b21c7d0cb92b47da58",
+    "Seleccion.md": "72eca54d1479ea140df7244dbed8d2767e04e0778a4968512899c073a98d5951",
+    "Entrenamiento.json": "4fb9db9b94f6ad91241fe17aeb0fb820d242e772d0c454f5c97557492efda20f",
+    "Aislamiento.json": "d4dc276f2e4d7cb32b836d43ded35db943a7cfa94a4db44446e5dd511317a39c",
+    "aislamiento72.py": "621829c3d225eaa37d02a0d755f3657ac3d5c3f0ebdcddd9e8a76973f11720e7",
+    "banco72.py": "efda92de8d540aa69c7fee47c63961e831aa8b7d8a2c616d6fc0b79d8f289236",
+    "referencia72.py": "3ea9ea2c75dcbc4f8958384b5b0ad545e2807ca5d0a6d0e4bd3470116df3e431",
+    "extraer72.py": "8ddce281257ed4eddbdce1d00a3e4c1be3cdd01dee6f2dba60e6def869a6f283",
+    "red72.py": "210bc316983f88221d8cda6c8c60eb1393f83a0097ae653c6c52239dae28cf87",
+    "entrenar72.py": "04e11945ec8ca761de6d9efafc5123efe55b524a963713d4c47c0cd585757042",
+    "inferir72.py": "9c39316b2a04a40137b9f0707bf9d90b317ef27e80333201ecc4005884f24b25",
+    "pesos72.py": "91492a2fd4a0c9226d67f4326e148120c45076c8f43d3dabbb7706c89fab7c12",
+    "lotes72.py": "60345f70ac99e318f8270e23a769095cc03279c0a2994ff959c4d6c1ab8d900f",
+    "lector72.py": "ec33025f337706c2fe89ebc22cabe419339e4e5479f769921b0152e1576e8d04",
+    "perturbar72.py": "809a4da0d59a21929b4d8c705233b7a2e1c183dde41e862574db71beaa30847a",
+    "senales72.py": "cbc550bf6e01702f84811ce63d50c5cb2f195e49b8be1bc930a37976220a5a8b",
+    "limites72.py": "4af7f2e2eaab6d926dd6ee9ccabb6fa593353026e3992c0e82f7d42f25869add",
+    "politica72.py": "605c9693fbcc9912ffa469e4c30a1b8e467a45debe75f5f77d87c8a49c7985d0",
+    "seleccion72.py": "c780ed06682c87a3c927a09bcc4d7691e0c111bd1de704e29fc87d28d10b1c9f",
+    "evaluar72.py": "a4fd335b332edb58cf59af9af979cfff3562fe837b655366154bb23ebcfbc86f",
+    "pruebas72.py": "c4807517aa969656a8ec29e7948f7e31df040c2f6673df36cc70cfe9d57addfb",
+    "pesos/color0.npz": "87ad4c5d9416221e568919bb2d3b18c299277108d035ea92001d111ba80ed5b0",
+    "pesos/color1.npz": "a71dc576e6a4c09f937320ba13f36e0819744efb97014b2ec50b48d1d23b7ac5",
+    "pesos/color2.npz": "bcd094699fb6738cefd0c84682603897c0549479894bbf9684462bf8999b94e1",
+    "pesos/color3.npz": "447e53b5b5179b7d24d1f1b22c6faea33bf7d0e6bd8dbf2d7a9295e05f1d89ad",
+    "pesos/color4.npz": "91bfafc37165e0f2cf8e217238ebca44c04634486148b98095359421bd0c33ba",
+    "pesos/color5.npz": "34d4292e1a12851c22566e2cfc66a6f66c37dd86c972dbe63216c502b9391468",
+    "pesos/color6.npz": "7660a8f14040acc9a4078b1e692723325a9ce30ded4071a2c2004c8b95b6f3b5",
+    "pesos/color7.npz": "f9df83c82d61be3dee8392da27b90ec85ba3b705068f7903217296fffdba474c",
+    "pesos/color8.npz": "f68cfd6179ef6fa0df2257b53b4cbe09bbe2911d37206dbf671b5959a9919987",
+    "71": "8115dccb96d992300185283a26ce9dbfaaa8a9ab4924f5d6e63f7e746288ec52"
+  }
+}
