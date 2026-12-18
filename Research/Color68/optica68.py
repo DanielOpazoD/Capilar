@@ -8,11 +8,26 @@ from relevo67 import read
 from banco68 import ROOT, save
 from inferir68 import groups, weights
 
-METHODS = ("camara", "falange", "quieto", "breve", "reconstruido")
+METHODS = ("camara", "falange", "anillo", "quieto", "breve", "reconstruido")
 
 
 def pmean(v):
     return float(np.mean(v)) if len(v) else None
+
+
+def ring(pix, rest):
+    # Control analítico sugerido por la revisión. Aproximar la cámara con gamma 2,2.
+    # Ajustar brillo aditivo neutro y ganancia comunes a los ocho testigos del anillo.
+    current = (pix / 255.0) ** 2.2
+    reference = (rest[:, None] / 255.0) ** 2.2
+    a = reference[:, :, 13:21]
+    b = current[:, :, 13:21]
+    normal = a - a.mean(-1, keepdims=True)
+    slope = np.sum(normal * b, -1) / np.maximum(0.0001, np.sum(normal * normal, -1))
+    gain = np.clip(np.median(slope, 2), 0.4, 2.0)[:, :, None, None]
+    bias = np.median((b - gain * a).mean(-1), 2)[:, :, None, None]
+    corrected = np.clip((current[:, :, :13] - bias) / gain, 0.0, 1.0) ** (1 / 2.2)
+    return corrected * 255.0 - rest[:, None, :13]
 
 
 def signals(f, net):
@@ -22,6 +37,7 @@ def signals(f, net):
     return dict(
         camara=raw,
         falange=shaft,
+        anillo=ring(f["pix"], f["rest"]),
         quieto=np.zeros_like(raw),
         breve=net["delta"][:, 0],
         reconstruido=net["delta"].mean(1),
@@ -89,7 +105,7 @@ def evaluate(name):
                 pairs.append(item)
         if name == "factores":
             assert all(batch[2 * k]["bits"] == k for k in range(16))
-            np.testing.assert_allclose(target, target[:2].repeat(1, axis=0)[np.arange(len(target)) % 2])
+            np.testing.assert_allclose(target, target[:2][np.arange(len(target)) % 2])
             for bit, title in enumerate(("giro", "reflejo", "sombra", "exposicion")):
                 for i in range(len(batch)):
                     if batch[i]["bits"] & (1 << bit):
