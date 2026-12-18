@@ -94,6 +94,9 @@ class Contratos(unittest.TestCase):
                 self.assertAlmostEqual(group["coverage"], v / 672)
                 self.assertEqual(all_["slow"][k]["valid"], 18)
             self.assertEqual(all_["total"]["color"]["hit"], h)
+            self.assertEqual(
+                sum(obj["matches"][k]["decoded"] for k in (TEST if obj is self.primary else REPS)), 2016
+            )
             for v in obj["matches"].values():
                 self.assertEqual(v["mismatches"], [])
                 self.assertEqual(v["added"], v["samePrefix"])

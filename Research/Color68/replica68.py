@@ -102,7 +102,7 @@ def main():
             predict(k, load(DEVICE))
             evaluate(k)
             compare(k)
-            replay(k, Lector68(), False)
+            replay(k, Lector68(), True)
         else:
             raise ValueError("Etapa desconocida")
 
