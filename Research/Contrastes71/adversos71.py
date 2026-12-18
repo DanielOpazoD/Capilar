@@ -5,6 +5,7 @@ from functools import lru_cache
 from unittest.mock import patch
 
 import cv2 as cv
+import numpy as np
 from banco63 import pool_init
 from capas66 import save
 from lector70 import Lector70
@@ -43,6 +44,7 @@ def stress(job):
             return record
         obs = row["obs"]
         x = sensors(extract(path, row["seg"], row["points"])[None], obs["clean"], obs["vis"])
+        np.save(ROOT / "estres" / (mode + "-" + r["key"] + ".npy"), x[0], allow_pickle=False)
         q = predict(m, x)[0]
         a = measures(v, s, q)
         record.update(admitted=screen(v, s, q, a) is None, a=a, score=evidence(a))
@@ -50,6 +52,7 @@ def stress(job):
 
 
 def run():
+    (ROOT / "estres").mkdir(exist_ok=True)
     jobs = []
     for name in DEV + SAFETY:
         difficult = []
@@ -60,7 +63,7 @@ def run():
             difficult.append((evidence(a), r))
         for _, r in sorted(difficult, key=lambda e: -e[0])[:14]:
             jobs.extend((name, r, mode) for mode in MODES)
-    with ProcessPoolExecutor(4, initializer=pool_init) as pool:
+    with ProcessPoolExecutor(6, initializer=pool_init) as pool:
         rows = list(pool.map(stress, jobs))
     save(ROOT / "adversos.json", rows)
     print(

@@ -10,6 +10,7 @@ from politica70 import profile
 
 from banco71 import HERE
 from bandas71 import summarize
+from espectro71 import coherent
 from historico71 import eligible
 
 POLICY = HERE / "Politica.json"
@@ -42,6 +43,8 @@ def sources():
         "sensibilidad71.py",
         "adversos71.py",
         "Seleccion.md",
+        "Espectro.md",
+        "espectro71.py",
         *[f"pesos/color{i}.npz" for i in range(3)],
     ]
     return {**{name: sha(HERE / name) for name in names}, "70C": sha(banco70.HERE / "Politica.json")}
@@ -147,6 +150,8 @@ def decide(v, s, q, cfg):
     why = screen(v, s, q, a)
     if why:
         return None, why
+    if not coherent(q["spectrum"]):
+        return None, "cambio de color incompatible"
     # Estas dos cotas internas son rasgos del modelo, no intervalos de garantía individual.
     if a["sup"] >= 0.095 or a["msup"] >= 0.090:
         return None, "incertidumbre del déficit"

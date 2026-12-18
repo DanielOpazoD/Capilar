@@ -5,11 +5,13 @@ import math
 import sys
 from collections import Counter
 
+import numpy as np
 from capas66 import save
 from evaluar61 import score, stats
 
 from banco71 import HERE, ROOT
 from bandas71 import calibrate, summarize
+from espectro71 import coherent, signal
 from historico71 import eligible
 from lotes71 import table
 from politica71 import POLICY, decide, evidence, measures, screen, sources
@@ -61,7 +63,15 @@ def select(rows):
     # Una sola barrera para todas las cámaras. Nunca usar el máximo de un examen.
     stress = json.loads((ROOT / "adversos.json").read_text())
     assert stress and all(r["name"] in DEV + SAFETY for r in stress)
-    worst = max((r["score"] for r in stress if r["admitted"]), default=0.0)
+
+    def compatible(r):
+        if not r["admitted"]:
+            return False
+        x = np.load(ROOT / "estres" / (r["mode"] + "-" + r["key"] + ".npy"), allow_pickle=False)
+        return coherent(signal(x))
+
+    left = [r["score"] for r in stress if compatible(r)]
+    worst = max(left, default=0.0)
     limits.append(worst)
     threshold = max(2.30, math.ceil((max(limits) + 0.30) * 20) / 20.0)
     samples = [(v["r"]["seed"], v["y"], summarize(v["q"])) for v in rows if v["y"]]
@@ -73,6 +83,8 @@ def select(rows):
             total=len(stress),
             hardControls=len({v["key"] for v in stress}),
             admitted=sum(v["admitted"] for v in stress),
+            maxBeforeColor=max(r["score"] for r in stress if r["admitted"]),
+            compatible=len(left),
             maxControl=worst,
         ),
     )

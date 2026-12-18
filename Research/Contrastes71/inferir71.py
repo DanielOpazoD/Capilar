@@ -7,6 +7,7 @@ import torch
 from capas66 import sha
 
 from banco71 import HERE
+from espectro71 import signal as chromatic
 from red71 import Net
 
 
@@ -58,6 +59,7 @@ def predict(nets, x):
         peak = signal[:5].mean(0)
         quality = v[:, :, 15]
         item = dict(
+            spectrum=chromatic(v),
             z=z[i].tolist(),
             d=d[i].tolist(),
             g=g[i].tolist(),
@@ -79,7 +81,7 @@ def predict(nets, x):
             relief=float(v[:, :, 17].mean()),
             adjust=float(np.abs(gray(prior) - gray(core)).mean()),
         )
-        if not all(np.isfinite(np.asarray(a)).all() for a in item.values()):
+        if not all(np.isfinite(np.asarray(a)).all() for k, a in item.items() if k != "spectrum"):
             raise ValueError("Predicción no finita")
         rows.append(item)
     return rows
