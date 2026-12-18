@@ -70,6 +70,7 @@ def verify():
     from shutil import copyfile
 
     import torch
+
     from red68 import Net
 
     folder = ROOT / "gpu"
