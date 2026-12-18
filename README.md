@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 72](Research/Espectro72/README.md) entrenó nueve redes para comparar las bandas de color del pulpejo. En la confirmación con manos simuladas nuevas, 71 y 72B coincidieron en 37 cifras válidas de 640 rellenos lentos, 21 aciertos con error inferior a 0,50 s y un falso positivo en 1.280 controles. 72A añadió tres cifras y un falso positivo en las pruebas adicionales de iluminación. Ambas variantes permanecen en investigación.
+
 La [ronda 71](Research/Contrastes71/README.md) estudia el registro por textura, el rebote y la separación del tejido y la iluminación. En 640 rellenos lentos nuevos y 1.280 controles simulados, las cifras válidas pasaron de 30 a 37 y los aciertos con menos de 0,5 s de error de 11 a 17. Se conservaron tres falsos positivos. No hubo cifras en los 82 cruces desde los nueve segundos. El prototipo continúa en investigación.
 
 La [ronda 70](Research/Incertidumbre70/README.md) estima la incertidumbre del color que aún falta recuperar. En 640 rellenos lentos simulados, 70C elevó las cifras válidas de 22 a 23 y mantuvo los tres falsos positivos en 1.280 controles. La banda de verde cubrió el 89 % de las manos legibles, pero cayó al 33 % al variar los niveles de detención. El candidato permanece en investigación.

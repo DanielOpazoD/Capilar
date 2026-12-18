@@ -68,3 +68,5 @@ Después de generar ambas cohortes y los gemelos se puede repetir `python diagno
 La propuesta de Gemini Neon de emparejar todos los casos con sobrepaso y la de Fable 5.2 de incluir una réplica placebo se documentan en [Intervenciones.md](Intervenciones.md). La eliminación del rebote conserva la misma secuencia de números aleatorios del sensor. El placebo cambia el generador de ruido únicamente después del T90 y conserva el rebote. La compresión se repite en cada película. Se exige que la huella SHA-256 de los fotogramas decodificados hasta el cruce sea idéntica en los tres brazos. El cambio del color del simulador puede afectar también a la exposición automática y al registro posteriores.
 
 La extensión de investigación se mantiene inactiva. Los archivos de resultados se generan solo para los bancos simulados. No se incluye la reserva 2.1.5, material clínico ni el video personal de Daniel.
+
+La prueba opcional `python transferencia72.py` usa scikit-learn 1.10.0 con `alpha=10.0` y guarda `Transferencia.json`. Compara la combinación aprendida al dejar fuera, por turno, cada una de siete fuentes de desarrollo. No modifica las decisiones de 72B.
