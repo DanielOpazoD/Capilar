@@ -4,6 +4,8 @@
     "Contrastes.md": "6c5ab7fd60973f1bbb04da46bf53c04d8bdbb066cba5a935524a3649b24101bb",
     "RevisionB.md": "7b087e2a2630c30da72d2f2dd2b1ab1052d5a5dfb1cd9d3c170350c1dbd4fe5b",
     "PoliticaA.json": "8f69d4c3fae9ce7599577cb7d14ca040fdafea779188e36142b346f054b6dc0b",
+    "PoliticaB.json": "24d6c362f12618694217d35aed07c22a446411a406593ed4af66b4884f1b4444",
+    "RevisionC.md": "a20e37af9f1e78296f10315e96566b1bc0c65624f3bb51cb12c0cba5f7d6183a",
     "seguridad70.py": "0886e49d537f3bfb74acbef2751d53d230273698510856ad60f7322f5172b892",
     "pruebas70.py": "79bddf581a56778e3a5077019920c9db364df5b36019c1370e07f278041e893a",
     "banco70.py": "1936d0bd7bee721fd553d235c5bce84b793d0926ee3cee2c2ad082ae845ad571",
@@ -16,8 +18,8 @@
     "inferir70.py": "a295bd94138b310be03a957264533a89e6f7448d2d67db1b1c1020ce039c3daa",
     "lotes70.py": "aed1cc88fa5f942e9c4a8ea4bc84a1dd187a24249a7f72b8fbc6e42a3ff76e71",
     "bandas70.py": "010f3415a20e62fb42ff8a818424fa5aef29965b527ac9d1c109bdd09f5fab96",
-    "politica70.py": "ef565c0b263255b8866c51b28bc33dcca83d5adf6eb5de0dc75ff7308f97ae94",
-    "calibrar70.py": "dae33cbaa2fd092dc1680a3395aaf4442950d16f15b0a24d4fa05e95fbb748be",
+    "politica70.py": "3b93aac7d611852e2f60c1092750a0917707586b1745667a2ff228759a3cfb5c",
+    "calibrar70.py": "4d54d1551319cadb5979cbef3b6bcb179b49d67c7ad2149761b3f4ab6a4cecfb",
     "lector70.py": "d36052a436d642406b4fc06b961a2d133907956c4901d7927804066f151b2365",
     "evaluar70.py": "4d1b724bb57a712b250ced4814dd1acf772cb25d7924478015a085f500dca529",
     "margen70.py": "7391052ec85f91eae83cc88ea582a6061765f9882643324c932450ffeaff4e05",
@@ -26,9 +28,10 @@
     "pesos/color2.npz": "6af9714164ff738ccdda36baf7394508115966205725c1df6bf9f21d26c5a9cb"
   },
   "active": false,
-  "enabled": false,
+  "enabled": true,
   "maximum": 2.0072677969932555,
-  "threshold": 2.25,
+  "threshold": 2.6,
+  "reserve": 0.015,
   "calibration": {
     "d": {
       "hands": 144,
@@ -78,18 +81,18 @@
   "fallback": false,
   "checks": {
     "69-ajuste": {
-      "valid": 3,
-      "hit": 3,
+      "valid": 1,
+      "hit": 1,
       "fp": 0
     },
     "verifica": {
-      "valid": 3,
-      "hit": 3,
+      "valid": 1,
+      "hit": 1,
       "fp": 0
     },
     "calibra": {
-      "valid": 5,
-      "hit": 4,
+      "valid": 3,
+      "hit": 2,
       "fp": 0
     },
     "69-limites": {
@@ -98,9 +101,9 @@
       "fp": 0
     },
     "seguro": {
-      "valid": 7,
-      "hit": 5,
-      "fp": 1
+      "valid": 4,
+      "hit": 2,
+      "fp": 0
     }
   }
 }

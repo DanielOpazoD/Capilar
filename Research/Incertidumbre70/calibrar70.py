@@ -23,7 +23,7 @@ def build(preview=False):
         a = profile(p["reference"], p["signal"])
         if a["reliable"] and r["T"] is None:
             risks.append(a["value"])
-    threshold = max(2.25, max(risks) + 0.24)
+    threshold = max(2.60, max(risks) + 0.24)
     regular, specific = [], []
     for r, _, p, target in supervised("calibra"):
         if not p["signal"]:
@@ -47,6 +47,7 @@ def build(preview=False):
         enabled=True,
         maximum=max(risks),
         threshold=threshold,
+        reserve=0.015,
         calibration=general,
         tier=tier,
         fallback=fallback,

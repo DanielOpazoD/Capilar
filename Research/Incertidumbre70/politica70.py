@@ -20,6 +20,8 @@ def sources():
         "Contrastes.md",
         "RevisionB.md",
         "PoliticaA.json",
+        "PoliticaB.json",
+        "RevisionC.md",
         "seguridad70.py",
         "pruebas70.py",
         "banco70.py",
@@ -124,7 +126,7 @@ def decide(v, s, cfg):
     if all(w["end"][j] > max(0.5, w["noise"][j]) for j in (0, 2)):
         return None, "residuo visible en ambas señales"
     b = intervals(expanded(a, s), cfg["tier"])
-    if b["d"]["upper"] >= 0.10:
+    if b["d"]["upper"] >= 0.10 - cfg["reserve"]:
         return None, "déficit incierto"
     if b["g"]["upper"] >= 0.17 * a["amp"]:
         return None, "residuo verde incierto"
