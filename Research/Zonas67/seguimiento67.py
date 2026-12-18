@@ -7,6 +7,7 @@ import numpy as np
 
 from banco67 import ROOT, save
 from inferir67 import recover
+from registro67 import register
 from trayectoria67 import clock, retrospective
 
 
@@ -35,13 +36,15 @@ def score(name, crop=False):
         row = data[6 * i]
         assert row["seed"] == seed and row["case"] == "lento"
         with np.load(ROOT / name / f"{seed}.npz", allow_pickle=False) as a:
+            rgb = a["rgb"][0, offset:]
             gt = a["z"][0, offset:]
             g = a["g"][0, offset:]
             clocktime = clock(len(a["g"][0]), row["fps"])[offset:]
         clocktime -= clocktime[0]
         start, k, retro = retrospective(q[0], z[0], clocktime)
         mean = z[0].mean(0)
-        xy = mean[:, :, :2]
+        raw = mean[:, :, :2]
+        xy, support = register(rgb, z[0], q[0], clocktime)
         reported = mean[:, :, 2] >= 0.5
         true = gt[:, :, 2] >= 0.5
         seen += np.array(
@@ -64,6 +67,10 @@ def score(name, crop=False):
         local = mean[:, :, 3] - gt[:, :, 3]
         a = {
             "e": error[compare],
+            "raw": dist(raw, gt[:, :, :2])[compare],
+            "rawLate": dist(raw, gt[:, :, :2])[t >= 6][compare[t >= 6]],
+            "outlier": (error[compare] > 5.0).astype(float),
+            "rawOutlier": (dist(raw, gt[:, :, :2])[compare] > 5.0).astype(float),
             "still": frozen[compare],
             "move": drift[compare],
             "ids": swaps[compare].astype(float),
