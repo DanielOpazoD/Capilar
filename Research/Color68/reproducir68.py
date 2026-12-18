@@ -34,7 +34,7 @@ def replay(name, engine, all_cases):
                 continue
         if not all_cases and not r["new"]:
             continue
-        root = OLD / y["source"] if name == "historico" else ROOT / name
+        root = OLD / y["source"] if name in ("historico", "desarrollo67") else ROOT / name
         path = root / "clips" / (r["key"] + ".mp4")
         assert sha(path) == r["sha"]
         stream = cv.VideoCapture(str(path))
