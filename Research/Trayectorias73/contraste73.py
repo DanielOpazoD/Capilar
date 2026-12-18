@@ -13,14 +13,15 @@ from ordenar73 import raw
 from politica73 import check
 
 
-def main():
+def main(confirmation=False):
     check()
     torch.set_num_threads(3)
     m = load()
     old = inferir72.load()
     hands = defaultdict(lambda: np.zeros(7))
-    for name in TEST:
-        records, obs, x = raw(ROOT, name)
+    folders = [ROOT / "repite", ROOT / "repite2"] if confirmation else [ROOT]
+    for bank, name in [(b, k) for b in folders for k in TEST]:
+        records, obs, x = raw(bank, name)
         ii = [
             k
             for i in range(0, len(x), 6)
@@ -53,10 +54,11 @@ def main():
     v = data.sum(0).astype(int)
     import json
 
-    ref = json.loads((HERE / "Pares-examen.json").read_text())["all"]
-    assert v[0] == ref["pairs"] and v[3] == ref["correct"]
+    if not confirmation:
+        ref = json.loads((HERE / "Pares-examen.json").read_text())["all"]
+        assert v[0] == ref["pairs"] and v[3] == ref["correct"]
     save(
-        HERE / "Contraste.json",
+        HERE / ("ContrasteB.json" if confirmation else "Contraste.json"),
         dict(
             hands=len(data),
             pairs=int(v[0]),
@@ -74,4 +76,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main("--confirmacion" in sys.argv)
