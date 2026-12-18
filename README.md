@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 70](Research/Incertidumbre70/README.md) estima la incertidumbre del color que aún falta recuperar. En 640 rellenos lentos simulados, 70C elevó las cifras válidas de 22 a 23 y mantuvo los tres falsos positivos en 1.280 controles. La banda de verde cubrió el 89 % de las manos legibles, pero cayó al 33 % al variar los niveles de detención. El candidato permanece en investigación.
+
 La [ronda 69](Research/Reposo69/README.md) separa la referencia de color de la compresión y mide el tiempo desde la retirada. En la confirmación independiente con 1.536 videos simulados, el candidato 69B añadió tres mediciones con error inferior a 0,5 s sin falsos positivos nuevos. No hubo ganancias en los rellenos de seis segundos o más. Sigue en investigación.
 
 El [laboratorio 61](Research/Secuencias61/README.md) entrenó redes con secuencias de imágenes en tres GPU. En 1.420 rellenos lentos simulados, frente a 60 pasó de 73 a 85 aciertos a menos de medio segundo. Hubo cuatro falsos positivos en ambos lectores sobre 1.136 controles. La versión 61 quedó en investigación porque falló el banco de estrés.
