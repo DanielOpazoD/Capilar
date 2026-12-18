@@ -1,0 +1,191 @@
+{
+  "training": {
+    "sha256": "ef24f4ea5b1f7d58fab37bfe5c0265aeb88e2523c9c0fa946e1045e119097325",
+    "bytes": 85277756,
+    "parts": {
+      "entrena": {
+        "hands": 864,
+        "films": 5184,
+        "visible": 5152,
+        "newTriples": 384
+      },
+      "verifica": {
+        "hands": 144,
+        "films": 864,
+        "visible": 851,
+        "newTriples": 64
+      }
+    }
+  },
+  "networks": 33,
+  "peak": 9,
+  "peakSeconds": 49.31831073760986,
+  "concurrency": {
+    "1": 52.97842979431152,
+    "2": 94.6411063671112,
+    "3": 88.02560925483704,
+    "4": 19.47474217414856,
+    "5": 13.143699407577515,
+    "6": 30.94797921180725,
+    "7": 35.41700458526611,
+    "8": 10.567343711853027,
+    "9": 49.31831073760986,
+    "0": 175.46600699424744
+  },
+  "seconds": 569.9802322387695,
+  "active": 1611.9653897285461,
+  "presentations": 8553600,
+  "steps": 89100,
+  "runs": {
+    "build": 542.275913,
+    "stages": [
+      {
+        "phase": 0,
+        "round": 1,
+        "jobs": 3,
+        "seconds": 70.259557,
+        "region": "us-central1",
+        "gpu": "nvidia-rtx-pro-6000",
+        "cpu": 20,
+        "mem": 80,
+        "client": 314.2228264170699
+      },
+      {
+        "phase": 0,
+        "round": 2,
+        "jobs": 3,
+        "seconds": 136.961488,
+        "region": "us-central1",
+        "gpu": "nvidia-rtx-pro-6000",
+        "cpu": 20,
+        "mem": 80,
+        "client": 155.60367798805237
+      },
+      {
+        "phase": 0,
+        "round": 3,
+        "jobs": 3,
+        "seconds": 83.038279,
+        "region": "us-central1",
+        "gpu": "nvidia-rtx-pro-6000",
+        "cpu": 20,
+        "mem": 80,
+        "client": 106.881098985672
+      },
+      {
+        "phase": 1,
+        "round": 1,
+        "jobs": 3,
+        "seconds": 104.072611,
+        "region": "us-central1",
+        "gpu": "nvidia-l4",
+        "cpu": 4,
+        "mem": 16,
+        "client": 386.8485107498709
+      },
+      {
+        "phase": 1,
+        "round": 2,
+        "jobs": 3,
+        "seconds": 240.820373,
+        "region": "us-central1",
+        "gpu": "nvidia-l4",
+        "cpu": 4,
+        "mem": 16,
+        "client": 261.68073320388794
+      },
+      {
+        "phase": 1,
+        "round": 3,
+        "jobs": 3,
+        "seconds": 120.981623,
+        "region": "us-central1",
+        "gpu": "nvidia-l4",
+        "cpu": 4,
+        "mem": 16,
+        "client": 155.46255803108215
+      },
+      {
+        "phase": 2,
+        "round": 1,
+        "jobs": 3,
+        "seconds": 98.243163,
+        "region": "us-east4",
+        "gpu": "nvidia-l4",
+        "cpu": 4,
+        "mem": 16,
+        "client": 330.98871745797805
+      },
+      {
+        "phase": 2,
+        "round": 2,
+        "jobs": 3,
+        "seconds": 158.073719,
+        "region": "us-east4",
+        "gpu": "nvidia-l4",
+        "cpu": 4,
+        "mem": 16,
+        "client": 165.57643914222717
+      },
+      {
+        "phase": 2,
+        "round": 3,
+        "jobs": 3,
+        "seconds": 107.838679,
+        "region": "us-east4",
+        "gpu": "nvidia-l4",
+        "cpu": 4,
+        "mem": 16,
+        "client": 123.31962084770203
+      }
+    ]
+  },
+  "costProxyRunBuildUSD": 2.827529670244097,
+  "vertex": [
+    {
+      "gpu": "NVIDIA_TESLA_A100",
+      "count": 2,
+      "status": "JOB_STATE_FAILED",
+      "total": 375.334006,
+      "started": 30.0
+    },
+    {
+      "gpu": "NVIDIA_TESLA_A100",
+      "count": 2,
+      "status": "JOB_STATE_CANCELLED",
+      "total": 431.804481,
+      "started": 243.109673
+    },
+    {
+      "gpu": "NVIDIA_TESLA_A100",
+      "count": 2,
+      "status": "JOB_STATE_CANCELLED",
+      "total": 431.674225,
+      "started": 265.404623
+    },
+    {
+      "gpu": "NVIDIA_TESLA_A100",
+      "count": 1,
+      "status": "JOB_STATE_CANCELLED",
+      "total": 447.784309,
+      "started": 41.541496
+    },
+    {
+      "gpu": "NVIDIA_TESLA_A100",
+      "count": 1,
+      "status": "JOB_STATE_CANCELLED",
+      "total": 398.121889,
+      "started": 238.760034
+    },
+    {
+      "gpu": "NVIDIA_TESLA_A100",
+      "count": 1,
+      "status": "JOB_STATE_CANCELLED",
+      "total": 396.830368,
+      "started": 259.613639
+    }
+  ],
+  "vertexGPUhoursIfAllTime": 1.033433886111111,
+  "vertexGPUhoursFromStart": 0.4491510447222222,
+  "closed": true
+}
