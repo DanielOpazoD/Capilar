@@ -63,7 +63,9 @@ def main():
             if not l.archive(name).exists():
                 l.run(name, nets)
     elif phase == "luces":
-        from perturbar72 import pool_init, tasks, work
+        from perturbar72 import pool_init, tasks
+
+        from luces74 import work
 
         (BASE / "reto").mkdir(exist_ok=True)
         jobs = list(tasks("reto"))
