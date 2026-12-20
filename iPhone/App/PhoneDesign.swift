@@ -141,7 +141,7 @@ struct HomePanel: View {
         }.frame(maxWidth: .infinity, minHeight: 46)
       }.buttonStyle(.plain).foregroundStyle(Palette.sea)
       Button(action: lab) {
-        Label("Prueba de cámara · Sin T90",systemImage:"camera.metering.matrix")
+        Label("Prueba de cámara · Laboratorio",systemImage:"camera.metering.matrix")
           .font(.subheadline).frame(maxWidth:.infinity,minHeight:44)
       }.buttonStyle(.plain).foregroundStyle(Palette.sea)
       VStack(spacing: 6) {

@@ -5,6 +5,13 @@ import Foundation
 /// son fijas en el cuadro. El laboratorio no propone una medición de T90.
 enum CaptureLab {
   typealias RGB = SIMD3<Double>
+
+  /// Recibe la imagen directa antes de append y la imagen decodificada
+  /// después de cerrar la toma. No retener el búfer fuera de record.
+  protocol Probe: AnyObject, Sendable {
+    func record(_ image: CVPixelBuffer, at time: Double, decoded: Bool)
+    func sealSource()
+  }
   enum Failure: Error {
     case encoding, dimensions, timing, decoding, incomplete
   }
@@ -116,6 +123,7 @@ enum CaptureLab {
   final class Take: @unchecked Sendable {
     enum Status { case waiting, recorded, limit }
     private let url: URL
+    private let probe: Probe?
     private let writer: AVAssetWriter
     private let input: AVAssetWriterInput
     private let width, height: Int
@@ -126,7 +134,9 @@ enum CaptureLab {
     var count: Int { frames.count }
     var ready: Bool { input.isReadyForMoreMediaData }
 
-    init(url: URL, width: Int, height: Int, bitrate: Int = 12_000_000, live: Bool = true) throws {
+    init(url: URL, width: Int, height: Int, bitrate: Int = 12_000_000, live: Bool = true,
+         probe: Probe? = nil) throws {
+      self.probe = probe
       self.url = url
       self.width = width
       self.height = height
@@ -166,6 +176,7 @@ enum CaptureLab {
       if time >= 40 || frames.count >= 1200 { return .limit }
       guard ready else { skipped += 1; return .waiting }
       let profile = try Sample.read(frame, time: time)
+      probe?.record(frame, at:time, decoded:false)
       guard input.append(sample) else { throw Failure.encoding }
       frames.append(profile)
       return .recorded
@@ -188,14 +199,15 @@ enum CaptureLab {
         guard writer.status == .completed else { completion(.failure(Failure.encoding)); return }
         Task.detached(priority: .userInitiated) { [self] in
           do {
-            let movie = try await Self.decode(url, width, height, limit: frames.count)
+            probe?.sealSource()
+            let movie = try await Self.decode(url, width, height, limit: frames.count, probe:probe)
             completion(.success(try compare(frames, movie, dropped: dropped, skipped: skipped)))
           } catch { completion(.failure(error)) }
         }
       }
     }
 
-    static func decode(_ url: URL, _ width: Int, _ height: Int, limit: Int) async throws -> [Sample] {
+    static func decode(_ url: URL, _ width: Int, _ height: Int, limit: Int, probe: Probe? = nil) async throws -> [Sample] {
       let asset = AVURLAsset(url: url)
       guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw Failure.decoding }
       let reader = try AVAssetReader(asset: asset)
@@ -213,7 +225,9 @@ enum CaptureLab {
               CVPixelBufferGetWidth(image) == width, CVPixelBufferGetHeight(image) == height else {
           throw Failure.dimensions
         }
-        result.append(try Sample.read(image, time: CMSampleBufferGetPresentationTimeStamp(sample).seconds))
+        let time = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+        result.append(try Sample.read(image, time:time))
+        probe?.record(image, at:time, decoded:true)
       }
       guard reader.status == .completed else { throw Failure.decoding }
       return result

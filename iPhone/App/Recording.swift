@@ -9,7 +9,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
                       AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
   enum State {
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
-    case report(CaptureLab.Report)
+    case report(CaptureLab.Report, OpticalTarget.Comparison?)
   }
 
   @Published private(set) var state: State = .waiting
@@ -26,6 +26,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private var recordingRequested = false
   let research: Bool
   private var lab: CaptureLab.Take?
+  private var target: OpticalTarget?
   private var armed = false
   private var earlyDrops = 0
 
@@ -86,7 +87,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         }
         let w = CVPixelBufferGetWidth(image), h = CVPixelBufferGetHeight(image)
         guard min(w,h) == 1080, max(w,h) == 1920 else { throw CaptureLab.Failure.dimensions }
-        lab = try CaptureLab.Take(url:clip.url, width:w, height:h)
+        lab = try CaptureLab.Take(url:clip.url, width:w, height:h, probe:target)
         for _ in 0..<earlyDrops { lab?.noteDrop() }
       }
       guard let lab else { throw CaptureLab.Failure.encoding }
@@ -112,7 +113,9 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     session.stopRunning()
     self.lab = nil
     take = nil
-    lab.finish { [weak self, clip] result in
+    let probe = target
+    target = nil
+    lab.finish { [weak self, clip, probe] result in
       // La toma temporal se conserva sólo hasta terminar la decodificación.
       withExtendedLifetime(clip) {}
       self?.queue.async { [weak self] in
@@ -120,7 +123,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         switch result {
         case .success(let report):
           self.finished = true
-          self.publish(.report(report))
+          self.publish(.report(report,probe?.result()))
         case .failure:
           self.fail("No hay suficientes cuadros emparejados o sus tiempos no coinciden. Repite la prueba.")
         }
@@ -229,10 +232,11 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     publish(.ready)
   }
 
-  func start() {
+  func start(temporal: Bool = false) {
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
+      if self.research && temporal { self.target = OpticalTarget() }
       if !self.research { self.stopGuidance() }
       self.publish(.locking)
       self.settle(tries:30)
@@ -314,6 +318,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     guard !finished else { return }
     finished = true
     armed = false
+    target = nil
     lab?.cancel()
     lab = nil
     if research { take = nil }
@@ -362,6 +367,7 @@ struct RecordingView: View {
   @Environment(\.scenePhase) private var scene
   @State private var previousIdle = false
   @State private var closed = false
+  @State private var temporal = false
   var body: some View {
     VStack(spacing:12) {
       HStack {
@@ -385,8 +391,8 @@ struct RecordingView: View {
         Text(reason).multilineTextAlignment(.center)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
         Spacer()
-      } else if case .report(let report) = camera.state {
-        comparison(report)
+      } else if case .report(let report,let timing) = camera.state {
+        comparison(report,timing)
       } else {
         GeometryReader { geo in
           let height = min(geo.size.height,geo.size.width*16/9)
@@ -444,10 +450,47 @@ struct RecordingView: View {
     finish(movie)
   }
 
-  private func comparison(_ report: CaptureLab.Report) -> some View {
+  @ViewBuilder private func timingResult(_ title: String, _ outcome: OpticalTarget.Outcome) -> some View {
+    VStack(alignment:.leading,spacing:5) {
+      Text(title).font(.headline)
+      switch outcome {
+      case .failure(let reason):
+        Text("Sin tiempo · " + reason.rawValue).foregroundStyle(Color.yellow)
+      case .success(let reading):
+        Text(reading.t90.formatted(.number.precision(.fractionLength(2))) + " s")
+          .font(.title.bold().monospacedDigit()).foregroundStyle(Palette.jade)
+        Text("\(reading.zones) de 12 zonas · Dispersión de cruces \(reading.spread.formatted(.number.precision(.fractionLength(2)))) s")
+        Text("Inicio a los \(reading.start.formatted(.number.precision(.fractionLength(2)))) s · Desplazamiento de hasta \(Int(reading.excursion.rounded())) px")
+        Text("Amplitud de rojo menos verde · \(reading.amplitude.formatted(.number.precision(.fractionLength(1)))) niveles")
+      }
+    }.font(.footnote)
+  }
+
+  private func comparison(_ report: CaptureLab.Report, _ timing: OpticalTarget.Comparison?) -> some View {
     func number(_ n: Double) -> String { n.formatted(.number.precision(.fractionLength(3))) }
     return ScrollView {
       VStack(alignment:.leading,spacing:16) {
+        if let timing {
+          Text("T90 del patrón 156").font(.title2.bold())
+          Text("Solo para el disco de prueba. El punto central marca el inicio. No mide el relleno capilar.").font(.callout)
+          timingResult("Antes de comprimir",timing.direct)
+          timingResult("Después de leer el MOV",timing.movie)
+          if let delta = timing.difference {
+            LabeledContent("MOV menos directo",value:number(delta) + " s").bold()
+          } else {
+            Text("No se puede comparar el T90 de ambas señales.").font(.footnote)
+          }
+          Group {
+            LabeledContent("Cuadros con disco en ambas lecturas",value:"\(timing.paired) de \(timing.total)")
+            if let shift = timing.centerShift {
+              LabeledContent("Diferencia máxima de centro",value:number(shift)+" px")
+            }
+            if let error = timing.temporalError {
+              LabeledContent("Error medio de contraste en el disco",value:number(error))
+            }
+          }.font(.footnote)
+          Divider().overlay(.white)
+        }
         Text("¿Cuánto cambia el color?").font(.title2.bold())
         Text("Comparamos \(report.matched) cuadros en 13 zonas fijas del centro. El color de cada canal se mide de 0 a 255.")
         Group {
@@ -479,15 +522,25 @@ struct RecordingView: View {
     switch camera.state {
     case .ready:
       VStack(spacing:6) {
-        Text(camera.research ? "Centra un objeto de color. Compararemos 13 zonas antes y después de comprimir. La toma se descarta sin calcular T90." :
-              "Centra la yema en el círculo y deja visible el primer pliegue.")
-          .font(.callout)
-        Label(camera.guidance.message,
-              systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
-          .font(.subheadline.weight(.medium)).lineLimit(2...)
-          .foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
+        if camera.research {
+          Picker("Tipo de comparación",selection:$temporal) {
+            Text("Color fijo").tag(false)
+            Text("Patrón 156").tag(true)
+          }.pickerStyle(.segmented).environment(\.colorScheme,.dark)
+        }
+        if temporal {
+          Text("Centra el disco del patrón 156 en otra pantalla. Inicia la grabación antes de activar el patrón. No uses un dedo.").font(.callout)
+        } else {
+          Text(camera.research ? "Centra un objeto de color. Compararemos 13 zonas fijas antes y después de comprimir. La toma se descarta." :
+                "Centra la yema en el círculo y deja visible el primer pliegue.")
+            .font(.callout)
+          Label(camera.guidance.message,
+                systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
+            .font(.subheadline.weight(.medium)).lineLimit(2...)
+            .foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
+        }
       }.multilineTextAlignment(.center)
-      Button { camera.start() } label: {
+      Button { camera.start(temporal:temporal) } label: {
         Label(camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
@@ -496,7 +549,7 @@ struct RecordingView: View {
         VStack(spacing:8) {
           Label("Grabando · \(Int(elapsed)) s",systemImage:"record.circle.fill")
             .font(.headline.monospacedDigit()).foregroundStyle(Palette.jade)
-          Text(camera.research ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
+          Text(temporal ? "Activa el patrón una vez. Espera a que diga «Fin» y detén la grabación." : camera.research ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
                 "Aplica la presión. Tras soltar, espera 10 s o 15 s si el color sigue cambiando.")
             .font(.subheadline).multilineTextAlignment(.center)
         }

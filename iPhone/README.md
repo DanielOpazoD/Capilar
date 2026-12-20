@@ -51,4 +51,7 @@ Los [resultados de compatibilidad y el origen de los videos](Tests/RGB.md) disti
 
 ## Prueba opcional de cámara
 
-**Prueba de cámara · Sin T90** compara el color de 13 zonas centrales justo antes de codificar y tras decodificar una toma temporal H.264. Centra un objeto de color, pulsa **Fijar luz y comparar**, mueve el objeto lentamente y detén la prueba. Se descarta la toma. La rejilla mide cualquier objeto del encuadre. No analiza la recuperación ni cambia la grabación habitual. Consulta el [protocolo y los límites de Capilar 151](../Research/Ciclos150/captura/README.md).
+**Prueba de cámara · Laboratorio** procesa y descarta una toma local H.264. Sus dos modalidades están separadas de la lectura de un pulpejo.
+
+* **Color fijo** compara 13 zonas centrales antes y después de comprimir. Centra un objeto de color, pulsa **Fijar luz y comparar**, mueve el objeto lentamente y detén la prueba. Consulta los [límites de Capilar 151](../Research/Ciclos150/captura/README.md).
+* **Patrón 156** requiere el [disco de calibración](../Research/Ciclos156/captura/Patron156.html) en otra pantalla. Encúadralo de frente. Empieza a grabar antes de activar el patrón y detén la toma cuando aparezca «Fin». Compara el tiempo de cambio de color de un objeto diseñado para la prueba, sin analizar tejido. Consulta el [protocolo y las abstenciones](../Research/Ciclos156/captura/README.md).
