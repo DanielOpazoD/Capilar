@@ -40,3 +40,5 @@ python -B releer77.py
 ```
 
 La relectura usa los MP4 con la primera decisión histórica suministrada al lector anterior. Una discrepancia de un cuadro de 30 fps o más interrumpe la ejecución. La API de laboratorio es `Lector77().analizar(path)`. El servicio de la app continúa sin cambios.
+
+La comparación secundaria se puede verificar con `python probar_conservador77.py` y `python incertidumbre77.py`. Las dos relecturas verificaron los mismos 24 archivos, incluidos los tres rescates. Ejecutar `python auditar77.py` para reconstruir Acceso.json y `python panel77.py` para el visor HTML. Para los lotes se empleó Metal en el Mac y para relectura se empleó CPU.
