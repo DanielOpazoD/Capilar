@@ -59,11 +59,12 @@ async function main() {
             await page.selectOption('#mode',m)
             await clean()
           }
-          assert.equal(await page.locator('#final .at').count(),8)
+          assert.equal(await page.locator('#audit article').count(),2)
+          assert.equal(await page.locator('#final .at').count(),10)
         }
         for(const g of ['middle','slow','all']){
           await page.selectOption('#band',g)
-          assert.equal(await page.locator('#rows tr').count(),4)
+          assert.equal(await page.locator('#rows tr').count(),5)
           await clean()
         }
       }

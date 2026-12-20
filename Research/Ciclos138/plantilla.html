@@ -122,7 +122,7 @@ footer{margin:22px 0}
  <small>Videos simulados · Investigación sin validación clínica</small>
 </header>
 <h1>Primero confirmar, después medir</h1>
-<p>Medimos el T90 desde que comienza la retirada. La ventana termina a los 10 s. Una toma sin cruce confirmado permanece sin cifra.</p>
+<p>Medimos el T90 desde que comienza la retirada. Desde 8 s agrupamos los resultados. La ventana termina a los 10 s. Una toma sin cruce confirmado permanece sin cifra.</p>
 <nav id="rounds" aria-label="Exámenes"></nav>
 <section aria-label="Resumen de la evaluación">
  <div class="row"><h2 id="title"></h2><span id="tag"></span></div>
@@ -178,6 +178,9 @@ footer{margin:22px 0}
  <div class="maps" id="maps"></div>
  <small>Esquema de las 13 zonas del modelo. Azul indica un nivel menor al reposo y naranja uno mayor. La dispersión muestra cuánto difieren las doce redes. No es un intervalo clínico.</small>
  <div id="answers">
+  <h2>¿Qué confirmó el detector?</h2>
+  <div class="readings" id="audit"></div>
+  <small>Se exige al menos un 90 % estimado en las tres últimas ventanas, corroboración de los dos grupos de zonas y margen positivo sobre el umbral de seguridad. La recuperación estimada puede diferir de la simulada. El margen es una puntuación, no una probabilidad.</small>
   <div class="readings" id="final"></div>
   <small id="explanation"></small>
   <p id="episode" style="border-left:3px solid #c47215;padding-left:14px" hidden></p>
@@ -299,13 +302,18 @@ function answers(){
  $('episode').hidden=!note;
  $('episode').textContent=note;
  const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
+ $('audit').innerHTML=pair.map((r,i)=>{
+   const a=r.audit;
+   return '<article><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+(a.clocks?'Cruce confirmado':'Sin confirmar')+'</h3>'+
+     '<p>Mínimo al final · <b>'+pct(1-a.terminal)+'</b><br>Grupos de zonas · <b>'+(a.split>0?'Concuerdan':'Sin acuerdo')+'</b><br>Margen de seguridad · <b>'+fmt(a.margin,3)+'</b></p></article>';
+ }).join('');
  $('final').innerHTML=pair.map((r,i)=>{
    const outcome=r.ref==null?'Sin cruce en 10 s':'T90 simulado · '+sec(r.ref);
    return '<div><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+outcome+'</h3>'+
      r.readings.map((e,j)=>{
 
        const tone=e.state==='hit'?'good':e.state==='silence'?'':'bad';
-       return '<div class="at"><span>Capilar '+['82B','85','130','136','142'][j]+'</span><small class="'+tone+'">'+(e.value==null?'':'<b>'+sec(e.value)+'</b> · ')+states[e.state]+'</small></div>';
+       return '<div class="at"><span>Capilar '+['82B','85','130','136','142'][j]+'</span><small class="'+tone+'">'+(e.value==null?'':'<b>'+(e.value>=8?'8 a 10 s':sec(e.value))+'</b> · ')+states[e.state]+'</small></div>';
      }).join('')+'</div>';
  }).join('');
 

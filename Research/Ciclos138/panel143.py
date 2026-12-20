@@ -66,7 +66,7 @@ def examples(k, bank, rr):
             ("Lento y detención", 2, 3),
             ("Mismo inicio, distinto final", 2, 7),
             ("Dos respuestas rápidas", 0, 6),
-            ("Recuperación breve y control", 0, 1),
+            ("El falso compartido", 0, 1),
             ("Pulpejo sin cambio", 4, 5),
             ("Destello", 3, 8),
             ("Cambio de color", 3, 9),
@@ -162,6 +162,7 @@ def examples(k, bank, rr):
                     ),
                     ref=r["T"],
                     reason=r["reason"],
+                    audit=r["diagnostic"],
                     glove=r["glove"],
                     readings=[classify(r, m) for m in methods],
                 )
