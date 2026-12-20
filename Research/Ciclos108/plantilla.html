@@ -106,6 +106,7 @@ footer{margin:22px 0}
  <div class="row"><h2 id="title"></h2><span id="tag"></span></div>
  <p id="notes"></p>
  <div class="tiles" id="tiles"></div>
+ <button id="failure" style="margin-top:14px">Examinar el falso por iluminación</button>
 </section>
 <section>
  <div class="row"><h2>Una mano, dos videos</h2>
@@ -114,6 +115,7 @@ footer{margin:22px 0}
    <option value="1">Lento · con y sin rebote</option>
    <option value="2">Recuperación y detención</option>
    <option value="3">Dos controles sin cruce</option>
+   <option id="sample" value="4">Falso por cambio de luz</option>
   </select>
  </div>
  <div id="meta"></div>
@@ -230,7 +232,7 @@ function summary(){
  $('title').textContent=round.title;
  $('notes').textContent=round.note;
  $('tag').className=round.ok?'ok':'';
- $('tag').textContent=round.k===113?(round.current===85?'Se mantiene la referencia':round.ok?'Superó la prueba principal':'Sin mejora confirmada'):(round.ok?'Avanza':'Se descarta');
+ $('tag').textContent=round.k===113?(round.current===85?'Se mantiene la referencia':round.ok?'Sin promoción':'Sin mejora confirmada'):(round.ok?'Avanza':'Se descarta');
  const tiles=[
   ['Cobertura',pct(a.coverage),a.valid+' de '+a.crossings+' recuperaciones'],
   ['Aciertos',a.hit+' de '+a.valid,round.current===85?'Error menor de 0,50 s':'Antes · '+b.hit+' de '+b.valid],
@@ -266,6 +268,8 @@ function exam(){
  fill('drift','driftStability',d,'ambas condiciones');
 }
 function answers(){
+ $('episode').hidden=$('pair').value!=='4';
+ $('episode').textContent='Ambos videos muestran una recuperación detenida. El primer fotograma distinto aparece a los 4,33 s. El 82B se abstuvo en ambas tomas. En B, el 85 emitió una cifra y el 110 corrigió su fecha sin cuestionar la existencia del cruce. Su voto final fue solo del 33 %. La fecha se anunció a los 9,9 s.';
  const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
  $('final').innerHTML=pair.map((r,i)=>{
    const outcome=r.ref==null?'Sin cruce en 10 s':'T90 simulado · '+sec(r.ref);
@@ -357,6 +361,7 @@ function videos(){
  pause();
  geom=null;
  pair=round.scenes[+$('pair').value];
+ $('curves').href=$('pair').value==='4'?'r113/Ejemplo.json':'r'+round.k+'/Curvas.json';
  const target=pair[0].ref;
  $('meta').textContent='Mano '+pair[0].seed+' · '+(pair[0].glove?'Con guante':'Sin guante')+' · Modelo '+round.model+(round.model===round.current?'':' exploratorio');
  $('films').innerHTML=pair.map((r,i)=>'<article><video preload="auto" muted playsinline aria-label="'+id(i)+' · '+r.title+'" src="'+r.file+'"></video><div><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+r.title+'</h3><strong id="v'+i+'"></strong><small id="window'+i+'"></small></div></article>').join('');
@@ -368,6 +373,9 @@ function videos(){
 }
 function select(i){
  pause();round=data[i];
+ $('sample').disabled=i!==3;
+ $('failure').hidden=i!==3;
+ if(i!==3&&$('pair').value==='4')$('pair').value='2';
  document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
  $('csv').href='r'+round.k+'/Comparacion.csv';
  $('curves').href='r'+round.k+'/Curvas.json';
@@ -375,6 +383,7 @@ function select(i){
 }
 $('rounds').innerHTML=data.map((d,i)=>'<button>'+(i===3?'Confirmación':'Ciclo '+d.k)+'</button>').join('');
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i));
+$('failure').onclick=()=>{$('hide').checked=false;$('pair').value='4';videos();$('pair').closest('section').scrollIntoView()};
 $('pair').onchange=videos;
 $('band').onchange=table;
 $('mode').onchange=draw;

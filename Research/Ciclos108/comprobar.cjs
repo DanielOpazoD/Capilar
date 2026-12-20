@@ -44,6 +44,11 @@ async function main() {
           await clean()
         }
       }
+      await page.click('#failure')
+      await ready()
+      assert.ok(await page.locator('#episode').isVisible())
+      assert.equal(await page.locator('#pair').inputValue(),'4')
+      await clean()
       for(const g of ['0','1','2']) for(const c of ['1','3']){
         await page.selectOption('#chan',c)
         await page.selectOption('#gain',g)
@@ -88,7 +93,7 @@ async function main() {
       }
     }
     assert.deepEqual(errors,[])
-    console.log('Cuatro lotes, 32 clips, filtros, dos curvas, ventanas, sincronización y dos anchos verificados.')
+    console.log('Cuatro lotes, 34 clips, filtros, dos curvas, ventanas, sincronización y dos anchos verificados.')
   } finally {
     await browser.close()
   }

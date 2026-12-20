@@ -1,6 +1,7 @@
 """Resumen reproducible desde los resultados firmados por huella."""
 
 import json
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -15,7 +16,14 @@ def f(x, n=3):
 
 
 def pct(x):
-    return "—" if x is None else f(x * 100, 1) + " %"
+    return (
+        "—"
+        if x is None
+        else str(
+            Decimal(str(x * 100)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        ).replace(".", ",")
+        + " %"
+    )
 
 
 def grid(cols, rows):

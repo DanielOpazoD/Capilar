@@ -188,6 +188,7 @@ def generate():
                 scenes=scenes(k, curves),
             )
         )
+    data[-1]["scenes"].append(read(ROOT / "r113/Ejemplo.json")["clips"])
     data[-1]["stress"] = read(ROOT / "r113/Reto.json")
     data[-1]["drift"] = read(ROOT / "r113/Deriva.json")
     for key in ("stress", "drift"):
