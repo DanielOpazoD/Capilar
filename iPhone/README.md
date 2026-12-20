@@ -13,7 +13,8 @@ El proyecto no contiene certificados ni cuentas. Un archivo de simulador solo se
 
 ## Hacer una lectura
 
-* **Grabar video** abre la cámara trasera. Mantén el teléfono vertical. Centra la yema y el primer pliegue dentro de las marcas. El marco es una guía fija. El seguimiento automático se calcula al terminar la toma.
+* **Grabar video** abre la cámara trasera. Mantén el teléfono vertical. Centra la yema en el círculo y deja visible el primer pliegue dentro de las marcas. Tanto el marco como el círculo son guías fijas. El seguimiento automático se calcula al terminar la toma.
+* **Guía de luz** examina el centro antes de grabar. Espera un segundo con el pulpejo descubierto. Si aparece un aviso amarillo, corrige el encuadre, la distancia o la iluminación y comprueba si persiste. El círculo puede estar sobre otra zona, un guante o el fondo. Comprueba a simple vista la yema y el foco aunque no haya avisos. Si no se admite esta guía, sigue disponible la grabación normal.
 * **Fijar luz y grabar** espera a que se estabilicen el enfoque, el balance de blancos y la exposición y solicita su bloqueo. La configuración usa la cámara gran angular, 1080p, 30 cuadros por segundo, sin audio, con HDR desactivado cuando el formato permite controlarlo. Si no se puede fijar la cámara, vuelve al inicio e importa el original.
 * Cuando aparezca **Grabando**, deja el pulpejo descubierto durante 1 a 2 s. Aplica la presión de tu protocolo. El operador puede llevar guantes, la piel que se mide debe quedar visible. Retira el dedo sin arrastrar el pulpejo. Mantén la toma al menos 10 s más, o 15 s si a los 5 s el color sigue cambiando. El máximo total es de 40 s. El contador de la cámara indica la duración de la grabación.
 * **Fotos** y **Archivos** permiten analizar un video existente. Elige el original a velocidad normal. El selector de Fotos solicita la representación actual. El proveedor puede entregar una versión editada o descargarla desde iCloud. No siempre se puede reconocer una modificación de velocidad ya incorporada al archivo.
@@ -33,7 +34,7 @@ En iPhone hay una comprobación adicional antes de presentar una cifra. Se pide 
 
 ## Privacidad y datos
 
-El análisis, los dos modelos de Core ML y los filtros se ejecutan localmente. Capilar solicita acceso a la cámara al abrir la grabación. No solicita el micrófono ni acceso completo a la fototeca. Se analiza una copia temporal y se libera al cerrar o cancelar la lectura, una vez concluido el trabajo en curso. El arranque limpia los restos de una interrupción anterior. El archivo de origen no se modifica. Las tomas de la propia app no se añaden a Fotos. No se mantiene un historial.
+El análisis, los dos modelos de Core ML y los filtros se ejecutan localmente. Capilar solicita acceso a la cámara al abrir la grabación. La guía de luz utiliza hasta cinco resúmenes temporales y se apaga al pulsar el botón de grabación. No guarda imágenes ni exporta esos resúmenes. No solicita el micrófono ni acceso completo a la fototeca. Se analiza una copia temporal y se libera al cerrar o cancelar la lectura, una vez concluido el trabajo en curso. El arranque limpia los restos de una interrupción anterior. El archivo de origen no se modifica. Las tomas de la propia app no se añaden a Fotos. No se mantiene un historial.
 
 **Exportar CSV** utiliza el selector de destino del sistema. El archivo contiene las 136 columnas del motor, el modo y el indicador de simulación. Incluye tiempos internos aunque el resultado sea solo un intervalo. Comprueba la columna de presentación antes de interpretar las cifras. El CSV debe tratarse como información sensible. El destino elegido puede sincronizarse con otras cuentas.
 
@@ -41,6 +42,7 @@ El análisis, los dos modelos de Core ML y los filtros se ejecutan localmente. C
 
 Desde la raíz del proyecto se puede ejecutar lo siguiente.
 
+- <code>bash Research/Ciclos114/captura/probar.sh</code> comprueba los avisos del círculo sobre píxeles y videos sintéticos. Consulta el [ensayo previo de iluminación](../Research/Ciclos114/captura/README.md) para conocer la geometría y los límites.
 - <code>bash iPhone/prueba-mac.sh</code> mide los cinco ejemplos en el Mac. Comprueba los píxeles de referencia y los videos completos, además de la exportación y el borrado de copias temporales.
 - <code>bash iPhone/probar.sh dispositivo</code> compila sin firma para iPhone. No instala la app.
 - <code>bash iPhone/probar.sh</code> añade la compilación del simulador y la ejecución de XCTest. Requiere Xcode completo y un simulador de iPhone disponible.

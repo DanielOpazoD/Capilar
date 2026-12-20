@@ -166,7 +166,7 @@ struct Instructions: View {
     NavigationStack {
       ScrollView {
         VStack(alignment: .leading, spacing: 22) {
-          step(1, "Prepara la toma", "Usa luz difusa y apoya la mano. Encuadra un pulpejo con su primer pliegue, sin mostrar datos personales. Evita los brillos.")
+          step(1, "Prepara la toma", "Usa luz difusa y apoya la mano. Coloca la yema en el círculo y deja visible el primer pliegue. La guía revisa la luz del centro antes de grabar. Comprueba también el enfoque y evita mostrar datos personales.")
           step(2, "Graba el reposo", "Deja la yema descubierta durante 1 a 2 s al comenzar. Solo el dedo que presiona puede llevar guante.")
           step(3, "Presiona y suelta", "Aplica la presión de tu protocolo. Retira el dedo sin arrastrar el que observas. El reloj comienza con el primer movimiento de retirada.")
           step(4, "Espera antes de parar", "Mantén el encuadre 10 s después de soltar. Si el color aún cambia a los 5 s, graba 15 s tras soltar. Máximo total de 40 s.")

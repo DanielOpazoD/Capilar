@@ -5,15 +5,20 @@ import UIKit
 
 /// La sesión, el dispositivo, el archivo y la finalización pertenecen a una
 /// única cola. Solo publicamos valores de interfaz en la cola principal.
-final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate, @unchecked Sendable {
+final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate,
+                      AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
   enum State {
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
   }
 
   @Published private(set) var state: State = .waiting
+  @Published private(set) var guidance: PreviewLight.Advice = .waiting
   let session = AVCaptureSession()
   private let queue = DispatchQueue(label: "Capilar.Captura", qos: .userInitiated)
   private let output = AVCaptureMovieFileOutput()
+  private var lightOutput: AVCaptureVideoDataOutput?
+  private var monitor = PreviewLight()
+  private var generation = 0
   private var device: AVCaptureDevice?
   private var take: PhoneMovie?
   private var finished = false
@@ -21,6 +26,43 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
 
   private func publish(_ value: State) {
     DispatchQueue.main.async { [weak self] in self?.state = value }
+  }
+
+  private func advise(_ value: PreviewLight.Advice) {
+    DispatchQueue.main.async { [weak self] in
+      guard let self, self.guidance != value else { return }
+      self.guidance = value
+    }
+  }
+
+  private func expireAdviceIfSilent() {
+    generation += 1
+    let current = generation
+    queue.asyncAfter(deadline:.now() + PreviewLight.timeout) { [weak self] in
+      guard let self, !self.finished, !self.recordingRequested,
+            self.generation == current else { return }
+      self.monitor = PreviewLight()
+      self.advise(.unavailable)
+    }
+  }
+
+  func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer,
+                     from connection: AVCaptureConnection) {
+    guard output === lightOutput, !finished, !recordingRequested else { return }
+    let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
+    guard let advice = monitor.observe(at:time, sample: {
+      guard let image = CMSampleBufferGetImageBuffer(sampleBuffer) else { return nil }
+      return PreviewLight.Sample.read(image)
+    }) else { return }
+    advise(advice)
+    expireAdviceIfSilent()
+  }
+
+  private func stopGuidance() {
+    lightOutput?.setSampleBufferDelegate(nil, queue:nil)
+    lightOutput?.connection(with:.video)?.isEnabled = false
+    lightOutput = nil
+    monitor = PreviewLight()
   }
 
   func prepare() async {
@@ -54,7 +96,28 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       throw Problem("No se puede grabar en este momento.")
     }
     session.addOutput(output)
+    // La guía es opcional. La salida de grabación siempre tiene prioridad.
+    let preview = AVCaptureVideoDataOutput()
+    if session.canAddOutput(preview) {
+      preview.alwaysDiscardsLateVideoFrames = true
+      preview.automaticallyConfiguresOutputBufferDimensions = false
+      preview.deliversPreviewSizedOutputBuffers = true
+      session.addOutput(preview)
+      lightOutput = preview
+    }
     session.commitConfiguration()
+    if let lightOutput {
+      let bgra = kCVPixelFormatType_32BGRA
+      if session.hardwareCost <= 1, lightOutput.availableVideoPixelFormatTypes.contains(bgra),
+         let connection = lightOutput.connection(with:.video) {
+        if connection.isVideoStabilizationSupported { connection.preferredVideoStabilizationMode = .off }
+        lightOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: bgra]
+        lightOutput.setSampleBufferDelegate(self, queue:queue)
+      } else {
+        session.removeOutput(lightOutput)
+        self.lightOutput = nil
+      }
+    }
     guard let video = output.connection(with:.video), video.isVideoRotationAngleSupported(90) else {
       throw Problem("No se pudo fijar la orientación vertical de la cámara.")
     }
@@ -85,6 +148,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     device = camera
     session.startRunning()
     guard session.isRunning else { throw Problem("La cámara no pudo iniciar la vista previa.") }
+    if lightOutput == nil { advise(.unavailable) }
+    else { expireAdviceIfSilent() }
     publish(.ready)
   }
 
@@ -92,6 +157,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
+      self.stopGuidance()
       self.publish(.locking)
       self.settle(tries:30)
     }
@@ -162,6 +228,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private func fail(_ reason: String?) {
     guard !finished else { return }
     finished = true
+    stopGuidance()
     if output.isRecording { output.stopRecording() }
     if session.isRunning { session.stopRunning() }
     if let reason { publish(.failed(reason)) }
@@ -228,6 +295,13 @@ struct RecordingView: View {
               LivePreview(session:camera.session).frame(width:width,height:height)
               FocusCorners().stroke(Palette.jade,style:StrokeStyle(lineWidth:3,lineCap:.round))
                 .frame(width:width*0.65,height:height*0.52).shadow(radius:3)
+              if case .ready = camera.state {
+                let diameter = width * PreviewLight.diameterFraction
+                Circle().stroke(camera.guidance.warning ? Color.yellow : Color.white,
+                                style:StrokeStyle(lineWidth:2,dash:[5,4]))
+                  .frame(width:diameter,height:diameter).shadow(radius:2)
+                  .accessibilityHidden(true)
+              }
             }
           }.frame(maxWidth:.infinity,maxHeight:.infinity)
         }.background(.black,in:RoundedRectangle(cornerRadius:20)).clipped()
@@ -270,8 +344,14 @@ struct RecordingView: View {
   @ViewBuilder private var controls: some View {
     switch camera.state {
     case .ready:
-      Text("Centra la yema y el primer pliegue. Mantén la cámara quieta y evita reflejos.")
-        .font(.callout).multilineTextAlignment(.center)
+      VStack(spacing:6) {
+        Text("Centra la yema en el círculo y deja visible el primer pliegue.")
+          .font(.callout)
+        Label(camera.guidance.message,
+              systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
+          .font(.subheadline.weight(.medium)).lineLimit(2...)
+          .foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
+      }.multilineTextAlignment(.center)
       Button { camera.start() } label: {
         Label("Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
