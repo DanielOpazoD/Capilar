@@ -142,6 +142,7 @@ def generate():
                 scenes=scenes(k, p),
             )
         )
+    data[-1]["common"] = read(ROOT / "r89/Comun.json")
     (ROOT / "Panel.html").write_text(
         (ROOT / "base.html")
         .read_text()

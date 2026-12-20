@@ -12,6 +12,10 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [cinco ciclos 84–88 y su confirmación](Research/Ciclos84/README.md) entrenaron 60 redes y compararon siete lectores sobre las mismas 96 manos simuladas nuevas. El 85 dio 109 cifras válidas y 95 aciertos frente a 105 y 92 del 82B en 384 videos positivos. El error subió de 0,256 a 0,265 s. Los dos falsos se mantuvieron en los mismos controles de 576. No se confirmó una mejora conjunta ni se cambió la app. [Laboratorio interactivo](Research/Ciclos84/Panel.html).
+
+La [ronda 83](Research/Optica83/README.md) evaluó la separación de luz y tejido y el anuncio por prefijos. Aumentó la cobertura en rápidos, sustituyó un falso por otro y no superó el protocolo. El diagnóstico de [entrada en grabaciones cortas](Research/Ciclos84/entrada/README.md) distingue el movimiento inicial de una medición completa.
+
 La [ronda 82](Research/Invariancia82/README.md) separó el clasificador del reloj y entrenó con parejas con y sin rebote. En el examen simulado obtuvo 94 aciertos de 480 frente a 75 de 81. El error medio subió de 0,276 a 0,299 s. En lentos ambos mantuvieron 11 aciertos de 160. Compartieron un falso en 720 controles. La aplicación no cambió. [Panel comparativo de 82](Research/Invariancia82/Panel.html).
 
 La [ronda 81](Research/Competencia81/README.md) comparó dos pronósticos de color en 13 zonas del pulpejo. En 240 cruces simulados pasó de 18 a 29 cifras, con 22 aciertos frente a 13 y sin falsos en 480 controles. El error medio en lentos subió de 0,350 a 0,368 s. La versión sigue en investigación. [Panel de pronósticos y prueba sin rebote](Research/Competencia81/Panel.html).

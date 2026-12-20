@@ -13,7 +13,7 @@ button[aria-pressed=true],#run{color:white;background:#006b62;border-color:#006b
 section{margin:14px 0;background:white;border:1px solid #d4e1e6;border-radius:15px;padding:22px}
 #tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;background:#fcf0e3;color:#8b490c;padding:5px 10px}#tag.ok{color:#01695e;background:#e0f2ee}
 #notes{margin:10px 0 18px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{background:#f0f6f7;border-radius:10px;padding:14px}.tile:first-child{background:#e3f4f0}.tile b{display:block;font-size:25px;letter-spacing:-.6px}.tile span{font-size:13px;color:#486473}
-.scroll{overflow:auto;margin:10px 0 12px}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:10px 6px;border-bottom:1px solid #e2eaec;white-space:nowrap}th{font-weight:540;color:#4a636d}th:first-child,td:first-child{text-align:left}tbody tr:last-child{font-weight:700;color:#00665c}
+.scroll{overflow:auto;margin:10px 0 12px}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}th,td{padding:10px 6px;border-bottom:1px solid #e2eaec;white-space:nowrap}th{font-weight:540;color:#4a636d}th:first-child,td:first-child{text-align:left}#rows tr:last-child,#common tr:nth-child(4){font-weight:700;color:#00665c}
 select{max-width:100%}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.clip{display:grid;grid-template-columns:minmax(88px,40%) 1fr;gap:16px;align-items:center}
 video{width:100%;max-height:284px;background:#152f3d;border-radius:9px}.reading{margin-top:11px;display:grid}.reading b{font-size:19px}.good{color:#007264}.bad{color:#ad4614}#t{font-weight:650}
 input{accent-color:#006b62;flex:1;min-width:100px}footer{margin-top:22px;font-size:13px;color:#426675}a{color:#006b62}
@@ -32,6 +32,9 @@ input{accent-color:#006b62;flex:1;min-width:100px}footer{margin-top:22px;font-si
 <div id="tiles" class="tiles"></div>
 <div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras / cruces</th><th>Aciertos / cifras</th><th>Error medio</th><th>Pares acertados</th></tr></thead><tbody id="rows"></tbody></table></div>
 <small>Un acierto exige un error menor de 0,50 s. El error medio solo incluye las cifras válidas. Para acertar un par hay que acertar con y sin rebote. Los falsos se cuentan en el lote completo, incluidos anuncios prematuros.</small>
+<details id="seven" style="margin-top:14px"><summary style="cursor:pointer;font-weight:650;color:#006b62">Comparar los siete lectores en las mismas manos</summary>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>Falsos del lote</th></tr></thead><tbody id="common"></tbody></table></div>
+<small>El selector de duración también modifica esta tabla. La precisión es la fracción de cifras válidas que acertaron. Se muestran todos los lectores, incluso los descartados. La comparación secundaria no cambia la elección del 85. <a href="r89/Comun.csv">Descargar los tiempos</a></small></details>
 </section>
 <section><div class="row"><h2>Una mano, dos videos</h2><select id="pair" aria-label="Comparar videos"><option value="0">Relleno rápido</option><option value="1">Relleno lento</option><option value="2">Caso difícil</option><option value="3">Controles sin cruce</option></select></div>
 <div id="films" class="split"></div>
@@ -44,6 +47,9 @@ input{accent-color:#006b62;flex:1;min-width:100px}footer{margin-top:22px;font-si
 const data=__DATA__, $=id=>document.getElementById(id), num=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',','), sec=t=>t==null?'Sin cifra':num(t)+' s', label=k=>k===82?'82B':String(k),pct=x=>x==null?'—':num(100*x,1)+' %';
 let round, pair, anim, playing=false;
 function stats(){
+ $('seven').hidden=round.k!==89;
+ if(round.k===89)$('common').innerHTML=['82B','83','84','85','86','87','88'].map(k=>{
+ const z=round.common[k],r=z[$('band').value];return '<tr><td>'+k+'</td><td>'+pct(r.coverage)+'</td><td>'+r.hit+' / '+r.crossings+'</td><td>'+pct(r.precision)+'</td><td>'+num(r.mae,3)+' s</td><td>'+z.all.fp+'</td></tr>'}).join('');
  const q=round.metrics[$('band').value],a=q.event,b=q.base;
  $('group').textContent='Capilar '+label(round.current)+' frente a '+label(round.baseline);
  $('tiles').innerHTML=[['Cobertura',pct(a.coverage),'Antes · '+pct(b.coverage)],['Aciertos',a.hit+' / '+a.crossings,'Antes · '+b.hit],['Error medio',a.mae==null?'—':num(a.mae,3)+' s','Antes · '+num(b.mae,3)+' s'],['Falsos del lote',round.after+' total'+(round.after===1?'':'es'),round.new+' nuevos · '+round.control+' controles']].map(([l,v,s])=>'<div class="tile"><small>'+l+'</small><b>'+v+'</b><span>'+s+'</span></div>').join('');

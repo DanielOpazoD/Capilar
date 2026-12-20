@@ -65,6 +65,7 @@ def check():
             if k == 89 or champion == 82:
                 assert r["base"] == r["origin"]
         stats = audit(rows)
+        stats["sha256"] = sha(d / "Lecturas.json")
         assert stats == read(d / "Pares.json")
         register.append(sha(d / "Pares.json"))
         if k < 89 and stats["pass"]:

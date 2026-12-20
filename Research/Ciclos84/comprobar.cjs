@@ -23,6 +23,9 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     assert.ok(!/NaN|undefined|Infinity/.test(await p.locator('body').innerText()))
    }
   }
+  await p.locator('summary').click()
+  assert.equal(await p.locator('#common tr').count(),7)
+  await p.locator('summary').click()
   await p.selectOption('#pair','1')
   await p.locator('#seek').focus()
   await p.keyboard.press('Home')
