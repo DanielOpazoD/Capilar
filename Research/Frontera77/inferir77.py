@@ -65,7 +65,7 @@ if __name__ == "__main__":
     torch.set_num_threads(3)
     if len(sys.argv) == 1:
         copy()
-    models = load()
+    models = load("mps" if torch.backends.mps.is_available() else "cpu")
     for g in sys.argv[1:] or PAST:
         x = np.load(HOME / "datos" / (g + ".npy"))
         y = predict(models, x)

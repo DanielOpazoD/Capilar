@@ -35,6 +35,8 @@ def candidate(r, c, g):
     support = (
         stable
         and len(z["tests"]) == 6
+        and z["gradient"] >= 1
+        and z["minVote"] >= 1
         and z["shape"] >= 1
         and z["upper"] < 0.09
         and j["z"] > 1.5
