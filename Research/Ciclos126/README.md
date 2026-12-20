@@ -65,3 +65,16 @@ La señal de color es una representación simulada del fenómeno. Queda pendient
 El [registro individual](r131/RelecturaTotal.json) contiene los 960 MP4 generales. Las decisiones de los cuatro lectores coincidieron con el procesamiento por lotes en todos los videos. La discrepancia máxima en las fechas fue de 0,00000175 s, redondeada hacia arriba. Esto comprueba la reproducibilidad de la ejecución, no la exactitud del T90.
 
 La próxima prueba debe mantener fijo el selector del 130 y comparar en las mismas tomas el reloj del 124, el del 130 y el ajuste retrospectivo de la familia especializada con deriva. El candidato tiene que mejorar el error y los aciertos de 6–8 s con y sin movimiento en manos nuevas, además de respetar los controles. Si el supuesto beneficio desaparece al igualar las tomas, la ventaja observada sin filtro no basta para justificar la sustitución. Para ampliar la cobertura hace falta una prueba distinta de la puerta de admisión con controles limítrofes y cambios de iluminación.
+
+### ¿La ventaja de la especialista se mantiene en los casos aceptados?
+
+La [revisión de Gemini Neon](r130/Neon.md) sugirió comprobar si la ventaja observada podía pertenecer solo a las tomas descartadas. La [comparación exploratoria posterior al examen](r131/Especialista.json) mantuvo fijas las decisiones del 130 y comparó las fechas en los mismos videos.
+
+| Casos aceptados | Aciertos del 130 | Aciertos de la especialista | Error medio del 130 | Error medio de la especialista |
+|---|---:|---:|---:|---:|
+| General | 95/106 | 87/106 | 0,266 s | 0,331 s |
+| Subgrupo general de 6–8 s | 3/7 | 4/7 | 0,506 s | 0,483 s |
+| Desafío de 6–8 s | 52/62 | 57/62 | 0,302 s | 0,239 s |
+| Deriva | 8/9 | 9/9 | 0,254 s | 0,217 s |
+
+En el desafío la especialista evitó los dos errores de al menos un segundo del reloj combinado. En el banco general perdió ocho aciertos. Se eligió esta comparación después de conocer el examen, por lo que su ventaja podría desaparecer en manos nuevas. El tiempo verdadero no estará disponible para escoger una rama. El siguiente ensayo debe estimar la fiabilidad relativa con observaciones de movimiento y color, fijar esa decisión antes de evaluar y contrastarla con los dos relojes por separado.
