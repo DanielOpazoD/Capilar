@@ -77,7 +77,7 @@ $('paired').textContent='RGB aporta un cambio neto de '+diff.delta+' mediciones.
 $('stages').innerHTML=modes.map((k,i)=>{let d=cmp.stages[k];return '<tr><td>'+titles[i]+'</td><td>'+dec(d.contrast.mean,3)+'</td><td>'+d.valid+'/'+cmp.commonPositive+'</td><td>'+d.fp.length+'/'+(cmp.common-cmp.commonPositive)+'</td></tr>'}).join('')
 const r=cmp.restoration.free, g=cmp.geometry, u=source.compat
 $('restoration').textContent='Diferencia absoluta media respecto de la curva RGB con registro equivalente. El consenso cambia la distancia entre coordenadas de '+dec(g[0].mean,3)+' a '+dec(g[1].mean,3)+' píxeles. La red de restauración reduce el error de color en '+r.improved+' de '+cmp.common+' clips con seguimiento propio y lo aumenta en '+r.worse+'.'
-$('public').textContent='En '+u.total+' archivos públicos, '+u.incompatible+' no cumplían el formato de entrada. Entre ellos, '+u.both+' permitieron proponer una trayectoria con ambos reencuadres. Falta una referencia independiente para medir su exactitud.'
+$('public').textContent='En '+u.total+' archivos públicos, '+u.incompatible+' no cumplían el formato de entrada. Al recortar el centro surgieron dos trayectorias. Al revisar los originales, en ninguna se veía un pulpejo. El encuadre completo descartó ambas. Esta prueba no emitió tiempos.'
 $('lead').textContent=cf.valid+' cifras con H.264 CRF 27 y '+rgb.valid+' con RGB en los mismos '+rgb.positive+' rellenos lentos'
 $('example').onclick=()=>{
  const i=Math.max(0,source.cases.findIndex(c=>c.data[0].rgb0.y!=null && c.data[0].crf27.y==null && c.data[0].signals.free))
