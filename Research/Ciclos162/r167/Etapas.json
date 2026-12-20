@@ -1,0 +1,1012 @@
+{
+ "banks": {
+  "167": {
+   "both": 92,
+   "before": {
+    "positive": 92,
+    "controls": 0,
+    "valid": 92,
+    "large": 3,
+    "hit": 76,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.03947621029424504,
+    "mae": 0.2620868382607373,
+    "fpKeys": []
+   },
+   "after": {
+    "positive": 92,
+    "controls": 0,
+    "valid": 92,
+    "large": 3,
+    "hit": 77,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.04995913302441507,
+    "mae": 0.26110930950362043,
+    "fpKeys": []
+   },
+   "better": 44,
+   "worse": 48,
+   "gained": 3,
+   "lost": 2,
+   "added": {
+    "positive": 2,
+    "controls": 0,
+    "valid": 2,
+    "large": 0,
+    "hit": 2,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.01513048188216648,
+    "mae": 0.07873899539311013,
+    "fpKeys": []
+   },
+   "discarded": {
+    "positive": 4,
+    "controls": 0,
+    "valid": 4,
+    "large": 0,
+    "hit": 4,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.04028779697465079,
+    "mae": 0.10673301659368895,
+    "fpKeys": []
+   },
+   "addedCases": [
+    {
+     "key": "54590f03a5fc47e671e5b47e",
+     "seed": 7800008,
+     "slot": 6,
+     "T": 1.3862883989104846,
+     "old": null,
+     "new": {
+      "t90": 1.322679885399541,
+      "onset": 6.8999999999999995,
+      "at": 16.8
+     },
+     "reason": "Corroboración retrospectiva"
+    },
+    {
+     "key": "1d0d85cb26d547462f830514",
+     "seed": 7800030,
+     "slot": 0,
+     "T": 1.7842934162560253,
+     "old": null,
+     "new": {
+      "t90": 1.878162893531302,
+      "onset": 3.5,
+      "at": 13.4
+     },
+     "reason": "Corroboración retrospectiva"
+    }
+   ],
+   "discardedCases": [
+    {
+     "key": "7127bb91260e9cad7d5e884c",
+     "seed": 7800031,
+     "slot": 0,
+     "T": 1.9328206153005532,
+     "old": {
+      "t90": 1.9515218506966643,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "d2c18ef29ce10bcb1af2d23b",
+     "seed": 7800031,
+     "slot": 2,
+     "T": 5.138107904546249,
+     "old": {
+      "t90": 5.252297108388214,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "2fa616b075dd9a9fe9e9ec5f",
+     "seed": 7800031,
+     "slot": 6,
+     "T": 1.9328206153005532,
+     "old": {
+      "t90": 1.857295911098805,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "d6f16f3c95ee2620918f18d5",
+     "seed": 7800031,
+     "slot": 7,
+     "T": 5.138107904546249,
+     "old": {
+      "t90": 4.919590981611318,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    }
+   ],
+   "filtered": 48,
+   "tracked": 949,
+   "priorConfirmations": 96,
+   "unfilteredPositive": 98,
+   "unfilteredControls": 0,
+   "removedPositive": 4,
+   "removedControl": 0,
+   "maeOnset": 0.01205673758865262,
+   "maeEnd": 0.2550709891721599,
+   "false": [],
+   "clocks": {
+    "frozen": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 94,
+     "large": 3,
+     "hit": 78,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.07793613514272739,
+     "mae": 0.26100278101976676,
+     "fpKeys": []
+    },
+    "instant": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 94,
+     "large": 15,
+     "hit": 55,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.5624130760443404,
+     "mae": 0.5895573880217442,
+     "fpKeys": []
+    },
+    "delayed": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 94,
+     "large": 14,
+     "hit": 59,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.44042517939439185,
+     "mae": 0.5177632304227358,
+     "fpKeys": []
+    },
+    "withoutRestore": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 94,
+     "large": 3,
+     "hit": 79,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.04921809789372893,
+     "mae": 0.25722909005446065,
+     "fpKeys": []
+    },
+    "selected": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 94,
+     "large": 3,
+     "hit": 79,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.04921809789372893,
+     "mae": 0.25722909005446065,
+     "fpKeys": []
+    }
+   },
+   "reasons": {
+    "Margen insuficiente frente a los controles": 93,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 100,
+    "Falta persistencia o corroboración entre fuentes": 89,
+    "Anatomía no corroborada": 4,
+    "Sin seguimiento": 4
+   }
+  },
+  "deriva": {
+   "both": 8,
+   "before": {
+    "positive": 8,
+    "controls": 0,
+    "valid": 8,
+    "large": 0,
+    "hit": 7,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.019290414232800257,
+    "mae": 0.2814916566519062,
+    "fpKeys": []
+   },
+   "after": {
+    "positive": 8,
+    "controls": 0,
+    "valid": 8,
+    "large": 0,
+    "hit": 7,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.027305378280533976,
+    "mae": 0.2890778621145255,
+    "fpKeys": []
+   },
+   "better": 2,
+   "worse": 6,
+   "gained": 0,
+   "lost": 0,
+   "added": {
+    "positive": 0,
+    "controls": 0,
+    "valid": 0,
+    "large": 0,
+    "hit": 0,
+    "fp": 0,
+    "early": 0,
+    "bias": null,
+    "mae": null,
+    "fpKeys": []
+   },
+   "discarded": {
+    "positive": 1,
+    "controls": 0,
+    "valid": 1,
+    "large": 0,
+    "hit": 1,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.2315621097989049,
+    "mae": 0.2315621097989049,
+    "fpKeys": []
+   },
+   "addedCases": [],
+   "discardedCases": [
+    {
+     "key": "0ce3603bfa4af78e4110ec38",
+     "seed": 7900007,
+     "slot": 0,
+     "T": 4.122592743579914,
+     "old": {
+      "t90": 3.891030633781009,
+      "onset": 11.466666666666667,
+      "at": 21.366666666666667
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    }
+   ],
+   "filtered": 2,
+   "tracked": 192,
+   "priorConfirmations": 9,
+   "unfilteredPositive": 9,
+   "unfilteredControls": 0,
+   "removedPositive": 1,
+   "removedControl": 0,
+   "maeOnset": 0.012499999999999956,
+   "maeEnd": 0.28491119544785887,
+   "false": [],
+   "clocks": {
+    "frozen": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 8,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.060078011724307157,
+     "mae": 0.2825684376133917,
+     "fpKeys": []
+    },
+    "instant": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 8,
+     "large": 0,
+     "hit": 5,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.290444486606538,
+     "mae": 0.3975540579129745,
+     "fpKeys": []
+    },
+    "delayed": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 8,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.19915670448990191,
+     "mae": 0.3859190969898367,
+     "fpKeys": []
+    },
+    "withoutRestore": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 8,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.027305378280533976,
+     "mae": 0.2890778621145255,
+     "fpKeys": []
+    },
+    "selected": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 8,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.027305378280533976,
+     "mae": 0.2890778621145255,
+     "fpKeys": []
+    }
+   },
+   "reasons": {
+    "Falta persistencia o corroboración entre fuentes": 30,
+    "Margen insuficiente frente a los controles": 10,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 47,
+    "Anatomía no corroborada": 1
+   }
+  },
+  "estres": {
+   "both": 48,
+   "before": {
+    "positive": 48,
+    "controls": 0,
+    "valid": 48,
+    "large": 2,
+    "hit": 44,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.16456615332162472,
+    "mae": 0.2315030682426207,
+    "fpKeys": []
+   },
+   "after": {
+    "positive": 48,
+    "controls": 0,
+    "valid": 48,
+    "large": 2,
+    "hit": 45,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.16090943048874193,
+    "mae": 0.23372319418465773,
+    "fpKeys": []
+   },
+   "better": 22,
+   "worse": 26,
+   "gained": 1,
+   "lost": 0,
+   "added": {
+    "positive": 2,
+    "controls": 0,
+    "valid": 2,
+    "large": 0,
+    "hit": 1,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.3483199319557406,
+    "mae": 0.3483199319557406,
+    "fpKeys": []
+   },
+   "discarded": {
+    "positive": 0,
+    "controls": 0,
+    "valid": 0,
+    "large": 0,
+    "hit": 0,
+    "fp": 0,
+    "early": 0,
+    "bias": null,
+    "mae": null,
+    "fpKeys": []
+   },
+   "addedCases": [
+    {
+     "key": "4fff4bfffe496c121ed6fcec",
+     "seed": 8000017,
+     "slot": 0,
+     "T": 6.181014633769252,
+     "old": null,
+     "new": {
+      "t90": 6.066805136551751,
+      "onset": 2.966666666666667,
+      "at": 12.866666666666667
+     },
+     "reason": "Corroboración retrospectiva"
+    },
+    {
+     "key": "41f0aa8833990c87c32cb141",
+     "seed": 8000023,
+     "slot": 0,
+     "T": 6.790043006848021,
+     "old": null,
+     "new": {
+      "t90": 6.207612640154041,
+      "onset": 12.3,
+      "at": 22.200000000000003
+     },
+     "reason": "Corroboración retrospectiva"
+    }
+   ],
+   "discardedCases": [],
+   "filtered": 30,
+   "tracked": 760,
+   "priorConfirmations": 49,
+   "unfilteredPositive": 50,
+   "unfilteredControls": 1,
+   "removedPositive": 0,
+   "removedControl": 0,
+   "maeOnset": 0.016666666666666857,
+   "maeEnd": 0.2422387224358128,
+   "false": [
+    {
+     "key": "faad030c251e1ce09face545",
+     "seed": 8000074,
+     "slot": 5,
+     "T": null,
+     "old": {
+      "t90": 3.7712605253219773,
+      "onset": 4.7,
+      "at": 14.600000000000001
+     },
+     "new": {
+      "t90": 3.799236277074975,
+      "onset": 4.7,
+      "at": 14.600000000000001
+     },
+     "reason": "Nueva corroboración sin restaurar color"
+    }
+   ],
+   "clocks": {
+    "frozen": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 50,
+     "large": 2,
+     "hit": 46,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.135214426514751,
+     "mae": 0.22188918401512658,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "instant": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 50,
+     "large": 2,
+     "hit": 38,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.22753524988778254,
+     "mae": 0.36959338384832086,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "delayed": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 50,
+     "large": 2,
+     "hit": 42,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.10964783545922029,
+     "mae": 0.31852812701896904,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "withoutRestore": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 50,
+     "large": 2,
+     "hit": 46,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.16840585054742188,
+     "mae": 0.23830706369550106,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "selected": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 50,
+     "large": 2,
+     "hit": 46,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.16840585054742188,
+     "mae": 0.23830706369550106,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    }
+   },
+   "reasons": {
+    "La recuperación no alcanza el 90 % en las tres ventanas": 130,
+    "Margen insuficiente frente a los controles": 79,
+    "Falta persistencia o corroboración entre fuentes": 120,
+    "Sin seguimiento": 4,
+    "Contradicción tras retirar deriva sin confirmación de 136": 1
+   }
+  },
+  "all": {
+   "both": 148,
+   "before": {
+    "positive": 148,
+    "controls": 0,
+    "valid": 148,
+    "large": 5,
+    "hit": 127,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.027790815530439467,
+    "mae": 0.25321668681654647,
+    "fpKeys": []
+   },
+   "after": {
+    "positive": 148,
+    "controls": 0,
+    "valid": 148,
+    "large": 5,
+    "hit": 129,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.019655198641683476,
+    "mae": 0.25373913981157337,
+    "fpKeys": []
+   },
+   "better": 68,
+   "worse": 80,
+   "gained": 4,
+   "lost": 2,
+   "added": {
+    "positive": 4,
+    "controls": 0,
+    "valid": 4,
+    "large": 0,
+    "hit": 3,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.16659472503678707,
+    "mae": 0.21352946367442538,
+    "fpKeys": []
+   },
+   "discarded": {
+    "positive": 5,
+    "controls": 0,
+    "valid": 5,
+    "large": 0,
+    "hit": 5,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.07854265953950161,
+    "mae": 0.13169883523473214,
+    "fpKeys": []
+   },
+   "addedCases": [
+    {
+     "key": "54590f03a5fc47e671e5b47e",
+     "seed": 7800008,
+     "slot": 6,
+     "T": 1.3862883989104846,
+     "old": null,
+     "new": {
+      "t90": 1.322679885399541,
+      "onset": 6.8999999999999995,
+      "at": 16.8
+     },
+     "reason": "Corroboración retrospectiva"
+    },
+    {
+     "key": "1d0d85cb26d547462f830514",
+     "seed": 7800030,
+     "slot": 0,
+     "T": 1.7842934162560253,
+     "old": null,
+     "new": {
+      "t90": 1.878162893531302,
+      "onset": 3.5,
+      "at": 13.4
+     },
+     "reason": "Corroboración retrospectiva"
+    },
+    {
+     "key": "4fff4bfffe496c121ed6fcec",
+     "seed": 8000017,
+     "slot": 0,
+     "T": 6.181014633769252,
+     "old": null,
+     "new": {
+      "t90": 6.066805136551751,
+      "onset": 2.966666666666667,
+      "at": 12.866666666666667
+     },
+     "reason": "Corroboración retrospectiva"
+    },
+    {
+     "key": "41f0aa8833990c87c32cb141",
+     "seed": 8000023,
+     "slot": 0,
+     "T": 6.790043006848021,
+     "old": null,
+     "new": {
+      "t90": 6.207612640154041,
+      "onset": 12.3,
+      "at": 22.200000000000003
+     },
+     "reason": "Corroboración retrospectiva"
+    }
+   ],
+   "discardedCases": [
+    {
+     "key": "7127bb91260e9cad7d5e884c",
+     "seed": 7800031,
+     "slot": 0,
+     "T": 1.9328206153005532,
+     "old": {
+      "t90": 1.9515218506966643,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "d2c18ef29ce10bcb1af2d23b",
+     "seed": 7800031,
+     "slot": 2,
+     "T": 5.138107904546249,
+     "old": {
+      "t90": 5.252297108388214,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "2fa616b075dd9a9fe9e9ec5f",
+     "seed": 7800031,
+     "slot": 6,
+     "T": 1.9328206153005532,
+     "old": {
+      "t90": 1.857295911098805,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "d6f16f3c95ee2620918f18d5",
+     "seed": 7800031,
+     "slot": 7,
+     "T": 5.138107904546249,
+     "old": {
+      "t90": 4.919590981611318,
+      "onset": 4.833333333333333,
+      "at": 14.733333333333334
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    },
+    {
+     "key": "0ce3603bfa4af78e4110ec38",
+     "seed": 7900007,
+     "slot": 0,
+     "T": 4.122592743579914,
+     "old": {
+      "t90": 3.891030633781009,
+      "onset": 11.466666666666667,
+      "at": 21.366666666666667
+     },
+     "new": null,
+     "reason": "Anatomía no corroborada"
+    }
+   ],
+   "filtered": 80,
+   "tracked": 1901,
+   "priorConfirmations": 154,
+   "unfilteredPositive": 157,
+   "unfilteredControls": 1,
+   "removedPositive": 5,
+   "removedControl": 0,
+   "maeOnset": 0.01359649122807032,
+   "maeEnd": 0.2524203859707667,
+   "false": [
+    {
+     "key": "faad030c251e1ce09face545",
+     "seed": 8000074,
+     "slot": 5,
+     "T": null,
+     "old": {
+      "t90": 3.7712605253219773,
+      "onset": 4.7,
+      "at": 14.600000000000001
+     },
+     "new": {
+      "t90": 3.799236277074975,
+      "onset": 4.7,
+      "at": 14.600000000000001
+     },
+     "reason": "Nueva corroboración sin restaurar color"
+    }
+   ],
+   "clocks": {
+    "frozen": {
+     "positive": 864,
+     "controls": 1056,
+     "valid": 152,
+     "large": 5,
+     "hit": 131,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.00688091757548211,
+     "mae": 0.249271500773168,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "instant": {
+     "positive": 864,
+     "controls": 1056,
+     "valid": 152,
+     "large": 17,
+     "hit": 98,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.43794176010137786,
+     "mae": 0.5070953692747618,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "delayed": {
+     "positive": 864,
+     "controls": 1056,
+     "valid": 152,
+     "large": 16,
+     "hit": 107,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.3189185017891649,
+     "mae": 0.4452862025434494,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "withoutRestore": {
+     "positive": 864,
+     "controls": 1056,
+     "valid": 152,
+     "large": 5,
+     "hit": 132,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.02352202828365989,
+     "mae": 0.2526809904395431,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    },
+    "selected": {
+     "positive": 864,
+     "controls": 1056,
+     "valid": 152,
+     "large": 5,
+     "hit": 132,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.02352202828365989,
+     "mae": 0.2526809904395431,
+     "fpKeys": [
+      "faad030c251e1ce09face545"
+     ]
+    }
+   },
+   "reasons": {
+    "Margen insuficiente frente a los controles": 182,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 277,
+    "Falta persistencia o corroboración entre fuentes": 239,
+    "Anatomía no corroborada": 5,
+    "Sin seguimiento": 8,
+    "Contradicción tras retirar deriva sin confirmación de 136": 1
+   }
+  },
+  "rgb0": {
+   "both": 19,
+   "before": {
+    "positive": 19,
+    "controls": 0,
+    "valid": 19,
+    "large": 0,
+    "hit": 16,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.23640292164545543,
+    "mae": 0.26010796183631185,
+    "fpKeys": []
+   },
+   "after": {
+    "positive": 19,
+    "controls": 0,
+    "valid": 19,
+    "large": 0,
+    "hit": 15,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.23580734952639865,
+    "mae": 0.25180323190774984,
+    "fpKeys": []
+   },
+   "better": 11,
+   "worse": 8,
+   "gained": 0,
+   "lost": 1,
+   "added": {
+    "positive": 1,
+    "controls": 0,
+    "valid": 1,
+    "large": 0,
+    "hit": 1,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.03702019278841906,
+    "mae": 0.03702019278841906,
+    "fpKeys": []
+   },
+   "discarded": {
+    "positive": 0,
+    "controls": 0,
+    "valid": 0,
+    "large": 0,
+    "hit": 0,
+    "fp": 0,
+    "early": 0,
+    "bias": null,
+    "mae": null,
+    "fpKeys": []
+   },
+   "addedCases": [
+    {
+     "key": "4fff4bfffe496c121ed6fcec",
+     "seed": 8000017,
+     "slot": 0,
+     "T": 6.181014633769252,
+     "old": null,
+     "new": {
+      "t90": 6.143994440980833,
+      "onset": 2.966666666666667,
+      "at": 12.866666666666667
+     },
+     "reason": "Corroboración retrospectiva"
+    }
+   ],
+   "discardedCases": [],
+   "filtered": 8,
+   "tracked": 192,
+   "priorConfirmations": 19,
+   "unfilteredPositive": 20,
+   "unfilteredControls": 0,
+   "removedPositive": 0,
+   "removedControl": 0,
+   "maeOnset": 0.02000000000000022,
+   "maeEnd": 0.25773074661845013,
+   "false": [],
+   "clocks": {
+    "frozen": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 20,
+     "large": 0,
+     "hit": 16,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.18752649025957932,
+     "mae": 0.21680019770165365,
+     "fpKeys": []
+    },
+    "instant": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 20,
+     "large": 2,
+     "hit": 15,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.23655360469940834,
+     "mae": 0.35755063009808813,
+     "fpKeys": []
+    },
+    "delayed": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 20,
+     "large": 1,
+     "hit": 17,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.10535136137065945,
+     "mae": 0.33382454958648483,
+     "fpKeys": []
+    },
+    "withoutRestore": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 20,
+     "large": 0,
+     "hit": 16,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.22586799168949967,
+     "mae": 0.24106407995178328,
+     "fpKeys": []
+    },
+    "selected": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 20,
+     "large": 0,
+     "hit": 16,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.22586799168949967,
+     "mae": 0.24106407995178328,
+     "fpKeys": []
+    }
+   },
+   "reasons": {
+    "La recuperación no alcanza el 90 % en las tres ventanas": 15,
+    "Margen insuficiente frente a los controles": 27,
+    "Falta persistencia o corroboración entre fuentes": 34
+   }
+  }
+ },
+ "passed": false,
+ "main": false,
+ "rgbFalse": [],
+ "perturbedFalse": {
+  "original": [
+   "faad030c251e1ce09face545"
+  ],
+  "plus": [],
+  "minus": [
+   "faad030c251e1ce09face545"
+  ],
+  "ring": [
+   "faad030c251e1ce09face545"
+  ],
+  "shaft": [
+   "faad030c251e1ce09face545"
+  ],
+  "nonlinear": []
+ },
+ "noNewVs160": true
+}

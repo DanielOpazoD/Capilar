@@ -27,7 +27,10 @@ def panel():
         return dict(
             y=row["event"]["t90"] if row["event"] else None,
             registered=row["idx"] is not None,
-            reason=row["reason"],
+            reason=row["reason"].replace(
+                "La recuperación no alcanza el 90 % en las tres ventanas",
+                "El lector no confirmó el 90 % en tres ventanas",
+            ),
         )
 
     def test(k):
@@ -50,9 +53,14 @@ def panel():
     data = dict(
         metrics={"Total": load("r167/Errores.json")["total"], **metrics},
         cases=cases,
+        twin=load("reto/ParesRGB.json"),
+        readings=load("r166/Gemelos.json"),
         comparison=result,
         passed=report["passed"],
         stages=[report["banks"][k] for k in ("all", "167", "deriva", "estres")],
+        incident=load("r167/Incidente.json")[0],
+        provenance=load("r167/Herencia.json"),
+        stability=load("r167/Estabilidad.json"),
         regression=load("r166/Regresion.json"),
     )
     v = json.dumps(

@@ -14,6 +14,7 @@ a{color:var(--green);font-weight:600}footer{padding-top:22px;display:flex;gap:18
 #plot{width:100%;display:block;overflow:visible}#plot text{font-family:inherit;fill:var(--sub)}
 .legend{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px}.legend b:before{content:'';display:inline-block;height:3px;width:21px;background:currentColor;vertical-align:middle;margin-right:7px}.marker{background:#eef4f5;border-radius:8px;padding:10px 13px}input[type=range]{width:100%;accent-color:var(--green);margin:0}
 @media(max-width:650px){main{padding:10px}section{padding:14px}.grid{grid-template-columns:1fr;gap:7px}.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:10px 12px}.card small{grid-column:span 2}.value{font-size:20px}.row{gap:12px}.fieldset{gap:6px}button,select{font-size:14px;padding:9px}#pick{max-width:calc(100% - 90px)}}
+@media(max-width:650px){.wrap{padding-bottom:4px}.wrap:after{content:"Desliza la tabla para ver todas las columnas →";display:block;font-size:12px;margin-top:6px;color:var(--sub);position:sticky;left:0}.wrap th:first-child,.wrap td:first-child{max-width:123px;white-space:normal}}
 </style>
 <main>
 <header><span class="logo"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M2 18 C 13 18, 6 6, 22 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Capilar 166</span><span class="tag">SIMULACIÓN · 162–166</span></header>
@@ -27,11 +28,13 @@ a{color:var(--green);font-weight:600}footer{padding-top:22px;display:flex;gap:18
 <p class="note" id="desc"></p><p class="note" id="decision"></p>
 <details style="margin-top:14px"><summary style="color:var(--green);cursor:pointer;font-weight:650">¿Qué cambió frente a Capilar 160?</summary>
 <p class="note" id="delta"></p><p class="note" id="geometry"></p>
+<div class="wrap"><table><thead><tr><th>Respaldo de las reglas de admisión</th><th>Cifras válidas</th><th>Aciertos</th><th>Falsos</th></tr></thead><tbody id="backing"></tbody></table></div>
+<p class="note" id="incident"></p>
 </details>
 </section>
 <section>
 <div class="row"><h2>Una mano, dos desenlaces</h2><div class="fieldset"><button aria-label="Pareja anterior" id="prev">←</button><select id="pick" aria-label="Pareja"></select><button aria-label="Pareja siguiente" id="next">→</button></div></div>
-<div class="row panel"><div class="fieldset" id="side"><button>Recuperación</button><button>Detención</button></div><span class="tag">RGB de 8 bits y H.264 · CRF 27</span></div>
+<div class="row panel"><div class="fieldset" id="side"><button>Recuperación</button><button>Detención</button></div><span class="tag">RGB de 8 bits y H.264 · CRF variable</span></div>
 <div class="row"><span id="scene"></span><div id="mode" class="fieldset"><button>H.264</button><button>H.264 corregido</button><button>RGB corregido</button></div></div>
 <p class="note">Contraste rojo menos verde respecto al reposo · escala logarítmica</p>
 <div class="legend"><b style="color:#00695e">RGB sin pérdidas</b><b style="color:#b05216" id="legend"></b></div>
@@ -51,10 +54,26 @@ a{color:var(--green);font-weight:600}footer{padding-top:22px;display:flex;gap:18
 <p class="note" id="restoration"></p>
 </section>
 <section>
-<h2>Qué aporta esperar medio segundo</h2>
+<div class="row"><h2>Dos desenlaces, el mismo archivo</h2><span class="tag">MANO 8000076</span></div>
+<p class="note">Una recuperación alcanzó el 90 % a los 7,913 s. La otra se detuvo en el 88,81 %. Al comprimir los videos con H.264, ambos archivos quedaron idénticos byte por byte. Explora los últimos cuatro segundos de la señal original.</p>
+<div class="legend" style="margin-top:14px"><b style="color:#00695e">Píxeles distintos en RGB</b><b style="color:#b05216">T90 simulado</b></div>
+<svg id="twin" role="img" aria-label="Píxeles distintos por fotograma antes de comprimir" style="width:100%;display:block"></svg>
+<input type="range" min="0" max="120" value="57" id="tick" aria-label="Cuadro de los videos gemelos">
+<div class="row marker" id="count"></div>
+<p class="note" id="twinResult"></p>
+</section>
+<section>
+<h2>¿Ayuda observar después del cruce?</h2>
 <p class="note">El modelo estima qué ocurría 0,5 y 1 s antes de cada observación. Los siguientes relojes se comparan sobre las mismas lecturas aceptadas en los tres bancos. La salida se comunica a los 9,9 s, tras confirmar la recuperación.</p>
 <div class="wrap"><table><thead><tr><th>Reloj</th><th>Aciertos</th><th>Error medio</th><th>Error ≥1 s</th></tr></thead><tbody id="clocks"></tbody></table></div>
 <p class="note" id="control"></p>
+<h2>El falso positivo con movimiento de cámara</h2>
+<p class="note">En la mano 8000074 el lector fechó ambos cruces cerca de 3,8 s. Las imágenes de los dos desenlaces seguían siendo idénticas en ese momento. El lector emitió sus decisiones a los 9,9 s, cuando ya disponía de imágenes distintas.</p>
+<div class="grid" id="incidentCards"></div>
+<h2>¿Se repite el acierto al cambiar la captura?</h2>
+<p class="note">Cada una de las 96 manos lentas aparece en cuatro condiciones. Se cuenta en cuántas el error fue menor de medio segundo. Si el lector se abstiene, no suma un acierto.</p>
+<div class="wrap"><table><thead><tr><th>Versión</th><th>Ninguna</th><th>Una</th><th>Dos</th><th>Tres</th><th>Las cuatro</th></tr></thead><tbody id="stable"></tbody></table></div>
+
 </section>
 <section>
 <h2>Del simulador a la cámara</h2>
@@ -78,6 +97,9 @@ $('data').innerHTML=Object.entries(names).map(([k,label])=>{const q=t[k];return 
 $('desc').textContent=['240 manos y 1.920 videos. El resultado agrupa los tres bancos y sobrerrepresenta intencionalmente los rellenos lentos.','96 manos y 960 videos de diferentes duraciones.','48 manos con y sin deriva de luz.','96 manos en cuatro condiciones de luz y movimiento.'][i]+' Los casos sin seguimiento siguen en el total. El error medio absoluto solo incluye cifras válidas.'
 $('decision').textContent=source.passed?'El candidato cumplió los criterios de este examen sintético.':'Se mantiene el lector habitual. El 166 no cumplió todos los criterios de la prueba.'
 const p=source.stages[i]
+const evidence=source.provenance[['all','167','deriva','estres'][i]]
+$('backing').innerHTML=[['both','Ambas reglas'],['only160','Solo la del 160'],['only166','Solo la nueva del 166']].map(([k,label])=>{const m=evidence.sources[k];return '<tr><td>'+label+'</td><td>'+m.valid+'</td><td>'+m.hit+'</td><td>'+m.fp+'</td></tr>'}).join('')
+$('incident').textContent=evidence.incidents.length?'El falso positivo corresponde a la mano 8000074 con movimiento de cámara. El 160 lo aceptó y el nuevo criterio no lo habría admitido por sí solo. El 166 conservó la decisión anterior.':'Sin falsos positivos observados en este banco.'
 $('delta').textContent='En las '+p.both+' mediciones compartidas, el error disminuyó en '+p.better+' y aumentó en '+p.worse+'. Se ganaron '+p.gained+' aciertos y se perdieron '+p.lost+'. Se añadieron '+p.added.valid+' cifras válidas y se descartaron '+p.discarded.valid+'.'
 $('geometry').textContent='El filtro anatómico objetó '+p.filtered+' de '+p.tracked+' seguimientos. Impidió confirmar '+p.removedPositive+' recuperaciones y '+p.removedControl+' controles.'
 })
@@ -89,9 +111,12 @@ const opt=cmp.restoration
 $('stages').innerHTML=[['bypass','Sin corrección'],['fixed157','Red 157'],['adaptive164','Red adaptativa 164']].map(([k,v])=>'<tr><td>'+v+'</td><td>'+dec(opt.crf27[k].mae,4)+'</td><td>'+dec(opt.rgb0[k].mae,4)+'</td><td>'+opt.crf27[k].improved+'</td></tr>').join('')
 $('restoration').textContent='Error medio absoluto en unidades de color logarítmico frente a la captura RGB original. Los cambios en RGB indican cuánto altera la red una entrada que ya era limpia.'
 $('clocks').innerHTML=[['instant','Inmediato'],['delayed','Con observación posterior'],['frozen','Reloj 154'],['withoutRestore','Sin restauración 164'],['selected','Capilar 166']].map(([key,title])=>{const r=source.stages[0].clocks[key];return '<tr><td>'+title+'</td><td>'+r.hit+'/'+r.valid+'</td><td>'+sec(r.mae)+'</td><td>'+r.large+'</td></tr>'}).join('')
+$('stable').innerHTML=['base','prior154','prior160','event'].map(k=>'<tr><td>'+names[k]+'</td>'+source.stability[k].handsByNumberOfConditions.hit.map(n=>'<td>'+n+'</td>').join('')+'</tr>').join('')
+const ip=source.incident
+$('incidentCards').innerHTML=card('Primera diferencia visible',sec(ip.differenceSeconds),'Tras la retirada')+card('Recuperación',sec(ip.estimatedPositive),'Referencia de '+sec(ip.reference))+card('Detención',sec(ip.estimatedControl),'Falso positivo · Sin cruce real en la simulación')
 const drift=source.regression.find(r=>r.mode==='optico')
 $('control').textContent='Regresión en el caso del ciclo anterior, con recuperación detenida por debajo del 88,31 % y deriva local. '+(drift.event?'Se repite el falso positivo.':'El lector se abstuvo.')+' Este control queda fuera de los resultados nuevos.'
-$('lead').textContent=cf.valid+' cifras con H.264 CRF 27 y '+rgb.valid+' con RGB en los mismos '+rgb.positive+' rellenos lentos'
+$('lead').textContent=cf.valid+' cifras con H.264 y '+rgb.valid+' con RGB en los mismos '+rgb.positive+' rellenos lentos'
 $('example').onclick=()=>{
  const i=Math.max(0,source.cases.findIndex(c=>c.data[0].rgb0.y!=null && c.data[0].crf27.y==null && c.data[0].signals.mov))
  pick.selectedIndex=i
@@ -106,8 +131,8 @@ function draw(){
 const c=source.cases[pick.selectedIndex],i=which,s=c.data[i],x=s.rgb0,y=s.crf27,p=s.signals.rgb,q=s.signals[mode],plot=$('plot'),j=+$('cursor').value
 $('scene').textContent='Mano '+c.seed+' · '+['Estable','Cambio de luz','Movimiento','Luz y movimiento'][c.slot]
 $('legend').textContent=titles[modes.indexOf(mode)]
-$('outcomes').innerHTML=card('Simulador',i?'Sin cruce':dec(c.t)+' s',i?'La recuperación se detuvo':'T90 desde la retirada')+card('Lectura RGB',time(x.y),x.registered?x.reason:'Sin registro')+card('Lectura del archivo',time(y.y),y.registered?y.reason:'Sin registro')
-$('explain').textContent=['Ambos archivos estiman por separado la retirada y los puntos del tejido.','La red 164 trata de reconstruir el color anterior a la compresión.','Comprueba si la red cambia una imagen que ya estaba limpia.'][modes.indexOf(mode)]+' La corrección en la gráfica no cambia las tarjetas.'
+$('outcomes').innerHTML=card('Simulador',i?'Sin cruce':dec(c.t)+' s',i?'La recuperación se detuvo':'T90 desde la retirada')+card('Lectura RGB',time(x.y),x.registered?x.reason:'Sin registro')+card('Lectura H.264',time(y.y),y.registered?y.reason:'Sin registro')
+$('explain').textContent=['El lector localiza por separado la retirada y el tejido en cada archivo.','La red 164 trata de reconstruir el color anterior a la compresión.','Comprueba si la red cambia una imagen que ya estaba limpia.'][modes.indexOf(mode)]+' La corrección en la gráfica no cambia las tarjetas.'
 $('cursor').disabled=!p
 if(!p){plot.innerHTML='';$('point').textContent='Falta registro común entre ambas versiones.';return}
 const w=Math.max(260,plot.clientWidth),h=220,L=40,R=w-14,T=14,B=h-32,lo=Math.min(...p,...q,0)-.35,hi=Math.max(...p,...q,0)+.35,X=n=>L+(R-L)*n/37,Y=n=>B-(B-T)*(n-lo)/(hi-lo)
@@ -123,5 +148,18 @@ $('point').innerHTML='<b>'+dec(.5+j*.25)+' s</b><span>RGB '+dec(p[j])+'</span><s
 }
 bind('side',i=>{which=i;draw()});bind('mode',i=>{mode=modes[i];draw()})
 $('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+95)%96;draw()};$('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%96;draw()}
-pick.onchange=$('cursor').oninput=draw;window.onresize=draw
+pick.onchange=$('cursor').oninput=draw;function twin(){
+const panel=$('twin'),data=source.twin,ref=data.reference,series=data.changedPixelsPerFrame.slice(ref.onsetFrame+180,ref.onsetFrame+301)
+const w=Math.max(260,panel.clientWidth), X=i=>38+(w-56)*i/120, Y=v=>151-v*.34,j=+$('tick').value
+let svg=''
+for(let k=0;k<=400;k+=100)svg+='<path stroke="#dbe5e7" d="M38 '+Y(k)+'H'+X(120)+'"/><text font-size="11" fill="#476371" x="30" y="'+(Y(k)+4)+'" text-anchor="end">'+k+'</text>'
+for(let k=0;k<=4;k++)svg+='<text font-size="12" fill="#476371" x="'+X(30*k)+'" y="172" text-anchor="middle">'+(k+6)+' s</text>'
+const cross=X(30*(ref.simulatedT90[0]-6))
+svg+='<polyline fill="none" stroke="#00695e" stroke-width="2" points="'+series.map((a,b)=>X(b)+','+Y(a)).join(' ')+'"/><path stroke="#b05216" stroke-width="2" stroke-dasharray="5 3" d="M'+cross+' 12V151"/><path stroke="#567a85" d="M'+X(j)+' 12V151"/><circle fill="#00695e" stroke="white" cx="'+X(j)+'" cy="'+Y(series[j])+'" r="4.5"/>'
+panel.setAttribute('viewBox','0 0 '+w+' 184');panel.innerHTML=svg
+$('count').innerHTML='<strong>'+dec(6+j/30,3)+' s</strong><span>RGB · '+series[j]+' de 20.736 píxeles</span><span>H.264 · 0 píxeles</span>'
+const [a,b]=source.readings
+$('twinResult').textContent='Capilar 166 con H.264 '+(a.original.event?'emitió la misma cifra para ambos casos.':'se abstuvo en ambos casos.')+' Con RGB sin pérdidas, '+(a.direct.event?'midió '+time(a.direct.event.t90):'se abstuvo')+' en la recuperación y '+(b.direct.event?'emitió una cifra errónea':'se abstuvo')+' en el control. La diferencia máxima fue de un nivel de color sobre 255.'
+}
+$('tick').oninput=twin;twin();window.onresize=()=>{draw();twin()}
 </script></html>

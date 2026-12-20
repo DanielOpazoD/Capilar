@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 162–166](Research/Ciclos162/README.md) probaron 1.920 escenarios en 240 manos simuladas. Capilar 166 mantuvo los 132 aciertos del 160 en 864 recuperaciones y repitió el mismo falso en 1.056 controles. Se conserva el lector habitual. En 96 recuperaciones lentas, el RGB sin pérdidas dio 16 aciertos frente a 11 con H.264. [Laboratorio interactivo](Research/Ciclos162/Panel.html) · [Captura experimental del iPhone](Research/Ciclos162/captura/README.md). Falta la prueba física y la validación clínica.
+
 Los [ciclos 156–160](Research/Ciclos156/README.md) compararon captura, compresión y seguimiento en 240 manos simuladas nuevas. El 160 redujo el error medio de 0,208 a 0,195 s frente al 154. Sus aciertos por debajo de medio segundo bajaron de 114 a 113 sobre 864 recuperaciones. Los dos dieron el mismo falso en 1.056 controles. Se conserva el lector habitual. [Explorar los resultados](Research/Ciclos156/Panel.html) · [Patrón de cámara para iPhone](Research/Ciclos156/captura/README.md). La prueba física y la validación clínica siguen pendientes.
 
 En los [ciclos 150–154](Research/Ciclos150/README.md), el 154 obtuvo 132 aciertos en 155 cifras válidas sobre 864 recuperaciones simuladas y cero falsos en 1.056 controles. No superó todas las condiciones de promoción. En las mismas 96 recuperaciones lentas, el lector entregó 8 cifras con H.264 CRF 27 y 18 con RGB sin pérdidas. [Explorar las parejas](Research/Ciclos150/Panel.html). El iPhone incorpora una [prueba opcional de cámara](Research/Ciclos150/captura/README.md) sin T90, pendiente de comprobar en un teléfono físico.

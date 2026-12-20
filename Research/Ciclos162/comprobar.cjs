@@ -20,7 +20,13 @@ async function main(){
     }
     await page.locator('summary').click()
     assert((await page.locator('details').innerText()).includes('mediciones compartidas'))
+    assert.equal(await page.locator('#backing tr').count(),3)
+    assert.equal(await page.locator('#stable tr').count(),4)
+    assert((await page.locator('#incident').innerText()).includes('8000074'))
     await page.locator('summary').click()
+    await page.locator('#tick').press('End')
+    assert((await page.locator('#count').innerText()).includes('10,000 s'))
+    await page.locator('#tick').press('Home')
     await page.locator('#prev').click()
     assert.equal(await page.locator('#pick').inputValue(),'95')
     await page.locator('#next').click()
@@ -37,7 +43,7 @@ async function main(){
      for(let j=0;j<96;j++){
        document.querySelector('#pick').selectedIndex=j
        document.querySelector('#pick').dispatchEvent(new Event('change'))
-       if(document.querySelectorAll('polyline').length===2)n++
+       if(document.querySelectorAll('#plot polyline').length===2)n++
        if(/undefined|NaN|Infinity/.test(document.body.innerText))throw Error('dato ausente')
      }
      return n
