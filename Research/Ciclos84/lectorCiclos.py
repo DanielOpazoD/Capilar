@@ -11,7 +11,8 @@ from inferir83 import load
 from lector83 import measure
 from sellar83 import verify
 from datos import ROOT, read, scene
-from motor import run, observations
+from motor import observations
+from cadena import run
 
 
 class Reader:
