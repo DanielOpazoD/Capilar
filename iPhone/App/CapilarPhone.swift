@@ -85,6 +85,7 @@ private struct PhoneScreen: View {
   @State private var showPhotos = false
   @State private var showFiles = false
   @State private var camera = false
+  @State private var laboratory = false
   @State private var clip: PhotosPickerItem?
   @State private var captured: PhoneMovie?
   @Environment(\.scenePhase) private var scene
@@ -97,7 +98,7 @@ private struct PhoneScreen: View {
         ScrollView {
           HomePanel(record: { camera = true }, photos: { showPhotos = true },
                     files: { showFiles = true }, guide: { guide = true },
-                    example: { session.run { try PhoneMovie.sample() } })
+                    example: { session.run { try PhoneMovie.sample() } }, lab: { laboratory = true })
         }
       case .waiting:
         VStack(spacing: 20) {
@@ -144,6 +145,9 @@ private struct PhoneScreen: View {
       }
       .fileImporter(isPresented:$showFiles,allowedContentTypes:[.movie,.video,.mpeg4Movie,.quickTimeMovie]) { file in
         session.run { try PhoneMovie.copy(file.get(), from:.files) }
+      }
+      .fullScreenCover(isPresented:$laboratory) {
+        RecordingView(research:true) { _ in laboratory = false }
       }
       .fullScreenCover(isPresented:$camera,onDismiss:{
         if let take = captured {

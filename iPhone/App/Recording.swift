@@ -9,6 +9,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
                       AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
   enum State {
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
+    case report(CaptureLab.Report)
   }
 
   @Published private(set) var state: State = .waiting
@@ -23,6 +24,15 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private var take: PhoneMovie?
   private var finished = false
   private var recordingRequested = false
+  let research: Bool
+  private var lab: CaptureLab.Take?
+  private var armed = false
+  private var earlyDrops = 0
+
+  init(research: Bool = false) {
+    self.research = research
+    super.init()
+  }
 
   private func publish(_ value: State) {
     DispatchQueue.main.async { [weak self] in self?.state = value }
@@ -48,7 +58,11 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
 
   func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer,
                      from connection: AVCaptureConnection) {
-    guard output === lightOutput, !finished, !recordingRequested else { return }
+    guard output === lightOutput, !finished else { return }
+    if recordingRequested {
+      if armed { appendLab(sampleBuffer) }
+      return
+    }
     let time = CMSampleBufferGetPresentationTimeStamp(sampleBuffer).seconds
     guard let advice = monitor.observe(at:time, sample: {
       guard let image = CMSampleBufferGetImageBuffer(sampleBuffer) else { return nil }
@@ -56,6 +70,62 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     }) else { return }
     advise(advice)
     expireAdviceIfSilent()
+  }
+
+  func captureOutput(_ output: AVCaptureOutput, didDrop sampleBuffer: CMSampleBuffer,
+                     from connection: AVCaptureConnection) {
+    guard output === lightOutput && armed else { return }
+    if let lab { lab.noteDrop() } else { earlyDrops += 1 }
+  }
+
+  private func appendLab(_ buffer: CMSampleBuffer) {
+    do {
+      if lab == nil {
+        guard let image = CMSampleBufferGetImageBuffer(buffer), let clip = take else {
+          throw CaptureLab.Failure.dimensions
+        }
+        let w = CVPixelBufferGetWidth(image), h = CVPixelBufferGetHeight(image)
+        guard min(w,h) == 1080, max(w,h) == 1920 else { throw CaptureLab.Failure.dimensions }
+        lab = try CaptureLab.Take(url:clip.url, width:w, height:h)
+        for _ in 0..<earlyDrops { lab?.noteDrop() }
+      }
+      guard let lab else { throw CaptureLab.Failure.encoding }
+      switch try lab.push(buffer) {
+      case .recorded:
+        if lab.count == 1 {
+          publish(.recording(Date()))
+          queue.asyncAfter(deadline:.now()+40) { [weak self] in self?.finishLab() }
+        }
+      case .waiting: break
+      case .limit: finishLab()
+      }
+    } catch {
+      fail("No se pudo comparar la misma imagen a 1080p antes y después de comprimir.")
+    }
+  }
+
+  private func finishLab() {
+    guard !finished, armed, let lab, let clip = take else { return }
+    armed = false
+    publish(.saving)
+    stopGuidance()
+    session.stopRunning()
+    self.lab = nil
+    take = nil
+    lab.finish { [weak self, clip] result in
+      // La toma temporal se conserva sólo hasta terminar la decodificación.
+      withExtendedLifetime(clip) {}
+      self?.queue.async { [weak self] in
+        guard let self, !self.finished else { return }
+        switch result {
+        case .success(let report):
+          self.finished = true
+          self.publish(.report(report))
+        case .failure:
+          self.fail("No hay suficientes cuadros emparejados o sus tiempos no coinciden. Repite la prueba.")
+        }
+      }
+    }
   }
 
   private func stopGuidance() {
@@ -91,17 +161,19 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     }
     session.sessionPreset = .hd1920x1080
     session.addInput(input)
-    guard session.canAddOutput(output) else {
-      session.commitConfiguration()
-      throw Problem("No se puede grabar en este momento.")
+    if !research {
+      guard session.canAddOutput(output) else {
+        session.commitConfiguration()
+        throw Problem("No se puede grabar en este momento.")
+      }
+      session.addOutput(output)
     }
-    session.addOutput(output)
     // La guía es opcional. La salida de grabación siempre tiene prioridad.
     let preview = AVCaptureVideoDataOutput()
     if session.canAddOutput(preview) {
       preview.alwaysDiscardsLateVideoFrames = true
       preview.automaticallyConfiguresOutputBufferDimensions = false
-      preview.deliversPreviewSizedOutputBuffers = true
+      preview.deliversPreviewSizedOutputBuffers = !research
       session.addOutput(preview)
       lightOutput = preview
     }
@@ -118,15 +190,19 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         self.lightOutput = nil
       }
     }
-    guard let video = output.connection(with:.video), video.isVideoRotationAngleSupported(90) else {
-      throw Problem("No se pudo fijar la orientación vertical de la cámara.")
+    if research {
+      guard lightOutput != nil else { throw Problem("Esta cámara no permite comparar cuadros directos.") }
+    } else {
+      guard let video = output.connection(with:.video), video.isVideoRotationAngleSupported(90) else {
+        throw Problem("No se pudo fijar la orientación vertical de la cámara.")
+      }
+      video.videoRotationAngle = 90
+      if video.isVideoStabilizationSupported { video.preferredVideoStabilizationMode = .off }
+      if output.availableVideoCodecTypes.contains(.h264) {
+        output.setOutputSettings([AVVideoCodecKey:AVVideoCodecType.h264], for:video)
+      }
+      output.maxRecordedDuration = CMTime(value: 40,timescale: 1)
     }
-    video.videoRotationAngle = 90
-    if video.isVideoStabilizationSupported { video.preferredVideoStabilizationMode = .off }
-    if output.availableVideoCodecTypes.contains(.h264) {
-      output.setOutputSettings([AVVideoCodecKey:AVVideoCodecType.h264], for:video)
-    }
-    output.maxRecordedDuration = CMTime(value: 40,timescale: 1)
     try camera.lockForConfiguration()
     do {
       defer { camera.unlockForConfiguration() }
@@ -157,7 +233,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
-      self.stopGuidance()
+      if !self.research { self.stopGuidance() }
       self.publish(.locking)
       self.settle(tries:30)
     }
@@ -187,7 +263,15 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       }
       let clip = try PhoneMovie.fresh(.camera)
       take = clip
-      output.startRecording(to:clip.url, recordingDelegate:self)
+      if research {
+        armed = true
+        queue.asyncAfter(deadline:.now()+3) { [weak self] in
+          guard let self, self.armed, (self.lab?.count ?? 0) == 0 else { return }
+          self.fail("La cámara no entregó cuadros a tiempo. Repite la prueba.")
+        }
+      } else {
+        output.startRecording(to:clip.url, recordingDelegate:self)
+      }
     } catch { fail((error as? Problem)?.message ?? "No se pudo iniciar la grabación.") }
   }
 
@@ -201,6 +285,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
 
   func stop() {
     queue.async {
+      if self.research { self.finishLab(); return }
       guard !self.finished, self.output.isRecording else { return }
       self.publish(.saving)
       self.output.stopRecording()
@@ -228,6 +313,10 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private func fail(_ reason: String?) {
     guard !finished else { return }
     finished = true
+    armed = false
+    lab?.cancel()
+    lab = nil
+    if research { take = nil }
     stopGuidance()
     if output.isRecording { output.stopRecording() }
     if session.isRunning { session.stopRunning() }
@@ -265,18 +354,30 @@ private struct LivePreview: UIViewRepresentable {
 
 struct RecordingView: View {
   let finish: (PhoneMovie?) -> Void
-  @StateObject private var camera = Recorder()
+  @StateObject private var camera: Recorder
+  init(research: Bool = false, finish: @escaping (PhoneMovie?) -> Void) {
+    self.finish = finish
+    _camera = StateObject(wrappedValue: Recorder(research:research))
+  }
   @Environment(\.scenePhase) private var scene
   @State private var previousIdle = false
   @State private var closed = false
   var body: some View {
     VStack(spacing:12) {
       HStack {
-        Button("Cancelar") { end(nil) }.frame(minHeight:44)
+        Button {
+          end(nil)
+        } label: {
+          if case .report = camera.state { Text("Cerrar") } else { Text("Cancelar") }
+        }.frame(minHeight:44)
         Spacer()
-        Text("Pulpejo").font(.headline)
+        Text(camera.research ? "Prueba de cámara" : "Pulpejo").font(.headline)
         Spacer()
-        Label("40 s",systemImage:"timer").font(.subheadline)
+        if case .report = camera.state {
+          Image(systemName:"checkmark.circle")
+        } else {
+          Label("40 s",systemImage:"timer").font(.subheadline)
+        }
       }
       if case .failed(let reason) = camera.state {
         Spacer()
@@ -284,6 +385,8 @@ struct RecordingView: View {
         Text(reason).multilineTextAlignment(.center)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
         Spacer()
+      } else if case .report(let report) = camera.state {
+        comparison(report)
       } else {
         GeometryReader { geo in
           let height = min(geo.size.height,geo.size.width*16/9)
@@ -341,11 +444,43 @@ struct RecordingView: View {
     finish(movie)
   }
 
+  private func comparison(_ report: CaptureLab.Report) -> some View {
+    func number(_ n: Double) -> String { n.formatted(.number.precision(.fractionLength(3))) }
+    return ScrollView {
+      VStack(alignment:.leading,spacing:16) {
+        Text("¿Cuánto cambia el color?").font(.title2.bold())
+        Text("Comparamos \(report.matched) cuadros en 13 zonas fijas del centro. El color de cada canal se mide de 0 a 255.")
+        Group {
+          LabeledContent("Diferencia media",value:number(report.meanError))
+          LabeledContent("Máxima en una zona",value:number(report.peakError))
+          LabeledContent("Rojo",value:number(report.channelError.x))
+          LabeledContent("Verde",value:number(report.channelError.y))
+          LabeledContent("Azul",value:number(report.channelError.z))
+        }.monospacedDigit().foregroundStyle(Palette.jade)
+        Text("Rojo menos verde").font(.headline)
+        Text("El sesgo indica cuánto aumenta o disminuye el contraste en el video guardado. La variación muestra si ese error cambia durante la toma.").font(.footnote)
+        Group {
+          LabeledContent("Sesgo medio",value:number(report.chromaBias))
+          LabeledContent("Variación en la peor zona",value:number(report.worstChromaSpread))
+          LabeledContent("Error del cambio entre cuadros",value:number(report.chromaChangeError))
+          Divider().overlay(.white)
+          LabeledContent("Desfase máximo",value:number(report.maxOffsetMS) + " ms")
+          LabeledContent("Descartes de la cámara",value:String(report.dropped))
+          LabeledContent("Omisiones del codificador",value:String(report.skipped))
+          LabeledContent("Saltos de más de 50 ms",value:String(report.gaps))
+        }.monospacedDigit().foregroundStyle(Palette.jade)
+        Text("El video se descarta. Esta comparación incluye las conversiones de color y la compresión H.264. Las zonas pueden contener cualquier objeto. No estima el relleno capilar.").font(.footnote)
+        Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
+      }
+    }
+  }
+
   @ViewBuilder private var controls: some View {
     switch camera.state {
     case .ready:
       VStack(spacing:6) {
-        Text("Centra la yema en el círculo y deja visible el primer pliegue.")
+        Text(camera.research ? "Centra un objeto de color. Compararemos 13 zonas antes y después de comprimir. La toma se descarta sin calcular T90." :
+              "Centra la yema en el círculo y deja visible el primer pliegue.")
           .font(.callout)
         Label(camera.guidance.message,
               systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
@@ -353,7 +488,7 @@ struct RecordingView: View {
           .foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
       }.multilineTextAlignment(.center)
       Button { camera.start() } label: {
-        Label("Fijar luz y grabar",systemImage:"record.circle")
+        Label(camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
       TimelineView(.periodic(from:start,by:0.2)) { clock in
@@ -361,16 +496,16 @@ struct RecordingView: View {
         VStack(spacing:8) {
           Label("Grabando · \(Int(elapsed)) s",systemImage:"record.circle.fill")
             .font(.headline.monospacedDigit()).foregroundStyle(Palette.jade)
-          Text(elapsed < 2 ? "Mantén el pulpejo descubierto." :
+          Text(camera.research ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
                 "Aplica la presión. Tras soltar, espera 10 s o 15 s si el color sigue cambiando.")
             .font(.subheadline).multilineTextAlignment(.center)
         }
       }
       Button { camera.stop() } label: {
-        Label("Detener y analizar",systemImage:"stop.fill")
+        Label(camera.research ? "Detener y comparar" : "Detener y analizar",systemImage:"stop.fill")
       }.buttonStyle(WideAction(light:true))
     case .locking: Text("Fijando luz y enfoque…")
-    case .saving, .complete: Text("Preparando la lectura…")
+    case .saving, .complete: Text(camera.research ? "Comparando cuadros…" : "Preparando la lectura…")
     default: Text("Preparando la cámara…")
     }
   }

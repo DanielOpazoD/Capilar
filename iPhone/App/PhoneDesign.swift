@@ -92,7 +92,7 @@ struct WideAction: ButtonStyle {
 }
 
 struct HomePanel: View {
-  let record, photos, files, guide, example: () -> Void
+  let record, photos, files, guide, example, lab: () -> Void
   @Environment(\.dynamicTypeSize) private var size
   var body: some View {
     VStack(alignment: .leading, spacing: 21) {
@@ -139,6 +139,10 @@ struct HomePanel: View {
           Image(systemName: "play.circle.fill").font(.title2)
           Text("Probar con una simulación").font(.subheadline.bold())
         }.frame(maxWidth: .infinity, minHeight: 46)
+      }.buttonStyle(.plain).foregroundStyle(Palette.sea)
+      Button(action: lab) {
+        Label("Prueba de cámara · Sin T90",systemImage:"camera.metering.matrix")
+          .font(.subheadline).frame(maxWidth:.infinity,minHeight:44)
       }.buttonStyle(.plain).foregroundStyle(Palette.sea)
       VStack(spacing: 6) {
         Label("Análisis local en el iPhone", systemImage: "lock.fill").font(.footnote.bold())

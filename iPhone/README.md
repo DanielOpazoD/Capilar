@@ -48,3 +48,7 @@ Desde la raíz del proyecto se puede ejecutar lo siguiente.
 - <code>bash iPhone/probar.sh</code> añade la compilación del simulador y la ejecución de XCTest. Requiere Xcode completo y un simulador de iPhone disponible.
 
 Los [resultados de compatibilidad y el origen de los videos](Tests/RGB.md) distinguen la prueba del motor sobre píxeles idénticos de la cadena de lectura completa. Las discrepancias entre decodificadores se registran incluso cuando coinciden las decisiones. Los ejemplos no son una validación clínica.
+
+## Prueba opcional de cámara
+
+**Prueba de cámara · Sin T90** compara el color de 13 zonas centrales justo antes de codificar y tras decodificar una toma temporal H.264. Centra un objeto de color, pulsa **Fijar luz y comparar**, mueve el objeto lentamente y detén la prueba. Se descarta la toma. La rejilla mide cualquier objeto del encuadre. No analiza la recuperación ni cambia la grabación habitual. Consulta el [protocolo y los límites de Capilar 151](../Research/Ciclos150/captura/README.md).
