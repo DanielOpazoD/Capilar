@@ -1,0 +1,188 @@
+"""Contrastar fichas, pesos y dos estimaciones de cómputo con Python estándar."""
+
+import hashlib
+import json
+import re
+from math import isclose, isfinite
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def one(root, k, hashes):
+    folder = root / f"r{k}"
+    report = read(folder / "Nube.json")
+    bank = read(folder / "Banco.json")
+    expected = {
+        "program": sha(folder / f"entrenar{k}.py"),
+        "model": sha(folder / f"red{k}.py"),
+        "input": bank["sha"],
+    }
+    check(
+        bank["shape"] == [38, 244] and bank["labels"] == 1526, "Dimensiones del banco"
+    )
+    check(
+        bank["entrena"]["profiles"] == 6968 and bank["verifica"]["profiles"] == 480, k
+    )
+    check(set(bank["entrena"]["sets"]).isdisjoint(bank["verifica"]["sets"]), k)
+    check(report["verified"] and report["cycle"] == k, folder)
+    check(expected == hashes == report["sources"], f"{k} archivos")
+    cards = read(folder / "Entrenamiento.json")
+    check(len(cards) == report["networks"] == 12, f"{k} redes")
+    check(sum(x["steps"] for x in cards) == report["steps"], f"{k} pasos")
+    check(sum(x["examples"] for x in cards) == report["presentations"], f"{k} entradas")
+    check(len({x["sha256"] for x in cards}) == len(cards), "Pesos duplicados")
+    check(report["gpu"] == {"NVIDIA L4": 6}, "Asignación de GPU")
+    check(
+        re.fullmatch(r"sha256:[0-9a-f]{64}", report["sharedImageDigest"]),
+        "Identificador de imagen",
+    )
+    intervals = {}
+    for i, card in enumerate(cards):
+        group, worker = divmod(i % 6, 3)
+        check((card["group"], card["worker"], card["index"]) == (group, worker, i), i)
+        check(card["train"] == bank["entrena"]["profiles"], i)
+        check(card["validation"] == bank["verifica"]["profiles"], i)
+        check(card["gpu"] == "NVIDIA L4", i)
+        check(card["steps"] * card["batch"] == card["examples"], i)
+        check(card["channels"] == 244 and card["family"] == i // 3, i)
+        check(card["batch"] == 96 and 0 < card["selected"] <= card["steps"] <= 3000, i)
+        logs = card["history"]
+        expected_steps = {1, *range(100, card["steps"] + 1, 100), card["steps"]}
+        check(
+            [entry["step"] for entry in logs] == sorted(expected_steps),
+            f"{i} controles de validación",
+        )
+        check(card["steps"] % 20 == 0, f"{i} intervalo de salida")
+        check(logs[0]["seconds"] > 0 and logs[-1]["seconds"] <= card["seconds"], i)
+        check(
+            all(
+                a["step"] < b["step"] and a["seconds"] <= b["seconds"]
+                for a, b in zip(logs, logs[1:])
+            ),
+            i,
+        )
+        check(
+            all(
+                isfinite(item["loss"]) and isfinite(item["verification"])
+                for item in logs
+            ),
+            i,
+        )
+        check(
+            min(logs, key=lambda item: item["verification"])["step"]
+            == card["selected"],
+            f"Selección de pesos {i}",
+        )
+        check(card["begin"] < card["end"], i)
+        intervals.setdefault((group, worker), []).append((card["begin"], card["end"]))
+        check(all(card[name] == digest for name, digest in hashes.items()), i)
+        check(sha(folder / "pesos" / f"color{i}.npz") == card["sha256"], i)
+    # Las dos redes de una tarea se ejecutan consecutivamente.
+    spans = []
+    for (begin, middle), (resume, end) in intervals.values():
+        check(middle <= resume, f"{k} solapamiento de dos redes de una tarea")
+        spans.append((begin, end))
+    peak = max(sum(a <= t < b for a, b in spans) for t, _ in spans)
+    check(peak == report["peak"], f"{k} simultaneidad")
+    clock = sorted({t for span in spans for t in span})
+    overlap = sum(
+        b - a
+        for a, b in zip(clock, clock[1:])
+        if sum(left <= a and b <= right for left, right in spans) == peak
+    )
+    check(isclose(overlap, report["overlapSeconds"]), f"{k} duración del solapamiento")
+    stages = report["stages"]
+    check(
+        {s["region"] for s in stages} == {"us-east4", "us-central1"}
+        and len(stages) == 2,
+        k,
+    )
+    check({s["phase"] for s in stages} == {0, 1}, "Fase regional")
+    for s in stages:
+        check(s["round"] == 1, "Una ejecución por región")
+        check(s["region"] == ("us-east4", "us-central1")[s["phase"]], "Región")
+        check(0 < s["seconds"] and s["client"] > 0, f"{k} duración de tarea")
+        check(
+            len(s["workerTrainingSeconds"]) == len(s["workerStartsFromRequest"]) == 3,
+            "Tareas por región",
+        )
+        requests = []
+        for worker in range(3):
+            times = intervals[s["phase"], worker]
+            training = round(sum(end - start for start, end in times), 3)
+            check(training == s["workerTrainingSeconds"][worker], f"{k} tiempos GPU")
+            delay = s["workerStartsFromRequest"][worker]
+            check(-1 < delay < s["client"], f"{k} inicio de tarea")
+            requests.append(times[0][0] - delay)
+        # Los tres retardos se redondean al milisegundo respecto de la misma orden.
+        check(max(requests) - min(requests) <= 0.00101, f"{k} orden de ejecución")
+        check((s["gpu"], s["jobs"], s["mem"], s["cpu"]) == ("nvidia-l4", 3, 16, 4), k)
+    for metric, usd in [("seconds", "usdByRun"), ("client", "usdWithWait")]:
+        rate = 0.0001867 + 4 * 0.000018 + 16 * 0.000002
+        estimate = (
+            rate * sum(s[metric] * s["jobs"] for s in stages)
+            + report["build"] * 0.006 / 60
+        )
+        check(isclose(estimate, report[usd]), f"{k} {usd}")
+    return report
+
+
+def audit(root=ROOT):
+    hashes = read(root / "nube" / "huellas.json")
+    total = read(root / "Nube.json")
+    reports = [one(root, k, hashes[str(k)]) for k in (140,)]
+    check(len({r["sources"]["input"] for r in reports}) == 1, "Bancos distintos")
+    check(
+        reports[0]["build"] > 0 and all(r["build"] == 0 for r in reports[1:]),
+        "Compilaciones",
+    )
+    running = 0
+    for report in reports:
+        running += report["usdWithWait"]
+        check(isclose(report["cumulativeWithWait"], running), "Acumulado de la serie")
+    previous = root.parent / "Ciclos132" / "Nube.json"
+    if previous.is_file():
+        prev_bank = read(previous.parent / "r134" / "Banco.json")
+        check(hashes["140"]["input"] == prev_bank["sha"], "Banco diferente al del 134")
+        estimate = read(previous)["usdWithWaitFrom77"] + running
+        check(isclose(total["usdWithWaitFrom77"], estimate), "Acumulado histórico")
+    check(
+        0 < running < 4 and total["usdWithWaitFrom77"] < 100, "Presupuesto de cómputo"
+    )
+    check(total["reports"] == reports, "Versiones de informe incompatibles")
+    check(len({x["sharedImageDigest"] for x in reports}) == 1, "Más de una imagen")
+    check(
+        total["verified"] and total["sharedServicesRestored"],
+        "Sin constancia del cierre",
+    )
+    for key in [
+        "steps",
+        "networks",
+        "presentations",
+        "build",
+        "usdByRun",
+        "usdWithWait",
+    ]:
+        check(isclose(sum(r[key] for r in reports), total[key]), key)
+    check(total["peak"] == max(r["peak"] for r in reports), "Simultaneidad")
+    print(
+        f"{total['networks']} redes, {total['steps']} pasos, pico estimado de {total['peak']} tareas GPU y USD {total['usdWithWait']:.4f} con esperas."
+    )
+
+
+if __name__ == "__main__":
+    audit()
