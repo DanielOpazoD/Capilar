@@ -1,9 +1,12 @@
 """Aprendizaje sobre películas sintéticas de 74, sin material personal."""
 
-import json, hashlib
-import numpy as np
+import hashlib
+import json
 from concurrent.futures import ProcessPoolExecutor
-from atlas80 import HOME, observe, GRID
+
+import numpy as np
+
+from atlas80 import HOME, observe
 
 ROOT = HOME.parent / "r74"
 

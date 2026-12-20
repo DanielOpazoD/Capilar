@@ -1,9 +1,13 @@
 """Calibración con clips de 79, leídos desde RGB sin heredar ninguna decisión."""
 
-import numpy as np
-import json, csv, hashlib
+import csv
+import hashlib
+import json
 from concurrent.futures import ProcessPoolExecutor
-from atlas80 import HOME, HERE, observe
+
+import numpy as np
+
+from atlas80 import HERE, HOME, observe
 
 ROOT = HOME.parent / "r78"
 

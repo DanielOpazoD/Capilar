@@ -1,13 +1,14 @@
 """Muestreo progresivo y seguimiento de parches a partir de imágenes."""
 
+from functools import lru_cache
+from pathlib import Path
+
+import cv2 as cv
 import numpy as np
 import torch
-import cv2 as cv
-from pathlib import Path
-from functools import lru_cache
-from textura71 import windows, anchors, relief, register, patch
-from reposo69 import decode, segment, points
 from inferir67 import load, run
+from reposo69 import decode, points, segment
+from textura71 import anchors, patch, register, relief, windows
 
 HERE = Path(__file__).resolve().parent
 HOME = HERE.parents[1] / "build" / "r80"

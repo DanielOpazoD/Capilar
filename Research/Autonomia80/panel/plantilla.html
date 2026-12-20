@@ -1,0 +1,54 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capilar 80 · Laboratorio del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f6;color:#132f41;margin:0;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1040px,100%);padding:22px;margin:auto}header,.row,.tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}header{padding-bottom:18px;border-bottom:1px solid #d8e3e5}header b{font-size:20px}header i{background:#006e65;color:white;display:inline-block;text-align:center;width:32px;border-radius:9px;margin-right:12px;font-style:normal}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.046em;line-height:1.15;margin:28px 0 10px}p{margin:8px 0 14px;color:#486172}small,footer,.notes{font-size:13px;color:#486172}strong{color:#006a62}section{background:white;border:1px solid #d6e1e4;border-radius:18px;padding:22px;margin:20px 0}h2{font-size:20px;letter-spacing:-.024em;margin:0}button,select{border:1px solid #c8d7dc;border-radius:9px;padding:9px 12px;background:white;color:inherit;font:600 14px system-ui;cursor:pointer}button[aria-pressed=true]{background:#006e65;color:white;border-color:#006e65}.tools{justify-content:start;gap:6px;margin:14px 0 16px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpis div{background:#f0f6f6;border-radius:12px;padding:14px;font-size:14px}.kpis b{font-size:26px;display:block;letter-spacing:-.04em}.kpis small{display:block;margin-top:6px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin:15px 0}td,th{text-align:right;padding:10px 7px;border-bottom:1px solid #e0e8eb}th{font-size:13px;color:#486172}th:first-child,td:first-child{text-align:left}tbody tr:last-child{font-weight:700;color:#006a62}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.clips{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}video{width:100%;display:block;border-radius:10px;margin:6px 0;aspect-ratio:9/16;background:#142e3e;max-height:305px}.clips span{display:block}input{accent-color:#006e65;width:100%;margin:12px 0}svg{display:block;width:100%;max-height:270px}.meter{background:#e6eeef;height:10px;border-radius:5px;margin-top:7px;overflow:hidden}.meter div{background:#187a75;height:100%}.pill{color:#126960;background:#e0f2ed;border-radius:20px;padding:6px 12px;font-size:13px}.callout{border-left:3px solid #d49a50;padding:5px 12px;margin-top:14px;background:#fcf8ef}a{color:#00665f}footer{padding-bottom:22px}
+@media(max-width:690px){main{padding:12px}section{padding:14px}.kpis{grid-template-columns:1fr 1fr}.kpis div{padding:10px}.kpis b{font-size:22px}.two{grid-template-columns:1fr}th,td{padding:8px 4px;font-size:12px}button{padding:8px}.pill{font-size:11px}.row{gap:8px}video{max-height:250px}}
+</style><main>
+<header><b><i>∿</i>Capilar 80</b><span class="pill">Laboratorio · Simulación</span></header>
+<h1>¿Cuándo podemos confiar en el T90?</h1>
+<p>Desde el primer movimiento de retirada del operador hasta el 90 % de recuperación del color del pulpejo. Dos lectores reciben el mismo video, sin decisiones guardadas.</p>
+<section><div class="row"><h2>Lectura de los videos originales</h2><select id="bank" aria-label="Cámara"><option value="">Ambas cámaras</option><option value="examen">Cámara A</option><option value="replica">Cámara B</option></select></div>
+<div class="tools" id="ranges"><button data-range="all">Todos</button><button data-range="0">Menos de 3 s</button><button data-range="3">3 a &lt;6 s</button><button data-range="6">6 a &lt;8 s</button><button data-range="8">8 a 10 s</button><button data-range="slow">Desde 6 s</button></div>
+<div class="kpis" id="metrics" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Medidos / cruces</th><th>Aciertos / medidos</th><th>Error medio</th><th>Falsos</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="notes" id="definition"></p><div class="callout">__DECISION__</div></section>
+<section><div class="row"><h2>¿Cambia el reloj si cambia el final?</h2><span class="pill">148 pares de videos</span></div>
+<p>Ambas películas son idénticas hasta el T90. Solo una presenta un rebote de color después del cruce.</p>
+<div class="two"><div><div class="clips"><div>Sin rebote<video muted playsinline preload="auto" src="SinRebote.mp4"></video><b>__NO__</b></div><div>Con rebote<video muted playsinline preload="auto" src="ConRebote.mp4"></video><b>__YES__</b></div></div>
+<input type="range" min="0" max="10" step=".03333333" id="seek" aria-label="Tiempo tras la retirada"><div class="row"><button id="play">Reproducir</button><b id="time"></b><button id="jump">Ir al T90</button></div></div>
+<div><h2>Ejemplo con T90 de __T__ s</h2><p>__EXAMPLE__</p>
+<div class="scroll"><table><thead><tr><th>En los 148 pares</th><th>79</th><th>80</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<small>La última fila cuenta desplazamientos de al menos 0,20 s entre las parejas con dos mediciones. El ejemplo ilustra un caso seleccionado.</small></div></div></section>
+<section><h2>¿Ayuda medir más zonas?</h2><p>Explora dónde se toman las muestras. El dibujo representa las coordenadas del modelo sobre el pulpejo. Las zonas cercanas pueden compartir píxeles.</p>
+<div class="two"><div><svg id="atlas" viewBox="-2.35 -2.35 4.7 4.7" aria-label="Mapa de puntos"></svg></div><div><div class="tools" id="density"></div><select id="variant" aria-label="Método"><option value="4">Entrenamiento por parejas</option><option value="0">Entrenamiento simple</option></select><div id="detail"></div></div></div>
+<small>Relojes internos antes del filtro de confianza, solo cuando se localizó tejido. El error de tiempo se calcula entre los cruces. Brier mide el error cuadrático de probabilidad de cruce e incluye los controles. Menor es mejor en ambos.</small></section>
+<section><h2>¿Qué ocurre al cambiar la cámara?</h2><p>Las mismas 16 manos, con dos velocidades y sus controles. Son observaciones relacionadas y quedan fuera del total principal.</p><div class="scroll"><table><thead><tr><th>Condición</th><th>Medidos / cruces</th><th>Aciertos</th><th>Falsos</th></tr></thead><tbody id="optics"></tbody></table></div>
+<small>El simulador todavía reproduce un cambio de verde más débil y pliegues más contrastados que en la grabación humana de referencia.</small></section>
+<footer>Uso exclusivo de investigación · Sin validación clínica · <a href="Comparacion.csv">Datos de cada video</a> · <a href="README.md">Informe</a></footer></main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),d=(n,k=2)=>n==null?'—':n.toFixed(k).replace('.',','),pct=(a,b)=>b?d(100*a/b,1)+' %':'—',secs=n=>n==null?'—':d(n)+' s',tr=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+let range='all'
+function refresh(){
+ const bid=$('bank').value,all=data.rows.filter(r=>!bid||r[0]===bid),sel=all.filter(r=>r[1]!=null&&(range==='all'||(range==='slow'?r[1]>=6:r[1]>=+range&&r[1]<({0:3,3:6,6:8,8:10})[range]))),ctrl=all.filter(r=>r[1]==null),n=sel.length
+ const methods=['79','denso','80'].map((l,k)=>{let a=sel.map(r=>r[k+2][0]).filter(x=>x!=null),fp=[...sel,...ctrl].filter(r=>r[k+2][1]).length;return [l,a.length,a.filter(x=>x<.5).length,fp,a.length?a.reduce((p,q)=>p+q)/a.length:null]})
+ $('compare').innerHTML=methods.map(([l,v,h,f,m])=>tr([l==='denso'?'Solo red y selector':'Capilar '+l,v+' / '+n,h+' / '+v,secs(m),f])).join('')
+ const [,v,h,f,m]=methods[2],a=methods[0]
+ $('metrics').innerHTML=[['Cobertura',pct(v,n),pct(a[1],n)],['Aciertos',h+' de '+v,a[2]+' de '+a[1]],['Error medio',secs(m),secs(a[4])],['Falsos nuevos',[...sel,...ctrl].filter(r=>r[4][1]&&!r[2][1]).length,'']].map(([l,b,c])=>'<div>'+l+'<b>'+b+'</b><small>'+(c?'En 79 · '+c:'Frente a 79 por video')+'</small></div>').join('')
+ $('definition').textContent=n+' cruces y '+ctrl.length+' controles. Se incluyen todos los controles de la cámara elegida. Un acierto exige error menor de 0,50 s. Una cifra antes del cruce o sin cruce cuenta como falso.'
+ document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.range===range))
+}
+$('bank').onchange=refresh;document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;refresh()});refresh()
+$('pairs').innerHTML=['without','withRebound','changed','common','shift'].map((k,i)=>tr([['Miden sin rebote','Miden con rebote','Cambia la admisión','Miden ambos videos','Cambia la fecha ≥0,20 s'][i],data.pairs['79'][k],data.pairs['80'][k]])).join('')
+$('optics').innerHTML=data.camera.map(([l,r])=>tr([l,r.valid+' / '+r.crossings,r.hit,r.fp])).join('')
+const vids=Array.from(document.querySelectorAll('video')), set=t=>{$('seek').value=t;$('time').textContent=secs(t);for(const v of vids)v.currentTime=t+data.start}
+let playing=false,last
+function stop(){playing=false;$('play').textContent='Reproducir';vids.forEach(v=>v.pause())}
+function frame(){if(!playing)return;const t=vids[0].currentTime-data.start;$('time').textContent=secs(t);$('seek').value=t;if(t>=9.94||vids.some(v=>v.ended))stop();else{if(Math.abs(vids[0].currentTime-vids[1].currentTime)>.07)vids[1].currentTime=vids[0].currentTime;requestAnimationFrame(frame)}}
+$('play').onclick=()=>{if(playing)return stop();if(+$('seek').value>9.9)set(0);playing=true;$('play').textContent='Pausar';Promise.all(vids.map(v=>v.play())).then(frame).catch(stop)}
+$('jump').onclick=()=>{stop();set(data.t)};$('seek').oninput=e=>{stop();set(+e.target.value)};set(data.t)
+let density=2
+function draw(){let n=[13,37,61,127][density],a=data.test[density+(+$('variant').value)]
+ $('atlas').innerHTML='<path d="M-1.96 2.5V.18 A1.96 2.26 0 0 1 1.96 .18V2.5" fill="#f2e1d1"/><path d="M-1.7 1.9Q0 1.6 1.7 1.9" fill="none" stroke="#c19c83" stroke-width=".035"/>'+data.xy.slice(0,n).map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i<13?.081:.051)+'" fill="'+(i<13?'#0c4450':'#068a76')+'"/>').join('')
+ $('detail').innerHTML='<p><strong>'+n+' zonas</strong> · '+a.n+' perfiles</p><p>Error medio en lentos <b>'+secs(a.slow)+'</b><br>Error medio global <b>'+secs(a.mae)+'</b><br>Brier <b>'+d(a.brier,3)+'</b></p>'+(n===61&&+$('variant').value===4?'<small>Sin intercambio entre vecinos, el error medio en lentos es '+secs(data.test[8].slow)+'.</small>':'')
+ document.querySelectorAll('#density button').forEach((b,i)=>b.setAttribute('aria-pressed',i===density))}
+;[13,37,61,127].forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{density=i;draw()};$('density').append(b)});$('variant').onchange=draw;draw()
+</script></html>
