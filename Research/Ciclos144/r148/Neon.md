@@ -1,0 +1,5 @@
+**Crítica interpretativa:**
+Semillas emparejadas, causalidad y manos inéditas descartan fuga, pero no prueban atribución a la referencia óptica. Al compartir en casa extracción anatómica, exposición y objeto, las familias con referencia pueden superar a sin referencia mediante atajos (capacidad, movimiento, calidad de extracción o exposición fija) o desplazando cobertura y anticipación pre-T90 al confirmar. Además, correlacionar error final y error del color ideal simulado es observacional: ambos covarían por dificultad del caso y supuestos de simulación, sin probar mediación causal.
+
+**Prueba discriminante:**
+Aplicar en el examen 149 una perturbación fotométrica de modo común dentro del soporte empírico (cambio o deriva idénticos de exposición y cromaticidad en zona medida y referencia), comparando las cuatro familias por mano a igual cobertura y horizonte pre-T90. Si la referencia explica la ganancia, el color ideal predicho absorberá el cambio; error final y falsos por identidad seguirán estables frente al deterioro de sin referencia. Si dominan atajos, empeorarán igual.
