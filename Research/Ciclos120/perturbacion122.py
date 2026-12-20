@@ -37,6 +37,10 @@ def analyze(name):
     )
     p = load_np(directory / "122.npz")
     u = infer(load(), alter(x, name))
+    np.savez(
+        directory / ("perturb-" + name + ".npz"),
+        **{k: v for k, v in u.items() if k != "rgbFamilies"},
+    )
     clean = p["direct"].mean(1)
     alt = u["direct"].mean(1)
     delta = abs(clean - alt)
