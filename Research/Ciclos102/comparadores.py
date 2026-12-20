@@ -7,12 +7,14 @@ from campo102 import ROOT, read, write
 from motor102 import dataset, fixed, inference
 from evidencia102 import sigmoid, AXIS
 from verificar import score
+from diagnostico import optical, rejection
 
 
 def compare():
     path = ROOT / "r107"
     read(path / "Dictamen.json")
     results = {}
+    diag = {}
     for name, bank in [
         ("principal", 107),
         ("deriva", "deriva"),
@@ -20,12 +22,16 @@ def compare():
         ("anterior", 101),
     ]:
         rows, a = dataset(bank)
+        diag[name] = {}
         candidates = {85: a.anchor}
         records = []
         signals = {}
         for k in range(102, 107):
             nets, p, module = fixed(k)
             out = inference(module, nets, a)
+            diag[name][k] = optical(rows, out, name)
+            if k == 106:
+                diag[name]["rejection"] = rejection(rows, a, out, p, module)
             candidates[k] = module.apply(a, candidates[p["previous"]], out, p)[0]
             signals[k] = sigmoid(out[0]).mean(1)
         metrics = {}
@@ -102,6 +108,7 @@ def compare():
             flush=True,
         )
     write(path / "Comparadores.json", results)
+    write(path / "Contrastes.json", diag)
 
 
 if __name__ == "__main__":

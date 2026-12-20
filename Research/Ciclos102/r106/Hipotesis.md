@@ -1,0 +1,7 @@
+# 106 · Incertidumbre de cada reloj y población de rescate
+
+En 105, solo diez controles de calibración eran elegibles. El máximo en un grupo lento impuso un piso de 10,54 a los otros grupos. No hubo ganancia en el lote nuevo. Mantener todas las emisiones del 85 y a la vez usar sus falsos para calibrar nuevas lecturas confunde dos poblaciones. Este ciclo controla el riesgo incremental entre las abstenciones del 85. Se auditan todos los falsos, incluidos los heredados.
+
+Se añaden dos cuantiles de error absoluto (mediana y percentil 80) y dos objetivos de acierto por prefijo (0,25 y 0,50 s) bajo la condición de que ya hubo cruce. Se equilibra el aporte de cada trayectoria aunque queden pocas ventanas. Entre los prefijos con evidencia suficiente se elige el de menor incertidumbre penalizando desacuerdo, y se combina con un reloj anterior o el último causal según duración. El 104 mostró que rectificar las fechas heredadas puede aumentar su error. Aquí se dejan fijas.
+
+De [Neon](Neon.md) se toma la validación por serie. En cinco particiones exteriores se predice el riesgo dejando fuera un lote completo. Cada una entrena cuatro regresiones excluyendo además otro lote. No se exploran márgenes alternativos. Si aparece un falso nuevo en cualquier partición exterior se suspenden las nuevas emisiones. Para la decisión final se usan cinco regresiones de cuatro lotes. El error previsto se contrasta con el error basal aproximado en calibración y se aplican cortes por duración. Este estudio reutiliza lotes históricos entre rondas. Se exige el examen independiente.
