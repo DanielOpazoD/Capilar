@@ -75,7 +75,10 @@ class Reader:
         a = observations(rr, scene(x, out, v), v, x)
         r["anchor"] = motor.run(85, a)[0][0]
         input108 = observations(
-            rr[:1], augment(supplement(spatial(full[None]), a.x[:1], x[:1]),full[None]), v[:1], a.x[:1]
+            rr[:1],
+            augment(supplement(spatial(full[None]), a.x[:1], x[:1]), full[None]),
+            v[:1],
+            a.x[:1],
         )
         if export is not None:
             if self.k == 85:

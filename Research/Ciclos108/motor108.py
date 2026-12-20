@@ -7,7 +7,7 @@ import torch
 from datos import sha, read, write
 
 
-from campo108 import ROOT, CACHE, profiles, LAST
+from campo108 import ROOT, CACHE, profiles
 import motor
 
 
