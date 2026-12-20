@@ -1,6 +1,6 @@
 # Qué observa el lector 142
 
-[Objetivos fijados](Protocolo.md) · [Consulta a Gemini Neon](r138/Consulta.md) · [Respuesta](r138/Neon.md) · [Implementación del lector](lector142.py)
+[Objetivos fijados](Protocolo.md) · [Consulta a Gemini Neon](r138/Consulta.md) · [Respuesta](r138/Neon.md) · [Lector local](local142.py) · [Original congelado](lector142.py)
 
 El objetivo es el tiempo desde la retirada estimada del dedo que comprime hasta el 90 % del cambio de color del pulpejo. El porcentaje se refiere a la amplitud óptica de la simulación. No expresa cantidad de sangre, flujo ni proporción de capilares. La referencia de reposo se estima a partir de imágenes previas a la compresión. Una luz cambiante puede sesgarla. La trayectoria ideal y el T90 de referencia se usan para evaluar. No se proporcionan al lector.
 
@@ -49,6 +49,10 @@ python3.12 -B pruebas143.py
 python3.12 -B auditoria/pruebas.py
 python3.12 -B nube/auditar.py
 python3.12 -B comprobar_relectura.py
+python3.12 -B contrato_local.py
+python3.12 -B validar_local.py
+python3.12 -B perdidas142.py
+python3.12 -B orden143.py
 python3.12 -B tablas143.py
 python3.12 -B contraste143.py
 python3.12 -B informe143.py
@@ -58,7 +62,17 @@ El ZIP contiene los ejemplos del laboratorio y las redes nuevas. Para ejecutar i
 
 ```sh
 . ./entorno.sh
-../../build/r63/verificar/.venv/bin/python -B lector142.py r143/143-0-0.mp4
+../../build/r63/verificar/.venv/bin/python -B local142.py r143/143-0-0.mp4
 ```
 
 El estudio no usa la reserva 2.1.5 ni modifica las aplicaciones. Las parejas de videos y las perturbaciones de iluminación provienen del mismo simulador en desarrollo y examen. Las métricas no acreditan eficacia con grabaciones reales.
+
+## Reproducibilidad del lector individual
+
+El lector inicial usaba un lote de una imagen al localizar el tejido y el extractor del ensayo por lotes en la segunda pasada. En el Mac, la misma imagen repetida seis veces en el segundo extractor dio pequeñas diferencias numéricas suficientes para romper el control de igualdad entre pasadas. En 137 pruebas iniciales se perdieron 22 decisiones. Se conserva el resultado original en [RelecturaMixta](r143/RelecturaMixta.json).
+
+Después del cierre se añadió un adaptador que usa el mismo seguimiento que el ensayo por lotes en ambas pasadas. Se conserva la verificación estricta de identidad. El [contrato](contrato_local.py) compara el código de la decisión y limita las operaciones admitidas en la extracción. Los pesos, los cortes, las fechas y las estadísticas del examen permanecen congelados. El adaptador se comprobó sobre los mismos videos, por lo que esa comprobación mide reproducibilidad. Para evaluar generalización hace falta otra muestra.
+
+En el repositorio con las 1.920 tomas locales generadas, verificar_archivos.py repite los archivos con el adaptador y auditoria_cpu.py hace la prueba de sensibilidad del seguimiento por CPU del lector original. El paquete incluye los registros de ambas pruebas para poder ejecutar validar_local.py sin los videos completos. Los tiempos comparados son retirada, instante de decisión y T90. [Resumen por configuración](r143/Reproducibilidad.json).
+
+Para el seguimiento por CPU, limite_cpu.py relee sin redondear cada caso en el que la distancia del error a 0,50 s sea como máximo el cambio temporal máximo registrado más un microsegundo. En el resto no puede cambiar el acierto por la desigualdad triangular. validar_local.py comprueba esa selección y reconstruye el recuento con los archivos guardados.
