@@ -20,4 +20,4 @@ done
 "$python" -B evaluar.py final
 wait "$replay"
 while ! test -s simulador/IntegridadGlobal.json;do sleep 5;done
-python3 -B verificar.py
+"$python" -B verificar.py
