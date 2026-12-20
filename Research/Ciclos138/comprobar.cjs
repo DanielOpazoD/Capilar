@@ -40,6 +40,12 @@ async function main() {
         assert.equal(await page.locator('#comparison').isVisible(), i===2)
         assert.equal(await page.locator('#swap tr').count(),4)
         assert.match(await page.locator('#swap tr').last().textContent(), /\d+,\d %/)
+        assert.equal(await page.locator('#conflicts span').count(),[18,4,25][i])
+        for(const scope of ['local','all']){
+          await page.selectOption('#scope',scope)
+          const count=scope==='all'?[16,4,23][i]:[16,2,0][i]
+          assert.ok((await page.locator('#cost').textContent()).startsWith(count+' de '))
+        }
         const n=[9,3,5][i]
         assert.equal(await page.locator('#pair option').count(),n)
         for(let j=0;j<n;j++){

@@ -210,6 +210,16 @@ footer{margin:22px 0}
  <div class="scroll"><table><thead><tr><th>Centro de ventana</th><th>Original</th><th>Perfil congelado</th><th>Color intercambiado</th><th>Referencias intercambiadas</th><th>Zonas permutadas</th><th>Primera imagen</th></tr></thead><tbody id="swap"></tbody></table></div>
  <small>Las intervenciones se aplican a los datos derivados de los videos. Se mantienen las mismas parejas en todas las columnas.</small>
 </section>
+<section>
+ <h2>¿Bastaría con bajar el umbral?</h2>
+ <p id="loss"></p>
+ <div class="row"><label for="scope">Comparar con controles rechazados de</label>
+ <select id="scope"><option value="all">Los tres bancos</option><option value="local">Este banco</option></select></div>
+ <div id="conflicts" style="display:flex;gap:5px;flex-wrap:wrap;margin:16px 0" aria-hidden="true"></div>
+ <p id="cost" aria-live="polite"></p>
+ <small>Cada bloque representa un acierto del 136 perdido por el margen del 142. En naranja, rescatarlo bajando el umbral admitiría también un control. En gris, no se observó ese conflicto. Se desconoce si el 142 habría acertado la fecha. El selector sólo cambia la comparación.</small>
+ <p>En el sentido contrario, elevar el umbral global para eliminar el único falso compartido también quitaría dos aciertos del 142 en luz y movimiento. <a href="r143/Orden.json">Ver análisis de orden</a></p>
+</section>
 <section><h2>¿Qué significa una detención?</h2><p>El simulador puede detener la recuperación justo antes del 90 %. Una señal casi completa puede parecerse a otra que ya cruzó. Por eso comparamos también los falsos de cada lector video por video. La precisión entre cifras válidas excluye los falsos y las abstenciones.</p></section>
 <footer>Investigación · <a href="README.md">Informe</a> · <a href="Tablas.md">Tablas</a> · <a href="Pronostico.md">Pronóstico</a> · <a href="Protocolo.md">Criterios</a> · <a href="r143/Dictamen.json">Decisión</a></footer>
 </main>
@@ -260,7 +270,16 @@ function projection(){
    return '<div>'+label+out+'</svg><p>Centro '+sec(c.end[j]-.125)+' · A +'+sec(h[l],1)+' <b>'+pct(q[l][1])+'</b></p><p>Exponencial '+pct(q[l][0])+' · Red '+pct(q[l][2])+(reveal?' · Simulado <b>'+pct(c.trueRecovery[last])+'</b>':'')+'</p></div>';
  }).join('');
 }
+function conflicts(){
+ const d=report.order[round.bank];
+ const ref=d[$('scope').value==='all'?'lostHits136VsBlocked':'lostHits136VsSameBank'];
+ $('loss').textContent='En esta prueba '+ref.n+' aciertos del 136 pasaron la comprobación de persistencia del 142 y quedaron fuera por su margen de seguridad.';
+ $('conflicts').innerHTML=Array.from({length:ref.n},(_,i)=>'<span style="width:17px;height:22px;border-radius:4px;background:'+(i<ref.outranked?'#bf641c':'#d3dfe4')+'"></span>').join('');
+ $('cost').textContent=ref.outranked+' de '+ref.n+' recibieron una puntuación igual o menor que algún control que el 142 descartó después de comprobar la persistencia.';
+}
+$('scope').onchange=conflicts;
 function summary(){
+ conflicts();
  $('bins').innerHTML=round.bins.map(b=>'<article><h3>'+fmt(b.lo,1)+' a &lt;'+fmt(b.lo+.5,1)+' s</h3>'+b.rows.map((r,i)=>r.positive?'<div class="row"><b>'+(i?'142':'85')+'</b><span>'+r.hit+' / '+r.valid+' / '+r.positive+'</span></div><div class="track"><i style="width:'+100*r.hit/r.positive+'%"></i><i style="width:'+100*(r.valid-r.hit)/r.positive+'%"></i></div>':'').join('')+(b.rows[0].positive?'':'<small>Sin recuperaciones</small>')+'</article>').join('');
  const all=round.metrics.all;
  const v=round.metrics.middle.event.positive?round.metrics.middle:all;

@@ -205,6 +205,7 @@ def main():
         approved=read("Dictamen.json")["passAll"],
         forecast=read("Pronostico.json"),
         swap=read("Intercambio.json"),
+        order=read("Orden.json"),
     )
     (ROOT / "Panel.html").write_text(
         (ROOT / "plantilla.html")
