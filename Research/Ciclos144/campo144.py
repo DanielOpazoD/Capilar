@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import numpy as np
-from datos import read, write, sha
+from datos import read
 from evidencia90 import spatial
 from atlas80 import GRID
 import campo102 as prior

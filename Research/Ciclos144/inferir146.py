@@ -15,6 +15,7 @@ def block(nets, x, project, check_static):
         level, vote, stable, sigma, color, f = net(x)
         out = dict(level=level, vote=vote, stable=stable, sigma=sigma)
         if project:
+            out["clean"] = color
             for key, value in zip(
                 ("exp", "neural", "weight", "hybrid"), net.project(level, f)
             ):
@@ -59,6 +60,7 @@ def process(k):
     dest = folder(k)
     x = np.load(source(k) / "x.npy")
     y = infer(x, True, False)
+    y.pop("clean")
     np.savez(dest / "146.tmp.npz", **y)
     (dest / "146.tmp.npz").replace(dest / "146.npz")
     print(k, len(x), flush=True)
