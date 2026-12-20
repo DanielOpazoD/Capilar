@@ -64,14 +64,18 @@ class Reader:
         r = dict(idx=0, prior=row["event"], onset=float(row["seg"]["start"]))
         # Force the batch kernels of the legacy tree inputs. With a single
         # profile, a small numeric change can flip a split in 82B.
-        group = [r, dict(r, idx=1)]
-        rr, x, v = prepare(group, *from_video(group, np.repeat(full[None], 2, axis=0)))
-        rr, x, v = rr[:1], x[:1], v[:1]
+        group = [r] + [dict(r, idx=i) for i in range(1, 8)]
+        rr, x, v = prepare(
+            group, *from_video(group, np.repeat(full[None], len(group), axis=0))
+        )
         out, _ = measure(rr, x, v, self.nets, True)
-        r.update(origin=r["base"], anchor=r["event"])
+        for item in rr:
+            item.update(origin=item["base"], anchor=item["event"])
         a = observations(rr, scene(x, out, v), v, x)
         r["anchor"] = motor.run(85, a)[0][0]
-        input102 = observations(rr, supplement(spatial(full[None]), a.x, x), v, a.x)
+        input102 = observations(
+            rr[:1], supplement(spatial(full[None]), a.x[:1], x[:1]), v[:1], a.x[:1]
+        )
         if export is not None:
             if self.k == 85:
                 raise ValueError(

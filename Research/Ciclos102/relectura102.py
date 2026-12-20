@@ -4,6 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from campo102 import CACHE, ROOT, read, write
 from lector102 import Reader
+import sys
 
 
 @lru_cache
@@ -33,9 +34,16 @@ if __name__ == "__main__":
         elif tag not in seen:
             selected.append(r)
             seen.add(tag)
-    with ProcessPoolExecutor(5) as pool:
+    full = "--completa" in sys.argv
+    if full:
+        selected = read(ROOT / "r107/Lecturas.json")
+    with ProcessPoolExecutor(8) as pool:
         results = list(pool.map(check, selected, chunksize=2))
-    write(ROOT / "r107/RelecturaEstable.json", results)
+    write(
+        ROOT
+        / ("r107/RelecturaCompleta.json" if full else "r107/RelecturaMuestra.json"),
+        results,
+    )
     print(
         len(results),
         sum(bool(r["changes"]) for r in results),

@@ -44,6 +44,11 @@ async function main() {
           await clean()
         }
       }
+      for(const id of ['problem','artifact']){
+        await page.click('#'+id)
+        await ready()
+        assert.ok(await page.locator('#episode').isVisible())
+      }
       await page.selectOption('#pair','2')
       await ready()
       await page.selectOption('#mode','d')

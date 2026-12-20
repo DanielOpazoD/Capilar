@@ -75,6 +75,17 @@ def check():
     verify_stress(used, keys, champion, "Reto", 96, 4)
     verify_stress(used, keys, champion, "Deriva", 48, 2)
     assert len(keys) == 4320 and len(used) == 480
+    integrity = read(ROOT / "simulador/IntegridadGlobal.json")
+    assert len(keys) == integrity["distinctHashes"] == integrity["videos"]
+    assert len(used) == integrity["hands"]
+    replay = ROOT / "r107/RelecturaCompleta.json"
+    if replay.exists():
+        entries = read(replay)
+        assert len(entries) == 960 and {m["key"] for m in entries} == {
+            r["key"] for r in rows
+        }
+        assert all(not r["changes"] and r["maxT90"] < 1e-6 for r in entries)
+        print("960 decisiones individuales coinciden con los lotes")
     assert read(ROOT / "r107/Dictamen.json")["cumple"] == decision()
 
     print("Confirmación de", champion, "verificada. Seis lotes disjuntos y 60 redes.")

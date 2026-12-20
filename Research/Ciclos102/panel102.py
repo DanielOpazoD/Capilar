@@ -100,7 +100,11 @@ def scenes(k, curves):
     ):
         raise ValueError("Se esperaban 38 centros de ventana entre 0,50 y 9,75 s")
     result = []
-    for i, (hand, slots) in enumerate(choose(rows, charts)):
+    groups = choose(rows, charts)
+    if k == 107:
+        groups[0] = ({r["slot"]: r for r in rows if r["seed"] == 4605003}, (0, 6))
+        groups[3] = ({r["slot"]: r for r in rows if r["seed"] == 4605115}, (9, 3))
+    for i, (hand, slots) in enumerate(groups):
         pair = []
         for slot in slots:
             row = hand[slot]

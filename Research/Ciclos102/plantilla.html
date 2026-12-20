@@ -153,6 +153,7 @@ footer{margin:22px 0}
  <div id="answers">
   <div class="readings" id="final"></div>
   <small id="explanation"></small>
+  <p id="episode" style="border-left:3px solid #c47215;padding-left:14px" hidden></p>
  </div>
 </section>
 <section>
@@ -166,6 +167,14 @@ footer{margin:22px 0}
   <table><thead><tr><th>Lector</th><th>Cifras / cruces</th><th>Cobertura</th><th>Aciertos / cifras</th><th>Precisión</th><th>Error medio</th><th>Pares acertados</th></tr></thead><tbody id="rows"></tbody></table>
  </div>
  <small>El filtro afecta solo a esta tabla. Un acierto exige una cifra válida con error absoluto menor de 0,50 s. La precisión y el error medio absoluto se calculan sobre cifras válidas. Un par requiere acertar con y sin rebote. Las cifras anunciadas antes del cruce o en controles cuentan como falsos. <a id="csv">Descargar las lecturas</a></small>
+</section>
+<section>
+ <h2>¿Qué habría ocurrido sin el bloqueo del 106?</h2>
+ <p>El modelo añadió un falso durante la calibración. La regla de seguridad impidió emitir cifras nuevas. Estos resultados son exploratorios y no cambiaron el lector elegido.</p>
+ <div class="scroll"><table><thead><tr><th>Prueba</th><th>Cifras válidas</th><th>Aciertos</th><th>Falsos</th></tr></thead>
+ <tbody><tr><td>Principal</td><td>103 → 111</td><td>83 → 89</td><td>4 → 4</td></tr><tr><td>Foco y movimiento</td><td>73 → 74</td><td>63 → 64</td><td>2 → 2</td></tr><tr><td>Deriva cromática</td><td>8 → 8</td><td>8 → 8</td><td>1 → 1</td></tr></tbody></table></div>
+ <p>En el examen principal, las ocho cifras adicionales fueron de menos de 4 s. Las dos imprecisas pertenecen a una misma mano. La precisión entre cifras válidas bajó del 80,6 al 80,2 %.</p>
+ <div class="row"><button id="problem">Ver los dos errores</button><button id="artifact">Ver el falso por luz</button><a href="r107/Sombra.json">Análisis por caso</a></div>
 </section>
 <section>
  <h2>Confirmación bajo cuatro condiciones</h2>
@@ -237,6 +246,10 @@ function exam(){
  fill('drift','driftStability',d,'ambas condiciones');
 }
 function answers(){
+ const comments={4605003:"En esta mano, la versión sin bloqueo habría dado 2,09 y 2,14 s para un T90 de 2,92 s. Los dos videos son de la misma recuperación, con y sin rebote. La retirada se identificó correctamente.",4605115:"Ambas recuperaciones se detuvieron en 89,39 %. En A, la luz cambió a los 9,10 s. El 85 asignó un cruce a los 8,77 s. En B, sin ese cambio de luz, se abstuvo."};
+ $('episode').textContent=comments[pair[0].seed]||'';
+ $('episode').hidden=!$('episode').textContent;
+
  const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
  $('final').innerHTML=pair.map((r,i)=>{
    const outcome=r.ref==null?'Sin cruce en 10 s':'T90 simulado · '+sec(r.ref);
@@ -370,6 +383,7 @@ $('run').onclick=()=>{
  }
  anim=requestAnimationFrame(tick);
 };
+for(const [id,j] of [['problem','0'],['artifact','3']]) $(id).onclick=()=>{$('hide').checked=false;$('pair').value=j;select(5);$('pair').closest('section').scrollIntoView()};
 $('pair').value='2';
 select(5);
 exam();
