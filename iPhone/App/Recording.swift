@@ -7,9 +7,16 @@ import UIKit
 /// única cola. Solo publicamos valores de interfaz en la cola principal.
 final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate,
                       AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
+  enum LabMode: Hashable, Sendable { case fixed, temporal, paired }
+  struct Export: Sendable {
+    let url: URL
+    // Conserva el directorio temporal mientras el informe esté visible.
+    let owner: PhoneMovie
+  }
+
   enum State {
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
-    case report(CaptureLab.Report, OpticalTarget.Comparison?)
+    case report(CaptureLab.Report, OpticalTarget.Comparison?, Export?)
   }
 
   @Published private(set) var state: State = .waiting
@@ -27,6 +34,9 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   let research: Bool
   private var lab: CaptureLab.Take?
   private var target: OpticalTarget?
+  private var paired = false
+  private var pair: PairedCapture?
+  private var portrait = false
   private var armed = false
   private var earlyDrops = 0
 
@@ -87,7 +97,12 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         }
         let w = CVPixelBufferGetWidth(image), h = CVPixelBufferGetHeight(image)
         guard min(w,h) == 1080, max(w,h) == 1920 else { throw CaptureLab.Failure.dimensions }
-        lab = try CaptureLab.Take(url:clip.url, width:w, height:h, probe:target)
+        var probe: CaptureLab.Probe? = target
+        if paired {
+          guard w == 1080, h == 1920, let pair else { throw CaptureLab.Failure.dimensions }
+          probe = pair
+        }
+        lab = try CaptureLab.Take(url:clip.url, width:w, height:h, probe:probe)
         for _ in 0..<earlyDrops { lab?.noteDrop() }
       }
       guard let lab else { throw CaptureLab.Failure.encoding }
@@ -101,7 +116,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       case .limit: finishLab()
       }
     } catch {
-      fail("No se pudo comparar la misma imagen a 1080p antes y después de comprimir.")
+      fail(paired ? "No se pudo guardar la pareja vertical completa. Revisa el espacio disponible antes de reintentar." :
+           "No se pudo comparar la misma imagen a 1080p antes y después de comprimir.")
     }
   }
 
@@ -115,17 +131,25 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     take = nil
     let probe = target
     target = nil
-    lab.finish { [weak self, clip, probe] result in
-      // La toma temporal se conserva sólo hasta terminar la decodificación.
-      withExtendedLifetime(clip) {}
+    let archive = pair
+    lab.finish { [weak self, clip, probe, archive] reading in
+      let result = reading.flatMap { report in
+        Result { () -> CaptureLab.Report in
+          try archive?.finalize(report)
+          return report
+        }
+      }
+      let export = archive.map { Export(url:$0.url,owner:clip) }
       self?.queue.async { [weak self] in
         guard let self, !self.finished else { return }
+        self.pair = nil
         switch result {
         case .success(let report):
           self.finished = true
-          self.publish(.report(report,probe?.result()))
+          self.publish(.report(report,probe?.result(),export))
         case .failure:
-          self.fail("No hay suficientes cuadros emparejados o sus tiempos no coinciden. Repite la prueba.")
+          self.fail(self.paired ? "El par está incompleto o no pudo guardarse. Se ha descartado la toma." :
+                    "No hay suficientes cuadros emparejados o sus tiempos no coinciden. Repite la prueba.")
         }
       }
     }
@@ -186,6 +210,10 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       if session.hardwareCost <= 1, lightOutput.availableVideoPixelFormatTypes.contains(bgra),
          let connection = lightOutput.connection(with:.video) {
         if connection.isVideoStabilizationSupported { connection.preferredVideoStabilizationMode = .off }
+        if research && connection.isVideoRotationAngleSupported(90) {
+          connection.videoRotationAngle = 90
+          portrait = true
+        }
         lightOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: bgra]
         lightOutput.setSampleBufferDelegate(self, queue:queue)
       } else {
@@ -232,11 +260,16 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     publish(.ready)
   }
 
-  func start(temporal: Bool = false) {
+  func start(mode: LabMode = .fixed) {
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
-      if self.research && temporal { self.target = OpticalTarget() }
+      if self.research && mode == .temporal { self.target = OpticalTarget() }
+      self.paired = self.research && mode == .paired
+      if self.paired && !self.portrait {
+        self.fail("Esta cámara no permite obtener cuadros verticales para exportar.")
+        return
+      }
       if !self.research { self.stopGuidance() }
       self.publish(.locking)
       self.settle(tries:30)
@@ -268,6 +301,11 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       let clip = try PhoneMovie.fresh(.camera)
       take = clip
       if research {
+        if paired {
+          try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete],
+                                                ofItemAtPath:clip.url.deletingLastPathComponent().path)
+          pair = try PairedCapture(movie:clip.url)
+        }
         armed = true
         queue.asyncAfter(deadline:.now()+3) { [weak self] in
           guard let self, self.armed, (self.lab?.count ?? 0) == 0 else { return }
@@ -319,6 +357,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     finished = true
     armed = false
     target = nil
+    pair?.cancel()
+    pair = nil
     lab?.cancel()
     lab = nil
     if research { take = nil }
@@ -357,6 +397,14 @@ private struct LivePreview: UIViewRepresentable {
   static func dismantleUIView(_ view: CameraLayer, coordinator: ()) { view.preview.session = nil }
 }
 
+private struct ExportPair: UIViewControllerRepresentable {
+  let item: Recorder.Export
+  func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+    UIDocumentPickerViewController(forExporting:[item.url],asCopy:true)
+  }
+  func updateUIViewController(_ picker: UIDocumentPickerViewController, context: Context) {}
+}
+
 struct RecordingView: View {
   let finish: (PhoneMovie?) -> Void
   @StateObject private var camera: Recorder
@@ -367,7 +415,9 @@ struct RecordingView: View {
   @Environment(\.scenePhase) private var scene
   @State private var previousIdle = false
   @State private var closed = false
-  @State private var temporal = false
+  @State private var mode = Recorder.LabMode.fixed
+  @State private var exportWarning = false
+  @State private var exportPicker = false
   var body: some View {
     VStack(spacing:12) {
       HStack {
@@ -391,8 +441,8 @@ struct RecordingView: View {
         Text(reason).multilineTextAlignment(.center)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
         Spacer()
-      } else if case .report(let report,let timing) = camera.state {
-        comparison(report,timing)
+      } else if case .report(let report,let timing,let item) = camera.state {
+        comparison(report,timing,item)
       } else {
         GeometryReader { geo in
           let height = min(geo.size.height,geo.size.width*16/9)
@@ -418,6 +468,11 @@ struct RecordingView: View {
       }
     }.padding(.horizontal,18).padding(.bottom,12)
       .background(Palette.ink.ignoresSafeArea()).foregroundStyle(.white)
+      .overlay {
+        if mode == .paired && scene != .active {
+          Palette.ink.ignoresSafeArea().overlay(Image(systemName:"lock.fill"))
+        }
+      }
       .task { await camera.prepare() }
       .onAppear {
         previousIdle = UIApplication.shared.isIdleTimerDisabled
@@ -466,10 +521,27 @@ struct RecordingView: View {
     }.font(.footnote)
   }
 
-  private func comparison(_ report: CaptureLab.Report, _ timing: OpticalTarget.Comparison?) -> some View {
+  private func comparison(_ report: CaptureLab.Report, _ timing: OpticalTarget.Comparison?,
+                          _ item: Recorder.Export?) -> some View {
     func number(_ n: Double) -> String { n.formatted(.number.precision(.fractionLength(3))) }
     return ScrollView {
       VStack(alignment:.leading,spacing:16) {
+        if let item {
+          Text("Par de investigación 162").font(.title2.bold())
+          Text("Incluye todo el encuadre del MOV y dos secuencias de color a 144 × 256. El tiempo de relleno no se calcula aquí. Si cierras sin exportar, se descarta la toma.")
+          if report.gaps + report.skipped + report.dropped > 0 {
+            Text("Hay interrupciones en la captura. Consulta los descartes y saltos antes de usarla.").foregroundStyle(.yellow)
+          }
+          Button("Guardar copia del par…") { exportWarning = true }
+            .buttonStyle(WideAction(light:true))
+            .confirmationDialog("La copia incluye el video completo sin cifrado propio. Archivos puede sincronizar con la nube. Para conservarlo solo en el dispositivo elige En mi iPhone.",
+                                isPresented:$exportWarning,titleVisibility:.visible) {
+              Button("Elegir destino en Archivos") { exportPicker = true }
+              Button("Cancelar",role:.cancel) {}
+            }
+            .sheet(isPresented:$exportPicker) { ExportPair(item:item) }
+          Divider().overlay(.white)
+        }
         if let timing {
           Text("T90 del patrón 156").font(.title2.bold())
           Text("Solo para el disco de prueba. El punto central marca el inicio. No mide el relleno capilar.").font(.callout)
@@ -512,7 +584,7 @@ struct RecordingView: View {
           LabeledContent("Omisiones del codificador",value:String(report.skipped))
           LabeledContent("Saltos de más de 50 ms",value:String(report.gaps))
         }.monospacedDigit().foregroundStyle(Palette.jade)
-        Text("El video se descarta. Esta comparación incluye las conversiones de color y la compresión H.264. Las zonas pueden contener cualquier objeto. No estima el relleno capilar.").font(.footnote)
+        Text("Esta comparación incluye las conversiones de color y la compresión H.264. Las zonas pueden contener cualquier objeto. No estima el relleno capilar.").font(.footnote)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
       }
     }
@@ -523,13 +595,16 @@ struct RecordingView: View {
     case .ready:
       VStack(spacing:6) {
         if camera.research {
-          Picker("Tipo de comparación",selection:$temporal) {
-            Text("Color fijo").tag(false)
-            Text("Patrón 156").tag(true)
+          Picker("Tipo de comparación",selection:$mode) {
+            Text("Color fijo").tag(Recorder.LabMode.fixed)
+            Text("Patrón 156").tag(Recorder.LabMode.temporal)
+            Text("Pulpejo 162").tag(Recorder.LabMode.paired)
           }.pickerStyle(.segmented).environment(\.colorScheme,.dark)
         }
-        if temporal {
+        if mode == .temporal {
           Text("Centra el disco del patrón 156 en otra pantalla. Inicia la grabación antes de activar el patrón. No uses un dedo.").font(.callout)
+        } else if mode == .paired {
+          Text("Solo con autorización y sin identificadores. Centra la yema en vertical. Se conserva todo el encuadre para exportación opcional, hasta 666 MB.").font(.callout)
         } else {
           Text(camera.research ? "Centra un objeto de color. Compararemos 13 zonas fijas antes y después de comprimir. La toma se descarta." :
                 "Centra la yema en el círculo y deja visible el primer pliegue.")
@@ -540,8 +615,8 @@ struct RecordingView: View {
             .foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
         }
       }.multilineTextAlignment(.center)
-      Button { camera.start(temporal:temporal) } label: {
-        Label(camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
+      Button { camera.start(mode:mode) } label: {
+        Label(mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
       TimelineView(.periodic(from:start,by:0.2)) { clock in
@@ -549,7 +624,7 @@ struct RecordingView: View {
         VStack(spacing:8) {
           Label("Grabando · \(Int(elapsed)) s",systemImage:"record.circle.fill")
             .font(.headline.monospacedDigit()).foregroundStyle(Palette.jade)
-          Text(temporal ? "Activa el patrón una vez. Espera a que diga «Fin» y detén la grabación." : camera.research ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
+          Text(mode == .temporal ? "Activa el patrón una vez. Espera a que diga «Fin» y detén la grabación." : camera.research && mode == .fixed ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
                 "Aplica la presión. Tras soltar, espera 10 s o 15 s si el color sigue cambiando.")
             .font(.subheadline).multilineTextAlignment(.center)
         }

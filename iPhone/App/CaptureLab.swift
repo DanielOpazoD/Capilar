@@ -9,8 +9,8 @@ enum CaptureLab {
   /// Recibe la imagen directa antes de append y la imagen decodificada
   /// después de cerrar la toma. No retener el búfer fuera de record.
   protocol Probe: AnyObject, Sendable {
-    func record(_ image: CVPixelBuffer, at time: Double, decoded: Bool)
-    func sealSource()
+    func record(_ image: CVPixelBuffer, at time: Double, decoded: Bool) throws
+    func sealSource() throws
   }
   enum Failure: Error {
     case encoding, dimensions, timing, decoding, incomplete
@@ -176,7 +176,7 @@ enum CaptureLab {
       if time >= 40 || frames.count >= 1200 { return .limit }
       guard ready else { skipped += 1; return .waiting }
       let profile = try Sample.read(frame, time: time)
-      probe?.record(frame, at:time, decoded:false)
+      try probe?.record(frame, at:time, decoded:false)
       guard input.append(sample) else { throw Failure.encoding }
       frames.append(profile)
       return .recorded
@@ -199,7 +199,7 @@ enum CaptureLab {
         guard writer.status == .completed else { completion(.failure(Failure.encoding)); return }
         Task.detached(priority: .userInitiated) { [self] in
           do {
-            probe?.sealSource()
+            try probe?.sealSource()
             let movie = try await Self.decode(url, width, height, limit: frames.count, probe:probe)
             completion(.success(try compare(frames, movie, dropped: dropped, skipped: skipped)))
           } catch { completion(.failure(error)) }
@@ -227,7 +227,7 @@ enum CaptureLab {
         }
         let time = CMSampleBufferGetPresentationTimeStamp(sample).seconds
         result.append(try Sample.read(image, time:time))
-        probe?.record(image, at:time, decoded:true)
+        try probe?.record(image, at:time, decoded:true)
       }
       guard reader.status == .completed else { throw Failure.decoding }
       return result

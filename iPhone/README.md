@@ -51,7 +51,8 @@ Los [resultados de compatibilidad y el origen de los videos](Tests/RGB.md) disti
 
 ## Prueba opcional de cámara
 
-**Prueba de cámara · Laboratorio** procesa y descarta una toma local H.264. Sus dos modalidades están separadas de la lectura de un pulpejo.
+**Prueba de cámara · Laboratorio** procesa una toma local H.264 y descarta su copia temporal al cerrar. Sus tres modalidades están separadas de la lectura habitual. Solo la tercera permite guardar una copia explícitamente.
 
 * **Color fijo** compara 13 zonas centrales antes y después de comprimir. Centra un objeto de color, pulsa **Fijar luz y comparar**, mueve el objeto lentamente y detén la prueba. Consulta los [límites de Capilar 151](../Research/Ciclos150/captura/README.md).
 * **Patrón 156** requiere el [disco de calibración](../Research/Ciclos156/captura/Patron156.html) en otra pantalla. Encúadralo de frente. Empieza a grabar antes de activar el patrón y detén la toma cuando aparezca «Fin». Compara el tiempo de cambio de color de un objeto diseñado para la prueba, sin analizar tejido. Consulta el [protocolo y las abstenciones](../Research/Ciclos156/captura/README.md).
+* **Pulpejo 162** requiere una grabación autorizada. Evita caras e identificadores y mantén el teléfono vertical. Pulsa **Fijar luz y grabar par** para empezar. Este modo registra el video completo y las dos secuencias de color que recibe el lector de investigación. Al detenerte, puedes cerrar sin exportar o pulsar **Guardar copia del par…** y escoger un destino en Archivos. El archivo puede ocupar hasta 666 MB y contiene imágenes sensibles. Para mantenerlo local, elige **En mi iPhone**. Consulta el [formato y la herramienta local de comparación](../Research/Ciclos162/captura/README.md).
