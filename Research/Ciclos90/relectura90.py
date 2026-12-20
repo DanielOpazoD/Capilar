@@ -8,7 +8,7 @@ from lector90 import Reader
 
 @lru_cache
 def reader():
-    return Reader()
+    return Reader(read(ROOT / "r95/Cierre.json")["champion"])
 
 
 def check(r):
@@ -35,7 +35,7 @@ if __name__ == "__main__":
             seen.add(tag)
     with ProcessPoolExecutor(5) as pool:
         results = list(pool.map(check, selected, chunksize=2))
-    write(ROOT / "r95/Relectura.json", results)
+    write(ROOT / "r95/RelecturaEstable.json", results)
     print(
         len(results),
         sum(bool(r["changes"]) for r in results),

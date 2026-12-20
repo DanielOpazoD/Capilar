@@ -46,7 +46,12 @@ input{accent-color:#006b62;flex:1;min-width:100px}footer{margin-top:22px;font-si
 <h2>La misma mano bajo cuatro condiciones</h2>
 <p>Prueba adicional del lector elegido frente a 85. Cada fila incluye las mismas 48 recuperaciones y 48 detenciones. Solo cambian la iluminación y el movimiento.</p>
 <div class="scroll"><table><thead><tr><th>Condición</th><th>Válidas</th><th>Aciertos</th><th>Error medio</th><th>Falsos</th><th>Nuevos</th></tr></thead><tbody id="stress"></tbody></table></div>
-<small>Antes → después. Esta prueba no depende del selector de duración. <a href="r95/Reto.csv">Descargar resultados</a></small></section>
+<small>Antes → después. Esta prueba no depende del selector de duración. <a href="r95/Reto.csv">Descargar resultados</a></small>
+<div class="row" style="margin-top:20px"><h3 id="demoName"></h3><select id="demo" aria-label="Elegir mano del reto"></select></div>
+<div id="frames" style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));margin:16px 0"></div>
+<div class="row"><button id="motion">Reproducir las cuatro</button><span id="second"></span></div>
+<input type="range" id="sync" style="width:100%" min="0" max="300" value="0" aria-label="Tiempo de las cuatro vistas">
+<small>Ejemplos elegidos después del examen. Cada grupo muestra el mismo evento desde el inicio de la retirada.</small></section>
 <section>
 <div class="row"><h2>¿Qué distingue la red antes de decidir?</h2>
 <select id="challenge" aria-label="Par de comparación"><option value="tint">Falso retorno del color</option><option value="glint">Destello local</option><option value="short">Rápido y detenido</option><option value="long">Largo y detenido</option><option value="clean">Prueba sin intervención</option><option value="light">Prueba con luz móvil</option><option value="motion">Prueba con movimiento</option><option value="both">Prueba con ambos</option></select></div>
@@ -69,7 +74,7 @@ function stats(){
  $('rows').innerHTML=row('82B',q.origin)+row('85',q.anchor)+(round.baseline===85?'':row(label(round.baseline)+' · anterior',b))+row(label(round.current)+' · prueba',a);
 }
 function pause(){cancelAnimationFrame(anim);playing=false;$('run').textContent='Reproducir'}
-function seek(f){const frame=Math.max(0,Math.min(300,Math.round(f)));$('seek').value=frame;$('t').textContent=sec(frame/30)+' desde la retirada';document.querySelectorAll('video').forEach((v,i)=>v.currentTime=pair[i].zero+frame/30)}
+function seek(f){const frame=Math.max(0,Math.min(300,Math.round(f)));$('seek').value=frame;$('t').textContent=sec(frame/30)+' desde la retirada';document.querySelectorAll('#films video').forEach((v,i)=>v.currentTime=pair[i].zero+frame/30)}
 function videos(){
  pause();pair=round.scenes[+$('pair').value];const t=pair[0].ref;
  $('films').innerHTML=pair.map(a=>{
@@ -91,6 +96,16 @@ $('run').onclick=()=>{if(playing)return pause();playing=true;$('run').textConten
 $('stress').innerHTML=Object.entries(data[5].stress.arms).map(([name,x])=>{
  const col=(k,f=z=>z)=>'<td>'+f(x.base[k])+' → '+f(x.event[k])+'</td>';
  return '<tr><td>'+name+'</td>'+col('valid')+col('hit')+col('mae',z=>num(z,3)+' s')+col('fp')+'<td>'+x.new.length+'</td></tr>'}).join('');
+const demos=data[5].demos;
+let timer=null;
+function stopDemo(){cancelAnimationFrame(timer);timer=null;$('motion').textContent='Reproducir las cuatro'}
+function sync(f){$('sync').value=f;$('second').textContent=sec(f/30)+' desde la retirada';const item=demos[+$('demo').value];document.querySelectorAll('#frames video').forEach((v,j)=>v.currentTime=item.clips[j].zero+f/30)}
+function showDemo(){
+ stopDemo();const d=demos[+$('demo').value];$('demoName').textContent=d.truth==null?'Sin cruce':'T90 simulado · '+sec(d.truth);
+ $('frames').innerHTML=d.clips.map((c,j)=>'<div><video muted playsinline preload="auto" style="width:100%" src="'+c.file+'" aria-label="'+c.title+'"></video><small>'+['Sin intervención','Luz móvil','Movimiento','Ambos'][j]+'</small><br><b>'+sec(c.t)+'</b></div>').join('');sync(Math.round((d.truth||4)*30))}
+$('demo').innerHTML=demos.map((d,i)=>'<option value="'+i+'">'+d.label+'</option>').join('');
+$('demo').onchange=showDemo;$('sync').oninput=()=>{stopDemo();sync(+$('sync').value)};
+$('motion').onclick=()=>{if(timer)return stopDemo();pause();$('motion').textContent='Pausar';const a=performance.now();function tick(t){const f=Math.min(300,Math.floor((t-a)*.03));sync(f);if(f===300)return stopDemo();timer=requestAnimationFrame(tick)}timer=requestAnimationFrame(tick)};showDemo();
 function order(){
  $('bars').innerHTML=Object.entries(data[5].order).map(([k,a])=>{
  const v=a[$('challenge').value],f=v.ordered/v.n;

@@ -99,6 +99,8 @@ def scenes(k, data):
 
 
 def generate():
+    from casos90 import build
+
     data = []
     for k in range(90, 96):
         root = ROOT / f"r{k}"
@@ -145,6 +147,7 @@ def generate():
     data[-1]["common"] = read(ROOT / "r95/Comun.json")
     data[-1]["stress"] = read(ROOT / "r95/Reto.json")
     data[-1]["order"] = read(ROOT / "r95/Orden.json")
+    data[-1]["demos"] = build()
     (ROOT / "Panel.html").write_text(
         (ROOT / "plantilla.html")
         .read_text()

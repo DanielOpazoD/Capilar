@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import torch
+import numpy as np
 from previo80 import sense
 from datos83 import prepare
 from datos82 import from_video
@@ -21,7 +22,8 @@ class Reader:
     def __init__(self, k=None):
         verify()
         torch.set_num_threads(1)
-        self.k = k if k is not None else read(ROOT / "r95/Cierre.json")["champion"]
+        # El candidato 91 no superó la confirmación. Solo se ejecuta si se solicita.
+        self.k = 85 if k is None else k
         self.nets = load()
 
     def analyze(self, path, diagnostic=False):
@@ -59,7 +61,11 @@ class Reader:
                 reason=reason,
             )
         r = dict(idx=0, prior=row["event"], onset=float(row["seg"]["start"]))
-        rr, x, v = prepare([r], *from_video([r], full[None]))
+        # Force the batch kernels of the legacy tree inputs. With a single
+        # profile, a small numeric change can flip a split in 82B.
+        group = [r, dict(r, idx=1)]
+        rr, x, v = prepare(group, *from_video(group, np.repeat(full[None], 2, axis=0)))
+        rr, x, v = rr[:1], x[:1], v[:1]
         out, _ = measure(rr, x, v, self.nets, True)
         r.update(origin=r["base"], anchor=r["event"])
         a = observations(rr, scene(x, out, v), v, x)

@@ -8,7 +8,7 @@ Los 150 puntos del seguimiento previo alimentan el análisis en luz lineal aprox
 
 La primera colección procede de 84–87 y contiene 1.905 perfiles. Se elige la época de entrenamiento en 480 perfiles de 88 y se calibran decisiones con 953 de 89. Ninguno de estos tres conjuntos es confirmatorio en este estudio. Los ciclos 93 y 94 agregan 766 perfiles con intervenciones controladas y preservan la partición por mano. El banco adicional comparte generador y factores con la prueba de intervención. Esto mide transferencia a otras manos del mismo mundo simulado. Hacen falta distintos modelos de cámara y pruebas externas con referencias independientes.
 
-El banco de GPU tiene solo matrices de observaciones y de supervisión. Las vinculaciones entre vistas existen únicamente en la función de entrenamiento. El lector desconoce la semilla, el tipo de control, el tiempo verdadero y los gemelos. Las redes 92–94 incorporan observaciones de 83. Las salidas de versiones previas se usan solo si el comparador correspondiente está en la cadena de decisión. Las inferencias por lotes pueden diferir levemente de las individuales. Relectura.json cuantifica ese efecto.
+El banco de GPU tiene solo matrices de observaciones y de supervisión. Las vinculaciones entre vistas existen únicamente en la función de entrenamiento. El lector desconoce la semilla, el tipo de control, el tiempo verdadero y los gemelos. Las redes 92–94 incorporan observaciones de 83. Las salidas de versiones previas se usan solo si el comparador correspondiente está en la cadena de decisión. Las inferencias por lotes pueden diferir levemente de las individuales. Relectura.json cuantifica ese efecto antes de la corrección y RelecturaEstable.json después.
 
 ## Reproducir desde el repositorio
 
@@ -21,6 +21,7 @@ python3 -B auditoria/pruebas.py
 export P="$PWD/../../build/r63/verificar/.venv/bin/python"
 "$P" -B pruebas90.py
 "$P" -B lector90.py r95/muestra0-0.mp4
+"$P" -B lector90.py --ciclo 91 r95/muestra0-0.mp4
 ```
 
 Para los datos consultar el [generador de los seis lotes](simulador/README.md) y el [diseño factorial](reto/README.md). Tras reproducir las carpetas de datos y los perfiles históricos, extraer90.py prepara los lotes 90 a 95, reto90.py capture prepara el reto y bancoRival.py capture prepara su complemento de entrenamiento. Para generar bancos en una copia de trabajo sin sellos previos se usan evidencia90.py para 90, bancoPares.py 91, bancoRival.py 92 y simetria93.py 93. Se reutiliza este último banco como banco94.npz. Las huellas de los archivos comprimidos dependen del entorno. Revisar el [procedimiento de réplica de GPU](nube/README.md) antes de realizar un entrenamiento nuevo que implique gasto.
