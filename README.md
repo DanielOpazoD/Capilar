@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 82](Research/Invariancia82/README.md) separó el clasificador del reloj y entrenó con parejas con y sin rebote. En el examen simulado obtuvo 94 aciertos de 480 frente a 75 de 81. El error medio subió de 0,276 a 0,299 s. En lentos ambos mantuvieron 11 aciertos de 160. Compartieron un falso en 720 controles. La aplicación no cambió. [Panel comparativo de 82](Research/Invariancia82/Panel.html).
+
 La [ronda 81](Research/Competencia81/README.md) comparó dos pronósticos de color en 13 zonas del pulpejo. En 240 cruces simulados pasó de 18 a 29 cifras, con 22 aciertos frente a 13 y sin falsos en 480 controles. El error medio en lentos subió de 0,350 a 0,368 s. La versión sigue en investigación. [Panel de pronósticos y prueba sin rebote](Research/Competencia81/Panel.html).
 
 La [ronda 80](Research/Autonomia80/README.md) probó 18 redes en dos cohortes de 100 manos simuladas. El lector ampliado ganó cobertura, pero añadió falsos. En la segunda cohorte 80C redujo el error medio de 0,236 a 0,223 s sobre las mismas nueve cifras, sin aumentar la cobertura. No se modificó la app. [Panel con videos y confirmación](Research/Autonomia80/Panel.html).

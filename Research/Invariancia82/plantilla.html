@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 82 · Prueba de estabilidad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#132e40;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1040px,100%);margin:auto;padding:20px 26px 50px}
+header,.row,nav,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:0 0 16px;border-bottom:1px solid #cbd9dd}
+.brand{font-weight:760;display:flex;align-items:center;gap:9px}
+.brand svg{background:#007568;border-radius:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1.1px;line-height:1.13;margin:26px 0 10px}
+h2{font-size:21px;letter-spacing:-.55px}h3{font-size:15px}p{color:#456171}
+small,.note{color:#506979;font-size:13px}.tag{font-size:12px;font-weight:650;background:#e4edef;padding:5px 10px;border-radius:5px}
+section{background:#fff;border:1px solid #d7e3e6;border-radius:16px;margin-top:22px;padding:21px}
+select,button{border:1px solid #c0d2d6;color:inherit;font:600 14px system-ui;padding:10px 14px;border-radius:9px;background:#fff;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e5f3f1}button[aria-pressed=true],#play{background:#006f64;color:#fff;border-color:transparent}
+#films{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:12px;margin:16px 0}
+.screen{background:#172c37;border-radius:10px;overflow:hidden;height:clamp(165px,31vw,300px)}
+video{width:100%;height:100%;display:block;object-fit:contain}
+.card h3{margin:6px 0}.card .value{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;gap:4px;flex-wrap:wrap}
+.value b{font-size:17px}.good{color:#006d5f}.bad{color:#a13d12}
+#rail{position:relative;margin:15px 0 0}input{width:100%;margin:0;accent-color:#007164;cursor:pointer}
+#mark{position:absolute;font-size:11px;top:-10px;width:2px;height:26px;background:#bc6214;pointer-events:none}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.metric{padding:15px;background:#eff5f6;border-radius:10px;display:grid;align-content:start}
+.metric strong{font-size:25px;letter-spacing:-.7px}.metric:first-child{background:#e0f3ef}
+nav{justify-content:flex-start;gap:5px;margin:14px 0}
+nav button{font-size:13px;padding:8px 10px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+td,th{padding:12px 5px;border-bottom:1px solid #dee7eb}th{font-weight:560;color:#526a79}th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}td{white-space:nowrap}
+.callout{background:#f5f5ed;padding:13px 15px;border-radius:8px;margin-top:14px;font-size:14px}
+.gridbar{display:grid;gap:12px;margin:20px 0 10px}
+.band{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:0 10px;font-size:14px}
+.band b{grid-row:span 2}.track{height:19px;background:#f0f4f6;position:relative;border-radius:3px;margin:1px 0}
+.track i{display:block;height:100%;border-radius:3px}.track span{position:absolute;right:6px;top:-1px;font-size:12px}
+.v81{background:#9db1bd}.v82{background:#008473}
+.key{justify-content:flex-start;font-size:13px}.key i{display:inline-block;width:11px;height:11px;border-radius:2px}
+a{color:#006e65}footer{margin-top:18px}#hint{margin-top:9px}#population{margin-top:8px}#jump{color:#8b430c}
+@media(max-width:650px){main{padding:14px 10px}section{padding:13px;margin-top:15px}.summary{grid-template-columns:1fr 1fr;gap:6px}.metric:last-child{grid-column:1/-1}.metric{padding:10px}.metric strong{font-size:22px}#films{gap:5px}.card .value{display:grid;font-size:12px}.card h3{font-size:13px;min-height:39px}.card .value b{font-size:14px}.screen{height:clamp(134px,43vw,220px)}button,select{padding:8px;font-size:13px}header{padding-bottom:10px}.tag{font-size:11px}table{font-size:13px}h2{font-size:18px}.row{gap:6px}#time{font-size:14px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M5 25h6c6 0 5-15 13-15h7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar 82</div><span class="tag">Laboratorio · Simulación</span></header>
+<h1>¿Cambia el tiempo si cambia el final?</h1>
+<p>Compara la misma recuperación con y sin rebote de color. El objetivo es acertar en las dos películas con menos de medio segundo de error.</p>
+<section><div class="row"><h2>La misma mano, cuadro a cuadro</h2><select id="example" aria-label="Escenario"></select></div>
+<p id="hint"></p><div id="films"></div>
+<div class="row"><b id="time"></b><small id="reference"></small></div>
+<div id="rail"><input id="slider" type="range" min="0" max="300" step="1" aria-label="Cuadros tras la retirada del operador"><span id="mark"></span></div>
+<div class="row"><button id="play">Reproducir</button><button id="prev" aria-label="Cuadro anterior">−</button><button id="next" aria-label="Cuadro siguiente">+</button><button id="jump">Ir al T90</button></div>
+<p class="note" style="margin-top:14px">El cero corresponde al inicio de la retirada. Las cifras muestran la lectura del video completo y se mantienen fijas al mover el cursor. Los ejemplos se eligieron tras evaluar el banco.</p></section>
+<section><h2>Resultados por duración del relleno</h2><nav id="groups"></nav><p id="population"></p>
+<div id="metrics" class="summary"></div>
+<div class="scroll"><table><thead><tr><th>Motor</th><th>Cobertura</th><th>Aciertos / cifras válidas</th><th>Error medio</th><th>Pares acertados</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="delta" class="callout"></p>
+<p class="note" style="margin-top:12px">Cada cruce aporta dos películas. El error medio solo incluye las lecturas válidas. Un par acertado exige un error menor de 0,50 s en las dos. Los intervalos del 95 % se calculan remuestreando manos.</p></section>
+<section><h2>¿En qué tiempos acierta más?</h2><p>Aciertos sobre todas las películas con recuperación, incluidas las que quedaron sin cifra.</p>
+<div id="bars" class="gridbar"></div><div class="key"><i class="v81"></i> Capilar 81 <i class="v82"></i> Capilar 82</div></section>
+<section><h2>Controles y cambios de iluminación</h2><p id="controls"></p>
+<p style="margin-top:14px">En otras 24 manos aplicamos la misma luz a una recuperación y a una detención.</p>
+<div class="scroll"><table><thead><tr><th>Prueba</th><th>Aciertos 81</th><th>Aciertos 82</th><th>Falsos 81</th><th>Falsos 82</th></tr></thead><tbody id="optical"></tbody></table></div>
+<p class="callout" id="decision"></p></section>
+<section><div class="row"><h2>¿Ayudó corregir el reloj lento?</h2><span class="tag">Réplica · 96 manos nuevas</span></div>
+<p style="margin:12px 0">Cada mano aporta un relleno de 6 a 9,5 s, con y sin rebote, y cuatro controles. La variante 82B puede mover el tiempo de 82 hasta 0,25 s. Mantiene las mismas admisiones.</p>
+<div class="scroll"><table><thead><tr><th>Motor</th><th>Cifras</th><th>Aciertos</th><th>Error medio</th><th>Pares acertados</th><th>Falsos</th></tr></thead>
+<tbody><tr><td>81</td><td>14 / 192</td><td>10 / 14</td><td>0,344 s</td><td>3 / 96</td><td>1 / 384</td></tr>
+<tr><td>82</td><td>15 / 192</td><td>11 / 15</td><td>0,324 s</td><td>4 / 96</td><td>1 / 384</td></tr>
+<tr><td>82B</td><td>15 / 192</td><td>12 / 15</td><td>0,282 s</td><td>4 / 96</td><td>1 / 384</td></tr></tbody></table></div>
+<p class="callout">82B redujo el error en 10 de las 15 mediciones. El acierto adicional se produjo con rebote. Las tres versiones dieron una cifra en el mismo control óptico. Esta réplica se analizó por separado.</p>
+<p class="note"><a href="replica/Comparacion.csv">Consultar las 576 lecturas de la réplica</a></p></section>
+<footer><p class="note">Uso exclusivo de investigación. No hay validación clínica. <a href="Comparacion.csv">Datos por película</a> · <a href="README.md">Informe</a> · <a href="Plan.md">Protocolo</a></p></footer>
+</main>
+<script>
+const d=__DATA__,$=id=>document.getElementById(id),n=(v,k=2)=>v==null?'—':v.toFixed(k).replace('.',','),sec=v=>v==null?'Sin cifra':n(v)+' s',row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+let item,frame=0,playing=false,anim;
+function pause(){playing=false;cancelAnimationFrame(anim);$('play').textContent='Reproducir'}
+function seek(f){frame=Math.max(0,Math.min(300,Math.round(f)));$('time').textContent=sec(frame/30)+' desde la retirada';$('slider').value=frame;document.querySelectorAll('video').forEach((v,i)=>{v.currentTime=item.items[i].start+frame/30})}
+function change(){
+ pause();item=d.examples[+$('example').value];let clips=item.items,t=clips[0].truth;
+ $('hint').textContent=item.note;$('films').style.setProperty('--cols',clips.length)
+ $('films').innerHTML=clips.map((a,i)=>{
+ const labels=clips.length===2?['Sin rebote','Con rebote']:['Sin efecto','Destello','Cambio de color'];
+ const val=(label,r)=>'<div class="value"><span>'+label+'</span><b class="'+(r.hit?'good':r.emitted?'bad':'')+'">'+sec(r.t)+'</b></div>';
+ return '<div class="card"><div class="screen"><video src="'+a.file+'" muted playsinline preload="auto" aria-label="'+labels[i]+'"></video></div><h3>'+labels[i]+'</h3>'+val('Capilar 81',a.old)+val('Capilar 82',a.new)+'</div>'}).join('');
+ $('jump').hidden=t==null;$('mark').hidden=t==null;$('mark').style.left=(10*t)+'%';
+ $('reference').textContent=(t==null?'Sin cruce':('T90 simulado · '+sec(t)))+' · '+(item.glove?'Con guante':'Sin guante');
+ seek(t?30*Math.max(t-.5,0):160);
+}
+$('example').innerHTML=d.examples.map((x,i)=>'<option value="'+i+'">'+x.title+'</option>').join('');
+$('example').onchange=change;$('slider').oninput=()=>{pause();seek(+$('slider').value)}
+$('prev').onclick=()=>{pause();seek(frame-1)};$('next').onclick=()=>{pause();seek(frame+1)}
+$('jump').onclick=()=>{pause();seek(30*item.items[0].truth)}
+$('play').onclick=()=>{if(playing)return pause();if(frame>=300)seek(0);const start=performance.now(),f=frame;playing=true;$('play').textContent='Pausar';function step(t){if(!playing)return;const k=f+Math.floor((t-start)*.03);if(k!==frame)seek(k);if(k>=300)return pause();anim=requestAnimationFrame(step)} anim=requestAnimationFrame(step)}
+function group(id){
+ const r=d.results[id],p=d.paired[id==='all'?'total':id],x=r['82'],a=p['82'],b=p['81']
+ document.querySelectorAll('nav button').forEach(v=>v.setAttribute('aria-pressed',String(v.dataset.group===id)))
+ $('population').textContent=p.n+' recuperaciones distintas en '+x.crossings+' películas con cruce.'
+ $('metrics').innerHTML=[['Aciertos en ambas',a.bothHit+' / '+p.n,'Antes · '+b.bothHit],['Cobertura de 82',n(100*x.coverage,1)+' %',x.valid+' cifras válidas'],['Error medio de 82',x.mae==null?'Sin cifra':n(x.mae,3)+' s',x.hit+' aciertos individuales']].map(z=>'<div class="metric"><small>'+z[0]+'</small><strong>'+z[1]+'</strong><small>'+z[2]+'</small></div>').join('');
+ $('rows').innerHTML=['81','82'].map(k=>{let m=r[k];return row(['Capilar '+k,m.valid+' / '+m.crossings,m.hit+' / '+m.valid,m.mae==null?'—':n(m.mae,3)+' s',p[k].bothHit+' / '+p.n])}).join('')
+ const ci=p.ci.bothHitRate;
+ $('delta').textContent='Pares que pasaron a acertarse en ambas versiones · '+p.gains+'. Pares que dejaron de acertarse · '+p.losses+'. Cambio estimado · '+n(100*p.delta.bothHitRate,1)+' puntos porcentuales. Intervalo del 95 % entre '+n(100*ci[0],1)+' y '+n(100*ci[1],1)+'.'+(p.gains+p.losses===0?' No hubo pares discordantes. Esto no demuestra equivalencia.':'')
+}
+$('groups').innerHTML=Object.entries({slow:'Desde 6 s',long:'Desde 4 s',fast:'Menos de 4 s',all:'Todos'}).map(([k,v])=>'<button data-group="'+k+'">'+v+'</button>').join('')
+document.querySelectorAll('nav button').forEach(v=>v.onclick=()=>group(v.dataset.group))
+$('bars').innerHTML=['0','3','4','6','8'].map((k,i)=>'<div class="band"><b>'+['< 3 s','3 a <4 s','4 a <6 s','6 a <8 s','8 a 10 s'][i]+'</b>'+['81','82'].map(j=>{let v=d.bands[k][j];return '<div class="track"><i class="v'+j+'" style="width:'+100*v.yield_hits+'%"></i><span>'+v.hit+' / '+v.crossings+'</span></div>'}).join('')+'</div>').join('');
+const ctrl=d.results.all;
+$('controls').textContent='Falsos positivos en '+ctrl['82'].controls+' controles · '+ctrl['81'].false_control+' con Capilar 81 y '+ctrl['82'].false_control+' con Capilar 82. Emisiones prematuras de 82 · '+ctrl['82'].early+'. Falsos nuevos por identidad · '+d.false+'.'
+$('optical').innerHTML=['limpio','brillo','optico'].map((k,i)=>{const a=d.challenge['81'][k],b=d.challenge['82'][k];return row([['Sin efecto','Destello','Cambio de color'][i],a.hits+' / 24',b.hits+' / 24',a.false+' / 24',b.false+' / 24'])}).join('')
+$('decision').textContent=(d.passed?'Se cumplieron los criterios descriptivos.':'Quedaron criterios de avance sin cumplir.')+' El lector sigue en investigación. La aplicación instalada permanece sin cambios.'
+change();group('slow');
+</script></html>
