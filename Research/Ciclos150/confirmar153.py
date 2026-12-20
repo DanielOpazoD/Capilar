@@ -6,11 +6,23 @@ from invariante148 import review
 from desarrollo139 import summary
 
 
+def contradicted(g):
+    return (
+        (g["residue"] > 0.1)
+        & (g["corroboration"] == 0)
+        & (g["confidence"] < 0)
+        & (g["low"] < 0)
+    )
+
+
 def uncertain(x, mask):
     risk = np.ones(len(mask))
+    conflict = np.zeros(len(mask), bool)
     if mask.any():
-        risk[mask] = review(x[mask])["risk"]
-    return risk
+        clean = review(x[mask])
+        risk[mask] = clean["risk"]
+        conflict[mask] = contradicted(clean)
+    return risk, conflict
 
 
 def sensors(n):
@@ -69,10 +81,14 @@ def indicators(n, m, f, risk, model):
     )
 
 
-def decide(n, m, f, risk, previous, gate):
+def decide(n, m, f, risk, previous, gate, conflict):
     s, score = indicators(n, m, f, risk, gate["model"])
     value = score[gate["name"]] - gate["cut"]
-    margin = np.where(s & previous, np.maximum(value, m), m)
+    # Mantener la comprobación fijada en 148-R bajo el mismo requisito
+    # diferencial. Si falta el 136, la contradicción neutralizada veta.
+    corroborated = 0.031 - risk - 0.012 * np.maximum(-m, 0)
+    margin = np.where(s & previous, np.maximum(np.maximum(value, corroborated), m), m)
+    margin = np.where(conflict & ~previous, np.minimum(margin, 0), margin)
     return f["persistent"] & (margin > 0), margin
 
 

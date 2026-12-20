@@ -45,17 +45,17 @@ def evaluate(k, codec=False):
     x[:, :, :172] = 0
     base, m, f, o = screen(x, policy148())
     n = infer(x, False, False)
-    risk = uncertain(x, f["persistent"] & ~base)
+    risk, conflict = uncertain(x, f["persistent"])
     rr, a, sat = films(k)
     assert [r["key"] for r in rr] == [r["key"] for r in rows]
     np.testing.assert_array_equal(x[:, :, 172:], a.x[:, :, 172:])
     v = infer134(nets134(), a.x)
     old, prior, last = summarize(legacy(a, sat), v, a.x)
-    sel, margin = decide(n, m, f, risk, old["previous"], policy["gate"])
+    sel, margin = decide(n, m, f, risk, old["previous"], policy["gate"], conflict)
     rescue = base | (
         f["persistent"] & old["previous"] & (risk + 0.012 * np.maximum(-m, 0) < 0.031)
     )
-    assert np.all(sel[base])
+    assert np.all((~base) | sel | (conflict & ~old["previous"]))
     masked = [
         dict(
             key=r["key"],
@@ -77,6 +77,7 @@ def evaluate(k, codec=False):
         base=base,
         margin=m,
         risk=risk,
+        conflict=conflict,
         persistent=f["persistent"],
         sel=sel,
     )

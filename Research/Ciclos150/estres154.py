@@ -45,8 +45,8 @@ def main():
         y = intervene(x, change, k)
         n = infer(y, False, False)
         base, m, f, _ = screen(y, policy148())
-        risk = uncertain(y, f["persistent"] & ~base)
-        sel, _ = decide(n, m, f, risk, data["previous"], pol["gate"])
+        risk, conflict = uncertain(y, f["persistent"])
+        sel, _ = decide(n, m, f, risk, data["previous"], pol["gate"], conflict)
         if k == "original":
             np.testing.assert_array_equal(sel, data["sel"])
             np.testing.assert_array_equal(data["base"], base)

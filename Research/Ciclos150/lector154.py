@@ -34,6 +34,8 @@ def verify():
 def label(a, base, f, i, m):
     if i is None:
         return "Sin seguimiento"
+    if base[i] and not a[i]:
+        return "Contradicción tras retirar deriva sin confirmación de 136"
     if a[i] and not base[i]:
         return "Recuperación corroborada por contraste diferencial"
     return reason(f, i, m)
@@ -63,12 +65,14 @@ class Reader:
         n = infer(x, False, False)
         if not a[0] and not evidence(n, m, f)[1][0]:
             return reject("Sin corroboración diferencial")
-        risk = uncertain(x, ~a)
+        risk, conflict = uncertain(x, f["persistent"])
         # Una fecha de otro reloj nunca entra en la decisión.
         starts, old, repeated = review(path)
         if not np.array_equal(raw, repeated) or abs(starts[0] - start) > 1e-6:
             return reject("Seguimiento no reproducible")
-        sel, margin = decide(n, m, f, risk, old["previous"], self.policy["gate"])
+        sel, margin = decide(
+            n, m, f, risk, old["previous"], self.policy["gate"], conflict
+        )
         if not sel[0]:
             return reject(reason(f, 0, margin))
         h = infer140(x, True, False)

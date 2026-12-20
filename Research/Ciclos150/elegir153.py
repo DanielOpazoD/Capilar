@@ -4,7 +4,7 @@ import sys, numpy as np, torch
 from bancos150 import ROOT, PAST, previous as b, policy148, stack152, write, source
 from referencias144 import historic
 from confirmar147 import observe, decide as past
-from confirmar153 import learn, decide, uncertain
+from confirmar153 import learn, decide, uncertain, contradicted
 from reloj153 import train
 from desarrollo139 import summary
 
@@ -22,19 +22,23 @@ def main(dry):
             np.testing.assert_array_equal(g["consider"], mask)
             risk = np.ones(len(a))
             risk[mask] = g["risk"]
+            conflict = np.zeros(len(a), bool)
+            conflict[mask] = contradicted(g)
     else:
-        risk = uncertain(
+        risk, conflict = uncertain(
             np.concatenate([np.load(source(k) / "x.npy") for k in PAST]), mask
         )
     gate, tests = learn(n, m, f, risk, old)
-    sel, _ = decide(n, m, f, risk, old["previous"], gate)
-    assert np.all(sel[a]) and not np.any(sel & ~old["ok"])
+    sel, _ = decide(n, m, f, risk, old["previous"], gate, conflict)
+    assert not np.any(sel & ~old["ok"])
     clock, clocks = train(old, h, z, o, n, sel)
     report = dict(
         earlier=summary(old, a),
         corrected148=summary(
             old, a | (mask & (risk + 0.012 * np.maximum(-m, 0) < 0.031))
         ),
+        veto=summary(old, a & ~sel),
+        added=summary(old, sel & ~a),
         selected=summary(old, sel),
         gate=gate["name"],
         clock=clock["name"],
