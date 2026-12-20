@@ -111,19 +111,19 @@ def decide(old, start, v, rule):
 
 def candidates():
     with np.load(HOME / "inspeccion.npz") as d:
-        v, t, cal, train = [d[k] for k in ("v", "t", "cal", "train")]
+        v, t, cal = [d[k] for k in ("v", "t", "cal")]
     r = json.loads((HOME / "etiquetas.json").read_text())
     y = np.array([a["T"] or 0 for a in r])
     old = np.array([(a["base"] or {}).get("t90", 0) for a in r])
     q = eligible(v)
     neg = (t <= 0) | (t > 9.9)
     # The additional optical controls from 80 are a stress check on known hands.
-    reject = (~train) & neg & q
+    reject = neg & q
     if not reject.any():
         raise ValueError("Sin controles elegibles")
     rules = []
     for j, s in enumerate(risk(v).T):
-        limit = float(s[reject].max() + 0.25)
+        limit = float(s[reject].max() + 0.50)
         mask = cal & q & (s > limit) & (old == 0)
         assert not np.any(mask & neg)
         for i, b in enumerate(clocks(v).T):
@@ -152,16 +152,17 @@ def candidates():
                         clock=i,
                         blend=w,
                         cut=limit,
-                        margin=0.25,
+                        margin=0.50,
                         objective=objective,
                         controls=int(reject.sum()),
                         add=int(add.sum()),
                         hits=int(good.sum()),
                         slow=int((add & (y >= 6)).sum()),
+                        slowHits=int((good & (y >= 6)).sum()),
                         mae=float(np.mean(err[ok])) if ok.any() else None,
                     )
                 )
-    return sorted(rules, key=lambda d: -d["objective"])
+    return sorted(rules, key=lambda d: (d["slowHits"] == 0, -d["objective"]))
 
 
 if __name__ == "__main__":
