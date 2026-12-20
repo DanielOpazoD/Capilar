@@ -1,0 +1,7 @@
+# 110 · ¿El vecindario del tejido informa sobre la fecha?
+
+El ciclo 109 permitió 40 aperturas en el ensayo por lotes históricos y una fue falsa. Su protección las bloqueó todas. Aquí se separan dos posibilidades. La forma espacial puede precisar una fecha ya aceptada aunque no sea suficiente para admitir otra. Se preselecciona en desarrollo cuánto corregir la fecha dentro de un margen de acuerdo conservando el origen. Las aperturas se contrastan contra el peor control elegible y un margen de 1,35 unidades de la puntuación. Se estudia también la regla sin veto global de desarrollo.
+
+La red compara 13 celdas con un grafo de vecindad en el atlas. Hay cuatro variantes de 123.485 parámetros cada una, sin intercambio, todos con todos, grafo permutado y vecinos anatómicos. Se igualan semillas por réplica. El intercambio depende de la calidad de registro. También se supervisan los cambios del contraste espacial. La regla usa una aproximación al medio retorno cromático por zona, tomando la media de las tres ventanas iniciales como amplitud local. Se mide su dispersión, sin imponer dirección de propagación.
+
+De Neon se toman la prueba contra permutaciones y la perturbación acromática. El control completo mantiene el orden de las salidas en el atlas. No garantiza invariancia total ante permutaciones. Un beneficio del conjunto no demuestra el valor de la geometría. Para eso se comparan las cuatro familias de redes por separado.
