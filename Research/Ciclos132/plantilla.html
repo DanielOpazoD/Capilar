@@ -201,8 +201,18 @@ footer{margin:22px 0}
  <div class="scroll"><table><thead><tr><th>Horizonte</th><th>Manos</th><th>Red</th><th>Sin cambio</th><th>Exponencial</th><th>En banda del 80 %</th></tr></thead><tbody id="forecastStats"></tbody></table></div>
  <small>Los grupos se definieron con la referencia simulada para evaluar. El modelo recibe imágenes y desconoce el grupo. La banda nominal del 80 % procede de los cuantiles 10 y 90 de las redes. Su cobertura real se muestra en la última columna.</small>
 </section>
+<section id="comparison" hidden>
+ <h2>¿Cuánto ayuda observar un segundo más?</h2>
+ <p>En 384 parejas de la misma mano y bajo la misma luz, un video alcanza el 90 % y el otro se detiene. Se compara cuál recibe el pronóstico de mayor recuperación un segundo después. Cada empate cuenta como medio acierto.</p>
+ <div class="scroll"><table><thead><tr><th>Centro de ventana</th><th>Orden correcto</th><th>Empates</th><th>Brecha real</th><th>Brecha prevista</th></tr></thead><tbody id="twins"></tbody></table></div>
+ <small>Prueba exploratoria con 96 manos. Las brechas son promedios en puntos porcentuales. A los 5,75 s, las 232 parejas que aún tenían idéntica recuperación simulada empataron. Ordenar dos videos es más sencillo que confirmar el T90 de uno solo.</small>
+ <h3>Si se congela el color, ¿basta el tiempo?</h3>
+ <p>Solo para esas 232 parejas de 58 manos, repetimos la prueba cambiando las señales posteriores a la ventana de 5,75 s. Al intercambiar el color de las trece zonas entre los dos videos, la red suele invertir el orden. Al cambiar solo las referencias de iluminación, lo conserva en la mayoría de las parejas.</p>
+ <div class="scroll"><table><thead><tr><th>Centro de ventana</th><th>Original</th><th>Perfil congelado</th><th>Color intercambiado</th><th>Referencias intercambiadas</th></tr></thead><tbody id="swap"></tbody></table></div>
+ <small>Se intercambian datos derivados de las imágenes. Una puntuación de 50 % con el perfil congelado significa que todas las parejas empataron. A los 8,75 s ya han ocurrido todos los cruces de este reto.</small>
+</section>
 <section><h2>¿Qué significa una detención?</h2><p>El simulador puede detener la recuperación justo antes del 90 %. Una señal casi completa puede parecerse a otra que ya cruzó. Por eso comparamos también los falsos de cada lector video por video. La precisión entre cifras válidas excluye los falsos y las abstenciones.</p></section>
-<footer>Investigación · <a href="README.md">Informe</a> · <a href="Tablas.md">Tablas</a> · <a href="Protocolo.md">Criterios</a> · <a href="r137/Dictamen.json">Decisión</a></footer>
+<footer>Investigación · <a href="README.md">Informe</a> · <a href="Tablas.md">Tablas</a> · <a href="Pronostico.md">Pronóstico</a> · <a href="Protocolo.md">Criterios</a> · <a href="r137/Dictamen.json">Decisión</a></footer>
 </main>
 <script>
 'use strict';
@@ -289,7 +299,7 @@ function updateMap(i,j,c){
 }
 $('channel').onchange=move;
 function answers(){
- const note=pair[0].ref!=null && pair[0].ref===pair[1].ref?'El T90 simulado es idéntico en ambas tomas. Compara si los cambios de imagen modificaron la decisión o la fecha.':'';
+ const note=pair[0].seed===6300056&&pair[0].title==='Recuperación'?'Los dos archivos son idénticos byte a byte. En A el simulador cruzó el 90 % y en B se detuvo. La compresión eliminó la diferencia. El lector no tiene información para distinguirlos.':pair[0].ref!=null && pair[0].ref===pair[1].ref?'El T90 simulado es idéntico en ambas tomas. Compara si los cambios de imagen modificaron la decisión o la fecha.':'';
  $('episode').hidden=!note;
  $('episode').textContent=note;
  const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
@@ -387,6 +397,9 @@ function videos(){
 }
 function select(i){
  pause();round=data[i];
+ $('swap').innerHTML=Object.keys(report.twins).map(t=>'<tr><td>'+sec(+t)+'</td>'+['observed','frozen','swapRGB','swapReferences'].map(k=>'<td>'+pct(report.swap[k][t].win)+'</td>').join('')+'</tr>').join('');
+ $('comparison').hidden=round.bank!=='estres';
+ $('twins').innerHTML=Object.entries(report.twins).map(([t,{all:a}])=>'<tr><td>'+sec(+t)+'</td><td>'+pct(a.win)+'</td><td>'+a.ties+'</td><td>'+fmt(100*a.gap)+'</td><td>'+fmt(100*a.estimate)+'</td></tr>').join('');
  document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
  $('csv').href='r137/Lecturas'+round.tag+'.csv';
  $('pair').innerHTML=round.scenes.map((s,j)=>'<option value="'+j+'">'+s.name+'</option>').join('');

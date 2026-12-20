@@ -47,7 +47,7 @@ def examples(k, bank, rr):
             ("Lento y detención", 2, 3),
             ("Mismo inicio, distinto final", 2, 7),
             ("Dos respuestas rápidas", 0, 6),
-            ("Breve y detención", 0, 1),
+            ("Falso compartido", 0, 1),
             ("Pulpejo sin cambio", 4, 5),
             ("Destello", 3, 8),
             ("Cambio de color", 3, 9),
@@ -58,7 +58,7 @@ def examples(k, bank, rr):
         titles = ["Original", "Original", "Deriva", "Deriva"]
         requests = [
             ("Mismo relleno", 0, 2),
-            ("Dos detenciones", 1, 3),
+            ("Falso nuevo y detención", 1, 3),
             ("Respuesta más larga", 0, 2),
         ]
     else:
@@ -70,11 +70,14 @@ def examples(k, bank, rr):
             ("Movimiento", 0, 4),
             ("Ambos cambios", 0, 6),
             ("Dos controles", 1, 7),
+            ("Mismos píxeles, dos desenlaces", 0, 1),
         ]
     values = []
     for j, (name, a, b) in enumerate(requests):
 
         def rank(h):
+            if bank == "estres" and j == 4:
+                return h[0]["seed"] == 6300056
             pair = [h[a], h[b]]
             z = [score(r, r["event"]) for r in pair]
             prev = [score(r, r["base"]) for r in pair]
@@ -135,7 +138,7 @@ def examples(k, bank, rr):
                     trace=trace,
                     zero=r["start"],
                     seed=r["seed"],
-                    title=titles[slot],
+                    title=(["Recuperación","Detención"][slot] if bank=="estres" and j==4 else titles[slot]),
                     ref=r["T"],
                     reason=r["reason"],
                     glove=r["glove"],
@@ -179,6 +182,8 @@ def main():
         tests=tests,
         approved=read("Dictamen.json")["passAll"],
         forecast=read("Pronostico.json"),
+        twins=read("Gemelos.json"),
+        swap=read("Intercambio.json"),
     )
     (ROOT / "Panel.html").write_text(
         (ROOT / "plantilla.html")

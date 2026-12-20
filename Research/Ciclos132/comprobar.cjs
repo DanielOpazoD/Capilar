@@ -37,7 +37,11 @@ async function main() {
       for(const i of [0,1,2]){
         await page.locator('nav button').nth(i).click()
         assert.equal(await page.locator('#bins article').count(),4)
-        const n=[9,3,4][i]
+        assert.equal(await page.locator('#comparison').isVisible(), i===2)
+        assert.equal(await page.locator('#twins tr').count(),4)
+        assert.equal(await page.locator('#swap tr').count(),4)
+        assert.match(await page.locator('#swap tr').last().textContent(), /89,7 %/)
+        const n=[9,3,5][i]
         assert.equal(await page.locator('#pair option').count(),n)
         for(let j=0;j<n;j++){
           await page.selectOption('#pair',String(j))
@@ -90,7 +94,7 @@ async function main() {
       if(process.env.CAPTURAS) await page.screenshot({path:path.join(process.env.CAPTURAS,'panel-'+width+'.png')})
     }
     assert.deepEqual(errors,[])
-    console.log('Tres bancos, 32 clips, tres curvas, filtros y reproducción verificados en dos anchos.')
+    console.log('Tres bancos, 34 clips, tres curvas, filtros y reproducción verificados en dos anchos.')
   }finally{await browser.close()}
 }
 main().catch(err=>{console.error(err);process.exitCode=1})

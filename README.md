@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+En los [ciclos 132–136](Research/Ciclos132/README.md) se estudiaron los últimos diez puntos de recuperación y la confianza en nueve estimaciones del T90. En el reto de luz y movimiento el 136 acertó 50 de 64 lecturas frente a 43 de 53 del 85. Aumentaron los errores grandes y apareció un falso nuevo en el banco de deriva. Se mantiene el 85 como referencia de investigación. [Laboratorio de 34 videos](Research/Ciclos132/Panel.html) · [Pronóstico del color](Research/Ciclos132/Pronostico.md).
+
 En los [ciclos 126–130](Research/Ciclos126/README.md) se separó la admisión de la fecha propuesta. El 130 acertó 95 de 106 cifras en la prueba general, frente a 88 de 104 del 85. En el desafío de 6 a menos de 8 s acertó 52 de 62 frente a 54 de 59. No añadió falsos y se mantuvo una detención mal interpretada. Sigue el 85 como referencia de investigación. [Laboratorio de los tres bancos](Research/Ciclos126/Panel.html) · [Resultados por tramo](Research/Ciclos126/Tablas.md).
 
 En los [ciclos 120–124](Research/Ciclos120/README.md) se estimó el color residual en trece zonas. El candidato 124 obtuvo 15 aciertos en 19 cifras frente a 10 en 11 del 85 entre 128 recuperaciones lentas simuladas. Se mantuvieron los dos falsos del 85 y uno lo evitaba el 82B. La proporción de aciertos bajó y se mantiene el lector 85 como referencia de investigación. [Abrir laboratorio con 32 videos](Research/Ciclos120/Panel.html).
