@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+En los [ciclos 126–130](Research/Ciclos126/README.md) se separó la admisión de la fecha propuesta. El 130 acertó 95 de 106 cifras en la prueba general, frente a 88 de 104 del 85. En el desafío de 6 a menos de 8 s acertó 52 de 62 frente a 54 de 59. No añadió falsos y se mantuvo una detención mal interpretada. Sigue el 85 como referencia de investigación. [Laboratorio de los tres bancos](Research/Ciclos126/Panel.html) · [Resultados por tramo](Research/Ciclos126/Tablas.md).
+
 En los [ciclos 120–124](Research/Ciclos120/README.md) se estimó el color residual en trece zonas. El candidato 124 obtuvo 15 aciertos en 19 cifras frente a 10 en 11 del 85 entre 128 recuperaciones lentas simuladas. Se mantuvieron los dos falsos del 85 y uno lo evitaba el 82B. La proporción de aciertos bajó y se mantiene el lector 85 como referencia de investigación. [Abrir laboratorio con 32 videos](Research/Ciclos120/Panel.html).
 
 Los [ciclos 114–118](Research/Ciclos114/README.md) compararon el seguimiento del tejido, las referencias de luz y los errores compartidos de dos relojes. En 384 recuperaciones simuladas, el candidato 117 pasó de 69 a 74 aciertos frente al 85. Conservó los dos falsos del 85 y uno de ellos lo evitaba el 82B. Se mantiene el 85 como referencia de investigación. La guía previa de luz en iPhone es independiente del motor. [Laboratorio local con 28 videos](Research/Ciclos114/Panel.html).
