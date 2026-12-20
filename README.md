@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 96–100](Research/Ciclos96/README.md) reconstruyeron el cambio de color bajo luz constante en 13 zonas del pulpejo. En 384 recuperaciones simuladas, el 99 obtuvo 88 aciertos frente a 83 del 85. Añadió un falso en 576 controles y empeoró el error desde 6 s. Se conserva el 85 como referencia de investigación. El [laboratorio interactivo](Research/Ciclos96/Panel.html) muestra el falso junto a la misma detención sin el cambio de luz.
+
 Los [ciclos 90–94](Research/Ciclos90/README.md) separaron luz y movimiento en un [laboratorio de 60 ejemplos](Research/Ciclos90/Panel.html). La prueba de confirmación conservó 81 aciertos de 384 recuperaciones y los mismos dos falsos en 576 controles. El error medio de 91 fue de 0,269 s frente a 0,266 s en 85. Se mantiene 85 como comparador de investigación. En el reto factorial, añadir luz móvil redujo de 14 a 5 las cifras obtenidas de las mismas 48 recuperaciones. Las aplicaciones no cambian.
 
 Los [cinco ciclos 84–88 y su confirmación](Research/Ciclos84/README.md) entrenaron 60 redes y compararon siete lectores sobre las mismas 96 manos simuladas nuevas. El 85 dio 109 cifras válidas y 95 aciertos frente a 105 y 92 del 82B en 384 videos positivos. El error subió de 0,256 a 0,265 s. Los dos falsos se mantuvieron en los mismos controles de 576. No se confirmó una mejora conjunta ni se cambió la app. [Laboratorio interactivo](Research/Ciclos84/Panel.html).

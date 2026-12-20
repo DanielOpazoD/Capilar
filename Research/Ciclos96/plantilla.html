@@ -37,6 +37,9 @@ input{accent-color:#006b62;flex:1;min-width:100px}footer{margin-top:22px;font-si
 <small>El selector de duración también modifica esta tabla. La precisión es la fracción de cifras válidas que acertaron. Se muestran todos los lectores, incluso los descartados. La comparación secundaria no cambia el resultado de la selección. <a href="r101/Comun.csv">Descargar los tiempos</a></small></details>
 </section>
 <section><div class="row"><h2>Una mano, dos videos</h2><select id="pair" aria-label="Comparar videos"><option value="0">Relleno rápido</option><option value="1">Relleno lento</option><option value="2">Caso difícil</option><option value="3">Controles sin cruce</option></select></div>
+<div id="trap" hidden style="border-left:4px solid #bd611a;padding:0 14px;margin:16px 0"><strong>La luz cambió después de la fecha que asignó el reloj.</strong>
+<p>En ambos videos la recuperación se detuvo en 89,14 %. Solo a la izquierda cambia el color de la luz a partir de 9,10 s. El lector usó lo que vio hasta 9,90 s y asignó retrospectivamente un T90 de 8,71 s. A la derecha se abstuvo.</p>
+<div class="row"><button id="before">Antes del cambio · 8,70 s</button><button id="tint">Inicio del cambio · 9,10 s</button><button id="issue">Decisión · 9,90 s</button><a href="r101/Falso.json">Datos del fallo</a></div></div>
 <div id="films" class="split"></div>
 <div class="row"><span id="t"></span><small id="truth"></small></div>
 <div class="scale" style="margin:12px 0"><button id="run">Reproducir</button><input type="range" id="seek" min="0" max="300" value="0" aria-label="Cuadro desde la retirada"><button id="jump">Ir al T90</button></div>
@@ -83,7 +86,7 @@ function stats(){
  const z=round.common[k],r=z[$('band').value];return '<tr><td>'+k+'</td><td>'+pct(r.coverage)+'</td><td>'+r.hit+' / '+r.crossings+'</td><td>'+pct(r.precision)+'</td><td>'+num(r.mae,3)+' s</td><td>'+z.all.fp+'</td></tr>'}).join('');
  const q=round.metrics[$('band').value],a=q.event,b=q.base;
  $('group').textContent='Capilar '+label(round.current)+' frente a '+label(round.baseline);
- $('tiles').innerHTML=[['Cobertura',pct(a.coverage),'Antes · '+pct(b.coverage)],['Aciertos',a.hit+' / '+a.crossings,'Antes · '+b.hit],['Error medio',a.mae==null?'—':num(a.mae,3)+' s','Antes · '+num(b.mae,3)+' s'],['Falsos del lote',round.after+' total'+(round.after===1?'':'es'),round.new+' nuevos · '+round.control+' controles']].map(([l,v,s])=>'<div class="tile"><small>'+l+'</small><b>'+v+'</b><span>'+s+'</span></div>').join('');
+ $('tiles').innerHTML=[['Cobertura',pct(a.coverage),'Antes · '+pct(b.coverage)],['Aciertos',a.hit+' / '+a.crossings,'Antes · '+b.hit],['Error medio',a.mae==null?'—':num(a.mae,3)+' s','Antes · '+num(b.mae,3)+' s'],['Falsos del lote',round.after+' total'+(round.after===1?'':'es'),round.new+(round.new===1?' nuevo · ':' nuevos · ')+round.control+' controles']].map(([l,v,s])=>'<div class="tile"><small>'+l+'</small><b>'+v+'</b><span>'+s+'</span></div>').join('');
  const row=(l,r)=>'<tr><td>'+l+'</td><td>'+r.valid+' / '+r.crossings+'</td><td>'+r.hit+' / '+r.valid+'</td><td>'+num(r.mae,3)+' s</td><td>'+r.pair+' / '+r.n+'</td></tr>';
  $('rows').innerHTML=row('82B',q.origin)+row('85',q.anchor)+(round.baseline===85?'':row(label(round.baseline)+' · anterior',b))+row(label(round.current)+' · prueba',a);
 }
@@ -95,7 +98,9 @@ function videos(){
  const time=(l,z)=>'<div class="reading"><small>'+l+'</small><b class="'+(z==null?'':a.ref!=null&&Math.abs(a.ref-z)<.5?'good':'bad')+'">'+sec(z)+'</b></div>';
  return '<div class="clip"><video preload="auto" muted playsinline aria-label="'+a.title+'" src="'+a.file+'"></video><div><h3>'+a.title+'</h3>'+time('Capilar '+label(round.baseline),a.old)+time('Capilar '+label(round.current),a.new)+'</div></div>'}).join('');
  $('truth').textContent=(t==null?'Sin cruce':('T90 simulado · '+sec(t)))+' · '+(pair[0].glove?'Con guante':'Sin guante');
- $('jump').hidden=t==null;seek(t==null?150:t*30)
+ const trap=round.k===101 && $('pair').value==='3';
+ $('trap').hidden=!trap;
+ $('jump').hidden=t==null;seek(trap?297:t==null?150:t*30)
 }
 function select(i){
  round=data[i];$('title').textContent=round.title;$('notes').textContent=round.note;
@@ -149,5 +154,6 @@ function order(){
  return '<div style="display:grid;align-items:center;gap:10px;grid-template-columns:30px 1fr 112px;margin:8px 0"><b>'+k+'</b><div style="height:12px;background:#edf3f4;border-radius:3px"><div style="height:100%;background:#00796f;border-radius:3px;width:'+100*f+'%"></div></div><small>'+v.ordered+'/'+v.n+' · '+pct(f)+'</small></div>'}).join('')
 }
 $('challenge').onchange=order;order();
-select(5)
+for(const [id,f] of [['before',261],['tint',273],['issue',297]]) $(id).onclick=()=>{pause();seek(f)};
+$('pair').value='3';select(5)
 </script></body></html>

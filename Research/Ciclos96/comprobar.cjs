@@ -23,6 +23,11 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     assert.ok(!/NaN|undefined|Infinity/.test(await p.locator('body').innerText()))
    }
   }
+  assert.equal(await p.locator('#trap').isVisible(),true)
+  for (const [id,f] of [['before',261],['tint',273],['issue',297]]) {
+   await p.click('#'+id)
+   assert.equal(await p.locator('#seek').inputValue(),String(f))
+  }
   await p.locator('summary').click()
   assert.equal(await p.locator('#common tr').count(),7)
   await p.locator('summary').click()
