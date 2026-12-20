@@ -44,8 +44,8 @@ def verify():
     a = audit(data)
     assert a == read("auditoria/Pares.json")
     assert (
-        a["global"]["slow"]["crossings"] == 160
-        and a["global"]["all"]["controls"] == 720
+        a["global"]["slow"]["81"]["crossings"] == 160
+        and a["global"]["all"]["81"]["controls"] == 720
     )
     challenge = read("Reto.json")
     assert len(challenge) == 144 and {r["seed"] for r in challenge} == set(

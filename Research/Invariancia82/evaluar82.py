@@ -147,7 +147,7 @@ def main():
     save("Lecturas.json", rr)
     table(rr, "Comparacion.csv")
     report = audit(rr)
-    assert report["global"]["slow"]["crossings"] == 160
+    assert report["global"]["slow"]["81"]["crossings"] == report["global"]["slow"]["82"]["crossings"] == 160
     save("auditoria/Pares.json", report)
     result = dict(
         decision=advance(report),
