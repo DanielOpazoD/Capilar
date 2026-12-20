@@ -1,0 +1,5 @@
+El error neto ya es bajo (<1,8) y el destello no empeora el orden (42/48 ante 41/48 en larga). El cuello de botella está en falsa recuperación cromática (36/48) y baja cobertura lenta (6 emitidos), no en reconstruir ventanas aisladas.
+
+Arquitectura: la hipótesis dual funciona si suma contraste espacial y memoria causal sin índice absoluto. Sustrae primero reflejo aditivo no negativo; en logaritmos, separa la deriva cromática compartida (anillo y falange) de la absorción hemoglobínica en las 13 centrales, guiada por intermedias y seguimiento. Desacopla el reloj: probabilidad de cruce real y error esperado de T90 entrenado en residuos fuera de muestra por mano, evitando sobreconfianza. Un umbral único de error al emitir castigaría lentos desde 6 s.
+
+Comparación óptima: aísla datos y diseño con 97 original y factorial 2×2 en 5052 perfiles (97 reentrenado, óptica dual, reloj autoevaluado, 98 completo). Calibra umbrales a cero falsos por validación agrupada por mano, nunca en los 480 videos, evaluando riesgo-cobertura, cobertura lenta, aciertos <0,5 s, MAE, clase 9 y bootstrap por mano.

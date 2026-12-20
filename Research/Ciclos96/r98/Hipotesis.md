@@ -1,0 +1,5 @@
+# 98 · Competencia entre dos representaciones ópticas
+
+El ciclo 97 añadió dos aciertos en una misma mano. En 98 ampliamos de 2.671 a 5.052 los perfiles de aprendizaje, siempre disjuntos de la calibración y el examen. Una rama usa las log-razones verde/rojo y azul/rojo. La otra prioriza el contraste lineal y el cambio de color corregido por referencias. Ambas comparten contexto periférico y calidad. Dos familias fuerzan una u otra rama, y dos aprenden una ponderación por región. Se estima el error absoluto del reloj con una salida de escala. No equivale a calibración fuera de muestra ni a una descomposición física única del brillo. Calibramos el corte en otras manos.
+
+Siguiendo la objeción de Neon, se permite mayor incertidumbre prevista en lecturas desde 6 s. La discrepancia entre ramas cerca del final penaliza la confianza. Las diferencias frente a 97 pueden deberse tanto a la arquitectura como a la cantidad de datos. No interpretaremos esa diferencia como efecto aislado de un componente.
