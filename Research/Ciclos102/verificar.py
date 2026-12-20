@@ -72,21 +72,28 @@ def check():
             champion = k
         print(k, len(rows), stats["pass"], flush=True)
     assert len(used) == 336 and len(keys) == 3360
-    verify_stress(used, keys, champion)
+    verify_stress(used, keys, champion, "Reto", 96, 4)
+    verify_stress(used, keys, champion, "Deriva", 48, 2)
+    assert len(keys) == 4320 and len(used) == 480
+    assert read(ROOT / "r107/Dictamen.json")["cumple"] == decision()
+
     print("Confirmación de", champion, "verificada. Seis lotes disjuntos y 60 redes.")
 
 
-def verify_stress(used, keys, champion):
+def verify_stress(used, keys, champion, title, n, arms):
     out = ROOT / "r107"
-    rr = read(out / "LecturasReto.json")
-    data = read(out / "Reto.json")
+    rr = read(out / f"Lecturas{title}.json")
+    data = read(out / f"{title}.json")
     assert data["winner"] == champion
-    assert len(rr) == 768 and len({r["seed"] for r in rr}) == 96
+    assert len(rr) == n * arms * 2 and len({r["seed"] for r in rr}) == n
     assert not ({r["seed"] for r in rr} & used)
-    assert len({r["key"] for r in rr} - keys) == 768
+    assert len({r["key"] for r in rr} - keys) == n * arms * 2
+    keys.update(r["key"] for r in rr)
+    used.update(r["seed"] for r in rr)
+    assert len(data["arms"]) == arms
     for name, part in list(data["arms"].items()) + [("total", data["globalStats"])]:
         rows = [r for r in rr if name == "total" or r["condition"] == name]
-        assert len(rows) == (768 if name == "total" else 192)
+        assert len(rows) == (len(rr) if name == "total" else n * 2)
         fp = {}
         for method in ("origin", "base", "event"):
             metrics = part[method]
@@ -102,7 +109,21 @@ def verify_stress(used, keys, champion):
                 assert metrics["mae"] is None
         assert set(part["new"]) == fp["event"] - fp["base"]
         assert set(part["newOrigin"]) == fp["event"] - fp["origin"]
-    print("Reto factorial y comparadores verificados")
+    print(title, "y comparadores verificados")
+
+
+def decision():
+    folder = ROOT / "r107"
+    main = read(folder / "Pares.json")
+    z = main["global"]["all"]
+    extra = [
+        read(folder / f"{name}.json")["globalStats"] for name in ["Deriva", "Reto"]
+    ]
+    return (
+        main["pass"]
+        and z["event"]["coverage"] > z["base"]["coverage"]
+        and all(not v["new"] and not v["newOrigin"] for v in extra)
+    )
 
 
 if __name__ == "__main__":

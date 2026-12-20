@@ -8,19 +8,26 @@ sys.path.insert(0, str(ROOT / "auditoria"))
 from medir import score
 
 
-def evaluate():
+def evaluate(bank):
+    factor = bank == "estres"
+    title = "Reto" if factor else "Deriva"
+    n = 96 if factor else 48
+    conditions = (
+        ["limpio", "luz", "movimiento", "ambos"] if factor else ["original", "deriva"]
+    )
+
     out = ROOT / "r107"
     winner = read(out / "Cierre.json")["champion"]
     read(out / "Pares.json")
-    rows, a = dataset("estres")
+    rows, a = dataset(bank)
     events, why = run(winner, a)
     for r in rows:
         i = r["idx"]
         r["base"] = r["anchor"]
         r["event"] = events[i] if i is not None else r["origin"]
         r["reason"] = why[i] if i is not None else "sin perfil"
-        r["condition"] = ["limpio", "luz", "movimiento", "ambos"][r["slot"] // 2]
-    assert len(rows) == 768 and len({r["seed"] for r in rows}) == 96
+        r["condition"] = conditions[r["slot"] // 2]
+    assert len(rows) == n * 2 * len(conditions) and len({r["seed"] for r in rows}) == n
 
     def stats(rr):
         res = {}
@@ -41,17 +48,15 @@ def evaluate():
             newOrigin=sorted(false["event"] - false["origin"]),
         )
 
-    arms = {
-        c: stats([r for r in rows if r["condition"] == c])
-        for c in ["limpio", "luz", "movimiento", "ambos"]
-    }
+    arms = {c: stats([r for r in rows if r["condition"] == c]) for c in conditions}
     pairs = {}
     for r in rows:
         pairs.setdefault(r["seed"], {})[r["slot"]] = r
     stable = {}
     for method in ("base", "event"):
         group = [
-            [score(h[j], h[j][method]) for j in (0, 2, 4, 6)] for h in pairs.values()
+            [score(h[j], h[j][method]) for j in range(0, len(conditions) * 2, 2)]
+            for h in pairs.values()
         ]
         shared = [g for g in group if all(z["valid"] for z in g)]
         stable[method] = dict(
@@ -61,9 +66,9 @@ def evaluate():
             anyHit=sum(any(z["hit"] for z in g) for g in group),
         )
     data = dict(winner=winner, arms=arms, globalStats=stats(rows), stable=stable)
-    write(out / "Reto.json", data)
-    write(out / "LecturasReto.json", rows)
-    with (out / "Reto.csv").open("w") as f:
+    write(out / f"{title}.json", data)
+    write(out / f"Lecturas{title}.json", rows)
+    with (out / f"{title}.csv").open("w") as f:
         w = csv.writer(f)
         w.writerow(
             [
@@ -88,9 +93,10 @@ def evaluate():
                     r["reason"],
                 ]
             )
-    print(data)
+    print(title, data["globalStats"])
 
 
 if __name__ == "__main__":
     torch.set_num_threads(1)
-    evaluate()
+    evaluate("estres")
+    evaluate("deriva")

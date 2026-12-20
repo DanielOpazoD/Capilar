@@ -63,7 +63,7 @@ def features(a, out):
 def choose(ev, old, t, shifts, *, margins=(0.65, 1.2, 2.0, 3.0, 4.0, 6.0, 100.0)):
     scores, times, ok = ev
     controls = (t < 0) | (t + shifts > 9.9)
-    peaks = [float(max(0, s[controls & ok].max(initial=-np.inf))) for s in scores.T]
+    peaks = [float(max(0, s[controls & ok].max(initial=0))) for s in scores.T]
 
     def variants():
         yield dict(route=0, clock=0, cut=1e6), old
