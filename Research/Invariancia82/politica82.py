@@ -197,6 +197,10 @@ def develop(rr, z, old, phys, net):
                         ntrain=int(train.sum()),
                         ncal=int(cal.sum()),
                         controls=int(veto.sum()),
+                        slowMAE=float(err[valid & (y >= 6)].mean())
+                        if (valid & (y >= 6)).any()
+                        else None,
+                        slowValid=int((valid & (y >= 6)).sum()),
                         slowHits=int((hit & (y >= 6)).sum()),
                         slowAdded=int((added & hit & (y >= 6)).sum()),
                     )
@@ -204,7 +208,23 @@ def develop(rr, z, old, phys, net):
     rules.sort(key=lambda a: -a["score"])
     np.savez_compressed(HERE / "selector.npz", **w)
     (HOME / "candidates.json").write_text(json.dumps(rules, indent=1))
-    return rules[0]
+    # Filtro de seguridad adoptado tras la primera comparación de desarrollo.
+    # Mantener intactas las mediciones y exigir mejora también del error en lentos.
+    known = cal & ~negative & (before > 0)
+    slow = known & (y >= 6)
+    previous_error = abs(before - y)
+
+    def safe(r):
+        return (
+            r["weight"] == 0
+            and r["slowAdded"] > 0
+            and r["mae"] <= previous_error[known].mean()
+            and r["slowMAE"] <= previous_error[slow].mean()
+            and r["hits"] / r["valid"] >= (previous_error[known] < 0.5).mean()
+            and r["slowHits"] / r["slowValid"] >= (previous_error[slow] < 0.5).mean()
+        )
+
+    return next(r for r in rules if safe(r))
 
 
 if __name__ == "__main__":
