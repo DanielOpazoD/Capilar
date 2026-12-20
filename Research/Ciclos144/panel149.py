@@ -32,6 +32,7 @@ SCENES = {
     ],
     "estres": [
         ("Cruce bajo un foco móvil", 0, 2, "hit"),
+        ("Mismo MP4, dos desenlaces", 0, 1, "identical"),
         ("Movimiento de cámara", 0, 4, "switch"),
         ("Foco móvil y cámara en movimiento", 0, 6, "gap"),
         ("Dos controles", 1, 7, "false"),
@@ -153,6 +154,18 @@ def examples(bank, rows, level, sigma, target):
 
     result, used = [], set()
     for j, (name, first, second, preference) in enumerate(SCENES[bank]):
+        if preference == "identical":
+            twin = json.loads((ROOT / "simulador/IntegridadGlobal.json").read_text())[
+                "byteIdenticalPairs"
+            ][0]
+            pair = [hands[twin["seed"]][slot] for slot in twin["slots"]]
+            clips = [pack(r, j, side) for side, r in enumerate(pair)]
+            assert (ROOT / clips[0]["file"]).read_bytes() == (
+                ROOT / clips[1]["file"]
+            ).read_bytes()
+            assert clips[0]["deficit"] == clips[1]["deficit"]
+            result.append({"name": name, "clips": clips})
+            continue
         choices = []
         for seed, hand in sorted(hands.items()):
             a, b = first, second

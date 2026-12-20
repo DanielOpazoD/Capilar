@@ -150,6 +150,7 @@ footer{margin-top:16px}
   <div><h2>Dos tomas de la misma mano</h2><small id="meta"></small></div>
   <select id="pair" aria-label="Pareja de videos"></select>
  </div>
+ <p id="identical" hidden><strong>El archivo de video es idéntico.</strong> En A el simulador cruzó el 90 % a los 6,01 s. En B se detuvo al 88,1 %. La compresión borró una diferencia máxima de un nivel de color sobre 255. Alterna A y B para comprobar qué cambia en la curva del simulador y qué puede observar el lector.</p>
  <div class="work">
   <div class="media" id="films" aria-label="Elige una toma para ver sus curvas"></div>
   <div>
@@ -393,6 +394,7 @@ function focusClip(i){
 function pair(){
  pause();geom=null;
  clips=bank.scenes[+$('pair').value].clips;
+ $('identical').hidden=clips[0].seed!==6900052||clips[0].target===null||bank.scenes[+$('pair').value].name!=='Mismo MP4, dos desenlaces';
  const first=clips[0];
  $('meta').textContent='Mano '+first.seed+' · '+(first.glove?'Con guante':'Sin guante')+' · Elige A o B para ver sus curvas';
  $('films').innerHTML=clips.map((r,j)=>

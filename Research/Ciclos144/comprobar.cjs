@@ -44,10 +44,11 @@ async function main() {
         assert.equal(await page.locator('#bins article').count(),4)
         assert.equal(await page.locator('#tiles b').count(),4)
         assert.ok(existsSync(await page.locator('#csv').getAttribute('href')))
-        const n=[5,9,3][i]
+        const n=[6,9,3][i]
         assert.equal(await page.locator('#pair option').count(),n)
         for(let j=0;j<n;j++){
           await page.selectOption('#pair',String(j))
+          assert.equal(await page.locator('#identical').isVisible(),i===0 && j===1)
           await ready()
           await clean()
           assert.equal(await page.locator('#decisions .flex').count(),10)
@@ -103,7 +104,7 @@ async function main() {
       await page.locator('summary').first().click()
     }
     assert.deepEqual(failures,[])
-    console.log('Tres bancos y 34 videos verificados en 350 y 1100 px. Curvas, filtros, datos y reproducción sincronizada.')
+    console.log('Tres bancos y 36 videos verificados en 350 y 1100 px. Curvas, filtros, datos y reproducción sincronizada.')
   } finally {
     await browser.close()
   }
