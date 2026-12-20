@@ -1,0 +1,76 @@
+{
+ "trainHands": 8,
+ "testHands": 7,
+ "todas": {
+  "n": 41496,
+  "positive": 11751,
+  "base": {
+   "hits": 10750,
+   "false": 4577,
+   "missed": 1001,
+   "brier": 0.10581445303667528,
+   "auc": 0.9273442749742767
+  },
+  "model": {
+   "hits": 7852,
+   "false": 1824,
+   "missed": 3899,
+   "brier": 0.09164664939681334,
+   "auc": 0.9466711552207607
+  }
+ },
+ "codec": {
+  "n": 13832,
+  "positive": 0,
+  "base": {
+   "hits": 0,
+   "false": 10,
+   "missed": 0,
+   "brier": 0.0005301715828031618,
+   "auc": null
+  },
+  "model": {
+   "hits": 0,
+   "false": 0,
+   "missed": 0,
+   "brier": 5.0822762348322316e-05,
+   "auc": null
+  }
+ },
+ "calida": {
+  "n": 13832,
+  "positive": 11751,
+  "base": {
+   "hits": 10750,
+   "false": 260,
+   "missed": 1001,
+   "brier": 0.07119293961399226,
+   "auc": 0.953102215354314
+  },
+  "model": {
+   "hits": 7852,
+   "false": 125,
+   "missed": 3899,
+   "brier": 0.19863602051564788,
+   "auc": 0.9402371963722167
+  }
+ },
+ "rodilla": {
+  "n": 13832,
+  "positive": 0,
+  "base": {
+   "hits": 0,
+   "false": 4307,
+   "missed": 0,
+   "brier": 0.24572024791323036,
+   "auc": null
+  },
+  "model": {
+   "hits": 0,
+   "false": 1699,
+   "missed": 0,
+   "brier": 0.07625310491244383,
+   "auc": null
+  }
+ }
+}
