@@ -1,7 +1,7 @@
 import unittest
 import torch
 import numpy as np
-from red82 import Net, loss
+from red82 import Net
 from banco82 import HOME, expand
 from entrenar82 import train, assign
 
