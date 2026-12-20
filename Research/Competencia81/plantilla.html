@@ -1,0 +1,69 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Capilar 81 · Dos futuros del mismo tejido</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#133348;font:16px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto;padding:22px}header,.row,.options,.leg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #c9dbda}header b{font-size:21px;letter-spacing:-.5px}header i{display:inline-block;border-radius:9px;width:35px;height:35px;text-align:center;background:#00685e;color:white;font:700 26px/35px system-ui;margin-right:10px}header span{font-size:13px;color:#05675d;background:#dcf1eb;padding:6px 12px;border-radius:30px;font-weight:600}h1{font-size:clamp(27px,3.6vw,39px);letter-spacing:-.045em;line-height:1.1;margin:26px 0 12px}h2{font-size:20px;letter-spacing:-.02em;margin:0}p{color:#486173;margin:8px 0 15px}section{border-radius:18px;background:white;padding:21px;margin:20px 0;border:1px solid #d7e3e2}button,select{border-radius:9px;background:white;border:1px solid #bfd0d4;padding:9px 12px;color:inherit;font:600 14px system-ui;cursor:pointer;max-width:100%}button[aria-pressed=true],#play{background:#006c61;color:white;border-color:#006c61}.options,.leg{justify-content:flex-start;gap:7px}.grid{display:grid;grid-template-columns:190px 1fr;gap:24px;margin:19px 0}.grid>div{min-width:0}video{width:100%;aspect-ratio:9/16;display:block;max-height:335px;background:#132f41;border-radius:12px}.leg{font-size:13px;gap:15px;margin-top:12px}.leg b:before{content:"";display:inline-block;height:3px;width:14px;background:currentColor;margin:0 6px 4px 0}svg{width:100%;display:block;margin:8px 0}input{width:100%;accent-color:#00685e;margin:9px 0;cursor:pointer}small,.note,footer{font-size:13px;color:#486173}label{font-weight:600}.info{border-radius:12px;background:#eef6f5;padding:13px 16px;margin-top:12px}strong,a{color:#00685e}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:15px;margin:14px 0}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #dde7e9}th{font-size:13px;color:#486173}th:first-child,td:first-child{text-align:left}tbody tr:last-child{font-weight:bold;color:#00685e}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{background:#eef5f5;padding:14px;border-radius:12px}.stats b{display:block;font-size:23px;letter-spacing:-.03em}footer{padding:10px 0 20px}.numbers{display:flex;gap:15px;flex-wrap:wrap}.numbers b{font-size:17px}.numbers span{flex:1}.numbers small{display:block}img{width:100%;display:block}.amber{color:#984618}.green{color:#006c61}
+@media(max-width:710px){main{padding:12px}section{padding:13px}.grid{grid-template-columns:1fr;gap:15px}video{max-height:215px}.stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:1/-1}.numbers{gap:8px}.numbers b{font-size:15px}.leg{gap:10px;font-size:12px}button,select{padding:8px;font-size:13px}td,th{font-size:12px;padding:8px 4px}.options{gap:5px}}
+</style>
+<main><header><b><i>∿</i>Capilar 81</b><span>Investigación · Simulación</span></header>
+<h1>¿El color volverá o se detendrá?</h1>
+<p>Dos videos de la misma mano simulada comparten el comienzo. En uno el tejido alcanza el 90 % de recuperación. En el otro se detiene antes. Compara lo que predicen las redes con lo que sucede después.</p>
+<section>
+<div class="row"><h2>Dos futuros del mismo tejido</h2><div class="options"><select aria-label="Velocidad del relleno" id="case"><option value="0">Par rápido</option><option value="1" selected>Par lento</option></select><select id="clip" aria-label="Desenlace"><option value="0">Con cruce</option><option value="1">Detención</option></select></div></div>
+<div class="grid"><div><video playsinline preload="auto" muted aria-label="Video simulado de presión en el pulpejo"></video></div>
+<div><div class="row"><select id="zone" aria-label="Zona del pulpejo"><option value="-1">Promedio de 13 zonas</option></select><select id="horizon" aria-label="Horizonte de predicción"><option value="0">A 0,25 s</option><option value="1">A 0,75 s</option><option selected value="2">A 1,50 s</option></select></div>
+<div class="leg"><b>Observado</b><b class="green">A · Recuperación</b><b class="amber">B · Detención</b></div>
+<svg id="chart" viewBox="0 0 680 215" role="img" aria-label="Pronósticos y contraste verde observado en niveles de cámara"></svg>
+<div class="numbers"><span><small>Tiempo observado</small><b id="moment"></b></span><span><small>Inicio de divergencia</small><b id="fork"></b></span><span><small>Referencia T90</small><b id="actual"></b></span><span><small>Capilar 81 al final</small><b id="estimate"></b></span></div></div></div>
+<div class="row"><div class="options"><button id="play">Reproducir</button><button id="prev" aria-label="Retroceder una ventana">−</button><button id="next" aria-label="Avanzar una ventana">+</button></div><button id="jump">Ir a la divergencia</button></div>
+<input id="bar" type="range" min="0" max="37" step="1" value="20" aria-label="Ventana de observación">
+<div class="info" id="evidence"></div>
+<p class="note">Cada predicción se dibuja cuando vence su plazo. La línea vertical indica cuándo las curvas simuladas se separan. El contraste verde se calcula frente al reposo y dos referencias próximas. El lector usa además diferencias de color y la trayectoria de todas las zonas. Estos ejemplos se seleccionaron después del examen para mostrar el comportamiento del modelo.</p>
+</section>
+<section><div class="row"><h2>Resultados frente a 80C</h2><select id="group" aria-label="Grupo de evaluación"><option value="main">Ambos simuladores</option><option value="slow">Desde 6 s</option><option value="prueba">Contraste ampliado</option><option value="testigo">Simulador anterior</option><option value="inversion">Desafío de amplitud invertida</option></select></div>
+<p id="population"></p><div class="stats" id="stats"></div><div class="scroll"><table><thead><tr><th>Lector</th><th>Válidas / cruces</th><th>Aciertos / válidas</th><th>Error medio</th><th>Falsos</th></tr></thead><tbody id="summary"></tbody></table></div>
+<small>Un acierto requiere un error menor de 0,50 s. Se cuenta como falso emitir antes de la recuperación o durante un control sin cruce. El error medio se calcula solo en las mediciones válidas. El desafío está separado del examen de 720 videos.</small>
+<p id="decision" class="info"></p></section>
+<section><h2>¿Ayudó comparar los pronósticos?</h2><p>Se comparan cuatro entrenamientos en los mismos perfiles del examen principal antes de filtrar las cifras. Un Brier menor indica menor error al estimar la probabilidad de cruce.</p><div class="scroll"><table><thead><tr><th>Entrenamiento</th><th>Brier</th><th>Error global</th><th>Error en lentos</th></tr></thead><tbody id="training"></tbody></table></div>
+<p class="note">El clasificador de referencia que siempre asigna 1/3 de probabilidad obtiene aproximadamente 0,222 en un conjunto con un cruce por cada dos controles.</p></section>
+<section><h2>Tejido y luz de la cámara</h2><p>El simulador permite cambiar por separado el blanqueamiento del pulpejo y la exposición de la imagen, conservando el tiempo programado de recuperación.</p><img src="simulador/Contraste.svg" alt="Comparación de amplitud del cambio de verde y saturación por intervención"></section>
+<footer>Sin validación clínica · <a href="README.md">Informe</a> · <a href="Comparacion.csv">Resultados por video</a> · <a href="diagnostico/Pares.csv">Análisis por pareja</a></footer>
+</main>
+<script>
+const {items,summary}=__DATA__, $=s=>document.getElementById(s), n=(v,d=2)=>v==null?'—':v.toFixed(d).replace('.',','),sec=v=>v==null?'Sin cifra':n(v)+' s', line=a=>'<tr>'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>'
+const video=document.querySelector('video'),bar=$('bar'),item=()=>items[+$('case').value],film=()=>item().clips[+$('clip').value],avg=a=>+$('zone').value<0?a.reduce((b,c)=>b+c,0)/a.length:a[+$('zone').value]
+for(let i=0;i<13;i++)$('zone').add(new Option(i===0?'Centro':(i<=4?'Interior '+i:'Periferia '+(i-4)),i))
+function draw(seek=true){
+const f=film(),j=+$('horizon').value,k=[1,3,6][j],u=+bar.value,t=.5+.25*u,obs=f.curve.map(avg),pred=[0,1].map(h=>f.forecast.map(a=>avg(a.map(b=>b[j][h])))),limit=Math.max(5,...obs,...pred.flat()),floor=Math.min(-1,...obs,...pred.flat()),X=t=>50+61*t,Y=v=>176-152*(v-floor)/(limit-floor)
+const marker=item().fork+f.onset-f.start
+let svg=[floor,(floor+limit)/2,limit].map(v=>'<path d="M50 '+Y(v)+'H660" stroke="#dce5e8"/><text x="43" y="'+(Y(v)+5)+'" text-anchor="end">'+n(v,1)+'</text>').join('')
+for(let i=0;i<=10;i+=2)svg+='<text x="'+X(i)+'" y="203" text-anchor="middle">'+i+' s</text>'
+svg+='<path d="M'+X(marker)+' 20V177" stroke="#9d8f81" stroke-width="2" stroke-dasharray="3 5"/>'
+function curve(a,shift,color){
+const points=a.slice(0,Math.max(0,u+1-shift)).map((v,i)=>[X(.5+.25*(i+shift)),Y(v)])
+if(!points.length)return ''
+return '<polyline fill="none" stroke="'+color+'" stroke-width="'+(shift?3:4)+'" '+(shift?'stroke-dasharray="6 4"':'')+' points="'+points.map(v=>v.join(',')).join(' ')+'"/><circle cx="'+points.at(-1)[0]+'" cy="'+points.at(-1)[1]+'" r="4" fill="'+color+'"/>'
+}
+$('chart').innerHTML='<g font-size="16" fill="#486173">'+svg+curve(obs,0,'#133348')+curve(pred[0],k,'#008171')+curve(pred[1],k,'#b45120')+'</g>'
+$('moment').textContent=sec(t);$('fork').textContent=sec(marker);$('actual').textContent=f.truth===null?'Sin cruce':sec(f.truth);$('estimate').textContent=sec(f.out)
+if(seek)video.currentTime=f.start+t
+if(u<k){$('evidence').textContent='Todavía no vence el primer pronóstico de este plazo.';return}
+const [a,b]=pred.map(z=>Math.abs(z[u-k]-obs[u]))
+$('evidence').innerHTML='<b>'+(Math.abs(a-b)<.01?'Empate':a<b?'A se acerca más':'B se acerca más')+'</b> en esta ventana. Error de contraste de '+n(a)+' para A y '+n(b)+' para B. Este dato aislado no decide el T90.'
+}
+let playing=false
+function stop(){playing=false;video.pause();$('play').textContent='Reproducir'}
+function jump(){stop();bar.value=Math.max(0,Math.round((item().fork+film().onset-film().start-.5)*4));draw()}
+function pick(){stop();video.src=film().file;jump()}
+function frame(){if(!playing)return;bar.value=Math.round((video.currentTime-film().start-.5)*4);draw(false);if(+bar.value===37||video.ended)stop();else requestAnimationFrame(frame)}
+$('play').onclick=()=>{if(playing)return stop();if(+bar.value===37){bar.value=0;draw()}playing=true;$('play').textContent='Pausar';video.play().then(frame).catch(stop)}
+$('jump').onclick=jump;bar.oninput=()=>{stop();draw()};for(const id of ['prev','next'])$(id).onclick=()=>{stop();bar.value=+bar.value+(id==='prev'?-1:1);draw()}
+$('case').onchange=$('clip').onchange=pick;$('zone').onchange=$('horizon').onchange=()=>draw(false);pick()
+function render(){
+ const id=$('group').value,z=summary[id],s=z['81'],ref=z['80C'],ctrl=id==='slow'?summary.main:z
+ $('population').textContent=s.crossings+' cruces simulados y '+ctrl['81'].controls+' controles.'+(id==='slow'?' Se conservan todos los controles del examen.':'')
+ $('stats').innerHTML=[['Cobertura de 81',n(100*s.coverage,1)+' %'],['Aciertos adicionales',s.hit-ref.hit],['Falsos nuevos',ctrl.newfp.length]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('')
+ $('summary').innerHTML=['79','80C','81'].map(k=>line(['Capilar '+k,z[k].valid+' / '+z[k].crossings,z[k].hit+' / '+z[k].valid,sec(z[k].mae),ctrl[k].fp])).join('')
+}
+$('group').onchange=render;render()
+$('decision').textContent=summary.pass?'La prueba técnica cumplió los criterios agregados. Se requiere validación independiente.':'La ronda no cumplió todos los criterios de mejora. La aplicación instalada sigue intacta.'
+$('training').innerHTML=['base','auxiliar','competencia','amplitud'].map((k,i)=>{const a=summary.internal.main[k];return line([['Sin pronóstico','Pronóstico auxiliar','Competencia','Competencia y contraste'][i],n(a.brier,3),sec(a.mae),sec(a.slow)])}).join('')
+</script></html>
