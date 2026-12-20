@@ -3,9 +3,11 @@
 import sys
 import numpy as np
 import torch
-from motor90 import dataset, folder, loadnets, inference, read, write
+from motor90 import ROOT, dataset, folder, loadnets, inference, read, write
 from reglas90 import prob
-from auditoria.medir import score
+
+sys.path.insert(0, str(ROOT / "auditoria"))
+from medir import score
 from importlib import import_module
 
 
