@@ -26,13 +26,17 @@
 <p>Repetimos las cinco mediciones lentas con rebote de color. Cada video conservó exactamente las mismas imágenes hasta el T90. Al quitar el rebote posterior, <strong>tres de las cinco mediciones desaparecieron</strong>.</p>
 <p>En el ejemplo lento, el T90 simulado sigue siendo 8,52 s. Con el rebote, Capilar 81 estima 8,74 s. Sin él, se abstiene. Es la única medición lenta que añadió a 80C. Esta prueba exploratoria se hizo después del examen.</p>
 <p><a href="Par2A.mp4">Ver con rebote</a> · <a href="SinRebote.mp4">Ver sin rebote</a> · <a href="diagnostico/Rebote.json">Datos de las cinco parejas</a></p></section>
+<section><h2>¿Se mantiene el acierto con y sin rebote?</h2>
+<p>Prueba independiente en 40 manos simuladas nuevas. Para cada uno de los 80 cruces se filmaron dos versiones. La última columna de aciertos lentos solo incluye los 40 cruces de seis segundos o más.</p>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Sin rebote</th><th>Con rebote</th><th>En ambos</th><th>Lentos en ambos</th><th>Falsos en controles</th></tr></thead><tbody id="twins"></tbody></table></div>
+<p class="info">Para acertar en ambas versiones, el lector debe dar dos cifras con menos de medio segundo de error cada una. Una abstención en cualquiera de las dos deja el par fuera de los aciertos. Este banco se analiza por separado.</p></section>
 <section><h2>¿Ayudó comparar los pronósticos?</h2><p>Se comparan cuatro entrenamientos en los mismos perfiles del examen principal antes de filtrar las cifras. Un Brier menor indica menor error al estimar la probabilidad de cruce.</p><div class="scroll"><table><thead><tr><th>Entrenamiento</th><th>Brier</th><th>Error global</th><th>Error en lentos</th></tr></thead><tbody id="training"></tbody></table></div>
 <p class="note">El clasificador de referencia que siempre asigna 1/3 de probabilidad obtiene aproximadamente 0,222 en un conjunto con un cruce por cada dos controles.</p></section>
 <section><h2>Tejido y luz de la cámara</h2><p>El simulador permite cambiar por separado el blanqueamiento del pulpejo y la exposición de la imagen, conservando el tiempo programado de recuperación.</p><img src="simulador/Contraste.svg" alt="Comparación de amplitud del cambio de verde y saturación por intervención"></section>
 <footer>Sin validación clínica · <a href="README.md">Informe</a> · <a href="Comparacion.csv">Resultados por video</a> · <a href="diagnostico/Pares.csv">Análisis por pareja</a></footer>
 </main>
 <script>
-const {items,summary}=__DATA__, $=s=>document.getElementById(s), n=(v,d=2)=>v==null?'—':v.toFixed(d).replace('.',','),sec=v=>v==null?'Sin cifra':n(v)+' s', line=a=>'<tr>'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>'
+const {items,summary,twins}=__DATA__, $=s=>document.getElementById(s), n=(v,d=2)=>v==null?'—':v.toFixed(d).replace('.',','),sec=v=>v==null?'Sin cifra':n(v)+' s', line=a=>'<tr>'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>'
 const video=document.querySelector('video'),bar=$('bar'),item=()=>items[+$('case').value],film=()=>item().clips[+$('clip').value],avg=a=>+$('zone').value<0?a.reduce((b,c)=>b+c,0)/a.length:a[+$('zone').value]
 for(let i=0;i<13;i++)$('zone').add(new Option(i===0?'Centro':(i<=4?'Interior '+i:'Periferia '+(i-4)),i))
 function draw(seek=true){
@@ -69,5 +73,6 @@ function render(){
 }
 $('group').onchange=render;render()
 $('decision').textContent=summary.pass?'La prueba técnica cumplió los criterios agregados. Se requiere validación independiente.':'La ronda no cumplió todos los criterios de mejora. La aplicación instalada sigue intacta.'
+$('twins').innerHTML=['80C','81'].map(k=>{const v=twins[k];return line(['Capilar '+k,v.all.without.hit+' / 80',v.all.rebound.hit+' / 80',v.all.both+' / 80',v.slow.both+' / 40',v.falseControls+' / 160'])}).join('')
 $('training').innerHTML=['base','auxiliar','competencia','amplitud'].map((k,i)=>{const a=summary.internal.main[k];return line([['Sin pronóstico','Pronóstico auxiliar','Competencia','Competencia y contraste'][i],n(a.brier,3),sec(a.mae),sec(a.slow)])}).join('')
 </script></html>

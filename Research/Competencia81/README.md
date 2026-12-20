@@ -2,7 +2,7 @@
 
 **Se conserva como lector experimental.** En los mismos 720 videos simulados, Capilar 81 acertó en nueve casos más que 80C y no emitió cifras falsas. El error medio subió en los rellenos lentos. Esto incumple una condición fijada antes del examen. La aplicación y la reserva 2.1.5 quedan intactas. No hay validación clínica.
 
-[Abrir el panel con cuatro películas](Panel.html) · [Tabla por video](Comparacion.csv) · [Resultados completos](Resultados.json) · [Reproducir](Reproducir.md)
+[Abrir el panel con cuatro películas](Panel.html) · [Tabla por video](Comparacion.csv) · [Resultados completos](Resultados.json) · [Prueba con y sin rebote](#confirmación-en-40-manos-nuevas) · [Reproducir](Reproducir.md)
 
 ## Qué se midió
 
@@ -86,3 +86,23 @@ Como control adicional posterior al examen se [volvió a entrenar el selector](d
 El selector con acceso directo añadió una cifra lenta acertada, pero perdió un acierto rápido respecto al interno. La opción con más aciertos introdujo un falso. Incluso sin pronósticos se consiguieron 20 aciertos frente a los 13 de 80C. Buena parte del avance puede explicarse por la representación y el selector. Ninguna opción se eligió a partir del examen. El siguiente paso es confirmar en manos nuevas si conviene separar el modelo que acepta una medición del que estima su tiempo.
 
 Para repetir la comparación, ejecutar `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B diagnostico/ablacion.py` desde el directorio de la ronda tras la evaluación. Cuando el selector carece de acceso directo, se sustituyen los errores por una constante mínima que desactiva el veto de signo y no distingue entre películas. La duplicación de salidas dentro del programa solo mantiene la forma de los tensores.
+
+## Confirmación en 40 manos nuevas
+
+Fable 5.2 señaló que conservar por diseño las admisiones de 80C permite aumentar cobertura sin demostrar por sí solo que el pronóstico sea mejor. Propuso contar los aciertos que sobreviven a retirar el rebote. Se [fijó la comparación](diagnostico/PlanPareado.md) antes de generar 320 películas adicionales. Se conservaron pesos, reglas y umbrales de ambos lectores. Cada una de las 80 parejas compartió todos los fotogramas hasta el T90. Se incluyeron también 160 controles. Este examen no se sumó a la tabla principal.
+
+| Medida | 80C | 81 |
+|---|---:|---:|
+| Cifras sin rebote | 3/80 | 8/80 |
+| Aciertos sin rebote | 1/80 | 6/80 |
+| Cifras con rebote | 6/80 | 12/80 |
+| Aciertos con rebote | 4/80 | 9/80 |
+| **Aciertos en las dos versiones** | **1/80** | **5/80** |
+| Aciertos en las dos versiones por debajo de 6 s | 0/40 | 4/40 |
+| Aciertos en las dos versiones desde 6 s | 1/40 | 1/40 |
+| Falsos en controles | 0/160 | 0/160 |
+| Emisiones prematuras | 0 | 0 |
+
+Cuatro de los nueve aciertos de 81 con rebote no se conservaron al quitarlo. En los lentos, hubo tres aciertos con rebote y uno sin él. Las cuatro mejoras resistentes al cambio se concentraron por debajo de 6 s. Con tan pocas cifras y un único generador no se puede afirmar generalización. El resultado justifica conservar el desarrollo experimental y estudiar primero el sesgo hacia el rebote en las curvas lentas. En la próxima ronda conviene enseñar al reloj a mantener el mismo T90 en cada pareja y al clasificador a distinguir esas parejas de detenciones que presentan un brillo pasajero. Se necesitará otro examen independiente.
+
+[Resultados por condición](diagnostico/Pareado.json) · [Lecturas individuales](diagnostico/Lecturas.json) · [Verificación independiente](diagnostico/resumen_pareado.py)

@@ -74,7 +74,7 @@ def main():
             )
         )
     payload = json.dumps(
-        dict(items=items, summary=data),
+        dict(items=items, summary=data, twins=json.loads((HERE / "diagnostico/Pareado.json").read_text())),
         ensure_ascii=False,
         separators=(",", ":"),
         allow_nan=False,

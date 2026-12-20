@@ -6,6 +6,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto('file://'+process.cwd()+'/Panel.html')
+ assert.equal(await p.locator('#twins tr').count(),2)
  let checked=0
  for(const width of [320,1080]){
   await p.setViewportSize({width,height:990})
