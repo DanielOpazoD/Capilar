@@ -56,6 +56,9 @@ def calculate(data, policy):
     accept, opened, margin = decide(data, scores, active, policy)
     d, x = inputs(data)
     risk = np.mean([apply(x, m["time"]) for m in policy["models"]], 0)
+    if policy.get("method") == "joint":
+        logits = np.mean([apply(x, m) for m in policy["joint"]], 0)
+        risk[:, : d.shape[1]] = -logits
     when, weights = mix(d, risk, **policy["clock"])
     return dict(
         accept=accept, opened=opened, margin=margin, when=when, weights=weights, dates=d

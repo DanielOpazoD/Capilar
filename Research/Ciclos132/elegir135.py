@@ -35,18 +35,35 @@ def train(new):
     for j in range(d.shape[1]):
         comparison[str(j)] = groups.metrics(z, z["cur"], d[:, j])
     alternatives = []
-    for scale in [0.0, 3.0, 6.0, 10.0, 16.0, 28.0]:
-        for blend in [0.55, 0.85, 1.0]:
-            for correct in [0.0, 0.45, 0.85]:
-                clock = dict(scale=scale, blend=blend, correct=correct)
-                when, _ = mix(d, pred, **clock)
-                metric = groups.metrics(z, z["cur"], when)
-                alternatives.append(
-                    dict(clock=clock, metric=metric, utility=utility(metric))
-                )
+    from confianza135 import cross
+    from motores133 import inputs
+
+    options = {"cost": pred}
+    if new:
+        joint, logits = cross(z, d, inputs(z)[1])
+        options["joint"] = np.column_stack([-logits, pred[:, d.shape[1] :]])
+    for name, risk in options.items():
+        for scale in (
+            [0.0, 3.0, 6.0, 10.0, 16.0, 28.0]
+            if name == "cost"
+            else [1.0, 2.0, 4.0, 8.0]
+        ):
+            for blend in [0.55, 0.85, 1.0]:
+                for correct in [0.0, 0.45, 0.85]:
+                    clock = dict(scale=scale, blend=blend, correct=correct)
+                    when, _ = mix(d, risk, **clock)
+                    metric = groups.metrics(z, z["cur"], when)
+                    alternatives.append(
+                        dict(
+                            method=name,
+                            clock=clock,
+                            metric=metric,
+                            utility=utility(metric),
+                        )
+                    )
     selected = max(alternatives, key=lambda x: x["utility"])
     clock = selected["clock"]
-    when, _ = mix(d, pred, **clock)
+    when, _ = mix(d, options[selected["method"]], **clock)
     variants = []
     for w in [
         [1, 0, 0, 0],
@@ -82,6 +99,10 @@ def train(new):
     policy = dict(
         models=models, trees=trees if rule["weights"][3] else [], clock=clock, gate=rule
     )
+    if new:
+        # Conservar el estimador adaptativo incluso si el promedio es mejor en desarrollo.
+        policy["joint"] = joint
+        policy["method"] = selected["method"]
     analysis = dict(
         profiles=len(d),
         hands=len(set(z["hands"])),
