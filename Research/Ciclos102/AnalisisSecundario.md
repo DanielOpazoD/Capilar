@@ -1,0 +1,3 @@
+# Comparación exploratoria fijada después de 106 y antes de abrir 107
+
+Ninguna versión pasó su lote. Por protocolo, 85 sigue como referencia. El 106 bloqueó las aperturas por un falso en el cuarto lote de validación cruzada. Para evitar confundir el empate mecánico con seguridad aprendida se evaluará también, como diagnóstico sin opción de selección, la misma política de 106 sin su bloqueo global. Se usan exactamente los tres cortes initialCuts en Desarrollo.json calculados con las cinco particiones antes de abrir el 107. No se modificarán umbrales ni pesos. Se puntuará en los tres exámenes y el histórico 101, con la misma definición de falso y de acierto y se publicarán las diferencias por identidad. La columna 106 refleja la política bloqueada original.

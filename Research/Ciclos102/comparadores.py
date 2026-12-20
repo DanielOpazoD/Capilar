@@ -32,9 +32,15 @@ def compare():
             diag[name][k] = optical(rows, out, name)
             if k == 106:
                 diag[name]["rejection"] = rejection(rows, a, out, p, module)
+                dev = read(ROOT / "r106/Desarrollo.json")
+                assert not dev["available"] and p["previous"] == 85
+                shadow = {**p, "cuts": dev["initialCuts"]}
+                diag[name]["unblocked"] = rejection(rows, a, out, shadow, module)
+                alt = module.apply(a, candidates[85], out, shadow)[0]
             candidates[k] = module.apply(a, candidates[p["previous"]], out, p)[0]
             signals[k] = sigmoid(out[0]).mean(1)
         metrics = {}
+        candidates["106_sombra"] = alt
         for r in rows:
             i = r["idx"]
             row = dict(key=r["key"], hand=r["seed"], slot=r["slot"], truth=r["T"])
