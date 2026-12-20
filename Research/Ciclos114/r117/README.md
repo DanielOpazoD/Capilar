@@ -1,0 +1,7 @@
+# 117 · Riesgo compartido y corrección de fechas
+
+El [comentario de Gemini](Neon.md) sugirió ajustar el residuo con signo y comparar a igualdad de cobertura. En cada una de doce series históricas, las regresiones se ajustan usando las otras once. Ninguna red profunda se entrena con los perfiles usados para las regresiones. Una salida logística aprende ausencia de cruce observable. Otra, sobre recuperaciones, aprende cuándo dos relojes distintos del 111 fallan simultáneamente por medio segundo o más. Una regresión Huber regularizada del residuo corrige una mezcla de fechas.
+
+El límite para abrir una medición se establece en función del peor control elegible en cada banda y un margen compartido. Se comparan cuatro mezclas de fecha y tres márgenes. La selección usa solo el desempeño por lotes 96–107 y exige conservar los criterios de precisión, aciertos, cobertura y error global y lento. Las métricas del ajuste describen selección y son optimistas. En inferencia se promedian las doce regresiones. Se cita la [política elegida](Politica.json) y se conservan todas las [opciones](Ajuste.json).
+
+La estimación de riesgo y el cálculo de la fecha son posteriores a la detección de calidad y a la revisión de existencia del cruce. Una fecha vetada no puede reabrirse por simple corrección. Los controles se auditan por identidad, incluyendo emisiones prematuras. El reporte de riesgo en confirmación ordena las recuperaciones en estratos de duración y calidad a igual número de casos. No se usa el tiempo verdadero al decidir sobre un video.
