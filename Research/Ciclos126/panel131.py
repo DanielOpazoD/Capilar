@@ -2,7 +2,7 @@
 
 import json, shutil
 import numpy as np
-from verificar131 import ROOT, OUT, score, suffix, read, methods
+from verificar131 import ROOT, OUT, score, suffix, read, methods, stats
 from bancos126 import folder, load_np, CACHE, NEW, names
 
 
@@ -157,9 +157,14 @@ def main():
             "deriva": "Deriva de color",
             "estres": "Luz y movimiento",
         }[bank]
+        bins = []
+        for lo in (6, 6.5, 7, 7.5):
+            subset = [r for r in rr if lo <= (r["T"] or 0) < lo + 0.5]
+            bins.append(dict(lo=lo, rows=[stats(subset, m) for m in ["base", "event"]]))
         tests.append(
             dict(
                 tag=tag,
+                bins=bins,
                 label=label,
                 metrics={m: d[m] for m in ["all", "middle", "slow"]},
                 new=d["new"],

@@ -30,6 +30,7 @@ async function main() {
       await page.setViewportSize({ width, height: 1000 })
       for(const i of [0,1,2]){
         await page.locator('nav button').nth(i).click()
+        assert.equal(await page.locator('#bins article').count(),4)
         const n=[9,3,4][i]
         assert.equal(await page.locator('#pair option').count(),n)
         for(let j=0;j<n;j++){

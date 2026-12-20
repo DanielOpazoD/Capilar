@@ -102,6 +102,12 @@ footer{margin:22px 0}
 .values b,.values small{display:block}.values small{margin-top:6px;font-size:12px}.values b{font-size:17px}
 @media(max-width:820px){.maps{grid-template-columns:1fr}.map{padding:7px}.values h3{font-size:14px}}
 @media(max-width:410px){.disc{width:65%}.zone{font-size:9px}.values small{font-size:10px}.values b{font-size:14px}}
+#bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,214px),1fr));gap:12px;margin:16px 0}
+#bins article{display:block;border:1px solid var(--line);background:white;border-radius:10px;padding:12px}
+#bins .track{display:flex;overflow:hidden;height:11px;background:#e7eef1;border-radius:3px;margin:4px 0 8px}
+#bins .track i:first-child{background:var(--a)}
+#bins .track i+i{background:#cc772b}
+#bins .row{font-size:13px}
 </style></head>
 <body><main>
 <header>
@@ -170,6 +176,12 @@ footer{margin:22px 0}
  <small>Se exige menos de 0,50 s de error por cifra válida. Se cuentan como falsos los anuncios antes del cruce y en controles. Las tomas sin perfil se incluyen en la cobertura. El filtro de duración excluye controles sin T90. <a id="csv">Descargar lecturas</a></small>
 </section>
 <section>
+ <h2>Aciertos y cobertura por medio segundo</h2>
+ <p>Las barras incluyen todas las recuperaciones simuladas del tramo. Verde indica un error menor de 0,50 s, naranja un error mayor o igual y gris la ausencia de una cifra válida.</p>
+ <div id="bins"></div>
+ <small>Los números indican los aciertos, las cifras válidas y el total de recuperaciones. Las variantes de una misma mano se mantienen agrupadas al calcular la incertidumbre.</small>
+</section>
+<section>
  <h2>Una misma señal, dos fechas posibles</h2>
  <p>Prueba histórica con propuestas próximas a 7,7 s. Desplaza solo la fecha. La evidencia de la imagen y los votos previos permanecen fijos.</p>
  <div class="row"><label for="clock">T90 propuesto</label><b id="simtime"></b></div>
@@ -199,6 +211,7 @@ function experiment(){
 $('clock').oninput=experiment;
 experiment();
 function summary(){
+ $('bins').innerHTML=round.bins.map(b=>'<article><h3>'+fmt(b.lo,1)+' a &lt;'+fmt(b.lo+.5,1)+' s</h3>'+b.rows.map((r,i)=>r.positive?'<div class="row"><b>'+(i?'130':'85')+'</b><span>'+r.hit+' / '+r.valid+' / '+r.positive+'</span></div><div class="track"><i style="width:'+100*r.hit/r.positive+'%"></i><i style="width:'+100*(r.valid-r.hit)/r.positive+'%"></i></div>':'').join('')+(b.rows[0].positive?'':'<small>Sin recuperaciones</small>')+'</article>').join('');
  const all=round.metrics.all;
  const v=round.metrics.middle.event.positive?round.metrics.middle:all;
  const a=v.event,b=v.base;
