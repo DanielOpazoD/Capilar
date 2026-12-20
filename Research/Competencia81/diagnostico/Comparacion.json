@@ -1,0 +1,620 @@
+{
+ "prueba": {
+  "profiles": 354,
+  "total": 360,
+  "possiblePairs": 120,
+  "paired": 118,
+  "sameStart": 118,
+  "identicalPrefix": 118,
+  "maxSuffixDifference": 0.0,
+  "families": {
+   "base": {
+    "brier": 0.14251413274106897,
+    "meanAbsoluteGateChangeVsAux": 0.02244767783233359,
+    "gatePrefix": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "gateFinal": {
+     "n": 118,
+     "mean": 0.33656777898579743,
+     "meanAbsolute": 0.34069013351799476,
+     "concordance": 0.923728813559322,
+     "ties": 0
+    }
+   },
+   "auxiliar": {
+    "brier": 0.13763727174519846,
+    "meanAbsoluteGateChangeVsAux": 0.0,
+    "gatePrefix": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "gateFinal": {
+     "n": 118,
+     "mean": 0.34220004727140513,
+     "meanAbsolute": 0.34531641714498507,
+     "concordance": 0.9152542372881356,
+     "ties": 0
+    },
+    "before": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "after": {
+     "n": 118,
+     "mean": 0.010370464150536328,
+     "meanAbsolute": 0.010808917259337057,
+     "concordance": 0.8728813559322034,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 118,
+     "mean": 0.0061661320252515105,
+     "meanAbsolute": 0.009914041177155093,
+     "concordance": 0.6694915254237288,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 118,
+     "mean": -0.004204332125284816,
+     "meanAbsolute": 0.00801286043360959,
+     "concordance": 0.3135593220338983,
+     "ties": 0
+    },
+    "postCI": [
+     0.8,
+     0.9333333333333333
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.3096112393547039,
+      "persistence": 0.40796863005796774,
+      "neutral": 0.30845936431526844
+     },
+     "0.75": {
+      "matched": 0.9501127690739803,
+      "persistence": 1.2476392950636017,
+      "neutral": 0.9509646695713071
+     },
+     "1.5": {
+      "matched": 1.6721084300669682,
+      "persistence": 2.1687508645457347,
+      "neutral": 1.6737277240871906
+     }
+    },
+    "neutral": 0.9447696835139497,
+    "matched": 0.9443945436140032,
+    "persistence": 1.2323292529311
+   },
+   "competencia": {
+    "brier": 0.1299123179188716,
+    "meanAbsoluteGateChangeVsAux": 0.050414008830475365,
+    "gatePrefix": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "gateFinal": {
+     "n": 118,
+     "mean": 0.37325534466680366,
+     "meanAbsolute": 0.3773656113160048,
+     "concordance": 0.923728813559322,
+     "ties": 0
+    },
+    "before": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "after": {
+     "n": 118,
+     "mean": 0.01350855330425817,
+     "meanAbsolute": 0.013736450763470002,
+     "concordance": 0.8813559322033898,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 118,
+     "mean": 0.007401243116245706,
+     "meanAbsolute": 0.011067495138802967,
+     "concordance": 0.6440677966101694,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 118,
+     "mean": -0.006107310188012467,
+     "meanAbsolute": 0.009256817164742954,
+     "concordance": 0.2627118644067797,
+     "ties": 0
+    },
+    "postCI": [
+     0.8135593220338984,
+     0.940677966101695
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.3080267819536165,
+      "persistence": 0.40796863005796774,
+      "neutral": 0.3071024731841001
+     },
+     "0.75": {
+      "matched": 0.9451875940094535,
+      "persistence": 1.2476392950636017,
+      "neutral": 0.9467100070990904
+     },
+     "1.5": {
+      "matched": 1.660127398623897,
+      "persistence": 2.1687508645457347,
+      "neutral": 1.6625177253423769
+     }
+    },
+    "neutral": 0.9394058554541914,
+    "matched": 0.9384868603709557,
+    "persistence": 1.2323292529311
+   },
+   "amplitud": {
+    "brier": 0.12592960113353857,
+    "meanAbsoluteGateChangeVsAux": 0.05692161252659004,
+    "gatePrefix": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "gateFinal": {
+     "n": 118,
+     "mean": 0.3640960472383362,
+     "meanAbsolute": 0.36802861718513524,
+     "concordance": 0.9152542372881356,
+     "ties": 0
+    },
+    "before": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "after": {
+     "n": 118,
+     "mean": 0.024507711491227355,
+     "meanAbsolute": 0.024742664540732744,
+     "concordance": 0.9322033898305084,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 118,
+     "mean": 0.016041713980294355,
+     "meanAbsolute": 0.02001500531961508,
+     "concordance": 0.7203389830508474,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 118,
+     "mean": -0.008465997510933005,
+     "meanAbsolute": 0.013667416183541609,
+     "concordance": 0.2288135593220339,
+     "ties": 0
+    },
+    "postCI": [
+     0.8803418803418803,
+     0.9747899159663865
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.297855308373777,
+      "persistence": 0.40796863005796774,
+      "neutral": 0.29746344480365167
+     },
+     "0.75": {
+      "matched": 0.9130351864582468,
+      "persistence": 1.2476392950636017,
+      "neutral": 0.9151796873585984
+     },
+     "1.5": {
+      "matched": 1.607363340726693,
+      "persistence": 2.1687508645457347,
+      "neutral": 1.6131487637649733
+     }
+    },
+    "neutral": 0.9101749707285114,
+    "matched": 0.9078125465300246,
+    "persistence": 1.2323292529311
+   },
+   "ambas": {
+    "brier": 0.12680277025605946,
+    "meanAbsoluteGateChangeVsAux": 0.049923811678193895,
+    "gatePrefix": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "gateFinal": {
+     "n": 118,
+     "mean": 0.36867569595257005,
+     "meanAbsolute": 0.3724020254189191,
+     "concordance": 0.9152542372881356,
+     "ties": 0
+    },
+    "before": {
+     "n": 118,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 118
+    },
+    "after": {
+     "n": 118,
+     "mean": 0.019008132397742766,
+     "meanAbsolute": 0.019178965819671077,
+     "concordance": 0.923728813559322,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 118,
+     "mean": 0.01172147854827003,
+     "meanAbsolute": 0.014941940700933186,
+     "concordance": 0.6779661016949152,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 118,
+     "mean": -0.007286653849472732,
+     "meanAbsolute": 0.010514658194051101,
+     "concordance": 0.211864406779661,
+     "ties": 0
+    },
+    "postCI": [
+     0.8706896551724138,
+     0.9666666666666667
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.30294104516369674,
+      "persistence": 0.40796863005796774,
+      "neutral": 0.30228295899387586
+     },
+     "0.75": {
+      "matched": 0.92911139023385,
+      "persistence": 1.2476392950636017,
+      "neutral": 0.9309448472288444
+     },
+     "1.5": {
+      "matched": 1.633745369675295,
+      "persistence": 2.1687508645457347,
+      "neutral": 1.6378332445536752
+     }
+    },
+    "neutral": 0.9247904130913516,
+    "matched": 0.92314970345049,
+    "persistence": 1.2323292529311
+   }
+  }
+ },
+ "testigo": {
+  "profiles": 360,
+  "total": 360,
+  "possiblePairs": 120,
+  "paired": 120,
+  "sameStart": 120,
+  "identicalPrefix": 120,
+  "maxSuffixDifference": 0.0,
+  "families": {
+   "base": {
+    "brier": 0.15639845815925252,
+    "meanAbsoluteGateChangeVsAux": 0.025325450586495678,
+    "gatePrefix": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "gateFinal": {
+     "n": 120,
+     "mean": 0.22918305935325203,
+     "meanAbsolute": 0.23540432569247463,
+     "concordance": 0.8833333333333333,
+     "ties": 0
+    }
+   },
+   "auxiliar": {
+    "brier": 0.15503796986367127,
+    "meanAbsoluteGateChangeVsAux": 0.0,
+    "gatePrefix": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "gateFinal": {
+     "n": 120,
+     "mean": 0.2189286275187947,
+     "meanAbsolute": 0.22505287156964188,
+     "concordance": 0.8833333333333333,
+     "ties": 0
+    },
+    "before": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "after": {
+     "n": 120,
+     "mean": 0.004418145471848503,
+     "meanAbsolute": 0.0050102586473075245,
+     "concordance": 0.7916666666666666,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 120,
+     "mean": 0.002250528153441391,
+     "meanAbsolute": 0.007646815916097492,
+     "concordance": 0.5583333333333333,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 120,
+     "mean": -0.0021676173184071125,
+     "meanAbsolute": 0.006243491468358073,
+     "concordance": 0.3416666666666667,
+     "ties": 0
+    },
+    "postCI": [
+     0.7166666666666667,
+     0.8583333333333333
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.20658180237073534,
+      "persistence": 0.2844890661807775,
+      "neutral": 0.2059294603539434
+     },
+     "0.75": {
+      "matched": 0.6913028734303744,
+      "persistence": 0.885327819500318,
+      "neutral": 0.6910196712967157
+     },
+     "1.5": {
+      "matched": 1.2505231141109512,
+      "persistence": 1.5031043129237331,
+      "neutral": 1.2504699080749966
+     }
+    },
+    "neutral": 0.6905780344892389,
+    "matched": 0.6909217972051034,
+    "persistence": 0.8616529533149939
+   },
+   "competencia": {
+    "brier": 0.15751644367011422,
+    "meanAbsoluteGateChangeVsAux": 0.04099546616365573,
+    "gatePrefix": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "gateFinal": {
+     "n": 120,
+     "mean": 0.23235101717873477,
+     "meanAbsolute": 0.23780128286776342,
+     "concordance": 0.9,
+     "ties": 0
+    },
+    "before": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "after": {
+     "n": 120,
+     "mean": 0.0049891020491472145,
+     "meanAbsolute": 0.005512395199167847,
+     "concordance": 0.7666666666666667,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 120,
+     "mean": 0.004127362040452343,
+     "meanAbsolute": 0.00801658871178827,
+     "concordance": 0.6333333333333333,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 120,
+     "mean": -0.000861740008694873,
+     "meanAbsolute": 0.005812250305432131,
+     "concordance": 0.39166666666666666,
+     "ties": 0
+    },
+    "postCI": [
+     0.6833333333333333,
+     0.8416666666666667
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.20393615483684613,
+      "persistence": 0.2844890661807775,
+      "neutral": 0.20346912048932658
+     },
+     "0.75": {
+      "matched": 0.6832744073117196,
+      "persistence": 0.885327819500318,
+      "neutral": 0.6831541631734812
+     },
+     "1.5": {
+      "matched": 1.2358535956147534,
+      "persistence": 1.5031043129237331,
+      "neutral": 1.2360593714904098
+     }
+    },
+    "neutral": 0.6826216640083658,
+    "matched": 0.6827649715821693,
+    "persistence": 0.8616529533149939
+   },
+   "amplitud": {
+    "brier": 0.1607927113577239,
+    "meanAbsoluteGateChangeVsAux": 0.053811177848816706,
+    "gatePrefix": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "gateFinal": {
+     "n": 120,
+     "mean": 0.2108650074961285,
+     "meanAbsolute": 0.21608525306607282,
+     "concordance": 0.8916666666666667,
+     "ties": 0
+    },
+    "before": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "after": {
+     "n": 120,
+     "mean": 0.006252304023525288,
+     "meanAbsolute": 0.006711206975553765,
+     "concordance": 0.775,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 120,
+     "mean": 0.004702030506625365,
+     "meanAbsolute": 0.009805971799170414,
+     "concordance": 0.625,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 120,
+     "mean": -0.0015502735168999226,
+     "meanAbsolute": 0.006897943221960943,
+     "concordance": 0.39166666666666666,
+     "ties": 0
+    },
+    "postCI": [
+     0.7,
+     0.85
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.20261444064858264,
+      "persistence": 0.2844890661807775,
+      "neutral": 0.2021348650736263
+     },
+     "0.75": {
+      "matched": 0.681811069344163,
+      "persistence": 0.885327819500318,
+      "neutral": 0.6816002932193852
+     },
+     "1.5": {
+      "matched": 1.2332494524988253,
+      "persistence": 1.5031043129237331,
+      "neutral": 1.2334779630014965
+     }
+    },
+    "neutral": 0.6808297604466398,
+    "matched": 0.6810010020289009,
+    "persistence": 0.8616529533149939
+   },
+   "ambas": {
+    "brier": 0.15821343000652485,
+    "meanAbsoluteGateChangeVsAux": 0.0425394199411568,
+    "gatePrefix": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "gateFinal": {
+     "n": 120,
+     "mean": 0.22160801233743163,
+     "meanAbsolute": 0.22680193227424753,
+     "concordance": 0.9,
+     "ties": 0
+    },
+    "before": {
+     "n": 120,
+     "mean": 0.0,
+     "meanAbsolute": 0.0,
+     "concordance": 0.5,
+     "ties": 120
+    },
+    "after": {
+     "n": 120,
+     "mean": 0.005620703036336252,
+     "meanAbsolute": 0.006066240526638519,
+     "concordance": 0.775,
+     "ties": 0
+    },
+    "afterPositive": {
+     "n": 120,
+     "mean": 0.004414696273538855,
+     "meanAbsolute": 0.008683596292260608,
+     "concordance": 0.6166666666666667,
+     "ties": 0
+    },
+    "afterStop": {
+     "n": 120,
+     "mean": -0.001206006762797397,
+     "meanAbsolute": 0.006161083616570951,
+     "concordance": 0.39166666666666666,
+     "ties": 0
+    },
+    "postCI": [
+     0.6916666666666667,
+     0.85
+    ],
+    "byHorizon": {
+     "0.25": {
+      "matched": 0.20327529774271438,
+      "persistence": 0.2844890661807775,
+      "neutral": 0.20280199278147643
+     },
+     "0.75": {
+      "matched": 0.6825427383279413,
+      "persistence": 0.885327819500318,
+      "neutral": 0.6823772281964332
+     },
+     "1.5": {
+      "matched": 1.2345515240567895,
+      "persistence": 1.5031043129237331,
+      "neutral": 1.234768667245953
+     }
+    },
+    "neutral": 0.6817257122275028,
+    "matched": 0.681882986805535,
+    "persistence": 0.8616529533149939
+   }
+  }
+ }
+}

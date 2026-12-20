@@ -91,4 +91,23 @@ if __name__ == "__main__":
     assert {r["key"] for r in rows if r["81_seconds"]} <= {
         a["key"] for a in read("Relectura")
     }
+    pairs = read("diagnostico/Rebote")
+    expected = {r["key"]: r for r in main if r["81_valid"] == "True"
+                and r["mode"] == "rebote" and float(r["T"]) >= 6}
+    assert len(pairs) == len(expected) == 5
+    assert {p["key"] for p in pairs} == set(expected)
+    assert sum(p["without"] is None for p in pairs) == 3
+    for p in pairs:
+        r = expected[p["key"]]
+        assert p["T"] == float(r["T"]) and p["original"] == float(r["81_seconds"])
+        assert p["frames"] == round(float(r["start"]) * 30) + int(p["T"] * 30) + 1
+    assert read("Nube")["verified"] and read("Nube")["networks"] == len(cards)
+    swap = read("diagnostico/Intercambio")
+    assert swap["original"] == t["main"]["81"]
+    assert swap["twin"]["hit"] == 14 and swap["reverse"]["hit"] == 13
+    for k, record in read("diagnostico/Ablacion").items():
+        expected = {"base": (25, 20, 0), "auxiliar": (32, 26, 1),
+                    "interno": (29, 23, 0), "directo": (30, 23, 0)}
+        assert tuple(record["main"][m] for m in ("valid", "hit", "fp")) == expected[k]
+        assert record["main"]["controls"] == 480 and record["slow"]["crossings"] == 120
     print("12 redes, 720 videos principales y 144 de desafío verificados")
