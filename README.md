@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 78](Research/Observacion78/README.md) evaluó 27 redes en 200 manos simuladas nuevas. Frente a 77C ganó un acierto en 400 cruces y conservó los cinco falsos positivos, pero aumentó el error medio en 0,001 s. El lector sigue en investigación. [Panel de la ronda 78](Research/Observacion78/Panel.html).
+
 La [ronda 77](Research/Frontera77/README.md) ensayó 27 redes sobre dos bancos independientes de 360 manos simuladas en total. La opción conservadora pasó de 54 a 57 aciertos en 720 cruces y de 76 a 79 cifras. Conservó los 19 falsos positivos. Las tres cifras nuevas fueron rápidas. La regla completa no cumplió los criterios de aprobación y la app sigue intacta. [Panel de resultados](Research/Frontera77/Panel.html).
 
 La [ronda 76](Research/Luz76/README.md) separó la luz vecina del color del pulpejo y calibró cuatro relojes. En 640 cruces simulados pasó de 44 a 47 aciertos a menos de medio segundo con las mismas 68 cifras. En la comprobación de 76B, con otros 240 cruces, mantuvo 25 cifras y bajó de 18 a 17 aciertos. No hubo falsos nuevos en 44.320 registros. La cobertura no mejoró en las manos independientes y el lector instalado sigue igual.

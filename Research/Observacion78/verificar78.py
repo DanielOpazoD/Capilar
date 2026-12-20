@@ -60,6 +60,24 @@ def main():
             sum(err) / len(err), a["mae"]
         )
     assert len(false["78"] - false["77C"]) == report["newFP"]
+    assert report["added"] == report["gain"] == 1
+    assert report["passes"] is False
+    assert len(false["78"]) == len(false["77C"]) == 5
+    assert read("Riesgo.json")["all"]["78"]["handsNew"] == 0
+    check = read("Relectura.json")
+    assert len({r["key"] for r in check}) == len(check) == 22
+    assert all(abs(v) < 1 / 30 for r in check for v in r["diff"].values())
+    assert {r["key"] for r in rows if r["78_seconds"] and not r["77C_seconds"]} <= {
+        r["key"] for r in check if "78" in r["diff"]
+    }
+    audit = read("Diagnostico.json")
+    assert sum(audit["cruces"].values()) == 400
+    assert sum(audit["controles"].values()) == 1840
+    slow = [r for r in rows if r["T"] and float(r["T"]) >= 6]
+    assert len(slow) == sum(audit["lentos"].values()) == 200
+    assert sum(r["78_valid"] == "True" for r in slow) == 10
+    assert sum(audit["motivos"]["lento"].values()) == audit["lentos"]["consenso"]
+    assert read("Ajuste.json")["source"] == sha("ajuste78.py")
     twins = list(csv.DictReader((HERE / "Gemelos.csv").open()))
     assert len(twins) == len({r["id"] for r in twins}) == 3000
     s = read("Escalera.json")["9.75"]["luz"]

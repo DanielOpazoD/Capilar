@@ -37,10 +37,15 @@ python -B escalera78.py
 python -B entrada78.py ciega78 --workers 4
 python -B referencia78.py
 python -B inicio78.py r78 ciega78 100 > Retirada.json
-python -B examen78.py prueba
+python -B informe78.py
+python -B riesgo78.py
+python -B diagnostico78.py
+python -B ajuste78.py test
 python -B releer78.py
 python -B verificar78.py
 python -B panel78.py
 ```
 
 Las dos primeras comparaciones se leen en Escalera.json y Resultados.json. Gemelos.csv recoge el brazo con luz al final de la ventana. Comparacion.csv contiene los registros de video y sus variantes. La relectura vuelve a decodificar una selección de los MP4 y conserva la primera decisión histórica suministrada al motor. Usa CPU y exige que cada tiempo coincida con la lectura por lotes a menos de un fotograma de 30 fps. Solo los MP4 originales se releen de esta manera. Los controles ópticos alterados están incluidos en el examen principal.
+
+El adaptador informe78.py ejecuta el examen sellado y ordena como texto las etiquetas de estrato para permitir valores ausentes en guante. Diagnostico.json desglosa el primer motivo de rechazo y las combinaciones de causas de falta de consenso. Secundario.json usa exclusivamente el ajuste ya guardado en Ajuste.json. Para volver a entrenar ese ajuste en otra copia sin el archivo ejecutar `python -B ajuste78.py fit` tras preparar las predicciones de las cohortes de 77.

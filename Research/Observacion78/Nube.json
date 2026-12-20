@@ -1,0 +1,50 @@
+{
+  "build": 526.579699,
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 310.629604,
+      "region": "us-central1",
+      "gpu": "nvidia-rtx-pro-6000",
+      "cpu": 20,
+      "mem": 80,
+      "client": 430.19558737496845
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 226.640778,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 346.80560283293016
+    },
+    {
+      "phase": 2,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 150.729874,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 260.77720329212025
+    }
+  ],
+  "networks": 27,
+  "peak": 6,
+  "overlapSeconds": 18.68004298210144,
+  "presentations": 6804000,
+  "steps": 81000,
+  "gpu": {
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition": 3,
+    "NVIDIA L4": 6
+  },
+  "usdByRun": 1.2066895296678402,
+  "usdWithWait": 1.7249841486898654,
+  "verified": true
+}
