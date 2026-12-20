@@ -47,6 +47,13 @@ input{accent-color:#006b62;flex:1;min-width:100px}footer{margin-top:22px;font-si
 <p>Prueba adicional del lector elegido frente a 85. Cada fila incluye las mismas 48 recuperaciones y 48 detenciones. Solo cambian la iluminación y el movimiento.</p>
 <div class="scroll"><table><thead><tr><th>Condición</th><th>Válidas</th><th>Aciertos</th><th>Error medio</th><th>Falsos</th><th>Nuevos</th></tr></thead><tbody id="stress"></tbody></table></div>
 <small>Antes → después. Esta prueba no depende del selector de duración. <a href="r95/Reto.csv">Descargar resultados</a></small></section>
+<section>
+<div class="row"><h2>¿Qué distingue la red antes de decidir?</h2>
+<select id="challenge" aria-label="Par de comparación"><option value="tint">Falso retorno del color</option><option value="glint">Destello local</option><option value="short">Rápido y detenido</option><option value="long">Largo y detenido</option><option value="clean">Prueba sin intervención</option><option value="light">Prueba con luz móvil</option><option value="motion">Prueba con movimiento</option><option value="both">Prueba con ambos</option></select></div>
+<p>Porcentaje de pares en que la red da más confianza al relleno que a la detención de la misma mano.</p>
+<div id="bars" style="margin:20px 0"></div>
+<small>Solo se incluyen pares con dos perfiles. Esta comparación usa los votos previos a la decisión. Ordenar bien un par no implica acertar el tiempo ni autoriza una cifra. <a href="r95/Orden.csv">Descargar comparaciones</a></small>
+</section>
 <footer>Capilar 90–94 · Confirmación independiente · Sin validación clínica · <a href="README.md">Informe y límites</a> · <a href="Protocolo.md">Protocolo</a></footer></main>
 <script>
 const data=__DATA__, $=id=>document.getElementById(id), num=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',','), sec=t=>t==null?'Sin cifra':num(t)+' s', label=k=>k===82?'82B':String(k),pct=x=>x==null?'—':num(100*x,1)+' %';
@@ -84,5 +91,11 @@ $('run').onclick=()=>{if(playing)return pause();playing=true;$('run').textConten
 $('stress').innerHTML=Object.entries(data[5].stress.arms).map(([name,x])=>{
  const col=(k,f=z=>z)=>'<td>'+f(x.base[k])+' → '+f(x.event[k])+'</td>';
  return '<tr><td>'+name+'</td>'+col('valid')+col('hit')+col('mae',z=>num(z,3)+' s')+col('fp')+'<td>'+x.new.length+'</td></tr>'}).join('');
+function order(){
+ $('bars').innerHTML=Object.entries(data[5].order).map(([k,a])=>{
+ const v=a[$('challenge').value],f=v.ordered/v.n;
+ return '<div style="display:grid;align-items:center;gap:10px;grid-template-columns:30px 1fr 112px;margin:8px 0"><b>'+k+'</b><div style="height:12px;background:#edf3f4;border-radius:3px"><div style="height:100%;background:#00796f;border-radius:3px;width:'+100*f+'%"></div></div><small>'+v.ordered+'/'+v.n+' · '+pct(f)+'</small></div>'}).join('')
+}
+$('challenge').onchange=order;order();
 select(5)
 </script></body></html>

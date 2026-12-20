@@ -144,6 +144,7 @@ def generate():
         )
     data[-1]["common"] = read(ROOT / "r95/Comun.json")
     data[-1]["stress"] = read(ROOT / "r95/Reto.json")
+    data[-1]["order"] = read(ROOT / "r95/Orden.json")
     (ROOT / "Panel.html").write_text(
         (ROOT / "plantilla.html")
         .read_text()
