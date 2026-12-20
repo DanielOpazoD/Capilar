@@ -115,7 +115,7 @@ def fit():
         if a["mae"] <= trials[0]["mae"] and a["hits"] >= trials[0]["hits"]
     ]
     pick = min(eligible, key=lambda a: a["cost"])
-    cut = max(high) + 0.10
+    cut = max(high, default=1.e6) + 0.10
     rescued = [e for c, e in check if c > cut]
     policy = dict(
         time=pick["time"],

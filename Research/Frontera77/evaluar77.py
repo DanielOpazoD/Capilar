@@ -15,7 +15,7 @@ from inferir77 import sha
 
 def stamp():
     return {
-        p.name: sha(p)
+        str(p.relative_to(HERE)): sha(p)
         for p in [
             HERE / k
             for k in (
