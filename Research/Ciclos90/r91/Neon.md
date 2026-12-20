@@ -1,0 +1,5 @@
+**Corregir en 91:** 90 mejora rápidos (MAE 0,245→0,207; +1 acierto), pero falla `slow.mae` (0,495→0,562) en 3/64 lentos (0 pares): solo retira o corrige sin abrir cobertura y degrada curvas planas >=6 s. El cuello no es destello (0,227), deriva (0,254) ni actividad (0,135) —0 falsos—, sino el margen entre `larga` (0,363) y `detenida corta` (0,277; único falso). Separa corrección por régimen (congelando T90 lento) y habilita rescate de `larga` con margen ante `detenida`.
+
+**Crítica:** Usar diferencias contra un gemelo detenido limpio ataca controles ya resueltos, sobreajusta el simulador (sin gemelo en inferencia) y, al cruzar estados, borra la cola lenta >90%, afín a deriva. Los gradientes espaciales confunden llenado heterogéneo y brillos con movimiento, penalizando lentos.
+
+**Prueba:** Ablación por fecha (parejas de rebote juntas) comparando referencias centro-anillo-falange frente a invariancia de igual estado y gradientes; exigir más cobertura >=6 s, `slow.mae` <=0,495, 0 falsos en perturbaciones inéditas, sin deprimir `larga`.
