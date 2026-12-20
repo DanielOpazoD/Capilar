@@ -21,14 +21,39 @@ class Reader:
         self.k = k if k is not None else read(ROOT / "r89/Cierre.json")["champion"]
         self.nets = load()
 
-    def analyze(self, path):
+    def analyze(self, path, diagnostic=False):
         row, full = sense(Path(path))
         if full is None:
+            detail = None
+            reason = row.get("reason") or "sin perfil"
+            if diagnostic and not row["event"]:
+                from entrada.diagnostico import decode, diagnose
+
+                obs = diagnose(*decode(path))
+                candidate = obs["candidatosMovimientoS"]["visibilidad"]
+                available = (
+                    None if candidate is None else obs["duracionObservadaS"] - candidate
+                )
+                detail = dict(
+                    movimientoPosibleS=candidate,
+                    segundosPosteriores=available,
+                    referencia=obs["reposo"],
+                    flujoLocalS=obs["candidatosMovimientoS"]["primerPasoConjunto"],
+                    alcance="Solo movimiento. La retirada y el tejido no están confirmados.",
+                )
+                if obs["ventanas"]["duracionTotalInsuficiente"] or (
+                    available is not None
+                    and available < obs["ventanas"]["requisitoPosteriorS"]
+                ):
+                    reason = "Observación insuficiente para este lector. Hace falta reposo y unos diez segundos tras soltar."
+                elif candidate is not None:
+                    reason = "Posible retirada sin perfil de seguimiento confirmado."
             return dict(
+                diagnostic=detail,
                 origin=row["event"],
                 anchor=row["event"],
                 event=row["event"],
-                reason=row.get("reason") or "sin perfil",
+                reason=reason,
             )
         r = dict(idx=0, prior=row["event"], onset=float(row["seg"]["start"]))
         rr, x, v = prepare([r], *from_video([r], full[None]))
@@ -50,7 +75,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     reader = Reader(args.ciclo)
     for j, f in enumerate(args.videos):
-        a = reader.analyze(f)
+        a = reader.analyze(f, diagnostic=True)
         print(
             json.dumps(
                 dict(
@@ -59,6 +84,7 @@ if __name__ == "__main__":
                     experimental=True,
                     T90=(a["event"] or {}).get("t90"),
                     motivo=a["reason"],
+                    entrada=a.get("diagnostic"),
                 ),
                 ensure_ascii=False,
             )
