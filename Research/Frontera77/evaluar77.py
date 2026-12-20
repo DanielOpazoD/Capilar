@@ -46,7 +46,7 @@ def verify():
 
 def metrics(rows):
     result = {}
-    for label in ("76", "Local", "SoloTiempo", "77"):
+    for label in ("76", "Local", "SoloTiempo", "SoloAdmision", "77"):
         errors = [r[label] for r in rows]
         a = stats(list(zip(rows, errors, strict=True)))
         a.update(
@@ -54,6 +54,8 @@ def metrics(rows):
             gain=sum(s["hit"] and not r["76"]["hit"] for r, s in zip(rows, errors)),
             lost=sum(r["76"]["hit"] and not s["hit"] for r, s in zip(rows, errors)),
         )
+        signed = [r[label]["seconds"] - r["T"] for r in rows if r[label]["valid"]]
+        a["bias"] = float(np.mean(signed)) if signed else None
         result[label] = a
     return result
 
@@ -144,6 +146,7 @@ def run(g, policy):
             ("77", None),
         ]:
             item[name] = score(r, revise(prior, q, proposal, policy, method))
+        item["SoloAdmision"] = score(r, prior or new)
         if proposal:
             item["confidence"] = proposal[2]
             item["stable"] = proposal[1]

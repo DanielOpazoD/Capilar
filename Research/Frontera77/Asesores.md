@@ -1,0 +1,11 @@
+# Revisiones independientes y decisiones
+
+Se entregó el informe de 76 a Gemini Neon (gemini-4-neon-xhigh, esfuerzo xhigh) y a Fable (claude-fable-5-2, esfuerzo max). Los comentarios se usaron para diseñar controles. Ningún asesor vio las respuestas de las dos cohortes antes de fijar la política. No se les enviaron imágenes de personas.
+
+Neon señaló la escasa resolución del extremo lento, la dependencia entre variaciones ópticas, la pérdida por mezclar estimaciones incompatibles y el filtro de contraste. Se incluyeron una masa para ausencia de cruce, mediana y ventana de mayor masa, comparación con el resultado previo, señal relativa al ruido de 13 zonas, calibración separada y comprobación por mano. Dos bloques nuevos suman 360 manos. La calibración es por bloques de manos, sin presentar los resultados históricos como validación externa.
+
+Fable recomendó contar aciertos sobre todos los cruces, estudiar el efecto de la pendiente, retirar información posterior al cruce y probar el cambio de reloj y el permiso de emitir por separado. Se implementó el factorial de cuatro lectores y una prueba de estrés con el último vector repetido en lugar de observaciones nuevas. Un congelamiento puede aparentar una meseta y no equivale a un enmascaramiento explícito. La prueba es diagnóstica. El modelo no recibe esa información durante el examen.
+
+Coincido con la crítica de potencia estadística. Las 360 manos no sustituyen las 3.000 sugeridas por Fable. Con cero manos con falsos nuevos, el límite binomial unilateral del 95 % sería 1−0,05^(1/360), aproximadamente 0,83 % por mano bajo independencia e igual distribución. Para situarlo debajo del 0,1 % se requieren al menos 2.995 manos independientes sin eventos. Duplicar variantes del mismo video no lo consigue. Antes de otra gran expansión del mismo simulador priorizaría comprobar que la extracción funciona en grabaciones breves reales y que el criterio de verdad es observable.
+
+No se aplicó una corrección fija de un segundo a las recuperaciones largas. La duración real no se conoce cuando se lee el video. Agrupar por referencia y agrupar por estimación producen sesgos distintos. El ajuste debe basarse en señales disponibles para una sola toma.
