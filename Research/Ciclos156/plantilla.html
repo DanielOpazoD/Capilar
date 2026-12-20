@@ -1,0 +1,114 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 160 · Laboratorio de captura</title>
+<style>
+:root{--green:#00695e;--ink:#132f40;--sub:#446070;--line:#d9e2e4}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:18px 22px 42px}header,.row,.badges,.fieldset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:8px 0 20px;border-bottom:1px solid var(--line)}.logo{font-weight:740;display:flex;align-items:center;gap:10px;font-size:18px}.logo svg{background:var(--green);border-radius:9px;padding:6px}
+small,.sub{color:var(--sub)}small{font-size:13px}.tag{font-size:12px;letter-spacing:.04em;font-weight:650;color:#305867;background:#dfeaec;padding:6px 10px;border-radius:6px}h1,h2,p,h3{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;line-height:1.18;margin:27px 0 7px}h2{font-size:21px;letter-spacing:-.025em}section{background:white;border:1px solid var(--line);border-radius:15px;margin-top:20px;padding:22px}
+button,select{background:white;border:1px solid #bcced3;color:var(--ink);border-radius:8px;padding:9px 12px;font:inherit;font-weight:570;cursor:pointer;max-width:100%}button:hover,select:hover{background:#eff6f6}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.card{background:#f1f6f6;border-radius:10px;padding:14px}.value{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:3px 0}.card:first-child{background:#e4f3ed}.card:first-child .value{color:var(--green)}.note{font-size:14px;color:var(--sub);margin-top:10px}.wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid var(--line)}th{text-align:right;color:var(--sub);font-weight:550;font-size:13px}th:first-child,td:first-child{text-align:left}tr.current{background:#e8f4f0;font-weight:700;color:#005548}
+a{color:var(--green);font-weight:600}footer{padding-top:22px;display:flex;gap:18px;flex-wrap:wrap}
+.panel{padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+#plot{width:100%;display:block;overflow:visible}#plot text{font-family:inherit;fill:var(--sub)}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px}.legend b:before{content:'';display:inline-block;height:3px;width:21px;background:currentColor;vertical-align:middle;margin-right:7px}.marker{background:#eef4f5;border-radius:8px;padding:10px 13px}input[type=range]{width:100%;accent-color:var(--green);margin:0}
+@media(max-width:650px){main{padding:10px}section{padding:14px}.grid{grid-template-columns:1fr;gap:7px}.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:10px 12px}.card small{grid-column:span 2}.value{font-size:20px}.row{gap:12px}.fieldset{gap:6px}button,select{font-size:14px;padding:9px}#pick{max-width:calc(100% - 90px)}}
+</style>
+<main>
+<header><span class="logo"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M2 18 C 13 18, 6 6, 22 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Capilar 160</span><span class="tag">SIMULACIÓN · 156–160</span></header>
+<h1>¿Qué cambia al seguir el mismo tejido?</h1>
+<p class="sub">Compara el color del pulpejo con y sin compresión. Explora cómo influyen la luz y el movimiento en el T90.</p>
+<div class="row" style="margin-top:16px"><span><strong id="lead"></strong> · <a href="#formats">Comparar trayectorias</a></span><button id="example">Ver un ejemplo ↓</button></div>
+<section>
+<div class="row"><h2>Resultados en manos simuladas</h2><div class="fieldset" id="banks"><button>Principal</button><button>Luz</button><button>Lentos</button></div></div>
+<div class="grid" id="cards"></div>
+<div class="wrap"><table><thead><tr><th>Versión</th><th>Cobertura</th><th>Aciertos &lt;0,50 s</th><th>Error medio</th><th>Error ≥1 s</th><th>Falsos</th></tr></thead><tbody id="data"></tbody></table></div>
+<p class="note" id="desc"></p><p class="note" id="decision"></p>
+</section>
+<section>
+<div class="row"><h2>Una mano, dos desenlaces</h2><div class="fieldset"><button aria-label="Pareja anterior" id="prev">←</button><select id="pick" aria-label="Pareja"></select><button aria-label="Pareja siguiente" id="next">→</button></div></div>
+<div class="row panel"><div class="fieldset" id="side"><button>Recuperación</button><button>Detención</button></div><span class="tag">RGB de 8 bits y H.264 · CRF 27</span></div>
+<div class="row"><span id="scene"></span><div id="mode" class="fieldset"><button>Seguimiento propio</button><button>Trayectoria RGB</button><button>Consenso local</button></div></div>
+<p class="note">Variación de rojo menos verde respecto al reposo, en niveles RGB</p>
+<div class="legend"><b style="color:#00695e">RGB sin pérdidas</b><b style="color:#b05216" id="legend"></b></div>
+<svg role="img" aria-label="Curvas de color en el pulpejo" id="plot"></svg>
+<input type="range" min="0" max="37" value="24" id="cursor" aria-label="Instante de la curva">
+<div class="row marker" id="point"></div>
+<div class="grid" id="outcomes"></div>
+<p class="note" id="explain"></p>
+<p class="note">Cada curva resume 127 parches del pulpejo. La altura expresa cambios de color. Para calcular la fracción recuperada hacen falta otras señales. El T90 se comunica como banda de 8 a 10 s en el extremo superior.</p>
+</section>
+<section>
+<h2 id="formats">¿Cuánta señal cambia en cada paso?</h2>
+<p class="note">Los mismos 96 rellenos lentos de 6 a menos de 8 s y 96 controles con detención. El tiempo de referencia es el del simulador.</p>
+<div class="wrap"><table><thead><tr><th>Entrada</th><th>Cobertura</th><th>Aciertos</th><th>Error absoluto medio</th><th>Falsos</th></tr></thead><tbody id="codecs"></tbody></table></div>
+<p class="note" id="paired"></p>
+<div class="wrap"><table><thead><tr><th>Registro H.264</th><th>Diferencia R−G</th><th>Detectados</th><th>Controles con cifra</th></tr></thead><tbody id="stages"></tbody></table></div>
+<p class="note" id="restoration"></p>
+</section>
+<section>
+<h2>Del simulador a la cámara</h2>
+<p class="note" id="public"></p>
+<p class="note">El ensayo de banco sigue un disco de color. Ambas rutas aceptaron 12 secuencias y rechazaron los 12 controles. La prueba física entre pantalla y cámara del iPhone queda pendiente.</p>
+<footer><a href="captura/Patron156.html">Abrir patrón de prueba ↗</a><a href="captura/README.md">Guía de cámara</a></footer>
+</section>
+<footer><a href="README.md">Informe</a><a href="Tablas.md">Tablas</a><a href="r161/Lecturas.csv">CSV principal</a><a href="r161/LecturasEstres.csv">CSV lentos</a></footer>
+<p class="note">Investigación con simulaciones · Sin validación clínica</p>
+</main>
+<script>
+const source=__LAB__;
+const $=id=>document.getElementById(id), names={base:'85',last:'136',prior148:'148',prior154:'154',event:'160'}
+const modes=['free','fixed','atlas'], titles=['Propio','Misma trayectoria que RGB','Consenso local']
+const dec=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',','), pct=(a,b)=>b?dec(100*a/b,1)+' %':'—', sec=x=>x==null?'—':dec(x,3)+' s', time=x=>x==null?'Sin confirmar':x>=8?'8–10 s':dec(x)+' s'
+function card(label,v,detail){return '<div class="card"><span>'+label+'</span><div class="value">'+v+'</div><small>'+detail+'</small></div>'}
+function bind(id,fn){const b=[...$(id).children];function choose(i){b.forEach((e,j)=>e.setAttribute('aria-pressed',j===i));fn(i)}b.forEach((e,j)=>e.onclick=()=>choose(j));choose(0)}
+bind('banks',i=>{
+const t=Object.values(source.metrics)[i],a=t.event
+$('cards').innerHTML=card('Cobertura',pct(a.valid,a.positive),a.valid+' de '+a.positive+' recuperaciones')+card('Error menor de 0,50 s',pct(a.hit,a.valid),a.hit+' de '+a.valid+' cifras válidas')+card('Falsos positivos',a.fp,a.controls+' controles · '+a.early+' anuncios precoces')
+$('data').innerHTML=Object.entries(names).map(([k,label])=>{const q=t[k];return '<tr class="'+(k==='event'?'current':'')+'"><td>'+label+'</td><td>'+q.valid+'/'+q.positive+'</td><td>'+q.hit+'/'+q.valid+' · '+pct(q.hit,q.valid)+'</td><td>'+sec(q.mae)+'</td><td>'+q.large+'</td><td>'+q.fp+'</td></tr>'}).join('')
+$('desc').textContent=['96 manos y 960 videos de diferentes duraciones.','48 manos con y sin deriva de luz.','96 manos en cuatro condiciones de luz y movimiento.'][i]+' Los casos sin seguimiento siguen en el total. El error medio absoluto solo incluye cifras válidas.'
+$('decision').textContent=source.passed?'Se alcanzaron los criterios del examen sintético.':'El candidato no superó todos los criterios. Se conserva la referencia experimental 85.'
+})
+const cmp=source.comparison,cf=cmp.all.crf27.metrics.event,rgb=cmp.all.rgb0.metrics.event
+$('codecs').innerHTML=[['RGB sin pérdidas',rgb],['H.264',cf]].map(([v,r])=>'<tr><td>'+v+'</td><td>'+r.valid+'/'+r.positive+'</td><td>'+r.hit+'/'+r.valid+'</td><td>'+sec(r.mae)+'</td><td>'+r.fp+'</td></tr>').join('')
+const diff=cmp.benefits.valid
+$('paired').textContent='RGB aporta un cambio neto de '+diff.delta+' mediciones. Intervalo del 95 % para la diferencia de cobertura de '+diff.interval.map(a=>dec(a,1)).join(' a ')+' puntos porcentuales. Abajo se comparan los '+cmp.common+' videos con seguimiento común.'
+$('stages').innerHTML=modes.map((k,i)=>{let d=cmp.stages[k];return '<tr><td>'+titles[i]+'</td><td>'+dec(d.contrast.mean,3)+'</td><td>'+d.valid+'/'+cmp.commonPositive+'</td><td>'+d.fp.length+'/'+(cmp.common-cmp.commonPositive)+'</td></tr>'}).join('')
+const r=cmp.restoration.free, g=cmp.geometry, u=source.compat
+$('restoration').textContent='Diferencia absoluta media respecto de la curva RGB con registro equivalente. El consenso cambia la distancia entre coordenadas de '+dec(g[0].mean,3)+' a '+dec(g[1].mean,3)+' píxeles. La red de restauración reduce el error de color en '+r.improved+' de '+cmp.common+' clips con seguimiento propio y lo aumenta en '+r.worse+'.'
+$('public').textContent='En '+u.total+' archivos públicos, '+u.incompatible+' no cumplían el formato de entrada. Entre ellos, '+u.both+' permitieron proponer una trayectoria con ambos reencuadres. Falta una referencia independiente para medir su exactitud.'
+$('lead').textContent=cf.valid+' cifras con H.264 CRF 27 y '+rgb.valid+' con RGB en los mismos '+rgb.positive+' rellenos lentos'
+$('example').onclick=()=>{
+ const i=Math.max(0,source.cases.findIndex(c=>c.data[0].rgb0.y!=null && c.data[0].crf27.y==null && c.data[0].signals.free))
+ pick.selectedIndex=i
+ $('cursor').value=Math.min(37,Math.max(0,Math.round((source.cases[i].t-.5)*4)))
+ $('mode').children[0].click()
+ $('side').children[0].click()
+ pick.closest('section').scrollIntoView()
+}
+let which=0,mode='free',pick=$('pick')
+source.cases.forEach((c,i)=>pick.add(new Option('Pareja '+String(i+1).padStart(2,'0')+' · '+dec(c.t)+' s',i)))
+function draw(){
+const c=source.cases[pick.selectedIndex],i=which,s=c.data[i],x=s.rgb0,y=s.crf27,p=s.signals[mode==='atlas'?'directAtlas':'direct'],q=s.signals[mode],plot=$('plot'),j=+$('cursor').value
+$('scene').textContent='Mano '+c.seed+' · '+['Estable','Cambio de luz','Movimiento','Luz y movimiento'][c.slot]
+$('legend').textContent='H.264 · '+titles[modes.indexOf(mode)]
+$('outcomes').innerHTML=card('Simulador',i?'Sin cruce':dec(c.t)+' s',i?'La recuperación se detuvo':'T90 desde la retirada')+card('Lectura RGB',time(x.y),x.registered?'Seguimiento propio':'Sin registro')+card('Lectura del archivo',time(y.y),y.registered?'Seguimiento propio':'Sin registro')
+$('explain').textContent=['Cada versión estima la retirada y la trayectoria por separado.','El archivo reutiliza el inicio y las posiciones de RGB para aislar el efecto de cambiar los píxeles.','Cada zona combina su desplazamiento con el de sus vecinas en ambas versiones.'][modes.indexOf(mode)]+' Las tarjetas conservan la lectura original con seguimiento propio.'
+$('cursor').disabled=!p
+if(!p){plot.innerHTML='';$('point').textContent='Falta registro común entre ambas versiones.';return}
+const w=Math.max(260,plot.clientWidth),h=220,L=40,R=w-14,T=14,B=h-32,lo=Math.min(...p,...q,0)-.35,hi=Math.max(...p,...q,0)+.35,X=n=>L+(R-L)*n/37,Y=n=>B-(B-T)*(n-lo)/(hi-lo)
+plot.setAttribute('viewBox','0 0 '+w+' '+h)
+let svg=''
+for(let n=0;n<=4;n++){const a=lo+n*(hi-lo)/4;svg+='<path stroke="#e1e8ea" d="M'+L+' '+Y(a)+'H'+R+'"/><text font-size="11" text-anchor="end" x="'+(L-6)+'" y="'+(Y(a)+4)+'">'+dec(a,1)+'</text>'}
+for(let t=1;t<=9;t+=2)svg+='<text font-size="12" text-anchor="middle" x="'+X((t-.5)*4)+'" y="'+(B+20)+'">'+t+' s</text>'
+svg+='<path stroke="#60808a" stroke-dasharray="4 4" d="M'+X(j)+' '+T+'V'+B+'"/>'
+for(const [v,color] of [[p,'#00695e'],[q,'#b05216']]){
+svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round" points="'+v.map((a,b)=>X(b)+','+Y(a)).join(' ')+'"/><circle cx="'+X(j)+'" cy="'+Y(v[j])+'" fill="'+color+'" stroke="white" stroke-width="1.5" r="4.5"/>'}
+plot.innerHTML=svg
+$('point').innerHTML='<b>'+dec(.5+j*.25)+' s</b><span>RGB '+dec(p[j])+'</span><span>Archivo '+dec(q[j])+'</span><b>Diferencia '+dec(q[j]-p[j])+'</b>'
+}
+bind('side',i=>{which=i;draw()});bind('mode',i=>{mode=modes[i];draw()})
+$('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+95)%96;draw()};$('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%96;draw()}
+pick.onchange=$('cursor').oninput=draw;window.onresize=draw
+</script></html>
