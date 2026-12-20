@@ -1,0 +1,80 @@
+{
+  "verified": true,
+  "sharedServicesRestored": true,
+  "build": 472.761105,
+  "networks": 12,
+  "peak": 6,
+  "steps": 36000,
+  "presentations": 3456000,
+  "usdByRun": 0.33567905026320005,
+  "usdWithWait": 0.4910829353444931,
+  "usdWithWaitFrom77": 19.115333143904746,
+  "reports": [
+    {
+      "cycle": 146,
+      "build": 472.761105,
+      "sharedImageDigest": "sha256:e72df1142d577c4bdcd9a9cc8501092a45cf6447beb522310ee8ee122719ba72",
+      "sources": {
+        "program": "e8a4cfcf40c0ec110478029721be4420dbfb28d6644ad80adaba6bab32822f3d",
+        "model": "594f74ac82f24dceb0acbd9494535c535a417819e0e2aa8b7230284f91cb327f",
+        "input": "7e3d03378d2df2bd0078c1a25bb87780fa581d286dccb9f43fd7cc0dfe615998"
+      },
+      "stages": [
+        {
+          "phase": 0,
+          "round": 1,
+          "jobs": 3,
+          "seconds": 162.538935,
+          "region": "us-east4",
+          "gpu": "nvidia-l4",
+          "cpu": 4,
+          "mem": 16,
+          "client": 257.44348283298314,
+          "workerStartsFromRequest": [
+            114.692,
+            115.091,
+            116.306
+          ],
+          "workerTrainingSeconds": [
+            120.137,
+            128.293,
+            114.657
+          ]
+        },
+        {
+          "phase": 1,
+          "round": 1,
+          "jobs": 3,
+          "seconds": 168.160457,
+          "region": "us-central1",
+          "gpu": "nvidia-l4",
+          "cpu": 4,
+          "mem": 16,
+          "client": 251.4509384999983,
+          "workerStartsFromRequest": [
+            119.79,
+            118.993,
+            114.096
+          ],
+          "workerTrainingSeconds": [
+            118.699,
+            121.907,
+            117.918
+          ]
+        }
+      ],
+      "networks": 12,
+      "peak": 6,
+      "overlapSeconds": 111.76402688026428,
+      "presentations": 3456000,
+      "steps": 36000,
+      "gpu": {
+        "NVIDIA L4": 6
+      },
+      "usdByRun": 0.33567905026320005,
+      "usdWithWait": 0.4910829353444931,
+      "cumulativeWithWait": 0.4910829353444931,
+      "verified": true
+    }
+  ]
+}
