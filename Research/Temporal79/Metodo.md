@@ -1,0 +1,26 @@
+# Métodos congelados de Capilar 79
+
+## Identidad y reloj
+
+Se hereda de 77C la estimación de retirada, el seguimiento de 13 zonas materiales (una central, cuatro interiores y ocho periféricas) y la primera decisión. La red recibe 38 ventanas por zona. El color se contrasta con la falange, el anillo circundante o una transformación logarítmica. En los dos grupos espaciales, cada zona compara su representación con una media ponderada de las otras doce según sus distancias en el atlas 67, y con ella misma 0,5 y 1,5 s antes. Después de esa operación se agregan las regiones por atención y por media, y se analiza la secuencia con una GRU bidireccional. Las zonas representan trayectorias estimadas por el lector. No se presupone que el seguimiento físico sea perfecto.
+
+Todos los grupos distinguen la probabilidad de que el cruce ya haya ocurrido y su fecha condicional, con 38 posiciones posibles. Las muestras futuras se enmascaran antes de las diferencias. Las cabezas auxiliares estiman déficit local, global, cruce acumulado y tiempo restante. El tiempo restante se entrena con pérdida robusta si ya se observó el evento y cota inferior en los demás perfiles, también para una detención. La pérdida satura a seis segundos de espera. Este aprendizaje por cotas no identifica cuándo cruzará una curva detenida. El especialista lento aumenta el peso de cruces ≥6 s y de controles. El tercer reloj refuerza el aprendizaje con cotas. Cada familia se entrena para cada vista y nivel espacial.
+
+El tercer grupo de nueve redes incorpora una aproximación de exposición, balance de blancos, gamma y recorte sobre colores agregados. Las 27 redes reciben proximidad al techo digital de cada canal del reposo y la observación. La aproximación no sustituye la simulación a píxel nativo, estudiada aparte con el mismo códec en los tres brazos de intervención. Un diagnóstico de parche de 3 × 3 píxeles intenta inferir si al menos cinco componentes rojos sufrieron recorte duro. Se desarrolló en ocho manos y se comprobó en las otras ocho, una sin perfiles. Es un diagnóstico auxiliar de captura, separado del umbral de T90.
+
+## Política de ampliación
+
+El prototipo de desarrollo utilizó las predicciones antiguas de 78 para comprobar la integración y explorar la combinación de clasificadores lineales y árboles en 76–78. Esas manos no son pruebas independientes. La versión principal usa exclusivamente las nuevas predicciones de 79 en la ampliación. Los descriptores incluyen la proyección sobre la dirección inicial de blanqueamiento, su residuo perpendicular, el desacuerdo centro-periferia, la variación terminal y la dispersión de los tiempos.
+
+Tres votos de clasificación estiman evidencia de cruce general y lento (dos modelos de árboles y una regresión logística regularizada). El punto candidato es la mediana de cinco relojes, mediana y centro de la ventana de mayor probabilidad de la red, regresión general, regresión lenta y mediana corregida por sesgo aprendido. Los regresores solo reciben cruces. La votación penaliza el desacuerdo y premia la concentración temporal y el cuantil inferior de la confianza de cruce. La puntuación conjunta no es una probabilidad calibrada.
+
+Solo se admiten candidatos donde 77C se abstuvo, con la calidad exigida en 78, tiempo general ≥5,55 s, mediana 5,80–9,55 s, concentración >0,27, cuantil inferior ≥0,38 y desviación entre relojes <0,53 s. Las bandas de acceso permiten discrepancias de pocas décimas sobre 6 s. El grupo de evaluación se define siempre con la verdad sintética. Se exige superar en más de 0,10 el máximo de los controles elegibles de 77 y 78. La puntuación requerida es común a todas las cámaras. Las abstenciones por baja calidad permanecen en los resultados. No se exige que 74 haya autorizado ya el perfil.
+
+## Análisis secundarios sin efecto en la política
+
+- Comparar la fecha condicional y el Brier por familia en los mismos perfiles. Los errores de fechas internas solo se calculan sobre cruces conocidos. Separar explícitamente la cuenta de activaciones internas en controles de los falsos emitidos.
+- Revisar las predicciones de tiempo restante con cortes de 3, 5, 7 y 9,75 s. Entre rellenos lentos aún activos y con cruce en los cuatro segundos siguientes, comparar con asignar siempre 2 s restantes. Esta selección usa la verdad y solo sirve para evaluación. El corte por color es una simulación de selección. El contraste permuta la misma distribución de plazos.
+- Explorar una revisión de la fecha, con peso 0,5 en candidatos preexistentes ≥5,8 s y concordantes. No cambia admisión ni se incorpora a la comparación principal.
+- El análisis por píxel con mano y cámara emparejadas usa datos de desarrollo. En este análisis de estrés también se comparan las salidas internas de las nuevas redes.
+
+Gemini Neon xhigh revisó el protocolo antes de abrir el examen. Propuso separar la probabilidad de cruce del tiempo condicional, conservar el comparador, examinar por mano, comprobar el corte informativo y no sustituir información de color perdida. La comprobación de futuro empieza en los perfiles, una vez seleccionada la región mediante el video completo. No demuestra causalidad de la cadena completa. La consulta nueva a Fable 5.2 en máximo fue rechazada por la cuota de la cuenta.
