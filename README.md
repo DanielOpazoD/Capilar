@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 80](Research/Autonomia80/README.md) probó 18 redes en dos cohortes de 100 manos simuladas. El lector ampliado ganó cobertura, pero añadió falsos. En la segunda cohorte 80C redujo el error medio de 0,236 a 0,223 s sobre las mismas nueve cifras, sin aumentar la cobertura. No se modificó la app. [Panel con videos y confirmación](Research/Autonomia80/Panel.html).
+
 La [ronda 79](Research/Temporal79/README.md) comparó relojes temporales y espaciales en 300 manos simuladas nuevas. En lentos consiguió 15 aciertos en 19 mediciones y conservó los nueve falsos del banco completo. El único acierto adicional dependió del rebote posterior. Al quitar las primeras decisiones archivadas, quedaron 7 aciertos en 8 mediciones lentas. La app sigue intacta. [Panel y películas sincronizadas](Research/Temporal79/Panel.html).
 
 La [ronda 78](Research/Observacion78/README.md) evaluó 27 redes en 200 manos simuladas nuevas. Frente a 77C ganó un acierto en 400 cruces y conservó los cinco falsos positivos, pero aumentó el error medio en 0,001 s. El lector sigue en investigación. [Panel de la ronda 78](Research/Observacion78/Panel.html).

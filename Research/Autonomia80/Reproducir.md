@@ -31,3 +31,9 @@ Usar un directorio de trabajo separado para no sobrescribir resultados. Se neces
 La verificación del paquete comprueba consistencia aritmética y de archivos. No permite verificar el origen físico de los videos ni el rendimiento en pacientes.
 
 Para regenerar el panel con este examen y sus videos locales, ejecutar `python -B panel80.py`. Para comprobar las dos anchuras de ventana, las combinaciones de filtros y la reproducción, ejecutar `node panel/comprobar.cjs` con playwright-core y Google Chrome en macOS.
+
+## Confirmación posterior
+
+Desde este mismo directorio, con el entorno del repositorio, ejecutar en orden los scripts de confirmacion/ mediante Python. Para generar los 600 originales se usa videos80b.py y para leerlos, procesar.py. El segundo puede ejecutarse durante o después del primero. Conservar Umbral.json y Fijado.json para verificar esta ejecución. Para un estudio distinto se preparan con regla.py --calibrar y validar.py --fijar antes de examinar la cohorte. Los scripts restantes son validar.py --reanalizar, validar.py, validar.py --releer, secundario.py, secundario.py --nueva y panel.py. Este último agrega al panel la tabla de la segunda cohorte.
+
+La comprobación aritmética del segundo grupo funciona también con el paquete sin dependencias. Ejecutar `python3 confirmacion/revisar.py`. Los nuevos lectores son experimentales. El lector principal de la ronda no se modificó al estudiar las alternativas.

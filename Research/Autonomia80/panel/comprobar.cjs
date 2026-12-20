@@ -8,6 +8,7 @@ await p.goto('file://'+process.cwd()+'/Panel.html')
 for(const width of [320,1080]){
 await p.setViewportSize({width,height:960});
 await p.screenshot({path:require('os').tmpdir()+'/capilar80-'+width+'.png'})
+await p.locator("#long").click();assert.equal(await p.locator("#late tbody tr").count(),4);assert.ok(await p.locator("#late").isVisible());await p.locator("#global").click();assert.ok(await p.locator("#general").isVisible());
 for(const g of ['','examen','replica']){
 await p.selectOption('#bank',g)
 for (const s of ['all','0','3','6','8','slow']){
