@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 154 · Laboratorio de captura</title>
+<style>
+:root{--green:#00695e;--ink:#132f40;--sub:#446070;--line:#d9e2e4}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.52 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:18px 22px 42px}header,.row,.badges,.fieldset{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:8px 0 20px;border-bottom:1px solid var(--line)}.logo{font-weight:740;display:flex;align-items:center;gap:10px;font-size:18px}.logo svg{background:var(--green);border-radius:9px;padding:6px}
+small,.sub{color:var(--sub)}small{font-size:13px}.tag{font-size:12px;letter-spacing:.04em;font-weight:650;color:#305867;background:#dfeaec;padding:6px 10px;border-radius:6px}h1,h2,p,h3{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;line-height:1.18;margin:27px 0 7px}h2{font-size:21px;letter-spacing:-.025em}section{background:white;border:1px solid var(--line);border-radius:15px;margin-top:20px;padding:22px}
+button,select{background:white;border:1px solid #bcced3;color:var(--ink);border-radius:8px;padding:9px 12px;font:inherit;font-weight:570;cursor:pointer;max-width:100%}button:hover,select:hover{background:#eff6f6}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.card{background:#f1f6f6;border-radius:10px;padding:14px}.value{font-size:26px;font-weight:700;letter-spacing:-.03em;margin:3px 0}.card:first-child{background:#e4f3ed}.card:first-child .value{color:var(--green)}.note{font-size:14px;color:var(--sub);margin-top:10px}.wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid var(--line)}th{text-align:right;color:var(--sub);font-weight:550;font-size:13px}th:first-child,td:first-child{text-align:left}tr.current{background:#e8f4f0;font-weight:700;color:#005548}
+a{color:var(--green);font-weight:600}footer{padding-top:22px;display:flex;gap:18px;flex-wrap:wrap}
+.panel{padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+#plot{width:100%;display:block;overflow:visible}#plot text{font-family:inherit;fill:var(--sub)}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px}.legend b:before{content:'';display:inline-block;height:3px;width:21px;background:currentColor;vertical-align:middle;margin-right:7px}.marker{background:#eef4f5;border-radius:8px;padding:10px 13px}input[type=range]{width:100%;accent-color:var(--green);margin:0}
+@media(max-width:650px){main{padding:10px}section{padding:14px}.grid{grid-template-columns:1fr;gap:7px}.card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:10px 12px}.card small{grid-column:span 2}.value{font-size:20px}.row{gap:12px}.fieldset{gap:6px}button,select{font-size:14px;padding:9px}#pick{max-width:calc(100% - 90px)}}
+</style>
+<main>
+<header><span class="logo"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M2 18 C 13 18, 6 6, 22 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Capilar 154</span><span class="tag">SIMULACIÓN · 150–154</span></header>
+<h1>¿Cuánto cambia el color al guardar el video?</h1>
+<p class="sub">La misma escena, cuatro codificaciones y dos formas de seguir el pulpejo.</p>
+<section>
+<div class="row"><h2>Rendimiento del lector</h2><div class="fieldset" id="banks"><button>Principal</button><button>Luz</button><button>Lentos</button></div></div>
+<div class="grid" id="cards"></div>
+<div class="wrap"><table><thead><tr><th>Versión</th><th>Cobertura</th><th>Aciertos &lt;0,50 s</th><th>Error medio</th><th>Error ≥1 s</th><th>Falsos</th></tr></thead><tbody id="data"></tbody></table></div>
+<p class="note" id="desc"></p><p class="note" id="decision"></p>
+</section>
+<section>
+<div class="row"><h2>Una mano, dos desenlaces</h2><div class="fieldset"><button aria-label="Pareja anterior" id="prev">←</button><select id="pick" aria-label="Pareja"></select><button aria-label="Pareja siguiente" id="next">→</button></div></div>
+<div class="row panel"><div class="fieldset" id="side"><button>Recuperación</button><button>Detención</button></div><select id="codec" aria-label="Codificación"><option value="crf27">H.264 · CRF 27</option><option value="crf18">H.264 · CRF 18</option><option value="hevc10">HEVC · 10 bits</option></select></div>
+<div class="row"><span id="scene"></span><div id="mode" class="fieldset"><button>Seguimiento propio</button><button>Coordenadas fijas</button></div></div>
+<p class="note">Variación de rojo menos verde respecto al reposo, en niveles RGB</p>
+<div class="legend"><b style="color:#00695e">RGB sin pérdidas</b><b style="color:#b05216" id="legend"></b></div>
+<svg role="img" aria-label="Curvas de color en el pulpejo" id="plot"></svg>
+<input type="range" min="0" max="37" value="24" id="cursor" aria-label="Instante de la curva">
+<div class="row marker" id="point"></div>
+<div class="grid" id="outcomes"></div>
+<p class="note" id="explain"></p>
+<p class="note">Cada curva resume 127 parches del pulpejo. El gráfico representa una señal de color, no el porcentaje de recuperación. El T90 usa más variables y se comunica como banda de 8 a 10 s en el extremo superior.</p>
+</section>
+<section>
+<h2>Compresión en 96 parejas</h2>
+<p class="note">Mismos 96 rellenos de 6 a menos de 8 s y 96 controles en cada fila. Las versiones de una toma comparten la mano y la escena.</p>
+<div class="wrap"><table><thead><tr><th>Archivo</th><th>Error RGB</th><th>Cobertura</th><th>Aciertos</th><th>Error medio</th><th>Falsos</th></tr></thead><tbody id="codecs"></tbody></table></div>
+<p class="note">El error RGB es el promedio absoluto por canal en toda la imagen. HEVC se generó desde la misma fuente de 8 bits. La cámara física del iPhone sigue pendiente de prueba.</p>
+</section>
+<footer><a href="README.md">Informe</a><a href="Tablas.md">Tablas</a><a href="captura/README.md">Captura iPhone</a><a href="r155/Lecturas.csv">Descargar CSV principal</a></footer>
+<p class="note">Investigación con simulaciones · Sin validación clínica</p>
+</main>
+<script>
+const source=__LAB__;
+const $=id=>document.getElementById(id), names={base:'85',last:'136',prior148:'148',rescue:'148-R',event:'154'},
+labels={crf27:'H.264 · CRF 27',crf18:'H.264 · CRF 18',hevc10:'HEVC · 10 bits',rgb0:'RGB sin pérdidas'}
+const dec=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',','), pct=(a,b)=>b?dec(100*a/b,1)+' %':'—', sec=x=>x==null?'—':dec(x,3)+' s', time=x=>x==null?'Sin confirmar':x>=8?'8–10 s':dec(x)+' s'
+function card(label,v,detail){return '<div class="card"><span>'+label+'</span><div class="value">'+v+'</div><small>'+detail+'</small></div>'}
+function bind(id,fn){const b=[...$(id).children];function choose(i){b.forEach((e,j)=>e.setAttribute('aria-pressed',j===i));fn(i)}b.forEach((e,j)=>e.onclick=()=>choose(j));choose(0)}
+bind('banks',i=>{
+const t=Object.values(source.metrics)[i],a=t.event
+$('cards').innerHTML=card('Cobertura',pct(a.valid,a.positive),a.valid+' de '+a.positive+' recuperaciones')+card('Error menor de 0,50 s',pct(a.hit,a.valid),a.hit+' de '+a.valid+' cifras válidas')+card('Falsos positivos',a.fp,a.controls+' controles · '+a.early+' anuncios precoces')
+$('data').innerHTML=Object.entries(names).map(([k,label])=>{const q=t[k];return '<tr class="'+(k==='event'?'current':'')+'"><td>'+label+'</td><td>'+q.valid+'/'+q.positive+'</td><td>'+q.hit+'/'+q.valid+' · '+pct(q.hit,q.valid)+'</td><td>'+sec(q.mae)+'</td><td>'+q.large+'</td><td>'+q.fp+'</td></tr>'}).join('')
+$('desc').textContent=['96 manos y 960 videos de diferentes duraciones.','48 manos con y sin deriva de luz.','96 manos en cuatro condiciones de luz y movimiento.'][i]+' Los casos sin seguimiento siguen en el total. El error medio absoluto solo incluye cifras válidas.'
+$('decision').textContent=source.passed?'Se alcanzaron los criterios del examen sintético.':'El candidato no superó todos los criterios. Se conserva la referencia experimental 85.'
+})
+$('codecs').innerHTML=Object.entries(labels).map(([k,v])=>{const q=source.comparisons[k],r=q.all.event;return '<tr><td>'+v+'</td><td>'+dec(q.pixelMAE.mean,3)+'</td><td>'+r.valid+'/'+r.positive+'</td><td>'+r.hit+'/'+r.valid+'</td><td>'+sec(r.mae)+'</td><td>'+r.fp+'</td></tr>'}).join('')
+let which=0,mode='free',pick=$('pick')
+source.cases.forEach((c,i)=>pick.add(new Option('Pareja '+String(i+1).padStart(2,'0')+' · '+dec(c.t)+' s',i)))
+function draw(){
+const c=source.cases[pick.selectedIndex],k=$('codec').value,i=which,x=c.data.rgb0[i],y=c.data[k][i],p=x[mode],q=y[mode],plot=$('plot'),j=+$('cursor').value
+$('scene').textContent='Mano '+c.seed+' · '+['Estable','Cambio de luz','Movimiento','Luz y movimiento'][c.slot]
+$('legend').textContent=labels[k]
+$('outcomes').innerHTML=card('Simulador',i?'Sin cruce':dec(c.t)+' s',i?'La recuperación se detuvo':'T90 desde la retirada')+card('Lectura RGB',time(x.y),x.registered?'Seguimiento propio':'Sin registro')+card('Lectura del archivo',time(y.y),y.registered?'Seguimiento propio':'Sin registro')
+$('explain').textContent=(mode==='fixed'?'Se reutilizan el inicio y las coordenadas estimadas en RGB. Solo se modifica la curva de diagnóstico.':'Cada versión estima la retirada y las coordenadas del tejido de manera independiente.')+' En este formato, '+c.differ[k]+' cuadros difieren entre la recuperación y la detención.'
+$('cursor').disabled=!p
+if(!p){plot.innerHTML='';$('point').textContent='Falta registro común entre las cuatro codificaciones.';return}
+const w=Math.max(260,plot.clientWidth),h=220,L=40,R=w-14,T=14,B=h-32,lo=Math.min(...p,...q,0)-.35,hi=Math.max(...p,...q,0)+.35,X=n=>L+(R-L)*n/37,Y=n=>B-(B-T)*(n-lo)/(hi-lo)
+plot.setAttribute('viewBox','0 0 '+w+' '+h)
+let svg=''
+for(let n=0;n<=4;n++){const a=lo+n*(hi-lo)/4;svg+='<path stroke="#e1e8ea" d="M'+L+' '+Y(a)+'H'+R+'"/><text font-size="11" text-anchor="end" x="'+(L-6)+'" y="'+(Y(a)+4)+'">'+dec(a,1)+'</text>'}
+for(let t=1;t<=9;t+=2)svg+='<text font-size="12" text-anchor="middle" x="'+X((t-.5)*4)+'" y="'+(B+20)+'">'+t+' s</text>'
+svg+='<path stroke="#60808a" stroke-dasharray="4 4" d="M'+X(j)+' '+T+'V'+B+'"/>'
+for(const [v,color] of [[p,'#00695e'],[q,'#b05216']]){
+svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round" points="'+v.map((a,b)=>X(b)+','+Y(a)).join(' ')+'"/><circle cx="'+X(j)+'" cy="'+Y(v[j])+'" fill="'+color+'" stroke="white" stroke-width="1.5" r="4.5"/>'}
+plot.innerHTML=svg
+$('point').innerHTML='<b>'+dec(.5+j*.25)+' s</b><span>RGB '+dec(p[j])+'</span><span>Archivo '+dec(q[j])+'</span><b>Diferencia '+dec(q[j]-p[j])+'</b>'
+}
+bind('side',i=>{which=i;draw()});bind('mode',i=>{mode=i?'fixed':'free';draw()})
+$('prev').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+95)%96;draw()};$('next').onclick=()=>{pick.selectedIndex=(pick.selectedIndex+1)%96;draw()}
+pick.onchange=$('codec').onchange=$('cursor').oninput=draw;window.onresize=draw
+</script></html>
