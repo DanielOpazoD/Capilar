@@ -261,7 +261,26 @@ def report_for(k):
 
 def main():
     tests = {names[k]: report_for(k) for k in NEW}
+    validation = json.loads((ROOT / "r148r/Lecturas.json").read_text())
+    rescues = []
+    for r in validation:
+        if r["extra"] and not r["event"]:
+            src = CACHE / "replica/estres/reto/clips" / (r["key"] + ".mp4")
+            dest = ROOT / "r148r" / f"adicional-{len(rescues) + 1}.mp4"
+            shutil.copyfile(src, dest)
+            rescues.append(
+                dict(
+                    path=dest.relative_to(ROOT).as_posix(),
+                    hand=r["seed"],
+                    slot=r["slot"],
+                    truth=r["T"],
+                    t=r["extra"]["t90"],
+                    start=r["start"],
+                )
+            )
+    assert len(rescues) == 8
     data = {
+        "rescues": rescues,
         "tests": [tests[b] for b in ("estres", "149", "deriva")],
         "readers": list(READERS.values()),
     }

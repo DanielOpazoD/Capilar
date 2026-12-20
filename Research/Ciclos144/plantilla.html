@@ -221,6 +221,13 @@ footer{margin-top:16px}
  <p id="gapResult"></p>
  <small>Promedio por video de las tres últimas ventanas, incluidos los rechazos con seguimiento y blanqueamiento. Cada rama estima su incertidumbre durante el entrenamiento. Esta escala no constituye un intervalo de confianza. El objetivo es el color simulado de cada ventana.</small>
 </section>
+<section id="replica">
+ <h2>Réplica independiente · 148-R</h2>
+ <p>En otras 96 manos, el 148-R conservó las 55 cifras del 148 y añadió ocho. Cada botón abre una toma desde la retirada. Los valores incluyen el error absoluto respecto al tiempo del simulador.</p>
+ <div id="more" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:9px"></div>
+ <p>El error medio de las 63 lecturas fue 0,195 s frente a 0,188 s con 148. Ambos dejaron los 384 controles sin cifra. Esta réplica usa casos nuevos y una regla posterior al examen general.</p>
+ <small>En la prueba adicional con deriva de luz aplicada a los datos del examen original, el 148 aceptó un control. El 148-R conserva las emisiones del 148 y no corrige ese riesgo. <a href="r148r/Resultado.json">Resultados de la réplica</a></small>
+</section>
 <footer>Investigación · <a href="README.md">Informe</a> · <a href="r149/Dictamen.json">Dictamen</a></footer>
 </main>
 <script>
@@ -458,6 +465,11 @@ $('run').onclick=()=>{
 };
 choose(0);
 new ResizeObserver(draw).observe($('chart'));
+document.getElementById("more").innerHTML=report.rescues.map((r,i)=>{
+ const num=v=>v.toFixed(3).replace(".",",");
+ const condition=["Sin intervención","Foco","Movimiento","Ambos"][r.slot/2];
+ return '<article><a style="font-weight:650" href="'+r.path+'#t='+r.start+'" target="_blank">▶ Toma '+(i+1)+' · '+condition+'</a><small>Mano '+r.hand+'</small><p>Simulado '+num(r.truth)+' s<br>Lectura '+num(r.t)+' s<br><b>Error '+num(Math.abs(r.truth-r.t))+' s</b></p></article>'
+}).join('');
 </script>
 </body>
 </html>

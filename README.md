@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+En los [ciclos 144–148](Research/Ciclos144/README.md) se separaron las referencias de halo y falange. En el examen 149 el 148 redujo el error medio y perdió cobertura. En una réplica posterior con 96 manos nuevas el 148-R recuperó ocho aciertos sin añadir falsos y aumentó su error medio en 0,0065 s frente al 148. Una deriva artificial provocó un falso en el detector 148. Se conserva el 85 como referencia experimental. [Laboratorio](Research/Ciclos144/Panel.html) · [Resultados por tramo](Research/Ciclos144/Tablas.md).
+
 En los [ciclos 138–142](Research/Ciclos138/README.md) el lector exige recuperación sostenida antes de combinar una proyección exponencial y una red para estimar el T90. En 1.920 videos simulados mantuvo un falso compartido y no añadió otros. En el reto lento acertó 38 de 42 cifras, frente a 49 de 60 del 85. La pérdida de cobertura impidió sustituir la referencia. [Laboratorio de 34 videos](Research/Ciclos138/Panel.html) · [Tablas](Research/Ciclos138/Tablas.md).
 
 En los [ciclos 132–136](Research/Ciclos132/README.md) se estudiaron los últimos diez puntos de recuperación y la confianza en nueve estimaciones del T90. En el reto de luz y movimiento el 136 acertó 50 de 64 lecturas frente a 43 de 53 del 85. Aumentaron los errores grandes y apareció un falso nuevo en el banco de deriva. Se mantiene el 85 como referencia de investigación. [Laboratorio de 34 videos](Research/Ciclos132/Panel.html) · [Pronóstico del color](Research/Ciclos132/Pronostico.md).

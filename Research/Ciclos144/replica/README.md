@@ -32,3 +32,11 @@ Los archivos completos se guardan en `build/ciclos144/replica/estres`. La estruc
 - El [sello](Sello.json) registra la separación por semillas, claves y huellas de archivo frente a los bancos históricos, incluido el examen 149.
 - La [verificación de captura](Verificacion.json) comprueba la presencia de las películas, las intervenciones y la alineación de las trece regiones de interés, el halo y la falange con las observaciones originales.
 - La [comparación de observaciones](Observaciones.json) detecta la reutilización exacta de matrices de entrada de 39 instantes, 150 puntos y cuatro canales.
+
+## Cierre de la réplica
+
+Se verificaron los 768 MP4 y las 768 observaciones crudas. Los 96 tiempos independientes están entre 6,018 y 7,937 s, con 24 manos por tramo. En 56 manos se simuló el uso de guante. Se identificó el foco en las 384 comparaciones previstas y se confirmó la mejora de alineación tras corregir el movimiento en las 384 correspondientes.
+
+El extractor obtuvo 764 perfiles, de los cuales 763 fueron únicos. Las cuatro ausencias pertenecen a una misma mano. No hubo coincidencias con las 7.626 semillas, 57.389 claves, 57.428 huellas de archivo o 30.978 matrices de observación históricas cotejadas.
+
+La mano simulada 7000005 tuvo una pareja sin intervención añadida con contenidos idénticos en los MP4. Se verificó la coincidencia directa de los bytes y se conservaron los dos miembros, uno por cada desenlace. La disponibilidad de un perfil no implica que el video permita resolver la medición.

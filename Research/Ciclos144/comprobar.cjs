@@ -103,6 +103,9 @@ async function main() {
       await clean()
       await page.locator('summary').first().click()
     }
+    const extras=await page.locator('#more a').evaluateAll(xs=>xs.map(x=>x.getAttribute('href').split('#')[0]))
+    assert.equal(extras.length,8)
+    assert.ok(extras.every(x=>existsSync(x)))
     assert.deepEqual(failures,[])
     console.log('Tres bancos y 36 videos verificados en 350 y 1100 px. Curvas, filtros, datos y reproducción sincronizada.')
   } finally {
