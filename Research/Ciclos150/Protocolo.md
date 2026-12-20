@@ -1,0 +1,13 @@
+# Capilar 150–154 · Antes de evaluar
+
+El objetivo sigue siendo T90 óptico en el mismo pulpejo desde el inicio estimado de la retirada. Tres ventanas finales y confirmación antes de fechar. Decisión retrospectiva a 9,9 s, sin cuantificar tiempos por encima de 10 s. La banda comunicada es 8–10 s a partir de 8 s. Ningún cambio de motor en la aplicación.
+
+- 150. Regenerar una pareja por cada mano nueva del reto lento, seleccionada por diseño sin usar el resultado de ningún lector. Comparar la misma señal RGB codificada como H.264 4:2:0 CRF 27 y 18, HEVC 4:2:0 de 10 bits CRF 22 y RGB sin pérdidas. Hay una recuperación y una detención por pareja. Los fotogramas de partida son RGB de 8 bits. Codificarlos en 10 bits no aporta precisión de sensor. No presumir equivalencia con la cámara de Apple.
+- 151. Probar una vía opcional y local de captura previa a la codificación del archivo en iPhone. Comprobar alineación temporal, caídas y color en 13 zonas. Mantener la investigación de cámara separada del resultado clínico y del lector experimental.
+- 152. Entrenar 12 redes sobre el banco histórico de 146, tres réplicas por combinación de proyección de luz común y perturbaciones de cuantización y repetición temporal. Comparar cada rama en todas las tomas evaluables, no sólo en las aceptadas.
+- 153. Aprender cuándo corroborar las aperturas de 136 y 148 y cuándo abstenerse, sin fecha propuesta como entrada al nuevo detector. Estimar el T90 tras confirmar. Comparar reglas con los bancos anteriores y cerrar una política antes de evaluar.
+- 154. Examen 155 de tres bancos inéditos. No usar las manos de esta prueba para ajustar parámetros. Conservar las tomas sin registro, el límite estricto de error menor de 0,50 s y las parejas indistinguibles. Excluir la reserva 2.1.5.
+
+Se mantiene la decisión formal del examen 149 frente a 85. Se exige conservar o mejorar cobertura, aciertos, precisión, error medio absoluto y número de errores de al menos un segundo en general y en los dos estratos de 6 a menos de 8 s. En esos estratos deben aumentar estrictamente aciertos y precisión. Ninguna nueva identidad falsa en controles o por anuncio precoz frente a cada lector de referencia en los tres bancos. Añadir 148 y 148-R a la comparación. La medición por códec y las pruebas de deriva son de seguridad adicionales y no pueden reemplazar el examen. Una ganancia con falsos nuevos en una prueba adicional no justifica promoción.
+
+Medir cambios con intervalos por remuestreo de manos completas. Las recodificaciones no constituyen nuevas manos. Las pruebas son sintéticas y no acreditan precisión clínica.
