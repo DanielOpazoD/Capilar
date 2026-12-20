@@ -29,6 +29,8 @@ Para verificar los resultados del paquete con Python estándar desde su carpeta,
 ```sh
 python3 -B verificar.py
 python3 -B auditoria/pruebas.py
+python3 -B sombra.py
+python3 -B nube/auditar.py
 ```
 
 Para ejecutar la inferencia se necesita el repositorio completo, sus modelos históricos y el entorno de investigación de Python con PyTorch y NumPy. Desde Research/Ciclos102 se usó lo siguiente en la estación de trabajo.
@@ -43,3 +45,7 @@ export P="$PWD/../../build/r63/verificar/.venv/bin/python"
 La interfaz de línea de comandos conserva el 85 por defecto. La opción de color requiere un modelo experimental y una ruta nueva. Si hay un perfil, exporta las 494 combinaciones de zona y ventana aun cuando el lector se abstenga. Los MP4 del panel son ejemplos elegidos tras puntuar cada lote.
 
 El paquete incluye los pesos, las políticas y las tablas de resultados. Regenerar los bancos requiere también las tomas históricas y los datos intermedios del simulador del repositorio de investigación. El entrenamiento usa las series 84 a 87, el banco simétrico histórico y las series 89 a 95. La serie 88 selecciona la época. Los lotes históricos 96 a 100 calibran las reglas en 2.368 perfiles. La mano 4305038 del examen anterior se revisa por separado. No se incluyen datos personales.
+
+## Relectura numérica
+
+La relectura inicial de una muestra está en RelecturaEstable.json. Para la repetición completa, tras consolidar el tamaño del lote en lector102.py, se ejecutó `"$P" -B relectura102.py --completa`. Esta orden requiere los MP4 completos conservados localmente. El resultado registra por video los cambios de presencia o ausencia de cifra y la máxima diferencia de fechas entre los tres lectores de la auditoría. El lector 85 aparece como referencia y como elección conservada. No se infiere independencia entre ambas columnas.
