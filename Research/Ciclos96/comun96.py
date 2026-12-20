@@ -6,7 +6,8 @@ import sys
 import torch
 
 from campo96 import ROOT, read, sha, write
-from motor96 import dataset, run
+from motor96 import dataset, fixed, inference, CACHE
+import numpy as np
 
 sys.path.insert(0, str(ROOT / "auditoria"))
 from medir import audit
@@ -23,13 +24,24 @@ def evaluate():
     _, a = dataset(101)
     result = {}
     sequences = []
+    readers = {85: a.anchor}
     for k in [82, 85, 96, 97, 98, 99, 100]:
         if k == 82:
             values = a.origin
         elif k == 85:
             values = a.anchor
         else:
-            values = run(k, a)[0]
+            nets, rule, mod = fixed(k)
+            out = inference(mod, nets, a)
+            values = mod.apply(a, readers[rule["previous"]], out, rule)[0]
+            readers[k] = values
+            np.savez(
+                CACHE / "101" / f"temporal-{k}.npz",
+                z=out[0],
+                c=out[2],
+                keys=np.array([r["key"] for r in rr if r["idx"] is not None]),
+                stamp=sha(ROOT / f"r{k}/Sello.json"),
+            )
         events = [values[r["idx"]] if r["idx"] is not None else r["origin"] for r in rr]
         if k == closure["champion"]:
             assert all(

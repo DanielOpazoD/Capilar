@@ -4,7 +4,7 @@ import sys
 from importlib import import_module
 import numpy as np
 import torch
-from campo96 import ROOT, CACHE, read, write, truth, path, profiles
+from campo96 import ROOT, CACHE, read, write, truth, path, profiles, sha
 from motor96 import inference, fixed
 from reglas90 import prob
 from motor import observations
@@ -60,7 +60,14 @@ def test(k):
         )
         for model in range(96, 101) if k == 101 else [k]:
             nets, _, module = fixed(model)
-            z, d, c, h, *_ = inference(module, nets, a)
+            cache = CACHE / "101" / f"temporal-{model}.npz"
+            if source == 101 and cache.is_file():
+                with np.load(cache) as f:
+                    assert f["keys"].tolist() == [r["key"] for r in rec]
+                    assert f["stamp"].item() == sha(ROOT / f"r{model}/Sello.json")
+                    z, c = f["z"], f["c"]
+            else:
+                z, d, c, h, *_ = inference(module, nets, a)
             vote = prob(z)[:, :, 0].mean(1)
             order = {}
             for i, j in pairs:
