@@ -280,7 +280,7 @@ if __name__ == "__main__":
     assert len(rows) == 64 and len(materials) == 16
     zone = zones(ds)
     with (HERE / "camara_zonas79.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, zone[0].keys())
+        w = csv.DictWriter(f, zone[0].keys(), lineterminator="\n")
         w.writeheader()
         w.writerows(zone)
     report = dict(

@@ -17,6 +17,8 @@ from perfiles79 import describe
 LABELS = ("77C", "78", "79")
 files = [
     "Plan.md",
+    "replicar79.py",
+    "Replica.md",
     "detalle79.py",
     "Parche.json",
     "camara79.py",
@@ -68,7 +70,7 @@ def predictions(g):
         u = data.ref.entrada(g)["x"]
         z = old.predict(old.load(old.device()), u)
         a = prev.design(u, z)
-        np.savez(HOME / "ref78.npz", p=z)
+        np.savez(HOME / (g + "-ref78.npz"), p=z)
     else:
         with np.load(old.HOME / f"{g}-78.npz") as f:
             a, z = f["a"], f["p"]
@@ -224,7 +226,7 @@ def evaluate():
     save("Resultados.json", detail(rows))
 
 
-def write(rows):
+def write(rows, dest="Comparacion.csv"):
     flat = []
     for row in rows:
         d = {}
@@ -234,7 +236,7 @@ def write(rows):
             else:
                 d[k] = v
         flat.append(d)
-    with (HERE / "Comparacion.csv").open("w") as f:
+    with (HERE / dest).open("w") as f:
         w = csv.DictWriter(f, fieldnames=list(flat[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(flat)

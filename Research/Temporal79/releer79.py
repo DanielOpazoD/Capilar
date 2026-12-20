@@ -9,15 +9,15 @@ from inferir77 import sha
 from lector79 import Lector79
 
 
-def verify_clips():
+def verify_clips(group=EXAM, src="Comparacion.csv", dest="Relectura.json"):
     torch.set_num_threads(1)
     cv.setNumThreads(1)
     reader = Lector79()
     token = {"t90": 1.2}
     assert not reader.enabled and reader.medir(None, None, previo=token) is token
-    inputs = list(csv.DictReader((HERE / "Comparacion.csv").open()))
+    inputs = list(csv.DictReader((HERE / src).open()))
     checks = []
-    for g in [EXAM]:
+    for g in [group]:
         for name in ["examen", "replica"]:
             subset = [r for r in inputs if r["group"] == g and r["name"] == name]
             source = {
@@ -57,7 +57,7 @@ def verify_clips():
                 checks.append(dict(key=r["key"], group=g, name=name, diff=err))
                 print(len(checks), checks[-1], flush=True)
     assert len(checks) >= 12
-    (HERE / "Relectura.json").write_text(json.dumps(checks, indent=1))
+    (HERE / dest).write_text(json.dumps(checks, indent=1))
 
 
 if __name__ == "__main__":
