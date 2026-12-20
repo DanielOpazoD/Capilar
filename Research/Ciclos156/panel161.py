@@ -53,7 +53,7 @@ def panel():
         )
     )
     data = dict(
-        metrics=metrics,
+        metrics={"Total": load("r161/Errores.json")["total"], **metrics},
         cases=cases,
         comparison=result,
         passed=passed,

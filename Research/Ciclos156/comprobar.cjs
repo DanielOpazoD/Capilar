@@ -14,10 +14,13 @@ async function main(){
   assert.equal(await page.locator('#pick option').count(),96)
   for(const width of [1120,375]){
     await page.setViewportSize({width,height:950})
-    for(const [index,n] of [[0,384],[1,96],[2,384]]){
+    for(const [index,n] of [[0,864],[1,384],[2,96],[3,384]]){
       await page.locator('#banks button').nth(index).click()
       assert((await page.locator('#cards').innerText()).includes('de '+n+' recuperaciones'))
     }
+    await page.locator('summary').click()
+    assert((await page.locator('details').innerText()).includes('88,31'))
+    await page.locator('summary').click()
     await page.locator('#prev').click()
     assert.equal(await page.locator('#pick').inputValue(),'95')
     await page.locator('#next').click()

@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 156–160](Research/Ciclos156/README.md) compararon captura, compresión y seguimiento en 240 manos simuladas nuevas. El 160 redujo el error medio de 0,208 a 0,195 s frente al 154. Sus aciertos por debajo de medio segundo bajaron de 114 a 113 sobre 864 recuperaciones. Los dos dieron el mismo falso en 1.056 controles. Se conserva el lector habitual. [Explorar los resultados](Research/Ciclos156/Panel.html) · [Patrón de cámara para iPhone](Research/Ciclos156/captura/README.md). La prueba física y la validación clínica siguen pendientes.
+
 En los [ciclos 150–154](Research/Ciclos150/README.md), el 154 obtuvo 132 aciertos en 155 cifras válidas sobre 864 recuperaciones simuladas y cero falsos en 1.056 controles. No superó todas las condiciones de promoción. En las mismas 96 recuperaciones lentas, el lector entregó 8 cifras con H.264 CRF 27 y 18 con RGB sin pérdidas. [Explorar las parejas](Research/Ciclos150/Panel.html). El iPhone incorpora una [prueba opcional de cámara](Research/Ciclos150/captura/README.md) sin T90, pendiente de comprobar en un teléfono físico.
 
 En los [ciclos 144–148](Research/Ciclos144/README.md) se separaron las referencias de halo y falange. En el examen 149 el 148 redujo el error medio y perdió cobertura. En una réplica posterior con 96 manos nuevas el 148-R recuperó ocho aciertos sin añadir falsos y aumentó su error medio en 0,0065 s frente al 148. Una deriva artificial provocó un falso en el detector 148. Se conserva el 85 como referencia experimental. [Laboratorio](Research/Ciclos144/Panel.html) · [Resultados por tramo](Research/Ciclos144/Tablas.md).

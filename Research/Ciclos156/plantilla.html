@@ -21,10 +21,14 @@ a{color:var(--green);font-weight:600}footer{padding-top:22px;display:flex;gap:18
 <p class="sub">Compara el color del pulpejo con y sin compresión. Explora cómo influyen la luz y el movimiento en el T90.</p>
 <div class="row" style="margin-top:16px"><span><strong id="lead"></strong> · <a href="#formats">Comparar trayectorias</a></span><button id="example">Ver un ejemplo ↓</button></div>
 <section>
-<div class="row"><h2>Resultados en manos simuladas</h2><div class="fieldset" id="banks"><button>Principal</button><button>Luz</button><button>Lentos</button></div></div>
+<div class="row"><h2>Resultados en manos simuladas</h2><div class="fieldset" id="banks"><button>Total</button><button>Principal</button><button>Luz</button><button>Lentos</button></div></div>
 <div class="grid" id="cards"></div>
 <div class="wrap"><table><thead><tr><th>Versión</th><th>Cobertura</th><th>Aciertos &lt;0,50 s</th><th>Error medio</th><th>Error ≥1 s</th><th>Falsos</th></tr></thead><tbody id="data"></tbody></table></div>
 <p class="note" id="desc"></p><p class="note" id="decision"></p>
+<details style="margin-top:14px"><summary style="color:var(--green);cursor:pointer;font-weight:650">¿Dónde se equivocó?</summary>
+<p class="note">En un control, el tejido simulado no podía recuperar más del 88,31 %. Una deriva local de color cambió la decisión. Los lectores 154 y 160 vieron un cruce inexistente. El 160 informó 4,56 s.</p>
+<p class="note">Dos recuperaciones simuladas de 6,38 y 7,22 s recibieron una corrección de unos 0,08 s hacia atrás. Ambos errores pasaron de menos de medio segundo a algo más de medio segundo. La única cifra añadida fue correcta y correspondió a una recuperación de 1,69 s.</p>
+</details>
 </section>
 <section>
 <div class="row"><h2>Una mano, dos desenlaces</h2><div class="fieldset"><button aria-label="Pareja anterior" id="prev">←</button><select id="pick" aria-label="Pareja"></select><button aria-label="Pareja siguiente" id="next">→</button></div></div>
@@ -67,8 +71,8 @@ bind('banks',i=>{
 const t=Object.values(source.metrics)[i],a=t.event
 $('cards').innerHTML=card('Cobertura',pct(a.valid,a.positive),a.valid+' de '+a.positive+' recuperaciones')+card('Error menor de 0,50 s',pct(a.hit,a.valid),a.hit+' de '+a.valid+' cifras válidas')+card('Falsos positivos',a.fp,a.controls+' controles · '+a.early+' anuncios precoces')
 $('data').innerHTML=Object.entries(names).map(([k,label])=>{const q=t[k];return '<tr class="'+(k==='event'?'current':'')+'"><td>'+label+'</td><td>'+q.valid+'/'+q.positive+'</td><td>'+q.hit+'/'+q.valid+' · '+pct(q.hit,q.valid)+'</td><td>'+sec(q.mae)+'</td><td>'+q.large+'</td><td>'+q.fp+'</td></tr>'}).join('')
-$('desc').textContent=['96 manos y 960 videos de diferentes duraciones.','48 manos con y sin deriva de luz.','96 manos en cuatro condiciones de luz y movimiento.'][i]+' Los casos sin seguimiento siguen en el total. El error medio absoluto solo incluye cifras válidas.'
-$('decision').textContent=source.passed?'Se alcanzaron los criterios del examen sintético.':'El candidato no superó todos los criterios. Se conserva la referencia experimental 85.'
+$('desc').textContent=['240 manos y 1.920 videos. El resultado agrupa los tres bancos y sobrerrepresenta intencionalmente los rellenos lentos.','96 manos y 960 videos de diferentes duraciones.','48 manos con y sin deriva de luz.','96 manos en cuatro condiciones de luz y movimiento.'][i]+' Los casos sin seguimiento siguen en el total. El error medio absoluto solo incluye cifras válidas.'
+$('decision').textContent=source.passed?'Se alcanzaron los criterios del examen sintético.':'El 160 no reemplaza la referencia experimental 85. Frente al 154, reduce el error medio global pero pierde dos aciertos en el reto lento y conserva el mismo falso positivo.'
 })
 const cmp=source.comparison,cf=cmp.all.crf27.metrics.event,rgb=cmp.all.rgb0.metrics.event
 $('codecs').innerHTML=[['RGB sin pérdidas',rgb],['H.264',cf]].map(([v,r])=>'<tr><td>'+v+'</td><td>'+r.valid+'/'+r.positive+'</td><td>'+r.hit+'/'+r.valid+'</td><td>'+sec(r.mae)+'</td><td>'+r.fp+'</td></tr>').join('')

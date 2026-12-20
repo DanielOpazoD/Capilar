@@ -1,0 +1,98 @@
+{
+ "changes": [
+  {
+   "key": "1dcd8f082b24f4d65bec0af2",
+   "seed": 7500142,
+   "slot": 0,
+   "T": 1.69420369450884,
+   "event": {
+    "t90": 1.6284046274043862,
+    "onset": 7.2,
+    "at": 17.1
+   },
+   "prior154": null,
+   "reason": "Nueva corroboración sin restaurar color"
+  },
+  {
+   "key": "53c141e6fc48ee61040736a9",
+   "seed": 7700019,
+   "slot": 0,
+   "T": 6.384326616346446,
+   "event": {
+    "t90": 5.84140621615518,
+    "onset": 5.433333333333334,
+    "at": 15.333333333333334
+   },
+   "prior154": {
+    "t90": 5.92465629925814,
+    "onset": 5.433333333333334,
+    "at": 15.333333333333334
+   },
+   "reason": "Recuperación confirmada"
+  },
+  {
+   "key": "9bdc97565607a53e9561d667",
+   "seed": 7700021,
+   "slot": 0,
+   "T": 7.222571358723848,
+   "event": {
+    "t90": 6.676624126785106,
+    "onset": 3.0,
+    "at": 12.9
+   },
+   "prior154": {
+    "t90": 6.75660155912372,
+    "onset": 3.0,
+    "at": 12.9
+   },
+   "reason": "Recuperación corroborada por contraste diferencial"
+  }
+ ],
+ "controls": [
+  {
+   "slot": 3,
+   "mode": "suave",
+   "key": "4a104fda146a880935f6bde6",
+   "atMost": 0.8831030550299352,
+   "confirmedBy": [
+    "prev",
+    "last",
+    "reference"
+   ],
+   "margin148": -0.16961567716166762,
+   "terminal": 0.04484186103874087,
+   "duration": null
+  },
+  {
+   "slot": 8,
+   "mode": "brillo",
+   "key": "cec81e573e6f4884391d28dd",
+   "atMost": 0.8831030550299352,
+   "confirmedBy": [
+    "prev",
+    "last",
+    "reference"
+   ],
+   "margin148": -0.12761225044713725,
+   "terminal": 0.04280931694051972,
+   "duration": null
+  },
+  {
+   "slot": 9,
+   "mode": "optico",
+   "key": "d4b70d3e315186eb000c7967",
+   "atMost": 0.8831030550299352,
+   "confirmedBy": [
+    "last",
+    "reference",
+    "prior148",
+    "rescue",
+    "prior154",
+    "event"
+   ],
+   "margin148": 0.03128473344840926,
+   "terminal": 0.04335910643171855,
+   "duration": 4.558818787583387
+  }
+ ]
+}

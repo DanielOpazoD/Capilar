@@ -22,6 +22,7 @@ python3.12 -B contraste161.py
 python3.12 -B fallos161.py
 python3.12 -B tablas161.py
 python3.12 -B huella161.py
+python3.12 -B incidentes161.py
 python3.12 -B panel161.py
 ```
 
