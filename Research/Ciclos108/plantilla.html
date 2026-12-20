@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Evidencia en los primeros 10 segundos</title>
+<style>
+:root{--ink:#102f3e;--sub:#496471;--a:#006c61;--b:#8c4782;--line:#d6e3e4;--pale:#eef5f5}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f6;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1136px;margin:auto;padding:22px 26px}
+header,.row,.bar,.meta,.legend,.at,nav,.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{font-weight:720;letter-spacing:-.3px;font-size:17px}
+.brand svg{background:var(--a);border-radius:10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,41px);line-height:1.14;letter-spacing:-1.5px;margin:23px 0 9px}
+h2{font-size:21px;font-weight:690;line-height:1.28;letter-spacing:-.65px}
+h3{font-size:16px;letter-spacing:-.25px}
+small,p,footer{color:var(--sub)}
+small,footer,.legend,.meta{font-size:13px}
+a{color:var(--a);text-underline-offset:2px}
+button,select{font:600 14px system-ui;color:inherit;background:white;border:1px solid #bcd0d3;border-radius:8px;padding:10px 14px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e8f5f2}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #50abc5;outline-offset:2px}
+button[aria-pressed=true],#run{background:var(--a);border-color:var(--a);color:white}
+nav{display:grid;grid-template-columns:repeat(3,1fr) 1.38fr;margin:22px 0 14px;gap:6px}
+section{margin:14px 0;padding:22px;border:1px solid var(--line);background:white;border-radius:15px}
+#notes{margin:8px 0 16px}
+#tag{color:#85480d;background:#fff1de;border-radius:6px;padding:5px 9px;font-weight:650;font-size:13px}
+#tag.ok{color:var(--a);background:#ddf3ee}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tile{border-radius:10px;background:var(--pale);padding:11px 15px}
+.tile:first-child{background:#e2f4ef}.tile.warn{background:#fff2e5}
+.tile b{display:block;font-size:25px;letter-spacing:-.7px}
+.tile span{color:var(--sub);font-size:13px}
+.work{display:grid;grid-template-columns:302px minmax(0,1fr);gap:24px;margin-top:16px;align-items:center}
+#films{display:grid;gap:12px}
+article{display:grid;grid-template-columns:108px 1fr;gap:13px;align-items:center;min-width:0}
+video{display:block;width:100%;height:153px;background:#132f3b;object-fit:contain;border-radius:10px}
+.a{color:var(--a)}.b{color:var(--b)}
+article h3{line-height:1.2}
+article strong{display:block;font-size:25px;line-height:1.3;letter-spacing:-.8px;margin-top:8px}
+article small{display:block;line-height:1.35;font-size:12.5px}
+.legend{justify-content:flex-start;gap:9px 18px;font-weight:650}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:21px;border-top:3px solid}
+.legend .b:before{border-top-style:dashed}
+.legend .range{color:var(--sub);font-weight:500}
+.legend .range:before{background:#dbe4e8;border:0;height:11px;border-radius:2px}
+.chart{width:100%;display:block;height:221px;touch-action:pan-y;cursor:crosshair;user-select:none}
+.mode{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.mode select{font-size:13px;padding:7px 10px}
+label{cursor:pointer;color:var(--sub);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+input{accent-color:var(--a)}
+input[type=checkbox]{width:16px;height:16px;margin:0}
+.bar{background:var(--pale);border-radius:10px;padding:10px;margin:16px 0 12px;gap:7px}
+#run{width:114px}
+#seek{flex:1;min-width:80px;cursor:pointer;height:29px}
+#t{text-align:center;min-width:68px;font-weight:670}
+#meta{font-size:13px;color:var(--sub);margin-top:5px}
+details{margin-top:13px;color:var(--sub);font-size:14px}
+summary{cursor:pointer;color:var(--a);font-weight:600}
+details p{margin:7px 0}
+.scroll{overflow:auto;margin:12px 0;overscroll-behavior-x:contain}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+th,td{padding:10px 9px;border-bottom:1px solid #e0ebec;white-space:nowrap}
+th{font-weight:570;color:var(--sub)}th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}#rows tr:last-child{font-weight:700;color:var(--a)}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.readings>div{border:1px solid var(--line);border-radius:10px;padding:12px}
+.readings p{font-size:13px;margin:9px 0 5px}
+.readings small{display:block}#explanation{display:block;margin-top:7px}
+.good{color:var(--a)}.bad{color:#a34117}
+.at{font-size:14px;margin-top:7px}
+.readings .at small{text-align:right}
+footer{margin:22px 0}
+@media(max-width:850px){
+  main{padding:16px}section{padding:16px}.work{grid-template-columns:1fr;gap:16px}
+  #films{grid-template-columns:1fr 1fr}.tile{padding:10px}.tile b{font-size:22px}
+  nav button{padding:10px 6px}.chart{height:206px}
+}
+@media(max-width:660px){
+  main{padding:14px 10px}section{padding:14px}nav{grid-template-columns:repeat(2,1fr)}
+  button,select{font-size:13px;padding:9px}header{gap:5px}.brand{font-size:16px}
+  .tiles{grid-template-columns:1fr 1fr;gap:6px}.tile span,.tile small{font-size:12px}
+  .work{gap:12px;margin-top:10px}#films{gap:8px}article{display:block}
+  article h3{font-size:14px;margin-top:7px}article small{font-size:12px}
+  article strong{font-size:21px;margin-top:4px}video{height:135px}
+  .legend{gap:4px 10px;font-size:12px}.legend span:before{width:14px}.chart{height:180px}
+  .bar{margin-top:10px}.bar input{flex-basis:100%!important;order:-1;margin:0}
+  #run{width:90px}.bar{gap:4px}#t{font-size:13px;min-width:47px}.bar button{padding:9px 6px;font-size:12px}
+  .readings{grid-template-columns:1fr}.readings>div{padding:10px}
+  h2{font-size:19px}small{font-size:12.5px}
+}
+</style></head>
+<body><main>
+<header>
+ <span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32"><path d="M5 25h6c6 0 5-15 13-15h7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar · 108–112</span>
+ <small>Videos simulados · Investigación sin validación clínica</small>
+</header>
+<h1>¿Cuándo vuelve el color al pulpejo?</h1>
+<p>El T90 mide el tiempo desde que el operador empieza a retirar el dedo hasta que el pulpejo recupera el 90 % del cambio de color.</p>
+<nav id="rounds" aria-label="Ciclos de desarrollo y confirmación"></nav>
+<section aria-label="Resumen de la evaluación">
+ <div class="row"><h2 id="title"></h2><span id="tag"></span></div>
+ <p id="notes"></p>
+ <div class="tiles" id="tiles"></div>
+</section>
+<section>
+ <div class="row"><h2>Una mano, dos videos</h2>
+  <select id="pair" aria-label="Seleccionar comparación">
+   <option value="0">Rápido · con y sin rebote</option>
+   <option value="1">Lento · con y sin rebote</option>
+   <option value="2">Recuperación y detención</option>
+   <option value="3">Dos controles sin cruce</option>
+  </select>
+ </div>
+ <div id="meta"></div>
+ <div class="work">
+  <div id="films"></div>
+  <div>
+   <div class="row">
+    <div class="mode">
+     <select id="mode" aria-label="Variable de la curva">
+      <option value="p">Voto de cruce</option>
+      <option value="d">Recuperación estimada</option>
+     </select>
+    </div>
+    <label><input id="hide" type="checkbox">Ocultar el futuro</label>
+   </div>
+   <svg class="chart" id="chart" role="img" aria-label="Evolución de la señal desde la retirada"></svg>
+   <div class="legend" id="legend"></div>
+   <small id="help"></small>
+  </div>
+ </div>
+ <div class="bar">
+  <button id="run">Reproducir</button>
+  <input type="range" id="seek" min="0" max="300" step="1" value="0" aria-label="Fotograma desde la retirada">
+  <output for="seek" id="t"></output>
+  <button id="jump">Ir al T90</button>
+  <button id="end">Ver final</button>
+ </div>
+ <small>El reloj comienza con la retirada simulada. Mueve el control o toca el gráfico. Cada punto aparece al terminar una ventana de 0,25 s.</small>
+ <details>
+  <summary>Cómo interpretar las dos curvas</summary>
+  <p>El voto expresa cuánto respalda la red que el pulpejo ya cruzó el 90 % de recuperación. Puede disminuir al llegar nueva información. Un voto del 90 % y un tejido recuperado al 90 % representan cantidades distintas.</p>
+  <p>La red estima si el cruce ya se había producido en el centro de cada ventana. El punto aparece al terminarla, 0,125 s después, con el tiempo ajustado al inicio simulado. La red solo recibe las ventanas anteriores y la actual. El seguimiento del dedo y los lectores previos sí usan el video completo.</p>
+  <p>Las franjas contienen los percentiles 10 a 90 entre redes. Muestran cuánto discrepan los modelos. La incertidumbre clínica sigue sin conocerse.</p>
+  <p>Estos ejemplos se eligieron después del examen. Pueden repetirse manos. Los aciertos de la selección no representan el rendimiento de todo el lote.</p>
+  <a id="curves">Datos de las curvas</a>
+ </details>
+ <div id="answers">
+  <div class="readings" id="final"></div>
+  <small id="explanation"></small>
+  <p id="episode" style="border-left:3px solid #c47215;padding-left:14px" hidden></p>
+ </div>
+</section>
+<section>
+ <div class="row"><h2 id="group"></h2>
+  <select id="band" aria-label="Filtrar tabla por duración simulada">
+   <option value="all">Todas las duraciones</option><option value="fast">Menos de 4 s</option>
+   <option value="long">Desde 4 s</option><option value="slow">Desde 6 s</option>
+  </select>
+ </div>
+ <div class="scroll" tabindex="0" aria-label="Comparación de lectores por duración">
+  <table><thead><tr><th>Lector</th><th>Cifras / cruces</th><th>Cobertura</th><th>Aciertos / cifras</th><th>Precisión</th><th>Error medio</th><th>Pares acertados</th></tr></thead><tbody id="rows"></tbody></table>
+ </div>
+ <small>El filtro afecta solo a esta tabla. Un acierto exige una cifra válida con error absoluto menor de 0,50 s. La precisión y el error medio absoluto se calculan sobre cifras válidas. Un par requiere acertar con y sin rebote. Las cifras anunciadas antes del cruce o en controles cuentan como falsos. <a id="csv">Descargar las lecturas</a></small>
+</section>
+<section>
+ <h2>Si quitáramos el veto de seguridad</h2>
+ <p>Se repitió la confirmación con los cortes históricos de cada modelo. Esta comparación se hizo después del cierre y no cambia el lector elegido.</p>
+ <div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras válidas</th><th>Aciertos</th><th>Error medio</th><th>Falsos</th><th>Nuevos frente a 85</th></tr></thead><tbody id="shadows"></tbody></table></div>
+ <small><a href="r113/Sombras.json">Resultados en los tres exámenes</a></small>
+</section>
+<section>
+ <h2>El mismo video con dos desenlaces</h2>
+ <p>En una prueba de iluminación, la versión A cruzó el 90 % a los 9,47 s. La B llegó al 89,77 %. Antes de codificar, solo cambiaban 21 de 462 fotogramas y, como máximo, un nivel RGB. Al comprimir con H.264 y CRF 27, ambos archivos quedaron idénticos byte por byte.</p>
+ <p>Una fecha puntual para A también habría sido un falso positivo para B. Este ejemplo demuestra un límite en un par de simulaciones. Su frecuencia en cámaras reales sigue sin conocerse.</p>
+ <div class="row"><a href="r113/gemelo0.mp4">A · Cruzó</a><a href="r113/gemelo1.mp4">B · Se detuvo</a><a href="simulador/IntegridadGlobal.json">Huellas de los archivos</a></div>
+</section>
+<section>
+ <h2>108 · Una diferencia de color muy pequeña</h2>
+ <p>En 192 recuperaciones simuladas comparamos el 89 % con el 90 %. Tras redondear a ocho bits, en un solo caso las 13 zonas quedaron idénticas en los tres canales. Cuanto más libremente puede variar la luz, más fácil es imitar el cambio.</p>
+ <div class="scroll"><table><thead><tr><th>Variación que se permite a la luz</th><th>Diferencia mediana en niveles de 0 a 255</th></tr></thead><tbody>
+ <tr><td>Iluminación fija</td><td>0,161</td></tr><tr><td>Intensidad propia de cada zona</td><td>0,113</td></tr><tr><td>Un cambio por canal para todo el pulpejo</td><td>0,029</td></tr><tr><td>Un cambio por canal y zona</td><td>&lt; 0,000001</td></tr></tbody></table></div>
+ <small>Experimento matemático en color simulado. <a href="r108/README.md">Método y límites</a></small>
+</section>
+<section>
+ <h2>112 · ¿Qué perdemos al saturar el color?</h2>
+ <p>Se estudiaron dos tomas reales. Ninguna tiene un T90 independiente. Abajo puedes modificar la intensidad en 954 perfiles simulados y comparar el efecto de recortar los valores mayores de 255.</p>
+ <div class="row"><label>Canal <select id="chan"><option value="1">Rojo</option><option value="3">Rojo, verde y azul</option></select></label>
+ <label>Ganancia <select id="gain"><option value="0">+10 %</option><option selected value="1">+25 %</option><option value="2">+50 %</option></select></label></div>
+ <p id="impact"></p>
+ <div class="scroll"><table><thead><tr><th>Modelo</th><th>Error original</th><th>Sin techo</th><th>Con techo</th><th>Controles con voto mayoritario, sin → con techo</th></tr></thead><tbody id="clipping"></tbody></table></div>
+ <small>El error se mide sobre las 382 fechas internas directas, incluidas las que el lector no anunciaría. Los votos en los 572 controles son señales internas. <a href="real/README.md">Comparación con videos reales</a></small>
+</section>
+<section>
+ <h2>Confirmación bajo cuatro condiciones</h2>
+ <p id="challenge"></p>
+ <div class="scroll" tabindex="0" aria-label="Resultados del examen de iluminación y movimiento">
+  <table><thead><tr><th>Condición</th><th>Cifras válidas</th><th>Aciertos</th><th>Error medio</th><th>Falsos</th><th>Nuevos</th></tr></thead><tbody id="stress"></tbody></table>
+ </div>
+ <small id="stability"></small> <small><a href="r113/Reto.csv">Descargar resultados</a></small>
+</section>
+<section>
+ <h2>¿Qué cambia al alterar el color de la luz?</h2>
+ <p id="tint"></p>
+ <div class="scroll" tabindex="0" aria-label="Resultados del examen de deriva cromática">
+  <table><thead><tr><th>Condición</th><th>Cifras válidas</th><th>Aciertos</th><th>Error medio</th><th>Falsos</th><th>Nuevos</th></tr></thead><tbody id="drift"></tbody></table>
+ </div>
+ <small id="driftStability"></small> <small>Estas dos pruebas no dependen del ciclo ni de la duración seleccionados. <a href="r113/Deriva.json">Consultar datos</a></small>
+</section>
+<footer>Capilar 108–112 · <a href="Tablas.md">Tablas</a> · <a href="README.md">Informe y límites</a> · <a href="Protocolo.md">Protocolo</a></footer>
+</main>
+<script>
+'use strict';
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',',');
+const sec=(x,n=2)=>x==null?'Sin cifra':fmt(x,n)+' s';
+const pct=x=>x==null?'—':fmt(100*x,1)+' %';
+const id=i=>i?'B':'A';
+const stop=10;
+let round,pair,anim,frame,playing=false,geom;
+
+function summary(){
+ const q=round.metrics.all,a=q.event,b=q.base;
+ $('title').textContent=round.title;
+ $('notes').textContent=round.note;
+ $('tag').className=round.ok?'ok':'';
+ $('tag').textContent=round.k===113?(round.current===85?'Se mantiene la referencia':round.ok?'Superó la prueba principal':'Sin mejora confirmada'):(round.ok?'Avanza':'Se descarta');
+ const tiles=[
+  ['Cobertura',pct(a.coverage),a.valid+' de '+a.crossings+' recuperaciones'],
+  ['Aciertos',a.hit+' de '+a.valid,round.current===85?'Error menor de 0,50 s':'Antes · '+b.hit+' de '+b.valid],
+  ['Error medio',sec(a.mae,3),round.current===85?'Cifras válidas':'Antes · '+sec(b.mae,3)],
+  ['Falsos del lote',round.current===85?round.after:round.before+' → '+round.after,(round.current===85?'':round.new+(round.new===1?' nuevo':' nuevos')+' · ')+round.controls+' controles']
+ ];
+ $('tiles').innerHTML=tiles.map(([label,value,note],i)=>
+   '<div class="tile'+(i===3&&round.new?' warn':'')+'"><small>'+label+'</small><b>'+value+'</b><span>'+note+'</span></div>').join('');
+}
+function table(){
+ const q=round.metrics[$('band').value];
+ $('group').textContent=round.k===113?'Lectores en la confirmación':'Lectores en el ciclo '+round.k;
+ const row=(name,r)=>'<tr><td>'+name+'</td><td>'+r.valid+' / '+r.crossings+'</td><td>'+pct(r.coverage)+'</td><td>'+r.hit+' / '+r.valid+'</td><td>'+pct(r.precision)+'</td><td>'+sec(r.mae,3)+'</td><td>'+r.both+' / '+r.pairs+'</td></tr>';
+ $('rows').innerHTML=row('82B',q.origin)+(round.current===85?'':row('85',q.anchor))+
+   (round.baseline===85?'':row(round.baseline+' · anterior',q.base))+
+   row(round.current+(round.current===85?' · referencia':' · prueba'),q.event);
+}
+function exam(){
+ const z=data[3].stress,d=data[3].drift;
+ const methods=z.winner===85?'Capilar 85':'Capilar 85 → '+z.winner;
+ $('challenge').textContent=methods+'. Cada condición incluye las mismas 96 recuperaciones y 96 detenciones simuladas.';
+ $('tint').textContent=methods+'. En otras 48 manos, el simulador aplica la misma variación cromática a una recuperación y a una detención. Cada condición reúne 48 positivos y 48 controles.';
+ const condition={limpio:'Sin perturbación',luz:'Luz móvil',movimiento:'Movimiento',ambos:'Luz y movimiento',original:'Original',deriva:'Cambio cromático'};
+ function fill(target,key,z,phrase){
+   const values=(a,b)=>z.winner===85?b:a+' → '+b;
+   $(target).innerHTML=Object.entries(z.arms).map(([name,x])=>{
+     const cell=(k,f=v=>v)=>'<td>'+values(f(x.base[k]),f(x.event[k]))+'</td>';
+     return '<tr><td>'+(condition[name]||name)+'</td>'+cell('valid')+cell('hit')+cell('mae',v=>sec(v,3))+cell('fp')+'<td>'+(z.winner===85?'—':x.new.length)+'</td></tr>';
+   }).join('');
+   $(key).textContent='Manos con acierto en '+phrase+' · '+values(z.stable.base.allHit,z.stable.event.allHit)+'.';
+ }
+ fill('stress','stability',z,'las cuatro condiciones');
+ fill('drift','driftStability',d,'ambas condiciones');
+}
+function answers(){
+ const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
+ $('final').innerHTML=pair.map((r,i)=>{
+   const outcome=r.ref==null?'Sin cruce en 10 s':'T90 simulado · '+sec(r.ref);
+   return '<div><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+outcome+'</h3>'+
+     r.readings.map((e,j)=>{
+       if(!j&&round.baseline===round.current)return '';
+       const tone=e.state==='hit'?'good':e.state==='silence'?'':'bad';
+       return '<div class="at"><span>Capilar '+(j?round.current:round.baseline)+'</span><small class="'+tone+'">'+(e.value==null?'':'<b>'+sec(e.value)+'</b> · ')+states[e.state]+'</small></div>';
+     }).join('')+'</div>';
+ }).join('');
+ $('explanation').textContent=round.model===round.current
+  ?'Las cifras finales dependen del lector completo, que también puede conservar decisiones de versiones anteriores.'
+  :'Las curvas del modelo '+round.model+' se muestran para estudiar la señal. El lector de referencia '+round.current+' opera por separado.';
+}
+function draw(){
+ const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight;
+ if(!w||!h)return;
+ const left=44,right=w-16,top=18,base=h-31;
+ const x=s=>left+(right-left)*s/stop,y=v=>base-(base-top)*Math.max(0,Math.min(1,v));
+ geom={x,y,left,right,base,top};
+ const isP=$('mode').value==='p';
+ const value=(c,j)=>isP?c.p[j]:1-c.d[j];
+ const plot=(c,j,f)=>x(c.end[j])+','+y(f(c,j));
+ function steps(c,f){
+   let d='';
+   c.end.forEach((time,j)=>{d+=j?' H'+x(time)+' V'+y(f(c,j)):'M'+plot(c,j,f)});
+   return d+' H'+right;
+ }
+ function band(c){
+   let d=steps(c,(v,j)=>v.hi[j])+' V'+y(c.lo.at(-1));
+   for(let j=c.end.length-1;j>=0;j--){
+     d+=' H'+x(c.end[j]);
+     if(j>0)d+=' V'+y(c.lo[j-1]);
+   }
+   return d+' Z';
+ }
+ let tags='<defs><clipPath id="visibleArea"><rect id="reveal" x="'+left+'" y="'+top+'" height="'+(base-top)+'"/></clipPath></defs>';
+ const text=(a,b,s,align='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+align+'" fill="#526b77" font-size="12">'+s+'</text>';
+ for(const n of (isP?[0,25,50,75,100]:[0,25,50,75,90,100])){
+   const pos=y(n/100);
+   tags+='<path d="M'+left+' '+pos+'H'+right+'" stroke="'+(n===90?'#a65a27':'#dde8ea')+'" stroke-dasharray="'+(n===90?'4 3':'none')+'"/>';
+   if(n!==100||isP||h>=210)tags+=text(left-6,pos+4,n+' %','end');
+ }
+ for(let i=0;i<=10;i+=2)tags+=text(x(i),base+21,i+' s');
+ tags+='<g clip-path="url(#visibleArea)">';
+ pair.forEach((r,i)=>{
+   if(!r.trace)return;
+   const color=i?'#8c4782':'#006c61';
+   if(isP)tags+='<path class="envelope" d="'+band(r.trace)+'" fill="'+color+'" opacity=".12"/>';
+   tags+='<path class="trace" d="'+steps(r.trace,value)+'" stroke="'+color+'" stroke-linejoin="round" stroke-dasharray="'+(i?'5 4':'none')+'" stroke-width="2.4" fill="none"/>';
+ });
+ tags+='</g><line id="marker" stroke="#193845" stroke-width="1.4" y1="'+(top-5)+'" y2="'+base+'"/>';
+ pair.forEach((r,i)=>{tags+='<circle id="pin'+i+'" r="4.5" stroke="white" stroke-width="1.5" fill="'+(i?'#8c4782':'#006c61')+'"/>'});
+ svg.innerHTML=tags;
+ $('legend').innerHTML=pair.map((r,i)=>'<span class="'+id(i).toLowerCase()+'">'+id(i)+' · '+r.title+'</span>').join('')+(isP?'<span class="range">Percentiles 10–90</span>':'');
+ $('help').textContent=isP?'Apoyo medio de las doce redes a que ya ocurrió el cruce.':'Recuperación estimada a partir del déficit medio. La línea punteada marca el 90 %.';
+ move();
+}
+function move(){
+ if(!geom||!$('marker'))return;
+ const {x,y,left,right}=geom,t=frame/30,hide=$('hide').checked;
+ $('reveal').setAttribute('width',(hide?x(t):right)-left);
+ for(const attr of ['x1','x2'])$('marker').setAttribute(attr,x(t));
+ $('answers').hidden=hide&&frame<300;
+ const isP=$('mode').value==='p';
+ pair.forEach((r,i)=>{
+   const pin=$('pin'+i),c=r.trace;
+   let j=-1;
+   if(c)while(j+1<c.end.length&&c.end[j+1]<=t+1e-8)j++;
+   const val=j<0?null:isP?c.p[j]:1-c.d[j];
+   pin.setAttribute('visibility',j<0?'hidden':'visible');
+   if(j>=0){pin.setAttribute('cx',x(t));pin.setAttribute('cy',y(val))}
+   $('v'+i).textContent=pct(val);
+   $('window'+i).textContent=!c?'Sin perfil':j<0?'Primera ventana pendiente':'Ventana hasta '+sec(c.end[j]);
+ });
+}
+function pause(){
+ cancelAnimationFrame(anim);playing=false;$('run').textContent='Reproducir';
+}
+function seek(f){
+ frame=Math.max(0,Math.min(300,Math.round(f)));
+ $('seek').value=frame;
+ $('seek').setAttribute('aria-valuetext',sec(frame/30)+' desde la retirada');
+ $('t').textContent=sec(frame/30);
+ document.querySelectorAll('#films video').forEach((v,i)=>{if(v.readyState>=1)v.currentTime=pair[i].zero+frame/30});
+ move();
+}
+function videos(){
+ pause();
+ geom=null;
+ pair=round.scenes[+$('pair').value];
+ const target=pair[0].ref;
+ $('meta').textContent='Mano '+pair[0].seed+' · '+(pair[0].glove?'Con guante':'Sin guante')+' · Modelo '+round.model+(round.model===round.current?'':' exploratorio');
+ $('films').innerHTML=pair.map((r,i)=>'<article><video preload="auto" muted playsinline aria-label="'+id(i)+' · '+r.title+'" src="'+r.file+'"></video><div><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+r.title+'</h3><strong id="v'+i+'"></strong><small id="window'+i+'"></small></div></article>').join('');
+ document.querySelectorAll('#films video').forEach((v,i)=>{v.onloadedmetadata=()=>{v.currentTime=pair[i].zero+frame/30}});
+ $('jump').hidden=target==null;
+ answers();
+ seek($('hide').checked?0:target==null?300:Math.ceil(target*30));
+ draw();
+}
+function select(i){
+ pause();round=data[i];
+ document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
+ $('csv').href='r'+round.k+'/Comparacion.csv';
+ $('curves').href='r'+round.k+'/Curvas.json';
+ summary();table();videos();
+}
+$('rounds').innerHTML=data.map((d,i)=>'<button>'+(i===3?'Confirmación':'Ciclo '+d.k)+'</button>').join('');
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i));
+$('pair').onchange=videos;
+$('band').onchange=table;
+$('mode').onchange=draw;
+$('hide').onchange=()=>{pause();if($('hide').checked)seek(0);else move()};
+$('jump').onclick=()=>{pause();seek(Math.ceil(30*pair[0].ref))};
+$('end').onclick=()=>{pause();seek(300)};
+$('seek').oninput=()=>{pause();seek(+$('seek').value)};
+$('chart').onclick=e=>{
+ const {left,right}=geom;
+ pause();seek(300*(e.clientX-$('chart').getBoundingClientRect().left-left)/(right-left));
+};
+$('run').onclick=()=>{
+ if(playing)return pause();
+ if(frame===300)seek(0);
+ playing=true;$('run').textContent='Pausar';
+ const start=performance.now(),first=frame;
+ function tick(t){
+   const k=first+Math.floor(.03*(t-start));
+   if(k!==frame)seek(k);
+   if(k>=300)return pause();
+   anim=requestAnimationFrame(tick);
+ }
+ anim=requestAnimationFrame(tick);
+};
+
+const test=data[3];
+function optics(){
+ const i=+$('gain').value+($('chan').value==='1'?0:3);
+ const p=test.light[0].pairs[i];
+ $('impact').textContent='Pérdida de contraste rojo al aplicar el techo · '+pct(1-p.clip.redContrast/p.free.redContrast)+'.';
+ $('clipping').innerHTML=test.light.slice(1).map((d,j)=>{
+  const {free,clip}=d.pairs[i];
+  return '<tr><td>'+(109+j)+'</td><td>'+sec(d.base.dateMAE,3)+'</td><td>'+sec(free.dateMAE,3)+'</td><td>'+sec(clip.dateMAE,3)+'</td><td>'+free.controlVotes+' → '+clip.controlVotes+'</td></tr>'
+ }).join('');
+}
+$('chan').onchange=optics;
+$('gain').onchange=optics;
+optics();
+$('shadows').innerHTML=Object.entries(test.shadows).map(([k,{all:a}])=>'<tr><td>'+k.replace('_sin_veto',' · sin veto')+'</td><td>'+a.valid+'</td><td>'+a.hit+'</td><td>'+sec(a.mae,3)+'</td><td>'+a.fp+'</td><td>'+a.newFP.length+'</td></tr>').join('');
+$('pair').value='2';
+select(3);
+exam();
+new ResizeObserver(draw).observe($('chart'));
+</script></body></html>

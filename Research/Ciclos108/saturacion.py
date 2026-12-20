@@ -59,8 +59,8 @@ def assay(k):
             neg[:, :, :172] = 1
             neg[:, :, 175:178] = 1
             assert all(
-                np.allclose(b, c, atol=1e-6)
-                for b, c in zip(predict(nets, neg[:8]), [t[:8] for t in out])
+                np.array_equal(b, c)
+                for b, c in zip(predict(nets, neg[:8]), predict(nets, inputs[:8]))
             )
         result.update(
             brier=float(((valid - z) ** 2).mean()),

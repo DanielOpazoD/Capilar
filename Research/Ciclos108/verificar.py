@@ -76,7 +76,10 @@ def check():
     verify_stress(used, keys, champion, "Deriva", 48, 2)
     assert len(keys) == 3360 and len(used) == 384
     integrity = read(ROOT / "simulador/IntegridadGlobal.json")
-    assert len(keys) == integrity["distinctHashes"] == integrity["videos"]
+    assert len(keys) == integrity["videos"] and integrity["distinctHashes"] == 3359
+    from indistinguibles import check as twin
+
+    twin()
     assert len(used) == integrity["hands"]
     replay = ROOT / "r113/RelecturaCompleta.json"
     if replay.exists():
