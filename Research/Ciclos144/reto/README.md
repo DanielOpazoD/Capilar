@@ -126,3 +126,5 @@ En estrés, los 96 tiempos únicos abarcaron de 6,015 a 7,980 s, con 24 manos po
 | Total | 24/384 | 64/384 | 3/384 | 1,75 |
 
 En 14 de las 96 manos se observó al menos una pareja sin divergencia de píxeles hasta el T90. Las 384 parejas tenían perfiles con un mismo origen estimado. Coincidieron en RGB durante todas las ventanas completas previas al primer cambio de imagen. De las tres parejas que seguían idénticas medio segundo después del T90, [una se mantuvo idéntica hasta el final](Colisiones.md).
+
+La [prueba de compresión de la pareja 6900052](Compresion.md) documenta por separado qué diferencias se conservaron a otras calidades y cuánto se alteró el color anterior al contacto. Las versiones derivadas no entran en el examen.
