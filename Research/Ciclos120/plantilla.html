@@ -218,6 +218,15 @@ function updateMap(i,j,c){
 }
 $('channel').onchange=move;
 function answers(){
+ const notes={
+   '5500031':'El T90 es el mismo en ambas tomas. El 124 se abstuvo en A y acertó en B, que incorpora un rebote de color después del cruce.',
+   '5500042':'A excedió el margen de medio segundo por 0,006 s. El reloj sobreestimó también B. El criterio se mantuvo para todos los casos.',
+   '5500048':'B corresponde a una detención. El 85 y el 124 aceptaron un cruce que no ocurrió. El 82B se abstuvo.',
+   '5600015':'La toma A sobreestimó el tiempo en más de un segundo. La misma mano bajo deriva cromática en B no obtuvo una cifra.'
+ };
+ const note=notes[pair[0].seed]||'';
+ $('episode').hidden=!note;
+ $('episode').textContent=note;
  const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
  $('final').innerHTML=pair.map((r,i)=>{
    const outcome=r.ref==null?'Sin cruce en 10 s':'T90 simulado · '+sec(r.ref);

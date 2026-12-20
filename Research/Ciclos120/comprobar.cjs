@@ -26,7 +26,7 @@ async function main() {
       await page.setViewportSize({ width, height: 1000 })
       for(const i of [0,1,2]){
         await page.locator('nav button').nth(i).click()
-        const n=[7,3,4][i]
+        const n=[9,3,4][i]
         assert.equal(await page.locator('#pair option').count(),n)
         for(let j=0;j<n;j++){
           await page.selectOption('#pair',String(j))
@@ -79,7 +79,7 @@ async function main() {
       if(process.env.CAPTURAS) await page.screenshot({path:path.join(process.env.CAPTURAS,'panel-'+width+'.png')})
     }
     assert.deepEqual(errors,[])
-    console.log('Tres bancos, 28 clips, curvas de 3 modelos, filtros y reproducción verificados en dos anchos.')
+    console.log('Tres bancos, 32 clips, curvas de 3 modelos, filtros y reproducción verificados en dos anchos.')
   }finally{await browser.close()}
 }
 main().catch(err=>{console.error(err);process.exitCode=1})

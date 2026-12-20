@@ -49,6 +49,8 @@ def examples(k, bank, rr):
             ("Pulpejo sin cambio", 4, 5),
             ("Destello", 3, 8),
             ("Cambio de color", 3, 9),
+            ("Acierto a 8,61 s", 2, 7),
+            ("Sobreestimación a 7,36 s", 2, 7),
         ]
     elif bank == "deriva":
         titles = ["Original", "Original", "Deriva", "Deriva"]
@@ -71,6 +73,8 @@ def examples(k, bank, rr):
     for j, (name, a, b) in enumerate(requests):
 
         def rank(h):
+            if bank == "125" and j in (7, 8):
+                return h[a]["seed"] == (5500031 if j == 7 else 5500042)
             pair = [h[a], h[b]]
             z = [score(r, r["event"]) for r in pair]
             prev = [score(r, r["base"]) for r in pair]

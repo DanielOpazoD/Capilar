@@ -1,0 +1,330 @@
+{
+ "125": {
+  "slow": {
+   "n": 128,
+   "breakdown": {
+    "incertidumbre temporal": 10,
+    "señal insuficiente": 97,
+    "error entre 0,5 y 1 s": 4,
+    "acierto": 15,
+    "sin perfil": 2
+   }
+  },
+  "stopGroups": {
+   "0-0.5": {
+    "n": 77,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "0.5-1": {
+    "n": 72,
+    "fp": {
+     "origin": 1,
+     "base": 2,
+     "prev": 2,
+     "event": 2
+    }
+   },
+   "1-2": {
+    "n": 50,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "2-5": {
+    "n": 73,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "5-101": {
+    "n": 112,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   }
+  },
+  "problems": [
+   {
+    "hand": 5500032,
+    "slot": 1,
+    "truth": null,
+    "mode": "suave",
+    "kind": "parada",
+    "floor": 0.10789667922608082,
+    "estimates": {
+     "origin": 2.2719203270730417,
+     "base": 2.2719203270730417,
+     "prev": 2.347893901750942,
+     "event": 2.3926281762272237
+    },
+    "reason": "fecha revisada",
+    "diagnostic": {
+     "base": 2.4243016242980957,
+     "when": 2.4597295879416463,
+     "cross": 3.204459640114983,
+     "quality": 2.249758428543399,
+     "general": 2.4597295879416463,
+     "rank": 3.322615243643948,
+     "credible": 1.0,
+     "tier": 0.0,
+     "consensus": 0.8926283717155457,
+     "mass": 0.8840598464012146,
+     "noise": 0.07823407649993896,
+     "spread": 0.2167290522218418
+    }
+   },
+   {
+    "hand": 5500048,
+    "slot": 1,
+    "truth": null,
+    "mode": "brusca",
+    "kind": "parada",
+    "floor": 0.10597530844284452,
+    "estimates": {
+     "origin": null,
+     "base": 2.851751494778668,
+     "prev": 2.712121506065968,
+     "event": 2.6564346797283305
+    },
+    "reason": "fecha revisada",
+    "diagnostic": {
+     "base": 2.4879605770111084,
+     "when": 2.5729044402218744,
+     "cross": 2.7762606606527562,
+     "quality": 2.9503064299585375,
+     "general": 2.5729044402218744,
+     "rank": 3.782325904499538,
+     "credible": 1.0,
+     "tier": 0.0,
+     "consensus": 0.8457136154174805,
+     "mass": 0.6903737187385559,
+     "noise": 0.0953279659152031,
+     "spread": 0.13389025241279492
+    }
+   }
+  ]
+ },
+ "deriva": {
+  "slow": {
+   "n": 64,
+   "breakdown": {
+    "señal insuficiente": 55,
+    "incertidumbre temporal": 3,
+    "acierto": 4,
+    "error >= 1 s": 2
+   }
+  },
+  "stopGroups": {
+   "0-0.5": {
+    "n": 20,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "0.5-1": {
+    "n": 14,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "1-2": {
+    "n": 22,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "2-5": {
+    "n": 22,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "5-101": {
+    "n": 18,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   }
+  },
+  "problems": [
+   {
+    "hand": 5600015,
+    "slot": 0,
+    "truth": 7.266996206979625,
+    "mode": "completa",
+    "kind": "lento",
+    "floor": 0.0,
+    "estimates": {
+     "origin": null,
+     "base": null,
+     "prev": null,
+     "event": 8.329900893631883
+    },
+    "reason": "cruce adicional",
+    "diagnostic": {
+     "base": 8.5,
+     "when": 8.329900893631883,
+     "cross": 2.5386238444967315,
+     "quality": 0.5325174560026911,
+     "general": 8.359616918498096,
+     "rank": 2.4994496176526626,
+     "credible": 1.0,
+     "tier": 3.0,
+     "consensus": 0.8465589880943298,
+     "mass": 0.7866533398628235,
+     "noise": 0.03094278834760189,
+     "spread": 0.19398554557318864
+    }
+   },
+   {
+    "hand": 5600023,
+    "slot": 0,
+    "truth": 6.6101168230171785,
+    "mode": "completa",
+    "kind": "lento",
+    "floor": 0.0,
+    "estimates": {
+     "origin": null,
+     "base": null,
+     "prev": null,
+     "event": 7.723124537305834
+    },
+    "reason": "cruce adicional",
+    "diagnostic": {
+     "base": 8.15329647064209,
+     "when": 7.723124537305834,
+     "cross": 3.200337728713327,
+     "quality": -0.3129185663880832,
+     "general": 7.77890116406885,
+     "rank": 2.0786246251896117,
+     "credible": 1.0,
+     "tier": 3.0,
+     "consensus": 0.9885807037353516,
+     "mass": 0.9961044788360596,
+     "noise": 0.04491513967514038,
+     "spread": 0.3819582130526785
+    }
+   }
+  ]
+ },
+ "estres": {
+  "slow": {
+   "n": 192,
+   "breakdown": {
+    "señal insuficiente": 152,
+    "acierto": 18,
+    "incertidumbre temporal": 10,
+    "error entre 0,5 y 1 s": 7,
+    "error >= 1 s": 1,
+    "sin perfil": 4
+   }
+  },
+  "stopGroups": {
+   "0-0.5": {
+    "n": 64,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "0.5-1": {
+    "n": 96,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "1-2": {
+    "n": 48,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "2-5": {
+    "n": 72,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   },
+   "5-101": {
+    "n": 104,
+    "fp": {
+     "origin": 0,
+     "base": 0,
+     "prev": 0,
+     "event": 0
+    }
+   }
+  },
+  "problems": [
+   {
+    "hand": 5700040,
+    "slot": 4,
+    "truth": 7.947874446268801,
+    "mode": "completa",
+    "kind": "lento",
+    "floor": 0.0,
+    "estimates": {
+     "origin": null,
+     "base": 6.87396534424701,
+     "prev": 6.969281657840215,
+     "event": 6.880465778706979
+    },
+    "reason": "fecha revisada",
+    "diagnostic": {
+     "base": 7.265522003173828,
+     "when": 6.715522003173828,
+     "cross": 2.958640063310446,
+     "quality": 0.6571798706716793,
+     "general": 6.715522003173828,
+     "rank": 2.9470188687957126,
+     "credible": 1.0,
+     "tier": 2.0,
+     "consensus": 0.990172803401947,
+     "mass": 0.9938040971755981,
+     "noise": 0.05799464136362076,
+     "spread": 0.21114857137184997
+    }
+   }
+  ]
+ }
+}
