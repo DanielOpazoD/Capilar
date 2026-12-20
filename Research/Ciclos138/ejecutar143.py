@@ -54,6 +54,19 @@ def evaluate(k):
     np.savez(dest / "134.npz", q=v["q"], rgb=v["rgb"])
     old, prior, last = summarize(legacy(a, sat), v, a.x)
     events, clocks = finish(accept, a.start, old, z, policy)
+    # Comparación pareada sin volver a entrenar ni cambiar una sola admisión.
+    for label, component in [
+        ("onlyNet", "neural"),
+        ("onlyExp", "exp"),
+        ("equal", "mean"),
+    ]:
+        raw = 0.5 * (z["neural"] + z["exp"]) if component == "mean" else z[component]
+        changed = dict(z, hybrid=raw)
+        altered, _ = finish(accept, a.start, old, changed, policy)
+        for log, other in zip(clocks, altered, strict=True):
+            if log is not None:
+                log[label] = other["t90"]
+
     with (OUT / f"Lecturas{tag}.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(

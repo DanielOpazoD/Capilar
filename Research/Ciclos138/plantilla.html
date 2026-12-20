@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Confirmación y reloj híbrido</title>
+<style>
+:root{--ink:#102f3e;--sub:#496471;--a:#006c61;--b:#8c4782;--line:#d6e3e4;--pale:#eef5f5}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f6;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1136px;margin:auto;padding:22px 26px}
+header,.row,.bar,.meta,.legend,.at,nav,.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand{font-weight:720;letter-spacing:-.3px;font-size:17px}
+.brand svg{background:var(--a);border-radius:10px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,41px);line-height:1.14;letter-spacing:-1.5px;margin:23px 0 9px}
+h2{font-size:21px;font-weight:690;line-height:1.28;letter-spacing:-.65px}
+h3{font-size:16px;letter-spacing:-.25px}
+small,p,footer{color:var(--sub)}
+small,footer,.legend,.meta{font-size:13px}
+a{color:var(--a);text-underline-offset:2px}
+button,select{font:600 14px system-ui;color:inherit;background:white;border:1px solid #bcd0d3;border-radius:8px;padding:10px 14px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e8f5f2}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #50abc5;outline-offset:2px}
+button[aria-pressed=true],#run{background:var(--a);border-color:var(--a);color:white}
+nav{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 14px;gap:6px}
+section{margin:14px 0;padding:22px;border:1px solid var(--line);background:white;border-radius:15px}
+#notes{margin:8px 0 16px}
+#tag{color:#85480d;background:#fff1de;border-radius:6px;padding:5px 9px;font-weight:650;font-size:13px}
+#tag.ok{color:var(--a);background:#ddf3ee}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tile{border-radius:10px;background:var(--pale);padding:11px 15px}
+.tile:first-child{background:#e2f4ef}.tile.warn{background:#fff2e5}
+.tile b{display:block;font-size:25px;letter-spacing:-.7px}
+.tile span{color:var(--sub);font-size:13px}
+.work{display:grid;grid-template-columns:302px minmax(0,1fr);gap:24px;margin-top:16px;align-items:center}
+#films{display:grid;gap:12px}
+article{display:grid;grid-template-columns:108px 1fr;gap:13px;align-items:center;min-width:0}
+video{display:block;width:100%;height:153px;background:#132f3b;object-fit:contain;border-radius:10px}
+.a{color:var(--a)}.b{color:var(--b)}
+article h3{line-height:1.2}
+article strong{display:block;font-size:25px;line-height:1.3;letter-spacing:-.8px;margin-top:8px}
+article small{display:block;line-height:1.35;font-size:12.5px}
+.legend{justify-content:flex-start;gap:9px 18px;font-weight:650}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:21px;border-top:3px solid}
+.legend .b:before{border-top-style:dashed}
+.legend .range{color:var(--sub);font-weight:500}
+.legend .range:before{background:#dbe4e8;border:0;height:11px;border-radius:2px}
+.chart{width:100%;display:block;height:221px;touch-action:pan-y;cursor:crosshair;user-select:none}
+.mode{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.mode select{font-size:13px;padding:7px 10px}
+label{cursor:pointer;color:var(--sub);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+input{accent-color:var(--a)}
+input[type=checkbox]{width:16px;height:16px;margin:0}
+.bar{background:var(--pale);border-radius:10px;padding:10px;margin:16px 0 12px;gap:7px}
+#run{width:114px}
+#seek{flex:1;min-width:80px;cursor:pointer;height:29px}
+#t{text-align:center;min-width:68px;font-weight:670}
+#meta{font-size:13px;color:var(--sub);margin-top:5px}
+details{margin-top:13px;color:var(--sub);font-size:14px}
+summary{cursor:pointer;color:var(--a);font-weight:600}
+details p{margin:7px 0}
+.scroll{overflow:auto;margin:12px 0;overscroll-behavior-x:contain}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+th,td{padding:10px 9px;border-bottom:1px solid #e0ebec;white-space:nowrap}
+th{font-weight:570;color:var(--sub)}th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}#rows tr:last-child{font-weight:700;color:var(--a)}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.readings>div{border:1px solid var(--line);border-radius:10px;padding:12px}
+.readings p{font-size:13px;margin:9px 0 5px}
+.readings small{display:block}#explanation{display:block;margin-top:7px}
+.good{color:var(--a)}.bad{color:#a34117}
+.at{font-size:14px;margin-top:7px}
+.readings .at small{text-align:right}
+footer{margin:22px 0}
+@media(max-width:850px){
+  main{padding:16px}section{padding:16px}.work{grid-template-columns:1fr;gap:16px}
+  #films{grid-template-columns:1fr 1fr}.tile{padding:10px}.tile b{font-size:22px}
+  nav button{padding:10px 6px}.chart{height:206px}
+}
+@media(max-width:660px){
+  main{padding:14px 10px}section{padding:14px}nav{grid-template-columns:repeat(3,1fr)}
+  button,select{font-size:13px;padding:9px}header{gap:5px}.brand{font-size:16px}
+  .tiles{grid-template-columns:1fr 1fr;gap:6px}.tile span,.tile small{font-size:12px}
+  .work{gap:12px;margin-top:10px}#films{gap:8px}article{display:block}
+  article h3{font-size:14px;margin-top:7px}article small{font-size:12px}
+  article strong{font-size:21px;margin-top:4px}video{height:135px}
+  .legend{gap:4px 10px;font-size:12px}.legend span:before{width:14px}.chart{height:180px}
+  .bar{margin-top:10px}.bar input{flex-basis:100%!important;order:-1;margin:0}
+  #run{width:90px}.bar{gap:4px}#t{font-size:13px;min-width:47px}.bar button{padding:9px 6px;font-size:12px}
+  .readings{grid-template-columns:1fr}.readings>div{padding:10px}
+  h2{font-size:19px}small{font-size:12.5px}
+}
+
+.zoneHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:19px}
+#intro{font-size:14px}.maps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}.map{display:flex;align-items:center;justify-content:space-around;gap:10px;background:#f4f8f9;padding:10px;border-radius:13px}
+.disc{position:relative;width:min(253px,64%);aspect-ratio:1;border:1px solid #c9dfe2;border-radius:50%;background:white}
+.zone{position:absolute;border:0;transform:translate(-50%,-50%);width:18.6%;aspect-ratio:1;border-radius:100%;font-size:clamp(10px,1.1vw,13px);padding:0;color:#152e3a!important;font-weight:600}
+.zone[aria-pressed=true]{outline:2px solid #082f41;outline-offset:1px}
+.values b,.values small{display:block}.values small{margin-top:6px;font-size:12px}.values b{font-size:17px}
+@media(max-width:820px){.maps{grid-template-columns:1fr}.map{padding:7px}.values h3{font-size:14px}}
+@media(max-width:410px){.disc{width:65%}.zone{font-size:9px}.values small{font-size:10px}.values b{font-size:14px}}
+#bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,214px),1fr));gap:12px;margin:16px 0}
+#bins article{display:block;border:1px solid var(--line);background:white;border-radius:10px;padding:12px}
+#bins .track{display:flex;overflow:hidden;height:11px;background:#e7eef1;border-radius:3px;margin:4px 0 8px}
+#bins .track i:first-child{background:var(--a)}
+#bins .track i+i{background:#cc772b}
+#bins .row{font-size:13px}
+#forecastBox{border:1px solid var(--line);border-radius:12px;padding:16px;margin:15px 0;background:#fbfdfd}
+#fGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin:12px 0}
+#fGrid svg{width:100%;display:block;max-width:480px}
+#fGrid p{font-size:13px;margin:4px 0}
+#group{margin:10px 0;max-width:100%;width:auto}
+#checkTail{background:var(--a);color:white}
+@media(max-width:690px){#fGrid{grid-template-columns:1fr}#forecastBox{padding:10px}#forecastBox button{margin:4px 0}}
+</style></head>
+<body><main>
+<header>
+ <span class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="32" height="32"><path d="M5 25h6c6 0 5-15 13-15h7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar · 138–142</span>
+ <small>Videos simulados · Investigación sin validación clínica</small>
+</header>
+<h1>Primero confirmar, después medir</h1>
+<p>Medimos el T90 desde que comienza la retirada. La ventana termina a los 10 s. Una toma sin cruce confirmado permanece sin cifra.</p>
+<nav id="rounds" aria-label="Exámenes"></nav>
+<section aria-label="Resumen de la evaluación">
+ <div class="row"><h2 id="title"></h2><span id="tag"></span></div>
+ <p id="notes"></p>
+ <div class="tiles" id="tiles"></div>
+
+</section>
+<section>
+ <div class="row"><h2>Una mano, dos videos</h2>
+  <select id="pair" aria-label="Seleccionar comparación">
+  </select>
+ </div>
+ <div id="meta"></div>
+ <div class="work">
+  <div id="films"></div>
+  <div>
+   <div class="row">
+    <div class="mode">
+     <select id="mode" aria-label="Variable de la curva">
+      <option value="recovery">Recuperación estimada</option>
+      <option value="trueRecovery">Recuperación simulada</option>
+      <option value="vote">Voto de cruce</option>
+      </select>
+    </div>
+    <label><input id="hide" type="checkbox">Ocultar el futuro</label>
+   </div>
+   <svg class="chart" id="chart" role="img" aria-label="Evolución de la señal desde la retirada"></svg>
+   <div class="legend" id="legend"></div>
+   <small id="help"></small>
+  </div>
+ </div>
+ <div class="bar">
+  <button id="run">Reproducir</button>
+  <input type="range" id="seek" min="0" max="300" step="1" value="0" aria-label="Fotograma desde la retirada">
+  <output for="seek" id="t"></output>
+  <button id="jump">Ir al T90</button>
+  <button id="end">Ver final</button>
+ </div>
+ <small>El reloj comienza con la retirada simulada. Mueve el control o toca el gráfico. La curva avanza en pasos de 0,25 s.</small>
+ <div id="forecastBox">
+ <div class="row"><h2>Pronóstico desde la última ventana visible</h2>
+ <div><button id="landmark">Fijar en 5,75 s</button> <button id="checkTail">Comparar con el simulador</button></div></div>
+ <p id="fIntro"></p><div id="fGrid"></div>
+ <small>Los horizontes se cuentan entre centros de ventanas. La última imagen utilizada llega 0,125 s después del centro. La gráfica amplía el tramo de 70 a 115 %. Una predicción nunca confirma por sí sola el T90. El análisis del seguimiento es retrospectivo.</small>
+ </div>
+ <details>
+  <summary>Cómo interpretar las dos curvas</summary>
+  <p>Recuperación estimada es el porcentaje de cambio que la red atribuye al tejido. La curva simulada muestra la referencia conocida. El voto de cruce mide el apoyo del modelo a que ya ocurrió el T90. Las curvas pueden bajar. El gráfico recorta la visualización al intervalo entre 0 y 100 %.</p>
+  <p>El reloj parte de la retirada simulada y cada valor aparece al terminar su ventana. La extracción y la decisión final son retrospectivas. Los ejemplos se eligieron tras el examen, pueden repetir manos y no representan el rendimiento del lote completo.</p>
+ </details>
+ <div class="zoneHeader"><h2>Color residual por zona</h2><select id="channel" aria-label="Canal de color"><option value="1">Verde</option><option value="0">Rojo</option><option value="2">Azul</option></select></div>
+ <p id="intro">Elige una zona en el mapa. Los números son niveles de color respecto del reposo. El cero indica el mismo nivel que antes de comprimir.</p>
+ <div class="maps" id="maps"></div>
+ <small>Esquema de las 13 zonas del modelo. Azul indica un nivel menor al reposo y naranja uno mayor. La dispersión muestra cuánto difieren las doce redes. No es un intervalo clínico.</small>
+ <div id="answers">
+  <div class="readings" id="final"></div>
+  <small id="explanation"></small>
+  <p id="episode" style="border-left:3px solid #c47215;padding-left:14px" hidden></p>
+ </div>
+</section>
+<section>
+ <div class="row"><h2>Qué cambia en cada etapa</h2><select id="band" aria-label="Duración"><option value="all">Todas las duraciones</option><option value="middle" selected>De 6 a menos de 8 s</option><option value="slow">Desde 6 segundos</option></select></div>
+ <div class="scroll"><table><thead><tr><th>Etapa</th><th>Cifras / cruces</th><th>Cobertura</th><th>Aciertos / cifras</th><th>Precisión</th><th>Error absoluto medio</th><th>Falsos</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <small>Se exige menos de 0,50 s de error por cifra válida. Se cuentan como falsos los anuncios antes del cruce y en controles. Las tomas sin perfil se incluyen en la cobertura. El filtro de duración excluye controles sin T90. <a id="csv">Descargar lecturas</a></small>
+</section>
+<section>
+ <h2>Aciertos y cobertura por medio segundo</h2>
+ <p>Las barras incluyen todas las recuperaciones simuladas del tramo. Verde indica un error menor de 0,50 s, naranja un error mayor o igual y gris la ausencia de una cifra válida.</p>
+ <div id="bins"></div>
+ <small>Los números indican los aciertos, las cifras válidas y el total de recuperaciones. Las variantes de una misma mano se mantienen agrupadas al calcular la incertidumbre.</small>
+</section>
+<section>
+ <h2>¿Cuánto aporta proyectar el color?</h2>
+ <p>El error se expresa en puntos porcentuales del cambio de color. Las ventanas de cada mano se promedian antes de comparar las manos.</p>
+ <select id="group" aria-label="Ventanas del pronóstico"><option value="fixedSlow">A los 5,75 s · T90 de 6 a &lt;8 s</option><option value="fixedAll">A los 5,75 s · todos</option><option value="all">Todas las ventanas evaluables</option><option value="slowBefore">Rellenos lentos antes del cruce</option><option value="control">Controles con blanqueamiento</option></select>
+ <div class="scroll"><table><thead><tr><th>Horizonte</th><th>Manos</th><th>Híbrido</th><th>Red</th><th>Exponencial</th><th>Final libre</th><th>Sin cambio</th><th>Red 134</th></tr></thead><tbody id="forecastStats"></tbody></table></div>
+ <small>Los grupos se definen solo al evaluar y requieren blanqueamiento simulado y perfil disponible. El error menor es mejor. Estos pronósticos se estudian también en los rechazos. No autorizan el cálculo del T90.</small>
+</section>
+<section id="comparison" hidden>
+ <h2>¿Cuánto ayuda observar un segundo más?</h2>
+ <p id="nTwins"></p><p>Se compara cuál de los dos videos recibe el pronóstico de mayor recuperación un segundo después. Cada empate cuenta medio punto. La última ventana ocurre después de los cruces positivos. Esta prueba no estima la precisión del T90 individual.</p>
+ <div class="scroll"><table><thead><tr><th>Centro de ventana</th><th>Original</th><th>Perfil congelado</th><th>Color intercambiado</th><th>Referencias intercambiadas</th><th>Zonas permutadas</th><th>Primera imagen</th></tr></thead><tbody id="swap"></tbody></table></div>
+ <small>Las intervenciones se aplican a los datos derivados de los videos. Se mantienen las mismas parejas en todas las columnas.</small>
+</section>
+<section><h2>¿Qué significa una detención?</h2><p>El simulador puede detener la recuperación justo antes del 90 %. Una señal casi completa puede parecerse a otra que ya cruzó. Por eso comparamos también los falsos de cada lector video por video. La precisión entre cifras válidas excluye los falsos y las abstenciones.</p></section>
+<footer>Investigación · <a href="README.md">Informe</a> · <a href="Tablas.md">Tablas</a> · <a href="Pronostico.md">Pronóstico</a> · <a href="Protocolo.md">Criterios</a> · <a href="r143/Dictamen.json">Decisión</a></footer>
+</main>
+<script>
+'use strict';
+const report=__DATA__,data=report.tests;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',',');
+const sec=(x,n=2)=>x==null?'Sin cifra':fmt(x,n)+' s';
+const pct=x=>x==null?'—':fmt(100*x,1)+' %';
+const id=i=>i?'B':'A';
+const stop=10;
+let round,pair,anim,frame,playing=false,geom;
+
+let compare=false;
+function forecastTable(){
+ const key=$('group').value;
+ $('forecastStats').innerHTML=['0.5','1.0','2.0'].map(h=>{
+ const v=report.forecast[round.bank][h][key];
+ return '<tr><td>'+sec(+h,1)+'</td><td>'+v.hands+'</td>'+(v.hands?['hybrid','neural','exp','free','hold','prior'].map(k=>'<td>'+fmt(100*v.mae[k],2)+'</td>').join(''):'<td colspan="6">Sin ventanas</td>')+'</tr>';
+ }).join('');
+}
+$('group').onchange=forecastTable;
+$('checkTail').onclick=()=>{pause();compare=!compare;if(compare)$('hide').checked=false;move()};
+$('landmark').onclick=()=>{pause();compare=false;seek(Math.ceil(pair[0].trace.end[21]*30))};
+function projection(){
+ const reveal=compare&&!$('hide').checked;
+ $('checkTail').textContent=reveal?'Ocultar referencia':'Comparar con el simulador';
+ $('fIntro').textContent='Línea continua en color · Híbrido. Naranja · Exponencial. Azul · Red neuronal.'+(reveal?' Línea oscura · Referencia simulada.':'');
+ $('fGrid').innerHTML=pair.map((r,i)=>{
+   const c=r.trace,t=frame/30;
+   let j=-1;
+   while(j+1<c.end.length&&c.end[j+1]<=t+1e-8)j++;
+   const label='<h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+r.title+'</h3>';
+   if(j<0||j+2>=38||c.end[j]+.375>10)return '<div>'+label+'<p>'+(j<0?'Esperando la primera ventana.':'No queda medio segundo evaluable. Retrocede en la grabación.')+'</p></div>';
+   const color=i?'#8c4782':'#006c61',x=h=>51+h*148,y=n=>146-125*Math.max(0,Math.min(1,(n-.7)/.45));
+   const line=(pts,style)=>'<polyline points="'+pts.join(' ')+'" '+style+'/>';
+   const h=[0,.5,1,2].filter(n=>j+4*n<38&&c.end[j]-.125+n<=10);
+   const q=c.quantile[j],points=k=>h.map((n,l)=>x(n)+','+y(q[l][k]));
+   let out='<svg viewBox="0 0 374 175" role="img" aria-label="Pronóstico '+id(i)+'">';
+   for(const p of [70,80,90,100,110]){
+      out+='<text font-size="11" x="44" y="'+(y(p/100)+4)+'" text-anchor="end">'+p+' %</text><path d="M51 '+y(p/100)+'H347" stroke="'+(p===90?'#bc712e':'#d3dfdf')+'" stroke-dasharray="4 3"/>';
+   }
+   for(const n of h)out+='<text x="'+x(n)+'" y="165" font-size="11" text-anchor="middle">'+(n?'+'+sec(n,1):'Ahora')+'</text>';
+   out+=line(points(0),'fill="none" stroke="#ba6315" stroke-width="2" stroke-dasharray="5 2"')+line(points(2),'fill="none" stroke="#3865c0" stroke-width="2" stroke-dasharray="2 2"')+line(points(1),'fill="none" stroke="'+color+'" stroke-width="2.4"');
+   if(reveal)out+=line(h.map(n=>x(n)+','+y(c.trueRecovery[j+4*n])),'fill="none" stroke="#102f3e" stroke-dasharray="5 3" stroke-width="2"');
+   const l=h.length-1,last=j+4*h[l];
+   return '<div>'+label+out+'</svg><p>Centro '+sec(c.end[j]-.125)+' · A +'+sec(h[l],1)+' <b>'+pct(q[l][1])+'</b></p><p>Exponencial '+pct(q[l][0])+' · Red '+pct(q[l][2])+(reveal?' · Simulado <b>'+pct(c.trueRecovery[last])+'</b>':'')+'</p></div>';
+ }).join('');
+}
+function summary(){
+ $('bins').innerHTML=round.bins.map(b=>'<article><h3>'+fmt(b.lo,1)+' a &lt;'+fmt(b.lo+.5,1)+' s</h3>'+b.rows.map((r,i)=>r.positive?'<div class="row"><b>'+(i?'142':'85')+'</b><span>'+r.hit+' / '+r.valid+' / '+r.positive+'</span></div><div class="track"><i style="width:'+100*r.hit/r.positive+'%"></i><i style="width:'+100*(r.valid-r.hit)/r.positive+'%"></i></div>':'').join('')+(b.rows[0].positive?'':'<small>Sin recuperaciones</small>')+'</article>').join('');
+ const all=round.metrics.all;
+ const v=round.metrics.middle.event.positive?round.metrics.middle:all;
+ const a=v.event,b=v.base;
+ $('title').textContent=round.label+' · '+round.n+' videos';
+ $('tag').textContent=report.approved?'Superó el protocolo simulado':'No superó el protocolo completo';
+ $('tag').className=report.approved?'ok':'';
+ $('notes').textContent='Frente al 85 hubo '+round.new.base.length+' falsos nuevos y frente al 82B hubo '+round.new.origin.length+'. En '+round.missing+' tomas faltó el perfil de seguimiento.';
+ const tiles=[[v===all?'Cobertura general':'Cobertura · 6 a <8 s',pct(a.valid/a.positive),a.valid+' de '+a.positive+' recuperaciones'],['Aciertos',a.hit+' de '+a.valid,'Antes · '+b.hit+' de '+b.valid],['Error absoluto medio',sec(a.mae,3),'Antes · '+sec(b.mae,3)],['Falsos del lote',all.base.fp+' → '+all.event.fp,all.event.controls+' controles']];
+ $('tiles').innerHTML=tiles.map(([k,v,n])=>'<div class="tile"><small>'+k+'</small><b>'+v+'</b><span>'+n+'</span></div>').join('');
+}
+function table(){
+ const labels={origin:'82B',base:'85 · referencia',prev:'130',last:'136',event:'142 · candidato'};
+ $('rows').innerHTML=Object.entries(round.metrics[$('band').value]).map(([k,m])=>'<tr><td>'+labels[k]+'</td><td>'+m.valid+' / '+m.positive+'</td><td>'+pct(m.positive?m.valid/m.positive:null)+'</td><td>'+m.hit+' / '+m.valid+'</td><td>'+pct(m.valid?m.hit/m.valid:null)+'</td><td>'+sec(m.mae,3)+'</td><td>'+m.fp+'</td></tr>').join('');
+}
+const traceFor=r=>r.trace;
+let zone=0;
+function drawMaps(){
+  const points=[[0,0],[.78,0],[0,.78],[-.78,0],[0,-.78]];
+  for(let j=0;j<8;j++)points.push([1.49*Math.cos(j*Math.PI/4),1.49*Math.sin(j*Math.PI/4)]);
+  $('maps').innerHTML=pair.map((r,i)=>'<div class="map"><div class="disc">'+points.map(([x,y],k)=>'<button class="zone" id="z'+i+'-'+k+'" aria-label="'+id(i)+' zona '+k+'" style="left:'+(50+25*x)+'%;top:'+(50+25*y)+'%" data-zone="'+k+'"></button>').join('')+'</div><div class="values" id="numbers'+i+'"></div></div>').join('');
+  document.querySelectorAll('.zone').forEach(b=>b.onclick=()=>{zone=+b.dataset.zone;move()});
+}
+function updateMap(i,j,c){
+  const band=+$('channel').value;
+  for(let k=0;k<13;k++){
+    const button=$('z'+i+'-'+k);
+    const n=j<0?null:c.rgb[j][k][band];
+    button.style.background=n==null?'#edf2f3':'rgba('+(n>=0?'234,137,51,':'28,150,213,')+Math.min(.85,.09+Math.abs(n)/28)+')';
+    button.textContent=n==null?'·':fmt(n,1);
+    button.setAttribute('aria-pressed',k===zone);
+  }
+  const v=j<0?null:c.rgb[j][zone][band],truth=j<0?null:c.ideal[j][zone][band];
+  $('numbers'+i).innerHTML='<h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+(zone===0?'Centro':'Zona '+zone)+'</h3><small>Estimación</small><b>'+fmt(v)+'</b><small>Simulado</small><b>'+fmt(truth)+'</b><small>Dispersión entre redes</small><b>'+fmt(j<0?null:c.scale[j][zone][band])+'</b>';
+}
+$('channel').onchange=move;
+function answers(){
+ const note=pair[0].ref!=null && pair[0].ref===pair[1].ref?'El T90 simulado es idéntico en ambas tomas. Compara si los cambios de imagen modificaron la decisión o la fecha.':'';
+ $('episode').hidden=!note;
+ $('episode').textContent=note;
+ const states={silence:'Abstención',hit:'Acierto',false:'Falso positivo',early:'Aviso prematuro',miss:'Error ≥ 0,50 s'};
+ $('final').innerHTML=pair.map((r,i)=>{
+   const outcome=r.ref==null?'Sin cruce en 10 s':'T90 simulado · '+sec(r.ref);
+   return '<div><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+outcome+'</h3>'+
+     r.readings.map((e,j)=>{
+
+       const tone=e.state==='hit'?'good':e.state==='silence'?'':'bad';
+       return '<div class="at"><span>Capilar '+['82B','85','130','136','142'][j]+'</span><small class="'+tone+'">'+(e.value==null?'':'<b>'+sec(e.value)+'</b> · ')+states[e.state]+'</small></div>';
+     }).join('')+'</div>';
+ }).join('');
+
+ $('explanation').textContent=pair.map((r,i)=>id(i)+' · '+r.reason).join('   /   ');
+}
+function draw(){
+ const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight;
+ if(!w||!h)return;
+ const left=44,right=w-16,top=18,base=h-31;
+ const x=s=>left+(right-left)*s/stop,y=v=>base-(base-top)*Math.max(0,Math.min(1,v));
+ geom={x,y,left,right,base,top};
+ const isP=$('mode').value==='vote';
+ const value=(c,j)=>c[$('mode').value][j];
+ const plot=(c,j,f)=>x(c.end[j])+','+y(f(c,j));
+ function steps(c,f){
+   let d='';
+   c.end.forEach((time,j)=>{d+=j?' H'+x(time)+' V'+y(f(c,j)):'M'+plot(c,j,f)});
+   return d+' H'+right;
+ }
+ let tags='<defs><clipPath id="visibleArea"><rect id="reveal" x="'+left+'" y="'+top+'" height="'+(base-top)+'"/></clipPath></defs>';
+ const text=(a,b,s,align='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+align+'" fill="#526b77" font-size="12">'+s+'</text>';
+ for(const n of (isP?[0,25,50,75,100]:[0,25,50,75,90,100])){
+   const pos=y(n/100);
+   tags+='<path d="M'+left+' '+pos+'H'+right+'" stroke="'+(n===90?'#a65a27':'#dde8ea')+'" stroke-dasharray="'+(n===90?'4 3':'none')+'"/>';
+   if(n!==100||isP||h>=210)tags+=text(left-6,pos+4,n+' %','end');
+ }
+ for(let i=0;i<=10;i+=2)tags+=text(x(i),base+21,i+' s');
+ tags+='<g clip-path="url(#visibleArea)">';
+ pair.forEach((r,i)=>{
+   if(!traceFor(r))return;
+   const color=i?'#8c4782':'#006c61';
+   tags+='<path class="trace" d="'+steps(traceFor(r),value)+'" stroke="'+color+'" stroke-linejoin="round" stroke-dasharray="'+(i?'5 4':'none')+'" stroke-width="2.4" fill="none"/>';
+ });
+ tags+='</g><line id="marker" stroke="#193845" stroke-width="1.4" y1="'+(top-5)+'" y2="'+base+'"/>';
+ pair.forEach((r,i)=>{tags+='<circle id="pin'+i+'" r="4.5" stroke="white" stroke-width="1.5" fill="'+(i?'#8c4782':'#006c61')+'"/>'});
+ svg.innerHTML=tags;
+ $('legend').innerHTML=pair.map((r,i)=>'<span class="'+id(i).toLowerCase()+'">'+id(i)+' · '+r.title+'</span>').join('');
+ $('help').textContent=isP?'Apoyo medio de las redes a que ya ocurrió el cruce.':'La línea punteada indica el 90 % de recuperación.';
+ move();
+}
+function move(){
+ if(!geom||!$('marker'))return;
+ const {x,y,left,right}=geom,t=frame/30,hide=$('hide').checked;
+ $('reveal').setAttribute('width',(hide?x(t):right)-left);
+ for(const attr of ['x1','x2'])$('marker').setAttribute(attr,x(t));
+ $('answers').hidden=hide&&frame<300;projection();
+ const isP=$('mode').value==='vote';
+ pair.forEach((r,i)=>{
+   const pin=$('pin'+i),c=traceFor(r);
+   let j=-1;
+   if(c)while(j+1<c.end.length&&c.end[j+1]<=t+1e-8)j++;
+   updateMap(i,j,c);
+   const val=j<0?null:c[$('mode').value][j];
+   pin.setAttribute('visibility',j<0?'hidden':'visible');
+   if(j>=0){pin.setAttribute('cx',x(t));pin.setAttribute('cy',y(val))}
+   $('v'+i).textContent=pct(val);
+   $('window'+i).textContent=!c?'Sin perfil':j<0?'Primera ventana pendiente':(isP?'Ventana hasta ':'Muestra de ')+sec(c.end[j]);
+ });
+}
+function pause(){
+ cancelAnimationFrame(anim);playing=false;$('run').textContent='Reproducir';
+}
+function seek(f){
+ frame=Math.max(0,Math.min(300,Math.round(f)));
+ $('seek').value=frame;
+ $('seek').setAttribute('aria-valuetext',sec(frame/30)+' desde la retirada');
+ $('t').textContent=sec(frame/30);
+ document.querySelectorAll('#films video').forEach((v,i)=>{if(v.readyState>=1)v.currentTime=pair[i].zero+frame/30});
+ move();
+}
+function videos(){
+ compare=false;
+ pause();
+ geom=null;
+ pair=round.scenes[+$('pair').value].clips;
+ const target=pair[0].ref;
+ drawMaps();
+ $('meta').textContent='Mano '+pair[0].seed+' · '+(pair[0].glove?'Con guante':'Sin guante');
+ $('films').innerHTML=pair.map((r,i)=>'<article><video preload="auto" muted playsinline aria-label="'+id(i)+' · '+r.title+'" src="'+r.file+'"></video><div><h3 class="'+id(i).toLowerCase()+'">'+id(i)+' · '+r.title+'</h3><strong id="v'+i+'"></strong><small id="window'+i+'"></small></div></article>').join('');
+ document.querySelectorAll('#films video').forEach((v,i)=>{v.onloadedmetadata=()=>{v.currentTime=pair[i].zero+frame/30}});
+ $('jump').hidden=target==null;
+ answers();
+ seek($('hide').checked?0:target==null?300:Math.ceil(target*30));
+ draw();
+}
+function select(i){
+ pause();round=data[i];
+ const info=report.swap.observed["5.75"];
+ $('nTwins').textContent=info.pairs+' parejas de '+info.hands+' manos con igual trayectoria simulada hasta el cierre de la ventana centrada en 5,75 s. Una toma se detiene y la otra cruza.';
+ $('swap').innerHTML=Object.keys(report.swap.observed).map(t=>'<tr><td>'+sec(+t)+'</td>'+['observed','frozen','swapRGB','swapReferences','spatial','static'].map(k=>'<td>'+pct(report.swap[k][t].win)+'</td>').join('')+'</tr>').join('');
+ $('comparison').hidden=round.bank!=='estres';
+ document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)));
+ $('csv').href='r143/Lecturas'+round.tag+'.csv';
+ $('pair').innerHTML=round.scenes.map((s,j)=>'<option value="'+j+'">'+s.name+'</option>').join('');
+ summary();table();forecastTable();videos();
+}
+$('rounds').innerHTML=data.map(d=>'<button>'+d.label+'</button>').join('');
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>select(i));
+$('pair').onchange=videos;
+$('band').onchange=table;
+$('mode').onchange=draw;
+$('hide').onchange=()=>{pause();if($('hide').checked)seek(0);else move()};
+$('jump').onclick=()=>{pause();seek(Math.ceil(30*pair[0].ref))};
+$('end').onclick=()=>{pause();seek(300)};
+$('seek').oninput=()=>{pause();seek(+$('seek').value)};
+$('chart').onclick=e=>{
+ const {left,right}=geom;
+ pause();seek(300*(e.clientX-$('chart').getBoundingClientRect().left-left)/(right-left));
+};
+$('run').onclick=()=>{
+ if(playing)return pause();
+ if(frame===300)seek(0);
+ playing=true;$('run').textContent='Pausar';
+ const start=performance.now(),first=frame;
+ function tick(t){
+   const k=first+Math.floor(.03*(t-start));
+   if(k!==frame)seek(k);
+   if(k>=300)return pause();
+   anim=requestAnimationFrame(tick);
+ }
+ anim=requestAnimationFrame(tick);
+};
+
+select(0);
+new ResizeObserver(draw).observe($('chart'));
+</script></body></html>

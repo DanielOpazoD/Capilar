@@ -99,9 +99,7 @@ def dictamen():
         checks[name + "large"] = b["large"] <= a["large"]
         checks[name + "mae"] = bool(a["valid"] and b["valid"] and b["mae"] <= a["mae"])
         delta = b["hit"] * a["valid"] - a["hit"] * b["valid"]
-        checks[name + "precision"] = (
-            delta > 0 if mid and metric == "hit" else delta >= 0
-        )
+        checks[name + "precision"] = delta > 0 if mid else delta >= 0
     safety = all(not any(d["new"].values()) for d in tests.values())
     return dict(
         passAll=safety and all(checks.values()),
