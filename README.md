@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+En los [ciclos 150–154](Research/Ciclos150/README.md), el 154 obtuvo 132 aciertos en 155 cifras válidas sobre 864 recuperaciones simuladas y cero falsos en 1.056 controles. No superó todas las condiciones de promoción. En las mismas 96 recuperaciones lentas, el lector entregó 8 cifras con H.264 CRF 27 y 18 con RGB sin pérdidas. [Explorar las parejas](Research/Ciclos150/Panel.html). El iPhone incorpora una [prueba opcional de cámara](Research/Ciclos150/captura/README.md) sin T90, pendiente de comprobar en un teléfono físico.
+
 En los [ciclos 144–148](Research/Ciclos144/README.md) se separaron las referencias de halo y falange. En el examen 149 el 148 redujo el error medio y perdió cobertura. En una réplica posterior con 96 manos nuevas el 148-R recuperó ocho aciertos sin añadir falsos y aumentó su error medio en 0,0065 s frente al 148. Una deriva artificial provocó un falso en el detector 148. Se conserva el 85 como referencia experimental. [Laboratorio](Research/Ciclos144/Panel.html) · [Resultados por tramo](Research/Ciclos144/Tablas.md).
 
 En los [ciclos 138–142](Research/Ciclos138/README.md) el lector exige recuperación sostenida antes de combinar una proyección exponencial y una red para estimar el T90. En 1.920 videos simulados mantuvo un falso compartido y no añadió otros. En el reto lento acertó 38 de 42 cifras, frente a 49 de 60 del 85. La pérdida de cobertura impidió sustituir la referencia. [Laboratorio de 34 videos](Research/Ciclos138/Panel.html) · [Tablas](Research/Ciclos138/Tablas.md).

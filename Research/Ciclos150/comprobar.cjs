@@ -40,6 +40,10 @@ async function main(){
      return n
     })
     assert(rows>0)
+    await page.locator('#example').click()
+    const output=page.locator('#outcomes .value')
+    assert(!(await output.nth(1).innerText()).includes('Sin confirmar'))
+    assert.equal(await output.nth(2).innerText(),'Sin confirmar')
     await page.locator('#pick').selectOption('0')
     await page.locator('#banks button').first().click()
     if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,width+'.png'),fullPage:true})
