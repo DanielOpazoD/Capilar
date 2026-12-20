@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 79 · Relojes para el relleno lento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#153449;font:16px/1.52 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:22px 22px 42px}header,.row,.filters,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd9dc;padding-bottom:18px}header b{font-size:20px;display:flex;align-items:center;gap:10px}header svg{background:#00695f;border-radius:10px}h1{font-size:clamp(28px,4.5vw,47px);line-height:1.08;letter-spacing:-.04em;margin:31px 0 12px;max-width:830px}h2{font-size:23px;line-height:1.2;margin:6px 0 14px;letter-spacing:-.02em}p{margin:8px 0 14px;max-width:78ch}.sub,small,footer{font-size:14px;color:#496577}.label{color:#00695f;font-size:12px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}section{background:white;border:1px solid #d2e0e1;border-radius:18px;padding:22px;margin-top:18px}button,select{min-height:40px;border:1px solid #b9ced0;background:white;color:#153449;font:inherit;font-size:14px;font-weight:620;border-radius:9px;padding:8px 11px;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#00695f;color:white;border-color:#00695f}button:focus-visible,select:focus-visible{outline:3px solid #db8e16;outline-offset:2px}.filters{justify-content:start;margin:15px 0 8px;gap:6px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0}.tile{background:#edf5f5;border-radius:12px;padding:14px;font-size:14px}.tile b{display:block;margin:5px 0;font-size:27px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tile:first-child{background:#e1f4ef;color:#005d53}.tile small{font-size:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}td,th{border-bottom:1px solid #dee9eb;padding:9px;white-space:nowrap}th{color:#4f6b7d}td:first-child,th:first-child{text-align:left}tbody tr:last-child{font-weight:700;background:#edf6f4}#decision{padding:14px;border-left:4px solid #b36b12;background:#fff4e3;margin:16px 0 4px;border-radius:3px 9px 9px 3px}#points{width:100%;display:block}#points text{font:13px system-ui;fill:#456274}.key{justify-content:flex-start;font-size:13px;gap:13px}.good{color:#00786c}.bad{color:#a8440e}#why{font-size:14px}.bar{display:flex;border-radius:5px;background:#ebf1f3;height:12px;margin-bottom:10px;overflow:hidden}.bar i{background:#00786c}.bar em{background:#d88b54}details{margin-top:13px}summary{cursor:pointer;font-weight:630}footer{padding:17px 4px}a{color:#00695f}
+@media(max-width:730px){main{padding:14px}section{padding:15px}.tiles{grid-template-columns:1fr 1fr}.tile{padding:10px}.tile b{font-size:21px}.tile small{display:block}header small{font-size:12px}.row{gap:6px}h2{font-size:21px}.scroll{margin:0 -4px}#points text{font-size:17px}}@media(max-width:380px){main{padding:8px}.tile{font-size:12px}section{padding:12px}header b{font-size:18px}}
+</style>
+<main>
+<header><b><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 24C17 25 13 11 23 11H29" stroke="white" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg> Capilar 79</b><small>Laboratorio de investigación · Simulación</small></header>
+<h1>¿Cuándo podemos medir un relleno lento?</h1>
+<p>El reloj empieza con la retirada del operador. El T90 marca la recuperación del 90 % del color del pulpejo. El simulador conoce ambos instantes.</p>
+<section>
+<div class="row"><span class="label">01 · Prueba de video</span><select id="bank" aria-label="Banco de películas"><option value="Resultados">Prueba principal · 200 manos</option><option value="Replica">Réplica · 100 manos</option><option value="Conjunto">Conjunto · 300 manos</option></select></div>
+<div class="filters" id="duration"><button data-range="slow">Desde 6 s</button><button data-range="all">Todos</button><button data-range="0">&lt;3 s</button><button data-range="3">3 a &lt;6 s</button><button data-range="6">6 a &lt;8 s</button><button data-range="8">Desde 8 s</button></div>
+<div class="tiles" id="tiles" aria-live="polite"></div>
+<div class="scroll" id="table"></div>
+<div id="decision"></div>
+<details><summary>Cómo interpretar las cifras</summary><p>Una cifra válida requiere que el evento se haya producido al emitirla. Un acierto exige un error absoluto inferior a 0,50 s. El error medio se calcula sobre las cifras válidas. Los falsos incluyen controles sin cruce y emisiones prematuras, y siempre se muestran para el banco completo. Las variantes de una mano están relacionadas.</p></details>
+</section>
+<section>
+<div class="label">02 · Tiempo observado y referencia</div>
+<div class="row"><h2>¿Cuánto se desvió cada lectura?</h2><select id="reader" aria-label="Lector del gráfico"><option value="3">Capilar 79</option><option value="2">Capilar 78</option><option value="1">Capilar 77C</option></select></div>
+<p class="sub">Cada punto representa una lectura con referencia. La línea diagonal indica coincidencia exacta. La banda muestra el margen de medio segundo. Se usa la duración elegida arriba.</p>
+<div class="key"><b class="good">● Acierto</b><b class="bad">● Error ≥0,50 s</b><span>Borde oscuro · cifra adicional frente a 77C</span></div>
+<svg id="points" role="img" aria-label="Segundos estimados en el eje vertical y T90 simulado en el horizontal" viewBox="0 0 660 300"></svg>
+<div id="why"></div>
+<details><summary>¿En qué casos se abstuvo Capilar 79?</summary><div id="reasons"></div></details>
+</section>
+<section><span class="label">03 · Dentro del modelo</span><h2>¿Qué aporta seguir cada zona?</h2>
+<p class="sub">Comparación sobre los perfiles disponibles del banco seleccionado. Cada red propone una fecha si suponemos que hubo cruce. Solo el lector completo decide si puede emitirla.</p>
+<div id="inner" class="scroll"></div><p id="hidden" class="sub"></p></section>
+<section><span class="label">04 · Antes del final</span><h2>¿Puede saber cuánto falta?</h2><p>Prueba principal. Se consideran rellenos lentos aún activos que cruzarán en los próximos cuatro segundos, según el simulador. La estimación interna se compara con responder siempre «faltan 2 s».</p>
+<div class="filters" id="time"><button data-t="3.0">3 s</button><button data-t="5.0">5 s</button><button data-t="7.0">7 s</button><button data-t="9.75">9,75 s</button></div><div id="future"></div></section>
+<section><span class="label">05 · Cámara y exposición</span><h2>Qué cambia al simular otra cámara</h2><p class="sub">Ensayo de desarrollo en 16 manos, con 30 cruces que conservaron un perfil en las cuatro versiones. Los desplazamientos se comparan con la película original.</p>
+<div class="scroll" id="sensor"></div><p>La exposición cálida borró detalle en el 79,7 % de los parches rojos que tenían variación. Comprimir gradualmente las altas luces redujo esa pérdida al 20,1 %.</p></section>
+<footer>Uso exclusivo de investigación. Estos ensayos no validan el rendimiento clínico ni autorizan cambios en la atención de pacientes.</footer>
+</main>
+<script>
+const D=__MODEL__, el=id=>document.getElementById(id), f=(a,k=3)=>a==null?'—':a.toFixed(k).replace('.',','), pct=a=>a==null?'—':f(a*100,1)+' %', sec=a=>a==null?'—':f(a)+' s';
+let range='slow',time='5.0';
+const table=(head,rows)=>'<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function show(){
+ const key=el('bank').value, bank=D[key], a=range==='all'?bank:range==='slow'?bank.slow:bank.duration[range], r=a['79'],base=a['77C'];
+ document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===range)));
+ el('tiles').innerHTML=[['Cobertura',pct(r.coverage),r.valid+' de '+r.crossings+' cruces'],['Aciertos',r.hit+' / '+r.valid,'Entre cifras válidas'],['Error medio',sec(r.mae),'Absoluto, en segundos'],['Falsos nuevos',bank.newFP.length,'En todo el banco']].map(q=>'<div class="tile">'+q[0]+'<b>'+q[1]+'</b><small>'+q[2]+'</small></div>').join('');
+ el('table').innerHTML=table(['Lector','Cifras','Aciertos','% acierto','Error medio','Falsos totales'],['77C','78','79'].map(n=>{let v=a[n];return [n,v.valid,v.hit,pct(v.precision),sec(v.mae),bank[n].fp]}));
+ el('decision').textContent='Frente a 77C en el tramo elegido, el cambio fue de '+(r.valid-base.valid)+' cifras y '+(r.hit-base.hit)+' aciertos. En todo el banco hubo '+bank['79'].fp+' falsos, con '+bank['79'].controls+' controles. '+(bank.slow.passes?'Se cumplieron los criterios en lentos en esta muestra.':'No se cumplieron todos los criterios en lentos en esta muestra.');
+ const rows=D.rows[key].filter(x=>x[0]!=null&&(range==='all'||(range==='slow'?x[0]>=6:x[0]>=+range&&x[0]<({0:3,3:6,6:8,8:10})[range]))), n=+el('reader').value;
+ const X=x=>52+57*x,Y=y=>252-22*y;
+ let svg='<polygon points="52,241 593.5,32 622,32 622,43 80.5,252 52,252" fill="#deefed"/>';
+ for(let i=0;i<=10;i+=2)svg+='<path d="M52 '+Y(i)+'H622M'+X(i)+' 32 V252" stroke="#d9e4e6"/><text x="'+X(i)+'" y="273" text-anchor="middle">'+i+'</text><text x="40" y="'+(Y(i)+5)+'" text-anchor="end">'+i+'</text>';
+ svg+='<path d="M52 252 L622 32" stroke="#588d88" stroke-dasharray="4,3"/><text x="52" y="20">Estimado (s)</text><text x="622" y="296" text-anchor="end">T90 simulado (s)</text>';
+ let shown=0;
+ for(let x of rows){if(x[n]==null)continue;shown++;let good=Math.abs(x[n]-x[0])<.5;
+ svg+='<circle cx="'+X(x[0])+'" cy="'+Y(x[n])+'" r="5.6" stroke="'+(x[1]==null?'#123849':'white')+'" stroke-width="1.8" fill="'+(good?'#00786c':'#c56225')+'"><title>Referencia '+sec(x[0])+' · estimado '+sec(x[n])+' · '+x[4]+'</title></circle>';}
+ el('points').innerHTML=svg;
+ el('why').textContent='Se muestran '+shown+' de '+rows.length+' cruces. Cada caso sin cifra también cuenta para calcular la cobertura.';
+ let why={};for(let x of rows)if(x[3]==null)why[x[5]]=(why[x[5]]||0)+1;
+ el('reasons').innerHTML=Object.entries(why).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div><div class="bar"><i style="display:block;width:'+v*100/rows.length+'%"></i></div>').join('');
+ let b=bank.internal;
+ el('inner').innerHTML=table(['Red','Brier','Error en lentos','Aciertos en lentos'],[['ref78','Referencia 78'],['reloj','Temporal'],['zonas','Con vecindad'],['camara','Vecindad y cámara'],['mezcla','Combinación 79']].map(([j,l])=>[l,f(b[j].brier),sec(b[j].mae),b[j].hit+' / '+b.slow]));
+ el('hidden').textContent='El Brier mide el error de la probabilidad de cruce sobre '+b.rows+' perfiles, incluidos los controles. Menor es mejor. Las cifras de esta tabla son internas.';
+}
+function future(){
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===time)));
+ let z=D.Ventanas[time].todas;
+ el('future').innerHTML=(z.pending?'<p>En '+z.pending+' casos, el error medio al predecir cuánto faltaba fue de <b>'+sec(z.remainingMAE)+'</b>. La referencia fija obtuvo '+sec(z.fixed2MAE)+'.</p>':'<p>No quedaron cruces lentos futuros dentro de esta ventana.</p>')+'<small>En todos los perfiles, incluidos los controles, el Brier fue '+f(z.brier)+'.</small>';
+}
+el('sensor').innerHTML=table(['Condición','Error interno','Cambio ≥0,5 s','Brier'],[['original','Original'],['codec','Recodificación'],['calida','Cálida'],['rodilla','Gradual']].map(([j,l])=>{let v=D.ContrasteCamara[j].todas;return [l,sec(v.meanError),v.moved+' / '+v.n,f(v.brier)]}));
+document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;show()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{time=b.dataset.t;future()});
+el('reader').onchange=show;el('bank').onchange=show;show();future()
+</script></html>
