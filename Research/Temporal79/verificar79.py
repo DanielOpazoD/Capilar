@@ -132,6 +132,55 @@ def main():
             if a["reason"] == "adicional" and a["name"] in ("examen", "replica")
         } <= {a["key"] for a in tests if "79" in a["diff"]}
     inspect(rows + rep, 300, read("Conjunto"))
+    pair = read("Ejemplo")
+    assert (
+        len(pair) == 4
+        and pair[0]["fraction"][:269]
+        == pair[2]["fraction"][:269]
+        == pair[3]["fraction"][:269]
+    )
+    for film in pair:
+        if (ROOT / film["file"]).exists():
+            assert sha(film["file"]) == film["sha"]
+    assert len(read("Rebote")) == 6
+    example = next(v for v in read("Rebote") if v["new"])
+    assert all(example["variants"][k]["t"] is None for k in ("0.0", "0.5"))
+    assert read("Nube")["verified"]
+    direct = read("Directa")
+    assert direct["reread"] == len(direct["direct"]) == 70
+    for label in ("77C", "79"):
+        direct_rows = [r for r in rows + rep if r["name"] in ("examen", "replica")]
+        assert all(
+            r["key"] in direct["direct"] for r in direct_rows if r[label + "_seconds"]
+        )
+        for kind in ("all", "slow"):
+            timed = []
+            fp = 0
+            for r in direct_rows:
+                if kind == "slow" and float(r["T"] or 0) < 6:
+                    continue
+                e = direct["direct"].get(r["key"], {}).get(label)
+                if (
+                    e
+                    and r["T"]
+                    and float(e["at"]) + 1e-7 >= float(r["start"]) + float(r["T"])
+                ):
+                    timed.append(abs(float(e["t90"]) - float(r["T"])))
+                elif e:
+                    fp += 1
+            block = direct[kind]["without"][label]
+            assert block["valid"] == len(timed) and block["hit"] == sum(
+                x < 0.5 for x in timed
+            )
+            assert block["fp"] == fp and math.isclose(
+                block["mae"], sum(timed) / len(timed)
+            )
+    explore = read("Exploratorio")
+    for item in explore["readings"]:
+        assert abs(item["point"] - item["reread"]) < 1 / 30
+    assert explore["total"]["all"]["hit"] == sum(
+        r["78_hit"] == "True" or r["79_hit"] == "True" for r in rows + rep
+    )
     assert max(read("Mascara").values()) < 1e-6
     print(
         "Comprobadas 27 redes, 300 manos, 3.360 registros, cifras, errores, activaciones y falsos por identidad."

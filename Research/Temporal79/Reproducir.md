@@ -45,3 +45,17 @@ python -B panel79.py
 ```
 
 El primer banco se rotula replica78 en los archivos por su generador. El segundo se llama confirmacion79. Las ventanas de observación se estudian en el primero. El análisis emparejado de precisión interna usa una observación lenta por mano con perfil. Las comparaciones de componentes son descriptivas y no se ajustan por multiplicidad.
+
+## Pruebas posteriores
+
+Para recrear las dos películas de ejemplo y los análisis exploratorios desde los bancos locales, ejecutar lo siguiente antes de generar el panel. Se copian dos MP4 sintéticos del banco y dos variantes de la prueba de rebote comprobando sus huellas. En el ZIP ya vienen junto al panel.
+
+```sh
+python -B combinado79.py
+python -B directa79.py
+python -B rebote79.py
+python -B ejemplo79.py
+python -B panel79.py
+```
+
+La variante exploratoria de un solo video se ejecuta con `python -B combinado79.py /ruta/al/video.mov`. Se distingue de 79 en que conserva toda emisión de 78. El análisis de rebote se hace sin aportarle una lectura previa al programa. Se vuelve a generar y decodificar el MP4 original para poder separar esta diferencia de ejecución del efecto de la intervención.

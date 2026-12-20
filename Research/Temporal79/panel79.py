@@ -32,7 +32,7 @@ def build(folder=root):
                     )
         sets[source] = records
     sets["Conjunto"] = sets["Resultados"] + sets["Replica"]
-    model = {k: read(k) for k in (*sets, "Ventanas", "ContrasteCamara")}
+    model = {k: read(k) for k in (*sets, "Ventanas", "ContrasteCamara", "Ejemplo")}
     model["rows"] = sets
     template = (root / "vista79.html").read_text()
     (folder / "Panel.html").write_text(

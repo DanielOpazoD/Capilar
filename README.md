@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+La [ronda 79](Research/Temporal79/README.md) comparó relojes temporales y espaciales en 300 manos simuladas nuevas. En lentos consiguió 15 aciertos en 19 mediciones y conservó los nueve falsos del banco completo. El único acierto adicional dependió del rebote posterior. Al quitar las primeras decisiones archivadas, quedaron 7 aciertos en 8 mediciones lentas. La app sigue intacta. [Panel y películas sincronizadas](Research/Temporal79/Panel.html).
+
 La [ronda 78](Research/Observacion78/README.md) evaluó 27 redes en 200 manos simuladas nuevas. Frente a 77C ganó un acierto en 400 cruces y conservó los cinco falsos positivos, pero aumentó el error medio en 0,001 s. El lector sigue en investigación. [Panel de la ronda 78](Research/Observacion78/Panel.html).
 
 La [ronda 77](Research/Frontera77/README.md) ensayó 27 redes sobre dos bancos independientes de 360 manos simuladas en total. La opción conservadora pasó de 54 a 57 aciertos en 720 cruces y de 76 a 79 cifras. Conservó los 19 falsos positivos. Las tres cifras nuevas fueron rápidas. La regla completa no cumplió los criterios de aprobación y la app sigue intacta. [Panel de resultados](Research/Frontera77/Panel.html).
