@@ -20,7 +20,12 @@ def test(item):
     dest = CACHE / "bordes" / bank / (p.stem + ".json")
     dest.parent.mkdir(exist_ok=True, parents=True)
     if not dest.exists():
-        result = inspect(p)
+        if not p.is_file():
+            raise FileNotFoundError(p)
+        try:
+            result = inspect(p)
+        except ValueError as e:
+            raise ValueError(f"{p.name} ({bank}) {e}") from e
         tmp = dest.with_suffix(".tmp")
         tmp.write_text(json.dumps(result, allow_nan=False))
         tmp.replace(dest)
@@ -31,6 +36,8 @@ def jobs():
     for k in ("deriva", "estres", "167", "rgb0"):
         root = CACHE / k if k != "rgb0" else CACHE / "codec/rgb0"
         for p in (root / "raw").glob("*.npz"):
+            if p.name.endswith(".tmp.npz"):
+                continue
             path = (
                 root / (p.stem + ".mp4")
                 if k == "rgb0"
