@@ -7,7 +7,7 @@ k = int(sys.argv[1])
 p = Path("r%d" % k)
 a = json.loads((p / "Pares.json").read_text())
 print(
-    "Asesoría para Capilar, sin usar herramientas, 150 palabras en español. Objetivo T90 color en pulpejo tras retirada, solo 10 s de observación, más cobertura y aciertos con error <0,5 s sin falsos nuevos ni deterioro de MAE y proporción correctas, incluido >=6 s. Las parejas con y sin rebote comparten fecha. Controles incluyen detención justo antes de 90%, nulos, cambios de luz, destellos y actividad. Tenemos 6 GPU L4, 1905 perfiles de entrenamiento, 480 verificación, unas 960 de calibración. 38 ventanas de 250ms con 96 rasgos ópticos, 150 parches de color y calidad, y del lector anterior, déficit estimado, fase, relojes, RGB centro, falange y anillo. También disponemos RGB de 13 parches. Comparamos el último ciclo",
+    "Asesoría para Capilar, sin usar herramientas, 150 palabras en español. Objetivo T90 color en pulpejo tras retirada, solo 10 s de observación, más cobertura y aciertos con error <0,5 s sin falsos nuevos ni deterioro de MAE y proporción correctas, incluido >=6 s. Las parejas con y sin rebote comparten fecha. Controles incluyen detención justo antes de 90%, nulos, cambios de luz, destellos y actividad. Tenemos 6 GPU L4, 1905 perfiles de entrenamiento (2671 desde el 93), 480 verificación, unas 960 de calibración. 38 ventanas de 250ms con 96 rasgos ópticos, 150 parches de color y calidad, y del lector anterior, déficit estimado, fase, relojes, RGB centro, falange y anillo. También disponemos RGB de 13 parches. Comparamos el último ciclo",
     k,
     "con el mejor anterior en 48 manos independientes. Resultado de admisión",
     a["pass"],

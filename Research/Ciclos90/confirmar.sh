@@ -9,5 +9,6 @@ python3 -B verificar.py
 job=$!
 "$P" -B comun90.py
 "$P" -B diagnostico90.py 95
+"$P" -B ablacion93.py
 wait "$job"
 tail -4 ../../build/ciclos90/95/relectura.log
