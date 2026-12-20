@@ -7,6 +7,7 @@ while ! test -f "$base/101/perfiles.npz" || ! test -f "$base/estres/perfiles.npz
 "$P" -B ciclo96.py 101 evaluate
 "$P" -B reto96.py evaluate
 python3 -B verificar.py
+"$P" -B diagnosticoFinal.py
 "$P" -B relectura96.py >"$base/101/relectura.log" 2>&1 &
 job=$!
 "$P" -B comun96.py
