@@ -6,6 +6,7 @@ import cv2 as cv
 import numpy as np
 from fuentes230 import ANCHORS, GRID
 
+from contraste238 import locked, probe
 from medir238 import read
 from registro238 import Register, supported
 
@@ -42,6 +43,20 @@ class Causal(unittest.TestCase):
         raw, corr = self.reader.color(image, ANCHORS, np.ones(13, bool))
         self.assertGreater(raw, 0.03)
         self.assertLess(abs(corr), 0.01)
+
+    def test_locked_branch_retains_global_drift(self):
+        wb = np.array([1.0, 1.021, 1.0])
+        image = np.rint(self.img * wb).astype("u1")
+        self.assertGreater(locked(self.reader, image, ANCHORS), 0.03)
+        _, corrected = self.reader.color(image, ANCHORS, np.ones(13, bool))
+        self.assertLess(abs(corrected), 0.01)
+
+    def test_extent(self):
+        d = probe(np.stack([self.img] * 7))
+        np.testing.assert_array_equal(d[:, 0, 2], d[:, 0, 3])
+        self.assertGreater(np.min(d[:, 0, 1, 3]), 0.025)
+        self.assertGreater(np.min(d[:, 0, 1, 2]), 0.025)
+        self.assertLess(np.max(abs(d[:, 0, 1, 1])), 0.01)
 
     def test_wrong_skin(self):
         read(self.reader, self.img)
