@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 210–214](Research/Ciclos210/README.md) combinaron cuatro estimadores del T90 y separaron la fecha del cruce de su confirmación. En el examen 215, el 214 midió 173 de 864 recuperaciones simuladas y acertó en 163 con error menor de 0,50 s. Hubo cero falsos positivos en los 1.056 controles nuevos y uno al repetir la serie 203. El lector sigue en investigación. El [panel local](Research/Ciclos210/Panel.html) permite comparar tres codificaciones de las mismas escenas.
+
 Los [ciclos 204–208](Research/Ciclos204/README.md) estudiaron la incertidumbre del color, las detenciones cercanas al T90 y el efecto de la codificación. En 1.920 videos simulados del examen 209, el 208 obtuvo 152 aciertos entre 170 cifras válidas de 864 recuperaciones y cero falsos en 1.056 controles. Mejoró el número de aciertos en el reto lento, pero perdió cobertura y precisión global frente al 202. Se mantiene en investigación. [Panel](Research/Ciclos204/Panel.html) · [Datos](Research/Ciclos204/Tomas.csv).
 
 Los [ciclos 198–202](Research/Ciclos198/README.md) evaluaron seguimiento por ventanas, señales débiles y varias distribuciones temporales. El 202 acertó 148 de 158 tiempos válidos en 864 recuperaciones simuladas. Tuvo un falso en 1.056 controles, compartido con los lectores anteriores. Se conserva 178 como referencia. [Laboratorio interactivo](Research/Ciclos198/Panel.html) · [Tabla por video](Research/Ciclos198/Tomas.csv).
