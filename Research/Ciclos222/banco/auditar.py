@@ -268,6 +268,7 @@ def audit(k, seen):
                     continue
                 assert rr["idx"] == saved
                 p = r["x"].astype("f")
+                assert p.shape == (39, 150, 4) and np.isfinite(p).all()
                 np.testing.assert_array_equal(rgb[saved, :, :13], p[:, :13])
                 for zone, region in [(13, slice(127, 135)), (14, slice(135, 150))]:
                     np.testing.assert_array_equal(

@@ -33,6 +33,21 @@ def schema(path):
     return {k: (s[1:], order, dt) for k, (s, order, dt) in shapes.items()}, rows
 
 
+def contract_one(folder, rows):
+    """Entradas utilizadas por evaluar221.one, sin llamar a transform ni emit."""
+    records = get(folder / "Lecturas.json")
+    for r, q in zip(rows, records, strict=True):
+        for key in ("key", "seed", "T", "start", "slot", "idx", "onset"):
+            assert r[key] == q[key]
+        if r["idx"] is not None:
+            assert np.isfinite(q["onset"])
+            assert "accepted" in q["diagnostic"]["anatomy"]
+    if folder.name == "estres":
+        clips = get(folder / "reto.json")
+        assert [r["key"] for r in records] == [r["key"] for r in clips]
+        assert all(np.isfinite(r["tissue81"]) for r in clips)
+
+
 def check(group):
     folder = ROOT / "banco" / group
     target = ROOT / f"previo{group}.npz"
@@ -40,11 +55,14 @@ def check(group):
     current, size = schema(target)
     assert current == contract and len(current) == 24
     rows = get(folder / "registros.json")
+    contract_one(folder, rows)
     valid = [x for x in rows if x["idx"] is not None]
     assert len(valid) == size and all(i == x["idx"] for i, x in enumerate(valid))
     assert np.load(folder / "x.npy", mmap_mode="r").shape == (size, 38, 244)
     with np.load(target, allow_pickle=False) as z:
         assert z["keys"].tolist() == [x["key"] for x in valid]
+        assert np.isfinite(z["atlas"]).all()
+        assert np.isfinite(z["signal"]).all()
     return {
         "clips": len(rows),
         "profiles": size,
