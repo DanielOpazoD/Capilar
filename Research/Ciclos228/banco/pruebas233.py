@@ -5,9 +5,26 @@ import unittest
 import numpy as np
 
 from referencias233 import compare, consecutive, summary
+from verificar_previos import validate_inputs
 
 
 class Tests(unittest.TestCase):
+    def test_bad_input(self):
+        z = np.full((2, 39), 1 / 39.0)
+        x = {"posterior": z, "familyGap": np.array([0.0, 0.0])}
+        validate_inputs(x)
+        x["familyGap"][1] = np.inf
+        with self.assertRaises(AssertionError):
+            validate_inputs(x)
+        x["familyGap"][1] = 0.0
+        z[0, 1] = 0.0
+        with self.assertRaises(AssertionError):
+            validate_inputs(x)
+        z[0, 1] = -0.01
+        z[0, 2] += 1 / 39.0 + 0.01
+        with self.assertRaises(AssertionError):
+            validate_inputs(x)
+
     def test_changes(self):
         self.assertEqual(consecutive(np.array([2.0, -2.0, 1.0])), 0.0)
         self.assertEqual(consecutive(np.array([0.0, 4.0, 0.0])), 0.0)
