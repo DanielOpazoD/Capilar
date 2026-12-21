@@ -2,6 +2,10 @@
 
 from pathlib import Path
 import argparse
+import sys
+
+# Posponer registro para no ocultar reconstruir168 del motor retrospectivo.
+sys.path.append(str(Path(__file__).resolve().parents[1] / "Ciclos198/registro"))
 from sello214 import verify
 from causal198 import seguimiento, atlas80
 from temporal215 import run

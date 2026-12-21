@@ -31,7 +31,7 @@ export PYTHONPATH="$PWD:$PWD/../Ciclos204:$PWD/../Ciclos198:$PWD/../Ciclos192:$P
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$P" -B pruebas214.py
 "$P" -B lector214.py /ruta/al/video.mp4
-(cd ../Ciclos198/registro && . ./entorno.sh && cd ../../Ciclos210 && "$P" -B revisar210.py /ruta/al/video.mp4)
+"$P" -B revisar210.py /ruta/al/video.mp4
 ```
 
 La última orden también imprime los resultados de confirmación fija y adaptativa. La opción `--diagnostico` del lector 214 contiene propuestas rechazadas, que no deben interpretarse como cifras emitidas. El motor mantiene el filtro de trayectoria de archivo completo y necesita reposo previo, retirada identificable y observación posterior suficiente. No se estudió el uso clínico.
