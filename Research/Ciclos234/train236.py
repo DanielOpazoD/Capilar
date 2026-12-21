@@ -1,0 +1,473 @@
+"""Capilar 236. Referencias dinámicas, giro y luz local en el atlas del pulpejo."""
+
+import time
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+
+def color(rgb):
+    return torch.stack((rgb[..., 1] - rgb[..., 0], rgb[..., 1] - rgb[..., 2]), -1)
+
+
+def geometry():
+    """Coordenadas del atlas 80, centro y coronas de cuatro y ocho zonas."""
+    a = torch.arange(8) * (torch.pi / 4)
+    ring = torch.stack([torch.cos(a), torch.sin(a)], 1)
+    points = torch.cat([torch.zeros(1, 2), 0.78 * ring[::2], 1.49 * ring])
+    distance = (points[:, None] - points[None]).square().sum(-1)
+    links = torch.exp(-distance / (2 * 0.82**2)) * (1 - torch.eye(13))
+    return points, links / links.sum(-1, keepdim=True)
+
+
+def neighbors(value, links):
+    return torch.matmul(links, value)
+
+
+def repair(p, grad, links):
+    """Contrastar cada zona con sus vecinas y atenuar discordancias de baja calidad."""
+    signal = p[..., :3]
+    quality = p[..., 3:4].clamp(0, 1)
+    w = 0.10 + quality
+    norm = neighbors(w, links)
+    avg = neighbors(signal * w, links) / norm
+    delta = signal - avg
+    energy = (delta / 0.34).square().mean(-1, keepdim=True)
+    irregular = energy / (1 + energy)
+    # Con buena trazabilidad, solo moderar cambios muy localizados.
+    # Con baja trazabilidad, preferir el vecindario cuando conserva su calidad.
+    amount = ((1 - quality) * 0.65 + irregular * 0.30) * (norm / 0.70).clamp_max(1)
+    # Un máximo local brillante, discordante con los vecinos, atenúa su propia contribución.
+    bright = (delta.mean(-1, keepdim=True) - 0.24).relu()
+    optical = bright.square() / (bright.square() + 0.25)
+    amount = amount + (0.95 - amount) * optical * 0.8
+    rgb = signal - amount * delta
+    return torch.cat([rgb, p[..., 3:4]], -1), grad * (1 - amount), amount
+
+
+class Reference(nn.Module):
+    """Una misma red para ambos testigos. La predicción se condiciona al video y la ventana."""
+
+    def __init__(self):
+        super().__init__()
+        self.observation = nn.Sequential(
+            nn.Linear(13, 16), nn.SiLU(), nn.Linear(16, 16), nn.SiLU()
+        )
+        self.combine = nn.Sequential(nn.Linear(48, 12), nn.SiLU(), nn.Linear(12, 1))
+
+    def forward(self, p, r):
+        rgb = r[..., :3]
+        offset = rgb - rgb.mean(2, keepdim=True)
+        central = p[:, :, :5, :3].mean(2, keepdim=True)
+        outer = p[:, :, 5:, :3].mean(2, keepdim=True)
+        z = self.observation(
+            torch.cat([offset, r[..., 3:], central - rgb, outer - rgb], -1)
+        )
+        local = F.avg_pool1d(
+            z.flatten(2).transpose(1, 2),
+            5,
+            stride=1,
+            padding=2,
+            count_include_pad=False,
+        )
+        local = local.transpose(1, 2).reshape_as(z)
+        global_view = z.mean(1, keepdim=True).expand_as(z)
+        logits = self.combine(torch.cat([z, local, global_view], -1)).squeeze(-1)
+        weights = 0.08 + 0.84 * logits.softmax(-1)
+        return (rgb * weights[..., None]).sum(2, keepdim=True), weights, logits
+
+
+def local(x, reference=None, anatomical=False, links=None):
+    ref = x[:, :, :14]
+    p = x[:, :, 14:66].unflatten(-1, (13, 4))
+    grad = x[:, :, 66:].unflatten(-1, (13, 2))
+    r = ref.unflatten(-1, (2, 7))
+    if anatomical:
+        p, grad, _ = repair(p, grad, links)
+    centered = p[..., :3] - r[..., :3].mean(2, keepdim=True)
+    gate = None
+    if reference is not None:
+        illumination, weights, gate = reference(p, r)
+        centered = p[..., :3] - illumination
+        # Eliminar en TODAS las entradas el vector log RGB que comparte el campo.
+        # El desacuerdo halo-falange sí queda visible para la red.
+        relative = r[..., :3] - illumination
+        ref = torch.cat([relative, r[..., 3:]], -1).flatten(2)
+        # Contraste respecto de la periferia, información distinta de la referencia.
+        lateral = p[..., :3] - p[:, :, 5:, :3].mean(2, keepdim=True)
+        p = torch.cat([lateral, p[..., 3:]], -1)
+    chroma = color(centered)
+    delta = torch.diff(chroma, dim=1, prepend=chroma[:, :1])
+    base = torch.cat([p, centered, chroma, delta, grad * 12], -1)
+    return ref, base.clamp(-8, 8), chroma[..., 0], gate
+
+
+def nuisance(x, points, links, spectral, anatomical, params):
+    """Perturbaciones de perfiles alrededor de un centro móvil. No cambian la etiqueta."""
+    p = x[:, :, 14:66].unflatten(-1, (13, 4))
+    r = x[:, :, :14].unflatten(-1, (2, 7))
+    g = x[:, :, 66:].unflatten(-1, (13, 2))
+    u = params[:, None, None, :]
+    phase = x.new_ones((1, x.shape[1], 1, 1)).cumsum(1) / x.shape[1]
+    contamination = None
+    if spectral:
+        # Fuga de la señal de cromaticidad local hacia halo o falange.
+        # La variable sintética solo interviene en la pérdida de entrenamiento.
+        contrast = p[:, :, :5, :3].mean(2, keepdim=True) - r[..., :3].mean(
+            2, keepdim=True
+        )
+        chromatic = contrast - contrast.mean(-1, keepdim=True)
+        selected = (u[..., 19:20] < 0.5).to(x.dtype)
+        side = torch.cat([selected, 1 - selected], 2)
+        pulse = 0.5 + 0.5 * torch.tanh(
+            (phase - u[..., 20:21]) / (0.035 + 0.2 * u[..., 21:22])
+        )
+        active = torch.where(u[..., 22:23] < 0.5, 1.0, pulse)
+        leak = (u[..., 23:24] < 0.45) * (0.15 + 0.5 * u[..., 24:25]) * active * side
+        r = torch.cat([r[..., :3] + leak * chromatic, r[..., 3:]], -1)
+        contamination = leak[..., 0]
+        # Deriva espectral residual más fuerte en un extremo del pulpejo.
+        # Los efectos uniformes son ya invisibles por construcción.
+        level = (u[..., 0:1] < 0.46) * (0.02 + 0.10 * u[..., 1:2])
+        wave = torch.tanh((phase - u[..., 2:3]) / (0.025 + 0.22 * u[..., 3:4]))
+        tint = (u[..., 4:7] - 0.5) * 2
+        slope = points @ (u[..., 7:9] - 0.5).transpose(-1, -2)
+        tilt = wave * level * tint
+        rgb = p[..., :3] + tilt * slope
+        p = torch.cat([rgb, p[..., 3:]], -1)
+        # Una de las referencias tiene respuesta espectral distinta.
+        side = (u[..., 9:10] < 0.5).to(x.dtype)
+        bias = torch.cat([side, 1 - side], 2)
+        r = torch.cat([r[..., :3] + bias * tilt, r[..., 3:]], -1)
+    if anatomical:
+        # Desplazamiento angular y deformación pequeños, distintos según el radio.
+        angle = (
+            (u[..., 25:26] < 0.38)
+            * torch.sin(6.28318 * (phase + u[..., 26:27]))
+            * (0.25 + 0.45 * u[..., 27:28])
+        )
+
+        def spin(data):
+            pieces = [data[:, :, :1]]
+            for ring, scale in [(data[:, :, 1:5], 0.40), (data[:, :, 5:], 1.0)]:
+                previous = torch.where(angle > 0, ring.roll(1, 2), ring.roll(-1, 2))
+                pieces.append(ring + angle.abs() * scale * (previous - ring))
+            return torch.cat(pieces, 2)
+
+        p = spin(p)
+        g = spin(g)
+        # Marca luminosa móvil sumada en intensidad lineal respecto al reposo virtual.
+        center = torch.cat(
+            [
+                (phase - 0.5) * (u[..., 28:29] - 0.5) * 9,
+                (u[..., 29:30] - 0.5) * 2.4 + 0 * phase,
+            ],
+            -1,
+        )
+        radius = 0.30 + 0.45 * u[..., 30:31]
+        lobe = torch.exp(
+            -0.5 * ((points - center) / radius).square().sum(-1, keepdim=True)
+        )
+        strength = (u[..., 31:32] < 0.34) * (0.15 + 0.80 * u[..., 32:33])
+        tone = 0.65 + 0.70 * u[..., 33:36]
+        # Mismo supuesto de normalización 4 log que el atlas. No modela el recorte de señal.
+        raw = p[..., :3]
+        mixed = raw + 4 * torch.log1p(lobe * strength * tone * torch.exp(-raw * 0.25))
+        p = torch.cat([mixed, p[..., 3:]], -1)
+        # Desplazamiento de una región a través del atlas durante la toma.
+        center = (u[..., 10:12] - 0.5) * 2.5 + (phase - 0.5) * (u[..., 12:14] - 0.5) * 3
+        radius = 0.35 + 0.55 * u[..., 14:15]
+        position = torch.exp(
+            -0.5 * ((points - center) / radius).square().sum(-1, keepdim=True)
+        )
+        moment = torch.exp(
+            -0.5 * ((phase - u[..., 15:16]) / (0.04 + 0.27 * u[..., 16:17])).square()
+        )
+        amount = (u[..., 17:18] < 0.35) * position * moment
+        # Pérdida de identidad local. Contaminación por el tejido vecino o por el entorno.
+        donor = torch.where(
+            u[..., 18:19] < 0.5,
+            neighbors(p[..., :3], links),
+            r[..., :3].mean(2, keepdim=True),
+        )
+        altered = p[..., :3] + amount * (donor - p[..., :3])
+        p = torch.cat([altered, p[..., 3:] * (1 - amount)], -1)
+        g = g * (1 - amount)
+    return torch.cat([r.flatten(2), p.flatten(2), g.flatten(2)], -1), contamination
+
+
+def paired(x, model, generator):
+    """Los gemelos comparten exactamente la misma perturbación."""
+    n = len(x)
+    assert n % 4 == 0
+    # Lote de 1/4 cruces emparejados, 1/4 controles emparejados, 1/2 libres.
+    z = torch.rand(3 * n // 4, 36, generator=generator, device=x.device)
+    params = torch.cat([z[: n // 4], z], 0)
+    return nuisance(
+        x, model.points, model.links, model.spectral, model.anatomical, params
+    )
+
+
+def change(z, amount):
+    past = torch.cat([z[:, :1].expand(-1, amount, -1), z[:, :-amount]], 1)
+    future = torch.cat([z[:, amount:], z[:, -1:].expand(-1, amount, -1)], 1)
+    return torch.cat([z - past, future - z], -1)
+
+
+class Net(nn.Module):
+    def __init__(self, index):
+        super().__init__()
+        self.family = index // 2
+        self.spectral = self.family in (1, 3)
+        self.anatomical = self.family in (2, 3)
+        points, links = geometry()
+        self.register_buffer("points", points, persistent=False)
+        self.register_buffer("links", links, persistent=False)
+        self.residual = nn.Sequential(nn.Linear(144, 48), nn.SiLU(), nn.Linear(48, 3))
+        self.near = nn.Sequential(nn.Linear(144 * 4, 48), nn.SiLU(), nn.Linear(48, 1))
+        self.register_buffer("axis", torch.arange(38) * 0.25 + 0.5)
+        self.node = nn.Sequential(
+            nn.Linear(13, 36),
+            nn.SiLU(),
+            nn.Linear(36, 24),
+            nn.SiLU(),
+        )
+        self.embed = nn.Sequential(
+            nn.Linear(4 * 24 + 15 + 12, 96), nn.SiLU(), nn.Dropout(0.08)
+        )
+        self.past = nn.GRU(
+            96, 72, 2, batch_first=True, bidirectional=True, dropout=0.12
+        )
+        self.norm = nn.LayerNorm(144)
+        self.date = nn.Sequential(nn.Linear(144, 64), nn.SiLU(), nn.Linear(64, 1))
+        self.trajectory = nn.Sequential(
+            nn.Linear(144 * 4, 64), nn.SiLU(), nn.Linear(64, 2)
+        )
+        self.trust = nn.Sequential(
+            nn.Linear(144 * 4 + 5, 64), nn.SiLU(), nn.Linear(64, 2)
+        )
+
+        self.reference = Reference() if self.spectral else None
+
+    def forward(self, x, aux=False, optical=False, training_gate=False):
+        ref, localdata, rg, gate_scores = local(
+            x, self.reference, self.anatomical, self.links
+        )
+        # Evidencia del antes y después para fechar retrospectivamente.
+        level = torch.stack(
+            [rg.mean(2), rg[:, :, :5].mean(2), rg[:, :, 5:].mean(2)], -1
+        )
+        z = self.node(localdata)
+        summary = z.mean(2)
+        ctx = torch.cat(
+            [
+                z[:, :, 0],
+                z[:, :, 1:5].mean(2),
+                z[:, :, 5:].mean(2),
+                summary,
+                change(level, 2),
+                change(level, 6),
+                ref,
+                self.axis[None, :, None].expand(len(x), -1, -1) / 10,
+            ],
+            -1,
+        )
+        h = self.norm(self.past(self.embed(ctx))[0])
+        f = torch.cat(
+            [h[:, :10].mean(1), h[:, 10:23].mean(1), h[:, 23:].mean(1), h[:, -1]], 1
+        )
+        v = self.trajectory(f)
+        # Misma matriz de 213. El único reloj tiene peso de mezcla uno.
+        gate = v[:, :1]
+        timing = self.date(h).squeeze(-1).log_softmax(1)
+        logits = torch.cat([timing + gate, torch.zeros_like(gate)], 1)
+        if not aux:
+            return logits
+        p = timing.exp()
+        mean = (p * (self.axis - 0.125)).sum(1)
+        var = (p * (self.axis - 0.125 - mean[:, None]).square()).sum(1)
+        mass = p.unfold(1, 4, 1).sum(2).amax(1)
+        stats = torch.stack(
+            [mean / 10, var.sqrt(), mass, -(p * timing).sum(1), gate[:, 0]], 1
+        )
+        a, b = self.trust(torch.cat([f, stats], 1).detach()).unbind(-1)
+        # P(error <0,5) <= P(error <1) <= P(cruce) por construcción.
+        wide = gate[:, 0].detach().sigmoid() * a.sigmoid()
+        conf = torch.stack([wide * b.sigmoid(), wide], 1).clamp(1e-6, 1 - 1e-6)
+        basic = logits, torch.logit(conf), mean, var
+        if not optical:
+            return basic
+        z = self.residual(h)
+        # Cuantiles 0,1 / 0,5 / 0,9 directamente en unidades de déficit óptico.
+        m = z[:, :, 0] * 0.20 + 0.10
+        lo = m - 0.10 * F.softplus(z[:, :, 1])
+        hi = m + 0.10 * F.softplus(z[:, :, 2])
+        bands = torch.stack([lo, m, hi], -1)
+        all_outputs = (*basic, self.near(f).flatten(), bands)
+        return (*all_outputs, gate_scores) if training_gate else all_outputs
+
+
+def proper(m, logits, y):
+    truth = (y[:, 0:1] > 0) & (m.axis >= y[:, 1:2])
+    index = 38 - truth.sum(1)
+    score = (logits.softmax(1)[:, :38].cumsum(1) - truth.float()).square()
+    return F.cross_entropy(logits, index) + 5 * score.mean() + 2 * score[:, -1].mean()
+
+
+def loss(m, x, y):
+    return proper(m, m(x), y)
+
+
+def quantize(signal, rest, levels):
+    """Aproxima redondeo sRGB en el dominio de 4 log de intensidad con suelo de 0,012."""
+    # El reposo exacto es desconocido. Las referencias virtuales cubren solo
+    # niveles sRGB mayores que 0,04045, por lo que usan la rama potencial.
+    offset = 0.012
+    base = ((rest + 0.055) / 1.055).pow(2.4) + offset
+    observed = base * torch.exp(signal * 0.25) - offset
+    valid = (observed >= 0) & (observed <= 1)
+    linear = observed.clamp(0, 1)
+    srgb = torch.where(
+        linear <= 0.0031308, linear * 12.92, 1.055 * linear.pow(1 / 2.4) - 0.055
+    )
+
+    def rounded(z):
+        q = torch.round(z * levels) / levels
+        return (
+            torch.where(q <= 0.04045, q / 12.92, ((q + 0.055) / 1.055).pow(2.4))
+            + offset
+        )
+
+    result = torch.log(rounded(srgb) / rounded(rest)) * 4
+    # Mantener el reposo y no transformar intensidades que este reposo
+    # hipotético no puede explicar sin saturación.
+    return torch.where(valid & (signal != 0), result.clamp(-8, 8), signal)
+
+
+def objective(m, x, y, contamination=None):
+    logits, trust, mean, _, near, bands, gate = m(
+        x, aux=True, optical=True, training_gate=True
+    )
+    value = proper(m, logits, y)
+    if contamination is not None:
+        # Distancia a una ponderación auxiliar que atenúa el testigo contaminado.
+        # En ventanas sin alteración dejar libertad al objetivo principal.
+        target = (-4 * contamination).softmax(-1)
+        mask = contamination.sum(-1)
+        aux = -(target * gate.log_softmax(-1)).sum(-1)
+        value = value + 0.25 * (mask * aux).sum() / mask.sum().clamp(min=1.0)
+    # La cabeza de suficiencia anticipa dos riesgos para una toma aislada.
+    # Por diseño no modifica el extractor ni recibe el tiempo real como entrada.
+    err = mean - y[:, 1]
+    valid = y[:, 0] > 0
+    outcomes = torch.stack([valid & (err.abs() < 0.5), valid & (err.abs() < 1)], 1)
+    value = value + 0.65 * F.binary_cross_entropy_with_logits(trust, outcomes.float())
+    delta = y[:, 6:, None] - bands
+    tau = delta.new_tensor([0.1, 0.5, 0.9])
+    pinball = torch.maximum(tau * delta, (tau - 1) * delta)
+    # Solo el subconjunto con curva conocida aporta gradiente de cuantiles.
+    mask = y[:, 5:6, None]
+    w = 1 + 2 * torch.exp(-((y[:, 6:, None] - 0.1) / 0.08).square())
+    optical = (pinball * w * mask).sum() / (3 * (mask * w).sum().clamp(min=1))
+    value = (
+        value + 5 * optical + 0.35 * F.binary_cross_entropy_with_logits(near, y[:, 4])
+    )
+    return value
+
+
+def train(index, data, device, steps=3200, batch=96, limit=200.0):
+    start = time.monotonic()
+    torch.manual_seed(2160073 + index % 2)
+    x, y = data["entrena"]
+    model = Net(index).to(device)
+    old = torch.nonzero(y[:, 3] == 0).flatten()
+    hist = torch.nonzero((y[:, 3] == 0) & (y[:, 2] >= 0)).flatten()
+    new = torch.nonzero((y[:, 3] > 0) & (y[:, 2] >= 0)).flatten()
+    for pool in [hist, new]:
+        j = y[pool, 2].long()
+        assert (
+            len(pool) > 0
+            and torch.all(y[j, 0] == 0)
+            and torch.all(y[j, 3] == y[pool, 3])
+        )
+
+    generator = torch.Generator(device=device).manual_seed(216302 + index % 2)
+
+    augmentation = torch.Generator(device=device).manual_seed(236107 + index % 2)
+
+    def sample(pool, n):
+        return pool[torch.randint(len(pool), (n,), device=device, generator=generator)]
+
+    opt = torch.optim.AdamW(
+        model.parameters(), lr=0.001, weight_decay=0.01, fused=device == "cuda"
+    )
+    sched = torch.optim.lr_scheduler.OneCycleLR(
+        opt, max_lr=0.0016, total_steps=steps, pct_start=0.11
+    )
+    history = []
+    best = float("inf")
+    running = []
+    for i in range(1, steps + 1):
+        opt.zero_grad(set_to_none=True)
+        pos = torch.cat([sample(hist, batch // 8), sample(new, batch // 8)])
+        ids = torch.cat([pos, y[pos, 2].long(), sample(old, batch // 2)])
+        frame = x[ids]
+        contamination = None
+        if model.family:
+            frame, contamination = paired(frame, model, augmentation)
+        score = objective(model, frame, y[ids], contamination)
+        score.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        sched.step()
+        running.append(score.detach())
+        if (
+            i == 1
+            or i % 100 == 0
+            or i == steps
+            or (i % 20 == 0 and time.monotonic() - start > limit)
+        ):
+            model.eval()
+            with torch.inference_mode():
+                value = loss(model, *data["verifica"]).item()
+            model.train()
+            average = torch.stack(running).mean().item()
+            running = []
+            assert np.isfinite(value + average)
+            if value < best:
+                selected = i
+                best = value
+                state = {
+                    k: v.detach().cpu().numpy().copy()
+                    for k, v in model.state_dict().items()
+                }
+            history.append(
+                {
+                    "step": i,
+                    "seconds": time.monotonic() - start,
+                    "loss": average,
+                    "verification": value,
+                }
+            )
+            if time.monotonic() - start > limit:
+                break
+    return state, {
+        "index": index,
+        "channels": x.shape[2],
+        "family": index // 2,
+        "spectral": model.spectral,
+        "anatomical": model.anatomical,
+        "initializationSeed": 2160073 + index % 2,
+        "samplingSeed": 216302 + index % 2,
+        "perturbationSeed": 236107 + index % 2 if model.family else None,
+        "parameters": sum(p.numel() for p in model.parameters()),
+        "history": history,
+        "steps": i,
+        "selected": selected,
+        "batch": batch,
+        "examples": batch * i,
+        "train": len(x),
+        "validation": len(data["verifica"][0]),
+    }
