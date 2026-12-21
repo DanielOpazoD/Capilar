@@ -1,0 +1,43 @@
+# Capilar 213 · Cuándo ayudan dos estimadores del tiempo
+
+[Modelo](../train213.py) · [Entrenador](entrenar213.py) · [Banco](matrices.json) · [Pesos](pesos) · [Historial](Entrenamiento.json) · [Verificación en CPU](CPU.json) · [Recursos](Nube.json)
+
+## Diseño
+
+Se comparan cuatro familias con dos semillas cada una. La misma semilla usa el mismo muestreo de perfiles, generado de forma independiente de la inicialización de los pesos. Cada lote de 96 observaciones incluye 24 pares de recuperación y detención de una misma mano, más 48 perfiles históricos. Los índices de los pares y las fechas de referencia intervienen solo en las pérdidas y en las comprobaciones.
+
+| Familia | Archivos de pesos | Corrección espacial y cromática | Estimadores temporales | Parámetros |
+|---|---|---|---:|---:|
+| 0 | 0 y 1 | Básica | 1 | 299.833 |
+| 1 | 2 y 3 | Robusta | 1 | 300.038 |
+| 2 | 4 y 5 | Básica | 2 | 299.963 |
+| 3 | 6 y 7 | Robusta | 2 | 300.168 |
+
+Cada modelo analiza 38 ventanas de 92 variables. Compara el nivel actual de color de tres regiones con las ventanas de 0,5 y 1,5 s antes y después. La red es bidireccional y requiere el video ya grabado. La corrección robusta pondera dos referencias exteriores y 13 zonas del pulpejo. Limita los impulsos de color aislados mediante la mediana del residuo común y la dispersión entre zonas. Estas intervenciones espaciales se prueban juntas.
+
+Las familias 2 y 3 estiman dos distribuciones temporales que pueden solaparse en torno a 4,5 s. La red aprende cuánto pesa cada una a partir de toda la secuencia. La probabilidad de cruce se calcula por separado. En todos los modelos se verifica que la probabilidad de acertar dentro de 0,5 s sea menor o igual que la de acertar dentro de 1 s y esta, a su vez, menor o igual que la de cruce, con tolerancia numérica de 0,000002.
+
+El banco es idéntico al [del ciclo 207](../../Ciclos204/nube/matrices.json), incluida la supervisión óptica. Se verificaron las huellas del archivo y de sus cuatro matrices antes de la carga. Google Cloud recibió perfiles sintéticos, el modelo y el entrenador. Las imágenes, los datos personales y los exámenes independientes quedaron fuera.
+
+| Conjunto | Perfiles | Cruces | Controles | Detenciones entre 85 y menos de 90 % | Con referencia óptica |
+|---|---:|---:|---:|---:|---:|
+| Entrenamiento | 6.285 | 2.858 | 3.427 | 2.054 | 5.423 |
+| Selección 143 | 1.915 | 862 | 1.053 | 589 | 1.819 |
+
+## Límites de la comparación
+
+La campaña 143 selecciona los pesos de menor pérdida de verificación. Las métricas de esta carpeta describen el desarrollo de las redes antes de los filtros del lector. La cobertura operativa y los falsos positivos requieren una evaluación separada en casos independientes. El estudio es sintético y queda pendiente su validación clínica.
+
+El error temporal se calcula entre los 862 cruces verdaderos, incluso cuando el modelo habría dudado del cruce. Se usa la media de la distribución condicionada al cruce. Un acierto requiere un error absoluto estrictamente inferior a 0,5 s. Se compara la ponderación aprendida con una mezcla a partes iguales de los mismos estimadores, sin reentrenar. Esa sustitución permite separar el efecto inmediato de la ponderación del resto de la arquitectura.
+
+Dos cálculos adicionales miden el margen de mejora utilizando la respuesta conocida. El primero elige la mejor de las dos medias para cada caso. El segundo proyecta la fecha verdadera sobre el intervalo entre ambas medias. Este último mide el límite de cualquier combinación convexa de esas dos medias fijas. Si ambas fechas se adelantan o retrasan en al menos medio segundo en el mismo sentido, ajustar solo la ponderación no puede corregir ese caso. Estos límites teóricos sirven para orientar la investigación.
+
+## Reproducción
+
+Desde esta carpeta se puede verificar la integridad de los archivos y las cuentas con la biblioteca estándar de Python. Para reproducir la inferencia se necesitan NumPy y PyTorch, y para recalcular las métricas también se requiere el banco local de 213.
+
+```sh
+python3 auditar.py
+python3 -B comprobar.py
+python3 -B comprobar.py --banco ../../../build/ciclos210/banco213.npz
+```
