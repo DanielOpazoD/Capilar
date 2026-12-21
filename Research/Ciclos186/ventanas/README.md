@@ -29,8 +29,8 @@ export P="$PWD/../../../build/r63/verificar/.venv/bin/python"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 unset DEVICE67
 "$P" -B piloto188.py
-"$P" -B extraer188.py 149 191
-"$P" -B auditar188.py 149 191
+"$P" -B extraer188.py 149 155 161 167 191
+"$P" -B auditar188.py 149 155 161 167 191
 ```
 
 Los resultados se guardan en build/ciclos186/ventanas por campaña. Los archivos NPZ incluyen x y keys en el orden de los perfiles con seguimiento del reto. La caché de extracción corregida se llama retardo. Para una comprobación independiente se debe usar un directorio de construcción nuevo. El programa [anticipar.py](anticipar.py) permite calcular el 191 mientras se completan sus videos. En la evaluación se conserva la ausencia de medición de los fallos de seguimiento.
@@ -48,3 +48,14 @@ La [comparación específica de la geometría](Comparacion149.json) abarca las 3
 ## Comprobación de datos del 191
 
 En el [reto lento de 191](Auditoria191.json) pasaron el registro 764 de 768 videos. Sus 28.268 nuevas ventanas difieren de la media de las dos vecinas y las 38 ventanas heredadas por video coinciden exactamente con los datos originales. Se [volvieron a extraer tres videos](Relectura191.json) sin caché, con diferencia máxima cero. La auditoría independiente de primera diferencia del [banco](../banco/README.md) cubre las parejas de perfusión, iluminación y cámara. El control técnico del piloto no elimina la posible influencia de la iluminación futura a través del registro retrospectivo.
+
+## Serie completa
+
+| Campaña | Perfiles de 768 MP4 | Ventanas intermedias |
+|---|---:|---:|
+| [149](Auditoria149.json) | 768 | 28.416 |
+| [155](Auditoria155.json) | 754 | 27.898 |
+| [161](Auditoria161.json) | 756 | 27.972 |
+| [167](Auditoria167.json) | 760 | 28.120 |
+| [191](Auditoria191.json) | 764 | 28.268 |
+| Total | 3.802 | 140.674 |
