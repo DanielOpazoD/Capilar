@@ -41,3 +41,29 @@ La ruta abreviada de [preparar.py](preparar.py) llama a las mismas funciones del
 Los controles de [familias](familias.py) verifican el número de tomas, las referencias entre pares, las condiciones comunes y el equilibrio por cámara y señal base o ampliada en cada banco. Comparan además las semillas, claves y huellas de los MP4 con los manifiestos del experimento continuo. Separar estas identidades evita repetir manos y archivos. El simulador, las leyes de recuperación y la biblioteca de texturas subyacentes siguen siendo compartidos.
 
 La [auditoría temporal](prefijos197.py) compara las 38 ventanas de 250 ms con el primer píxel distinto de la película decodificada para cada intervención. Un cierre de ventana exactamente igual al instante de ese fotograma no debería incluirlo. El estudio registra cualquier diferencia anterior o simultánea y cuenta por separado las diferencias mayores de 0,01 entre los descriptores. El control tiene carácter retrospectivo y no certifica que el lector pueda anunciar resultados durante la captura.
+
+### Disponibilidad temporal del reto lento
+
+Se pudieron alinear 382 de las 384 parejas de perfusión. Dos carecían de seguimiento suficiente. Al llegar al T90 simulado, 28 de las 382 parejas seguían siendo visualmente idénticas. En otras 34 había al menos un píxel distinto y todavía se esperaba el cierre de la siguiente ventana. Dos parejas ya tenían una ventana cerrada sin cambios RGB del tejido. Las 318 restantes mostraban diferencias tanto con 13 posiciones como con 127.
+
+| Parejas con al menos una diferencia | Al T90 | 250 ms después | 500 ms después |
+|---|---:|---:|---:|
+| Cualquier píxel del video | 354 | 375 | 380 |
+| RGB de 13 posiciones centrales | 318 | 367 | 377 |
+| RGB de 127 posiciones | 318 | 367 | 377 |
+| 66 canales con referencias y calidad | 319 | 367 | 377 |
+
+Los [controles de anticipación](Adelantos.json) no detectaron cambios prematuros entre las 382 parejas de perfusión ni las 380 de movimiento alineadas. En la intervención de iluminación aparecieron cambios antes de su primer píxel distinto en 184 de 382 parejas. En 170 se adelantaron más de un fotograma. El uso retrospectivo de la geometría sigue siendo una limitación que impide interpretar los cambios de los descriptores como si hubiesen estado disponibles en directo.
+
+## Integridad de la serie 197
+
+Las 1.920 películas tuvieron huellas SHA-256 distintas entre sí y respecto de las 71.780 huellas históricas. Se comprobó la exclusión de 9.450 semillas y 71.789 claves de tomas ya existentes. Los [grupos por familia](Familias.json) incluyen el mismo número de manos por cada combinación de cámara y nivel de contraste. La [comprobación de independencia](Separacion.json) comparó además los 576 videos del estudio continuo y los 192 del ensayo de transferencia. En ambos casos se verificaron cero coincidencias de semilla, clave y huella con el examen 197.
+
+| Grupo | Videos | Con perfil | Pérdidas |
+|---|---:|---:|---:|
+| Principal | 960 | 950 | 10 |
+| Deriva de color | 192 | 192 | 0 |
+| Reto lento | 768 | 764 | 4 |
+| Total | 1.920 | 1.906 | 14 |
+
+Las 14 pérdidas conservan su fila original y deben formar parte del denominador de la evaluación. El análisis describe la integridad de los datos y la disponibilidad de señal en el simulador. La exactitud del lector y su posible aplicación clínica requieren evaluaciones independientes.
