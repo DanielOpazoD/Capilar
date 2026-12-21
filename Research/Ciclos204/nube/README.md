@@ -42,3 +42,33 @@ python3.12 -B comprobar.py --banco ../../../build/ciclos204/banco207.npz
 ```
 
 La [imagen de trabajo](Dockerfile) recibe dos programas y la matriz sintética en una carpeta de lectura. El programa comprueba la huella del banco y la disponibilidad de CUDA. Dos trabajos de Cloud Run tienen GRUPO 0 y 1, con dos tareas por trabajo. Se usa CLOUD_RUN_TASK_INDEX para asignar dos redes a cada tarea. PILOTO_SALIDA y PILOTO_PROYECTO identifican el contenedor privado y el proyecto. El trabajador únicamente puede crear objetos bajo el prefijo de resultados.
+
+## Diagnóstico en la campaña 143
+
+Los pesos de menor pérdida de verificación se seleccionaron entre los pasos 1.100 y 1.800. El error máximo al recalcular esa pérdida en CPU fue 0,00001372. Las 15.320 predicciones de suficiencia respetaron el orden de los dos márgenes y la cota de cruce. Al invertir el orden del lote y restaurar las predicciones, el cambio máximo en la salida fue menor de 0,0000001.
+
+| Familia | RPS | Brier acierto <0,50 s | Puntuación media de cruce en 589 detenciones cercanas | Detenciones cercanas con puntuación >0,90 | Recuperaciones con puntuación >0,90 de 862 |
+|---|---:|---:|---:|---:|---:|
+| 0 · Media | 0,06116 | 0,11403 | 0,258 | 22,5 | 446,5 |
+| 1 · Adaptativa | 0,05851 | 0,11198 | 0,282 | 20,5 | 456,0 |
+| 2 · Media y penalización | 0,06326 | 0,10864 | 0,237 | 25,5 | 430,5 |
+| 3 · Adaptativa y penalización | 0,06065 | 0,10928 | 0,228 | 25,0 | 421,5 |
+
+La penalización redujo la probabilidad media asignada a un cruce en detenciones cercanas, pero el número medio de detenciones que superaron 0,90 aumentó en las dos comparaciones. El recuento por red varió entre 18 y 32. Estas son puntuaciones neuronales antes de aplicar los filtros del lector. El valor 0,90 de esta columna es un corte de probabilidad, distinto del umbral del 90 % de recuperación del color.
+
+| Familia | Error medio absoluto del déficit | Referencias dentro de banda | Ancho medio | Referencias dentro de banda con déficit 0,08–0,12 | Ancho medio en 0,08–0,12 |
+|---|---:|---:|---:|---:|---:|
+| 0 | 0,05112 | 77,42 % | 0,15588 | 87,83 % | 0,10276 |
+| 1 | 0,05995 | 69,92 % | 0,15129 | 89,06 % | 0,09724 |
+| 2 | 0,05690 | 74,56 % | 0,16017 | 85,10 % | 0,10609 |
+| 3 | 0,05590 | 73,75 % | 0,15196 | 90,81 % | 0,09962 |
+
+La primera comparación abarca 69.122 ventanas de 1.819 perfiles con referencia, y el subconjunto próximo a 0,10 incluye 9.541 ventanas. La banda cubrió con mayor frecuencia la referencia cerca de ese déficit. Las diferencias entre réplicas también fueron importantes. En la familia 1, las dos redes cubrieron respectivamente el 76,83 % y el 63,00 % de las referencias globales. Estas comprobaciones no aseguran calibración en otras manos.
+
+## Ejecución y presupuesto
+
+La primera solicitud de construcción fue rechazada por permisos y no generó una compilación. Se repitió la misma solicitud después de esperar, sin ampliar permisos. Se comprobó que solo se registró una compilación, de 510,80 s.
+
+Las cuatro tareas L4 terminaron 25.600 pasos en total, con 2.457.600 presentaciones de perfiles contando repeticiones. Los cuatro intervalos de entrenamiento se solaparon durante 81,22 s. Este dato no cuantifica la ocupación de las GPU. Cada tarea tenía un límite de 900 s con cero reintentos.
+
+El cálculo por duración del servicio y compilación fue de 0,2315 USD. Al incluir la espera de cada trabajo asciende a 0,4288 USD de los 3 USD previstos como límite adicional. El acumulado estimado es de 24,3086 USD sobre un presupuesto de 100 USD. Se mantienen los supuestos de coste de la ronda anterior sin almacenamiento, transferencia, impuestos, conversión ni ajustes de la factura.
