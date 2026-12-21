@@ -1,0 +1,7 @@
+**Discriminación causal en una sola toma:** Fije escala, estado del filtro físico y orientación angular de los 127 nodos solo con el prefijo (t≤t0). Desde ahí, proyecte en lazo abierto la detención H0 con deriva y ruido del prefijo, sin leer t>t0. Cada 125 ms, pase innovaciones causales del filtro (preservando la topología angular de 127 nodos) por una red siamesa que puntúe Δs(t)=s(y≤t)−s(H0,≤t), acumulado secuencialmente (CUSUM). Combine pérdida pareada (cruce vs. H0) con anclaje en controles reales (Δs≤0) para impedir el atajo «señal real vs. síntesis» que dispara >90% en controles.
+
+**Prueba falsable:** Empareje los 1056 controles reales con su propia H0 del prefijo: el AUROC debe situarse en 0,50±0,03. Si supera 0,55, la red explota artefactos sintéticos y la hipótesis queda falsada. Bajo validación por fecha saliente (como 182), debe superar 159/864 manteniendo cero falsos.
+
+**Control de fuga:** En cada paso tk (125 ms), reemplace con ruido fuerte toda muestra t>tk (y t>t0 al generar H0) antes del preproceso, alineación de 127 nodos, filtro físico y red; exija diferencia <1e-6 en Δs(tk) frente al original.
+
+**Recomendación cuantitativa:** Exija confirmación en 3–4 ventanas consecutivas (0,375–0,5 s) y peso de anclaje λ∈[1,2]. Promueva 186–190 solo con 0/1056 falsos (eliminando los 4 controles >90%), ≥185/864 recuperaciones, ≥89% errores <0,5 s (nivel 142/159), ≥176/192 pares lentos y ≥8/9 fechas ópticas.
