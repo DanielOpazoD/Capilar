@@ -4,7 +4,6 @@ Los tiempos de cierre excluyen el fotograma en el límite derecho. Los datos
 de intervención solo intervienen aquí y nunca se exportan al lector.
 """
 
-from pathlib import Path
 import numpy as np
 from prefijos import HERE, BANK, CLOSE, get, write
 
@@ -34,7 +33,11 @@ def observation(a, b, pixel, origin, threshold=0):
     old = first(t[::2], delta[::2], threshold)
     dense = first(t, delta, threshold)
     assert dense <= old
+    # Ignorar cierres prematuros para calcular también el primer cambio posterior.
+    after = np.where(t > pixel + EPS, delta, 0.0)
     return dict(
+        postOld=first(t[::2], after[::2], threshold),
+        postDense=first(t, after, threshold),
         old=old,
         dense=dense,
         pixel=pixel,
@@ -57,6 +60,16 @@ def summarize(items, label):
         samePixelsThroughout=sum(int(not np.isfinite(r["pixel"])) for r in aligned),
         differentBeforePixels250=sum(r["prematureOld"] for r in aligned),
         differentBeforePixels125=sum(r["prematureDense"] for r in aligned),
+        exactlyAtBoundary125=sum(
+            r["prematureDense"] and abs(r["dense"] - r["pixel"]) <= EPS for r in aligned
+        ),
+        earlierThanBoundary125=sum(
+            r["prematureDense"] and r["dense"] < r["pixel"] - EPS for r in aligned
+        ),
+        earlierThanOneFrame125=sum(
+            r["prematureDense"] and r["dense"] + 1 / 30 < r["pixel"] - EPS
+            for r in aligned
+        ),
         largestDifferenceBeforePixels=max(r["preMax"] for r in aligned),
         earlier125=sum(r["dense"] < r["old"] for r in aligned),
         bothDifferent=len(finite),
@@ -82,19 +95,15 @@ def summarize(items, label):
         result["atT90"] = {}
         for offset in [0, 0.25, 0.5]:
 
-            def count(k, require_pixel):
-                return sum(
-                    r[k] <= r["target"] + offset + EPS
-                    and (not require_pixel or not early(r[k], r["pixel"]))
-                    for r in aligned
-                )
+            def count(k):
+                return sum(r[k] <= r["target"] + offset + EPS for r in aligned)
 
             result["atT90"][str(offset)] = dict(
-                pixel=count("pixel", False),
-                observed250=count("old", False),
-                observed125=count("dense", False),
-                postPixel250=count("old", True),
-                postPixel125=count("dense", True),
+                pixel=count("pixel"),
+                observed250=count("old"),
+                observed125=count("dense"),
+                postPixel250=count("postOld"),
+                postPixel125=count("postDense"),
             )
     return result
 

@@ -17,6 +17,7 @@ class Pruebas(unittest.TestCase):
         self.assertTrue(q["prematureDense"])
         self.assertFalse(q["prematureOld"])
         self.assertEqual(q["preMax"], 1.0)
+        self.assertEqual(q["postDense"], q["postOld"])
 
     def test_par_indistinguible(self):
         q = observation(self.x, self.y, np.inf, self.origin)
