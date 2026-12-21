@@ -54,23 +54,23 @@ def audit(k, seen):
         data = prior.read(folder / f"{arm}.json")
         assert len(data) == len(hands) * size
         for i, r in enumerate(data):
-            s = hands[i // size]
+            seed = hands[i // size]
             j = i % size
-            assert (s, j) == (r["seed"], r["index82"])
+            assert (seed, j) == (r["seed"], r["index82"])
             assert digest(folder / arm / "clips" / f"{r['key']}.mp4") == r["sha"]
             if r["sha"] in hashes:
                 other = hashes[r["sha"]]
                 assert (
-                    other["seed"] == s
+                    other["seed"] == seed
                     and r["paired82"] == other["key"]
                     and r["T"] is None
                     and other["T"] is not None
                 )
-                duplicates.append([s, other["index82"], j])
+                duplicates.append([seed, other["index82"], j])
             hashes[r["sha"]] = r
             if k == "estres":
-                a = prior.read(folder / "audit" / f"{s}.json")
-                assert a["seed"] == s and r["paired82"] == data[i ^ 1]["key"]
+                a = prior.read(folder / "audit" / f"{seed}.json")
+                assert a["seed"] == seed and r["paired82"] == data[i ^ 1]["key"]
                 for kind, v in a["firstDifference"].items():
                     assert min(v) >= a["protectedFrames"][kind]
             if k == "deriva" and j % 2:
@@ -108,6 +108,23 @@ def audit(k, seen):
         assert y["valid"].tolist() == [r["idx"] is not None for r in rec]
         assert y["d"].shape == y["canonical"].shape == (len(rows), 38)
         assert y["rgb"].shape == y["rgbCanonical"].shape == (len(rows), 38, 13, 3)
+    # Si las dos imágenes completas son idénticas, también deben serlo sus entradas.
+    for seed, first, second in duplicates:
+        pair = [r for r in rec if r["seed"] == seed and r["slot"] in (first, second)]
+        assert len(pair) == 2
+        a, b = pair
+
+        def image(row):
+            return (
+                folder / row["group"] / "clips" / (row["key"] + ".mp4")
+            ).read_bytes()
+
+        assert image(a) == image(b) and a["onset"] == b["onset"]
+        if a["idx"] is None:
+            assert b["idx"] is None
+        else:
+            assert b["idx"] is not None
+            np.testing.assert_array_equal(x[a["idx"]], x[b["idx"]])
     saved = 0
     with np.load(folder / "perfiles.npz", allow_pickle=False) as compact:
         rgb = compact["rgb"]
