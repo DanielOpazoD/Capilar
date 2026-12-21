@@ -44,7 +44,7 @@ def verify_degradation(cards, digest):
         "reverse",
         "gradient",
     }
-    historical = "../../Ciclos228/nube/Estres.json"
+    historical = "Estres229.json"
     assert (
         sha(historical)
         == "00a052de8d6cc420bb58350b031efb433312d4f23110e9b6057cad6ddace5f28"

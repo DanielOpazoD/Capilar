@@ -46,3 +46,5 @@ Repetir en una copia sin salidas previas. Preservar los archivos del examen publ
 
 6. Para el ensayo posterior ejecutar `bash repetirExtra.sh` con los bancos disponibles. Comprueba las huellas de cada MP4 y la separación del historial. El generador de [la prueba](Concordancia.md) se conserva byte a byte como `consenso234.py`. Su nombre original en el sello coincidía con un módulo histórico. El script restaura el nombre original en una carpeta temporal aislada para la generación. La regla se mantuvo intacta.
 7. Generar el panel con `informe239.py` cuando estén disponibles ambos informes y comprobarlo con `node comprobar.cjs`. Para la comprobación portátil bastan los comandos del principio.
+
+La auditoría de nube compara la nueva red con [la referencia 229](nube/Estres229.json), una copia del resultado anterior cuya huella exige el verificador. La referencia se incluye en el paquete para permitir la auditoría sin otras carpetas de investigación.
