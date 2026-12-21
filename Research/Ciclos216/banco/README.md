@@ -53,3 +53,30 @@ El generador utiliza doce procesos, cinco para el grupo principal, dos para la d
 [previo221.py](previo221.py) reproduce la rama de perfiles del ciclo 215 con los mismos lotes, máscaras, relojes y atlas. Se omite la preparación de pares del 180. Al completar cada `Lecturas.json` se publica el archivo correspondiente en `build/ciclos216` mediante un cambio de nombre atómico. [verificar_previos.py](verificar_previos.py) contrasta dimensiones y tipos de las 24 matrices con las del 215 y exige que las claves sigan exactamente el orden de los índices válidos en `registros.json`. Esta comprobación usa la integridad de los contenedores, sus cabeceras y las claves. No puntúa a los lectores.
 
 Para reproducir el banco con `bash repetir.sh` se requieren los tres manifiestos de la prueba de frontera del 216 y los archivos `previo173.npz`, `previoderiva.npz` y `previoestres.npz` del 210. Para regenerar solo los tres archivos nuevos se puede usar `bash previo.sh` después de completar los registros. Si el destino ya existe se verifica su huella antes de descartar la copia temporal.
+
+## Integridad del banco 221
+
+Se verificaron 240 manos sintéticas y 1.920 claves, sin coincidencias con las 10.802 semillas, 81.085 claves y 81.517 huellas de MP4 anteriores. El [control de familias](Familias.json) conserva juntas las variantes de cada mano. La [comparación de los manifiestos](Separacion.json) comprueba también el aislamiento de las tres codificaciones del reto de frontera del 216.
+
+| Grupo | Videos | Perfiles presentes | Filas sin perfil | MP4 con huella distinta |
+|---|---:|---:|---:|---:|
+| Principal | 960 | 958 | 2 | 960 |
+| Deriva de color | 192 | 192 | 0 | 192 |
+| Reto de 6 a menos de 8 s | 768 | 768 | 0 | 766 |
+| Total | 1.920 | 1.918 | 2 | 1.918 |
+
+Son dos circunstancias independientes. En el principal se conservan dos filas sin perfil. En el reto lento, dos parejas del brazo limpio contienen la misma película comprimida para recuperación y detención. Las cuatro filas tienen perfil. Un lector que observe solo ese MP4 carece de información para distinguir los dos miembros de cada pareja. El banco conserva ambos y comprueba que las entradas sean iguales.
+
+Los tres archivos de [relojes históricos](Previos.json) se generaron sobre los perfiles disponibles. Para medir cobertura hay que recuperar las filas sin perfil y contar las 1.920 tomas, con la mano como unidad de agrupación.
+
+### Controles temporales de las entradas
+
+[Adelantos.json](Adelantos.json) compara los perfiles retrospectivos de 384 parejas por intervención, correspondientes a 96 manos en el reto lento. El reposo estimado se compara por separado en 127 posiciones. Las ventanas posteriores solo se pueden comparar si al menos una se había cerrado antes de que se observara el primer cambio de píxel.
+
+| Intervención | Reposo distinto | Con ventana comparable | Diferencias prematuras de RGB | Diferencias prematuras en los 66 canales |
+|---|---:|---:|---:|---:|
+| Perfusión | 0/384 | 384 | 0/384 | 0/384 |
+| Luz | 268/384 | 314 | 206/314 | 206/314 |
+| Movimiento de cámara | 384/384 | 0 | Sin comparación | Sin comparación |
+
+La estimación retrospectiva de reposo puede cambiar al variar la luz o el movimiento posterior, aun cuando el comienzo del video sea idéntico. En luz, 62 de las 70 parejas sin ventana comparable ya tenían distinto reposo estimado. Para comprobar que el lector funciona durante la grabación habría que repetir el seguimiento en prefijos truncados. Estos controles de las entradas no miden el efecto sobre el T90 ni acreditan rendimiento clínico.

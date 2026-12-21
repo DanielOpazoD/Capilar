@@ -109,6 +109,7 @@ def main():
     write(HERE / "Familias.json", result)
     split = {}
     sources = {}
+    encoded = {}
     for key, path in [
         ("continuo192", PREVIOUS / "continuo"),
         ("transferencia192", PREVIOUS / "continuo/transferencia"),
@@ -143,6 +144,14 @@ def main():
             assert sources.setdefault(cycle, keys) == keys
             if path.name != "frontera":
                 assert {row["crf"] for row in r} == {17 if path.name == "fina" else 35}
+            # Un original con CRF 17 reaparece en la codificación fina.
+            # La compresión puede borrar diferencias dentro de una mano.
+            for row in r:
+                old = encoded.setdefault(row["sha"], (path.name, row))
+                assert old[1]["seed"] == row["seed"]
+                if old[0] != path.name:
+                    assert old[1]["key"] == row["key"]
+                    assert old[1]["crf"] == row["crf"] == 17
         ids = signatures(r)
         assert len(ids[1]) == len(r)
         assert all(a.isdisjoint(b) for a, b in zip(exam, ids, strict=True))
