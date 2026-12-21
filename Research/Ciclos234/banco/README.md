@@ -43,3 +43,39 @@ En los dos casos se recalculan el video completo y el recorte en CPU para evitar
 Para describir persistencia se toma en cada ventana la mediana espacial de verde menos rojo sobre los 127 puntos. Se comparan ambas medianas del par. `sustainedOverPointOne` y `sustainedOverOne` cuentan pares con diferencias del mismo signo que superan 0,1 y 1 unidades, respectivamente, durante dos ventanas consecutivas en cualquier momento previo al corte. Son contrastes exploratorios. El lector en uso solo recibiría un lado del par. Las diferencias entre pares no equivalen a aciertos de clasificación ni demuestran que se pueda inferir un T90.
 
 Con FFmpeg en el PATH, ejecutar `nice -n 10 bash cortes.sh --piloto` para cotejar dos ejecuciones sobre el mismo par de desarrollo del banco 149. Ejecutar `nice -n 10 bash cortes.sh` después de generar el reto para repetir los recortes. Las comprobaciones unitarias se ejecutan en ambos comandos. El detalle local queda en `build/ciclos234/banco/cortes` y el resumen en `Cortes.json`.
+
+## Resultado del 239
+
+Los tres grupos conservaron sus 1.920 filas. El grupo principal produjo 936 perfiles de 960, la deriva 192 de 192 y el reto lento 762 de 768. Son 1.890 perfiles de entrada y 30 pérdidas de seguimiento. Tener perfil es un requisito previo para medir. Estos datos no describen la cobertura de una política de T90.
+
+### Cuándo aparece información nueva
+
+El reto lento completo reúne 384 pares de recuperación frente a detención en 96 manos. Se pudieron comparar las observaciones del tejido en 381 pares. En este análisis se toman las ventanas cerradas del registro retrospectivo y se distinguen tres causas que todavía impiden observar una diferencia.
+
+| Plazo desde el T90 programado | Píxeles aún idénticos | Cambio de píxeles a la espera del cierre de ventana | Ventana cerrada sin cambio en los puntos de tejido | Pares ya distintos en RGB |
+|---|---:|---:|---:|---:|
+| 0 s | 35 | 55 | 1 | 290 |
+| 0,25 s | 11 | 13 | 1 | 356 |
+| 0,5 s | 5 | 2 | 0 | 374 |
+
+En los tres plazos, los 13 puntos iniciales y la ampliación a 127 distinguieron el mismo número de pares. Esto se refiere al primer cambio detectable. La utilidad de puntos adicionales para estimar la magnitud y la dirección del cambio permanece abierta.
+
+### Recortes físicos de los 24 pares
+
+El registro progresivo 219 obtuvo datos en los 192 recortes. Las ventanas compartidas con el video completo fueron idénticas en los 192 casos en CPU. El registro 80 acortado coincidió con el completo en los 184 recortes comparables. Perdió el mismo par en todos los plazos. El calendario original de 80 consideró los 192 videos demasiado cortos. Las dos ejecuciones completas de los recortes reprodujeron las mismas comparaciones por mano.
+
+| Tiempo adicional | Pares idénticos en 219 | Con cambio RGB en el pulpejo | Con diferencia sostenida superior a 0,1 | Superior a 1 |
+|---|---:|---:|---:|---:|
+| 0 s | 11 | 13 | 7 | 3 |
+| 0,25 s | 1 | 23 | 11 | 3 |
+| 0,5 s | 1 | 23 | 16 | 4 |
+| 1 s | 0 | 24 | 21 | 9 |
+
+A los 0,25 s ya había diferencias en 23 de 24 pares, pero solo 11 mostraban un contraste sostenido superior a 0,1. A 1 s había 21 con ese contraste. Este contraste se calcula con dos secuencias emparejadas que no existen juntas en la práctica. La prueba mide la información que se va haciendo visible en una muestra de simulación. Se desconoce cuántas decisiones correctas permitiría tomar sobre una secuencia aislada.
+
+### Dos límites del resultado
+
+* El registro de 80 calculado en CPU frente a las observaciones archivadas en el Mac mostró diferencias de RGB en los 46 videos completos comparables. El máximo local fue de 3 unidades y el instante de inicio coincidió en todos. La comparación usa dos rutas de ejecución, por lo que no permite atribuir toda la diferencia al procesador.
+* Los recortes anteriores terminan entre 6 y 9 s después de la retirada. En la prueba separada de iluminación, el registro retrospectivo mostró diferencias entre los 127 puntos de tejido antes del primer fotograma distinto en 142 de 280 pares con al menos una ventana ya cerrada. No hubo anticipaciones equivalentes en los 381 pares de perfusión. Para afirmar que la observación progresa sin depender del futuro habría que repetir cortes durante el reposo, la retirada y los cambios tempranos de luz y movimiento.
+
+Los datos proceden de `Previos.json`, `Prefijos.json`, `Densidad.json`, `Cortes.json` y `Adelantos.json`. Toda la prueba se limita a videos simulados y al registro de las observaciones. Se mantuvo separada del aprendizaje y de la selección del lector.
