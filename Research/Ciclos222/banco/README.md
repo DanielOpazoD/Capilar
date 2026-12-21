@@ -61,3 +61,26 @@ Para reproducir el banco con `bash repetir.sh` se requieren los manifiestos hist
 El [informe](Referencias.json) contabiliza diferencias RGB posteriores a la retirada, diferencias del reposo y ventanas que ya difieren antes de que se pueda usar el primer píxel distinto. Para cada región calcula por ventana la mediana de verde menos rojo y resta las medianas de las dos tomas. La magnitud sostenida es la mayor diferencia absoluta que se mantiene con igual signo en dos ventanas consecutivas, tomando la menor magnitud de las dos. Los cortes estrictos de 0,1 y 1 unidad RGB describen el cambio sin intervenir en el lector. Las columnas de coincidencia distinguen si cambia solo una referencia, ambas o ninguna. El canal de calidad queda fuera de estas cuentas.
 
 Los cambios externos detectan sensibilidad potencial de la referencia a una intervención. El seguimiento, el códec y la geometría también pueden contribuir. Esta prueba por sí sola no identifica la causa ni cuantifica el error del T90. Los recuentos RGB combinados se cotejan con [Densidad.json](Densidad.json) y los del pulpejo con [Adelantos.json](Adelantos.json). Ejecutar `"$P" -B pruebas227.py` tras cargar `entorno.sh` para comprobar signos, umbrales, cierres temporales y separación espacial con matrices artificiales.
+
+## Resultados de integridad del reto lento
+
+De 384 parejas recuperación–detención, 378 tienen los dos perfiles alineados y 6 carecen de al menos uno. En el conjunto completo el video de la recuperación y el de la detención comparten los mismos píxeles hasta el T90 en 32 parejas, hasta 250 ms después en 8 y hasta 500 ms después en 4. Una sigue siendo idéntica durante todo el video. La tabla restringe el análisis a las 378 parejas alineadas. Cada fila reparte ese total en cuatro grupos excluyentes.
+
+| Instante acumulado | Píxeles iguales | Ya cambió el video, falta cerrar la ventana | Cambio RGB en 127 puntos invisible en los 13 | Cambio visible en los 13 |
+|---|---:|---:|---:|---:|
+| T90 | 31 | 23 | 0 | 324 |
+| T90 + 250 ms | 8 | 13 | 1 | 356 |
+| T90 + 500 ms | 4 | 3 | 1 | 370 |
+
+Al T90 el muestreo adicional no recuperó diferencias que faltaran en los 13 puntos. El tiempo de observación sí cambió lo distinguible. Entre las 54 parejas sin diferencia RGB en el pulpejo al T90, 47 ya presentaban alguna diferencia 500 ms después. Un solo píxel basta para distinguir dos grabaciones y puede no tener información útil para fechar el cruce.
+
+| Hasta el instante indicado | Pulpejo >1 | Halo >1 | Falange >1 | Solo halo >0,1 | Solo falange >0,1 | Ambas >0,1 | Ninguna >0,1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| T90 | 93 | 62 | 21 | 52 | 21 | 140 | 165 |
+| T90 + 250 ms | 118 | 69 | 27 | 65 | 23 | 165 | 125 |
+| T90 + 500 ms | 145 | 88 | 31 | 75 | 32 | 191 | 80 |
+| Última ventana | 307 | 247 | 104 | 32 | 4 | 335 | 7 |
+
+Se cuenta el cambio sostenido de la mediana de verde menos rojo en las mismas 378 parejas. Las tres primeras columnas pueden solaparse. Las cuatro últimas se refieren solo a las dos referencias. La falange cambia con menor frecuencia que el halo bajo esta intervención. Cuando las dos tomas de cada pareja incluyen movimiento de cámara, las referencias superan juntas 0,1 en las 190 parejas alineadas al considerar todas las ventanas. Estas comparaciones dentro de una misma mano son dependientes.
+
+Al cambiar solo la perfusión no hubo adelantos de los descriptores ni diferencias en el reposo. Al cambiar la luz el reposo reconstruido difirió en 204 de 378 parejas alineadas. En 164 de las 334 con alguna ventana cerrada antes o al primer píxel diferente ya cambiaban los descriptores. En 134 la diferencia se adelantó más de un fotograma. En la comparación de movimiento el reposo cambió en las 376 parejas alineadas y ninguna tenía una ventana cerrada antes del cambio de píxel. El efecto del procesamiento retrospectivo impide deducir el comportamiento durante la captura a partir de estos perfiles completos.
