@@ -15,7 +15,7 @@ def assess(rows):
     ids = []
     result = []
     for i, r in enumerate(rows):
-        d = {k: r[k] for k in ("key", "seed", "start", "T", "slot")}
+        d = {k: r[k] for k in ("key", "seed", "start", "T")}
         with np.load(T / "registro" / (r["key"] + ".npz")) as f:
             assert r["sha"] == f["sha"].item()
             d.update(
