@@ -1,0 +1,4470 @@
+{
+  "input": "2ffeccc2b7362b26415864f828c74c22cc28c33b698bdd87df5c81df3497edd1",
+  "profiles": 1915,
+  "crossings": 862,
+  "seed": 2169001,
+  "weights": [
+    "04e64de8aa0b09f4278c89344beb798ed70bfad63a50b6720fee445fb950ea45",
+    "04b3d0dc80691bc9f39da248381b66efb5ca03388ba35ca05146968aa8bbb236",
+    "438e91d12a72ff79e19d164558854b284fc21f62f318b68d1d2c412e767e6d96",
+    "43533de2ae5cc7ad65e58a110948b36bb296879da6758be776c43360c06d2c9a",
+    "de568f4a809d2a2c1e013fee68c3c2cbb61181fe0f6d43f367ca345a892a0e2e",
+    "6ca78c56d75e9e5824b9948edd0f99c46fa9d0e2627aea9709d3664c36985f17",
+    "cc21a84fa38d305ded7eb4e6a71eec3898c2929b53dc01c1d334c1042fa82db8",
+    "499be274c98aed06294106fd8fb9d56917eb256b2637845e1647d95ae9f64219"
+  ],
+  "inference": "2a9960ca0573475178bf50d7a47294c84179210d068566642af6b00fbfc665a2",
+  "script": "b71660f40fe0d3365dd0cc9ec09f4b702f587d84fc3a8606711faa2d274f712e",
+  "tests": {
+    "clean": [
+      {
+        "family": 0,
+        "rps": 0.05834265404853887,
+        "brier": 0.11659856011625179,
+        "brierHalf": 0.11108551381749815,
+        "pairs": 455,
+        "pairTable": {
+          "onlyEvent": 287,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 185
+        },
+        "ties": 0,
+        "medianGap": 0.7506702784924493,
+        "mae": 0.6919359028328386,
+        "hits": 454,
+        "lost": 0,
+        "gained": 0,
+        "over90": 16,
+        "controls99": 2,
+        "events90": 458,
+        "events99": 317,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 0.0,
+        "displacement95": 0.0,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6314762116358409,
+            "bias": 0.5522767108516928,
+            "hit": 73
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.865741225724624,
+            "bias": 0.45716183930891113,
+            "hit": 72
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.480896419671229,
+            "bias": 0.027152980645856875,
+            "hit": 294
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4897493560430606,
+            "bias": -1.4382892159197187,
+            "hit": 15
+          }
+        ],
+        "maxChange": 0.0
+      },
+      {
+        "family": 1,
+        "rps": 0.0642171408974867,
+        "brier": 0.13455518107015338,
+        "brierHalf": 0.11462960297974135,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 240,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 232
+        },
+        "ties": 0,
+        "medianGap": 0.5684014857885131,
+        "mae": 0.7364832892844851,
+        "hits": 448,
+        "lost": 0,
+        "gained": 0,
+        "over90": 18,
+        "controls99": 0,
+        "events90": 393,
+        "events99": 217,
+        "vsFamily0": {
+          "newHighControls": 15,
+          "removedHighControls": 13,
+          "newHits": 91,
+          "lostHits": 97
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 0.0,
+        "displacement95": 0.0,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8032095550087713,
+            "bias": 0.7067296106017064,
+            "hit": 68
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0309262363469534,
+            "bias": 0.658786450392185,
+            "hit": 59
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49323662461639134,
+            "bias": 0.018645745279136757,
+            "hit": 299
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3252454966236307,
+            "bias": -1.2898191778937314,
+            "hit": 22
+          }
+        ],
+        "maxChange": 0.0
+      },
+      {
+        "family": 2,
+        "rps": 0.05983892595065061,
+        "brier": 0.11924519945205908,
+        "brierHalf": 0.1106197769646197,
+        "pairs": 457,
+        "pairTable": {
+          "onlyEvent": 265,
+          "onlyControl": 0,
+          "both": 10,
+          "neither": 205
+        },
+        "ties": 0,
+        "medianGap": 0.7153208325082199,
+        "mae": 0.7026558505156646,
+        "hits": 474,
+        "lost": 0,
+        "gained": 0,
+        "over90": 17,
+        "controls99": 2,
+        "events90": 431,
+        "events99": 271,
+        "vsFamily0": {
+          "newHighControls": 7,
+          "removedHighControls": 6,
+          "newHits": 63,
+          "lostHits": 43
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 0.0,
+        "displacement95": 0.0,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6723302713466358,
+            "bias": 0.5764430286733009,
+            "hit": 76
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9373446176583093,
+            "bias": 0.5410705462384318,
+            "hit": 67
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4791405431361868,
+            "bias": 0.0402250863431226,
+            "hit": 309
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4151717888968396,
+            "bias": -1.3594173014585396,
+            "hit": 22
+          }
+        ],
+        "maxChange": 0.0
+      },
+      {
+        "family": 3,
+        "rps": 0.06491664074133464,
+        "brier": 0.1329882163560551,
+        "brierHalf": 0.11371698868932609,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 203,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 276
+        },
+        "ties": 0,
+        "medianGap": 0.5073458116114906,
+        "mae": 0.768227856342589,
+        "hits": 425,
+        "lost": 0,
+        "gained": 0,
+        "over90": 6,
+        "controls99": 0,
+        "events90": 326,
+        "events99": 178,
+        "vsFamily0": {
+          "newHighControls": 3,
+          "removedHighControls": 13,
+          "newHits": 81,
+          "lostHits": 110
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 0.0,
+        "displacement95": 0.0,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8563425544673156,
+            "bias": 0.7779500958958243,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0874130285235455,
+            "bias": 0.8096695690942152,
+            "hit": 53
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5019524494730001,
+            "bias": 0.08057785908730491,
+            "hit": 293
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4012702213606445,
+            "bias": -1.3702276597271428,
+            "hit": 16
+          }
+        ],
+        "maxChange": 0.0
+      }
+    ],
+    "levels": [
+      {
+        "family": 0,
+        "rps": 0.06047826834512309,
+        "brier": 0.12149687116203549,
+        "brierHalf": 0.11585819522189163,
+        "pairs": 457,
+        "pairTable": {
+          "onlyEvent": 279,
+          "onlyControl": 0,
+          "both": 12,
+          "neither": 189
+        },
+        "ties": 0,
+        "medianGap": 0.6970658158300459,
+        "mae": 0.7123438185924582,
+        "hits": 462,
+        "lost": 37,
+        "gained": 45,
+        "over90": 20,
+        "controls99": 2,
+        "events90": 452,
+        "events99": 304,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 4,
+        "removed": 0,
+        "displacement": 0.13264598869432578,
+        "displacement95": 0.4562716531938609,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6751795732679412,
+            "bias": 0.5984230299463132,
+            "hit": 72
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8907547869060777,
+            "bias": 0.4871667889668139,
+            "hit": 71
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4978400600122419,
+            "bias": -0.005103632077753743,
+            "hit": 302
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4921741438759577,
+            "bias": -1.4434794204103252,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.5887115150690079
+      },
+      {
+        "family": 1,
+        "rps": 0.06913361023480753,
+        "brier": 0.14443062347129457,
+        "brierHalf": 0.11829949925956126,
+        "pairs": 442,
+        "pairTable": {
+          "onlyEvent": 218,
+          "onlyControl": 2,
+          "both": 5,
+          "neither": 255
+        },
+        "ties": 0,
+        "medianGap": 0.5017269579685399,
+        "mae": 0.7895271585710789,
+        "hits": 424,
+        "lost": 81,
+        "gained": 57,
+        "over90": 19,
+        "controls99": 0,
+        "events90": 364,
+        "events99": 207,
+        "vsFamily0": {
+          "newHighControls": 15,
+          "removedHighControls": 16,
+          "newHits": 81,
+          "lostHits": 119
+        },
+        "added": 11,
+        "removed": 10,
+        "displacement": 0.22309883542024955,
+        "displacement95": 0.709662011675655,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9100911812157182,
+            "bias": 0.8002852041190732,
+            "hit": 64
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0725081146305868,
+            "bias": 0.6728971899874768,
+            "hit": 58
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5483369692839979,
+            "bias": -0.01359992986954838,
+            "hit": 278
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.32761317742235,
+            "bias": -1.2870027576485161,
+            "hit": 24
+          }
+        ],
+        "maxChange": 0.8211286766454577
+      },
+      {
+        "family": 2,
+        "rps": 0.06177718105989903,
+        "brier": 0.12367829301767017,
+        "brierHalf": 0.113138077154175,
+        "pairs": 454,
+        "pairTable": {
+          "onlyEvent": 260,
+          "onlyControl": 1,
+          "both": 11,
+          "neither": 208
+        },
+        "ties": 0,
+        "medianGap": 0.6848785875993433,
+        "mae": 0.7192054119613914,
+        "hits": 466,
+        "lost": 49,
+        "gained": 41,
+        "over90": 17,
+        "controls99": 3,
+        "events90": 421,
+        "events99": 261,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 8,
+          "newHits": 51,
+          "lostHits": 47
+        },
+        "added": 4,
+        "removed": 4,
+        "displacement": 0.13812652795416086,
+        "displacement95": 0.4202524545112956,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7107738505442843,
+            "bias": 0.6142136599686007,
+            "hit": 73
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9436380951047367,
+            "bias": 0.5472416821395215,
+            "hit": 65
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4970880620300218,
+            "bias": 0.004727942947359835,
+            "hit": 306
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.418690280956817,
+            "bias": -1.3710794654335114,
+            "hit": 22
+          }
+        ],
+        "maxChange": 0.4578422624617815
+      },
+      {
+        "family": 3,
+        "rps": 0.07049888042887992,
+        "brier": 0.14594789993388302,
+        "brierHalf": 0.11146866688858385,
+        "pairs": 440,
+        "pairTable": {
+          "onlyEvent": 189,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 290
+        },
+        "ties": 0,
+        "medianGap": 0.4640403589089651,
+        "mae": 0.8131272039434485,
+        "hits": 400,
+        "lost": 65,
+        "gained": 40,
+        "over90": 7,
+        "controls99": 0,
+        "events90": 316,
+        "events99": 176,
+        "vsFamily0": {
+          "newHighControls": 6,
+          "removedHighControls": 19,
+          "newHits": 64,
+          "lostHits": 126
+        },
+        "added": 4,
+        "removed": 3,
+        "displacement": 0.2115212983289437,
+        "displacement95": 0.6942365708059062,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9662772980547603,
+            "bias": 0.8802230355747046,
+            "hit": 60
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.1085347753080468,
+            "bias": 0.8286199107353986,
+            "hit": 47
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5529566463904382,
+            "bias": 0.04774953324779256,
+            "hit": 275
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3853404170184085,
+            "bias": -1.355012413261558,
+            "hit": 18
+          }
+        ],
+        "maxChange": 0.7403124603442848
+      }
+    ],
+    "temporal": [
+      {
+        "family": 0,
+        "rps": 0.05835008004023,
+        "brier": 0.11674617977368237,
+        "brierHalf": 0.11150578128259359,
+        "pairs": 455,
+        "pairTable": {
+          "onlyEvent": 286,
+          "onlyControl": 0,
+          "both": 9,
+          "neither": 185
+        },
+        "ties": 0,
+        "medianGap": 0.7429719625872921,
+        "mae": 0.6915934182873622,
+        "hits": 454,
+        "lost": 5,
+        "gained": 5,
+        "over90": 17,
+        "controls99": 1,
+        "events90": 459,
+        "events99": 320,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 1,
+        "removed": 0,
+        "displacement": 0.02033825557341327,
+        "displacement95": 0.07802255847216864,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6340058761104014,
+            "bias": 0.5604818804342788,
+            "hit": 74
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8661367676785946,
+            "bias": 0.46452971917410646,
+            "hit": 72
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4805946906007945,
+            "bias": 0.0339321454101511,
+            "hit": 293
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.484544514974921,
+            "bias": -1.431881812942507,
+            "hit": 15
+          }
+        ],
+        "maxChange": 0.3793224096298218
+      },
+      {
+        "family": 1,
+        "rps": 0.06430789406972535,
+        "brier": 0.13491907444255513,
+        "brierHalf": 0.11457654361433735,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 240,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 232
+        },
+        "ties": 0,
+        "medianGap": 0.5630532423718214,
+        "mae": 0.7372132961594131,
+        "hits": 448,
+        "lost": 4,
+        "gained": 4,
+        "over90": 18,
+        "controls99": 0,
+        "events90": 394,
+        "events99": 217,
+        "vsFamily0": {
+          "newHighControls": 14,
+          "removedHighControls": 13,
+          "newHits": 93,
+          "lostHits": 99
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 0.021017529294877706,
+        "displacement95": 0.08022537811745249,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.809344439545604,
+            "bias": 0.7164724446498745,
+            "hit": 69
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0304749094461891,
+            "bias": 0.6623888690439063,
+            "hit": 58
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4933071119095194,
+            "bias": 0.02329940401498554,
+            "hit": 299
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3252566621377688,
+            "bias": -1.2894032949347392,
+            "hit": 22
+          }
+        ],
+        "maxChange": 0.3103172332048416
+      },
+      {
+        "family": 2,
+        "rps": 0.0597764057001574,
+        "brier": 0.11920271114425693,
+        "brierHalf": 0.1100655785893008,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 266,
+          "onlyControl": 0,
+          "both": 10,
+          "neither": 204
+        },
+        "ties": 0,
+        "medianGap": 0.7079878598363728,
+        "mae": 0.7009874619259531,
+        "hits": 467,
+        "lost": 10,
+        "gained": 3,
+        "over90": 16,
+        "controls99": 2,
+        "events90": 432,
+        "events99": 269,
+        "vsFamily0": {
+          "newHighControls": 6,
+          "removedHighControls": 7,
+          "newHits": 58,
+          "lostHits": 45
+        },
+        "added": 0,
+        "removed": 1,
+        "displacement": 0.020735669800093063,
+        "displacement95": 0.07543013319901311,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6753855184133363,
+            "bias": 0.5838118786698145,
+            "hit": 76
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9327032834987302,
+            "bias": 0.5445447388363094,
+            "hit": 66
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.47763958358346464,
+            "bias": 0.04739197463247669,
+            "hit": 304
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4127695806149427,
+            "bias": -1.3554499304732082,
+            "hit": 21
+          }
+        ],
+        "maxChange": 0.2957308664917946
+      },
+      {
+        "family": 3,
+        "rps": 0.06495728359861408,
+        "brier": 0.1333305359754209,
+        "brierHalf": 0.11428849003685866,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 203,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 276
+        },
+        "ties": 0,
+        "medianGap": 0.5018215064180267,
+        "mae": 0.7693984490542913,
+        "hits": 429,
+        "lost": 0,
+        "gained": 4,
+        "over90": 6,
+        "controls99": 0,
+        "events90": 325,
+        "events99": 179,
+        "vsFamily0": {
+          "newHighControls": 3,
+          "removedHighControls": 14,
+          "newHits": 82,
+          "lostHits": 107
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 0.018876055560754383,
+        "displacement95": 0.06979161458636696,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.860211437120025,
+            "bias": 0.7846427988106244,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.085528863438177,
+            "bias": 0.8114747379305032,
+            "hit": 54
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5037145779446345,
+            "bias": 0.08452263945487297,
+            "hit": 296
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4020676984590157,
+            "bias": -1.3709724659383145,
+            "hit": 16
+          }
+        ],
+        "maxChange": 0.1352132111787796
+      }
+    ],
+    "combined": [
+      {
+        "family": 0,
+        "rps": 0.060556778299994535,
+        "brier": 0.12174886165439179,
+        "brierHalf": 0.11605322275825923,
+        "pairs": 454,
+        "pairTable": {
+          "onlyEvent": 279,
+          "onlyControl": 1,
+          "both": 12,
+          "neither": 188
+        },
+        "ties": 0,
+        "medianGap": 0.6939414788457458,
+        "mae": 0.7125216251047176,
+        "hits": 463,
+        "lost": 38,
+        "gained": 47,
+        "over90": 21,
+        "controls99": 3,
+        "events90": 451,
+        "events99": 304,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 5,
+        "removed": 0,
+        "displacement": 0.13700343923969904,
+        "displacement95": 0.47024693383939703,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.679701419930213,
+            "bias": 0.6089341616279199,
+            "hit": 72
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8916663625251464,
+            "bias": 0.4924413960360886,
+            "hit": 70
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49781027906641473,
+            "bias": 0.001211940508202982,
+            "hit": 304
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4870474867158407,
+            "bias": -1.4367675279866265,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.6407191753387451
+      },
+      {
+        "family": 1,
+        "rps": 0.06911994294060547,
+        "brier": 0.14429594294299994,
+        "brierHalf": 0.1181046209776365,
+        "pairs": 443,
+        "pairTable": {
+          "onlyEvent": 220,
+          "onlyControl": 1,
+          "both": 5,
+          "neither": 254
+        },
+        "ties": 0,
+        "medianGap": 0.5159927731870175,
+        "mae": 0.7916711819554207,
+        "hits": 423,
+        "lost": 84,
+        "gained": 59,
+        "over90": 19,
+        "controls99": 0,
+        "events90": 368,
+        "events99": 211,
+        "vsFamily0": {
+          "newHighControls": 14,
+          "removedHighControls": 16,
+          "newHits": 77,
+          "lostHits": 117
+        },
+        "added": 11,
+        "removed": 10,
+        "displacement": 0.22614147874068993,
+        "displacement95": 0.7060875055806013,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9213353120094263,
+            "bias": 0.8132195261052744,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.073893984377333,
+            "bias": 0.675742125563981,
+            "hit": 56
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5497861845267629,
+            "bias": -0.007109709376085134,
+            "hit": 280
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3241953031414357,
+            "bias": -1.2831564824115096,
+            "hit": 24
+          }
+        ],
+        "maxChange": 0.8231038837693632
+      },
+      {
+        "family": 2,
+        "rps": 0.061682072034813816,
+        "brier": 0.12356794630492692,
+        "brierHalf": 0.11192348257861474,
+        "pairs": 454,
+        "pairTable": {
+          "onlyEvent": 263,
+          "onlyControl": 0,
+          "both": 11,
+          "neither": 206
+        },
+        "ties": 0,
+        "medianGap": 0.6837114466457537,
+        "mae": 0.7180791110315617,
+        "hits": 463,
+        "lost": 51,
+        "gained": 40,
+        "over90": 16,
+        "controls99": 3,
+        "events90": 423,
+        "events99": 262,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 10,
+          "newHits": 49,
+          "lostHits": 49
+        },
+        "added": 4,
+        "removed": 5,
+        "displacement": 0.14049033670356784,
+        "displacement95": 0.43818766570531764,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7163740577615401,
+            "bias": 0.6249220783672461,
+            "hit": 73
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9410510765030639,
+            "bias": 0.5491234203313776,
+            "hit": 64
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49568770209331825,
+            "bias": 0.012155424584177763,
+            "hit": 304
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4139295222633894,
+            "bias": -1.3648878943458442,
+            "hit": 22
+          }
+        ],
+        "maxChange": 0.46476510539650917
+      },
+      {
+        "family": 3,
+        "rps": 0.07047417545552875,
+        "brier": 0.14603891998205876,
+        "brierHalf": 0.11059137920148697,
+        "pairs": 442,
+        "pairTable": {
+          "onlyEvent": 190,
+          "onlyControl": 0,
+          "both": 2,
+          "neither": 288
+        },
+        "ties": 0,
+        "medianGap": 0.46252953771453814,
+        "mae": 0.8146659845532171,
+        "hits": 396,
+        "lost": 71,
+        "gained": 42,
+        "over90": 8,
+        "controls99": 0,
+        "events90": 319,
+        "events99": 176,
+        "vsFamily0": {
+          "newHighControls": 7,
+          "removedHighControls": 20,
+          "newHits": 63,
+          "lostHits": 130
+        },
+        "added": 5,
+        "removed": 3,
+        "displacement": 0.21455996448886025,
+        "displacement95": 0.6765174540655842,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9734630666326961,
+            "bias": 0.8896536099236569,
+            "hit": 59
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.1088522070240925,
+            "bias": 0.8293787658781127,
+            "hit": 48
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.554184033870617,
+            "bias": 0.0526999585601235,
+            "hit": 271
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.384223753279512,
+            "bias": -1.353637316021891,
+            "hit": 18
+          }
+        ],
+        "maxChange": 0.7377541912719607
+      }
+    ],
+    "halo": [
+      {
+        "family": 0,
+        "rps": 0.06039752877417419,
+        "brier": 0.12036312800436717,
+        "brierHalf": 0.11213207469335028,
+        "pairs": 460,
+        "pairTable": {
+          "onlyEvent": 280,
+          "onlyControl": 1,
+          "both": 6,
+          "neither": 193
+        },
+        "ties": 0,
+        "medianGap": 0.6877237043981608,
+        "mae": 0.7289918228295229,
+        "hits": 423,
+        "lost": 67,
+        "gained": 36,
+        "over90": 12,
+        "controls99": 0,
+        "events90": 434,
+        "events99": 264,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 2,
+        "removed": 6,
+        "displacement": 0.18921430151389876,
+        "displacement95": 0.6263346303583488,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6529318507473503,
+            "bias": 0.6001239828377217,
+            "hit": 68
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8887902354967646,
+            "bias": 0.5413061722824363,
+            "hit": 64
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.51689779100229,
+            "bias": 0.05733586814256587,
+            "hit": 280
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.5759025174929315,
+            "bias": -1.5347381632478196,
+            "hit": 11
+          }
+        ],
+        "maxChange": 0.7543560445774347
+      },
+      {
+        "family": 1,
+        "rps": 0.06481894520151087,
+        "brier": 0.13618032526766818,
+        "brierHalf": 0.11305290113632233,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 216,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 263
+        },
+        "ties": 0,
+        "medianGap": 0.4930129373904588,
+        "mae": 0.7458244934548729,
+        "hits": 441,
+        "lost": 45,
+        "gained": 38,
+        "over90": 4,
+        "controls99": 0,
+        "events90": 343,
+        "events99": 167,
+        "vsFamily0": {
+          "newHighControls": 2,
+          "removedHighControls": 10,
+          "newHits": 117,
+          "lostHits": 99
+        },
+        "added": 0,
+        "removed": 14,
+        "displacement": 0.15001420518232067,
+        "displacement95": 0.458190961076102,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8827534660848979,
+            "bias": 0.8283419760069318,
+            "hit": 60
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9593916767722579,
+            "bias": 0.6528299999098797,
+            "hit": 67
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4890109593075785,
+            "bias": -0.059802084281598146,
+            "hit": 297
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4716549486903885,
+            "bias": -1.43665721880013,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.4119226038455963
+      },
+      {
+        "family": 2,
+        "rps": 0.0620487548128418,
+        "brier": 0.12384607074633326,
+        "brierHalf": 0.11225459829737341,
+        "pairs": 459,
+        "pairTable": {
+          "onlyEvent": 264,
+          "onlyControl": 1,
+          "both": 9,
+          "neither": 206
+        },
+        "ties": 0,
+        "medianGap": 0.6872354893675985,
+        "mae": 0.7380972328483812,
+        "hits": 443,
+        "lost": 71,
+        "gained": 40,
+        "over90": 20,
+        "controls99": 1,
+        "events90": 419,
+        "events99": 243,
+        "vsFamily0": {
+          "newHighControls": 12,
+          "removedHighControls": 4,
+          "newHits": 53,
+          "lostHits": 33
+        },
+        "added": 10,
+        "removed": 7,
+        "displacement": 0.22054477585017873,
+        "displacement95": 0.7600979526711468,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7532790442818824,
+            "bias": 0.6889267019301589,
+            "hit": 69
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0121772972248366,
+            "bias": 0.6797923232346469,
+            "hit": 59
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49317789755869,
+            "bias": 0.043623923859732495,
+            "hit": 298
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.432005478179404,
+            "bias": -1.339887550960113,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.6308241859078407
+      },
+      {
+        "family": 3,
+        "rps": 0.06608298785461512,
+        "brier": 0.1359711285616739,
+        "brierHalf": 0.1118159383481539,
+        "pairs": 453,
+        "pairTable": {
+          "onlyEvent": 184,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 295
+        },
+        "ties": 0,
+        "medianGap": 0.465111796258181,
+        "mae": 0.7699180502433326,
+        "hits": 418,
+        "lost": 49,
+        "gained": 42,
+        "over90": 5,
+        "controls99": 0,
+        "events90": 296,
+        "events99": 144,
+        "vsFamily0": {
+          "newHighControls": 4,
+          "removedHighControls": 11,
+          "newHits": 105,
+          "lostHits": 110
+        },
+        "added": 1,
+        "removed": 2,
+        "displacement": 0.15384539758210003,
+        "displacement95": 0.40547811749885704,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9474590809028581,
+            "bias": 0.9032276987629133,
+            "hit": 54
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0176760965727152,
+            "bias": 0.7778288578216375,
+            "hit": 54
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.48880180471935564,
+            "bias": -0.009079836041260619,
+            "hit": 296
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.5068255475483647,
+            "bias": -1.4897827209356471,
+            "hit": 14
+          }
+        ],
+        "maxChange": 0.33879615366458893
+      }
+    ],
+    "shaft": [
+      {
+        "family": 0,
+        "rps": 0.05988550907668777,
+        "brier": 0.12106944176543663,
+        "brierHalf": 0.11190721677099752,
+        "pairs": 459,
+        "pairTable": {
+          "onlyEvent": 280,
+          "onlyControl": 1,
+          "both": 12,
+          "neither": 187
+        },
+        "ties": 0,
+        "medianGap": 0.6936313440565824,
+        "mae": 0.6995985586418159,
+        "hits": 442,
+        "lost": 45,
+        "gained": 33,
+        "over90": 21,
+        "controls99": 2,
+        "events90": 453,
+        "events99": 303,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 5,
+        "removed": 0,
+        "displacement": 0.1513341498445212,
+        "displacement95": 0.4540820086477234,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6402389728922002,
+            "bias": 0.5938050855763825,
+            "hit": 69
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.7760403325923477,
+            "bias": 0.3863113542892778,
+            "hit": 73
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49617432221015256,
+            "bias": -0.04487556213686563,
+            "hit": 293
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.6387621386792972,
+            "bias": -1.6162775310225947,
+            "hit": 7
+          }
+        ],
+        "maxChange": 0.49139513075351715
+      },
+      {
+        "family": 1,
+        "rps": 0.07798708775284478,
+        "brier": 0.16340143903707707,
+        "brierHalf": 0.13050908890313245,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 240,
+          "onlyControl": 0,
+          "both": 22,
+          "neither": 218
+        },
+        "ties": 0,
+        "medianGap": 0.4162386807649954,
+        "mae": 0.7777629466551266,
+        "hits": 440,
+        "lost": 85,
+        "gained": 77,
+        "over90": 43,
+        "controls99": 3,
+        "events90": 417,
+        "events99": 229,
+        "vsFamily0": {
+          "newHighControls": 36,
+          "removedHighControls": 14,
+          "newHits": 111,
+          "lostHits": 113
+        },
+        "added": 32,
+        "removed": 7,
+        "displacement": 0.35976477388172795,
+        "displacement95": 1.2046722131185241,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6242810462282727,
+            "bias": 0.5392102118504556,
+            "hit": 72
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8739387384299339,
+            "bias": 0.40107545116444576,
+            "hit": 65
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5931861111410129,
+            "bias": -0.3260422031408718,
+            "hit": 291
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.6943405038091328,
+            "bias": -1.689705037904291,
+            "hit": 12
+          }
+        ],
+        "maxChange": 0.8648811271414161
+      },
+      {
+        "family": 2,
+        "rps": 0.06034471552584455,
+        "brier": 0.12042892152053618,
+        "brierHalf": 0.11291855300001442,
+        "pairs": 460,
+        "pairTable": {
+          "onlyEvent": 264,
+          "onlyControl": 1,
+          "both": 11,
+          "neither": 204
+        },
+        "ties": 0,
+        "medianGap": 0.6809613669597837,
+        "mae": 0.7144866795007873,
+        "hits": 446,
+        "lost": 55,
+        "gained": 27,
+        "over90": 19,
+        "controls99": 2,
+        "events90": 422,
+        "events99": 258,
+        "vsFamily0": {
+          "newHighControls": 7,
+          "removedHighControls": 9,
+          "newHits": 55,
+          "lostHits": 51
+        },
+        "added": 6,
+        "removed": 4,
+        "displacement": 0.14298994506091,
+        "displacement95": 0.3786439978687424,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7285480002077676,
+            "bias": 0.6659553666150807,
+            "hit": 67
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8979509659575476,
+            "bias": 0.5406929143218839,
+            "hit": 67
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.486067789227921,
+            "bias": -0.02809413297310546,
+            "hit": 298
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4955371095357755,
+            "bias": -1.4725206694241422,
+            "hit": 14
+          }
+        ],
+        "maxChange": 0.4162762127816677
+      },
+      {
+        "family": 3,
+        "rps": 0.07584725980820699,
+        "brier": 0.15754840950249824,
+        "brierHalf": 0.12079076311148841,
+        "pairs": 452,
+        "pairTable": {
+          "onlyEvent": 197,
+          "onlyControl": 0,
+          "both": 12,
+          "neither": 271
+        },
+        "ties": 0,
+        "medianGap": 0.389610334984976,
+        "mae": 0.8172932828335835,
+        "hits": 409,
+        "lost": 98,
+        "gained": 82,
+        "over90": 24,
+        "controls99": 1,
+        "events90": 329,
+        "events99": 165,
+        "vsFamily0": {
+          "newHighControls": 21,
+          "removedHighControls": 18,
+          "newHits": 88,
+          "lostHits": 121
+        },
+        "added": 19,
+        "removed": 1,
+        "displacement": 0.34595691347142354,
+        "displacement95": 1.1387799398464251,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6925860240058713,
+            "bias": 0.6324614679602253,
+            "hit": 64
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9578059160549923,
+            "bias": 0.5730140127868788,
+            "hit": 57
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.598451878994232,
+            "bias": -0.2380729714613074,
+            "hit": 282
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.7893009994257465,
+            "bias": -1.784462565873991,
+            "hit": 6
+          }
+        ],
+        "maxChange": 0.7983124264865182
+      }
+    ],
+    "both": [
+      {
+        "family": 0,
+        "rps": 0.06275338447596851,
+        "brier": 0.12595802935603945,
+        "brierHalf": 0.11392667489370376,
+        "pairs": 462,
+        "pairTable": {
+          "onlyEvent": 269,
+          "onlyControl": 0,
+          "both": 15,
+          "neither": 196
+        },
+        "ties": 0,
+        "medianGap": 0.636131292001147,
+        "mae": 0.7553623566912191,
+        "hits": 414,
+        "lost": 93,
+        "gained": 53,
+        "over90": 21,
+        "controls99": 0,
+        "events90": 428,
+        "events99": 236,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 11,
+        "removed": 6,
+        "displacement": 0.28445103046627684,
+        "displacement95": 0.858487192662661,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.713609516941899,
+            "bias": 0.6867114274973511,
+            "hit": 64
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8441400685985506,
+            "bias": 0.5274658100461904,
+            "hit": 60
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5341344941211837,
+            "bias": -0.012176764191611072,
+            "hit": 281
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.7401258771224388,
+            "bias": -1.7292099491788122,
+            "hit": 9
+          }
+        ],
+        "maxChange": 0.8090465739369392
+      },
+      {
+        "family": 1,
+        "rps": 0.07690212078733467,
+        "brier": 0.16007824956741185,
+        "brierHalf": 0.11958164091114605,
+        "pairs": 457,
+        "pairTable": {
+          "onlyEvent": 205,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 267
+        },
+        "ties": 0,
+        "medianGap": 0.35549453676678056,
+        "mae": 0.8281495516428465,
+        "hits": 404,
+        "lost": 143,
+        "gained": 99,
+        "over90": 19,
+        "controls99": 0,
+        "events90": 339,
+        "events99": 150,
+        "vsFamily0": {
+          "newHighControls": 14,
+          "removedHighControls": 16,
+          "newHits": 130,
+          "lostHits": 140
+        },
+        "added": 11,
+        "removed": 10,
+        "displacement": 0.4823051724292308,
+        "displacement95": 1.4251609390787796,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7982281328171072,
+            "bias": 0.758374876414614,
+            "hit": 57
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8195599075617152,
+            "bias": 0.47016870838504954,
+            "hit": 73
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.6086259507270845,
+            "bias": -0.4130811583603873,
+            "hit": 269
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.971405738674169,
+            "bias": -1.971405738674169,
+            "hit": 5
+          }
+        ],
+        "maxChange": 0.7338800728321075
+      },
+      {
+        "family": 2,
+        "rps": 0.06355284840141408,
+        "brier": 0.12689622697374406,
+        "brierHalf": 0.11694028314240795,
+        "pairs": 459,
+        "pairTable": {
+          "onlyEvent": 257,
+          "onlyControl": 0,
+          "both": 13,
+          "neither": 210
+        },
+        "ties": 0,
+        "medianGap": 0.6421988333653048,
+        "mae": 0.7636112480435773,
+        "hits": 434,
+        "lost": 97,
+        "gained": 57,
+        "over90": 23,
+        "controls99": 1,
+        "events90": 410,
+        "events99": 233,
+        "vsFamily0": {
+          "newHighControls": 10,
+          "removedHighControls": 8,
+          "newHits": 54,
+          "lostHits": 34
+        },
+        "added": 13,
+        "removed": 7,
+        "displacement": 0.3162559898897278,
+        "displacement95": 0.8877638226087644,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8460488632906604,
+            "bias": 0.8086809223110107,
+            "hit": 61
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9775249793347627,
+            "bias": 0.669505215380491,
+            "hit": 59
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5056951782343523,
+            "bias": -0.036935005235435865,
+            "hit": 302
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.556726868062321,
+            "bias": -1.5044883949636987,
+            "hit": 12
+          }
+        ],
+        "maxChange": 0.7738489210605621
+      },
+      {
+        "family": 3,
+        "rps": 0.07660374303393737,
+        "brier": 0.1587544002867797,
+        "brierHalf": 0.11540945680499987,
+        "pairs": 451,
+        "pairTable": {
+          "onlyEvent": 176,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 296
+        },
+        "ties": 0,
+        "medianGap": 0.3432239526603853,
+        "mae": 0.8469561174261698,
+        "hits": 391,
+        "lost": 138,
+        "gained": 104,
+        "over90": 14,
+        "controls99": 0,
+        "events90": 289,
+        "events99": 127,
+        "vsFamily0": {
+          "newHighControls": 12,
+          "removedHighControls": 19,
+          "newHits": 125,
+          "lostHits": 148
+        },
+        "added": 9,
+        "removed": 1,
+        "displacement": 0.4654938879981275,
+        "displacement95": 1.248362316299669,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8740180151239436,
+            "bias": 0.8473728197968788,
+            "hit": 52
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8756604535662591,
+            "bias": 0.5743597392915233,
+            "hit": 68
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5973098012216289,
+            "bias": -0.35049704301567136,
+            "hit": 268
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.0057556858228316,
+            "bias": -2.0057556858228316,
+            "hit": 3
+          }
+        ],
+        "maxChange": 0.7603309927508235
+      }
+    ],
+    "low": [
+      {
+        "family": 0,
+        "rps": 0.06784167447423872,
+        "brier": 0.1400250529097622,
+        "brierHalf": 0.12083294634621011,
+        "pairs": 459,
+        "pairTable": {
+          "onlyEvent": 255,
+          "onlyControl": 0,
+          "both": 21,
+          "neither": 204
+        },
+        "ties": 0,
+        "medianGap": 0.573928926400668,
+        "mae": 0.7512059699105089,
+        "hits": 433,
+        "lost": 100,
+        "gained": 79,
+        "over90": 28,
+        "controls99": 3,
+        "events90": 422,
+        "events99": 268,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 15,
+        "removed": 3,
+        "displacement": 0.3668461426911624,
+        "displacement95": 1.087593542847881,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6725985117751315,
+            "bias": 0.643382153053577,
+            "hit": 64
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.7386770085979977,
+            "bias": 0.2609743347672242,
+            "hit": 84
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5737441374503696,
+            "bias": -0.18090113110232728,
+            "hit": 278
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.748119838915353,
+            "bias": -1.7423393359452992,
+            "hit": 7
+          }
+        ],
+        "maxChange": 0.8717142008244991
+      },
+      {
+        "family": 1,
+        "rps": 0.0717324645757886,
+        "brier": 0.15100160128754408,
+        "brierHalf": 0.12007326783781573,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 181,
+          "onlyControl": 0,
+          "both": 3,
+          "neither": 296
+        },
+        "ties": 0,
+        "medianGap": 0.3809204163386841,
+        "mae": 0.7870898729411154,
+        "hits": 424,
+        "lost": 115,
+        "gained": 91,
+        "over90": 13,
+        "controls99": 0,
+        "events90": 302,
+        "events99": 122,
+        "vsFamily0": {
+          "newHighControls": 7,
+          "removedHighControls": 22,
+          "newHits": 113,
+          "lostHits": 122
+        },
+        "added": 6,
+        "removed": 11,
+        "displacement": 0.40653210653044314,
+        "displacement95": 1.3121018757554401,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8257357022496181,
+            "bias": 0.7777394224007581,
+            "hit": 54
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8557669496374488,
+            "bias": 0.5576778234559985,
+            "hit": 75
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5377729324498484,
+            "bias": -0.2773123491894774,
+            "hit": 290
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.8568600466801055,
+            "bias": -1.856634914102134,
+            "hit": 5
+          }
+        ],
+        "maxChange": 0.6279292106628418
+      },
+      {
+        "family": 2,
+        "rps": 0.06695040101605217,
+        "brier": 0.13546170081740572,
+        "brierHalf": 0.11928851899515966,
+        "pairs": 460,
+        "pairTable": {
+          "onlyEvent": 229,
+          "onlyControl": 0,
+          "both": 12,
+          "neither": 239
+        },
+        "ties": 0,
+        "medianGap": 0.5418511783349365,
+        "mae": 0.7743713071975109,
+        "hits": 431,
+        "lost": 100,
+        "gained": 57,
+        "over90": 19,
+        "controls99": 3,
+        "events90": 361,
+        "events99": 212,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 14,
+          "newHits": 50,
+          "lostHits": 52
+        },
+        "added": 7,
+        "removed": 5,
+        "displacement": 0.3518827912732958,
+        "displacement95": 1.1688527997713878,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8183005247744833,
+            "bias": 0.7790314112452316,
+            "hit": 59
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9111022122650054,
+            "bias": 0.5115269952065427,
+            "hit": 70
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5642306824825541,
+            "bias": -0.0996318851130538,
+            "hit": 289
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.5168390528044746,
+            "bias": -1.5075899107746284,
+            "hit": 13
+          }
+        ],
+        "maxChange": 0.8165226243436337
+      },
+      {
+        "family": 3,
+        "rps": 0.07296985568259456,
+        "brier": 0.1511007458636763,
+        "brierHalf": 0.11534421986157445,
+        "pairs": 455,
+        "pairTable": {
+          "onlyEvent": 166,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 313
+        },
+        "ties": 0,
+        "medianGap": 0.36111260879823526,
+        "mae": 0.8107468792023033,
+        "hits": 400,
+        "lost": 120,
+        "gained": 95,
+        "over90": 7,
+        "controls99": 0,
+        "events90": 263,
+        "events99": 112,
+        "vsFamily0": {
+          "newHighControls": 4,
+          "removedHighControls": 25,
+          "newHits": 104,
+          "lostHits": 137
+        },
+        "added": 3,
+        "removed": 2,
+        "displacement": 0.3944932007292324,
+        "displacement95": 1.0467678129458122,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8965352501955741,
+            "bias": 0.8611999949636968,
+            "hit": 49
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8868155509723786,
+            "bias": 0.6191630548218482,
+            "hit": 66
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5396564401547017,
+            "bias": -0.23182949960587432,
+            "hit": 282
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9212081862900154,
+            "bias": -1.9212081862900154,
+            "hit": 3
+          }
+        ],
+        "maxChange": 0.7544867396354675
+      }
+    ],
+    "jitter": [
+      {
+        "family": 0,
+        "rps": 0.05973799627305981,
+        "brier": 0.12052287609920903,
+        "brierHalf": 0.11288931343708856,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 284,
+          "onlyControl": 0,
+          "both": 11,
+          "neither": 185
+        },
+        "ties": 0,
+        "medianGap": 0.730472792188349,
+        "mae": 0.6940085227626976,
+        "hits": 453,
+        "lost": 18,
+        "gained": 17,
+        "over90": 18,
+        "controls99": 2,
+        "events90": 462,
+        "events99": 314,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 4,
+        "removed": 2,
+        "displacement": 0.05935589377382741,
+        "displacement95": 0.19746421069002115,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6207759956630706,
+            "bias": 0.5385364054735313,
+            "hit": 74
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8620079835739329,
+            "bias": 0.43902976841854485,
+            "hit": 67
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.4839355004683529,
+            "bias": 0.004940803778565838,
+            "hit": 297
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.512410383317447,
+            "bias": -1.4636508647816289,
+            "hit": 15
+          }
+        ],
+        "maxChange": 0.48596128821372986
+      },
+      {
+        "family": 1,
+        "rps": 0.06507700200864676,
+        "brier": 0.1367244682646165,
+        "brierHalf": 0.11473548156047329,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 235,
+          "onlyControl": 0,
+          "both": 7,
+          "neither": 238
+        },
+        "ties": 0,
+        "medianGap": 0.5458993428703162,
+        "mae": 0.7428342309831021,
+        "hits": 451,
+        "lost": 13,
+        "gained": 16,
+        "over90": 15,
+        "controls99": 0,
+        "events90": 391,
+        "events99": 214,
+        "vsFamily0": {
+          "newHighControls": 11,
+          "removedHighControls": 14,
+          "newHits": 87,
+          "lostHits": 89
+        },
+        "added": 2,
+        "removed": 5,
+        "displacement": 0.051006511838623515,
+        "displacement95": 0.16134017923395294,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7985762164056185,
+            "bias": 0.6968540760307473,
+            "hit": 70
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0367504442431286,
+            "bias": 0.6546988718936891,
+            "hit": 62
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5007856650181576,
+            "bias": -0.00048760426817653365,
+            "hit": 298
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3391937119672885,
+            "bias": -1.3043744058206113,
+            "hit": 21
+          }
+        ],
+        "maxChange": 0.28031252324581146
+      },
+      {
+        "family": 2,
+        "rps": 0.06094980903968362,
+        "brier": 0.12211970311733199,
+        "brierHalf": 0.11189894541945207,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 271,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 201
+        },
+        "ties": 0,
+        "medianGap": 0.6910109533699813,
+        "mae": 0.7087317574819948,
+        "hits": 470,
+        "lost": 18,
+        "gained": 14,
+        "over90": 16,
+        "controls99": 2,
+        "events90": 432,
+        "events99": 267,
+        "vsFamily0": {
+          "newHighControls": 6,
+          "removedHighControls": 8,
+          "newHits": 58,
+          "lostHits": 41
+        },
+        "added": 3,
+        "removed": 4,
+        "displacement": 0.058565139055831085,
+        "displacement95": 0.17102023150147272,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6723092138878681,
+            "bias": 0.5692425199132398,
+            "hit": 78
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9343996193994506,
+            "bias": 0.52704385466554,
+            "hit": 68
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.48767378808566253,
+            "bias": 0.022320033049513754,
+            "hit": 304
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4327245673308873,
+            "bias": -1.3796382755900767,
+            "hit": 20
+          }
+        ],
+        "maxChange": 0.3699033111333847
+      },
+      {
+        "family": 3,
+        "rps": 0.0656658861315164,
+        "brier": 0.13538751992941264,
+        "brierHalf": 0.11252022682609615,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 204,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 275
+        },
+        "ties": 0,
+        "medianGap": 0.4746551774262855,
+        "mae": 0.771553297560606,
+        "hits": 427,
+        "lost": 8,
+        "gained": 10,
+        "over90": 5,
+        "controls99": 0,
+        "events90": 325,
+        "events99": 180,
+        "vsFamily0": {
+          "newHighControls": 2,
+          "removedHighControls": 15,
+          "newHits": 76,
+          "lostHits": 102
+        },
+        "added": 0,
+        "removed": 1,
+        "displacement": 0.04661099963006418,
+        "displacement95": 0.14920597220968465,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8454748147554677,
+            "bias": 0.7671442545511349,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0913824053215873,
+            "bias": 0.8082277860857265,
+            "hit": 53
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5072292670370578,
+            "bias": 0.06947608646275956,
+            "hit": 294
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.40994849044984,
+            "bias": -1.3801924323572863,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.44430477917194366
+      }
+    ],
+    "lowJitter": [
+      {
+        "family": 0,
+        "rps": 0.06956314851507413,
+        "brier": 0.14398093646851823,
+        "brierHalf": 0.11909236859730801,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 255,
+          "onlyControl": 0,
+          "both": 22,
+          "neither": 203
+        },
+        "ties": 0,
+        "medianGap": 0.5405551134581741,
+        "mae": 0.7618144445277553,
+        "hits": 434,
+        "lost": 104,
+        "gained": 84,
+        "over90": 29,
+        "controls99": 3,
+        "events90": 426,
+        "events99": 270,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 16,
+        "removed": 3,
+        "displacement": 0.38650761679532125,
+        "displacement95": 1.1815373914929141,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6516988586997108,
+            "bias": 0.6133703137069549,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.7461198631178237,
+            "bias": 0.2367726672978416,
+            "hit": 85
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5869782802594026,
+            "bias": -0.2116425279660578,
+            "hit": 277
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.7876273242394773,
+            "bias": -1.7816349948299368,
+            "hit": 9
+          }
+        ],
+        "maxChange": 0.8470651432871819
+      },
+      {
+        "family": 1,
+        "rps": 0.07268209093674234,
+        "brier": 0.15339609392254863,
+        "brierHalf": 0.11994016993389152,
+        "pairs": 459,
+        "pairTable": {
+          "onlyEvent": 179,
+          "onlyControl": 0,
+          "both": 3,
+          "neither": 298
+        },
+        "ties": 0,
+        "medianGap": 0.3791944119570019,
+        "mae": 0.7912617056728549,
+        "hits": 419,
+        "lost": 121,
+        "gained": 92,
+        "over90": 13,
+        "controls99": 0,
+        "events90": 297,
+        "events99": 125,
+        "vsFamily0": {
+          "newHighControls": 8,
+          "removedHighControls": 24,
+          "newHits": 112,
+          "lostHits": 127
+        },
+        "added": 7,
+        "removed": 12,
+        "displacement": 0.417829354839837,
+        "displacement95": 1.2959939176682298,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8086537456576348,
+            "bias": 0.7597222655670527,
+            "hit": 55
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8574094232654725,
+            "bias": 0.5443115984895187,
+            "hit": 77
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5452814728498704,
+            "bias": -0.2952600037500904,
+            "hit": 282
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.8734610094184259,
+            "bias": -1.8734610094184259,
+            "hit": 5
+          }
+        ],
+        "maxChange": 0.6699202880263329
+      },
+      {
+        "family": 2,
+        "rps": 0.06825161408395845,
+        "brier": 0.1386453738516371,
+        "brierHalf": 0.11761956269888202,
+        "pairs": 462,
+        "pairTable": {
+          "onlyEvent": 231,
+          "onlyControl": 1,
+          "both": 11,
+          "neither": 237
+        },
+        "ties": 0,
+        "medianGap": 0.5173807601160585,
+        "mae": 0.7804646633354999,
+        "hits": 429,
+        "lost": 106,
+        "gained": 61,
+        "over90": 19,
+        "controls99": 3,
+        "events90": 358,
+        "events99": 200,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 15,
+          "newHits": 50,
+          "lostHits": 55
+        },
+        "added": 7,
+        "removed": 5,
+        "displacement": 0.36351649905416317,
+        "displacement95": 1.1983279951692927,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7938818031415303,
+            "bias": 0.7466513120398836,
+            "hit": 61
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9055620667563453,
+            "bias": 0.48453331042504233,
+            "hit": 73
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.576684366888142,
+            "bias": -0.11851866289066065,
+            "hit": 282
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.5477954811924077,
+            "bias": -1.5383918377721884,
+            "hit": 13
+          }
+        ],
+        "maxChange": 0.8132574558258057
+      },
+      {
+        "family": 3,
+        "rps": 0.07379590029996823,
+        "brier": 0.15351379264547038,
+        "brierHalf": 0.11443709358920783,
+        "pairs": 454,
+        "pairTable": {
+          "onlyEvent": 164,
+          "onlyControl": 0,
+          "both": 3,
+          "neither": 313
+        },
+        "ties": 0,
+        "medianGap": 0.35729635830165485,
+        "mae": 0.8147213347877491,
+        "hits": 401,
+        "lost": 121,
+        "gained": 97,
+        "over90": 9,
+        "controls99": 0,
+        "events90": 263,
+        "events99": 114,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 25,
+          "newHits": 104,
+          "lostHits": 137
+        },
+        "added": 4,
+        "removed": 1,
+        "displacement": 0.40313366566228814,
+        "displacement95": 1.0736933548650038,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8841835527990679,
+            "bias": 0.8510795958640996,
+            "hit": 50
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8889512411657462,
+            "bias": 0.6121052780876455,
+            "hit": 65
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5467532872554441,
+            "bias": -0.24485726696290142,
+            "hit": 283
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9317521619118452,
+            "bias": -1.9317521619118452,
+            "hit": 3
+          }
+        ],
+        "maxChange": 0.8189137540757656
+      }
+    ],
+    "global": [
+      {
+        "family": 0,
+        "rps": 0.12669780115603144,
+        "brier": 0.25534032831502224,
+        "brierHalf": 0.19858869934727902,
+        "pairs": 374,
+        "pairTable": {
+          "onlyEvent": 121,
+          "onlyControl": 1,
+          "both": 84,
+          "neither": 274
+        },
+        "ties": 1,
+        "medianGap": 0.057074050957928835,
+        "mae": 1.459415656514697,
+        "hits": 264,
+        "lost": 271,
+        "gained": 81,
+        "over90": 143,
+        "controls99": 54,
+        "events90": 346,
+        "events99": 200,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 133,
+        "removed": 6,
+        "displacement": 1.263391115668474,
+        "displacement95": 4.317385551886957,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.944221256807147,
+            "bias": 0.6162248397876536,
+            "hit": 60
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.3186786056662678,
+            "bias": 0.2525665115627007,
+            "hit": 50
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.4286930050121787,
+            "bias": -0.7582900875474535,
+            "hit": 139
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.463665723567349,
+            "bias": -2.41584974361827,
+            "hit": 15
+          }
+        ],
+        "maxChange": 0.9998076719717801
+      },
+      {
+        "family": 1,
+        "rps": 0.06421714038790105,
+        "brier": 0.13455518038372327,
+        "brierHalf": 0.11462960235182154,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 240,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 232
+        },
+        "ties": 0,
+        "medianGap": 0.5684015646635316,
+        "mae": 0.7364832881202398,
+        "hits": 448,
+        "lost": 0,
+        "gained": 0,
+        "over90": 18,
+        "controls99": 0,
+        "events90": 393,
+        "events99": 217,
+        "vsFamily0": {
+          "newHighControls": 13,
+          "removedHighControls": 138,
+          "newHits": 260,
+          "lostHits": 76
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 9.911311463146826e-08,
+        "displacement95": 2.898869050138584e-07,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8032095613822074,
+            "bias": 0.7067296117200038,
+            "hit": 68
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0309262123911784,
+            "bias": 0.6587864558343396,
+            "hit": 59
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49323662229510024,
+            "bias": 0.018645738533846677,
+            "hit": 299
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3252455348428764,
+            "bias": -1.2898192113078948,
+            "hit": 22
+          }
+        ],
+        "maxChange": 5.513429641723633e-07
+      },
+      {
+        "family": 2,
+        "rps": 0.13052742298822856,
+        "brier": 0.26280673097732987,
+        "brierHalf": 0.19844126843037133,
+        "pairs": 379,
+        "pairTable": {
+          "onlyEvent": 121,
+          "onlyControl": 2,
+          "both": 85,
+          "neither": 272
+        },
+        "ties": 0,
+        "medianGap": 0.04344602532123462,
+        "mae": 1.5791381654624068,
+        "hits": 251,
+        "lost": 291,
+        "gained": 68,
+        "over90": 147,
+        "controls99": 51,
+        "events90": 342,
+        "events99": 177,
+        "vsFamily0": {
+          "newHighControls": 18,
+          "removedHighControls": 14,
+          "newHits": 33,
+          "lostHits": 46
+        },
+        "added": 139,
+        "removed": 9,
+        "displacement": 1.40158758385296,
+        "displacement95": 4.489804653675644,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 1.0325000126690425,
+            "bias": 0.6013857475119474,
+            "hit": 57
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.396777706302788,
+            "bias": 0.166801699889423,
+            "hit": 46
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.5917232070624188,
+            "bias": -0.882076499042146,
+            "hit": 131
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.480958047263202,
+            "bias": -2.424917506652353,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.9989573697675951
+      },
+      {
+        "family": 3,
+        "rps": 0.06491664132242528,
+        "brier": 0.1329882179338369,
+        "brierHalf": 0.11371698875104794,
+        "pairs": 458,
+        "pairTable": {
+          "onlyEvent": 203,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 276
+        },
+        "ties": 0,
+        "medianGap": 0.5073457717620921,
+        "mae": 0.7682278597833612,
+        "hits": 425,
+        "lost": 0,
+        "gained": 0,
+        "over90": 6,
+        "controls99": 0,
+        "events90": 326,
+        "events99": 178,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 142,
+          "newHits": 257,
+          "lostHits": 96
+        },
+        "added": 0,
+        "removed": 0,
+        "displacement": 1.0444605630519199e-07,
+        "displacement95": 3.3446043232743247e-07,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8563425745697162,
+            "bias": 0.7779501167949404,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.087413027700413,
+            "bias": 0.8096695683218535,
+            "hit": 53
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5019524517161014,
+            "bias": 0.08057787395192435,
+            "hit": 293
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.40127021957936,
+            "bias": -1.370227660294913,
+            "hit": 16
+          }
+        ],
+        "maxChange": 6.258487701416016e-07
+      }
+    ],
+    "glint": [
+      {
+        "family": 0,
+        "rps": 0.09472628958948918,
+        "brier": 0.17326230605397167,
+        "brierHalf": 0.1684549603888102,
+        "pairs": 448,
+        "pairTable": {
+          "onlyEvent": 220,
+          "onlyControl": 0,
+          "both": 33,
+          "neither": 227
+        },
+        "ties": 0,
+        "medianGap": 0.41096509958452576,
+        "mae": 1.0533705638873145,
+        "hits": 333,
+        "lost": 217,
+        "gained": 96,
+        "over90": 63,
+        "controls99": 15,
+        "events90": 432,
+        "events99": 295,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 50,
+        "removed": 3,
+        "displacement": 0.7958878482955405,
+        "displacement95": 2.5326919706186275,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.647299360629915,
+            "bias": 0.5435934176127774,
+            "hit": 73
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.8469901027658859,
+            "bias": -0.12784933516116528,
+            "hit": 67
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.9893767207428676,
+            "bias": -0.7021635470700034,
+            "hit": 184
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.2199602666057916,
+            "bias": -2.196243831773166,
+            "hit": 9
+          }
+        ],
+        "maxChange": 0.9984375971330337
+      },
+      {
+        "family": 1,
+        "rps": 0.0850568846647697,
+        "brier": 0.17613567561666837,
+        "brierHalf": 0.15351062543775887,
+        "pairs": 452,
+        "pairTable": {
+          "onlyEvent": 187,
+          "onlyControl": 0,
+          "both": 30,
+          "neither": 263
+        },
+        "ties": 0,
+        "medianGap": 0.3515869615380703,
+        "mae": 0.897467456221666,
+        "hits": 381,
+        "lost": 145,
+        "gained": 78,
+        "over90": 59,
+        "controls99": 3,
+        "events90": 378,
+        "events99": 203,
+        "vsFamily0": {
+          "newHighControls": 31,
+          "removedHighControls": 35,
+          "newHits": 143,
+          "lostHits": 95
+        },
+        "added": 48,
+        "removed": 7,
+        "displacement": 0.5320202500214667,
+        "displacement95": 1.725483170698923,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9916486201357584,
+            "bias": 0.8708313594028312,
+            "hit": 68
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9762354229374439,
+            "bias": 0.4392940248370488,
+            "hit": 54
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.6427263510489544,
+            "bias": -0.299030578405786,
+            "hit": 243
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9119010204570575,
+            "bias": -1.8900163172475377,
+            "hit": 16
+          }
+        ],
+        "maxChange": 0.9815505812875926
+      },
+      {
+        "family": 2,
+        "rps": 0.08991412687104386,
+        "brier": 0.17691462645696318,
+        "brierHalf": 0.14778318158058867,
+        "pairs": 446,
+        "pairTable": {
+          "onlyEvent": 195,
+          "onlyControl": 0,
+          "both": 28,
+          "neither": 257
+        },
+        "ties": 0,
+        "medianGap": 0.38678029651778784,
+        "mae": 1.069062585451317,
+        "hits": 334,
+        "lost": 220,
+        "gained": 80,
+        "over90": 45,
+        "controls99": 9,
+        "events90": 380,
+        "events99": 253,
+        "vsFamily0": {
+          "newHighControls": 9,
+          "removedHighControls": 27,
+          "newHits": 105,
+          "lostHits": 104
+        },
+        "added": 34,
+        "removed": 6,
+        "displacement": 0.7773784368779547,
+        "displacement95": 2.6285662866947166,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8586611681560042,
+            "bias": 0.7588550142213355,
+            "hit": 68
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.1000487463237842,
+            "bias": 0.2365325127340018,
+            "hit": 53
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.9566938750656513,
+            "bias": -0.3293218055525085,
+            "hit": 194
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.8121965732797907,
+            "bias": -1.7700886780846645,
+            "hit": 19
+          }
+        ],
+        "maxChange": 0.997293483116664
+      },
+      {
+        "family": 3,
+        "rps": 0.08253302927311555,
+        "brier": 0.16969227734834177,
+        "brierHalf": 0.13846707621301135,
+        "pairs": 452,
+        "pairTable": {
+          "onlyEvent": 146,
+          "onlyControl": 0,
+          "both": 6,
+          "neither": 328
+        },
+        "ties": 0,
+        "medianGap": 0.3095771470203945,
+        "mae": 0.9398465593017297,
+        "hits": 366,
+        "lost": 156,
+        "gained": 97,
+        "over90": 15,
+        "controls99": 0,
+        "events90": 285,
+        "events99": 125,
+        "vsFamily0": {
+          "newHighControls": 8,
+          "removedHighControls": 56,
+          "newHits": 145,
+          "lostHits": 112
+        },
+        "added": 10,
+        "removed": 1,
+        "displacement": 0.5528520153143871,
+        "displacement95": 1.8588914628187612,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 1.0579219754209488,
+            "bias": 0.9959561192100393,
+            "hit": 57
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0231289454953774,
+            "bias": 0.6095986574364178,
+            "hit": 58
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.6837304562641235,
+            "bias": -0.22783435957610007,
+            "hit": 238
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9253771503058157,
+            "bias": -1.9030954086843686,
+            "hit": 13
+          }
+        ],
+        "maxChange": 0.9671066161245108
+      }
+    ],
+    "ring": [
+      {
+        "family": 0,
+        "rps": 0.059004969181316244,
+        "brier": 0.11791533871073005,
+        "brierHalf": 0.11061037246948309,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 268,
+          "onlyControl": 0,
+          "both": 6,
+          "neither": 206
+        },
+        "ties": 0,
+        "medianGap": 0.6973228930012896,
+        "mae": 0.7014801739227732,
+        "hits": 450,
+        "lost": 28,
+        "gained": 24,
+        "over90": 13,
+        "controls99": 1,
+        "events90": 431,
+        "events99": 297,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 0,
+        "removed": 3,
+        "displacement": 0.07954659422248224,
+        "displacement95": 0.2786336102183409,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6649152012081195,
+            "bias": 0.5928048804223012,
+            "hit": 72
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9150617089258818,
+            "bias": 0.5452302568666947,
+            "hit": 70
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.48037046891528296,
+            "bias": 0.11102339702993423,
+            "hit": 291
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.4483038485231798,
+            "bias": -1.3958973307693563,
+            "hit": 17
+          }
+        ],
+        "maxChange": 0.6104686316102743
+      },
+      {
+        "family": 1,
+        "rps": 0.06449074049096587,
+        "brier": 0.13446826091925906,
+        "brierHalf": 0.1130909665050079,
+        "pairs": 457,
+        "pairTable": {
+          "onlyEvent": 216,
+          "onlyControl": 0,
+          "both": 3,
+          "neither": 261
+        },
+        "ties": 0,
+        "medianGap": 0.563650711041512,
+        "mae": 0.7463559162551168,
+        "hits": 443,
+        "lost": 31,
+        "gained": 26,
+        "over90": 11,
+        "controls99": 0,
+        "events90": 355,
+        "events99": 201,
+        "vsFamily0": {
+          "newHighControls": 9,
+          "removedHighControls": 11,
+          "newHits": 90,
+          "lostHits": 97
+        },
+        "added": 1,
+        "removed": 8,
+        "displacement": 0.09029383758598061,
+        "displacement95": 0.3010797457962324,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.8657859412545111,
+            "bias": 0.777133764452053,
+            "hit": 66
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.076469476860647,
+            "bias": 0.7323020573886605,
+            "hit": 58
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.49052534936285475,
+            "bias": 0.11894486787768191,
+            "hit": 296
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.2712464833049444,
+            "bias": -1.2269465182775026,
+            "hit": 23
+          }
+        ],
+        "maxChange": 0.48160988464951515
+      },
+      {
+        "family": 2,
+        "rps": 0.060784393919599444,
+        "brier": 0.12164123926293459,
+        "brierHalf": 0.11278604857561605,
+        "pairs": 453,
+        "pairTable": {
+          "onlyEvent": 255,
+          "onlyControl": 0,
+          "both": 8,
+          "neither": 217
+        },
+        "ties": 0,
+        "medianGap": 0.6952068071816949,
+        "mae": 0.7103829977446657,
+        "hits": 462,
+        "lost": 23,
+        "gained": 11,
+        "over90": 14,
+        "controls99": 2,
+        "events90": 410,
+        "events99": 246,
+        "vsFamily0": {
+          "newHighControls": 6,
+          "removedHighControls": 5,
+          "newHits": 54,
+          "lostHits": 42
+        },
+        "added": 0,
+        "removed": 3,
+        "displacement": 0.05944147333731234,
+        "displacement95": 0.20387629045679898,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6924455509976161,
+            "bias": 0.6016505015806137,
+            "hit": 73
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9758698412461702,
+            "bias": 0.6044824314569013,
+            "hit": 67
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.47940889741664033,
+            "bias": 0.09979463366450353,
+            "hit": 300
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3887380076999143,
+            "bias": -1.3324089231590193,
+            "hit": 22
+          }
+        ],
+        "maxChange": 0.46198758482933044
+      },
+      {
+        "family": 3,
+        "rps": 0.06582115881235827,
+        "brier": 0.13418035682070645,
+        "brierHalf": 0.11510210972122502,
+        "pairs": 456,
+        "pairTable": {
+          "onlyEvent": 183,
+          "onlyControl": 0,
+          "both": 1,
+          "neither": 296
+        },
+        "ties": 0,
+        "medianGap": 0.4997094779165022,
+        "mae": 0.7805963190390482,
+        "hits": 428,
+        "lost": 14,
+        "gained": 17,
+        "over90": 3,
+        "controls99": 0,
+        "events90": 300,
+        "events99": 160,
+        "vsFamily0": {
+          "newHighControls": 1,
+          "removedHighControls": 11,
+          "newHits": 81,
+          "lostHits": 103
+        },
+        "added": 0,
+        "removed": 3,
+        "displacement": 0.06337637968781194,
+        "displacement95": 0.1996274806847948,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9054274703373935,
+            "bias": 0.8323300123933377,
+            "hit": 63
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.1303616658333437,
+            "bias": 0.8688869713064432,
+            "hit": 52
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.5051922468029764,
+            "bias": 0.14361313253255856,
+            "hit": 293
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.3603201540040455,
+            "bias": -1.3288058065541157,
+            "hit": 20
+          }
+        ],
+        "maxChange": 0.3811681652441621
+      }
+    ],
+    "glintRing": [
+      {
+        "family": 0,
+        "rps": 0.0948797072698997,
+        "brier": 0.18213839181475217,
+        "brierHalf": 0.15907046847733747,
+        "pairs": 437,
+        "pairTable": {
+          "onlyEvent": 193,
+          "onlyControl": 0,
+          "both": 25,
+          "neither": 262
+        },
+        "ties": 0,
+        "medianGap": 0.35513278175240887,
+        "mae": 1.0754578134837087,
+        "hits": 321,
+        "lost": 215,
+        "gained": 82,
+        "over90": 48,
+        "controls99": 10,
+        "events90": 387,
+        "events99": 258,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 40,
+        "removed": 8,
+        "displacement": 0.805783622100734,
+        "displacement95": 2.5451067206638815,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6917429608500522,
+            "bias": 0.6080672908524518,
+            "hit": 74
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 0.9124868235468383,
+            "bias": -0.05382442212099332,
+            "hit": 55
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.999475442046542,
+            "bias": -0.6630307597611809,
+            "hit": 182
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.19563535041528,
+            "bias": -2.1717907887613968,
+            "hit": 10
+          }
+        ],
+        "maxChange": 0.9987942117227249
+      },
+      {
+        "family": 1,
+        "rps": 0.08664842055293556,
+        "brier": 0.18356971818121734,
+        "brierHalf": 0.15009767092652188,
+        "pairs": 453,
+        "pairTable": {
+          "onlyEvent": 148,
+          "onlyControl": 0,
+          "both": 20,
+          "neither": 312
+        },
+        "ties": 0,
+        "medianGap": 0.2669467650689432,
+        "mae": 0.9183254371043768,
+        "hits": 383,
+        "lost": 151,
+        "gained": 86,
+        "over90": 42,
+        "controls99": 1,
+        "events90": 316,
+        "events99": 170,
+        "vsFamily0": {
+          "newHighControls": 25,
+          "removedHighControls": 31,
+          "newHits": 154,
+          "lostHits": 92
+        },
+        "added": 32,
+        "removed": 8,
+        "displacement": 0.5615339703350399,
+        "displacement95": 1.8304075496241112,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 1.0867504849395717,
+            "bias": 1.0059050376599437,
+            "hit": 62
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0130776991062524,
+            "bias": 0.508305190154204,
+            "hit": 61
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.646769968526535,
+            "bias": -0.26633670290953854,
+            "hit": 244
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9017718546252425,
+            "bias": -1.8741526008701161,
+            "hit": 16
+          }
+        ],
+        "maxChange": 0.9932820866815746
+      },
+      {
+        "family": 2,
+        "rps": 0.09135761461492689,
+        "brier": 0.18467158345867557,
+        "brierHalf": 0.14437689989356783,
+        "pairs": 441,
+        "pairTable": {
+          "onlyEvent": 180,
+          "onlyControl": 0,
+          "both": 26,
+          "neither": 274
+        },
+        "ties": 0,
+        "medianGap": 0.3397797947958612,
+        "mae": 1.0986561943201567,
+        "hits": 319,
+        "lost": 230,
+        "gained": 75,
+        "over90": 41,
+        "controls99": 8,
+        "events90": 355,
+        "events99": 225,
+        "vsFamily0": {
+          "newHighControls": 12,
+          "removedHighControls": 19,
+          "newHits": 87,
+          "lostHits": 89
+        },
+        "added": 31,
+        "removed": 7,
+        "displacement": 0.8003929596794184,
+        "displacement95": 2.6629930335757344,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.9230554267391479,
+            "bias": 0.835159325162038,
+            "hit": 67
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.1534395296505024,
+            "bias": 0.2992311794522777,
+            "hit": 52
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.9784355611413353,
+            "bias": -0.30484176614516506,
+            "hit": 180
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.796886542284595,
+            "bias": -1.750843021935949,
+            "hit": 20
+          }
+        ],
+        "maxChange": 0.998231839039363
+      },
+      {
+        "family": 3,
+        "rps": 0.08533145229877172,
+        "brier": 0.17891920870150466,
+        "brierHalf": 0.13488593460093332,
+        "pairs": 450,
+        "pairTable": {
+          "onlyEvent": 126,
+          "onlyControl": 0,
+          "both": 3,
+          "neither": 351
+        },
+        "ties": 0,
+        "medianGap": 0.24393762732310464,
+        "mae": 0.9656395127296926,
+        "hits": 352,
+        "lost": 163,
+        "gained": 90,
+        "over90": 9,
+        "controls99": 0,
+        "events90": 251,
+        "events99": 107,
+        "vsFamily0": {
+          "newHighControls": 5,
+          "removedHighControls": 44,
+          "newHits": 137,
+          "lostHits": 106
+        },
+        "added": 6,
+        "removed": 3,
+        "displacement": 0.579557412149842,
+        "displacement95": 2.055434239082509,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 1.125161327905478,
+            "bias": 1.0829516856274104,
+            "hit": 58
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0556495138005644,
+            "bias": 0.6482745264800319,
+            "hit": 52
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.6997473499038319,
+            "bias": -0.22928605996405496,
+            "hit": 229
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9398819499256283,
+            "bias": -1.9173256864409758,
+            "hit": 13
+          }
+        ],
+        "maxChange": 0.9814969126600772
+      }
+    ],
+    "occluded": [
+      {
+        "family": 0,
+        "rps": 0.1687928661578703,
+        "brier": 0.22284300334123194,
+        "brierHalf": 0.25459213081341214,
+        "pairs": 444,
+        "pairTable": {
+          "onlyEvent": 188,
+          "onlyControl": 1,
+          "both": 100,
+          "neither": 191
+        },
+        "ties": 0,
+        "medianGap": 0.19203671890469742,
+        "mae": 1.6745347760288332,
+        "hits": 230,
+        "lost": 294,
+        "gained": 70,
+        "over90": 184,
+        "controls99": 70,
+        "events90": 493,
+        "events99": 332,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 170,
+        "removed": 2,
+        "displacement": 1.550177885266061,
+        "displacement95": 4.158614396307604,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.5725597939116462,
+            "bias": 0.2634102777711116,
+            "hit": 78
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.210404245573845,
+            "bias": -0.275590886538255,
+            "hit": 47
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.8498442521766798,
+            "bias": -1.6369153158946128,
+            "hit": 97
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.924894701603915,
+            "bias": -2.9220788846216537,
+            "hit": 8
+          }
+        ],
+        "maxChange": 0.9951878875726834
+      },
+      {
+        "family": 1,
+        "rps": 0.23084088828130456,
+        "brier": 0.27167158252164,
+        "brierHalf": 0.3213943476248856,
+        "pairs": 437,
+        "pairTable": {
+          "onlyEvent": 135,
+          "onlyControl": 0,
+          "both": 133,
+          "neither": 212
+        },
+        "ties": 0,
+        "medianGap": 0.09112780198743309,
+        "mae": 2.2512111443514473,
+        "hits": 190,
+        "lost": 321,
+        "gained": 63,
+        "over90": 263,
+        "controls99": 96,
+        "events90": 471,
+        "events99": 280,
+        "vsFamily0": {
+          "newHighControls": 110,
+          "removedHighControls": 31,
+          "newHits": 49,
+          "lostHits": 89
+        },
+        "added": 249,
+        "removed": 4,
+        "displacement": 2.1490537064257063,
+        "displacement95": 4.98495280500547,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.691400262008238,
+            "bias": 0.2577051651891126,
+            "hit": 71
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.4077236186580437,
+            "bias": -0.4218462492970243,
+            "hit": 38
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 2.6408296737307566,
+            "bias": -2.5013210930880554,
+            "hit": 78
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 3.662485306725087,
+            "bias": -3.662485306725087,
+            "hit": 3
+          }
+        ],
+        "maxChange": 0.998297238984378
+      },
+      {
+        "family": 2,
+        "rps": 0.09778347220799068,
+        "brier": 0.16527775223235705,
+        "brierHalf": 0.1553933944451027,
+        "pairs": 450,
+        "pairTable": {
+          "onlyEvent": 232,
+          "onlyControl": 1,
+          "both": 39,
+          "neither": 208
+        },
+        "ties": 0,
+        "medianGap": 0.43848730429793503,
+        "mae": 1.0727894478108029,
+        "hits": 340,
+        "lost": 220,
+        "gained": 86,
+        "over90": 70,
+        "controls99": 11,
+        "events90": 453,
+        "events99": 281,
+        "vsFamily0": {
+          "newHighControls": 3,
+          "removedHighControls": 117,
+          "newHits": 151,
+          "lostHits": 41
+        },
+        "added": 57,
+        "removed": 4,
+        "displacement": 0.8419411836617832,
+        "displacement95": 2.8180897604467168,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.5922136233997398,
+            "bias": 0.3372685463522329,
+            "hit": 80
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.0826973053324886,
+            "bias": 0.16397609971666088,
+            "hit": 61
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 0.997422385685439,
+            "bias": -0.6980274430708543,
+            "hit": 186
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 1.9803435909595606,
+            "bias": -1.9546765341375538,
+            "hit": 13
+          }
+        ],
+        "maxChange": 0.9766345848329365
+      },
+      {
+        "family": 3,
+        "rps": 0.13128845103545042,
+        "brier": 0.20224046459919712,
+        "brierHalf": 0.1637441396544019,
+        "pairs": 445,
+        "pairTable": {
+          "onlyEvent": 180,
+          "onlyControl": 0,
+          "both": 51,
+          "neither": 249
+        },
+        "ties": 0,
+        "medianGap": 0.24499693821734136,
+        "mae": 1.3745366757520743,
+        "hits": 282,
+        "lost": 240,
+        "gained": 97,
+        "over90": 104,
+        "controls99": 19,
+        "events90": 392,
+        "events99": 212,
+        "vsFamily0": {
+          "newHighControls": 33,
+          "removedHighControls": 113,
+          "newHits": 112,
+          "lostHits": 60
+        },
+        "added": 98,
+        "removed": 0,
+        "displacement": 1.2017597725015456,
+        "displacement95": 3.80236073979758,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6179506898277399,
+            "bias": 0.3428552294480584,
+            "hit": 76
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.088890854862028,
+            "bias": 0.12441089263693442,
+            "hit": 57
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.4129791781804455,
+            "bias": -1.1813755755038016,
+            "hit": 143
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.5796814508494017,
+            "bias": -2.5796814508494017,
+            "hit": 6
+          }
+        ],
+        "maxChange": 0.9913581607397646
+      }
+    ],
+    "hiddenQuality": [
+      {
+        "family": 0,
+        "rps": 0.1648381611411526,
+        "brier": 0.21955518300927468,
+        "brierHalf": 0.2486388758785496,
+        "pairs": 446,
+        "pairTable": {
+          "onlyEvent": 188,
+          "onlyControl": 0,
+          "both": 99,
+          "neither": 193
+        },
+        "ties": 0,
+        "medianGap": 0.2004441635748494,
+        "mae": 1.640636988041406,
+        "hits": 231,
+        "lost": 291,
+        "gained": 68,
+        "over90": 179,
+        "controls99": 69,
+        "events90": 488,
+        "events99": 332,
+        "vsFamily0": {
+          "newHighControls": 0,
+          "removedHighControls": 0,
+          "newHits": 0,
+          "lostHits": 0
+        },
+        "added": 165,
+        "removed": 2,
+        "displacement": 1.511841923012037,
+        "displacement95": 4.12518647375511,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.5913648111334144,
+            "bias": 0.27917928683442617,
+            "hit": 76
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.2355709975101938,
+            "bias": -0.21911000153822247,
+            "hit": 45
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.7982581327485834,
+            "bias": -1.5407210625162604,
+            "hit": 101
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.8091659318372812,
+            "bias": -2.806010204486315,
+            "hit": 9
+          }
+        ],
+        "maxChange": 0.9953367160633206
+      },
+      {
+        "family": 1,
+        "rps": 0.22641022141157455,
+        "brier": 0.26784359022671156,
+        "brierHalf": 0.3130633806288922,
+        "pairs": 438,
+        "pairTable": {
+          "onlyEvent": 134,
+          "onlyControl": 0,
+          "both": 131,
+          "neither": 215
+        },
+        "ties": 0,
+        "medianGap": 0.09351159086136984,
+        "mae": 2.2285831717557363,
+        "hits": 189,
+        "lost": 322,
+        "gained": 63,
+        "over90": 255,
+        "controls99": 91,
+        "events90": 462,
+        "events99": 268,
+        "vsFamily0": {
+          "newHighControls": 107,
+          "removedHighControls": 31,
+          "newHits": 52,
+          "lostHits": 94
+        },
+        "added": 241,
+        "removed": 4,
+        "displacement": 2.1212593289553356,
+        "displacement95": 4.987333484664597,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.7204421398239123,
+            "bias": 0.28525462604119417,
+            "hit": 71
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.4171827165074284,
+            "bias": -0.36325425024752267,
+            "hit": 35
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 2.6094760788042617,
+            "bias": -2.440819215935759,
+            "hit": 80
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 3.5646038486047416,
+            "bias": -3.5646038486047416,
+            "hit": 3
+          }
+        ],
+        "maxChange": 0.9982793777890038
+      },
+      {
+        "family": 2,
+        "rps": 0.11583288783474191,
+        "brier": 0.1784658656941944,
+        "brierHalf": 0.17986037654376497,
+        "pairs": 448,
+        "pairTable": {
+          "onlyEvent": 224,
+          "onlyControl": 1,
+          "both": 46,
+          "neither": 209
+        },
+        "ties": 0,
+        "medianGap": 0.36830034334382944,
+        "mae": 1.266884270830971,
+        "hits": 294,
+        "lost": 259,
+        "gained": 79,
+        "over90": 91,
+        "controls99": 25,
+        "events90": 445,
+        "events99": 279,
+        "vsFamily0": {
+          "newHighControls": 2,
+          "removedHighControls": 90,
+          "newHits": 108,
+          "lostHits": 45
+        },
+        "added": 79,
+        "removed": 5,
+        "displacement": 1.0798667576377234,
+        "displacement95": 3.6118428026331553,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.6815639934972743,
+            "bias": 0.339896974072292,
+            "hit": 83
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.2242703574716005,
+            "bias": 0.12426651692998954,
+            "hit": 50
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.246419877225391,
+            "bias": -0.889978298083512,
+            "hit": 146
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.1184726794574487,
+            "bias": -2.0858238372554676,
+            "hit": 15
+          }
+        ],
+        "maxChange": 0.989993461756967
+      },
+      {
+        "family": 3,
+        "rps": 0.15802135520357818,
+        "brier": 0.22168056239365916,
+        "brierHalf": 0.19086449570894237,
+        "pairs": 448,
+        "pairTable": {
+          "onlyEvent": 160,
+          "onlyControl": 1,
+          "both": 72,
+          "neither": 247
+        },
+        "ties": 0,
+        "medianGap": 0.1801438709667602,
+        "mae": 1.6391151336178655,
+        "hits": 234,
+        "lost": 273,
+        "gained": 82,
+        "over90": 144,
+        "controls99": 33,
+        "events90": 392,
+        "events99": 216,
+        "vsFamily0": {
+          "newHighControls": 38,
+          "removedHighControls": 73,
+          "newHits": 66,
+          "lostHits": 63
+        },
+        "added": 138,
+        "removed": 0,
+        "displacement": 1.503839849863398,
+        "displacement95": 4.282770720949252,
+        "duration": [
+          {
+            "from": 0,
+            "until": 3,
+            "n": 110,
+            "mae": 0.724726474537347,
+            "bias": 0.34820164000320725,
+            "hit": 70
+          },
+          {
+            "from": 3,
+            "until": 6,
+            "n": 178,
+            "mae": 1.25360452525877,
+            "bias": 0.01144330038126497,
+            "hit": 46
+          },
+          {
+            "from": 6,
+            "until": 8,
+            "n": 478,
+            "mae": 1.7515408389495455,
+            "bias": -1.4983074566884416,
+            "hit": 112
+          },
+          {
+            "from": 8,
+            "until": 10,
+            "n": 96,
+            "mae": 2.841866734016127,
+            "bias": -2.8383041022763194,
+            "hit": 6
+          }
+        ],
+        "maxChange": 0.9936738174583297
+      }
+    ]
+  },
+  "optical": {
+    "clean": {
+      "meanMix": 0.2425994873046875,
+      "fractionAboveHalf": 0.0014883563853800297
+    },
+    "levels": {
+      "meanMix": 0.2452646940946579,
+      "fractionAboveHalf": 0.001551780616864562
+    },
+    "temporal": {
+      "meanMix": 0.24260811507701874,
+      "fractionAboveHalf": 0.0014936417574062943
+    },
+    "combined": {
+      "meanMix": 0.24527469277381897,
+      "fractionAboveHalf": 0.001549666514620185
+    },
+    "halo": {
+      "meanMix": 0.2425994873046875,
+      "fractionAboveHalf": 0.0014883563853800297
+    },
+    "shaft": {
+      "meanMix": 0.2425994873046875,
+      "fractionAboveHalf": 0.0014883563853800297
+    },
+    "both": {
+      "meanMix": 0.2425994873046875,
+      "fractionAboveHalf": 0.0014883563853800297
+    },
+    "low": {
+      "meanMix": 0.23894202709197998,
+      "fractionAboveHalf": 0.0011913193156942725
+    },
+    "jitter": {
+      "meanMix": 0.24490970373153687,
+      "fractionAboveHalf": 0.0015718649374321103
+    },
+    "lowJitter": {
+      "meanMix": 0.24142813682556152,
+      "fractionAboveHalf": 0.0012526294449344277
+    },
+    "global": {
+      "meanMix": 0.2425994873046875,
+      "fractionAboveHalf": 0.0014883563853800297
+    },
+    "glint": {
+      "meanMix": 0.29359835386276245,
+      "fractionAboveHalf": 0.04657667502760887
+    },
+    "ring": {
+      "meanMix": 0.23934239149093628,
+      "fractionAboveHalf": 0.0006722973193973303
+    },
+    "glintRing": {
+      "meanMix": 0.28936639428138733,
+      "fractionAboveHalf": 0.03631145507097244
+    },
+    "occluded": {
+      "meanMix": 0.23707279562950134,
+      "fractionAboveHalf": 0.03216562047600746
+    },
+    "hiddenQuality": {
+      "meanMix": 0.26489487290382385,
+      "fractionAboveHalf": 0.01108656357973814
+    }
+  }
+}
