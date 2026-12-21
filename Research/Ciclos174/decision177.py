@@ -57,10 +57,11 @@ def quality_fit(x, y, base):
     z = quality(x).transpose(1, 0, 2)
     coef = np.zeros((38, z.shape[2], 39))
     targets = np.eye(39)[y]
-    for i in range(65):
+    step = 1.8 / (3 + np.linalg.eigvalsh(z.transpose(0, 2, 1) @ z).max())
+    for i in range(120):
         pred = normalize(np.exp(z @ coef) * base)
         grad = z.transpose(0, 2, 1) @ (pred - targets)
-        coef -= 0.004 * (grad + 1.5 * coef)
+        coef -= step * (grad + 1.5 * coef)
     return coef
 
 
