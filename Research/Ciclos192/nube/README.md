@@ -78,3 +78,5 @@ En un [análisis posterior de coherencia](Coherencia.json) se invirtió el orden
 Los cuatro procesos L4 completaron 25.600 pasos de entrenamiento, con 2.457.600 presentaciones de perfiles contando las repeticiones. Los cuatro intervalos de entrenamiento se solaparon durante 58,97 s. Este cálculo no indica la ocupación de los núcleos de cada GPU. La compilación duró 542,11 s. Cada tarea tuvo un límite de 900 s y cero reintentos.
 
 El cálculo de cómputo por duración del servicio y compilación fue de 0,1715 USD. Incluida la espera del cliente en cada región se estiman 0,3287 USD. El acumulado desde el ciclo 77 se estima en 23,5063 USD sobre un presupuesto de 100 USD. Se mantienen los supuestos de precios previos, sin almacenamiento, transferencia, impuestos, conversión ni ajustes de facturación.
+
+Se confirmó la retirada de los dos trabajos de Cloud Run, dos contenedores privados de almacenamiento, dos cuentas temporales y el repositorio de imágenes. El inventario final de servicios habilitados y vinculaciones de cuentas de servicio en el proyecto coincidió con el previo.
