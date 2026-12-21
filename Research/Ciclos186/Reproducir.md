@@ -11,6 +11,7 @@ python3.12 -B sello190.py
 python3.12 -B nube/auditar.py
 python3.12 -B comparar191.py
 python3.12 -B auditar191.py
+python3.12 -B bordes191.py
 python3.12 -B exportar191.py
 python3.12 -B panel191.py
 ```

@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 186–190](Research/Ciclos186/README.md) estudiaron detenciones emparejadas, pronóstico del color, intervalos de 125 ms y gradientes orientados. En 864 recuperaciones simuladas el 190 acertó en 153 de 165 cifras frente a 137 de 143 del 178, con cero falsos observados en 1.056 controles. La precisión bajó del 95,8 % al 92,7 % y aumentaron los errores de un segundo o más. Se conserva el lector anterior. [Explorar las curvas y el sesgo temporal](Research/Ciclos186/Panel.html) · [Resultados por video](Research/Ciclos186/Tomas.csv).
+
 Los [ciclos 180–184](Research/Ciclos180/README.md) compararon ocho redes y la corroboración óptica en 240 manos simuladas nuevas. El 184 acertó en 149 de 168 cifras y el 178 en 142 de 159. Ambos dieron cero falsos en 1.056 controles y en los 96 controles de un ensayo adicional. El 184 perdió precisión entre cifras y un acierto en el reto lento. Se conserva el lector anterior. [Explorar el contraste y los errores](Research/Ciclos180/Panel.html) · [Ver el examen 185](Research/Ciclos180/Resultado.json).
 
 Los [ciclos 174–178](Research/Ciclos174/README.md) combinaron ocho redes de predicción temporal con un filtro de 1.387 trayectorias y probaron el valor de seguir observando. En 864 recuperaciones simuladas el 178 acertó en 152 de 175 cifras, frente a 132 de 156 del 172. Ambos dieron cero falsos en 1.056 controles nuevos. El 178 queda como candidato de investigación. En el banco principal la precisión entre cifras bajó. Falta verificarlo en grabaciones físicas. [Explorar las predicciones](Research/Ciclos174/Panel.html) · [Consultar el examen 179](Research/Ciclos174/Resultado.json).

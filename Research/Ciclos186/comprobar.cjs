@@ -17,6 +17,7 @@ assert((await p.locator('#info').innerText()).includes('Sin cruce'))}
 await p.click('#prev');await p.click('#positive');
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&!/NaN|undefined|Infinity/.test(document.body.innerText)))}
 assert.equal(await p.locator('#arms tr').count(),6);
+for(const k of ['red','178','182','190']){await p.selectOption('#version',k);assert.equal(await p.locator('.biasrow i').count(),8);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))}
 assert.deepEqual(errors,[]);if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+width+'.png',fullPage:true});
 console.log(width,'siete grupos, cinco filtros y dos curvas sin conexión');await p.close();}
 }finally{await b.close()}})();

@@ -35,7 +35,12 @@ def make():
                     n=sample(s),
                 )
             )
-    data = dict(rows=pairs, metrics=load("Resultado"), arms=load("Brazos"))
+    data = dict(
+        rows=pairs,
+        bias=load("Bordes")["exam"],
+        metrics=load("Resultado"),
+        arms=load("Brazos"),
+    )
     (ROOT / "Panel.html").write_text(
         (ROOT / "Panel.in.html")
         .read_text()
