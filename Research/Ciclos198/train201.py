@@ -151,8 +151,10 @@ def train(index, data, device, steps=3200, batch=96, limit=200.0):
             and torch.all(y[j, 3] == y[pool, 3])
         )
 
+    generator = torch.Generator(device=device).manual_seed(201302 + index % 2)
+
     def sample(pool, n):
-        return pool[torch.randint(len(pool), (n,), device=device)]
+        return pool[torch.randint(len(pool), (n,), device=device, generator=generator)]
 
     opt = torch.optim.AdamW(
         model.parameters(), lr=0.001, weight_decay=0.01, fused=device == "cuda"
