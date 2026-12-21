@@ -36,3 +36,9 @@ unset DEVICE67
 Los resultados se guardan en build/ciclos186/ventanas por campaña. Los archivos NPZ incluyen x y keys en el orden de los perfiles con seguimiento del reto. La caché de extracción corregida se llama retardo. Para una comprobación independiente se debe usar un directorio de construcción nuevo. El programa [anticipar.py](anticipar.py) permite calcular el 191 mientras se completan sus videos. En la evaluación se conserva la ausencia de medición de los fallos de seguimiento.
 
 El control de 149 incluye además una comparación descriptiva opcional con la geometría interpolada del piloto si existe el archivo 149interpolado.npz. El archivo auxiliar se puede regenerar con [control149.py](control149.py). La opción posterior de intermedio se reserva para ese control. El archivo definitivo 149.npz usa siempre la geometría precedente.
+
+## Controles sobre los datos de desarrollo
+
+En la [campaña 149](Auditoria149.json) se registraron 768 videos. Las 38 ventanas originales de cada uno reproducen exactamente los perfiles históricos. Las 28.416 observaciones añadidas difieren de la media aritmética de sus vecinas. Al retirar la coordenada futura, la mediana del cambio absoluto por variable en estas observaciones fue 0,00859 y el percentil 95 fue 0,17506. El cambio medido en perfiles no equivale a un cambio de la fecha del T90.
+
+Se [releyeron tres MP4](Relectura149.json) sin consultar la caché de ventanas intermedias. Las nuevas matrices coincidieron exactamente con las almacenadas. El programa [repetir188.py](repetir188.py) toma el primer perfil, el central y el último de cada campaña indicada.
