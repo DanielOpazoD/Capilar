@@ -32,6 +32,12 @@ El error temporal se calcula entre los 862 cruces verdaderos, incluso cuando el 
 
 Dos cálculos adicionales miden el margen de mejora utilizando la respuesta conocida. El primero elige la mejor de las dos medias para cada caso. El segundo proyecta la fecha verdadera sobre el intervalo entre ambas medias. Este último mide el límite de cualquier combinación convexa de esas dos medias fijas. Si ambas fechas se adelantan o retrasan en al menos medio segundo en el mismo sentido, ajustar solo la ponderación no puede corregir ese caso. Estos límites teóricos sirven para orientar la investigación.
 
+## Prueba de sensibilidad
+
+Se [perturba](impulsos.py) una ventana interior de cada uno de los 1.915 perfiles de selección, primero en la zona central y después en las 13 zonas a la vez. Se mantienen las referencias exteriores, las demás variables y los pesos. El impulso de ±0,12 en el canal verde equivale a multiplicar la señal lineal más 0,012 por exp(±0,03), según el [procesamiento de color](../../Ciclos168/campo168.py). La ventana y el signo se sortean una sola vez por perfil, independientemente del T90. Es una prueba de sensibilidad a una perturbación artificial en las entradas de la red. Queda fuera el procesamiento de cámara y de video.
+
+Tras la estabilización, la zona central conservó en promedio el 63,86 % de la magnitud del impulso aislado y el 100 % del común, medido en la propia ventana. La suma de los cambios absolutos en las dos ventanas contiguas alcanzó respectivamente el 19,83 % y el 2,62 % de la amplitud inyectada. El suavizado redistribuye parte del cambio en el tiempo. Además, las ramas robustas ven tanto la señal corregida como la original. Una atenuación en la señal corregida no garantiza por sí sola una ganancia de estabilidad en la salida.
+
 ## Reproducción
 
 Desde esta carpeta se puede verificar la integridad de los archivos y las cuentas con la biblioteca estándar de Python. Para reproducir la inferencia se necesitan NumPy y PyTorch, y para recalcular las métricas también se requiere el banco local de 213.
@@ -40,4 +46,5 @@ Desde esta carpeta se puede verificar la integridad de los archivos y las cuenta
 python3 auditar.py
 python3 -B comprobar.py
 python3 -B comprobar.py --banco ../../../build/ciclos210/banco213.npz
+python3 -B impulsos.py --banco ../../../build/ciclos210/banco213.npz
 ```

@@ -16,6 +16,27 @@ def sha(path):
     return hashlib.sha256((HERE / path).read_bytes()).hexdigest()
 
 
+def verify_impulses(cards, cpu, digest):
+    doc = read("Impulsos.json")
+    assert doc["input"] == digest and doc["seed"] == 213613
+    assert doc["amplitude"] == 0.12
+    assert doc["profiles"] == 1915 and doc["crossings"] == 862
+    assert [s["zones"] for s in doc["stabilize"]] == [1, 13]
+    assert math.isclose(doc["stabilize"][1]["centerRelative"], 1, abs_tol=2e-5)
+    assert len(doc["results"]) == 8
+    for row, card, ref in zip(doc["results"], cards, cpu):
+        assert row["index"] == card["index"] and row["sha256"] == card["sha256"]
+        assert [z["zones"] for z in row["tests"]] == [1, 13]
+        hits = sum(z["hit"] for z in ref["strata"])
+        for z in row["tests"]:
+            assert 0 <= z["timeShiftOverHalf"] <= 862
+            assert 0 <= z["lost"] <= hits and 0 <= z["gained"] <= 862 - hits
+            assert 0 <= z["removedHighControls"] <= ref["controlsOver90"]
+            assert 0 <= z["addedHighControls"] <= 1053 - ref["controlsOver90"]
+            assert 0 <= z["crossDiff"] <= 1 and 0 <= z["crossDiffP95"] <= 1
+            assert 0 <= z["timeDiff"] < 10 and 0 <= z["timeDiffP95"] < 10
+
+
 def verify():
     info = read("Nube.json")
     cards = read("Entrenamiento.json")
@@ -134,6 +155,7 @@ def verify():
         group = (card["group"], card["worker"])
         assert group == divmod(i % 4, 2)
         pairs.setdefault(group, []).append(card)
+    verify_impulses(cards, cpu, matrix["input"])
     assert info["steps"] == sum(c["steps"] for c in cards)
     assert info["presentations"] == sum(c["examples"] for c in cards)
     assert len(pairs) == 4 and info["gpu"] == {"NVIDIA L4": 4}
