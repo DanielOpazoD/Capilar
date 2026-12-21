@@ -20,7 +20,7 @@ def compare(r, k):
 
 
 def summary(rows, key):
-    errors, fp = zip(*(compare(r, key) for r in rows))
+    errors, fp = zip(*(compare(r, key) for r in rows)) if rows else ([], [])
     e = np.array(errors)
     v = np.isfinite(e)
     pos = sum(r["T"] is not None for r in rows)
