@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 198–202](Research/Ciclos198/README.md) evaluaron seguimiento por ventanas, señales débiles y varias distribuciones temporales. El 202 acertó 148 de 158 tiempos válidos en 864 recuperaciones simuladas. Tuvo un falso en 1.056 controles, compartido con los lectores anteriores. Se conserva 178 como referencia. [Laboratorio interactivo](Research/Ciclos198/Panel.html) · [Tabla por video](Research/Ciclos198/Tomas.csv).
+
 Los [ciclos 192–196](Research/Ciclos192/README.md) compararon ocho redes, seis formas de recuperación y un filtro de confianza. En el examen 197 simulado, 196 y 190 midieron las mismas 178 de 864 recuperaciones, con 153 y 155 aciertos respectivamente y cero falsos en 1.056 controles. Se conserva 178 como referencia. [Laboratorio interactivo](Research/Ciclos192/Panel.html) · [Tabla de 1.920 videos](Research/Ciclos192/Tomas.csv).
 
 Los [ciclos 186–190](Research/Ciclos186/README.md) estudiaron detenciones emparejadas, pronóstico del color, intervalos de 125 ms y gradientes orientados. En 864 recuperaciones simuladas el 190 acertó en 153 de 165 cifras frente a 137 de 143 del 178, con cero falsos observados en 1.056 controles. La precisión bajó del 95,8 % al 92,7 % y aumentaron los errores de un segundo o más. Se conserva el lector anterior. [Explorar las curvas y el sesgo temporal](Research/Ciclos186/Panel.html) · [Resultados por video](Research/Ciclos186/Tomas.csv).

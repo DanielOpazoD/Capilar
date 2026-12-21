@@ -12,6 +12,7 @@ python3.12 -B nube/auditar.py
 python3.12 -B registro/auditar.py
 python3.12 -B comparar203.py
 python3.12 -B desglosar203.py
+python3.12 -B caso203.py
 python3.12 -B exportar203.py
 python3.12 -B panel203.py
 ```

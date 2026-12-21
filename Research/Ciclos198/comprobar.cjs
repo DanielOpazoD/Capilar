@@ -11,7 +11,7 @@ for(const width of [375,1120]){
  for(const k of ['total','base','alto','transferencia','lognormal','gompertz','estres']){
    await p.selectOption('#stage',k);assert.equal(await p.locator('#arms tr').count(),6);assert(await valid());
  }
- await p.click('#prev');assert.equal(await p.locator('#pair').innerText(),'48 / 48');
+ await p.click('#prev');await p.click('#prev');assert.equal(await p.locator('#pair').innerText(),'48 / 48');
  await p.click('#next');assert.equal(await p.locator('#pair').innerText(),'1 / 48');
  for(const k of ['prefix','red'])for(const m of ['1','0']){
    await p.click('#'+k);await p.selectOption('#law',m);
@@ -25,7 +25,7 @@ for(const width of [375,1120]){
      return true;
    },[k,m]));assert(await valid());
  }
- await p.click('#next');
+ await p.click('#next');await p.click('#next');assert.equal(await p.locator('#chart polyline').count(),2);
  assert.deepEqual(errors,[]);if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/'+width+'.png',fullPage:true});
  console.log(width,'15 escenarios, 7 análisis y 96 parejas en ambos modos');await p.close();
 }

@@ -25,6 +25,10 @@ select,button{font:inherit;font-weight:600;border:1px solid #c3d3d9;background:w
 <small>¹ Error absoluto medio. Un acierto exige menos de 0,50 s de error. La cobertura usa todas las recuperaciones y la precisión solo las medidas válidas. Cuenta como falso positivo informar un cruce en un control o anunciarlo antes de que ocurra.</small>
 <div class="note" id="change"></div>
 <details><summary>¿Se cumplieron los objetivos del examen?</summary><p id="decision"></p><p id="compare"></p></details>
+<details><summary>¿Por qué se informó un cruce en un control?</summary>
+<p>El control llegó al 89,65 % y se detuvo. El 202 calculó 1,60 s y todos los comparadores aceptaron la misma toma. En el video emparejado sí hubo cruce, a los 1,77 s, y el 202 estimó 1,76 s.</p>
+<p>El control heredó una decisión del 190. Su puntuación de cruce fue inferior al límite exigido a los casos nuevos. Siete decisiones heredadas quedaron por debajo de ese límite, incluido este falso y seis aciertos. Esta revisión corresponde al examen completo.</p>
+</details>
 </section>
 <section>
 <header><h2>¿Qué cambia si se detiene el relleno?</h2>
@@ -34,7 +38,7 @@ select,button{font:inherit;font-weight:600;border:1px solid #c3d3d9;background:w
 <div class="grid">
 <div><div class="key"><span style="--c:#006c61">Con cruce</span><span style="--c:#bd5718">Detenido</span><span style="--c:#607587">T90 del simulador</span></div>
 <svg id="chart" role="img" aria-label="Probabilidad acumulada de cruce en función del tiempo"></svg>
-<div class="rail"><button id="prev" aria-label="Anterior">−</button><input type="range" min="0" max="47" value="0" aria-label="Mano" id="slider"><span id="pair"></span><button id="next" aria-label="Siguiente">+</button></div>
+<div class="rail"><button id="prev" aria-label="Anterior">−</button><input type="range" min="0" max="47" value="1" aria-label="Mano" id="slider"><span id="pair"></span><button id="next" aria-label="Siguiente">+</button></div>
 </div><div id="info" class="details" aria-live="polite"></div></div>
 <small id="explain"></small><small>La probabilidad de cruce y el porcentaje de color recuperado son magnitudes distintas. La regla de admisión incorpora más información que estas curvas. Una traza ausente indica que no hubo perfil utilizable.</small>
 </section>
