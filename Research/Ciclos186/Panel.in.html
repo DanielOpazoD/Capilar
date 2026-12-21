@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 190 · Recuperación o detención</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#112f40;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:18px 28px 40px;margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #cedcde;padding:2px 0 16px;margin-bottom:24px}nav b{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.6px}.tag{font-size:13px;font-weight:600;background:#e3edf0;color:#38576a;border-radius:6px;padding:6px 12px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.16;letter-spacing:-1.35px;margin:0 0 7px}h2{font-size:20px;letter-spacing:-.55px;margin:0}h3{font-size:16px;margin:0}p,small{color:#476577;margin:6px 0 12px}small{display:block;font-size:13px}section{background:white;border:1px solid #d9e3e5;border-radius:16px;padding:22px;margin:16px 0}
+select,button{font:inherit;font-weight:600;border:1px solid #c3d3d9;background:white;color:#193f50;padding:9px 12px;border-radius:8px;max-width:100%;cursor:pointer}button:hover,button:focus{background:#e9f5f1}button[aria-pressed=true]{color:white;background:#006c61;border-color:#006c61}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.cards div{padding:15px;background:#f1f5f7;border-radius:10px}.cards div:first-child{background:#e5f4ef;color:#00665d}.cards b{font-size:27px;display:block;letter-spacing:-.7px}.cards small{margin:0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #e3eaed}th{color:#476677;font-size:13px}th:first-child,td:first-child{text-align:left}.active{background:#e8f5f1;font-weight:650}.scroll{overflow-x:auto}.note{background:#f1f6f7;padding:10px 14px;margin:13px 0 0;border-radius:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);gap:18px;align-items:center}.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#496475;margin-top:10px}.key span:before{display:inline-block;content:'';width:22px;border-top:3px solid var(--c);vertical-align:middle;margin-right:6px}.key span:last-child:before{border-top-style:dashed}
+#chart{display:block;width:100%;margin-top:10px}.details{background:#f5f8f9;padding:16px;border-radius:10px}.details b{font-size:23px;letter-spacing:-.5px;display:block}.details small{margin:10px 0 0}.details hr{height:1px;background:#d3e1e4;border:0;margin:12px 0}.rail{display:flex;gap:10px;align-items:center;margin:6px 0}input{accent-color:#006c61;min-width:0;flex:1}#pair{font-size:14px;min-width:76px;text-align:center}a{color:#00675e}summary{font-weight:600;cursor:pointer}details{margin-top:12px}footer{color:#536d7b;font-size:13px}
+@media(max-width:750px){main{padding:12px}section{padding:14px}.grid{grid-template-columns:minmax(0,1fr);gap:6px}.cards{grid-template-columns:repeat(2,1fr)}.cards div{padding:11px}.cards b{font-size:22px}nav b{font-size:17px}.tag{font-size:11px}select{width:100%}.rail button{padding:6px 10px}.details b{font-size:20px}.key{gap:8px;font-size:12px}th,td{font-size:12px}}
+</style>
+<main>
+<nav><b><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#006c61"/><path d="M7 25C19 25 12 11 23 11H29" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>Capilar 190</b><span class="tag">Examen 191 · Simulación</span></nav>
+<h1>¿El color volvió o se detuvo?</h1>
+<p>Compara los lectores sobre las mismas manos y explora qué anticipó la red un segundo antes.</p>
+<section><header><h2>Resultados por escenario</h2><select id="bank" aria-label="Escenario"><option value="total">Todas las manos</option><option value="principal">Grupo principal</option><option value="deriva">Deriva de iluminación</option><option value="estres">Reto lento · 6 a menos de 8 s</option><option value="base">Reto lento · Contraste base</option><option value="alto">Reto lento · Contraste aumentado</option><option value="sinPiloto">Sin las tres manos piloto</option></select></header>
+<div class="cards" id="cards"></div><div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>Errores ≥1 s</th><th>Falsos</th><th>Manos con cifra</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note" id="msg"></p><small>La cobertura incluye todas las recuperaciones. La precisión mide la proporción de cifras válidas con error absoluto inferior a 0,50 s. Una raya indica que no hay cifras.</small></section>
+<section><header><h2>Una mano, dos desenlaces</h2><select id="subset" aria-label="Parejas"><option value="all">Todas las parejas</option><option value="normal">Contraste base</option><option value="high">Contraste aumentado</option><option value="inverted">Puntuación invertida o empate</option><option value="yes">Con cifra</option></select></header>
+<p>Dos videos comparten mano, cámara y comienzo. En uno se alcanza el T90. En el otro la recuperación se detiene antes. Cada video se analiza por separado.</p>
+<div class="line"><div><button id="positive" aria-pressed="true">Recuperación</button> <button id="negative" aria-pressed="false">Detención</button></div><small id="scenario"></small></div>
+<div class="grid"><div><div class="key"><span style="--c:#007769">Color observado</span><span style="--c:#bc681b">Pronóstico de control a 1 s</span></div><svg id="chart" role="img" aria-label="Evolución del contraste de color contra el pronóstico"></svg>
+<div class="rail"><button id="prev" aria-label="Pareja anterior">←</button><input id="n" type="range" value="0" min="0" aria-label="Número de pareja"><button id="next" aria-label="Pareja siguiente">→</button><b id="pair"></b></div></div>
+<div class="details" id="info"></div></div><small>El eje vertical muestra el contraste verde menos rojo corregido por dos referencias, en unidades logarítmicas. Cada predicción se hace un segundo antes de su punto en la curva. El seguimiento anatómico utiliza la película completa.</small></section>
+<section><h2>¿Qué aporta cada cambio?</h2><p>Reto lento con 384 recuperaciones y sus controles. Estas puntuaciones evalúan redes antes del filtro final. Un valor menor en Brier y RPS indica menos error.</p>
+<div class="scroll"><table><thead><tr><th>Variante</th><th>Brier</th><th>RPS</th><th>Parejas ordenadas</th><th>Controles &gt;90 puntos</th></tr></thead><tbody id="arms"></tbody></table></div>
+<p class="note" id="forecast"></p><details><summary>Cómo interpretar el experimento</summary><p>La red pareada compara recuperaciones con detenciones durante el entrenamiento. La siguiente incorpora el error de predicción del color. La de orientación conserva además información direccional. La fila de 125 ms usa la red de pronóstico en dos secuencias alternadas. La puntuación indica cuánto respaldo da la red a la existencia de un cruce. Es diferente del porcentaje de color recuperado.</p></details></section>
+<footer>Investigación con videos simulados · Sin validación clínica · <a href="README.md">Informe y límites</a> · <a href="Reproducir.md">Reproducción</a> · <a href="Tomas.csv" download>Tabla CSV</a></footer></main>
+<script>
+const db=DATA191,$=id=>document.getElementById(id),fmt=(v,n=2)=>v==null?'—':v.toFixed(n).replace('.',','),pct=v=>v==null?'—':fmt(v*100,1)+' %',sec=v=>v==null?'—':fmt(v,3)+' s';
+const tr=(a,b=false)=>'<tr class="'+(b?'active':'')+'">'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+function metrics(){
+const s=db.metrics.sets[$('bank').value],q=s[190];
+$('cards').innerHTML=[['Cobertura · 190',pct(q.coverage),q.valid+' de '+q.positive],['Precisión',pct(q.precision),q.hit+' aciertos'],['Error medio',sec(q.mae),'Absoluto'],['Falsos positivos',q.fp,q.controls+' controles']].map(t=>'<div><small>'+t[0]+'</small><b>'+t[1]+'</b><small>'+t[2]+'</small></div>').join('');
+$('table').innerHTML=[178,182,184,190].map(k=>{const a=s[k];return tr([k,a.valid,a.hit,pct(a.precision),sec(a.mae),a.large,a.fp,a.measuredHands],k===190)}).join('');
+$('msg').textContent=q.hands+' manos simuladas. El 178 acertó en '+s[178].hit+' de '+s[178].positive+' recuperaciones. El 190 acertó en '+q.hit+' y dejó '+(q.positive-q.valid)+' sin cifra válida.'}
+const arms=db.arms.estres;
+$('arms').innerHTML=['uniforme','pareada','pronostico','doble','angular','conjunto'].map((k,i)=>{const v=arms[k];return tr([['Base','Pérdida pareada','Pronóstico de control','Dos fases · 125 ms','Orientación espacial','Promedio de ocho redes'][i],fmt(v.brier,4),fmt(v.rps,4),v.ordered+' / '+v.pairs,v.control90])}).join('');
+$('forecast').textContent='Al predecir los controles a un segundo, mantener el último color produjo un error medio de '+fmt(arms.control.flat,4)+' y la red de '+fmt(arms.control.learned,4)+'. La red redujo el error en '+arms.control.wins+' de '+arms.control.n+' controles.';
+let list=db.rows,side='p';
+function subset(){
+const test={all:r=>true,normal:r=>r.contrast===1,high:r=>r.contrast>1,inverted:r=>r.p.q<=r.n.q,yes:r=>r.p.date!=null};
+list=db.rows.filter(test[$('subset').value]);$('n').max=Math.max(0,list.length-1);$('n').value=0;draw()}
+function draw(){
+const idx=+$('n').value,r=list[idx];
+$('positive').setAttribute('aria-pressed',side==='p');$('negative').setAttribute('aria-pressed',side==='n');
+$('pair').textContent=(list.length?idx+1:0)+' / '+list.length;
+if(!r){$('chart').innerHTML='';$('scenario').textContent='';$('info').textContent='Sin parejas en este grupo.';return}
+const a=r[side],t=a.date;
+$('scenario').textContent='Mano '+r.hand+' · '+['Estable','Luz','Movimiento','Ambos'][r.scene]+' · Contraste ×'+fmt(r.contrast);
+$('info').innerHTML='<h3>Capilar 190</h3><b>'+(t==null?'Sin cifra':t>=8?'≥8 s':fmt(t)+' s')+'</b><small>T90 de referencia</small><b>'+(side==='p'?fmt(r.t)+' s':'Sin cruce')+'</b><hr><small>Puntuación de cruce · 0 a 100</small><b>'+fmt(a.q*100,1)+'</b><small>En la otra toma · '+fmt(r[side==='p'?'n':'p'].q*100,1)+'</small>';
+const w=$('chart').clientWidth||600,h=w<400?215:244,L=45,R=w-15,T=20,B=h-34,vals=[...r.p.c,...r.p.f,...r.n.c,...r.n.f],lo=Math.min(...vals),hi=Math.max(...vals),d=Math.max(.01,hi-lo),x=i=>L+(.5+i*.25)*(R-L)/10,y=v=>B-(B-T)*(v-lo)/d;
+let out='';for(let i=0;i<5;i++){let z=lo+d*i/4;out+='<path stroke="#e2eaed" d="M'+L+' '+y(z)+'H'+R+'"/><text x="'+(L-6)+'" y="'+(y(z)+4)+'" text-anchor="end">'+fmt(z)+'</text>'}
+for(let i=0;i<=10;i+=2)out+='<text x="'+(L+i*(R-L)/10)+'" y="'+(B+20)+'" text-anchor="middle">'+i+' s</text>';
+if(side==='p'){let xx=x(4*(r.t-.5));out+='<path stroke="#809baa" stroke-dasharray="3 4" d="M'+xx+' '+T+'V'+B+'"/><text x="'+xx+'" y="12" text-anchor="middle">T90</text>'}
+for(let i=0;i<2;i++){const v=i?a.f.slice(0,34):a.c;out+='<polyline fill="none" stroke="'+(i?'#bc681b':'#007769')+'" stroke-width="2.4" stroke-dasharray="'+(i?'5 4':'none')+'" points="'+v.map((u,j)=>x(j+4*i)+','+y(u)).join(' ')+'"/>'}
+$('chart').setAttribute('viewBox','0 0 '+w+' '+h);$('chart').innerHTML='<g font-size="11" fill="#476577">'+out+'</g>'}
+$('bank').onchange=metrics;$('subset').onchange=subset;$('n').oninput=draw;
+$('positive').onclick=()=>{side='p';draw()};$('negative').onclick=()=>{side='n';draw()};$('prev').onclick=()=>{$('n').stepDown();draw()};$('next').onclick=()=>{$('n').stepUp();draw()};window.onresize=draw;metrics();subset()
+</script></html>
