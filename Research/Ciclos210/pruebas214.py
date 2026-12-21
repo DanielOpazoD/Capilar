@@ -114,6 +114,27 @@ class Tests(unittest.TestCase):
         self.assertFalse(take(d, s, accuracy, r).any())
         self.assertTrue(take(d, s, accuracy, dict(r, cross=4)).all())
 
+    def test_serialized_policy(self):
+        from fusion214 import predict
+        from rutas210 import ROOT, read
+
+        policy = read(ROOT / "Politica.json")
+        model = policy["model"]
+        n = len(model["cross"]["center"])
+        m = len(model["clocks"][0]["center"]) - n
+        d = dict(
+            features=np.zeros((2, n)),
+            local=np.zeros((2, 4, m)),
+            dates=np.full((2, 4), 3.0),
+            **{k: np.zeros(2, bool) for k in ("b202", "b208", "eligible")},
+            **{k: np.zeros(2) for k in ("fast", "slow", "guard", "near", "trust", "seq")},
+        )
+        accepted, dates, scores, weights = predict(d, policy)
+        self.assertFalse(accepted.any())
+        self.assertTrue(np.isfinite(scores).all())
+        np.testing.assert_allclose(weights.sum(1), 1.0)
+        np.testing.assert_allclose(dates, 3.0)
+
     def test_metrics(self):
         rows = [
             dict(T=t, start=0, key=str(i), x=dict(t90=3, at=4, onset=0))
