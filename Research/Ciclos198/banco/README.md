@@ -47,3 +47,16 @@ La [auditoría temporal](prefijos203.py) compara las 38 ventanas de 250 ms con e
 El examen incluye 96 familias principales, 48 de deriva y 96 del reto lento. Para comparar ambos pasos de la auditoría se fijaron los manifiestos del examen 197 y los de los experimentos adicionales del ciclo 192, con 144 manos de entrenamiento continuo, 48 de transferencia y 24 del contraste de señal. Estas últimas usan las semillas 10102001 a 10102024. El ensayo de transferencia con curvas lognormal y Gompertz tiene 48 semillas reservadas aparte, de 10601001 a 10601048. La reproducción del control final requiere que su manifiesto esté disponible en `build/ciclos198/transferencia/Manifiesto.json`.
 
 El generador utiliza doce procesos, cinco para el grupo principal, dos para la deriva y cinco para el reto lento. Se puede iniciar la extracción de los perfiles mientras se generan las películas. La comprobación de bordes trabaja sobre perfiles ya guardados y la inferencia espera las 960, 192 o 768 filas del grupo correspondiente. Las lecturas y los archivos de referencias por zona se publican por separado.
+
+## Integridad de la serie 203
+
+Las 1.920 películas tuvieron huellas SHA-256 distintas entre sí y respecto de las 74.612 huellas históricas. Se comprobó además la exclusión de 9.906 semillas y 74.621 claves previas. El [control de familias](Familias.json) conserva las variantes de cada mano juntas. La [comparación de manifiestos](Separacion.json) verificó la independencia frente a los tres experimentos adicionales del ciclo 192 y los 192 videos de transferencia del ciclo 198.
+
+| Grupo | Videos | Con perfil | Pérdidas |
+|---|---:|---:|---:|
+| Principal | 960 | 939 | 21 |
+| Deriva de color | 192 | 192 | 0 |
+| Reto lento | 768 | 768 | 0 |
+| Total | 1.920 | 1.899 | 21 |
+
+Se mantienen las 21 filas que carecen de perfil en el examen completo. El [registro de anticipaciones](Adelantos.json) y los controles de prefijos sirven para auditar la disponibilidad de observaciones en el video. El diseño de este banco no permite por sí mismo validar el método en grabaciones clínicas.
