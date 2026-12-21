@@ -3,7 +3,7 @@
 from collections import Counter
 from pathlib import Path
 import subprocess, tempfile, sys, json
-from prefijos219 import decode, capture, c
+from prefijos219 import decode, capture
 from cierres219 import point
 from rutas216 import T, ROOT, write
 import torch
@@ -84,6 +84,20 @@ def compare(p):
     return rows
 
 
+def saved(item):
+    torch.set_num_threads(1)
+    cv.setNumThreads(1)
+    i, path, key = item
+    target = T / "compatibilidad" / (key + ".json")
+    if not target.exists():
+        a = compare(path)
+        write(target, a)
+    else:
+        a = json.loads(target.read_text())
+    print(i + 1, a, flush=True)
+    return a
+
+
 if __name__ == "__main__":
     torch.set_num_threads(1)
     cv.setNumThreads(1)
@@ -92,11 +106,13 @@ if __name__ == "__main__":
     else:
         from entradas156 import available
 
-        rows = []
-        for p, src, key in available():
-            a = compare(p)
-            rows.append(a)
-            print(len(rows), a, flush=True)
+        from concurrent.futures import ProcessPoolExecutor
+
+        (T / "compatibilidad").mkdir(exist_ok=True)
+        jobs = [(i, p, k) for i, (p, src, k) in enumerate(available())]
+        with ProcessPoolExecutor(3) as pool:
+            rows = list(pool.map(saved, jobs))
+        assert len(rows) == 70
 
         def summary(group):
             return dict(
