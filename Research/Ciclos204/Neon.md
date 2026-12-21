@@ -1,0 +1,6 @@
+**Crítica**
+Un especialista 85–90 % con supervisión solo sintética confunde altura de cruce con identificabilidad. Una recuperación fisiológica truncada y una deriva de control (89,65 %) comparten nivel final, pero difieren en dinámica y coherencia. Lo sintético subestima artefactos reales (exceso de confianza); endurecer el cruce para borrar 1/1056 falsos destruye 6 aciertos (exceso de abstención).
+
+**Decisiones técnicas comprobables**
+1. **Identificabilidad con T90 congelado:** Sin alterar T90 ni usar exámenes, evalúe en 38 ventanas (250 ms): energía de 13 zonas ortogonal a 2 referencias, estabilidad *jackknife* de T90 entre zonas y monotonía de gradientes terminales. *Prueba:* en sintético con derivas acopladas y nulos por inversión temporal, separar identificables de artefactos (AUROC) y correlacionar con error <0,5 s.
+2. **Incertidumbre y rescate por toma:** Entrene un ensamble en sintético adversario (mesetas 85–90 %, derivas) con probabilidad calibrada (ECE) y desacuerdo epistémico. Rescate por toma solo con alta identificabilidad, consenso intratoma y bajo desacuerdo; absténgase fuera de soporte. *Prueba:* fije umbrales únicamente por curva riesgo-cobertura (AURC) sintética y audite sin reajuste en exámenes (suprimir el falso sin perder los 6 aciertos ni precisión <0,5 s).
