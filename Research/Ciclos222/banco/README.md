@@ -84,3 +84,18 @@ Al T90 el muestreo adicional no recuperó diferencias que faltaran en los 13 pun
 Se cuenta el cambio sostenido de la mediana de verde menos rojo en las mismas 378 parejas. Las tres primeras columnas pueden solaparse. Las cuatro últimas se refieren solo a las dos referencias. La falange cambia con menor frecuencia que el halo bajo esta intervención. Cuando las dos tomas de cada pareja incluyen movimiento de cámara, las referencias superan juntas 0,1 en las 190 parejas alineadas al considerar todas las ventanas. Estas comparaciones dentro de una misma mano son dependientes.
 
 Al cambiar solo la perfusión no hubo adelantos de los descriptores ni diferencias en el reposo. Al cambiar la luz el reposo reconstruido difirió en 204 de 378 parejas alineadas. En 164 de las 334 con alguna ventana cerrada antes o al primer píxel diferente ya cambiaban los descriptores. En 134 la diferencia se adelantó más de un fotograma. En la comparación de movimiento el reposo cambió en las 376 parejas alineadas y ninguna tenía una ventana cerrada antes del cambio de píxel. El efecto del procesamiento retrospectivo impide deducir el comportamiento durante la captura a partir de estos perfiles completos.
+
+## Composición del banco y seguimiento
+
+Las 240 manos incluyen 114 con guante del operador. Las 12 ausencias de perfil se concentran en el reto lento, con 8 tomas de una mano y 4 de otra, ambas sin guante. Se incluyen en los denominadores. El reparto por duración simulada permite comprobar el alcance del seguimiento antes de evaluar la decisión de emitir una cifra.
+
+| T90 simulado | Videos | Con perfil | Sin perfil | Operador con guante |
+|---|---:|---:|---:|---:|
+| Menos de 4 s | 192 | 192 | 0 | 84 |
+| 4 a menos de 6 s | 96 | 96 | 0 | 48 |
+| 6 a menos de 8 s | 480 | 474 | 6 | 228 |
+| 8 a menos de 9,5 s | 96 | 96 | 0 | 44 |
+| Control sin T90 | 1.056 | 1.050 | 6 | 488 |
+| Total | 1.920 | 1.908 | 12 | 892 |
+
+Las 480 recuperaciones entre 6 y 8 s representan el 55,6 % de las 864 recuperaciones. La mezcla enfatiza ese tramo y no estima la distribución de pacientes. Las 1.920 claves corresponden a 1.919 huellas de archivo distintas porque una pareja del reto lento comparte los mismos bytes. Los [controles de familias](Familias.json), [separación](Separacion.json) y [matrices previas](Previos.json) complementan el [informe de integridad](Integridad.json).
