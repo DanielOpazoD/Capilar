@@ -1,0 +1,5 @@
+# Prueba adicional de concordancia óptica
+
+Exploración posterior a la lectura del 233. Sin sustituir el resultado principal, se prueba una única vía. Conservar el 220 con la revisión temporal común. En sus rechazos exigir una decisión positiva del 226 y un logit positivo del modelo de contraste físico 231 calculado sin pronósticos de las redes. En desarrollo agrupado y reajustado, de nueve casos adicionales del 226 sobreviven seis, los seis con error inferior a medio segundo. El tamaño es pequeño. El modelo físico comparte píxeles y estimación temporal con el resto.
+
+Congelar esta hipótesis antes de generar 32 manos principales y 32 de estrés lento, 576 videos. Comparar frente a 220, 226 y 232. Para considerar útil la vía exigir más aciertos y más cifras que el 220 sin reducir precisión, aumentar error medio, añadir errores de al menos un segundo o añadir falsos positivos frente al 220. Comprobar también falsos positivos en las 12.864 lecturas previas. Sin reajuste ni promoción al programa instalado.
