@@ -44,3 +44,9 @@ WORKERS=3 "$P" -B transferencia.py
 ```
 
 Usar un directorio de construcción limpio para regenerar el material. Los MP4, los registros intermedios y los manifiestos quedan en build/ciclos192/continuo y su subdirectorio transferencia. Sin los MP4 se puede revisar la separación y el equilibrio de las muestras con Python estándar mediante `python3.12 -B Verificar.py`. El script no entrena ni evalúa predicciones.
+
+## Límites de resolución de la prueba de transferencia
+
+La [verificación de las dos curvas](Integridad-transferencia.json) confirmó 192 MP4 distintos, cada uno a 30 fotogramas por segundo. En las 96 parejas el primer cambio visible no precedió a la bifurcación del tejido. El primer fotograma posterior al T90 se retrasó como máximo 0,032 s respecto del objetivo continuo. El déficit mínimo en los controles fue 0,10092. El orden de magnitud de esa diferencia ilustra la dificultad de distinguir un cruce del 90 % de una detención cercana.
+
+Al T90, tres parejas Hill y cuatro gamma todavía tenían secuencias idénticas hasta ese instante, incluidos todos los píxeles. Medio segundo después, al menos un fotograma difería en cada pareja. Una diferencia aislada de píxel no garantiza que el cruce pueda identificarse. Un modelo que acceda al video completo puede usar evidencia posterior al instante estimado.

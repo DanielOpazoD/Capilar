@@ -22,6 +22,7 @@ def generar_tabla():
     ]:
         rows = json.loads((base / "Manifiesto.json").read_text())
         campos = (
+            "start",
             "seed",
             "key",
             "sha",
@@ -36,6 +37,11 @@ def generar_tabla():
             "shape",
         )
         grupos[modo] = [{k: r[k] for k in campos if k in r} for r in rows]
+        audit = json.loads((base / "Comparacion.json").read_text())
+        for r, z in zip(grupos[modo][::2], audit, strict=True):
+            assert r["seed"] == z["seed"] and r["group"] == z["group"]
+            r["fork"] = z["fork"]
+            r["first"] = z["first"]
     archivo = HERE / "Diseno.json"
     if archivo.exists():
         assert grupos == json.loads(archivo.read_text())
@@ -89,6 +95,21 @@ def verificar():
             l, u = (6, 8) if narrow else (4, 9)
             steps = 9 if modo == "continuo" else 48
             assert all(l <= t < u for t in times)
+            selected = rows[g * 2 :: 4]
+            assert all(r["first"] is None or r["first"] >= r["fork"] for r in selected)
+
+            def same(r, d):
+                return (
+                    r["first"] is None
+                    or r["first"] / 30 - r["start"] - r["T"] > d + 1e-8
+                )
+
+            print(
+                modo,
+                g,
+                "Pares idénticos al T90 y 0,5 s después",
+                *(sum(same(r, d) for r in selected) for d in (0, 0.5)),
+            )
             counts = Counter(int((t - l) * steps / (u - l)) for t in times)
             assert len(counts) == steps and set(counts.values()) == {n // steps}
         print(modo, n, "manos", len(rows), "videos", len(sha), "huellas distintas")
