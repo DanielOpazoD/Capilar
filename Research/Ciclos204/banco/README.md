@@ -47,3 +47,16 @@ La [auditoría temporal](prefijos209.py) compara las 38 ventanas de 250 ms con e
 El examen incluye 96 familias principales, 48 de deriva y 96 del reto lento. La comprobación de independencia incluye los bancos históricos hasta el 203. Se contrastan asimismo los manifiestos de los tres experimentos adicionales del 192 y de las 48 manos del ensayo de transferencia del 198. Se reservan fuera del examen las 64 manos de la serie de frontera del 204 con semillas 11200001 a 11200064. Para verificar las claves y huellas de ese grupo se requiere su manifiesto en `build/ciclos204/frontera/Manifiesto.json`.
 
 El generador utiliza doce procesos, cinco para el grupo principal, dos para la deriva y cinco para el reto lento. Se puede iniciar la extracción de los perfiles mientras se generan las películas. La comprobación de bordes trabaja sobre perfiles ya guardados y la inferencia espera las 960, 192 o 768 filas del grupo correspondiente. Las lecturas y los archivos de referencias por zona se publican por separado.
+
+## Integridad de la serie 209
+
+Se verificaron 1.920 huellas SHA-256 distintas entre sí y sin coincidencias con las 76.724 huellas históricas. Las manos y los videos son distintos de las 10.194 semillas y las 76.733 claves previas. El [control de familias](Familias.json) mantiene juntas las variantes de cada mano. La [comparación de manifiestos](Separacion.json) confirmó además la separación del reto de frontera. Sus 256 tomas y 254 huellas distintas permanecen fuera de las cifras de este banco.
+
+| Grupo | Videos | Con perfil | Pérdidas |
+|---|---:|---:|---:|
+| Principal | 960 | 950 | 10 |
+| Deriva de color | 192 | 192 | 0 |
+| Reto lento | 768 | 760 | 8 |
+| Total | 1.920 | 1.902 | 18 |
+
+Se conservan las 18 filas sin perfil para el denominador del examen. El [registro de anticipaciones](Adelantos.json) y los controles de prefijos sirven para auditar la disponibilidad temporal de las observaciones. Esta verificación no acredita rendimiento en grabaciones clínicas.
