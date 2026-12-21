@@ -61,6 +61,20 @@ def verify_degradation(cards, digest):
             prev = doc["tests"]["clean"][family]
             assert prev["hits"] - row["lost"] + row["gained"] == row["hits"]
             assert prev["over90"] + row["added"] - row["removed"] == row["over90"]
+            contrast = row["vsFamily0"]
+            assert all(v >= 0 for v in contrast.values())
+            assert (
+                data[0]["over90"]
+                + contrast["newHighControls"]
+                - contrast["removedHighControls"]
+                == row["over90"]
+            )
+            assert (
+                data[0]["hits"] + contrast["newHits"] - contrast["lostHits"]
+                == row["hits"]
+            )
+            if family == 0:
+                assert sum(contrast.values()) == 0
             if tag == "clean":
                 assert row["displacement"] == 0
 

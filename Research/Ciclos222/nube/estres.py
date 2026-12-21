@@ -89,13 +89,16 @@ def forecast(z):
     return probability, time
 
 
-def summarize(y, z, base, index):
+def summarize(y, z, base, index, control_arm):
     events = y[:, 0] > 0
     controls = ~events
     ix = np.flatnonzero(y[:, 2] >= 0)
     partner = y[ix, 2].astype(int)
     p, t = forecast(z)
     p0, t0 = forecast(base)
+    reference_p, reference_t = forecast(control_arm)
+    reference_hits = events & (abs(reference_t - y[:, 1]) < 0.5)
+    reference_high = controls & (reference_p > 0.90)
     d = t - y[:, 1]
     hits = events & (abs(d) < 0.5)
     old = events & (abs(t0 - y[:, 1]) < 0.5)
@@ -144,6 +147,12 @@ def summarize(y, z, base, index):
         "controls99": int(((p > 0.99) & controls).sum()),
         "events90": int(((p > 0.90) & events).sum()),
         "events99": int(((p > 0.99) & events).sum()),
+        "vsFamily0": {
+            "newHighControls": int((high & ~reference_high).sum()),
+            "removedHighControls": int((~high & reference_high).sum()),
+            "newHits": int((hits & ~reference_hits).sum()),
+            "lostHits": int((~hits & reference_hits).sum()),
+        },
         "added": int((high & ~before).sum()),
         "removed": int((~high & before).sum()),
         "displacement": float(diff.mean()),
@@ -167,10 +176,10 @@ def evaluate(bank):
     )
     for name, w in perturbations(x, y):
         tissue = w[:, :, 14:66].unflatten(-1, (13, 4))
-        ref, weights = reference(tissue, w[:, :, :14].unflatten(-1, (2, 7)))
+        ref, optical_weights = reference(tissue, w[:, :, :14].unflatten(-1, (2, 7)))
         _, gain = amplify(color(tissue[..., :3] - ref[:, :, None]))
         optical[name] = {
-            "meanHaloWeight": float(weights[..., 0].mean()),
+            "meanHaloWeight": float(optical_weights[..., 0].mean()),
             "meanGain": float(gain.mean()),
         }
         z = infer(w)
@@ -179,7 +188,9 @@ def evaluate(bank):
         if name == "clean":
             clean = z
             np.testing.assert_allclose(infer(w[:8].flip(0))[::-1], z[:8], atol=1e-4)
-        tests[name] = [summarize(y.numpy(), z[:, j], clean[:, j], j) for j in range(4)]
+        tests[name] = [
+            summarize(y.numpy(), z[:, j], clean[:, j], j, z[:, 0]) for j in range(4)
+        ]
     return {
         "input": digest,
         "profiles": len(x),
