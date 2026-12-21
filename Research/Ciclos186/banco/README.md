@@ -59,3 +59,14 @@ De las 384 parejas de perfusión se pudieron alinear 382. Al T90, 24 continuaban
 La serie de 125 ms adelantó la primera diferencia exactamente un paso en 178 de las 382 parejas. En seis de ellas esto permitió observarla antes o al llegar al T90 cuando el paso de 250 ms no alcanzaba a hacerlo. Al exigir una diferencia superior a 0,01, se pasó de 314 a 322 parejas distinguibles en ese momento.
 
 La [auditoría de adelantos](Adelantos.json) encontró cero diferencias prematuras de perfusión entre 382 parejas y cero de movimiento de cámara entre 380. **Con el cambio de iluminación hubo 186 adelantos en 382 parejas**, tanto con el paso original como con el paso más breve. De ellos, 162 superaban un fotograma. La posibilidad de incorporar información posterior ya existía en el registro original. Estos resultados obligan a interpretar la señal como retrospectiva.
+
+## Integridad de la serie 191
+
+Las 1.920 películas tuvieron huellas SHA-256 distintas entre sí y respecto de las 69.860 huellas históricas verificadas. También se comprobaron las 69.869 claves de tomas históricas. Hubo 1.904 perfiles disponibles y 16 pérdidas de seguimiento. Se mantuvieron todas las filas en el examen.
+
+| Grupo | Videos | Con perfil | Pérdidas |
+|---|---:|---:|---:|
+| Principal | 960 | 950 | 10 |
+| Deriva | 192 | 190 | 2 |
+| Reto lento | 768 | 764 | 4 |
+| Total | 1.920 | 1.904 | 16 |
