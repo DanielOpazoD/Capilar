@@ -43,3 +43,19 @@ Para cada una de 96 manos se cruzan los tres cambios programados, perfusión fre
 Contar una pareja como distinguible no implica haber identificado el relleno ni la hora del cruce. La verificación cubre estas intervenciones y los perfiles numéricos de color. No prueba causalidad de la cadena completa. La localización del pulpejo y las decisiones de seguimiento se obtienen retrospectivamente.
 
 En el resumen temporal, `observed125` y `observed250` cuentan las parejas cuyos descriptores ya difieren con cada paso. `postPixel125` y `postPixel250` ignoran cualquier cierre que preceda o coincida con el primer píxel distinto y buscan la primera ventana restante con diferencia. Es una auditoría de disponibilidad. Una diferencia en geometría incorporada por el registro retrospectivo puede persistir también tras la primera diferencia de píxel. El reloj óptico por sí solo no permite atribuirle una causa.
+
+### Resultados de disponibilidad temporal
+
+En el [piloto de registro](../ventanas/README.md) se inspeccionaron tres manos del examen, 9500001 a 9500003, antes de puntuar a los lectores. Un anclaje posterior produjo una diferencia prematura en una de doce parejas de perfusión. El análisis definitivo usa el anclaje precedente para todas las ventanas intermedias y mantiene las tres manos en el banco. Ninguna de las 38 ventanas heredadas cambió.
+
+De las 384 parejas de perfusión se pudieron alinear 382. Al T90, 24 continuaban con píxeles idénticos, en 39 aún faltaba cerrar una ventana de la serie de 250 ms tras la primera diferencia y en dos las medidas RGB del tejido seguían siendo iguales. Las otras 317 se distinguían con 13 zonas RGB tanto como con 127. Al considerar los 66 canales, incluido el color de las referencias, se distinguió una pareja adicional.
+
+| Parejas ya distintas | Al T90 | 250 ms después | 500 ms después |
+|---|---:|---:|---:|
+| Píxeles del video completo | 358 | 375 | 377 |
+| 66 canales cada 250 ms | 318 | 368 | 377 |
+| 66 canales cada 125 ms | 324 | 372 | 377 |
+
+La serie de 125 ms adelantó la primera diferencia exactamente un paso en 178 de las 382 parejas. En seis de ellas esto permitió observarla antes o al llegar al T90 cuando el paso de 250 ms no alcanzaba a hacerlo. Al exigir una diferencia superior a 0,01, se pasó de 314 a 322 parejas distinguibles en ese momento.
+
+La [auditoría de adelantos](Adelantos.json) encontró cero diferencias prematuras de perfusión entre 382 parejas y cero de movimiento de cámara entre 380. **Con el cambio de iluminación hubo 186 adelantos en 382 parejas**, tanto con el paso original como con el paso más breve. De ellos, 162 superaban un fotograma. La posibilidad de incorporar información posterior ya existía en el registro original. Estos resultados obligan a interpretar la señal como retrospectiva.
