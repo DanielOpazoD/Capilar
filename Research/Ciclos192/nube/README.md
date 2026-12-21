@@ -13,6 +13,8 @@ Cuatro grupos de dos redes comparten arquitectura, criterios de selección y dos
 | 4 y 5 | 6 a menos de 8 s | Activa |
 | 6 y 7 | 4 a menos de 9 s | Activa |
 
+Se cotejaron 5.709 perfiles históricos con las matrices del ciclo 189 y 576 perfiles nuevos de 144 manos con sus cuartetos originales. Cada cuarteto tiene dos duraciones, cada una con recuperación y detención. No se perdió ninguna de esas tomas. El ensamblado conserva los 6.285 perfiles. Cada red utiliza 5.997 de ellos como población de muestreo, con 288 pertenecientes al rango nuevo asignado. Se verificaron los tiempos, los índices de pareja y la separación por mano entre los perfiles nuevos y las campañas de desarrollo anteriores relevantes.
+
 Un lote incluye 48 perfiles elegidos al azar del histórico, 12 parejas históricas y 12 parejas nuevas del rango asignado. Cada pareja contiene una recuperación y su detención asociada. En el entrenamiento de las ramas penalizadas se calcula el residuo temporal medio para intervalos que se solapan, moderando el peso de tomas con mayor varianza y limitando la contribución de errores extremos.
 
 Las matrices de entrada contienen 38 ventanas de 92 variables. El extractor utiliza 14 referencias y 52 variables de las 13 zonas. El control de inversión de los 26 componentes de gradiente verifica que la rama de gradientes queda desconectada en este ensayo. La salida principal describe 38 intervalos de T90 y una clase sin cruce. El análisis es retrospectivo.
