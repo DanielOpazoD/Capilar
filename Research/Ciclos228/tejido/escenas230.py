@@ -70,7 +70,7 @@ def sequence(ref, other, seed):
         a += field[..., None] * np.array([-3, 14, 1], "f") * (1 - u) ** 1.2
         p = (GRID - CENTER) / RADIUS - [4 * u - 2, 0.18]
         shade = 0.83 + 0.24 * np.tanh(0.92 * p[:, :, 0] + 0.38 * p[:, :, 1])
-        shadow = (a / 255) ** 2.2 * shade[..., None]
+        shadow = (np.maximum(a, 0) / 255) ** 2.2 * shade[..., None]
         spot = np.exp(-1.6 * p[:, :, 0] ** 2 - 2.8 * p[:, :, 1] ** 2)
         shine = spot[..., None] * [0.42, 0.51, 0.60]
         cast = 255 * shadow ** (1 / 2.2)
@@ -203,7 +203,7 @@ def highres(reference, other, seed):
         f += field[..., None] * np.array([-3, 14, 1], "f") * (1 - u) ** 1.2
         p = (grid - CENTER) / RADIUS - [4 * u - 2, 0.18]
         shade = 0.83 + 0.24 * np.tanh(0.92 * p[:, :, 0] + 0.38 * p[:, :, 1])
-        shadow = (f / 255) ** 2.2 * shade[..., None]
+        shadow = (np.maximum(f, 0) / 255) ** 2.2 * shade[..., None]
         spot = np.exp(-1.6 * p[:, :, 0] ** 2 - 2.8 * p[:, :, 1] ** 2)
         shine = spot[..., None] * [0.42, 0.51, 0.60]
         cast = 255 * shadow ** (1 / 2.2)
