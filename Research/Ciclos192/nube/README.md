@@ -42,3 +42,39 @@ python3.12 -B sondas.py ../../../build/ciclos192/banco195.npz ../../../build/cic
 ```
 
 La [imagen de trabajo](Dockerfile) usa el [programa de entrenamiento](entrenar195.py), train195.py y banco195.npz en una carpeta de lectura. Dos trabajos tienen GRUPO 0 y 1. Cada uno contiene dos tareas, con el índice CLOUD_RUN_TASK_INDEX. Se requieren las variables PILOTO_SALIDA para el contenedor y PILOTO_PROYECTO para el proyecto. Se verifica la huella del banco antes de entrenar. Los trabajadores solo pueden crear objetos bajo el prefijo de resultados. La transferencia de datos de estudio se limita a matrices sintéticas y programas, sin imágenes ni identificadores personales.
+
+## Resultados de desarrollo en 143
+
+Las ocho redes tienen 226.864 parámetros cada una. Los pesos con menor pérdida de verificación se guardaron entre los pasos 1.100 y 1.800. Al repetir el cálculo en CPU con un hilo, la diferencia máxima de pérdida fue de 0,0000156. La [comprobación local](CPU.json) incluye la sensibilidad a invertir la secuencia y la estabilidad ante un cambio de orden del lote.
+
+En la tabla, el RPS incluye los 1.915 perfiles. Las demás columnas corresponden a las 384 recuperaciones del reto de 6 a menos de 8 s. Los sesgos de ambos extremos se miden en las primeras y últimas 48 tomas por duración, cada grupo de 12 manos.
+
+| Grupo | RPS | Pendiente | Sesgo de 6 a <6,25 s | Sesgo de 7,75 a <8 s | Error absoluto medio | Aciertos <0,50 s | T90 dentro del intervalo del 90 % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Estrecho | 0,05772 | 0,461 | +0,539 s | −0,357 s | 0,392 s | 261 | 364 |
+| Amplio | 0,05707 | 0,615 | +0,311 s | −0,304 s | 0,398 s | 268 | 368 |
+| Estrecho con penalización | 0,05942 | 0,539 | +0,521 s | −0,258 s | 0,403 s | 269 | 371 |
+| Amplio con penalización | 0,05819 | 0,745 | +0,096 s | −0,193 s | 0,460 s | 255 | 353 |
+| Promedio de las ocho redes | 0,05611 | 0,586 | +0,378 s | −0,272 s | 0,377 s | 281 | 373 |
+
+Ampliar el rango elevó la pendiente dentro de cada régimen de penalización. La rama amplia penalizada redujo el sesgo en ambos extremos y a la vez produjo el mayor error medio en las 384 recuperaciones. El efecto dependió del contraste. Por ejemplo, su pendiente fue de 0,643 a contraste base y 0,847 con contraste aumentado. El error absoluto medio respectivo fue de 0,562 y 0,358 s. La dependencia del rango de entrenamiento coexiste con diferencias asociadas a la calidad óptica. El diseño cambia tanto la dispersión como el centro del rango y el contraste se compara entre manos distintas. Por ello estos datos no identifican una causa única.
+
+### Qué estima mejor la suficiencia
+
+Se muestran los promedios de las métricas individuales de las ocho redes en todos los perfiles, incluidos los controles. Para ambos errores, se usa como objetivo la existencia de un cruce con una fecha dentro del margen. En Brier y ECE, los valores más bajos son mejores.
+
+| Puntuación | Brier <0,50 s | ECE <0,50 s | Brier <1 s | ECE <1 s |
+|---|---:|---:|---:|---:|
+| Probabilidad bruta de cruce | 0,18356 | 0,21340 | 0,13801 | 0,11273 |
+| Cabeza de suficiencia | 0,11290 | 0,03846 | 0,11654 | 0,04305 |
+| Masa temporal dentro del margen | 0,10885 | 0,03170 | 0,11283 | 0,03174 |
+
+La masa dentro del margen aporta un comparador simple frente a la salida aprendida. Estos valores caracterizan el entrenamiento y requieren confirmación en otras manos.
+
+En un [análisis posterior de coherencia](Coherencia.json) se invirtió el orden esperado de las dos probabilidades en 52 de los 1.915 promedios de las ocho redes. La probabilidad de un acierto a medio segundo fue mayor que la del acierto a un segundo por más de un punto porcentual en tres casos. La máxima inversión fue de 1,72 puntos. Sustituir las dos probabilidades de cada inversión por su promedio redujo el Brier conjunto en menos de una millonésima. Se conserva la salida original. Para repetir el análisis se incluye [coherencia.py](coherencia.py), con el banco local como argumento posicional.
+
+## Cómputo
+
+Los cuatro procesos L4 completaron 25.600 pasos de entrenamiento, con 2.457.600 presentaciones de perfiles contando las repeticiones. Los cuatro intervalos de entrenamiento se solaparon durante 58,97 s. Este cálculo no indica la ocupación de los núcleos de cada GPU. La compilación duró 542,11 s. Cada tarea tuvo un límite de 900 s y cero reintentos.
+
+El cálculo de cómputo por duración del servicio y compilación fue de 0,1715 USD. Incluida la espera del cliente en cada región se estiman 0,3287 USD. El acumulado desde el ciclo 77 se estima en 23,5063 USD sobre un presupuesto de 100 USD. Se mantienen los supuestos de precios previos, sin almacenamiento, transferencia, impuestos, conversión ni ajustes de facturación.
