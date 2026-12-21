@@ -34,12 +34,12 @@ def compare(a, b, seconds, relative_time=0.0):
         x, y = a[:, sl, :3], b[:, sl, :3]
         delta = np.any(x != y, axis=(1, 2))
         contrast = (color(x) - color(y))[1:][valid]
-        result[key] = dict(
-            anyRGB=bool(delta[1:][valid].any()),
-            restDifferent=bool(delta[0]),
-            beforePixels=bool(delta[1:][before & valid].any()),
-            sustained=consecutive(contrast),
-        )
+        result[key] = {
+            "anyRGB": bool(delta[1:][valid].any()),
+            "restDifferent": bool(delta[0]),
+            "beforePixels": bool(delta[1:][before & valid].any()),
+            "sustained": consecutive(contrast),
+        }
     return result
 
 
@@ -63,12 +63,12 @@ def summary(pairs):
     for cut in THRESHOLDS:
         ring = np.array([r["ring8"]["sustained"] for r in pairs]) > cut
         shaft = np.array([r["shaft15"]["sustained"] for r in pairs]) > cut
-        result["paired"][str(cut)] = dict(
-            ringOnly=int((ring & ~shaft).sum()),
-            shaftOnly=int((shaft & ~ring).sum()),
-            both=int((ring & shaft).sum()),
-            neither=int((~ring & ~shaft).sum()),
-        )
+        result["paired"][str(cut)] = {
+            "ringOnly": int((ring & ~shaft).sum()),
+            "shaftOnly": int((shaft & ~ring).sum()),
+            "both": int((ring & shaft).sum()),
+            "neither": int((~ring & ~shaft).sum()),
+        }
     return result
 
 
@@ -112,7 +112,11 @@ def study():
                     for delay, records in timing.items():
                         records.append(compare(left, right, at + delay, first))
         assert len(full) + missing + misaligned == 384
-        out = dict(missing=missing, differentOnset=misaligned, available=summary(full))
+        out = {
+            "missing": missing,
+            "differentOnset": misaligned,
+            "available": summary(full),
+        }
         if axis == "perfusion":
             out["arms"] = {arm: summary(rr) for arm, rr in arms.items()}
             out["delay"] = {str(t): summary(v) for t, v in timing.items()}

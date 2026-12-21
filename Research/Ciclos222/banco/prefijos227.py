@@ -1,8 +1,9 @@
 """Localizar cambios de los descriptores hasta la primera diferencia de píxel."""
 
 import numpy as np
-from prefijos import get, write, HERE, BANK, CLOSE
+
 from densidad import read_pair
+from prefijos import BANK, CLOSE, HERE, get, write
 
 AXES = {
     "perfusion": ((0, 1), (2, 3), (4, 5), (6, 7)),
@@ -50,22 +51,22 @@ def check(axis, records, interventions, profile):
             over += int(np.any((delta > 0) & (times + 1 / 30 < seconds - 1e-8)))
     assert pairs == 384 and len(magnitudes) + missing + origins == pairs
     assert premature <= len(magnitudes) - no_window
-    return dict(
-        pairs=pairs,
-        restDifferentRGB127=rest_rgb,
-        restDifferentRGB127WithoutClosedWindow=rest_without_window,
-        alignedWithClosedWindow=len(magnitudes) - no_window,
-        alignedWithoutClosedWindow=no_window,
-        prematureRGB127=changed_rgb,
-        prematureFeaturesWithUnchangedPostReleaseRGB127=changed_only_features,
-        aligned=len(magnitudes),
-        missing=missing,
-        differentOrigins=origins,
-        differentBeforePixels250=premature,
-        earlierThanOneFrame=over,
-        above001=sum(x > 0.01 for x in magnitudes),
-        maximum=max(magnitudes),
-    )
+    return {
+        "pairs": pairs,
+        "restDifferentRGB127": rest_rgb,
+        "restDifferentRGB127WithoutClosedWindow": rest_without_window,
+        "alignedWithClosedWindow": len(magnitudes) - no_window,
+        "alignedWithoutClosedWindow": no_window,
+        "prematureRGB127": changed_rgb,
+        "prematureFeaturesWithUnchangedPostReleaseRGB127": changed_only_features,
+        "aligned": len(magnitudes),
+        "missing": missing,
+        "differentOrigins": origins,
+        "differentBeforePixels250": premature,
+        "earlierThanOneFrame": over,
+        "above001": sum(x > 0.01 for x in magnitudes),
+        "maximum": max(magnitudes),
+    }
 
 
 def main():

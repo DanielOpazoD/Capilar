@@ -77,19 +77,19 @@ def collect(name):
         rows += rr
         pairs += sum(r["paired82"] is not None for r in rr)
     fam = rows[::width]
-    assert len(set(r["seed"] for r in fam)) == len(fam)
+    assert len({r["seed"] for r in fam}) == len(fam)
     shape = Counter((r["camera81"], r["tissue81"] > 1) for r in fam)
     assert len(shape) == 4 and set(shape.values()) == {len(fam) // 4}
-    return rows, dict(
-        hands=len(fam),
-        slots=width,
-        links=pairs,
-        cameras={
+    return rows, {
+        "hands": len(fam),
+        "slots": width,
+        "links": pairs,
+        "cameras": {
             f"{k[0]}_{'alto' if k[1] else 'base'}": v for k, v in sorted(shape.items())
         },
-        interventions=dict(Counter(r["condition"] for r in fam)),
-        variants=dict(Counter(r["mode"] for r in rows)),
-    )
+        "interventions": dict(Counter(r["condition"] for r in fam)),
+        "variants": dict(Counter(r["mode"] for r in rows)),
+    }
 
 
 def signatures(rows):
@@ -155,13 +155,13 @@ def main():
         ids = signatures(r)
         assert len(ids[1]) == len(r)
         assert all(a.isdisjoint(b) for a, b in zip(exam, ids, strict=True))
-        split[key] = dict(
-            hands=len(ids[0]),
-            clips=len(r),
-            distinctHashes=len(ids[2]),
-            overlapWith227=[0, 0, 0],
-            manifestSHA256=sha256(f.read_bytes()).hexdigest(),
-        )
+        split[key] = {
+            "hands": len(ids[0]),
+            "clips": len(r),
+            "distinctHashes": len(ids[2]),
+            "overlapWith227": [0, 0, 0],
+            "manifestSHA256": sha256(f.read_bytes()).hexdigest(),
+        }
     write(HERE / "Separacion.json", split)
     print("Familias verificadas y separadas", split)
 

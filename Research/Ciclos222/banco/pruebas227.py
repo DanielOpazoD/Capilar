@@ -1,6 +1,7 @@
 """Controles del diagnóstico de regiones con matrices artificiales."""
 
 import unittest
+
 import numpy as np
 
 from referencias227 import compare, consecutive, summary

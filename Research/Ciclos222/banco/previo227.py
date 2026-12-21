@@ -1,15 +1,17 @@
 """Registro y relojes históricos independientes del ajuste de la nueva política."""
 
+import fisica176
 import numpy as np
 import torch
-from datos192 import BUILD, read
-from datos180 import baseline, views
 from atlas181 import detail
+from datos180 import baseline, views
+from datos192 import BUILD, read
+from inferencia174 import infer as prior
+from inferencia174 import neural
+from inferir183 import add
+from inferir183 import infer as nn183
 from mascara181 import clean
-from inferencia174 import infer as prior, neural
-from inferir183 import infer as nn183, add
 from reloj178 import clocks
-import fisica176
 
 W = BUILD / "ciclos222"
 
@@ -45,7 +47,9 @@ def prepare(folder):
         # Idempotencia sin reemplazar las matrices ya publicadas.
         from hashlib import sha256
 
-        assert sha256(target.read_bytes()).digest() == sha256(temp.read_bytes()).digest()
+        assert (
+            sha256(target.read_bytes()).digest() == sha256(temp.read_bytes()).digest()
+        )
         temp.unlink()
     else:
         temp.replace(target)
@@ -58,7 +62,7 @@ if __name__ == "__main__":
 
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    pending = set(["deriva", "estres", "173"])
+    pending = {"deriva", "estres", "173"}
     end = time.monotonic() + 7200
     while pending:
         if time.monotonic() > end:

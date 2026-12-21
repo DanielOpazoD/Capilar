@@ -23,7 +23,10 @@ def schema(path):
                 assert read_magic(f) == (1, 0)
                 shape, order, dtype = read_array_header_1_0(f)
                 assert not dtype.hasobject
-                assert f.tell() + dtype.itemsize * np.prod(shape) == z.getinfo(name).file_size
+                assert (
+                    f.tell() + dtype.itemsize * np.prod(shape)
+                    == z.getinfo(name).file_size
+                )
                 shapes[name] = (shape, order, dtype)
     rows = shapes["keys.npy"][0][0]
     assert rows > 0 and all(shape[0] == rows for shape, _, _ in shapes.values())
@@ -42,12 +45,12 @@ def check(group):
     assert np.load(folder / "x.npy", mmap_mode="r").shape == (size, 38, 244)
     with np.load(target, allow_pickle=False) as z:
         assert z["keys"].tolist() == [x["key"] for x in valid]
-    return dict(
-        clips=len(rows),
-        profiles=size,
-        arrays=len(current),
-        sha256=sha256(target.read_bytes()).hexdigest(),
-    )
+    return {
+        "clips": len(rows),
+        "profiles": size,
+        "arrays": len(current),
+        "sha256": sha256(target.read_bytes()).hexdigest(),
+    }
 
 
 if __name__ == "__main__":

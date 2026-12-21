@@ -11,9 +11,9 @@ import bancos168
 import campo168
 import datos
 import ejecutar173 as historic
-import torch
 import explorar168
 import numpy as np
+import torch
 from integridad168 import read
 
 from generar import W, d, g, s
@@ -117,9 +117,7 @@ def historical(bank, k, rows, x):
         r.update(
             last=last[i] if i is not None else r["origin"],
             prior154=previous[i] if i is not None else None,
-            diagnostic=dict(anatomy=historic.find(k, r["key"]))
-            if i is not None
-            else {},
+            diagnostic={"anatomy": historic.find(k, r["key"])} if i is not None else {},
         )
     return rr
 

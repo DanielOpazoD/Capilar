@@ -84,7 +84,7 @@ def history():
         f = W.parents[1] / "ciclos192" / name / "Manifiesto.json"
         assert digest(f) == checksum
         rows = prior.read(f)
-        assert set(r["seed"] for r in rows) == set(seed_range)
+        assert {r["seed"] for r in rows} == set(seed_range)
         for col, colset in zip(("seed", "key", "sha"), before, strict=True):
             colset.update(r[col] for r in rows)
     assert list(map(len, before)) == [10626, 80381, 80372]

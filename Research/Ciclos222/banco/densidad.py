@@ -1,7 +1,8 @@
 """Diagnóstico de resolución temporal y muestreo, sin predicciones ni ajuste."""
 
 import numpy as np
-from prefijos import get, write, first_observation, BANK, CLOSE, HERE
+
+from prefijos import BANK, CLOSE, HERE, first_observation, get, write
 
 EPS = 1e-8
 
@@ -42,19 +43,19 @@ def pairs():
         close = CLOSE + origin
         available = close[close > pixel + EPS]
         t = a["start"] + a["T"]
-        yield dict(
-            target=t,
-            pixel=pixel,
-            nextClose=float(available[0]) if len(available) else np.inf,
-            rgb13=first(rgb13, origin),
-            rgb127=first(rgb127, origin),
-            rgb127_tenth=first(rgb127, origin, 0.1),
-            rgb127_one=first(rgb127, origin, 1.0),
-            references=first(raw[:, 127:].max(1), origin),
-            quality=first(abs(x[1:, :127, 3] - y[1:, :127, 3]).max(1), origin),
-            features66=delta,
-            seed=a["seed"],
-        )
+        yield {
+            "target": t,
+            "pixel": pixel,
+            "nextClose": float(available[0]) if len(available) else np.inf,
+            "rgb13": first(rgb13, origin),
+            "rgb127": first(rgb127, origin),
+            "rgb127_tenth": first(rgb127, origin, 0.1),
+            "rgb127_one": first(rgb127, origin, 1.0),
+            "references": first(raw[:, 127:].max(1), origin),
+            "quality": first(abs(x[1:, :127, 3] - y[1:, :127, 3]).max(1), origin),
+            "features66": delta,
+            "seed": a["seed"],
+        }
 
 
 def study(rows, extra):
@@ -72,22 +73,22 @@ def study(rows, extra):
     assert np.all(~close | pixel)
     by_key = {k: int(visible(k).sum()) for k in rows[0] if k not in ("target", "seed")}
     # Partición disjunta de todas las parejas. Una diferencia numérica aún no identifica el fenómeno.
-    partition = dict(
-        samePixels=int((~pixel).sum()),
-        changedWaitingForClose=int((pixel & ~close).sum()),
-        closedSameTissue=int((close & ~raw).sum()),
-        closedOnlyDense=int((close & raw & ~sparse).sum()),
-        closedSparse=int((close & sparse).sum()),
-    )
+    partition = {
+        "samePixels": int((~pixel).sum()),
+        "changedWaitingForClose": int((pixel & ~close).sum()),
+        "closedSameTissue": int((close & ~raw).sum()),
+        "closedOnlyDense": int((close & raw & ~sparse).sum()),
+        "closedSparse": int((close & sparse).sum()),
+    }
     assert sum(partition.values()) == len(rows)
-    return dict(
-        differentBySource=by_key,
-        partition=partition,
-        denseBefore66=int((raw & ~features).sum()),
-        featuresBeforeDense=int((~raw & features).sum()),
-        denseWithoutCompletedPixelChange=int((raw & ~close).sum()),
-        featuresWithoutCompletedPixelChange=int((features & ~close).sum()),
-    )
+    return {
+        "differentBySource": by_key,
+        "partition": partition,
+        "denseBefore66": int((raw & ~features).sum()),
+        "featuresBeforeDense": int((~raw & features).sum()),
+        "denseWithoutCompletedPixelChange": int((raw & ~close).sum()),
+        "featuresWithoutCompletedPixelChange": int((features & ~close).sum()),
+    }
 
 
 def main():
@@ -101,11 +102,11 @@ def main():
     assert d["rgb13"] == len(rows) - reference["sensor"]["identicalAtT90"]
     write(
         HERE / "Densidad.json",
-        dict(
-            pairs=len(rows),
-            hands=len(set(r["seed"] for r in rows)),
-            atSecondsAfterT90=by_delay,
-        ),
+        {
+            "pairs": len(rows),
+            "hands": len({r["seed"] for r in rows}),
+            "atSecondsAfterT90": by_delay,
+        },
     )
     print("Pares alineados", len(rows))
 
