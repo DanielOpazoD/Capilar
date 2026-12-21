@@ -203,7 +203,7 @@ def take(d, s, accuracy, r):
 
 
 def predict(d, policy):
-    s = scores(d, policy, design(d))
+    s = scores(d, policy["model"], design(d))
     t, acc, w = estimate(d, s, policy["temperature"])
     from correccion214 import basis, apply as correct
 
