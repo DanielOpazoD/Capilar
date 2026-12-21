@@ -118,6 +118,11 @@ def history():
         before[0]
     )
     assert set(current).isdisjoint(range(11600001, 11600065))
+    doc = (B / "README.md").read_text()
+    for banks in ARMS.values():
+        for group in banks.values():
+            assert f"{group[0]}–{group[-1]}" in doc
+
     return before
 
 

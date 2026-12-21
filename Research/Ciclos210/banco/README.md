@@ -6,7 +6,7 @@ El diseño conserva las tres poblaciones del examen 209 para comparar métodos c
 |---|---|---:|---:|---:|
 | Principal | 11300001–11300048 y 11300101–11300148 | 96 | 384 | 576 |
 | Deriva de color | 11400001–11400048 | 48 | 96 | 96 |
-| Reto de 6 a menos de 8 s | 11140001–11140096 | 96 | 384 | 384 |
+| Reto de 6 a menos de 8 s | 11500001–11500096 | 96 | 384 | 384 |
 | Total | | 240 | 864 | 1.056 |
 
 La unidad de comparación es la mano completa. Una misma mano aparece varias veces con iluminaciones, movimientos, recuperaciones y detenciones vinculadas. La distribución del reto lento cubre 24 subdivisiones por cámara y nivel de aumento del contraste. Los controles se mantienen aunque su video resulte idéntico al de la recuperación asociada. La ausencia de perfil se conserva en los denominadores.
