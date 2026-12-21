@@ -276,7 +276,29 @@ def audit(k, seen):
                     )
                 saved += 1
     assert saved == len(x)
+    # Distribución completa de entradas y pérdidas de seguimiento, sin usar el lector.
+    duration = {
+        k: {"clips": 0, "missing": 0, "gloved": 0}
+        for k in ("control", "under4", "4to6", "6to8", "8plus")
+    }
+    for r in rec:
+        t = r["T"]
+        key = (
+            "control"
+            if t is None
+            else ("under4", "4to6", "6to8", "8plus")[
+                np.searchsorted([4, 6, 8], t, side="right")
+            ]
+        )
+        duration[key]["clips"] += 1
+        duration[key]["missing"] += int(r["idx"] is None)
+        duration[key]["gloved"] += int(r["glove"])
+    assert duration["control"]["clips"] == len(rows) - positive
+    assert sum(r["missing"] for r in duration.values()) == len(rows) - saved
     return {
+        "inputByT90": duration,
+        "missingByHand": dict(Counter(str(r["seed"]) for r in rec if r["idx"] is None)),
+        "missingGlovedClips": sum(r["idx"] is None and bool(r["glove"]) for r in rec),
         "hands": len(rows) // size,
         "videos": len(rows),
         "profiles": saved,
