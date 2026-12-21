@@ -31,6 +31,23 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 infer(bad)
 
+    def test_common_initialization(self):
+        # Agregar el módulo auxiliar después del tronco evita cambiar su inicialización.
+        for seed in (2160073, 2160074):
+            torch.manual_seed(seed)
+            initial = Net(0).state_dict()
+            for family in (1, 2, 3):
+                torch.manual_seed(seed)
+                state = Net(2 * family).state_dict()
+                for name, expected in initial.items():
+                    torch.testing.assert_close(state[name], expected, rtol=0, atol=0)
+                self.assertTrue(
+                    all(
+                        name.startswith("reference.")
+                        for name in state.keys() - initial.keys()
+                    )
+                )
+
     def test_graph(self):
         self.assertEqual(self.graph.shape, (13, 13))
         torch.testing.assert_close(self.graph.sum(-1), torch.ones(13))
