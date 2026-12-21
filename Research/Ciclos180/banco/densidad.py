@@ -46,6 +46,17 @@ def pairs():
             target=t,
             pixel=pixel,
             nextClose=float(available[0]) if len(available) else np.inf,
+            **{
+                f"grid_{n}": next(
+                    (
+                        t
+                        for t in np.linspace(close[0], close[-1], 37 * n + 1)
+                        if t > pixel + EPS
+                    ),
+                    np.inf,
+                )
+                for n in (2, 4, 8)
+            },
             rgb13=first(rgb13, origin),
             rgb127=first(rgb127, origin),
             rgb127_tenth=first(rgb127, origin, 0.1),
@@ -70,6 +81,11 @@ def study(rows, extra):
     close = visible("nextClose")
     assert np.all(~sparse | raw)
     assert np.all(~close | pixel)
+    current = close
+    for n in (2, 4, 8):
+        finer = visible(f"grid_{n}")
+        assert np.all(~current | finer) and np.all(~finer | pixel)
+        current = finer
     by_key = {k: int(visible(k).sum()) for k in rows[0] if k not in ("target", "seed")}
     # Partición disjunta de todas las parejas. Una diferencia numérica aún no identifica el fenómeno.
     partition = dict(

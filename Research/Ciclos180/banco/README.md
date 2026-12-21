@@ -33,3 +33,21 @@ El [control de prefijos](Prefijos.json) usa las 384 parejas del reto lento y com
 El [diagnóstico de densidad](Densidad.json) toma las parejas con seguimiento alineado y pregunta qué señales llegaron a distinguirse al T90, a los 250 ms y a los 500 ms posteriores. Cada comparación acumula toda la información anterior a ese tiempo. Para RGB se compara la diferencia absoluta máxima en canales y posiciones sobre las ventanas posteriores a la retirada, excluyendo el fotograma de reposo. `rgb13` y `rgb127` exigen cualquier diferencia numérica. Las variantes `tenth` y `one` exigen superar 0,1 y 1 unidad RGB, respectivamente. Estos dos umbrales solo describen magnitudes, sin afectar al lector.
 
 La partición de casos distingue entre archivos indistinguibles hasta ese instante, un primer cambio sin otra ventana cerrada desde entonces y una ventana cerrada con o sin cambio en el tejido. La comparación con `features66` incluye calidad, densidad respecto al reposo y referencias externas. Los 66 canales pueden por ello cambiar pese a que las 127 medidas RGB del tejido sean idénticas. Una diferencia puede deberse a movimiento o al códec. Contarla no demuestra que permita recuperar la fecha.
+
+### Cuándo aparece la información en las parejas lentas
+
+Se pudieron alinear las 384 parejas de las 96 manos. Al T90 simulado había 25 parejas con píxeles idénticos hasta ese momento. Otras 46 ya tenían algún píxel diferente, pero aún no se había cerrado una ventana desde esa primera diferencia. Entre las 313 restantes, 311 ya se distinguían al observar las primeras 13 posiciones RGB del pulpejo. En ese instante, ampliar de 13 a 127 posiciones no distinguió ninguna pareja adicional. Un cuarto de segundo después distinguió tres más y medio segundo después la diferencia entre las dos densidades volvió a cero.
+
+| Parejas con alguna diferencia ya observable | Al T90 | 0,25 s después | 0,50 s después |
+|---|---:|---:|---:|
+| Píxeles del video completo | 359 | 376 | 380 |
+| Píxel distinto seguido de al menos un cierre de ventana | 313 | 373 | 379 |
+| RGB del pulpejo, 13 posiciones | 311 | 369 | 379 |
+| RGB del pulpejo, 127 posiciones | 311 | 372 | 379 |
+| Perfil de 66 canales con las referencias | 312 | 372 | 379 |
+
+Como prueba de disponibilidad temporal, el programa interpola solo los **horarios de cierre** de la rejilla. Mantiene fija la primera y la última ventana y cuenta las parejas en que al menos un cierre ya habría sucedido después del primer píxel distinto y antes o al llegar al T90. Con el paso original de 250 ms son 313 parejas. Al intercalar cierres cada 125, 62,5 o 31,25 ms, las cantidades hipotéticas ascienden a 336, 347 y 352, respectivamente. Los campos `grid_2`, `grid_4` y `grid_8` guardan estas tres cantidades. El último paso es ligeramente inferior a la separación de cuadros de un video de 30 fps. El cálculo no crea fotogramas, no extrae características nuevas y no cuantifica cuántas fechas podrían acertarse. Permite orientar un experimento posterior con ventanas móviles y medición directa de los errores.
+
+## Integridad de la serie 185
+
+Las 1.920 películas tuvieron huellas SHA-256 distintas entre sí y respecto de las 67.749 huellas históricas verificadas. Se obtuvieron 1.904 perfiles ópticos. Hubo 16 pérdidas de seguimiento en el grupo principal. Se conservaron las 16 filas originales para que la puntuación tenga en cuenta todas las tomas.
