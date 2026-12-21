@@ -12,6 +12,7 @@ python3.12 -B auditoria/pruebas.py
 python3.12 -B pruebas173.py
 python3.12 -B verificar173.py
 python3.12 -B relectura173.py
+python3.12 -B releer168.py
 python3.12 -B auditar168.py
 python3.12 -B nube/auditar.py
 ```
@@ -27,6 +28,8 @@ python3.12 -B tablas173.py
 python3.12 -B comparacion173.py
 python3.12 -B estabilidad173.py
 python3.12 -B pares168.py
+python3.12 -B prefijo173.py
+python3.12 -B diagnostico173.py
 python3.12 -B analisis173.py
 python3.12 -B panel173.py
 ```
@@ -66,6 +69,7 @@ Trabajar en una copia independiente y conservar el sello. El programa evita sobr
 "$P" -B intervencion168.py
 "$P" -B estres172.py
 "$P" -B repetir173.py
+"$P" -B releer168.py --videos
 "$P" -B trazas168.py
 ```
 

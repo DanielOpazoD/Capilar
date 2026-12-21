@@ -12,6 +12,8 @@ En **Ver T90 y motores** en Mac o bajo la gráfica en iPhone, la revisión muest
 
 ## Laboratorio de representación del pulpejo
 
+Los [ciclos 168–172](Research/Ciclos168/README.md) separaron la reconstrucción de la curva de la confirmación de un T90. En 864 recuperaciones simuladas el 172 dio 170 cifras con 151 aciertos frente a 165 y 147 del 166. Ambos tuvieron cero falsos en 1.056 controles nuevos. El error medio aumentó de 0,232 a 0,261 s y el veto temporal dejó pasar nueve adelantos de al menos medio segundo. Se mantiene el lector habitual. [Explorar los pares y sus curvas](Research/Ciclos168/Panel.html) · [Ver los resultados por condición](Research/Ciclos168/Tablas.md).
+
 Los [ciclos 162–166](Research/Ciclos162/README.md) probaron 1.920 escenarios en 240 manos simuladas. Capilar 166 mantuvo los 132 aciertos del 160 en 864 recuperaciones y repitió el mismo falso en 1.056 controles. Se conserva el lector habitual. En 96 recuperaciones lentas, el RGB sin pérdidas dio 16 aciertos frente a 11 con H.264. [Laboratorio interactivo](Research/Ciclos162/Panel.html) · [Captura experimental del iPhone](Research/Ciclos162/captura/README.md). Falta la prueba física y la validación clínica.
 
 Los [ciclos 156–160](Research/Ciclos156/README.md) compararon captura, compresión y seguimiento en 240 manos simuladas nuevas. El 160 redujo el error medio de 0,208 a 0,195 s frente al 154. Sus aciertos por debajo de medio segundo bajaron de 114 a 113 sobre 864 recuperaciones. Los dos dieron el mismo falso en 1.056 controles. Se conserva el lector habitual. [Explorar los resultados](Research/Ciclos156/Panel.html) · [Patrón de cámara para iPhone](Research/Ciclos156/captura/README.md). La prueba física y la validación clínica siguen pendientes.
