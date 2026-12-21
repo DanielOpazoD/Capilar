@@ -47,3 +47,30 @@ La [auditoría temporal](prefijos215.py) compara las 38 ventanas de 250 ms con e
 El examen incluye 96 familias principales, 48 de deriva y 96 del reto lento. La comprobación de independencia incluye los bancos históricos hasta el 209, las tres series adicionales del 192, las 48 manos de transferencia del 198 y las 64 manos de frontera del 204. Se reservan las semillas 11600001 a 11600064 para las tres codificaciones del nuevo reto de frontera. Para verificar las claves y huellas de este último se requieren los tres archivos `Manifiesto.json` de las carpetas `frontera`, `fina` y `fuerte` en `build/ciclos210`.
 
 El generador utiliza doce procesos, cinco para el grupo principal, dos para la deriva y cinco para el reto lento. Se puede iniciar la extracción de los perfiles mientras se generan las películas. La comprobación de bordes trabaja sobre perfiles ya guardados y la inferencia espera las 960, 192 o 768 filas del grupo correspondiente. Las lecturas y los archivos de referencias por zona se publican por separado.
+
+## Integridad del banco 215
+
+Las 240 manos y las 1.920 claves están separadas de las 10.498 semillas y 78.909 claves históricas. Los 1.920 MP4 tienen huellas SHA-256 distintas entre sí y sin coincidencias con las 78.898 huellas previas. El [control de familias](Familias.json) verifica los vínculos y las condiciones de las tomas de una misma mano.
+
+| Grupo | Videos | Con perfil | Sin perfil |
+|---|---:|---:|---:|
+| Principal | 960 | 958 | 2 |
+| Deriva de color | 192 | 184 | 8 |
+| Reto de 6 a menos de 8 s | 768 | 768 | 0 |
+| Total | 1.920 | 1.910 | 10 |
+
+Se conservan las diez filas sin perfil en el denominador del examen. Se descartaron cinco bloques iniciales del reto lento con un rango de semillas incorrecto antes de preparar las entradas de evaluación. La serie definitiva se generó desde 11500001. El código comprueba los cuatro rangos antes de crear tareas y la pertenencia exacta de cada mano al finalizar.
+
+La [comparación de manifiestos](Separacion.json) confirma que el reto de frontera se mantiene aparte del examen. Las tres codificaciones comparten las mismas 64 manos y 256 originales RGB. La habitual y la fina produjeron 256 MP4 distintos cada una. La compresión más fuerte produjo 243 huellas de video distintas. Las tres codificaciones forman observaciones emparejadas.
+
+### Cuándo se puede comprobar un adelanto
+
+Una pareja de películas que diverge antes del primer cierre de ventana no permite comprobar si los descriptores de una ventana anterior ya eran distintos. [Adelantos.json](Adelantos.json) cuenta las parejas que sí permiten esa comparación y comprueba por separado el color de reposo estimado en 127 posiciones del pulpejo. Cada eje compara 384 parejas de las mismas 96 manos del reto lento.
+
+| Única intervención | Reposo estimado distinto | Con ventana ya cerrada | Diferencias tempranas de RGB en esas ventanas | Diferencias tempranas en los 66 canales |
+|---|---:|---:|---:|---:|
+| Perfusión | 0/384 | 384 | 0/384 | 0/384 |
+| Luz | 238/384 | 294 | 146/294 | 148/294 |
+| Movimiento de cámara | 384/384 | 0 | Sin comparación | Sin comparación |
+
+Los cambios de luz y movimiento posteriores pueden afectar al cálculo retrospectivo del reposo aunque el comienzo de las películas sea idéntico. En los 90 pares de luz sin ventana cerrada ya se detectaron diferencias de reposo. Una discrepancia numérica demuestra que el procesamiento depende de datos posteriores, pero no determina por sí sola cuánto afecta al T90. Para una medición en directo habría que reconstruir el seguimiento y el reposo únicamente con los cuadros disponibles a cada instante y repetir esta prueba. Esta auditoría no evalúa la precisión de los lectores ni acredita rendimiento clínico.

@@ -2,6 +2,7 @@
 
 import numpy as np
 from prefijos import get, write, HERE, BANK, CLOSE
+from densidad import read_pair
 
 AXES = {
     "perfusion": ((0, 1), (2, 3), (4, 5), (6, 7)),
@@ -13,6 +14,7 @@ AXES = {
 def check(axis, records, interventions, profile):
     pairs = missing = origins = premature = over = 0
     magnitudes = []
+    rest_rgb = rest_without_window = no_window = changed_rgb = changed_only_features = 0
     for j, report in enumerate(interventions):
         base = records[j * 8 : j * 8 + 8]
         for i, (left, right) in enumerate(AXES[axis]):
@@ -30,14 +32,32 @@ def check(axis, records, interventions, profile):
             seconds = frame / 30
             times = CLOSE + a["onset"]
             closed = times <= seconds + 1e-8
+            # El reposo se reconstruye antes de la retirada. Si no ha cerrado
+            # ninguna ventana posterior, la comparación de perfiles es vacía.
+            assert seconds > a["onset"]
+            u, v = read_pair(a, b)
+            rest = np.any(u[0, :127, :3] != v[0, :127, :3])
+            rest_rgb += int(rest)
+            no_window += int(not closed.any())
+            rest_without_window += int(rest and not closed.any())
+            changed = np.any(u[1:, :127, :3][closed] != v[1:, :127, :3][closed])
+            changed_rgb += int(changed)
             delta = np.abs(profile[a["idx"]] - profile[b["idx"]]).max(axis=1)
             maximum = float(np.max(delta[closed], initial=0.0))
             magnitudes.append(maximum)
             premature += int(maximum > 0)
+            changed_only_features += int(maximum > 0 and not changed)
             over += int(np.any((delta > 0) & (times + 1 / 30 < seconds - 1e-8)))
     assert pairs == 384 and len(magnitudes) + missing + origins == pairs
+    assert premature <= len(magnitudes) - no_window
     return dict(
         pairs=pairs,
+        restDifferentRGB127=rest_rgb,
+        restDifferentRGB127WithoutClosedWindow=rest_without_window,
+        alignedWithClosedWindow=len(magnitudes) - no_window,
+        alignedWithoutClosedWindow=no_window,
+        prematureRGB127=changed_rgb,
+        prematureFeaturesWithUnchangedPostReleaseRGB127=changed_only_features,
         aligned=len(magnitudes),
         missing=missing,
         differentOrigins=origins,

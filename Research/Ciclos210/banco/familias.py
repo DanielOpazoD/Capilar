@@ -135,6 +135,7 @@ def main():
                 r
             ) == 256
             keys = {(row["seed"], row["key"]): row["rgbSHA"] for row in r}
+            assert len(set(keys.values())) == len(r)
             if sources is None:
                 sources = keys
             assert sources == keys
