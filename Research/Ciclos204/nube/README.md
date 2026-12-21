@@ -72,3 +72,5 @@ La primera solicitud de construcción fue rechazada por permisos y no generó un
 Las cuatro tareas L4 terminaron 25.600 pasos en total, con 2.457.600 presentaciones de perfiles contando repeticiones. Los cuatro intervalos de entrenamiento se solaparon durante 81,22 s. Este dato no cuantifica la ocupación de las GPU. Cada tarea tenía un límite de 900 s con cero reintentos.
 
 El cálculo por duración del servicio y compilación fue de 0,2315 USD. Al incluir la espera de cada trabajo asciende a 0,4288 USD de los 3 USD previstos como límite adicional. El acumulado estimado es de 24,3086 USD sobre un presupuesto de 100 USD. Se mantienen los supuestos de coste de la ronda anterior sin almacenamiento, transferencia, impuestos, conversión ni ajustes de la factura.
+
+Se confirmó la retirada de los dos trabajos de Cloud Run, los dos contenedores privados de almacenamiento, las dos cuentas de servicio temporales y el repositorio de imágenes. El inventario final de servicios habilitados y vinculaciones del proyecto para cuentas de servicio coincidió con el inventario inicial.
