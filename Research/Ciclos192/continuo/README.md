@@ -50,3 +50,17 @@ Usar un directorio de construcción limpio para regenerar el material. Los MP4, 
 La [verificación de las dos curvas](Integridad-transferencia.json) confirmó 192 MP4 distintos, cada uno a 30 fotogramas por segundo. En las 96 parejas el primer cambio visible no precedió a la bifurcación del tejido. El primer fotograma posterior al T90 se retrasó como máximo 0,032 s respecto del objetivo continuo. El déficit mínimo en los controles fue 0,10092. El orden de magnitud de esa diferencia ilustra la dificultad de distinguir un cruce del 90 % de una detención cercana.
 
 Al T90, tres parejas Hill y cuatro gamma todavía tenían secuencias idénticas hasta ese instante, incluidos todos los píxeles. Medio segundo después, al menos un fotograma difería en cada pareja. Una diferencia aislada de píxel no garantiza que el cruce pueda identificarse. Un modelo que acceda al video completo puede usar evidencia posterior al instante estimado.
+
+## Rendimiento del generador
+
+En la [matriz de desarrollo](Perfiles.json) se conservaron los 576 perfiles de 144 manos. El [control de integridad](Integridad-continuo.json) verificó los 576 MP4 y la coincidencia de los prefijos de color de las 288 parejas. En el intervalo estrecho hubo 11 parejas aún idénticas al T90, una de ellas hasta medio segundo después. En el amplio hubo ocho al T90 y ninguna medio segundo después. Se comparó cualquier cambio en el video decodificado.
+
+| Intervalo del T90 del simulador | Grupo estrecho | Grupo amplio |
+|---|---:|---:|
+| 4 a menos de 5 s | 0 | 27 |
+| 5 a menos de 6 s | 0 | 33 |
+| 6 a menos de 7 s | 77 | 25 |
+| 7 a menos de 8 s | 67 | 35 |
+| 8 a menos de 9 s | 0 | 24 |
+
+Las nueve franjas de muestreo tienen igual longitud dentro de cada grupo. Sus bordes no coinciden necesariamente con los segundos enteros. El [diseño de ambos conjuntos](Diseno.json) conserva claves, huellas de archivo, tiempos y el primer fotograma de separación. Todas las 768 películas son distintas. Las muestras de una misma mano son dependientes.
