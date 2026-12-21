@@ -95,7 +95,7 @@ def regression():
 
 
 if __name__ == "__main__":
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     verify()
     if (ROOT / "Lecturas.json").exists():
         raise FileExistsError("Ya se evaluó esta serie")

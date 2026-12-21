@@ -25,7 +25,7 @@ def history(k):
 
 
 if __name__ == "__main__":
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     print("Perfil y reloj en el reto lento")
     out = {}
     for k in (149, 155, 161, 167):

@@ -66,7 +66,7 @@ def phase188(x):
 
 
 def dev():
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     for k in DEV:
         with np.load(A / f"celdas{k}.npz") as f:
             z, err = infer(transform(f["x"]))

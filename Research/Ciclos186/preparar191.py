@@ -70,7 +70,7 @@ def paired():
 if __name__ == "__main__":
     import time
 
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     paired()
     pending = set(["deriva", "estres", "173"])
     end = time.monotonic() + 1500
