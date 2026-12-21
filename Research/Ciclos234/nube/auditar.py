@@ -85,6 +85,38 @@ def verify_degradation(cards, digest):
             )
         for a, b in zip(row["positive"], row["negative"]):
             assert all(0 <= x and 0 <= y and x + y <= 1.000001 for x, y in zip(a, b))
+    memory = read("Memoria.json")
+    assert memory["script"] == sha("memoria236.py") and memory["stress"] == sha(
+        "Estres.json"
+    )
+    assert memory["families"] == [1, 3]
+    assert (
+        len(memory["injectedAmplitude"]) == 2 and min(memory["injectedAmplitude"]) > 0
+    )
+    assert set(memory["interventions"]) == {"full", "half", "local"}
+    for mode, d in memory["interventions"].items():
+        assert set(d) == {"stable", "early", "late"}
+        for part, values in d.items():
+            assert set(values) == {"mean", "positive", "negative"}
+            for k, vector in values.items():
+                assert len(vector) == 2 and all(abs(t) <= 1 for t in vector)
+                if mode == "full":
+                    for i, expected in enumerate(doc["references"][part][k]):
+                        assert math.isclose(
+                            sum(expected) / len(expected), vector[i], abs_tol=1e-6
+                        )
+    assert set(memory["localVsFull"]) == {"clean", "halo", "shaft", "switch", "reverse"}
+    for tag, rows in memory["localVsFull"].items():
+        assert [u["family"] for u in rows] == [1, 3]
+        for row in rows:
+            real = doc["tests"][tag][row["family"]]
+            assert real["hits"] + row["gained"] - row["lost"] == row["hits"]
+            assert real["over90"] + row["added"] - row["removed"] == row["over90"]
+            assert (
+                0 <= row["hits"] <= 862
+                and 0 <= row["over90"] <= 1053
+                and 0 <= row["mae"] <= 10
+            )
     assert set(doc["optical"]) == set(doc["tests"])
     for row in doc["optical"].values():
         assert 0 <= row["meanMix"] <= 0.95
