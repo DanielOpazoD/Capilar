@@ -1,7 +1,11 @@
 """Métricas por mano. Reproducibles a partir de Lecturas.json sin leer perfiles."""
 
 import numpy as np
-from datos180 import ROOT, read, write
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent
+def read(p):
+    return json.loads(p.read_text())
 
 
 def compare(r, k):
