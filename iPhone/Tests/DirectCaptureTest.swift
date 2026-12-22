@@ -48,7 +48,7 @@ enum DirectChecks {
       if mode == 1 { colors[6] = nil }
       return O(
         us: time, shift: mode == 2 ? nil : .zero, quality: D.Quality(unconfirmed: mode == 3),
-        values: colors)
+        values: colors, local: Array(repeating: .found(.zero), count: 13))
     }
     let direct = (0...36).map { make($0) }
     let replay = (0...36).map { make($0, lag: 4000, speed: 0) }
@@ -93,11 +93,43 @@ enum DirectChecks {
     ] {
       try check(!text.contains("\"\(name)\""), "Privacidad de \(name)")
     }
-    print("328 · Integridad temporal, recortes, bloqueos y privacidad verificados")
+    // La exposición proporcional preserva la cromaticidad en este ejemplo.
+    let rising: [O] = direct.enumerated().map { i, sample in
+      let value = Double(i + 50)
+      return O(
+        us: sample.us, shift: .zero, quality: sample.quality,
+        values: Array(repeating: D.RGB(2 * value, value, value), count: 13), local: sample.local)
+    }
+    let normalized = try D.summarize(rising, replay, dropped: 0, skipped: 0)
+    try check(
+      normalized.long.meanAbsoluteChromaError == 0
+        && normalized.zones[6].short.meanAbsoluteChromaError == 0
+        && normalized.long.meanAbsoluteError == 30, "Escala de cromaticidad")
+    var mismatched = direct
+    mismatched[12] = O(
+      us: direct[12].us, shift: .zero, quality: direct[12].quality,
+      values: direct[12].values, local: [])
+    try reject { _ = try D.summarize(mismatched, direct, dropped: 0, skipped: 0) }
+    try reject { _ = try D.summarize(mismatched, mismatched, dropped: 0, skipped: 0) }
+    #if os(macOS)
+      let legacy = URL(fileURLWithPath: "Research/Ciclos324/DirectaSintetica.json")
+      if FileManager.default.fileExists(atPath: legacy.path) {
+        let old = try JSONDecoder().decode(D.Summary.self, from: Data(contentsOf: legacy))
+        try check(
+          old.trackingVersion == nil && old.zones.allSatisfy { $0.local == nil }
+            && old.long.meanAbsoluteChromaError == nil && old.pairs == 1200,
+          "Lectura del resumen histórico")
+      }
+    #endif
+    print("334 · Integridad temporal, cromaticidad, recortes, bloqueos y privacidad verificados")
   }
 
   // Escena sintética con una textura trasladada, oclusión y cambio cromático.
-  static func scene(_ i: Int, dx: Int = 0, dy: Int = 0, flat: Bool = false, pattern: Bool = false)
+  static func scene(
+    _ i: Int, dx: Int = 0, dy: Int = 0, flat: Bool = false, pattern: Bool = false,
+    deform: Bool = false, boundary: Bool = false,
+    displacement: D.Shift? = nil, rulerReference: Bool = false
+  )
     throws -> CMSampleBuffer
   {
     var buffer: CVPixelBuffer?
@@ -116,13 +148,44 @@ enum DirectChecks {
         for y in 710..<1210 {
           let row = ptr.advanced(by: y * stride)
           for x in 290..<790 {
-            let a = (x - dx) / 8
-            let b = (y - dy) / 8
+            var tx = x - dx
+            var ty = y - dy
+            var stripe = false
+            if deform {
+              let cx = tx - 540
+              let cy = ty - 960
+              let phase = i % 58
+              if abs(cx) <= 28 && abs(cy + 108) <= 28 && (10...36).contains(phase) {
+                tx -= boundary ? 12 : 6
+                ty -= 4
+              } else if abs(cx + 108) <= 28 && abs(cy) <= 28 && (12...47).contains(phase) {
+                tx += 8
+              } else if abs(cx - 108) <= 29 && abs(cy) <= 29 && (25...30).contains(phase) {
+                row[x] = 0xff89_6644
+                continue
+              } else if abs(cx) <= 29 && abs(cy - 108) <= 29 {
+                stripe = true
+              }
+            }
+            let ruler = displacement != nil && abs(tx - 540) <= 28 && abs(ty - 852) <= 28
+            if let displacement, ruler {
+              tx -= displacement.x
+              ty -= displacement.y
+            }
+            let a = tx / 8
+            let b = ty / 8
             let n = ((a &* 73_498_107) ^ (b &* 19_349_663) ^ (a &* b &* 93_492_791))
-            let texture = pattern ? 16 * (a % 2) : (n >> 12) & 31
-            let g = 118 + texture - (i % 58) / 2
-            let r = 152 + texture
-            row[x] = UInt32(0xff00_0043 + 65536 * r + 256 * g)
+            let texture =
+              stripe ? 16 * (((tx + 2) / 4) % 2) : pattern ? 16 * (a % 2) : (n >> 12) & 31
+            var g = 118 + texture - (i % 58) / 2
+            if let displacement, ruler, rulerReference {
+              // Solo en la lectura de comparación, después de fijar el
+              // registro. Guarda el error sin corregir en los mismos pares.
+              g += abs(displacement.x) + abs(displacement.y)
+            }
+            let r = ruler ? (rulerReference ? 128 : 128 + tx - 540) : 152 + texture
+            let blue = ruler ? (rulerReference ? 128 : 128 + ty - 852) : 67
+            row[x] = UInt32(0xff00_0000 + 65536 * r + 256 * g + blue)
           }
         }
       }
@@ -193,7 +256,74 @@ enum DirectChecks {
         summary.lost == fixed.count && summary.maximumShiftPixels == nil
           && summary.zones[6].greenError == nil, "Textura ambigua")
     }
-    print("328 · Oclusión, desplazamiento de 20 px y textura ambigua verificados")
+    let local = D()
+    let phases = [0, 11, 25, 40]
+    for replay in [false, true] {
+      for (index, phase) in phases.enumerated() {
+        let sample = try scene(phase, deform: true, boundary: true)
+        guard let image = CMSampleBufferGetImageBuffer(sample) else { throw Failure.fixture }
+        if !replay { local.camera = settings() }
+        try local.record(image, at: Double(index) / 30, decoded: replay)
+      }
+      if !replay { try local.sealSource() }
+    }
+    let frames = Array(fixed.prefix(phases.count))
+    let signals = try local.finish(CaptureLab.compare(frames, frames))
+    try check(
+      signals.zones[0].local?.edge == 2 && signals.zones[0].valid == 2
+        && signals.zones[8].local?.weakTexture == 1 && signals.zones[8].valid == 3
+        && signals.zones[6].valid == 4 && signals.zones[12].local?.ambiguous == 4,
+      "Sin extrapolación en el borde y sin arrastrar otras zonas")
+    print("334 · Oclusión, desplazamiento de 20 px, límite local y textura ambigua verificados")
+  }
+
+  // El registro usa verde. En una escena distinta del ensayo MOV, se
+  // codifica la posición real como una rampa en rojo y azul. La segunda
+  // lectura plana permite medir el error espacial sin mostrar trayectorias.
+  static func sweep() throws {
+    let all = (-8...8).flatMap { y in (-8...8).map { x in D.Shift(x, y) } }
+    for even in [true, false] {
+      let moves =
+        [D.Shift.zero]
+        + all.filter {
+          $0 != .zero && (($0.x % 2 == 0 && $0.y % 2 == 0) == even)
+        }
+      let probe = D()
+      for replay in [false, true] {
+        for (i, delta) in moves.enumerated() {
+          try autoreleasepool {
+            let sample = try scene(i, displacement: delta, rulerReference: replay)
+            guard let image = CMSampleBufferGetImageBuffer(sample) else { throw Failure.fixture }
+            if !replay { probe.camera = settings() }
+            try probe.record(image, at: Double(i) / 30, decoded: replay)
+          }
+        }
+        if !replay { try probe.sealSource() }
+      }
+      let frames = moves.indices.map {
+        CaptureLab.Sample(time: Double($0) / 30, colors: Array(repeating: .zero, count: 13))
+      }
+      let s = try probe.finish(CaptureLab.compare(frames, frames))
+      let z = s.zones[0]
+      guard let x = z.redError, let y = z.blueError, let before = z.greenError,
+        z.valid > 1
+      else { throw Failure.fixture }
+      let factor = Double(z.valid) / Double(z.valid - 1)
+      print(
+        "334 · Barrido", even ? "par" : "fuera de rejilla", "· aceptados", z.valid - 1,
+        "de", moves.count - 1, "· error por eje px", x * factor, y * factor,
+        "· media de los dos ejes con registro común", before * factor / 2,
+        "· local", (x + y) * factor / 2)
+      try check(
+        s.lost == 0 && s.maximumShiftPixels == 0 && s.zones[6].valid == moves.count,
+        "Barrido sin perder el centro")
+      try check(x + y < before, "Mejora sobre el desplazamiento común en los mismos pares")
+      if even {
+        try check(z.valid == moves.count && x == 0 && y == 0, "Desplazamientos pares")
+      } else {
+        try check(x * factor <= 1 && y * factor <= 1, "Desplazamientos fuera de rejilla")
+      }
+    }
   }
 
   final class Box: @unchecked Sendable {
@@ -201,7 +331,7 @@ enum DirectChecks {
     let ready = DispatchSemaphore(value: 0)
   }
 
-  static func movie(fullLength: Bool = false) throws {
+  static func movie(fullLength: Bool = false, deform: Bool = false) throws {
     let url = FileManager.default.temporaryDirectory.appendingPathComponent(
       UUID().uuidString + ".mov")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -212,7 +342,7 @@ enum DirectChecks {
     let count = fullLength ? 1200 : 58
     for i in 0..<count {
       try autoreleasepool {
-        let sample = try scene(i, dx: ((i % 58) / 8) * 4, dy: 4, flat: i == 9)
+        let sample = try scene(i, dx: ((i % 58) / 8) * 4, dy: 4, flat: i == 9, deform: deform)
         let wait = Date()
         while !take.ready && i > 0 {
           guard Date().timeIntervalSince(wait) < 10 else { throw Failure.encoding }
@@ -238,22 +368,72 @@ enum DirectChecks {
     }
     let s = try probe.finish(result.get())
     try check(
-      s.pairs == count && s.lost == 1 && s.unstable == 0 && s.gaps == 0 && s.maximumOffsetUS <= 4000,
+      s.pairs == count && s.lost == 1 && s.unstable == 0 && s.gaps == 0
+        && s.maximumOffsetUS <= 4000,
       "Sincronización del MOV")
     try check(
-      s.zones.count == 13 && s.short.comparable > 0 && s.long.comparable == (count - 40) * 13
-        && s.long.informative == s.long.comparable && s.maximumShiftPixels == 28, "Soporte del MOV")
+      s.zones.count == 13 && s.short.comparable > 0 && s.long.informative == s.long.comparable
+        && s.maximumShiftPixels == 28 && s.trackingVersion == 334, "Soporte del MOV")
+    if deform {
+      let phases = (0..<count).map { $0 % 58 }
+      let hidden = phases.filter { (25...30).contains($0) }.count
+      let top = s.zones[0]
+      let left = s.zones[4]
+      let right = s.zones[8]
+      let bottom = s.zones[12]
+      print(
+        "334 · Correcciones zona 1 y 5", top.local?.corrected ?? -1, left.local?.corrected ?? -1,
+        "· rechazos zona 9", count - 1 - right.valid, "· ambigüedad zona 13",
+        bottom.local?.ambiguous ?? -1)
+      try check(
+        top.local?.corrected == phases.filter { (10...36).contains($0) }.count
+          && top.local?.maximumResidualPixels == hypot(6.0, 4.0), "Traslación de zona superior")
+      try check(
+        left.local?.corrected == phases.filter { (12...47).contains($0) }.count
+          && left.local?.maximumResidualPixels == 8, "Traslación de zona izquierda")
+      try check(
+        right.valid == count - 1 - hidden
+          && (right.local?.weakTexture ?? -1) + (right.local?.mismatch ?? -1) == hidden
+          && right.clipped == 0, "Oclusión local")
+      try check(
+        bottom.local?.ambiguous == count - 1 && bottom.valid == 0,
+        "Patrón repetido localmente")
+      try check(
+        s.zones[6].valid == count - 1 && s.zones[6].local?.corrected == 0,
+        "Centro estable")
+      let validRight = (30..<count).filter { end in
+        (end - 30...end).allSatisfy { $0 != 9 && !(25...30).contains($0 % 58) }
+      }.count
+      try check(
+        right.long.comparable == validRight && s.long.comparable == (count - 40) * 11 + validRight,
+        "No unir ventanas de zonas ocluidas")
+    } else {
+      try check(
+        s.long.comparable == (count - 40) * 13 && s.zones.allSatisfy { $0.local?.corrected == 0 },
+        "Compatibilidad con traslación pura")
+    }
+    for z in s.zones {
+      guard let q = z.local else { throw Failure.fixture }
+      try check(
+        q.tested == q.tracked + q.weakTexture + q.ambiguous + q.mismatch + q.edge
+          && q.tracked == z.valid + z.clipped && q.tested == count - 1,
+        "Partición de la cobertura")
+    }
     #if os(macOS)
       if let destination = ProcessInfo.processInfo.environment["CAPILAR_328_RESUMEN_SINTETICO"] {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        try encoder.encode(s).write(to: URL(fileURLWithPath: destination), options: .withoutOverwriting)
+        try encoder.encode(s).write(
+          to: URL(fileURLWithPath: destination), options: .withoutOverwriting)
       }
     #endif
     print(
-      "328 ·", count, "pares a 1080p · perdidos por textura", s.lost, "· desfase µs", s.maximumOffsetUS,
+      "334 ·", count, "pares a 1080p · perdidos por textura", s.lost, "· desfase µs",
+      s.maximumOffsetUS,
       "· cambios 1 s", s.long.informative, "· error", s.long.meanAbsoluteError ?? -1,
-      "· mediana push ms", times.sorted()[times.count / 2])
+      "· cromaticidad pp", s.long.meanAbsoluteChromaError ?? -1,
+      "· mediana push ms", times.sorted()[times.count / 2], "· p95 ms",
+      times.sorted()[times.count * 95 / 100])
   }
 }
 
@@ -262,6 +442,7 @@ enum DirectChecks {
     func testIntervals() throws { try DirectChecks.temporal() }
     func testTracking() throws { try DirectChecks.tracking() }
     func testMovie() throws { try DirectChecks.movie() }
+    func testDeformedMovie() throws { try DirectChecks.movie(deform: true) }
   }
 #else
   @main struct DirectCaptureTest {
@@ -269,9 +450,12 @@ enum DirectChecks {
       do {
         try DirectChecks.temporal()
         try DirectChecks.tracking()
-        try DirectChecks.movie(fullLength: CommandLine.arguments.contains("--completa"))
+        if CommandLine.arguments.contains("--barrido") { try DirectChecks.sweep() }
+        try DirectChecks.movie(
+          fullLength: CommandLine.arguments.contains("--completa"),
+          deform: CommandLine.arguments.contains("--deformar"))
       } catch {
-        print("Fallo 328", error)
+        print("Fallo 334", error)
         exit(1)
       }
     }

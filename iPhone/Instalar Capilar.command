@@ -41,7 +41,7 @@ fi
 echo "Compilando. Si macOS solicita permiso para codesign, autorízalo en el llavero del Mac."
 if ! xcodebuild -project Capilar.xcodeproj -scheme Capilar -configuration Release \
     -destination "platform=iOS,id=$(cat "$tmp/device")" -derivedDataPath "$out/compilacion" \
-    -allowProvisioningUpdates DEVELOPMENT_TEAM="$(cat "$tmp/team")" CURRENT_PROJECT_VERSION=328 \
+    -allowProvisioningUpdates DEVELOPMENT_TEAM="$(cat "$tmp/team")" CURRENT_PROJECT_VERSION=334 \
     -quiet build >"$out/firma.log" 2>&1; then
   echo "No se pudo firmar. Revisa tu cuenta y el equipo de desarrollo en Xcode."
   echo "Detalles en $out/firma.log"
@@ -54,7 +54,7 @@ import datetime, pathlib, plistlib, subprocess, sys
 app = pathlib.Path(sys.argv[1])
 info = plistlib.loads((app/"Info.plist").read_bytes())
 profile = plistlib.loads(subprocess.check_output(["security","cms","-D","-i",str(app/"embedded.mobileprovision")]))
-if (info["CFBundleIdentifier"]!="org.capilar.pulpejo" or info["CFBundleVersion"]!="328"
+if (info["CFBundleIdentifier"]!="org.capilar.pulpejo" or info["CFBundleVersion"]!="334"
         or pathlib.Path(sys.argv[2]).read_text() not in profile["ProvisionedDevices"]):
     sys.exit("La aplicación o el perfil de desarrollo no corresponde al iPhone seleccionado.")
 until = profile["ExpirationDate"].replace(tzinfo=datetime.timezone.utc).astimezone()
@@ -64,4 +64,4 @@ print("Perfil de desarrollo válido hasta el",until.strftime("%d/%m/%Y a las %H:
 PY
 xcrun devicectl device install app --device "$(cat "$tmp/id")" "$app" --timeout 120 >"$out/instalacion.log" 2>&1
 xcrun devicectl device info apps --device "$(cat "$tmp/id")" --bundle-id org.capilar.pulpejo --timeout 30
-echo "Abre Capilar y elige Prueba de cámara · Laboratorio → Directa 328."
+echo "Abre Capilar y elige Prueba de cámara · Laboratorio → Directa 334."

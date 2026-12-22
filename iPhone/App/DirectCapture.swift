@@ -41,6 +41,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
   var camera: Camera?
   private var reference: Camera?
   private var template: Texture?
+  private var localTemplates = [LocalPatch?]()
   private var source = [Observation]()
   private var replay = [Observation]()
   private var sealed = false
@@ -51,6 +52,114 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     let quality: Quality
     var stable: Bool { quality.stable }
     let values: [RGB?]
+    let local: [Match]
+  }
+
+  enum Match: Equatable {
+    case found(Shift)
+    case weakTexture, ambiguous, mismatch, edge
+  }
+
+  /// Una referencia por zona, siempre en el primer cuadro directo. El
+  /// desplazamiento local se calcula relativo a la traslación común.
+  private struct LocalPatch {
+    static let radius = 6
+    static let side = 29
+    static let offsets = (-4...4).flatMap { y in
+      (-4...4).map { x in (14 + 2 * y) * side + 14 + 2 * x }
+    }
+    let normalized: [Double]
+
+    // Verde medio en celdas de 2 × 2. La región más alejada sigue a
+    // más de 340 píxeles del borde con el registro común máximo.
+    static func grid(_ p: UnsafePointer<UInt8>, _ stride: Int, _ center: Shift) -> [Double] {
+      var values = [Double](repeating: 0, count: side * side)
+      let origin = p.advanced(by: (960 + center.y - 29) * stride + 4 * (540 + center.x - 29) + 1)
+      for j in 0..<side {
+        let row = origin.advanced(by: 2 * j * stride)
+        for i in 0..<side {
+          let q = row.advanced(by: i * 8)
+          values[j * side + i] =
+            Double(Int(q[0]) + Int(q[4]) + Int(q[stride]) + Int(q[stride + 4])) / 4
+        }
+      }
+      return values
+    }
+
+    init?(_ grid: [Double]) {
+      let values = Self.offsets.map { grid[$0] }
+      let mean = values.reduce(0, +) / Double(values.count)
+      let centered = values.map { $0 - mean }
+      let energy = centered.reduce(0) { $0 + $1 * $1 }
+      guard energy >= 4 * Double(values.count) else { return nil }
+      normalized = centered.map { $0 / sqrt(energy) }
+    }
+
+    /// Un pliegue muy contrastado en un extremo puede ocultar una
+    /// oclusión en el resto. Comprueba los cuatro cuadrantes del máximo.
+    private func agrees(_ grid: [Double], _ offset: Int) -> Bool {
+      var confirmed = 0
+      for start in [0, 4, 36, 40] {
+        var x = 0.0
+        var y = 0.0
+        var xx = 0.0
+        var yy = 0.0
+        var xy = 0.0
+        for r in 0..<5 {
+          for c in 0..<5 {
+            let k = start + r * 9 + c
+            let a = normalized[k]
+            let b = grid[Self.offsets[k] + offset]
+            x += a
+            y += b
+            xx += a * a
+            yy += b * b
+            xy += a * b
+          }
+        }
+        let a = xx - x * x / 25
+        let b = yy - y * y / 25
+        guard a >= 0.02 else { continue }
+        guard b >= 25 && xy - x * y / 25 >= 0.45 * sqrt(a * b) else { return false }
+        confirmed += 1
+      }
+      return confirmed >= 3
+    }
+
+    func match(_ grid: [Double]) -> Match {
+      var candidates = [(Shift, Double)]()
+      let radius = Self.radius
+      let indices = Self.offsets
+      var textured = false
+      for y in -radius...radius {
+        for x in -radius...radius {
+          let offset = y * Self.side + x
+          var sum = 0.0
+          var sq = 0.0
+          var product = 0.0
+          for k in indices.indices {
+            let z = grid[indices[k] + offset]
+            sum += z
+            sq += z * z
+            product += z * normalized[k]
+          }
+          let energy = sq - sum * sum / Double(indices.count)
+          guard energy >= 4 * Double(indices.count) else { continue }
+          textured = true
+          let score = product / sqrt(energy)
+          if score >= 0.63 { candidates.append((Shift(x, y), score)) }
+        }
+      }
+      guard textured else { return .weakTexture }
+      guard let best = candidates.max(by: { $0.1 < $1.1 }), best.1 >= 0.70 else { return .mismatch }
+      for (position, score) in candidates {
+        let d = position &- best.0
+        if d.x * d.x + d.y * d.y >= 9 && best.1 - score < 0.07 { return .ambiguous }
+      }
+      guard abs(best.0.x) < radius, abs(best.0.y) < radius else { return .edge }
+      guard agrees(grid, best.0.y * Self.side + best.0.x) else { return .mismatch }
+      return .found(best.0 &* 2)
+    }
   }
 
   /// Cinco grupos de textura verde. La normalización por grupo evita que
@@ -186,10 +295,12 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     let p = raw.assumingMemoryBound(to: UInt8.self)
     let shift: Shift?
     let quality: Quality
+    let local: [Match]
     if decoded {
       let prev = source[replay.count]
       shift = prev.shift
       quality = prev.quality
+      local = prev.local
     } else {
       defer { camera = nil }
       if reference == nil, camera?.valid == true { reference = camera }
@@ -199,11 +310,25 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
         quality = Quality(unconfirmed: true)
       }
       let grid = Texture.grid(p, stride)
-      if source.isEmpty { template = Texture(grid) }
+      if source.isEmpty {
+        template = Texture(grid)
+        localTemplates = Self.locations.map { LocalPatch(LocalPatch.grid(p, stride, $0)) }
+      }
       shift = template?.match(grid)
+      if let shift, quality.stable {
+        local = Self.locations.indices.map { k in
+          guard let patch = localTemplates[k] else { return .weakTexture }
+          return patch.match(LocalPatch.grid(p, stride, Self.locations[k] &+ shift))
+        }
+      } else {
+        local = []
+      }
     }
-    let values = shift.map { d in Self.locations.map { Self.sample(p, stride, $0 &+ d) } } ?? []
-    let frame = Observation(us: us, shift: shift, quality: quality, values: values)
+    let values: [RGB?] = local.indices.map { k in
+      guard let shift, case .found(let residual) = local[k] else { return nil }
+      return Self.sample(p, stride, Self.locations[k] &+ shift &+ residual)
+    }
+    let frame = Observation(us: us, shift: shift, quality: quality, values: values, local: local)
     if decoded { replay.append(frame) } else { source.append(frame) }
   }
 
@@ -211,6 +336,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     guard !sealed, source.count >= 2 else { throw CaptureLab.Failure.incomplete }
     sealed = true
     template = nil
+    localTemplates = []
     reference = nil
     camera = nil
   }
@@ -219,11 +345,16 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     var comparable = 0, informative = 0, attenuated = 0, erased = 0, inverted = 0
     private(set) var weak = 0, weakErased = 0, weakInverted = 0
     private(set) var meanAbsoluteError: Double?
+    private(set) var meanAbsoluteChromaError: Double?
 
-    mutating func add(_ x: Double, _ y: Double) {
+    mutating func add(_ x: Double, _ y: Double, chromaDelta: Double? = nil) {
       comparable += 1
       let mean = meanAbsoluteError ?? 0
       meanAbsoluteError = mean + (abs(x - y) - mean) / Double(comparable)
+      if let chromaDelta {
+        let previous = meanAbsoluteChromaError ?? 0
+        meanAbsoluteChromaError = previous + (abs(chromaDelta) - previous) / Double(comparable)
+      }
       // Los cambios de una fracción de nivel se describen en otro grupo.
       // Su magnitud no demuestra que la señal tenga origen fisiológico.
       if (0.1..<0.5).contains(abs(x)) {
@@ -239,11 +370,35 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     }
   }
 
+  struct LocalQuality: Codable, Sendable {
+    var tested = 0, tracked = 0, weakTexture = 0, ambiguous = 0, mismatch = 0, edge = 0
+    var corrected = 0
+    var meanResidualPixels: Double?, maximumResidualPixels: Double?
+
+    mutating func include(_ match: Match) {
+      tested += 1
+      switch match {
+      case .weakTexture: weakTexture += 1
+      case .ambiguous: ambiguous += 1
+      case .mismatch: mismatch += 1
+      case .edge: edge += 1
+      case .found(let residual):
+        tracked += 1
+        if residual != .zero { corrected += 1 }
+        let length = hypot(Double(residual.x), Double(residual.y))
+        let mean = meanResidualPixels ?? 0
+        meanResidualPixels = mean + (length - mean) / Double(tracked)
+        maximumResidualPixels = max(maximumResidualPixels ?? 0, length)
+      }
+    }
+  }
+
   struct Zone: Codable, Sendable {
     let number: Int
     var valid = 0, clipped = 0
     var redError: Double?, greenError: Double?, blueError: Double?
     var short = Changes(), long = Changes()
+    var local: LocalQuality?
     mutating func include(_ u: RGB, _ v: RGB) {
       valid += 1
       let n = Double(valid)
@@ -265,10 +420,17 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     let maximumShiftPixels: Double?
     let zones: [Zone]
     let short, long: Changes
+    let trackingVersion: Int?
     var qualified: Bool {
       short.informative > 0 && long.informative > 0
-        && dropped + skipped + gaps + unstable + lost == 0 && zones.allSatisfy { $0.clipped == 0 }
+        && dropped + skipped + gaps + unstable + lost == 0 && zones.allSatisfy { $0.valid == pairs }
     }
+  }
+
+  // Puntos porcentuales. Un píxel oscuro aislado no anula el denominador
+  // porque se usa el color medio de una región sin recorte.
+  private static func chroma(_ x: RGB) -> Double {
+    100 * (x.x - x.y) / (x.x + x.y)
   }
 
   func finish(_ report: CaptureLab.Report) throws -> Summary {
@@ -284,7 +446,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     guard a.count == b.count, (2...1200).contains(a.count),
       dropped >= 0, skipped >= 0
     else { throw CaptureLab.Failure.incomplete }
-    var zones = locations.indices.map { Zone(number: $0 + 1) }
+    var zones = locations.indices.map { Zone(number: $0 + 1, local: LocalQuality()) }
     var short = Changes()
     var long = Changes()
     var validFrom = Array(repeating: 0, count: zones.count)
@@ -319,7 +481,9 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
         validFrom = Array(repeating: i + 1, count: zones.count)
         continue
       }
-      guard x.values.count == zones.count, y.values.count == zones.count else {
+      guard x.values.count == zones.count, y.values.count == zones.count,
+        x.local.count == zones.count, x.local == y.local
+      else {
         throw CaptureLab.Failure.dimensions
       }
       excursion = max(excursion ?? 0, hypot(Double(offset.x), Double(offset.y)))
@@ -337,13 +501,18 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
         }
       }
       for z in zones.indices {
+        zones[z].local?.include(x.local[z])
+        guard case .found = x.local[z] else {
+          validFrom[z] = i + 1
+          continue
+        }
         guard let u = x.values[z], let v = y.values[z] else {
           zones[z].clipped += 1
           validFrom[z] = i + 1
           continue
         }
         guard min(u.min(), v.min()) >= 0, max(u.max(), v.max()) <= 255,
-          u.sum().isFinite, v.sum().isFinite
+          u.sum().isFinite, v.sum().isFinite, u.x + u.y > 0, v.x + v.y > 0
         else { throw CaptureLab.Failure.dimensions }
         zones[z].include(u, v)
         for k in indices.indices {
@@ -352,12 +521,13 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
           else { continue }
           let incoming = (u.x - u.y) - (from.x - from.y)
           let outgoing = (v.x - v.y) - (to.x - to.y)
+          let delta = (chroma(u) - chroma(from)) - (chroma(v) - chroma(to))
           if k == 0 {
-            zones[z].short.add(incoming, outgoing)
-            short.add(incoming, outgoing)
+            zones[z].short.add(incoming, outgoing, chromaDelta: delta)
+            short.add(incoming, outgoing, chromaDelta: delta)
           } else {
-            zones[z].long.add(incoming, outgoing)
-            long.add(incoming, outgoing)
+            zones[z].long.add(incoming, outgoing, chromaDelta: delta)
+            long.add(incoming, outgoing, chromaDelta: delta)
           }
         }
       }
@@ -370,6 +540,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
       balanceChanges: a.filter { $0.quality.balance }.count,
       focusChanges: a.filter { $0.quality.focus }.count,
       maximumOffsetUS: worst,
-      maximumShiftPixels: excursion, zones: zones, short: short, long: long)
+      maximumShiftPixels: excursion, zones: zones, short: short, long: long,
+      trackingVersion: 334)
   }
 }

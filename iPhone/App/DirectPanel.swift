@@ -34,6 +34,9 @@
         if let error = values.meanAbsoluteError {
           LabeledContent("Error medio absoluto del cambio", value: number(error))
         }
+        if let error = values.meanAbsoluteChromaError {
+          LabeledContent("Error del cambio normalizado", value: number(error) + " pp")
+        }
         if values.informative > 0 {
           LabeledContent("Atenuados ≥25 %", value: "\(values.attenuated) de \(values.informative)")
           LabeledContent("Casi borrados", value: String(values.erased))
@@ -65,13 +68,46 @@
           LabeledContent("Enfoque", value: String(summary.focusChanges))
           Text("Los recuentos pueden coincidir en un mismo fotograma.")
         }.tint(Palette.jade)
-        LabeledContent("Sin seguimiento", value: String(summary.lost))
+        LabeledContent("Sin seguimiento común", value: String(summary.lost))
         if let px = summary.maximumShiftPixels {
-          LabeledContent("Desplazamiento máximo", value: number(px) + " px")
+          LabeledContent("Desplazamiento común máximo", value: number(px) + " px")
         }
+        let available = summary.zones.map(\.valid)
+        if let center = summary.zones.first(where: { $0.number == 7 }) {
+          LabeledContent("Pares útiles en el centro", value: "\(center.valid) de \(summary.pairs)")
+        }
+        LabeledContent(
+          "Pares útiles según zona", value: "\(available.min() ?? 0) a \(available.max() ?? 0)")
+        Text(
+          "Cada zona busca su propia textura cerca de la posición común. Una corrección local puede deberse a deformación, movimiento o error de seguimiento."
+        )
         Text(
           "Solo se comparan tramos continuos con exposición, balance de blancos y enfoque estables. El dedo que comprime puede interrumpir el seguimiento. La textura por sí sola no confirma la identidad del tejido."
         )
+      }
+    }
+
+    private func localDetails(_ z: DirectCapture.Zone) -> some View {
+      VStack(alignment: .leading, spacing: 5) {
+        if let local = z.local {
+          LabeledContent("Textura confirmada", value: "\(local.tracked) de \(local.tested)")
+          if local.tested > local.tracked {
+            Text(
+              "Textura débil \(local.weakTexture) · Ambigua \(local.ambiguous) · Sin coincidencia \(local.mismatch) · En el límite \(local.edge)"
+            )
+            .foregroundStyle(.yellow)
+          }
+          if let mean = local.meanResidualPixels, let peak = local.maximumResidualPixels {
+            LabeledContent("Correcciones locales", value: String(local.corrected))
+            Text("Desplazamiento relativo medio \(number(mean)) px y máximo \(number(peak)) px.")
+          }
+        }
+        if let error = z.short.meanAbsoluteChromaError {
+          LabeledContent("Error normalizado en 250 ms", value: number(error) + " pp")
+        }
+        if let error = z.long.meanAbsoluteChromaError {
+          LabeledContent("Error normalizado en 1 s", value: number(error) + " pp")
+        }
       }
     }
 
@@ -84,6 +120,7 @@
           ForEach(summary.zones, id: \.number) { z in
             Divider().overlay(.white)
             Text("Zona \(z.number) · \(z.valid) pares útiles · \(z.clipped) con recorte").bold()
+            localDetails(z)
             if let r = z.redError, let g = z.greenError, let b = z.blueError {
               Text("R \(number(r)) · G \(number(g)) · B \(number(b))")
               LabeledContent("Atenuados en 250 ms", value: losses(z.short))
@@ -103,7 +140,7 @@
         Text(
           "El resumen contiene solo métricas agregadas. No incluye video, señales por fotograma, fecha ni identificadores. Puede contener información sensible."
         )
-        Button("Guardar resumen 328…") { warning = true }.buttonStyle(WideAction(light: true))
+        Button("Guardar resumen 334…") { warning = true }.buttonStyle(WideAction(light: true))
           .confirmationDialog(
             "Exporta solo con autorización. Para mantenerlo local elige En mi iPhone.",
             isPresented: $warning, titleVisibility: .visible
@@ -113,7 +150,7 @@
           }
           .fileExporter(
             isPresented: $exporting, document: DirectDocument(summary),
-            contentType: .json, defaultFilename: "Resumen-Capilar-328"
+            contentType: .json, defaultFilename: "Resumen-Capilar-334"
           ) { result in
             switch result {
             case .success: message = "Se guardó el resumen."
@@ -128,11 +165,13 @@
     var body: some View {
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
-          Text("Captura directa 328").font(.title2.bold())
+          Text("Captura directa 334").font(.title2.bold())
           Text(
             "La misma toma antes y después de guardar en H.264. Se compara el cambio de rojo menos verde en 13 zonas. Incluye las conversiones de color. No mide T90."
           ).font(.callout)
-          if summary.lost == summary.pairs {
+          if summary.lost == summary.pairs
+            || summary.zones.allSatisfy({ $0.local?.tracked == 0 && ($0.local?.tested ?? 0) > 0 })
+          {
             Text(
               "Sin seguimiento fiable. Repite con la yema descubierta al inicio, buen foco y sin brillo."
             ).foregroundStyle(.yellow)
@@ -142,6 +181,9 @@
           }
           group("Cambio en 250 ms", summary.short)
           group("Cambio en 1 segundo", summary.long)
+          Text(
+            "El error normalizado usa (R−G)/(R+G) y se expresa en puntos porcentuales (pp). Se comparan exactamente las mismas ventanas en ambas escalas."
+          )
           Text(
             "Se cuentan ventanas superpuestas de cada zona. Casi borrado significa que queda como máximo un 10 % del cambio. Las inversiones también cuentan como atenuaciones. Un cambio débil puede deberse al ruido."
           )

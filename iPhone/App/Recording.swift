@@ -747,7 +747,7 @@ struct RecordingView: View {
       VStack(spacing:6) {
         if camera.research {
           Picker("Tipo de comparación",selection:$mode) {
-            Text("Directa 328").tag(Recorder.LabMode.direct)
+            Text("Directa 334").tag(Recorder.LabMode.direct)
             Text("Color fijo").tag(Recorder.LabMode.fixed)
             Text("Patrón 156").tag(Recorder.LabMode.temporal)
             Text("Pulpejo 162").tag(Recorder.LabMode.paired)
