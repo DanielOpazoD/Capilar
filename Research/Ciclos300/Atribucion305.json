@@ -1,0 +1,83 @@
+{
+  "luzRecuperacion": {
+    "pairs": 189,
+    "missing": 3,
+    "mean": -0.18181566145054248,
+    "medianAbs": 0.33721446990966797,
+    "meanAbs": 0.4700997840790522,
+    "meanAbsByPart": {
+      "referencias": 0.12372820549751301,
+      "zonas": 0.47142041433845644,
+      "gradientes": 0.04116053734717125
+    },
+    "mae": [
+      0.47044238415151807,
+      0.5984168869798944
+    ]
+  },
+  "luzControl": {
+    "pairs": 189,
+    "missing": 3,
+    "mean": 0.04826057820465062,
+    "medianAbs": 0.08630843667197041,
+    "meanAbs": 0.16532478645686757,
+    "meanAbsByPart": {
+      "referencias": 0.04471902205863269,
+      "zonas": 0.16863410492934003,
+      "gradientes": 0.02928356456626111
+    },
+    "above95": [
+      0,
+      0
+    ],
+    "newAbove95": 0
+  },
+  "movimientoRecuperacion": {
+    "pairs": 184,
+    "missing": 8,
+    "mean": -0.20517047527043716,
+    "medianAbs": 0.22529160976409912,
+    "meanAbs": 0.37789130405239435,
+    "meanAbsByPart": {
+      "referencias": 0.3200455494764923,
+      "zonas": 0.4450567455395409,
+      "gradientes": 0.038430049691511245
+    },
+    "mae": [
+      0.4514459711145674,
+      0.49760571074218524
+    ]
+  },
+  "movimientoControl": {
+    "pairs": 184,
+    "missing": 8,
+    "mean": 0.09447901708146535,
+    "medianAbs": 0.08204189283424057,
+    "meanAbs": 0.18219577200708817,
+    "meanAbsByPart": {
+      "referencias": 0.14037128894519277,
+      "zonas": 0.18617944315371676,
+      "gradientes": 0.018704692639100066
+    },
+    "above95": [
+      0,
+      6
+    ],
+    "newAbove95": 6
+  },
+  "examples": [
+    {
+      "key": "02a8b0dec468e4c42ab8a09b",
+      "arm": "movimiento",
+      "seed": "25100005",
+      "limit": 0.1076796744591325,
+      "from": 0.17687921784818172,
+      "to": 0.9850666373968124,
+      "contributions": {
+        "referencias": 0.36147791581849253,
+        "zonas": 0.4250449432681005,
+        "gradientes": 0.02166456046203772
+      }
+    }
+  ]
+}
