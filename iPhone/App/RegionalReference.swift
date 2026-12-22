@@ -82,12 +82,16 @@ enum RegionalReference {
   }
 
   static func align(_ report:R.Report, _ source:Source) throws -> Clock {
+    try align(report,pulseUS:source.pulseUS)
+  }
+
+  static func align(_ report:R.Report, pulseUS:[Int64]) throws -> Clock {
     guard report.cameraDrops == 0, report.gaps == 0, report.unlocked == 0,
           report.direct.first?.us == 0, report.direct.count == report.decoded.count,
           report.direct.count >= 2 else { throw Failure.continuity }
     let a = try pulses(report.direct)
     let b = try pulses(report.decoded)
-    let e = source.pulseUS.map(Double.init)
+    let e = pulseUS.map(Double.init)
     guard e.count == a.count, b.count == e.count,
           e.allSatisfy({ (0...120_000_000).contains($0) }),
           zip(a,b).allSatisfy({ abs($0-$1) <= 4_000 }) else { throw Failure.timing }

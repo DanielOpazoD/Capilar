@@ -936,6 +936,12 @@ private struct RegionalReport: View {
 private struct InstrumentPanel: View {
   let report: RegionalCapture.Report
   @Binding var study: RegionalStudy.Summary?
+  private struct Header: Decodable { let schema:String }
+  private enum Readout: Sendable {
+    case color(RegionalReference.Result,RegionalStudy.Summary?)
+    case time(RegionalPhotometer.Summary)
+  }
+  @State private var photometer:RegionalPhotometer.Summary?
   @State private var choosing = false
   @State private var busy = false
   @State private var output: RegionalReference.Result?
@@ -947,25 +953,36 @@ private struct InstrumentPanel: View {
 
   private func load(_ url:URL) {
     output = nil
+    photometer = nil
     study = nil
     error = ""
     busy = true
     Task {
       defer { busy = false }
       do {
-        let result = try await Task.detached(priority:.utility) { [report] in
+        let result = try await Task.detached(priority:.utility) { [report] () throws -> Readout in
           let access = url.startAccessingSecurityScopedResource()
           defer { if access { url.stopAccessingSecurityScopedResource() } }
           let bytes = try RegionalReference.read(url)
-          let source = try JSONDecoder().decode(RegionalReference.Source.self,from:bytes)
-          return try RegionalStudy.inspect(report,source)
+          let decoder = JSONDecoder()
+          if try decoder.decode(Header.self,from:bytes).schema=="capilar-photodiode-280" {
+            let sensor=try decoder.decode(RegionalPhotometer.Source.self,from:bytes)
+            return .time(try RegionalPhotometer.compare(report,sensor))
+          }
+          let source = try decoder.decode(RegionalReference.Source.self,from:bytes)
+          let analysis = try RegionalStudy.inspect(report,source)
+          return .color(analysis.0,analysis.1)
         }.value
-        output = result.0
-        study = result.1
+        switch result {
+        case .time(let x): photometer=x
+        case .color(let x,let y): output=x; study=y
+        }
+      } catch let failure as RegionalPhotometer.Failure {
+        self.error = failure.localizedDescription
       } catch let failure as RegionalReference.Failure {
         self.error = failure.localizedDescription
       } catch {
-        self.error = "No se pudo leer el patrón. Comprueba el formato 268 y el acceso al archivo."
+        self.error = "No se pudo leer el patrón. Comprueba el formato 268 o 280 y el acceso al archivo."
       }
     }
   }
@@ -984,18 +1001,20 @@ private struct InstrumentPanel: View {
 
   var body: some View {
     VStack(alignment:.leading,spacing:10) {
-      Text("Banco óptico · 268").font(.headline)
+      Text("Banco óptico · 268 y 280").font(.headline)
       Text("Elige el JSON del instrumento calibrado que registró las siete zonas y los pulsos, o el del patrón de pantalla para revisar solo el reloj. Se añade el verde de la baliza y del núcleo de cada zona.")
+      Text("Para medir el desfase de cámara con un patrón de luz, elige el JSON 280 del fotodiodo con baliza y disparo eléctrico.")
       Button("Comparar con referencia externa…") { choosing = true }
         .buttonStyle(WideAction(light:true)).disabled(busy)
         .fileImporter(isPresented:$choosing,allowedContentTypes:[.json]) { selection in
           switch selection {
           case .success(let url): load(url)
-          case .failure: error = "No se seleccionó una referencia."; output = nil; study = nil
+          case .failure: error = "No se seleccionó una referencia."; output = nil; study = nil; photometer = nil
           }
         }
       if busy { ProgressView().tint(.white) }
       if !error.isEmpty { Text(error).foregroundStyle(.yellow) }
+      if let photometer { PhotometerPanel(result:photometer) }
       if let output {
         Text(output.origin == "display" ? "Pantalla · solo sincronización" :
                output.origin == "synthetic" ? "Referencia sintética" : "Instrumento declarado por el archivo")
@@ -1016,6 +1035,92 @@ private struct InstrumentPanel: View {
         Text("La aplicación no verifica el origen, la calibración ni la independencia de la referencia. El archivo de la referencia no se adjunta a las exportaciones.")
       }
     }.font(.footnote).monospacedDigit()
+  }
+}
+
+private struct PhotometerDocument: FileDocument {
+  static var readableContentTypes:[UTType] { [.json] }
+  let summary:RegionalPhotometer.Summary
+  init(_ summary:RegionalPhotometer.Summary) { self.summary=summary }
+  init(configuration:ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
+  func fileWrapper(configuration:WriteConfiguration) throws -> FileWrapper {
+    FileWrapper(regularFileWithContents:try JSONEncoder().encode(summary))
+  }
+}
+
+private struct PhotometerPanel: View {
+  typealias P=RegionalPhotometer
+  let result:P.Summary
+  @State private var warning=false
+  @State private var saving=false
+  @State private var message=""
+  private func number(_ x:Double) -> String {
+    x.formatted(.number.precision(.fractionLength(1)))
+  }
+  private func label(_ x:P.Crossing) -> String {
+    switch x.state {
+    case "sustained":
+      if let t=x.nominalMS { return number(t)+" ms" }
+    case "recross": return "Volvió a bajar"
+    case "below": return "Sin cruce sostenido"
+    default: break
+    }
+    return "Indeterminado"
+  }
+  private func channel(_ name:String, _ x:P.Crossing, _ delta:P.Delay?,
+                       _ ratio:Double, _ lost:Int) -> some View {
+    VStack(alignment:.leading,spacing:5) {
+      Text(name).font(.subheadline.bold())
+      LabeledContent("Cruce observado",value:x.state=="sustained" && delta == nil
+                     ? "Sin respaldo externo" : label(x))
+      if let delta {
+        LabeledContent("Desfase respecto al sensor",value:number(delta.nominalMS)+" ms")
+        Text("Sensibilidad del desfase de "+number(delta.minimumMS)+" a "+number(delta.maximumMS)+" ms.")
+      } else {
+        Text("No se pueden comparar los tiempos sin dos cruces sostenidos.").foregroundStyle(.yellow)
+      }
+      LabeledContent("Contraste frente al sensor",value:number(100*ratio)+" %")
+      LabeledContent("Ventanas debilitadas",value:String(lost)+" de "+String(result.edge.windows))
+    }
+  }
+  var body:some View {
+    VStack(alignment:.leading,spacing:10) {
+      Text("Fotodiodo · 280").font(.headline)
+      Text(result.origin=="synthetic" ? "Ensayo sintético" : "Instrumento declarado en el archivo")
+        .font(.subheadline.bold()).foregroundStyle(.yellow)
+      Text("Estímulo de banco. Desde el disparo eléctrico se buscan 200 ms seguidos al 90 % o más del cambio de luz. Se informa el inicio de ese tramo. Se observan 10 s. No mide el relleno de una persona.")
+      LabeledContent("Pulsos sincronizados",value:String(result.pulses))
+      LabeledContent("Mayor residuo del reloj",value:number(result.maxResidualMS)+" ms")
+      LabeledContent("Referencia óptica",value:label(result.reference))
+      if result.reference.state != "sustained" {
+        Text("La referencia no confirma el cruce. Un cruce de cámara aislado puede ser espurio.")
+          .foregroundStyle(.yellow)
+      }
+      channel("Cámara directa",result.direct,result.directDelay,result.directContrast,result.edge.lostDirect)
+      channel("Tras H.264",result.decoded,result.decodedDelay,result.decodedContrast,result.edge.lostDecoded)
+      if let error=result.edge.codecMAE {
+        Text("Entre el 85 y el 95 % del patrón, la diferencia media entre vías fue de "+number(error)+" puntos porcentuales.")
+      }
+      if result.edge.windows>0 {
+        LabeledContent("Nuevas pérdidas tras H.264",value:String(result.edge.lostAfterEncoding))
+        Text("Cada ventana cubre unos 250 ms. Se marca si retiene menos del 75 % del avance del sensor.")
+      } else { Text("No hubo ventanas con avance suficiente cerca del 90 %.") }
+      Text("Los rangos son de sensibilidad. La app no certifica la calibración ni la independencia física del sensor. El resumen 271 solo compara el par de cámara.")
+      Button("Guardar resumen de banco 280…") { warning=true }.buttonStyle(WideAction(light:true))
+        .confirmationDialog("El resumen incluye tiempos relativos y métricas sensibles. Guarda solo con autorización en En mi iPhone.",
+                            isPresented:$warning,titleVisibility:.visible) {
+          Button("Elegir destino") { saving=true }
+          Button("Cancelar",role:.cancel) {}
+        }
+        .fileExporter(isPresented:$saving,document:PhotometerDocument(result),
+                      contentType:.json,defaultFilename:"Resumen-Capilar-280") { status in
+          switch status {
+          case .success: message="Se guardó el resumen de banco."
+          case .failure: message="No se guardó el resumen."
+          }
+        }
+      if !message.isEmpty { Text(message) }
+    }
   }
 }
 

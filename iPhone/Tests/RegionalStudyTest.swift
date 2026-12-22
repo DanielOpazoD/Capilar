@@ -201,14 +201,16 @@ final class RegionalStudyTest: XCTestCase {
   func testStudy() throws { try StudyTest.controls() }
 }
 #else
+#if !BEACON280
 @main
+#endif
 struct StudyRunner {
   typealias T = StudyTest
   typealias R = RegionalCapture
   typealias V = RegionalReference
   typealias S = RegionalStudy
 
-  static func make(_ i:Int, _ mode:String) throws -> CMSampleBuffer {
+  static func make(_ i:Int, _ mode:String, values:[Double]? = nil) throws -> CMSampleBuffer {
     var pixel: CVPixelBuffer?
     let attrs = [kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String:Any]]
     let w = 1080, h = 1920
@@ -228,7 +230,7 @@ struct StudyRunner {
           base[x] = 0xFFA05A50 + noise*0x00010101
         }
       }
-      let signals = T.camera(i,mode)+[T.beacon(i)]
+      let signals = values ?? (T.camera(i,mode)+[T.beacon(i)])
       for (k,r) in (R.regions+[R.beacon]).enumerated() {
         let offset = mode=="movimiento" && k<5 ? Int((20*sin(4.9*Double(i)/30)).rounded()) : 0
         let x = w/2 + Int((r.dx*Double(w)).rounded()) + offset
