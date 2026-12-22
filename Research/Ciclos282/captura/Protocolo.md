@@ -1,0 +1,7 @@
+# Protocolo previo del banco 286
+
+Una adquisición de veinte niveles en orden alternado calibra la función cámara–fotodiodo. La verificación usa trece trayectorias con otro tren de pulsos, otros instantes de disparo y otra textura. La lista y las perturbaciones quedan fijadas en Generar286.swift. Ningún nivel de fotodiodo de verificación interviene en el ajuste ni en la selección de los testigos.
+
+Se comparan la señal directa del banco 280, la corrección afín robusta con seis parches estáticos y la misma corrección más una tabla monótona de respuesta tonal. Se exigen al menos cinco parches coherentes dentro de 0,8 códigos, ganancia entre 0,90 y 1,10, separación mínima de 18 códigos para estimar pendientes y al menos 70 códigos de recorrido en los testigos. Se rechaza la extrapolación. Para la sensibilidad de la tabla se retira cada nivel interior y se usa el percentil 95 del error absoluto en código equivalente con mínimo de 0,05.
+
+El análisis conserva las anclas, reloj y ventanas de 280. Se cuentan todos los intentos. Se informan cruces sin respaldo en las detenciones, abstenciones, error de tiempo donde son comparables y error de avance entre 85 y 95 % del sensor. Se comparan también las mismas trayectorias presentes en las tres vías. Un cambio de respuesta o una deriva exclusiva del centro pueden escapar a los testigos. La prueba evalúa el banco sintético, sin promover el resultado al lector.
