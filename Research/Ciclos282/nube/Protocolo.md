@@ -92,3 +92,7 @@ La supervisión del riesgo se genera durante el aprendizaje y no usa prediccione
 - Sobre las 96 manos completas se agregan el sesgo y error absoluto de nivel en la zona de interés, ambos términos de la descomposición después de divergir y las brechas por mano antes y después de la divergencia canónica, incluyendo los tramos aún invisibles. Se calculan las diferencias factoriales con 4.096 remuestreos pareados por mano y semilla 282071. Los percentiles del 95 % reflejan variación entre manos de selección y excluyen la variabilidad por repetir el entrenamiento.
 
 Las medidas brutas del clasificador preceden a la decisión de admitir una cifra. Tanto la selección de pesos como estos contrastes utilizan 143. El resultado describe el comportamiento del modelo en desarrollo sintético y carece de validación clínica independiente.
+
+### Repetibilidad entre inicializaciones
+
+Se registra por separado el error de las dos semillas. Se usa la identidad que expresa el error cuadrático de la predicción media como la media de los errores cuadráticos individuales menos la media de las semidiferencias al cuadrado. Se aplica al nivel entre el 80 y el 98 %, al punto medio y la semidiferencia en ventanas divergentes visibles, y al Brier de cruce. La comparación permite reconocer ganancias debidas al promedio de errores opuestos. Dos inicializaciones no bastan para estimar con precisión la variación de un nuevo entrenamiento.
