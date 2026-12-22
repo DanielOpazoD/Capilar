@@ -1,0 +1,342 @@
+{
+  "input": "2ffeccc2b7362b26415864f828c74c22cc28c33b698bdd87df5c81df3497edd1",
+  "source": "af6a748f7256969f6b6c676eb9d02c60552e53a435036329464fea9d89d484f5",
+  "weights": [
+    "ce4809624c5bffb41a0d4aba12ddddc9348f2d10776f8f7f973099557eace1bf",
+    "382a93d7c6f444e7e9230c6565f29490741313fb75284abef2e58ff3f6f8397c",
+    "cb7646044cd5dc30b2d5434f2a48946a3be5623d6cf31573a8e156082d1ebed4",
+    "66834d8cfff82931a348b7ffabfc233e1b59b7f13c97570300ef0faf15f480fa",
+    "28ae9bf9b7a965f19a8d7771b26c2dae598fac8ca1c31740526ca0b6bbc3df60",
+    "781d5ecf64633e454db7ad94e1481de7233c63dc58f72849614151678139c4a9",
+    "c4d11322637fb9e8d4d7ca6b165a13b2a0c95a5a669ae7f2124a2afb055d31e0",
+    "28c4917e6291e48068c52c3eea1eae1882b48177a913f0dc8835e7ae3c728d6d"
+  ],
+  "historical": [
+    "04d5c1f2b182ef0e0b37730f0ae6e7f18c55880ada1e0e23ee7ebc9bd3882483",
+    "0f4268f64a082eee6214afb52486163330c269c1f74ef76964c2087111c2b9b0"
+  ],
+  "pairs": 480,
+  "edge": 178,
+  "tests": {
+    "original": {
+      "identical": 0,
+      "scores": [
+        {
+          "gapMean": 0.38521949145913387,
+          "gapMedian": 0.2818159726910221,
+          "ordered": 163,
+          "ties": 0,
+          "gapMax": 0.9981663076759965
+        },
+        {
+          "gapMean": 0.39530818325860856,
+          "gapMedian": 0.30183306277833155,
+          "ordered": 162,
+          "ties": 0,
+          "gapMax": 0.9979942717814319
+        },
+        {
+          "gapMean": 0.4042289962881687,
+          "gapMedian": 0.34677407710453123,
+          "ordered": 164,
+          "ties": 0,
+          "gapMax": 0.9983772679289676
+        },
+        {
+          "gapMean": 0.406141868836762,
+          "gapMedian": 0.30921578865921584,
+          "ordered": 161,
+          "ties": 0,
+          "gapMax": 0.9985119583797208
+        },
+        {
+          "gapMean": 0.42154515264206666,
+          "gapMedian": 0.3691096769494589,
+          "ordered": 164,
+          "ties": 0,
+          "gapMax": 0.9993927438414755
+        }
+      ]
+    },
+    "early": {
+      "identical": 0,
+      "scores": [
+        {
+          "gapMean": 0.38525409004270533,
+          "gapMedian": 0.2818159726910221,
+          "ordered": 163,
+          "ties": 0,
+          "gapMax": 0.9981663076759965
+        },
+        {
+          "gapMean": 0.3954723961694986,
+          "gapMedian": 0.3095053503194467,
+          "ordered": 162,
+          "ties": 0,
+          "gapMax": 0.9979942717814319
+        },
+        {
+          "gapMean": 0.40437433491498487,
+          "gapMedian": 0.34677407710453123,
+          "ordered": 164,
+          "ties": 0,
+          "gapMax": 0.9983772679289676
+        },
+        {
+          "gapMean": 0.40634180274895404,
+          "gapMedian": 0.3134961444051367,
+          "ordered": 161,
+          "ties": 0,
+          "gapMax": 0.9985119583797208
+        },
+        {
+          "gapMean": 0.421612958335983,
+          "gapMedian": 0.3691096769494589,
+          "ordered": 164,
+          "ties": 0,
+          "gapMax": 0.9993927438414755
+        }
+      ]
+    },
+    "late": {
+      "identical": 158,
+      "scores": [
+        {
+          "gapMean": 0.0001340422518008825,
+          "gapMedian": 0.0,
+          "ordered": 10,
+          "ties": 158,
+          "gapMax": 0.018263233345663932
+        },
+        {
+          "gapMean": 3.05094541402087e-05,
+          "gapMedian": 0.0,
+          "ordered": 7,
+          "ties": 158,
+          "gapMax": 0.013079098669560807
+        },
+        {
+          "gapMean": 2.400898275945768e-05,
+          "gapMedian": 0.0,
+          "ordered": 8,
+          "ties": 158,
+          "gapMax": 0.015717792002334363
+        },
+        {
+          "gapMean": 5.342970682132054e-05,
+          "gapMedian": 0.0,
+          "ordered": 7,
+          "ties": 158,
+          "gapMax": 0.01354054668507132
+        },
+        {
+          "gapMean": 7.859179137074364e-05,
+          "gapMedian": 0.0,
+          "ordered": 8,
+          "ties": 158,
+          "gapMax": 0.015756122583407972
+        }
+      ]
+    },
+    "tail": {
+      "identical": 13,
+      "scores": [
+        {
+          "gapMean": -0.029559687508690567,
+          "gapMedian": -0.0025475213212676207,
+          "ordered": 56,
+          "ties": 13,
+          "gapMax": 0.586593377164901
+        },
+        {
+          "gapMean": -0.03690521066965839,
+          "gapMedian": -0.00267507567372377,
+          "ordered": 52,
+          "ties": 13,
+          "gapMax": 0.6634642832230147
+        },
+        {
+          "gapMean": -0.03626203092627967,
+          "gapMedian": -0.0027765557101857574,
+          "ordered": 53,
+          "ties": 13,
+          "gapMax": 0.6352425424360142
+        },
+        {
+          "gapMean": -0.03707950343269016,
+          "gapMedian": -0.0036934799463151924,
+          "ordered": 49,
+          "ties": 14,
+          "gapMax": 0.6650226241543078
+        },
+        {
+          "gapMean": -0.03802399058105034,
+          "gapMedian": -0.003030043773427027,
+          "ordered": 54,
+          "ties": 13,
+          "gapMax": 0.670172038209317
+        }
+      ]
+    },
+    "reference": {
+      "identical": 0,
+      "scores": [
+        {
+          "gapMean": 0.4009828527764727,
+          "gapMedian": 0.27797210770834513,
+          "ordered": 167,
+          "ties": 0,
+          "gapMax": 0.9985292087745979
+        },
+        {
+          "gapMean": 0.4131429685682634,
+          "gapMedian": 0.3131934078526024,
+          "ordered": 169,
+          "ties": 0,
+          "gapMax": 0.9985041419399046
+        },
+        {
+          "gapMean": 0.4241071491814029,
+          "gapMedian": 0.3264840344119689,
+          "ordered": 170,
+          "ties": 0,
+          "gapMax": 0.9987475255135099
+        },
+        {
+          "gapMean": 0.42409964759875407,
+          "gapMedian": 0.318171452490037,
+          "ordered": 167,
+          "ties": 0,
+          "gapMax": 0.9989503242137755
+        },
+        {
+          "gapMean": 0.4430391040685548,
+          "gapMedian": 0.35680110535035947,
+          "ordered": 169,
+          "ties": 0,
+          "gapMax": 0.9995940155792131
+        }
+      ]
+    },
+    "center": {
+      "identical": 0,
+      "scores": [
+        {
+          "gapMean": 0.3037108372562097,
+          "gapMedian": 0.16711801469391835,
+          "ordered": 154,
+          "ties": 0,
+          "gapMax": 0.9966700412345342
+        },
+        {
+          "gapMean": 0.30099313303630176,
+          "gapMedian": 0.16005982032372418,
+          "ordered": 152,
+          "ties": 0,
+          "gapMax": 0.9948897457720661
+        },
+        {
+          "gapMean": 0.30422665160497325,
+          "gapMedian": 0.1813927806576473,
+          "ordered": 155,
+          "ties": 0,
+          "gapMax": 0.9969352430943657
+        },
+        {
+          "gapMean": 0.3085781267607677,
+          "gapMedian": 0.17118819861343076,
+          "ordered": 153,
+          "ties": 0,
+          "gapMax": 0.9954855491529142
+        },
+        {
+          "gapMean": 0.30914242795629654,
+          "gapMedian": 0.1797564803253724,
+          "ordered": 152,
+          "ties": 0,
+          "gapMax": 0.9980281801243363
+        }
+      ]
+    },
+    "rim": {
+      "identical": 0,
+      "scores": [
+        {
+          "gapMean": 0.11593245265094718,
+          "gapMedian": 0.06059164808494011,
+          "ordered": 134,
+          "ties": 0,
+          "gapMax": 0.8233485397404765
+        },
+        {
+          "gapMean": 0.11811707832827427,
+          "gapMedian": 0.06684023231511799,
+          "ordered": 134,
+          "ties": 0,
+          "gapMax": 0.8411441641348414
+        },
+        {
+          "gapMean": 0.11858193542312398,
+          "gapMedian": 0.05548176882371536,
+          "ordered": 136,
+          "ties": 0,
+          "gapMax": 0.8377133502740787
+        },
+        {
+          "gapMean": 0.12099654184546002,
+          "gapMedian": 0.070151854543623,
+          "ordered": 134,
+          "ties": 0,
+          "gapMax": 0.8474882804353676
+        },
+        {
+          "gapMean": 0.13550538958040786,
+          "gapMedian": 0.07157014392448305,
+          "ordered": 135,
+          "ties": 0,
+          "gapMax": 0.8897835678795621
+        }
+      ]
+    },
+    "all": {
+      "identical": 178,
+      "scores": [
+        {
+          "gapMean": 0.0,
+          "gapMedian": 0.0,
+          "ordered": 0,
+          "ties": 178,
+          "gapMax": 0.0
+        },
+        {
+          "gapMean": 0.0,
+          "gapMedian": 0.0,
+          "ordered": 0,
+          "ties": 178,
+          "gapMax": 0.0
+        },
+        {
+          "gapMean": 0.0,
+          "gapMedian": 0.0,
+          "ordered": 0,
+          "ties": 178,
+          "gapMax": 0.0
+        },
+        {
+          "gapMean": 0.0,
+          "gapMedian": 0.0,
+          "ordered": 0,
+          "ties": 178,
+          "gapMax": 0.0
+        },
+        {
+          "gapMean": 0.0,
+          "gapMedian": 0.0,
+          "ordered": 0,
+          "ties": 178,
+          "gapMax": 0.0
+        }
+      ]
+    }
+  }
+}

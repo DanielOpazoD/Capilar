@@ -3,6 +3,7 @@
 import hashlib
 import json
 import math
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -82,6 +83,22 @@ def verify_degradation(cards, digest):
         assert row["hits"] == other["hits"] + changes["gained"] - changes["lost"]
         assert row["over90"] == other["over90"] + changes["added"] - changes["removed"]
 
+    blend = read("Mezcla.json")
+    assert blend["source"] == sha("mezcla252.py") and blend["stress"] == sha(
+        "Estres.json"
+    )
+    assert len(blend["results"]) == 4
+    for row, baseline in zip(blend["results"], doc["tests"]["clean"]):
+        assert row["revised"]["hits"] == baseline["hits"]
+        assert row["fixed"]["hits"] == baseline["foundation"]["hits"]
+        assert row["all"]["n"] == 1915 and row["events"]["n"] == 862
+        assert row["eventsHigh"]["n"] == baseline["events90"]
+        assert math.isclose(
+            row["all"]["maximum"], baseline["foundation"]["ensembleMax"], abs_tol=1e-5
+        )
+        for k in ("all", "events", "eventsHigh", "bothHigh"):
+            assert 0 <= row[k]["moved"] <= row[k]["n"]
+            assert 0 <= row[k]["p95"] <= row[k]["maximum"]
     pairs = read("Parejas.json")
     assert pairs["source"] == sha("parejas252.py")
     assert pairs["input"] == digest and pairs["weights"] == doc["weights"]
@@ -325,6 +342,23 @@ def verify():
         group = (card["group"], card["worker"])
         assert group == divmod(i % 4, 2)
         pairs.setdefault(group, []).append(card)
+    # El reloj es idéntico por semilla en los cuatro brazos. Comprobar también
+    # los tensores sin NumPy y el paso de selección, además de la huella del archivo.
+    for seed in (0, 1):
+        states = []
+        for index in range(seed, 8, 2):
+            with zipfile.ZipFile(HERE / f"pesos/{index}.npz") as arrays:
+                state = {
+                    name: hashlib.sha256(arrays.read(name)).hexdigest()
+                    for name in arrays.namelist()
+                    if not name.startswith(("referee.", "sensitivity."))
+                }
+                assert (
+                    "date.2.weight.npy" in state and "trajectory.2.weight.npy" in state
+                )
+                states.append(state)
+            assert cards[index]["selected"] == cards[seed]["selected"]
+        assert all(state == states[0] for state in states)
     verify_degradation(cards, matrix["input"])
     assert info["steps"] == sum(c["steps"] for c in cards)
     assert info["presentations"] == sum(c["examples"] for c in cards)
