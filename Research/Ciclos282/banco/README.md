@@ -36,3 +36,16 @@ La nueva comparación de [color alrededor del T90](Visibilidad.md#separación-de
 [ConfirmacionEntradas.json](ConfirmacionEntradas.json) registra 48 manos, 25 con guante y 23 sin guante. Sus 192 recuperaciones de 6 a menos de 8 s se comparan con 92 detenciones bruscas y 100 suaves. La mano 22400039 perdió un perfil de recuperación y uno de control. Ambos siguen en los denominadores. En 768 combinaciones de recuperación y control dentro de cada mano difieren los archivos. Las 761 combinaciones con ambos perfiles muestran también diferencias en el rastreo, el atlas y los campos numéricos.
 
 El [cotejo visual](Escenas.json) comparó 20.544 fotogramas iniciales a la resolución del rastreador. Cada una de las 2.560 manos tiene una imagen inicial diferente que comparten todas sus variantes.
+
+## Integridad del examen 287
+
+[Integridad.json](Integridad.json) y [Previos.json](Previos.json) registran cuántas observaciones pudieron prepararse. La cobertura del T90 debe calcularse sobre las 864 recuperaciones.
+
+| Grupo | Recuperaciones con perfil | Controles con perfil | Total con perfil |
+|---|---:|---:|---:|
+| Principal 173 | 380/384 | 568/576 | 948/960 |
+| Deriva | 96/96 | 96/96 | 192/192 |
+| Reto lento | 383/384 | 383/384 | 766/768 |
+| Total | 859/864 | 1.047/1.056 | 1.906/1.920 |
+
+Las 14 pérdidas de perfil se concentran en cuatro manos. Se conservaron perfiles para 477 de las 480 recuperaciones entre 6 y menos de 8 segundos. Las 1.920 claves y las 1.920 huellas de archivo son distintas y están separadas del historial verificado. En el [cotejo por parejas](Parejas.json), las 4.032 combinaciones de recuperación y control difieren en los archivos. Las 3.989 combinaciones que disponen de ambos perfiles también difieren en el rastreo, el atlas y los campos numéricos de la película completa.
