@@ -34,3 +34,16 @@ El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay 
 [ConfirmacionEntradas.json](ConfirmacionEntradas.json) registra las 48 manos nuevas con 384 perfiles completos. Incluye 26 manos con guante y 22 sin guante, 192 recuperaciones, 96 detenciones bruscas y 96 suaves. Ninguna de las 768 combinaciones de recuperación y control de la misma mano resultó idéntica al comparar la película completa, el rastreo, el atlas o el conjunto de campos numéricos.
 
 En la [verificación visual](Escenas.json) se decodificaron los primeros fotogramas de 11.328 MP4. Las variantes de cada mano empiezan con la misma imagen de reposo a la resolución del rastreador y las 1.408 manos presentan primeras imágenes diferentes. Esta comprobación incluye las dos cohortes nuevas y las dos del 257.
+
+## Integridad del examen principal
+
+[Integridad.json](Integridad.json) y [Previos.json](Previos.json) registran las entradas disponibles para el lector. La fracción de perfiles describe la extracción de señal. La cobertura de T90 se debe evaluar sobre todas las recuperaciones, incluidas aquellas sin perfil.
+
+| Grupo | Recuperaciones con perfil | Controles con perfil | Total con perfil |
+|---|---:|---:|---:|
+| Principal 173 | 380/384 | 569/576 | 949/960 |
+| Deriva | 96/96 | 96/96 | 192/192 |
+| Reto lento | 384/384 | 384/384 | 768/768 |
+| Total | 860/864 | 1.049/1.056 | 1.909/1.920 |
+
+Las once ausencias de perfil corresponden a dos manos con guante, una película de la 18100023 y diez de la 18100125. Se conservan perfiles para las 480 recuperaciones de 6 a menos de 8 s. El [cotejo por parejas](Parejas.json) confirmó 4.032 combinaciones con archivos distintos, 4.004 con ambos perfiles y ninguna coincidencia completa en las tres representaciones numéricas comparadas. Los 1.920 MP4 tienen huellas distintas sin superposición de semilla, clave o huella con el historial verificado.
