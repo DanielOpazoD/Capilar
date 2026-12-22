@@ -1,0 +1,7 @@
+# Selección previa al examen 281
+
+Queda elegida la regla flexible con reloj común 0 y reloj adicional 4. Mantiene todas las fechas originales de 244. Los dos ajustes previos con mejor error medio ganaron un solo acierto en 361 cifras lentas y cambiaron fechas ya disponibles. Se prioriza preservar las fechas ante beneficios tan pequeños. En desarrollo la opción flexible y la ampliada sumaron seis aciertos cada una con el reloj exploratorio. Se eligió la que contiene estrictamente las admisiones dentro del conjunto de 256. La flexibilidad se refiere al margen de las hipótesis, no se permite admitir un rechazo de 256.
+
+Para las altas se pondera 60 % la fecha de 256 y 40 % el desplazamiento mediano de tres ajustes robustos de tiempo sobre las señales nuevas, limitado a 0,20 s respecto de la base en esa segunda rama. Se eligió por su menor error entre las opciones probadas en las altas del desarrollo. En las cuatro campañas permitió seis altas lentas de seis correctas con error medio absoluto de 0,136 s. No constituye prueba de generalización.
+
+El contraste paramétrico actúa como veto ante contradicción suficiente. Se permite hasta 0,5 unidades de diferencia de coste desfavorable al cruce por el posible error de forma. No es prueba de que se descartaron todas las explicaciones alternativas. Se exige además persistencia, cambio alrededor del tiempo propuesto, estabilidad entre referencias y evidencia neuronal. Si no se superan los criterios globales se conserva la referencia 244.
