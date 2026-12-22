@@ -40,6 +40,35 @@ def summary(v):
     return out
 
 
+def stats(y):
+    hidden = y[:, :, 0].astype(bool)
+    out = dict(visible=int((~hidden).sum()), covered=int(hidden.sum()))
+    for key, idx in [("initial", 1), ("connected", 2)]:
+        d = y[:, :, idx]
+        available = np.isfinite(d)
+        e = d[available & ~hidden]
+        out[key] = dict(
+            visible=int(len(e)),
+            falsePosition=int(sum(e > 0.05)),
+            p90=float(np.quantile(e, 0.9)),
+            occlusion=int((available & hidden).sum()),
+            returning=int(available[:, -1].sum()),
+            offAtEnd=int(sum(d[:, -1] > 0.05)),
+        )
+    added = y[:, :, 3].astype(bool)
+    out["bridges"] = int(added.sum())
+    out["badBridges"] = int((added & (hidden | (y[:, :, 2] > 0.05))).sum())
+    return out
+
+
+def summarize(data):
+    assert data.shape == (24, 2, 2, 121, 4)
+    result = {}
+    for j, k in enumerate(["clear", "occlusion"]):
+        result[k] = stats(data[:, :, j].reshape(48, 121, 4))
+    return result
+
+
 if __name__ == "__main__":
     with (
         np.load(HERE / "Trayectorias.npz") as v,
@@ -54,3 +83,9 @@ if __name__ == "__main__":
         if not name.exists():
             name.write_text(json.dumps(r, indent=1, allow_nan=False) + "\n")
         assert r == json.loads(name.read_text())
+
+    with np.load(HERE / "Control.npz") as controls:
+        assert summarize(controls["traces"]) == json.loads(
+            (HERE / "Control.json").read_text()
+        )
+        print("Verificados los 96 controles de posición")
