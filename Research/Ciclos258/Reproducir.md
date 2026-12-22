@@ -28,6 +28,7 @@ Se requiere el entorno de investigación de Capilar con NumPy, SciPy, PyTorch, s
 . ./entorno.sh
 python3 -B pruebas262.py
 python3 -B lector262.py "/ruta/a/video.mp4"
+python3 -B comparar_video.py "/ruta/a/video.mp4"
 ```
 
 La reconstrucción por lotes y el entrenamiento requieren los bancos de trabajo locales de los ciclos anteriores. Emplear una copia para reproducir los artefactos y resultados. Conservar los originales y no sobrescribir el sello para verificar pesos nuevos.

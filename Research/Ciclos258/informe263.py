@@ -129,6 +129,10 @@ Intervalos centrales del 95 % al reponderar 30.000 veces manos completas dentro 
 
 Se cuenta como falso positivo toda cifra en un control o antes del cruce programado. La comparación conserva las claves de cada error. Cero observados no equivale a riesgo nulo. Las 22.464 películas históricas se usaron para la comprobación de regresiones. La reserva 2.1.5 no intervino.
 
+En el examen hubo un falso positivo compartido por los tres lectores. Era un control con giro, guante, tres dedos visibles y una perturbación óptica tardía. Los tres habrían mostrado ≥8 s. La puntuación de cruce de la red 258 fue de 0,844 y la de meseta fue de 0,013. El veto exigía más señales en contra y dejó pasar la decisión antigua. No puede deducirse cuál de las condiciones causó el error. En la confirmación no hubo falsos positivos.
+
+De las 480 recuperaciones lentas del examen, las 480 llegaron a tener un perfil. La mayor pérdida de cobertura del 262 se produjo después. Se registraron 200 casos de cruce incierto, 76 de margen verde/rojo insuficiente, 56 fuera del especialista, 19 de posible detención, 19 refutados, 8 de seguimiento insuficiente y 6 por geometría. Son los primeros motivos aplicables. En el examen completo faltó el perfil en 11 videos de dos manos con guante que permanecieron en los denominadores.
+
 ## Por qué falló el control histórico
 
 El nuevo falso positivo del archivo 215 fue una detención suave. En su pareja el simulador alcanzó el 90 % a los 7,636 s. El primer píxel diferente apareció a los 7,40 s y el control alcanzó como máximo el 89,42 % en las ventanas de referencia. La retirada se identificó correctamente en ambos. El lector dio 7,798 s a la recuperación y 7,644 s al control. Los dos márgenes regionales corregidos fueron positivos en ambos videos. La puntuación de cruce de 261 fue 0,952 y 0,950. La coherencia espacial comparte referencias y errores. [Caso reproducible](Gemelo.json)
@@ -143,7 +147,7 @@ Se conservó el tiempo de 262 solo cuando también 256 emitió una cifra. Esta c
 {secondary("confirm", "Confirmación")}
 {secondary("archive", "Archivo")}
 
-La intersección tampoco impide que ambos motores se equivoquen juntos. Ningún resultado de este anexo permite promover un modelo en esta ronda. [Diseño](Acuerdo.md) · [Resultados del acuerdo](Acuerdo.json)
+El acuerdo retuvo dos de las cinco nuevas cifras en los 672 rellenos lentos y acertó ambas. Se descartó el falso positivo adicional del archivo. En los 5.660 lentos del archivo la precisión entre las cifras cayó levemente, de 92,76 % a 92,67 %. En la confirmación no hubo ninguna cifra adicional. La intersección tampoco impide que ambos motores se equivoquen juntos. Ningún resultado de este anexo permite promover un modelo en esta ronda. [Diseño](Acuerdo.md) · [Resultados del acuerdo](Acuerdo.json)
 
 ## ¿El movimiento altera la fecha aunque no cambie la recuperación?
 
@@ -158,6 +162,10 @@ Cada mano del reto tiene cuatro versiones con el mismo T90 y otras cuatro con de
 * **Confirmación.** {clock_ci("confirm")}
 
 Se usaron 20.000 reponderaciones de las manos completas para estos contrastes exploratorios. La intervención mueve la imagen y vuelve a codificarla y a seguirla. No modela todo el movimiento 3D del dedo. [Pares de relojes](Movimiento.csv) · [Diseño físico](banco/Movimiento.md)
+
+**El efecto de la selección.** En el conjunto de las 192 recuperaciones de confirmación, el reloj pareado redujo el MAE de 0,459 a 0,432 s. Al limitar la comparación a las 40 admitidas por 244, ese mismo cambio lo elevó de 0,197 a 0,215 s. El lector final usa una corrección regional más pequeña en las admisiones antiguas. Evaluar solo el reloj interno habría ocultado esa diferencia.
+
+**Cuánta información aporta el color.** Medio segundo después del T90, en las parejas con una detención entre el 89 y menos del 90 %, el desenlace por sí solo explicó el 4,5 % de la variación de la mediana de verde menos rojo de 127 puntos en el reto y el 4,3 % en confirmación. El movimiento junto con sus interacciones explicó el 53,6 % y el 51,2 %. Es una descomposición de la variación en 28 y 14 manos, respectivamente. No son tasas de acierto. [Resultados ópticos](banco/Movimiento.json)
 
 ## Las cinco intervenciones
 
