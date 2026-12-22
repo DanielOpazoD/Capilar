@@ -39,6 +39,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private var portrait = false
   private var armed = false
   private var earlyDrops = 0
+  private var waitingForBias = false
+  @Published private(set) var protectedRed = false
 
   init(research: Bool = false) {
     self.research = research
@@ -260,7 +262,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     publish(.ready)
   }
 
-  func start(mode: LabMode = .fixed) {
+  func start(mode: LabMode = .fixed, protectRed: Bool = false) {
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
@@ -270,9 +272,48 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         self.fail("Esta cámara no permite obtener cuadros verticales para exportar.")
         return
       }
-      if !self.research { self.stopGuidance() }
       self.publish(.locking)
-      self.settle(tries:30)
+      if protectRed, mode != .temporal, let camera = self.device,
+         camera.exposureMode == .continuousAutoExposure, !camera.isAdjustingExposure,
+         let bias = self.monitor.proposedBias(current:camera.exposureTargetBias,
+                                              minimum:camera.minExposureTargetBias,
+                                              maximum:camera.maxExposureTargetBias) {
+        self.applyBias(bias, camera:camera)
+      } else {
+        self.beginLock()
+      }
+    }
+  }
+
+  private func beginLock() {
+    if !research { stopGuidance() }
+    settle(tries:30)
+  }
+
+  private func applyBias(_ bias: Float, camera: AVCaptureDevice) {
+    do {
+      try camera.lockForConfiguration()
+      defer { camera.unlockForConfiguration() }
+      waitingForBias = true
+      camera.setExposureTargetBias(bias) { [weak self] time in
+        self?.queue.async { [weak self] in
+          guard let self, !self.finished, self.waitingForBias else { return }
+          self.waitingForBias = false
+          guard time.isValid, let camera = self.device, abs(camera.exposureTargetBias - bias) < 0.05 else {
+            self.fail("No se confirmó la exposición. Repite sin la protección del rojo.")
+            return
+          }
+          DispatchQueue.main.async { [weak self] in self?.protectedRed = true }
+          self.beginLock()
+        }
+      }
+      queue.asyncAfter(deadline:.now()+2) { [weak self] in
+        guard let self, !self.finished, self.waitingForBias else { return }
+        self.waitingForBias = false
+        self.fail("La cámara tardó en ajustar la luz. Repite sin la protección del rojo.")
+      }
+    } catch {
+      fail("No se pudo ajustar la exposición antes de grabar.")
     }
   }
 
@@ -416,6 +457,7 @@ struct RecordingView: View {
   @State private var previousIdle = false
   @State private var closed = false
   @State private var mode = Recorder.LabMode.fixed
+  @State private var protectRed = false
   @State private var exportWarning = false
   @State private var exportPicker = false
   var body: some View {
@@ -614,8 +656,13 @@ struct RecordingView: View {
             .font(.subheadline.weight(.medium)).lineLimit(2...)
             .foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
         }
+        if mode != .temporal {
+          Toggle("Proteger el rojo al grabar · experimental", isOn:$protectRed)
+            .font(.footnote).tint(Palette.jade)
+            .accessibilityHint("Baja la exposición hasta medio paso si el rojo está al límite y hay suficiente luz.")
+        }
       }.multilineTextAlignment(.center)
-      Button { camera.start(mode:mode) } label: {
+      Button { camera.start(mode:mode, protectRed:protectRed) } label: {
         Label(mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
@@ -624,6 +671,9 @@ struct RecordingView: View {
         VStack(spacing:8) {
           Label("Grabando · \(Int(elapsed)) s",systemImage:"record.circle.fill")
             .font(.headline.monospacedDigit()).foregroundStyle(Palette.jade)
+          if camera.protectedRed {
+            Text("Exposición reducida antes de grabar").font(.footnote)
+          }
           Text(mode == .temporal ? "Activa el patrón una vez. Espera a que diga «Fin» y detén la grabación." : camera.research && mode == .fixed ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
                 "Aplica la presión. Tras soltar, espera 10 s o 15 s si el color sigue cambiando.")
             .font(.subheadline).multilineTextAlignment(.center)

@@ -88,6 +88,24 @@ struct PreviewLight {
   private var samples: [Sample] = []
   private var lastTime: Double?
 
+  /// Corrección experimental, una vez antes de congelar la cámara.
+  /// El margen de verde protege contra oscurecer toda la imagen por un reflejo localizado.
+  func proposedBias(current: Float, minimum: Float, maximum: Float) -> Float? {
+    guard samples.count == 5, current.isFinite, minimum.isFinite, maximum.isFinite,
+          minimum <= current, current <= maximum, current >= -0.05,
+          samples.last?.issue == .red,
+          samples.filter({ $0.issue == .red }).count >= 4,
+          samples.allSatisfy({ $0.white < 0.03 && $0.mean.y >= 85 && $0.dark < 0.10 })
+    else { return nil }
+    for c in 0..<3 {
+      let levels = samples.map { $0.mean[c] }
+      guard levels.max()! - levels.min()! < 14 else { return nil }
+    }
+    let severe = samples.filter { $0.nearRed >= 0.35 }.count >= 4
+    let target = max(minimum, current - (severe ? 0.50 : 0.33))
+    return target < current - 0.05 ? target : nil
+  }
+
   /// Conservar solo los últimos cinco resúmenes. Un destello aislado no
   /// dispara el aviso de brillo ni basta para declarar variación temporal.
   mutating func observe(at time: Double, sample: () -> Sample?) -> Advice? {

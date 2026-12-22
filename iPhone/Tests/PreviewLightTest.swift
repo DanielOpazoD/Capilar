@@ -103,6 +103,26 @@ enum LightChecks {
     try require("reinicio del reloj", monitor.observe(at:0) { quiet } == .waiting)
     try require("muestra no legible", monitor.observe(at:0.2) { nil } == .unavailable)
     try require("recuperación tras muestra ausente", monitor.observe(at:0.4) { quiet } == .waiting)
+    func bias(_ series: [Sample], _ minEV: Float = -2, current: Float = 0) -> Float? {
+      var g = PreviewLight()
+      for (i, s) in series.enumerated() {
+        _ = g.observe(at:Double(i) * 0.2) { s }
+      }
+      return g.proposedBias(current:current,minimum:minEV,maximum:2)
+    }
+    let hot = Array(repeating:red,count:5)
+    let moderate = Sample(nearRed:0.15,white:0,dark:0,mean:red.mean,lowDetail:false)
+    let lowGreen = Sample(nearRed:0.6,white:0,dark:0,mean:SIMD3(252,65,43),lowDetail:false)
+    try require("margen rojo", bias(hot) == -0.5)
+    try require("margen moderado", bias(Array(repeating:moderate,count:5)) == -0.33)
+    try require("límite físico", bias(hot, -0.2) == -0.2 && bias(hot, 0) == nil)
+    try require("sin ajuste acumulativo", bias(hot,current:-0.5) == nil)
+    try require("no oscurecer verdes bajos", bias(Array(repeating:lowGreen,count:5)) == nil)
+    try require("sin compensar reflejo", bias([red,white,red,red,red]) == nil)
+    try require("sin arrastre de color previo", bias([red,red,red,red,quiet]) == nil)
+    try require("sin corrección antes de cinco", bias(Array(hot.prefix(4))) == nil)
+    try require("sin corregir movimiento", bias([red,quiet,red,red,red]) == nil)
+    try require("límites inválidos", bias(hot, .nan) == nil && bias(hot, 1) == nil)
     return passed
   }
 }
