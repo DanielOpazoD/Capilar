@@ -28,3 +28,9 @@ El historial se amplía con el 263 antes de comprobar la nueva confirmación. Su
 `Parejas.json` comprueba todas las combinaciones entre una recuperación y un control de la misma mano, aunque puedan tener distintas perturbaciones. Se cotejan los bytes por huella, los 150 puntos registrados con el origen temporal, los 192 descriptores del atlas por ventana y los 23 campos numéricos sin las claves. En material idéntico se exige que las entradas numéricas sean iguales. Si falta un perfil, esa combinación queda fuera del cotejo de señales.
 
 El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay además un subconjunto con la misma escena, la misma intervención y el mismo principio de curva. Se trata en [Movimiento.md](Movimiento.md). Las parejas no constituyen observaciones independientes. Tampoco la separación técnica entre bancos de un mismo simulador establece generalización a pacientes reales.
+
+## Confirmación independiente
+
+[ConfirmacionEntradas.json](ConfirmacionEntradas.json) registra las 48 manos nuevas con 384 perfiles completos. Incluye 26 manos con guante y 22 sin guante, 192 recuperaciones, 96 detenciones bruscas y 96 suaves. Ninguna de las 768 combinaciones de recuperación y control de la misma mano resultó idéntica al comparar la película completa, el rastreo, el atlas o el conjunto de campos numéricos.
+
+En la [verificación visual](Escenas.json) se decodificaron los primeros fotogramas de 11.328 MP4. Las variantes de cada mano empiezan con la misma imagen de reposo a la resolución del rastreador y las 1.408 manos presentan primeras imágenes diferentes. Esta comprobación incluye las dos cohortes nuevas y las dos del 257.
