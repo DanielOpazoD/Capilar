@@ -1,0 +1,79 @@
+{
+  "cycle": 282,
+  "build": 427.702485,
+  "sharedImageDigest": "sha256:19637e1f23d20910b38f46c9aba63aa4a635bb272e5d50f06fb911b7070d98dd",
+  "sources": {
+    "program": "46658f3a74c6406638dbad5a430d99c3e136a8b46784b13e08ddd9bb069d605b",
+    "model": "2318c3cf977c52f0486e9e5f1e3d622de5f9552234bc59faf73bbd3afc912132",
+    "input": "60f5e72fef74f073880de64d09586d5677955d9fb8e443b6427d5b56b4ea290d"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 282.044001,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 381.65952249988914,
+      "workerStartsFromRequest": [
+        115.646,
+        116.45
+      ],
+      "workerTrainingSeconds": [
+        249.231,
+        255.217
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 357.208481,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 484.36129687493667,
+      "workerStartsFromRequest": [
+        210.937,
+        211.233
+      ],
+      "workerTrainingSeconds": [
+        263.388,
+        256.925
+      ]
+    }
+  ],
+  "networks": 8,
+  "peak": 4,
+  "overlapSeconds": 154.5140242576599,
+  "presentations": 2457600,
+  "steps": 25600,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.4144316415348,
+  "usdWithWait": 0.5462747528845238,
+  "usdPrior": 29.67961389667234,
+  "usdWithWaitFrom77": 30.225888649556865,
+  "rates": {
+    "run": 0.0002907,
+    "build": 0.0001
+  },
+  "plan": 1.1665200000000002,
+  "maxTasks": 4,
+  "taskTimeout": 900,
+  "maxRetries": 0,
+  "close": {
+    "jobs": 2,
+    "buckets": 2,
+    "accounts": 2,
+    "repositories": 1,
+    "servicesRestored": true,
+    "iamRestored": true
+  },
+  "verified": true
+}
