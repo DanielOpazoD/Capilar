@@ -1,0 +1,2579 @@
+{
+ "sharedSchedules": 0,
+ "primary": {
+  "uniqueSchedules": 96,
+  "availableBySlot": [
+   94,
+   94,
+   94,
+   94,
+   96,
+   96,
+   96,
+   96
+  ],
+  "minMedianMax": {
+   "shift": [
+    3.6094772815704346,
+    5.66252064704895,
+    9.361340522766113
+   ],
+   "ratio": [
+    0.09604193731927828,
+    0.19896159989864476,
+    0.4673274161037574
+   ],
+   "first": [
+    0.06666666666666643,
+    0.21666666666666679,
+    0.36666666666666714
+   ]
+  },
+  "groups": {
+   "all": {
+    "hands": 96,
+    "status": {
+     "ok": 94,
+     "missing": 2
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.10197573525968891,
+         "light": 0.4376182238144259,
+         "motion": 0.2882545828270834,
+         "crossLight": 0.015439658395776289,
+         "crossMotion": 0.025523012518798866,
+         "lightMotion": 0.11575090488711684,
+         "crossLightMotion": 0.01543788229711
+        },
+        "motionAndInteractions": 0.44496638253010906,
+        "motionLargerThanCross": 70
+       },
+       "core": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.10557594880026076,
+         "light": 0.3904149267128212,
+         "motion": 0.30177457760968657,
+         "crossLight": 0.021737835687270602,
+         "crossMotion": 0.026458720373354037,
+         "lightMotion": 0.1316997003989699,
+         "crossLightMotion": 0.02233829041763694
+        },
+        "motionAndInteractions": 0.4822712887996475,
+        "motionLargerThanCross": 70
+       },
+       "tissueMinusShaft": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.10504326308174342,
+         "light": 0.4208556864703418,
+         "motion": 0.2347332745972883,
+         "crossLight": 0.02413837295672301,
+         "crossMotion": 0.024833696684764425,
+         "lightMotion": 0.16577666221059748,
+         "crossLightMotion": 0.02461904399854158
+        },
+        "motionAndInteractions": 0.44996267749119173,
+        "motionLargerThanCross": 65
+       }
+      },
+      "persistentByArm": {
+       "limpio": 37,
+       "luz": 47,
+       "movimiento": 49,
+       "ambos": 50
+      },
+      "addMotion": {
+       "absentBoth": 43,
+       "lost": 2,
+       "gained": 14,
+       "presentBoth": 35
+      },
+      "addMotionWithLight": {
+       "absentBoth": 38,
+       "lost": 6,
+       "gained": 9,
+       "presentBoth": 41
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.18669673164501424,
+         "light": 0.37537824090497784,
+         "motion": 0.2551206509202977,
+         "crossLight": 0.024503172511010474,
+         "crossMotion": 0.03930753095597731,
+         "lightMotion": 0.08902108585156669,
+         "crossLightMotion": 0.029972587211155793
+        },
+        "motionAndInteractions": 0.4134218549389975,
+        "motionLargerThanCross": 58
+       },
+       "core": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.1907174868750956,
+         "light": 0.31535340851935234,
+         "motion": 0.27840060966935837,
+         "crossLight": 0.03319476434205378,
+         "crossMotion": 0.04867016013011651,
+         "lightMotion": 0.09837854437475153,
+         "crossLightMotion": 0.035285026089271636
+        },
+        "motionAndInteractions": 0.460734340263498,
+        "motionLargerThanCross": 60
+       },
+       "tissueMinusShaft": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.16614067664673193,
+         "light": 0.3590363436760957,
+         "motion": 0.2473632587898296,
+         "crossLight": 0.03320420549598234,
+         "crossMotion": 0.05243515843994611,
+         "lightMotion": 0.102226008366451,
+         "crossLightMotion": 0.03959434858496331
+        },
+        "motionAndInteractions": 0.44161877418119,
+        "motionLargerThanCross": 57
+       }
+      },
+      "persistentByArm": {
+       "limpio": 58,
+       "luz": 67,
+       "movimiento": 74,
+       "ambos": 69
+      },
+      "addMotion": {
+       "absentBoth": 14,
+       "lost": 6,
+       "gained": 22,
+       "presentBoth": 52
+      },
+      "addMotionWithLight": {
+       "absentBoth": 17,
+       "lost": 8,
+       "gained": 10,
+       "presentBoth": 59
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.290019326586657,
+         "light": 0.34892850770262007,
+         "motion": 0.2004084595692885,
+         "crossLight": 0.03234903816544574,
+         "crossMotion": 0.03717570048933812,
+         "lightMotion": 0.061137041949995884,
+         "crossLightMotion": 0.029981925536654755
+        },
+        "motionAndInteractions": 0.3287031275452772,
+        "motionLargerThanCross": 49
+       },
+       "core": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.26875090640667837,
+         "light": 0.305566899265185,
+         "motion": 0.22922241385670603,
+         "crossLight": 0.04670200341571155,
+         "crossMotion": 0.04280725729225156,
+         "lightMotion": 0.06887766381807275,
+         "crossLightMotion": 0.038072855945394786
+        },
+        "motionAndInteractions": 0.37898019091242513,
+        "motionLargerThanCross": 47
+       },
+       "tissueMinusShaft": {
+        "active": 94,
+        "zero": 0,
+        "means": {
+         "cross": 0.2721888487390075,
+         "light": 0.32585638633922726,
+         "motion": 0.1722340705067846,
+         "crossLight": 0.0480187253779719,
+         "crossMotion": 0.04555433928960851,
+         "lightMotion": 0.08811020028771623,
+         "crossLightMotion": 0.048037429459684075
+        },
+        "motionAndInteractions": 0.35393603954379343,
+        "motionLargerThanCross": 41
+       }
+      },
+      "persistentByArm": {
+       "limpio": 73,
+       "luz": 84,
+       "movimiento": 86,
+       "ambos": 88
+      },
+      "addMotion": {
+       "absentBoth": 2,
+       "lost": 6,
+       "gained": 19,
+       "presentBoth": 67
+      },
+      "addMotionWithLight": {
+       "absentBoth": 2,
+       "lost": 4,
+       "gained": 8,
+       "presentBoth": 80
+      }
+     }
+    }
+   },
+   "actual89to90": {
+    "hands": 32,
+    "status": {
+     "ok": 32
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.00962308132481442,
+         "light": 0.4817780547829187,
+         "motion": 0.3600080041431406,
+         "crossLight": 0.002498425502930847,
+         "crossMotion": 0.006179703068246106,
+         "lightMotion": 0.13358794498395848,
+         "crossLightMotion": 0.006324786193990895
+        },
+        "motionAndInteractions": 0.506100438389336,
+        "motionLargerThanCross": 32
+       },
+       "core": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.009973502235821292,
+         "light": 0.4242145334726666,
+         "motion": 0.37720955209749446,
+         "crossLight": 0.005804747309822598,
+         "crossMotion": 0.004973937886371186,
+         "lightMotion": 0.1700604871132033,
+         "crossLightMotion": 0.007763239884620524
+        },
+        "motionAndInteractions": 0.5600072169816895,
+        "motionLargerThanCross": 31
+       },
+       "tissueMinusShaft": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.020580453140624014,
+         "light": 0.4163527506519234,
+         "motion": 0.3104256198459502,
+         "crossLight": 0.006716664455563749,
+         "crossMotion": 0.005140912031430399,
+         "lightMotion": 0.22733229692018908,
+         "crossLightMotion": 0.013451302954319174
+        },
+        "motionAndInteractions": 0.5563501317518889,
+        "motionLargerThanCross": 29
+       }
+      },
+      "persistentByArm": {
+       "limpio": 1,
+       "luz": 3,
+       "movimiento": 4,
+       "ambos": 4
+      },
+      "addMotion": {
+       "absentBoth": 28,
+       "lost": 0,
+       "gained": 3,
+       "presentBoth": 1
+      },
+      "addMotionWithLight": {
+       "absentBoth": 26,
+       "lost": 2,
+       "gained": 3,
+       "presentBoth": 1
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.06247637457992427,
+         "light": 0.4426699504081966,
+         "motion": 0.2874006366616094,
+         "crossLight": 0.01980591863689586,
+         "crossMotion": 0.027429733467238395,
+         "lightMotion": 0.1255275954167229,
+         "crossLightMotion": 0.03468979082941253
+        },
+        "motionAndInteractions": 0.47504775637498325,
+        "motionLargerThanCross": 27
+       },
+       "core": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.05432228659698379,
+         "light": 0.3675263879362754,
+         "motion": 0.34394224960589814,
+         "crossLight": 0.027441087990619263,
+         "crossMotion": 0.03100694253621976,
+         "lightMotion": 0.130649293322131,
+         "crossLightMotion": 0.045111752011872445
+        },
+        "motionAndInteractions": 0.5507102374761214,
+        "motionLargerThanCross": 29
+       },
+       "tissueMinusShaft": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.06402394653772431,
+         "light": 0.3903457434699855,
+         "motion": 0.27758198086625957,
+         "crossLight": 0.02222221209653634,
+         "crossMotion": 0.03595474235131021,
+         "lightMotion": 0.1592013269154631,
+         "crossLightMotion": 0.05067004776272108
+        },
+        "motionAndInteractions": 0.5234080978957539,
+        "motionLargerThanCross": 23
+       }
+      },
+      "persistentByArm": {
+       "limpio": 11,
+       "luz": 14,
+       "movimiento": 16,
+       "ambos": 15
+      },
+      "addMotion": {
+       "absentBoth": 12,
+       "lost": 4,
+       "gained": 9,
+       "presentBoth": 7
+      },
+      "addMotionWithLight": {
+       "absentBoth": 12,
+       "lost": 5,
+       "gained": 6,
+       "presentBoth": 9
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.16268715101256362,
+         "light": 0.43283137268786115,
+         "motion": 0.23232532015347854,
+         "crossLight": 0.031703291553982896,
+         "crossMotion": 0.03486349087124852,
+         "lightMotion": 0.0780657182297991,
+         "crossLightMotion": 0.027523655491066137
+        },
+        "motionAndInteractions": 0.37277818474559227,
+        "motionLargerThanCross": 22
+       },
+       "core": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.1412536672136405,
+         "light": 0.38314412674283754,
+         "motion": 0.2738164148790928,
+         "crossLight": 0.05040658612043568,
+         "crossMotion": 0.03925817061464577,
+         "lightMotion": 0.07642108703722983,
+         "crossLightMotion": 0.03569994739211779
+        },
+        "motionAndInteractions": 0.4251956199230862,
+        "motionLargerThanCross": 23
+       },
+       "tissueMinusShaft": {
+        "active": 32,
+        "zero": 0,
+        "means": {
+         "cross": 0.1772867031375305,
+         "light": 0.39544799094503347,
+         "motion": 0.17321806035105067,
+         "crossLight": 0.05303078700995095,
+         "crossMotion": 0.04769579448954077,
+         "lightMotion": 0.10248754304849045,
+         "crossLightMotion": 0.05083312101840317
+        },
+        "motionAndInteractions": 0.37423451890748505,
+        "motionLargerThanCross": 16
+       }
+      },
+      "persistentByArm": {
+       "limpio": 22,
+       "luz": 25,
+       "movimiento": 27,
+       "ambos": 27
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 4,
+       "gained": 9,
+       "presentBoth": 18
+      },
+      "addMotionWithLight": {
+       "absentBoth": 2,
+       "lost": 3,
+       "gained": 5,
+       "presentBoth": 22
+      }
+     }
+    }
+   },
+   "alto": {
+    "hands": 48,
+    "status": {
+     "ok": 46,
+     "missing": 2
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.1645720052303623,
+         "light": 0.4325451629973553,
+         "motion": 0.2680674620382825,
+         "crossLight": 0.012080217935775106,
+         "crossMotion": 0.024976280694969218,
+         "lightMotion": 0.08261433833630712,
+         "crossLightMotion": 0.015144532766948571
+        },
+        "motionAndInteractions": 0.3908026138365074,
+        "motionLargerThanCross": 30
+       },
+       "core": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.16302882622633383,
+         "light": 0.3685917522983956,
+         "motion": 0.2730992994673643,
+         "crossLight": 0.022582333017784582,
+         "crossMotion": 0.023862616258768846,
+         "lightMotion": 0.12512817560278328,
+         "crossLightMotion": 0.023706997128569655
+        },
+        "motionAndInteractions": 0.44579708845748606,
+        "motionLargerThanCross": 30
+       },
+       "tissueMinusShaft": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.17265797121437504,
+         "light": 0.4442417455513606,
+         "motion": 0.15746656569227255,
+         "crossLight": 0.02273270469635786,
+         "crossMotion": 0.025182267016729185,
+         "lightMotion": 0.14901013982009575,
+         "crossLightMotion": 0.028708606008809055
+        },
+        "motionAndInteractions": 0.3603675785379065,
+        "motionLargerThanCross": 23
+       }
+      },
+      "persistentByArm": {
+       "limpio": 22,
+       "luz": 24,
+       "movimiento": 26,
+       "ambos": 25
+      },
+      "addMotion": {
+       "absentBoth": 19,
+       "lost": 1,
+       "gained": 5,
+       "presentBoth": 21
+      },
+      "addMotionWithLight": {
+       "absentBoth": 18,
+       "lost": 3,
+       "gained": 4,
+       "presentBoth": 21
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.2821557279743898,
+         "light": 0.3566692321210743,
+         "motion": 0.1891803033416464,
+         "crossLight": 0.02394172360180887,
+         "crossMotion": 0.026725129579126494,
+         "lightMotion": 0.0895828581629653,
+         "crossLightMotion": 0.031745025218988684
+        },
+        "motionAndInteractions": 0.3372333163027269,
+        "motionLargerThanCross": 22
+       },
+       "core": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.28426726922969353,
+         "light": 0.3182241161364695,
+         "motion": 0.21876821739549648,
+         "crossLight": 0.0224196762802208,
+         "crossMotion": 0.03254690695300455,
+         "lightMotion": 0.09019354370616887,
+         "crossLightMotion": 0.033580270298946335
+        },
+        "motionAndInteractions": 0.37508893835361623,
+        "motionLargerThanCross": 24
+       },
+       "tissueMinusShaft": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.2426205362109159,
+         "light": 0.37700676815459155,
+         "motion": 0.1634371242167429,
+         "crossLight": 0.033818790681602914,
+         "crossMotion": 0.0361781014941346,
+         "lightMotion": 0.10398163321590731,
+         "crossLightMotion": 0.04295704602610471
+        },
+        "motionAndInteractions": 0.3465539049528895,
+        "motionLargerThanCross": 22
+       }
+      },
+      "persistentByArm": {
+       "limpio": 35,
+       "luz": 39,
+       "movimiento": 38,
+       "ambos": 35
+      },
+      "addMotion": {
+       "absentBoth": 5,
+       "lost": 3,
+       "gained": 6,
+       "presentBoth": 32
+      },
+      "addMotionWithLight": {
+       "absentBoth": 5,
+       "lost": 6,
+       "gained": 2,
+       "presentBoth": 33
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.4233694094936039,
+         "light": 0.2994154078599649,
+         "motion": 0.15870822425516132,
+         "crossLight": 0.01871664072324416,
+         "crossMotion": 0.02864456978950663,
+         "lightMotion": 0.051450184426797774,
+         "crossLightMotion": 0.019695563451721205
+        },
+        "motionAndInteractions": 0.25849854192318694,
+        "motionLargerThanCross": 17
+       },
+       "core": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.38064573857461953,
+         "light": 0.2716489492967373,
+         "motion": 0.20453895364297076,
+         "crossLight": 0.0318414459701182,
+         "crossMotion": 0.040653120872932866,
+         "lightMotion": 0.04549141593204542,
+         "crossLightMotion": 0.025180375710576148
+        },
+        "motionAndInteractions": 0.3158638661585252,
+        "motionLargerThanCross": 17
+       },
+       "tissueMinusShaft": {
+        "active": 46,
+        "zero": 0,
+        "means": {
+         "cross": 0.39450987276229105,
+         "light": 0.3035413934697284,
+         "motion": 0.11078333495180247,
+         "crossLight": 0.04206100773642627,
+         "crossMotion": 0.04006373130446879,
+         "lightMotion": 0.07113206588466413,
+         "crossLightMotion": 0.0379085938906188
+        },
+        "motionAndInteractions": 0.2598877260315542,
+        "motionLargerThanCross": 12
+       }
+      },
+      "persistentByArm": {
+       "limpio": 42,
+       "luz": 45,
+       "movimiento": 43,
+       "ambos": 45
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 2,
+       "gained": 3,
+       "presentBoth": 40
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 1,
+       "gained": 1,
+       "presentBoth": 44
+      }
+     }
+    }
+   },
+   "base": {
+    "hands": 48,
+    "status": {
+     "ok": 48
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.04198764320446032,
+         "light": 0.4424799070974516,
+         "motion": 0.30760057358301746,
+         "crossLight": 0.01865912216994409,
+         "crossMotion": 0.02604696384996896,
+         "lightMotion": 0.1475067811649762,
+         "crossLightMotion": 0.01571900893018138
+        },
+        "motionAndInteractions": 0.496873327528144,
+        "motionLargerThanCross": 40
+       },
+       "core": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.050516941266940764,
+         "light": 0.4113288021933124,
+         "motion": 0.3292550524960787,
+         "crossLight": 0.020928525745528035,
+         "crossMotion": 0.02894665348316483,
+         "lightMotion": 0.13799741166198207,
+         "crossLightMotion": 0.02102661315299308
+        },
+        "motionAndInteractions": 0.5172257307942186,
+        "motionLargerThanCross": 40
+       },
+       "tissueMinusShaft": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.04024583445463819,
+         "light": 0.39844404651769877,
+         "motion": 0.3087805372979284,
+         "crossLight": 0.025485471706239604,
+         "crossMotion": 0.024499650116631518,
+         "lightMotion": 0.181844579501495,
+         "crossLightMotion": 0.020699880405368576
+        },
+        "motionAndInteractions": 0.5358246473214234,
+        "motionLargerThanCross": 42
+       }
+      },
+      "persistentByArm": {
+       "limpio": 15,
+       "luz": 23,
+       "movimiento": 23,
+       "ambos": 25
+      },
+      "addMotion": {
+       "absentBoth": 24,
+       "lost": 1,
+       "gained": 9,
+       "presentBoth": 14
+      },
+      "addMotionWithLight": {
+       "absentBoth": 20,
+       "lost": 3,
+       "gained": 5,
+       "presentBoth": 20
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.09521519349602932,
+         "light": 0.39330770765621864,
+         "motion": 0.3183134840165051,
+         "crossLight": 0.02504122771566201,
+         "crossMotion": 0.051365665608792695,
+         "lightMotion": 0.08848272071980971,
+         "crossLightMotion": 0.02827400078698264
+        },
+        "motionAndInteractions": 0.4864358711320902,
+        "motionLargerThanCross": 36
+       },
+       "core": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.101065612118606,
+         "light": 0.31260231371961505,
+         "motion": 0.3355483189318098,
+         "crossLight": 0.04352089040131038,
+         "crossMotion": 0.06412161109151548,
+         "lightMotion": 0.10622250334880991,
+         "crossLightMotion": 0.0369187503883334
+        },
+        "motionAndInteractions": 0.5428111837604686,
+        "motionLargerThanCross": 36
+       },
+       "tissueMinusShaft": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.09284747789772234,
+         "light": 0.34181468688420363,
+         "motion": 0.3277924710890377,
+         "crossLight": 0.03261522802642929,
+         "crossMotion": 0.06801483801301549,
+         "lightMotion": 0.10054353455238879,
+         "crossLightMotion": 0.03637176353720278
+        },
+        "motionAndInteractions": 0.5327226071916448,
+        "motionLargerThanCross": 35
+       }
+      },
+      "persistentByArm": {
+       "limpio": 23,
+       "luz": 28,
+       "movimiento": 36,
+       "ambos": 34
+      },
+      "addMotion": {
+       "absentBoth": 9,
+       "lost": 3,
+       "gained": 16,
+       "presentBoth": 20
+      },
+      "addMotionWithLight": {
+       "absentBoth": 12,
+       "lost": 2,
+       "gained": 8,
+       "presentBoth": 26
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.16222549713416617,
+         "light": 0.3963785617184978,
+         "motion": 0.24037118507866043,
+         "crossLight": 0.045413419047555574,
+         "crossMotion": 0.04535136741000994,
+         "lightMotion": 0.07042028040972738,
+         "crossLightMotion": 0.039839689201382776
+        },
+        "motionAndInteractions": 0.39598252209978047,
+        "motionLargerThanCross": 32
+       },
+       "core": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.16151835891240154,
+         "light": 0.3380716013182809,
+         "motion": 0.25287739656153546,
+         "crossLight": 0.060943370967738504,
+         "crossMotion": 0.04487163802743199,
+         "lightMotion": 0.091289484708849,
+         "crossLightMotion": 0.05042814950376264
+        },
+        "motionAndInteractions": 0.4394666688015791,
+        "motionLargerThanCross": 30
+       },
+       "tissueMinusShaft": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.1549645340500273,
+         "light": 0.3472415878391634,
+         "motion": 0.23112435874697582,
+         "crossLight": 0.053728204784453115,
+         "crossMotion": 0.05081617194203405,
+         "lightMotion": 0.10438091242397453,
+         "crossLightMotion": 0.057744230213371654
+        },
+        "motionAndInteractions": 0.44406567332635605,
+        "motionLargerThanCross": 29
+       }
+      },
+      "persistentByArm": {
+       "limpio": 31,
+       "luz": 39,
+       "movimiento": 43,
+       "ambos": 43
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 4,
+       "gained": 16,
+       "presentBoth": 27
+      },
+      "addMotionWithLight": {
+       "absentBoth": 2,
+       "lost": 3,
+       "gained": 7,
+       "presentBoth": 36
+      }
+     }
+    }
+   },
+   "examen": {
+    "hands": 48,
+    "status": {
+     "ok": 47,
+     "missing": 1
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.07397010289084101,
+         "light": 0.3911502817636541,
+         "motion": 0.3326616069468998,
+         "crossLight": 0.009813528761060807,
+         "crossMotion": 0.02947462921127733,
+         "lightMotion": 0.14746744439179243,
+         "crossLightMotion": 0.015462406034474678
+        },
+        "motionAndInteractions": 0.5250660865844442,
+        "motionLargerThanCross": 37
+       },
+       "core": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.07987011139445967,
+         "light": 0.35844412494281974,
+         "motion": 0.3280211542166802,
+         "crossLight": 0.013803739924028443,
+         "crossMotion": 0.02722384756918396,
+         "lightMotion": 0.17452295189336395,
+         "crossLightMotion": 0.01811407005946407
+        },
+        "motionAndInteractions": 0.5478820237386922,
+        "motionLargerThanCross": 36
+       },
+       "tissueMinusShaft": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.08512666297328461,
+         "light": 0.4062345988247667,
+         "motion": 0.21598775676474344,
+         "crossLight": 0.023032959202110806,
+         "crossMotion": 0.03290253398827839,
+         "lightMotion": 0.2052063127870198,
+         "crossLightMotion": 0.0315091754597963
+        },
+        "motionAndInteractions": 0.485605778999838,
+        "motionLargerThanCross": 34
+       }
+      },
+      "persistentByArm": {
+       "limpio": 16,
+       "luz": 23,
+       "movimiento": 24,
+       "ambos": 22
+      },
+      "addMotion": {
+       "absentBoth": 22,
+       "lost": 1,
+       "gained": 9,
+       "presentBoth": 15
+      },
+      "addMotionWithLight": {
+       "absentBoth": 22,
+       "lost": 3,
+       "gained": 2,
+       "presentBoth": 20
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.1585487053493312,
+         "light": 0.32307430321612385,
+         "motion": 0.30259046377244353,
+         "crossLight": 0.024475308607526867,
+         "crossMotion": 0.04361978122278559,
+         "lightMotion": 0.11633528641682613,
+         "crossLightMotion": 0.031356151414962945
+        },
+        "motionAndInteractions": 0.4939016828270182,
+        "motionLargerThanCross": 32
+       },
+       "core": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.16230821691093278,
+         "light": 0.28600863552123323,
+         "motion": 0.32291387844820957,
+         "crossLight": 0.02651244225058995,
+         "crossMotion": 0.04622500353399552,
+         "lightMotion": 0.12676672955506008,
+         "crossLightMotion": 0.02926509377997898
+        },
+        "motionAndInteractions": 0.5251707053172441,
+        "motionLargerThanCross": 34
+       },
+       "tissueMinusShaft": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.15827492358239284,
+         "light": 0.2981950771550978,
+         "motion": 0.2523696721222035,
+         "crossLight": 0.03953175346496783,
+         "crossMotion": 0.07402811627610788,
+         "lightMotion": 0.13162525977737313,
+         "crossLightMotion": 0.04597519762185701
+        },
+        "motionAndInteractions": 0.5039982457975415,
+        "motionLargerThanCross": 31
+       }
+      },
+      "persistentByArm": {
+       "limpio": 27,
+       "luz": 33,
+       "movimiento": 34,
+       "ambos": 34
+      },
+      "addMotion": {
+       "absentBoth": 9,
+       "lost": 4,
+       "gained": 11,
+       "presentBoth": 23
+      },
+      "addMotionWithLight": {
+       "absentBoth": 8,
+       "lost": 5,
+       "gained": 6,
+       "presentBoth": 28
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.2851828259491998,
+         "light": 0.2930563367395265,
+         "motion": 0.23851648945719653,
+         "crossLight": 0.04091291038906786,
+         "crossMotion": 0.04580453569510553,
+         "lightMotion": 0.07120642930242967,
+         "crossLightMotion": 0.02532047246747408
+        },
+        "motionAndInteractions": 0.3808479269222058,
+        "motionLargerThanCross": 27
+       },
+       "core": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.27675373593947555,
+         "light": 0.25602479275019924,
+         "motion": 0.2523009649211803,
+         "crossLight": 0.06126477744725168,
+         "crossMotion": 0.03708791464601605,
+         "lightMotion": 0.0814303525833046,
+         "crossLightMotion": 0.03513746171257256
+        },
+        "motionAndInteractions": 0.40595669386307354,
+        "motionLargerThanCross": 23
+       },
+       "tissueMinusShaft": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.2537377449888611,
+         "light": 0.2824224834247697,
+         "motion": 0.1839229830228978,
+         "crossLight": 0.058624928681792476,
+         "crossMotion": 0.056499749239132833,
+         "lightMotion": 0.1072895231518461,
+         "crossLightMotion": 0.05750258749069988
+        },
+        "motionAndInteractions": 0.4052148429045766,
+        "motionLargerThanCross": 22
+       }
+      },
+      "persistentByArm": {
+       "limpio": 36,
+       "luz": 40,
+       "movimiento": 43,
+       "ambos": 44
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 3,
+       "gained": 10,
+       "presentBoth": 33
+      },
+      "addMotionWithLight": {
+       "absentBoth": 1,
+       "lost": 2,
+       "gained": 6,
+       "presentBoth": 38
+      }
+     }
+    }
+   },
+   "replica": {
+    "hands": 48,
+    "status": {
+     "ok": 47,
+     "missing": 1
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.1299813676285369,
+         "light": 0.48408616586519737,
+         "motion": 0.2438475587072669,
+         "crossLight": 0.021065788030491774,
+         "crossMotion": 0.021571395826320432,
+         "lightMotion": 0.08403436538244127,
+         "crossLightMotion": 0.01541335855974533
+        },
+        "motionAndInteractions": 0.3648666784757739,
+        "motionLargerThanCross": 33
+       },
+       "core": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.13128178620606187,
+         "light": 0.4223857284828227,
+         "motion": 0.27552800100269287,
+         "crossLight": 0.02967193145051277,
+         "crossMotion": 0.025693593177524107,
+         "lightMotion": 0.08887644890457588,
+         "crossLightMotion": 0.026562510775809806
+        },
+        "motionAndInteractions": 0.4166605538606027,
+        "motionLargerThanCross": 34
+       },
+       "tissueMinusShaft": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.12495986319020226,
+         "light": 0.4354767741159168,
+         "motion": 0.25347879242983323,
+         "crossLight": 0.02524378671133521,
+         "crossMotion": 0.016764859381250448,
+         "lightMotion": 0.12634701163417533,
+         "crossLightMotion": 0.017728912537286857
+        },
+        "motionAndInteractions": 0.4143195759825459,
+        "motionLargerThanCross": 31
+       }
+      },
+      "persistentByArm": {
+       "limpio": 21,
+       "luz": 24,
+       "movimiento": 25,
+       "ambos": 28
+      },
+      "addMotion": {
+       "absentBoth": 21,
+       "lost": 1,
+       "gained": 5,
+       "presentBoth": 20
+      },
+      "addMotionWithLight": {
+       "absentBoth": 16,
+       "lost": 3,
+       "gained": 7,
+       "presentBoth": 21
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.2148447579406973,
+         "light": 0.4276821785938318,
+         "motion": 0.20765083806815182,
+         "crossLight": 0.024531036414494074,
+         "crossMotion": 0.03499528068916906,
+         "lightMotion": 0.0617068852863073,
+         "crossLightMotion": 0.028589023007348658
+        },
+        "motionAndInteractions": 0.33294202705097686,
+        "motionLargerThanCross": 26
+       },
+       "core": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.21912675683925859,
+         "light": 0.34469818151747145,
+         "motion": 0.23388734089050758,
+         "crossLight": 0.03987708643351761,
+         "crossMotion": 0.05111531672623753,
+         "lightMotion": 0.06999035919444295,
+         "crossLightMotion": 0.041304958398564295
+        },
+        "motionAndInteractions": 0.39629797520975235,
+        "motionLargerThanCross": 26
+       },
+       "tissueMinusShaft": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.17400642971107103,
+         "light": 0.41987761019709324,
+         "motion": 0.24235684545745578,
+         "crossLight": 0.026876657526996854,
+         "crossMotion": 0.03084220060378434,
+         "lightMotion": 0.072826756955529,
+         "crossLightMotion": 0.03321349954806958
+        },
+        "motionAndInteractions": 0.3792393025648387,
+        "motionLargerThanCross": 26
+       }
+      },
+      "persistentByArm": {
+       "limpio": 31,
+       "luz": 34,
+       "movimiento": 40,
+       "ambos": 35
+      },
+      "addMotion": {
+       "absentBoth": 5,
+       "lost": 2,
+       "gained": 11,
+       "presentBoth": 29
+      },
+      "addMotionWithLight": {
+       "absentBoth": 9,
+       "lost": 3,
+       "gained": 4,
+       "presentBoth": 31
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.2948558272241142,
+         "light": 0.4048006786657136,
+         "motion": 0.16230042968138048,
+         "crossLight": 0.023785165941823613,
+         "crossMotion": 0.02854686528357068,
+         "lightMotion": 0.051067654597562094,
+         "crossLightMotion": 0.034643378605835454
+        },
+        "motionAndInteractions": 0.2765583281683487,
+        "motionLargerThanCross": 22
+       },
+       "core": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.2607480768738812,
+         "light": 0.35510900578017074,
+         "motion": 0.20614386279223162,
+         "crossLight": 0.03213922938417142,
+         "crossMotion": 0.0485265999384871,
+         "lightMotion": 0.056324975052840905,
+         "crossLightMotion": 0.04100825017821703
+        },
+        "motionAndInteractions": 0.3520036879617766,
+        "motionLargerThanCross": 24
+       },
+       "tissueMinusShaft": {
+        "active": 47,
+        "zero": 0,
+        "means": {
+         "cross": 0.2906399524891538,
+         "light": 0.3692902892536846,
+         "motion": 0.16054515799067146,
+         "crossLight": 0.037412522074151314,
+         "crossMotion": 0.03460892934008416,
+         "lightMotion": 0.06893087742358636,
+         "crossLightMotion": 0.03857227142866828
+        },
+        "motionAndInteractions": 0.3026572361830102,
+        "motionLargerThanCross": 19
+       }
+      },
+      "persistentByArm": {
+       "limpio": 37,
+       "luz": 44,
+       "movimiento": 43,
+       "ambos": 44
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 3,
+       "gained": 9,
+       "presentBoth": 34
+      },
+      "addMotionWithLight": {
+       "absentBoth": 1,
+       "lost": 2,
+       "gained": 2,
+       "presentBoth": 42
+      }
+     }
+    }
+   }
+  }
+ },
+ "confirmation": {
+  "uniqueSchedules": 48,
+  "availableBySlot": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "minMedianMax": {
+   "shift": [
+    3.3987700939178467,
+    5.8084447383880615,
+    9.374561309814453
+   ],
+   "ratio": [
+    0.10172014271404965,
+    0.21144996851429845,
+    0.42985775763878015
+   ],
+   "first": [
+    0.06666666666666643,
+    0.2333333333333334,
+    0.36666666666666625
+   ]
+  },
+  "groups": {
+   "all": {
+    "hands": 48,
+    "status": {
+     "ok": 48
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.09056765863124584,
+         "light": 0.4507140365923514,
+         "motion": 0.290135264704082,
+         "crossLight": 0.017180449665414946,
+         "crossMotion": 0.020268640145889676,
+         "lightMotion": 0.11543846061671297,
+         "crossLightMotion": 0.015695489644303357
+        },
+        "motionAndInteractions": 0.44153785511098803,
+        "motionLargerThanCross": 34
+       },
+       "core": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.09466944714477639,
+         "light": 0.407243998416665,
+         "motion": 0.32159264924735687,
+         "crossLight": 0.021333385424518677,
+         "crossMotion": 0.02832723089684028,
+         "lightMotion": 0.09703609275690894,
+         "crossLightMotion": 0.029797196112933952
+        },
+        "motionAndInteractions": 0.4767531690140401,
+        "motionLargerThanCross": 34
+       },
+       "tissueMinusShaft": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.09388505578536889,
+         "light": 0.45501053175058354,
+         "motion": 0.22808539563087996,
+         "crossLight": 0.018307767702471316,
+         "crossMotion": 0.026583128896047244,
+         "lightMotion": 0.1555325981178473,
+         "crossLightMotion": 0.022595522116801676
+        },
+        "motionAndInteractions": 0.43279664476157614,
+        "motionLargerThanCross": 36
+       }
+      },
+      "persistentByArm": {
+       "limpio": 22,
+       "luz": 26,
+       "movimiento": 25,
+       "ambos": 27
+      },
+      "addMotion": {
+       "absentBoth": 21,
+       "lost": 2,
+       "gained": 5,
+       "presentBoth": 20
+      },
+      "addMotionWithLight": {
+       "absentBoth": 20,
+       "lost": 1,
+       "gained": 2,
+       "presentBoth": 25
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.20078063056657555,
+         "light": 0.4153333794938665,
+         "motion": 0.2286174780512501,
+         "crossLight": 0.025399827609559434,
+         "crossMotion": 0.027711112268632643,
+         "lightMotion": 0.07570860038152319,
+         "crossLightMotion": 0.026448971628592558
+        },
+        "motionAndInteractions": 0.35848616232999847,
+        "motionLargerThanCross": 28
+       },
+       "core": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.19732529801493603,
+         "light": 0.36493458925159944,
+         "motion": 0.22744725152247167,
+         "crossLight": 0.04115692583391916,
+         "crossMotion": 0.043862922334100225,
+         "lightMotion": 0.08307988261620379,
+         "crossLightMotion": 0.04219313042676968
+        },
+        "motionAndInteractions": 0.3965831868995454,
+        "motionLargerThanCross": 25
+       },
+       "tissueMinusShaft": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.19607059757302528,
+         "light": 0.40702396138971614,
+         "motion": 0.1457335887775371,
+         "crossLight": 0.042454117730949203,
+         "crossMotion": 0.04099610671090736,
+         "lightMotion": 0.13034105826986583,
+         "crossLightMotion": 0.037380569547998996
+        },
+        "motionAndInteractions": 0.3544513233063093,
+        "motionLargerThanCross": 22
+       }
+      },
+      "persistentByArm": {
+       "limpio": 32,
+       "luz": 40,
+       "movimiento": 32,
+       "ambos": 42
+      },
+      "addMotion": {
+       "absentBoth": 11,
+       "lost": 5,
+       "gained": 5,
+       "presentBoth": 27
+      },
+      "addMotionWithLight": {
+       "absentBoth": 5,
+       "lost": 1,
+       "gained": 3,
+       "presentBoth": 39
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.28590354695432757,
+         "light": 0.3810165015999867,
+         "motion": 0.17580560526935862,
+         "crossLight": 0.04198809223494546,
+         "crossMotion": 0.0285719357421096,
+         "lightMotion": 0.057584658298962414,
+         "crossLightMotion": 0.029129659900309524
+        },
+        "motionAndInteractions": 0.29109185921074016,
+        "motionLargerThanCross": 19
+       },
+       "core": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.27537659713785373,
+         "light": 0.31674565860578174,
+         "motion": 0.19485878817895338,
+         "crossLight": 0.048811836893955074,
+         "crossMotion": 0.04856446074152346,
+         "lightMotion": 0.06917462047305227,
+         "crossLightMotion": 0.04646803796888029
+        },
+        "motionAndInteractions": 0.3590659073624094,
+        "motionLargerThanCross": 23
+       },
+       "tissueMinusShaft": {
+        "active": 48,
+        "zero": 0,
+        "means": {
+         "cross": 0.27962466053399476,
+         "light": 0.37474350990736166,
+         "motion": 0.10477659038091734,
+         "crossLight": 0.06071889172535653,
+         "crossMotion": 0.04083870776904034,
+         "lightMotion": 0.10380698893324873,
+         "crossLightMotion": 0.035490650750080684
+        },
+        "motionAndInteractions": 0.2849129378332871,
+        "motionLargerThanCross": 15
+       }
+      },
+      "persistentByArm": {
+       "limpio": 38,
+       "luz": 45,
+       "movimiento": 43,
+       "ambos": 48
+      },
+      "addMotion": {
+       "absentBoth": 4,
+       "lost": 1,
+       "gained": 6,
+       "presentBoth": 37
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 0,
+       "gained": 3,
+       "presentBoth": 45
+      }
+     }
+    }
+   },
+   "actual89to90": {
+    "hands": 14,
+    "status": {
+     "ok": 14
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.010516500332430661,
+         "light": 0.4232085808033293,
+         "motion": 0.410257997595238,
+         "crossLight": 0.008008448843914707,
+         "crossMotion": 0.0039319876362719245,
+         "lightMotion": 0.13868181512361205,
+         "crossLightMotion": 0.005394669665203354
+        },
+        "motionAndInteractions": 0.5582664700203254,
+        "motionLargerThanCross": 13
+       },
+       "core": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.017953984097432808,
+         "light": 0.4565537429798929,
+         "motion": 0.3926708449138107,
+         "crossLight": 0.005705407037513899,
+         "crossMotion": 0.00860830544845034,
+         "lightMotion": 0.10996448458969123,
+         "crossLightMotion": 0.008543230933208136
+        },
+        "motionAndInteractions": 0.5197868658851604,
+        "motionLargerThanCross": 14
+       },
+       "tissueMinusShaft": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.01365143632764324,
+         "light": 0.5143044552811626,
+         "motion": 0.2529780366194393,
+         "crossLight": 0.0060591349486357705,
+         "crossMotion": 0.008932282278620923,
+         "lightMotion": 0.19953881388336164,
+         "crossLightMotion": 0.004535840661136631
+        },
+        "motionAndInteractions": 0.4659849734425585,
+        "motionLargerThanCross": 13
+       }
+      },
+      "persistentByArm": {
+       "limpio": 4,
+       "luz": 3,
+       "movimiento": 3,
+       "ambos": 4
+      },
+      "addMotion": {
+       "absentBoth": 10,
+       "lost": 1,
+       "gained": 0,
+       "presentBoth": 3
+      },
+      "addMotionWithLight": {
+       "absentBoth": 10,
+       "lost": 0,
+       "gained": 1,
+       "presentBoth": 3
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.09892732727076833,
+         "light": 0.45688064246733634,
+         "motion": 0.2613910843720158,
+         "crossLight": 0.02496542772142371,
+         "crossMotion": 0.017987838944853802,
+         "lightMotion": 0.11775905851885242,
+         "crossLightMotion": 0.022088620704749515
+        },
+        "motionAndInteractions": 0.41922660254047156,
+        "motionLargerThanCross": 12
+       },
+       "core": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.06331966113860817,
+         "light": 0.42750064260687365,
+         "motion": 0.24713990178544676,
+         "crossLight": 0.05595238421529665,
+         "crossMotion": 0.04165016152181568,
+         "lightMotion": 0.13379826130986647,
+         "crossLightMotion": 0.030638987422092645
+        },
+        "motionAndInteractions": 0.45322731203922156,
+        "motionLargerThanCross": 11
+       },
+       "tissueMinusShaft": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.09884000942292837,
+         "light": 0.45078833944902025,
+         "motion": 0.11937117784945601,
+         "crossLight": 0.025996485350043574,
+         "crossMotion": 0.021342316035084425,
+         "lightMotion": 0.26560837180345714,
+         "crossLightMotion": 0.018053300090010247
+        },
+        "motionAndInteractions": 0.4243751657780078,
+        "motionLargerThanCross": 8
+       }
+      },
+      "persistentByArm": {
+       "limpio": 8,
+       "luz": 9,
+       "movimiento": 4,
+       "ambos": 9
+      },
+      "addMotion": {
+       "absentBoth": 6,
+       "lost": 4,
+       "gained": 0,
+       "presentBoth": 4
+      },
+      "addMotionWithLight": {
+       "absentBoth": 4,
+       "lost": 1,
+       "gained": 1,
+       "presentBoth": 8
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.17204837518959445,
+         "light": 0.5071648553888158,
+         "motion": 0.14955169318292336,
+         "crossLight": 0.03595013304861992,
+         "crossMotion": 0.02477010768795066,
+         "lightMotion": 0.08453163797181575,
+         "crossLightMotion": 0.025983197530279955
+        },
+        "motionAndInteractions": 0.2848366363729697,
+        "motionLargerThanCross": 6
+       },
+       "core": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.13992167739225123,
+         "light": 0.43845113699540433,
+         "motion": 0.1850893662163475,
+         "crossLight": 0.056251182372822374,
+         "crossMotion": 0.03570337971216119,
+         "lightMotion": 0.09949177458045622,
+         "crossLightMotion": 0.04509148273055723
+        },
+        "motionAndInteractions": 0.3653760032395222,
+        "motionLargerThanCross": 8
+       },
+       "tissueMinusShaft": {
+        "active": 14,
+        "zero": 0,
+        "means": {
+         "cross": 0.15184697940974262,
+         "light": 0.44566142340189546,
+         "motion": 0.10355775349086725,
+         "crossLight": 0.048833014770007746,
+         "crossMotion": 0.03585593043223175,
+         "lightMotion": 0.18517702783928122,
+         "crossLightMotion": 0.029067870655973993
+        },
+        "motionAndInteractions": 0.3536585824183542,
+        "motionLargerThanCross": 6
+       }
+      },
+      "persistentByArm": {
+       "limpio": 8,
+       "luz": 11,
+       "movimiento": 10,
+       "ambos": 14
+      },
+      "addMotion": {
+       "absentBoth": 3,
+       "lost": 1,
+       "gained": 3,
+       "presentBoth": 7
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 0,
+       "gained": 3,
+       "presentBoth": 11
+      }
+     }
+    }
+   },
+   "alto": {
+    "hands": 24,
+    "status": {
+     "ok": 24
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.15184490022986627,
+         "light": 0.4694658364634903,
+         "motion": 0.24558387854045582,
+         "crossLight": 0.015347591561153033,
+         "crossMotion": 0.01568757682364019,
+         "lightMotion": 0.09305255796174798,
+         "crossLightMotion": 0.009017658419646352
+        },
+        "motionAndInteractions": 0.36334167174549037,
+        "motionLargerThanCross": 14
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.15255698035371193,
+         "light": 0.4417418409088989,
+         "motion": 0.26433200507446836,
+         "crossLight": 0.018101724029823407,
+         "crossMotion": 0.025112104919415085,
+         "lightMotion": 0.07742652736990248,
+         "crossLightMotion": 0.02072881734377981
+        },
+        "motionAndInteractions": 0.3875994547075657,
+        "motionLargerThanCross": 14
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.15411091641510732,
+         "light": 0.4513913897096901,
+         "motion": 0.21284252275129856,
+         "crossLight": 0.017928460882984755,
+         "crossMotion": 0.02339945768310768,
+         "lightMotion": 0.12423396645760627,
+         "crossLightMotion": 0.01609328610020534
+        },
+        "motionAndInteractions": 0.37656923299221784,
+        "motionLargerThanCross": 16
+       }
+      },
+      "persistentByArm": {
+       "limpio": 15,
+       "luz": 14,
+       "movimiento": 14,
+       "ambos": 15
+      },
+      "addMotion": {
+       "absentBoth": 8,
+       "lost": 2,
+       "gained": 1,
+       "presentBoth": 13
+      },
+      "addMotionWithLight": {
+       "absentBoth": 9,
+       "lost": 0,
+       "gained": 1,
+       "presentBoth": 14
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.3248063135112444,
+         "light": 0.3114482266345131,
+         "motion": 0.21309160165039145,
+         "crossLight": 0.02863396240666628,
+         "crossMotion": 0.02060906806435579,
+         "lightMotion": 0.0751980903744811,
+         "crossLightMotion": 0.026212737358347924
+        },
+        "motionAndInteractions": 0.3351114974475763,
+        "motionLargerThanCross": 10
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.3022716919980073,
+         "light": 0.2875483789199209,
+         "motion": 0.19563860131818603,
+         "crossLight": 0.052976957885867315,
+         "crossMotion": 0.038480885367206924,
+         "lightMotion": 0.07571832959949297,
+         "crossLightMotion": 0.047365154911318576
+        },
+        "motionAndInteractions": 0.35720297119620453,
+        "motionLargerThanCross": 8
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2990710415939419,
+         "light": 0.3032902790343324,
+         "motion": 0.1636792171822811,
+         "crossLight": 0.03406920655635393,
+         "crossMotion": 0.031084140994425486,
+         "lightMotion": 0.13468694002574602,
+         "crossLightMotion": 0.034119174612919086
+        },
+        "motionAndInteractions": 0.3635694728153717,
+        "motionLargerThanCross": 8
+       }
+      },
+      "persistentByArm": {
+       "limpio": 20,
+       "luz": 22,
+       "movimiento": 18,
+       "ambos": 23
+      },
+      "addMotion": {
+       "absentBoth": 4,
+       "lost": 2,
+       "gained": 0,
+       "presentBoth": 18
+      },
+      "addMotionWithLight": {
+       "absentBoth": 1,
+       "lost": 0,
+       "gained": 1,
+       "presentBoth": 22
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.4623727741145622,
+         "light": 0.27639230773352,
+         "motion": 0.13220950740240503,
+         "crossLight": 0.027668442921563216,
+         "crossMotion": 0.028507596273855202,
+         "lightMotion": 0.04978225664452356,
+         "crossLightMotion": 0.023067114909570825
+        },
+        "motionAndInteractions": 0.23356647523035465,
+        "motionLargerThanCross": 4
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.43366491984921157,
+         "light": 0.23177179613968094,
+         "motion": 0.1474128934995836,
+         "crossLight": 0.04175820661669644,
+         "crossMotion": 0.043574093888058135,
+         "lightMotion": 0.05881635076633036,
+         "crossLightMotion": 0.04300173924043892
+        },
+        "motionAndInteractions": 0.29280507739441103,
+        "motionLargerThanCross": 4
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.43396040147517784,
+         "light": 0.28153602047203113,
+         "motion": 0.08823119146095158,
+         "crossLight": 0.038430369645940356,
+         "crossMotion": 0.03763983066731755,
+         "lightMotion": 0.08838197534415425,
+         "crossLightMotion": 0.03182021093442732
+        },
+        "motionAndInteractions": 0.2460732084068507,
+        "motionLargerThanCross": 5
+       }
+      },
+      "persistentByArm": {
+       "limpio": 22,
+       "luz": 24,
+       "movimiento": 23,
+       "ambos": 24
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 0,
+       "gained": 1,
+       "presentBoth": 22
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 0,
+       "gained": 0,
+       "presentBoth": 24
+      }
+     }
+    }
+   },
+   "base": {
+    "hands": 24,
+    "status": {
+     "ok": 24
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.029290417032625412,
+         "light": 0.43196223672121214,
+         "motion": 0.3346866508677082,
+         "crossLight": 0.019013307769676868,
+         "crossMotion": 0.024849703468139153,
+         "lightMotion": 0.13782436327167788,
+         "crossLightMotion": 0.022373320868960368
+        },
+        "motionAndInteractions": 0.5197340384764856,
+        "motionLargerThanCross": 20
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.036781913935840745,
+         "light": 0.372746155924431,
+         "motion": 0.3788532934202453,
+         "crossLight": 0.02456504681921394,
+         "crossMotion": 0.03154235687426546,
+         "lightMotion": 0.11664565814391538,
+         "crossLightMotion": 0.038865574882088104
+        },
+        "motionAndInteractions": 0.5659068833205142,
+        "motionLargerThanCross": 20
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.033659195155630435,
+         "light": 0.458629673791477,
+         "motion": 0.2433282685104615,
+         "crossLight": 0.018687074521957878,
+         "crossMotion": 0.0297668001089868,
+         "lightMotion": 0.18683122977808833,
+         "crossLightMotion": 0.029097758133398016
+        },
+        "motionAndInteractions": 0.4890240565309346,
+        "motionLargerThanCross": 20
+       }
+      },
+      "persistentByArm": {
+       "limpio": 7,
+       "luz": 12,
+       "movimiento": 11,
+       "ambos": 12
+      },
+      "addMotion": {
+       "absentBoth": 13,
+       "lost": 0,
+       "gained": 4,
+       "presentBoth": 7
+      },
+      "addMotionWithLight": {
+       "absentBoth": 11,
+       "lost": 1,
+       "gained": 1,
+       "presentBoth": 11
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.07675494762190684,
+         "light": 0.5192185323532198,
+         "motion": 0.2441433544521088,
+         "crossLight": 0.022165692812452596,
+         "crossMotion": 0.034813156472909515,
+         "lightMotion": 0.07621911038856531,
+         "crossLightMotion": 0.02668520589883718
+        },
+        "motionAndInteractions": 0.3818608272124208,
+        "motionLargerThanCross": 18
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.09237890403186473,
+         "light": 0.4423207995832781,
+         "motion": 0.2592559017267572,
+         "crossLight": 0.02933689378197102,
+         "crossMotion": 0.04924495930099356,
+         "lightMotion": 0.09044143563291468,
+         "crossLightMotion": 0.03702110594222077
+        },
+        "motionAndInteractions": 0.43596340260288624,
+        "motionLargerThanCross": 17
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.09307015355210875,
+         "light": 0.5107576437450997,
+         "motion": 0.12778796037279314,
+         "crossLight": 0.05083902890554446,
+         "crossMotion": 0.05090807242738923,
+         "lightMotion": 0.1259951765139857,
+         "crossLightMotion": 0.040641964483078934
+        },
+        "motionAndInteractions": 0.345333173797247,
+        "motionLargerThanCross": 14
+       }
+      },
+      "persistentByArm": {
+       "limpio": 12,
+       "luz": 18,
+       "movimiento": 14,
+       "ambos": 19
+      },
+      "addMotion": {
+       "absentBoth": 7,
+       "lost": 3,
+       "gained": 5,
+       "presentBoth": 9
+      },
+      "addMotionWithLight": {
+       "absentBoth": 4,
+       "lost": 1,
+       "gained": 2,
+       "presentBoth": 17
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.10943431979409309,
+         "light": 0.48564069546645366,
+         "motion": 0.21940170313631224,
+         "crossLight": 0.05630774154832768,
+         "crossMotion": 0.02863627521036398,
+         "lightMotion": 0.06538705995340126,
+         "crossLightMotion": 0.035192204891048226
+        },
+        "motionAndInteractions": 0.34861724319112575,
+        "motionLargerThanCross": 15
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.11708827442649582,
+         "light": 0.4017195210718825,
+         "motion": 0.24230468285832327,
+         "crossLight": 0.05586546717121376,
+         "crossMotion": 0.05355482759498883,
+         "lightMotion": 0.0795328901797742,
+         "crossLightMotion": 0.04993433669732165
+        },
+        "motionAndInteractions": 0.425326737330408,
+        "motionLargerThanCross": 19
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.1252889195928116,
+         "light": 0.467950999342692,
+         "motion": 0.12132198930088316,
+         "crossLight": 0.08300741380477271,
+         "crossMotion": 0.044037584870763175,
+         "lightMotion": 0.11923200252234327,
+         "crossLightMotion": 0.039161090565734046
+        },
+        "motionAndInteractions": 0.3237526672597236,
+        "motionLargerThanCross": 10
+       }
+      },
+      "persistentByArm": {
+       "limpio": 16,
+       "luz": 21,
+       "movimiento": 20,
+       "ambos": 24
+      },
+      "addMotion": {
+       "absentBoth": 3,
+       "lost": 1,
+       "gained": 5,
+       "presentBoth": 15
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 0,
+       "gained": 3,
+       "presentBoth": 21
+      }
+     }
+    }
+   },
+   "examen": {
+    "hands": 24,
+    "status": {
+     "ok": 24
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.09577422882286503,
+         "light": 0.3725766206592486,
+         "motion": 0.3597772074270487,
+         "crossLight": 0.015021267415534653,
+         "crossMotion": 0.0197550091107703,
+         "lightMotion": 0.12404636474800916,
+         "crossLightMotion": 0.013049301816523584
+        },
+        "motionAndInteractions": 0.5166278831023516,
+        "motionLargerThanCross": 17
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.09550266217307102,
+         "light": 0.34746928488707723,
+         "motion": 0.39260491297408934,
+         "crossLight": 0.019420757542642008,
+         "crossMotion": 0.02533967192112251,
+         "lightMotion": 0.09680376787742667,
+         "crossLightMotion": 0.02285894262457129
+        },
+        "motionAndInteractions": 0.5376072953972099,
+        "motionLargerThanCross": 17
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.1010863555146473,
+         "light": 0.3889457068159428,
+         "motion": 0.2640679649119107,
+         "crossLight": 0.01819434246632819,
+         "crossMotion": 0.030771829271870846,
+         "lightMotion": 0.17346277595978477,
+         "crossLightMotion": 0.023471025059515305
+        },
+        "motionAndInteractions": 0.4917735952030816,
+        "motionLargerThanCross": 19
+       }
+      },
+      "persistentByArm": {
+       "limpio": 12,
+       "luz": 14,
+       "movimiento": 12,
+       "ambos": 14
+      },
+      "addMotion": {
+       "absentBoth": 10,
+       "lost": 2,
+       "gained": 2,
+       "presentBoth": 10
+      },
+      "addMotionWithLight": {
+       "absentBoth": 10,
+       "lost": 0,
+       "gained": 0,
+       "presentBoth": 14
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2025880614620278,
+         "light": 0.3610065109138884,
+         "motion": 0.2678575043264627,
+         "crossLight": 0.024619963504179842,
+         "crossMotion": 0.029665630486542055,
+         "lightMotion": 0.0830433283343711,
+         "crossLightMotion": 0.03121900097252821
+        },
+        "motionAndInteractions": 0.4117854641199041,
+        "motionLargerThanCross": 15
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2018302825823212,
+         "light": 0.3147866327780691,
+         "motion": 0.27317461434812945,
+         "crossLight": 0.04166026616836373,
+         "crossMotion": 0.042548046533711796,
+         "lightMotion": 0.08115195550236451,
+         "crossLightMotion": 0.04484820208704013
+        },
+        "motionAndInteractions": 0.44172281847124584,
+        "motionLargerThanCross": 13
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.21090332140449705,
+         "light": 0.38804405228222977,
+         "motion": 0.150519045047903,
+         "crossLight": 0.03562110338233794,
+         "crossMotion": 0.040872436861168364,
+         "lightMotion": 0.13061356697287654,
+         "crossLightMotion": 0.043426474048987314
+        },
+        "motionAndInteractions": 0.3654315229309352,
+        "motionLargerThanCross": 11
+       }
+      },
+      "persistentByArm": {
+       "limpio": 17,
+       "luz": 19,
+       "movimiento": 15,
+       "ambos": 21
+      },
+      "addMotion": {
+       "absentBoth": 5,
+       "lost": 4,
+       "gained": 2,
+       "presentBoth": 13
+      },
+      "addMotionWithLight": {
+       "absentBoth": 3,
+       "lost": 0,
+       "gained": 2,
+       "presentBoth": 19
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.30200252168640396,
+         "light": 0.3127855996785621,
+         "motion": 0.22642514131084354,
+         "crossLight": 0.030465827058265674,
+         "crossMotion": 0.04019487833300909,
+         "lightMotion": 0.05244267884169821,
+         "crossLightMotion": 0.03568335309121746
+        },
+        "motionAndInteractions": 0.3547460515767683,
+        "motionLargerThanCross": 12
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2860372920511849,
+         "light": 0.2565256449389534,
+         "motion": 0.23327496440194295,
+         "crossLight": 0.047100519148487396,
+         "crossMotion": 0.05844612413835798,
+         "lightMotion": 0.06209297232697963,
+         "crossLightMotion": 0.05652248299409365
+        },
+        "motionAndInteractions": 0.4103365438613742,
+        "motionLargerThanCross": 12
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.3005793874459293,
+         "light": 0.3255326720930514,
+         "motion": 0.14666394256167228,
+         "crossLight": 0.04609554410755417,
+         "crossMotion": 0.05614501628762259,
+         "lightMotion": 0.08459648370328136,
+         "crossLightMotion": 0.04038695380088881
+        },
+        "motionAndInteractions": 0.327792396353465,
+        "motionLargerThanCross": 7
+       }
+      },
+      "persistentByArm": {
+       "limpio": 20,
+       "luz": 22,
+       "movimiento": 22,
+       "ambos": 24
+      },
+      "addMotion": {
+       "absentBoth": 1,
+       "lost": 1,
+       "gained": 3,
+       "presentBoth": 19
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 0,
+       "gained": 2,
+       "presentBoth": 22
+      }
+     }
+    }
+   },
+   "replica": {
+    "hands": 24,
+    "status": {
+     "ok": 24
+    },
+    "at": {
+     "0.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.08536108843962659,
+         "light": 0.5288514525254538,
+         "motion": 0.22049332198111524,
+         "crossLight": 0.019339631915295242,
+         "crossMotion": 0.02078227118100905,
+         "lightMotion": 0.10683055648541677,
+         "crossLightMotion": 0.018341677472083137
+        },
+        "motionAndInteractions": 0.3664478271196242,
+        "motionLargerThanCross": 17
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.09383623211648172,
+         "light": 0.4670187119462528,
+         "motion": 0.25058038552062434,
+         "crossLight": 0.023246013306395346,
+         "crossMotion": 0.031314789872558056,
+         "lightMotion": 0.09726841763639123,
+         "crossLightMotion": 0.036735449601296634
+        },
+        "motionAndInteractions": 0.41589904263087024,
+        "motionLargerThanCross": 17
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.08668375605609045,
+         "light": 0.5210753566852243,
+         "motion": 0.1921028263498493,
+         "crossLight": 0.01842119293861445,
+         "crossMotion": 0.022394428520223636,
+         "lightMotion": 0.13760242027590985,
+         "crossLightMotion": 0.021720019174088046
+        },
+        "motionAndInteractions": 0.37381969432007084,
+        "motionLargerThanCross": 17
+       }
+      },
+      "persistentByArm": {
+       "limpio": 10,
+       "luz": 12,
+       "movimiento": 13,
+       "ambos": 13
+      },
+      "addMotion": {
+       "absentBoth": 11,
+       "lost": 0,
+       "gained": 3,
+       "presentBoth": 10
+      },
+      "addMotionWithLight": {
+       "absentBoth": 10,
+       "lost": 1,
+       "gained": 2,
+       "presentBoth": 11
+      }
+     },
+     "0.5": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.19897319967112345,
+         "light": 0.4696602480738446,
+         "motion": 0.1893774517760376,
+         "crossLight": 0.026179691714939033,
+         "crossMotion": 0.025756594050723253,
+         "lightMotion": 0.0683738724286753,
+         "crossLightMotion": 0.021678942284656885
+        },
+        "motionAndInteractions": 0.30518686054009303,
+        "motionLargerThanCross": 13
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.1928203134475508,
+         "light": 0.41508254572512965,
+         "motion": 0.18171988869681377,
+         "crossLight": 0.040653585499474613,
+         "crossMotion": 0.04517779813448868,
+         "lightMotion": 0.08500780973004313,
+         "crossLightMotion": 0.03953805876649923
+        },
+        "motionAndInteractions": 0.3514435553278448,
+        "motionLargerThanCross": 12
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.18123787374155356,
+         "light": 0.4260038704972025,
+         "motion": 0.14094813250717123,
+         "crossLight": 0.049287132079560446,
+         "crossMotion": 0.041119776560646325,
+         "lightMotion": 0.1300685495668552,
+         "crossLightMotion": 0.03133466504701069
+        },
+        "motionAndInteractions": 0.3434711236816835,
+        "motionLargerThanCross": 11
+       }
+      },
+      "persistentByArm": {
+       "limpio": 15,
+       "luz": 21,
+       "movimiento": 17,
+       "ambos": 21
+      },
+      "addMotion": {
+       "absentBoth": 6,
+       "lost": 1,
+       "gained": 3,
+       "presentBoth": 14
+      },
+      "addMotionWithLight": {
+       "absentBoth": 2,
+       "lost": 1,
+       "gained": 1,
+       "presentBoth": 20
+      }
+     },
+     "1.0": {
+      "variance": {
+       "tissue": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2698045722222513,
+         "light": 0.4492474035214115,
+         "motion": 0.12518606922787373,
+         "crossLight": 0.05351035741162522,
+         "crossMotion": 0.016948993151210102,
+         "lightMotion": 0.06272663775622662,
+         "crossLightMotion": 0.022575966709401606
+        },
+        "motionAndInteractions": 0.22743766684471206,
+        "motionLargerThanCross": 7
+       },
+       "core": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2647159022245224,
+         "light": 0.37696567227261,
+         "motion": 0.15644261195596382,
+         "crossLight": 0.0505231546394228,
+         "crossMotion": 0.038682797344688956,
+         "lightMotion": 0.07625626861912493,
+         "crossLightMotion": 0.036413592943666945
+        },
+        "motionAndInteractions": 0.3077952708634447,
+        "motionLargerThanCross": 11
+       },
+       "tissueMinusShaft": {
+        "active": 24,
+        "zero": 0,
+        "means": {
+         "cross": 0.2586699336220601,
+         "light": 0.4239543477216718,
+         "motion": 0.0628892382001625,
+         "crossLight": 0.07534223934315888,
+         "crossMotion": 0.025532399250458106,
+         "lightMotion": 0.12301749416321617,
+         "crossLightMotion": 0.030594347699272564
+        },
+        "motionAndInteractions": 0.2420334793131093,
+        "motionLargerThanCross": 8
+       }
+      },
+      "persistentByArm": {
+       "limpio": 18,
+       "luz": 23,
+       "movimiento": 21,
+       "ambos": 24
+      },
+      "addMotion": {
+       "absentBoth": 3,
+       "lost": 0,
+       "gained": 3,
+       "presentBoth": 18
+      },
+      "addMotionWithLight": {
+       "absentBoth": 0,
+       "lost": 0,
+       "gained": 1,
+       "presentBoth": 23
+      }
+     }
+    }
+   }
+  }
+ }
+}
