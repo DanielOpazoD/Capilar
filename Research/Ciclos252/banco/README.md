@@ -19,7 +19,7 @@ Las tres matrices del examen se llaman `previo173.npz`, `previoderiva.npz` y `pr
 
 ## Separación
 
-Antes de generar los datos se cotejan las semillas frente al historial de 12.482 semillas, 94.557 claves y 95.216 huellas distintas. Las tres colecciones se comprueban por separado, porque una clave histórica puede tener varias codificaciones. Se verifican físicamente tanto los 1.920 MP4 del 251 como los 384 de su confirmación y las huellas de los manifiestos congelados. El cotejo visual independiente comprueba que todas las variantes de una misma mano compartan el primer fotograma a la resolución del rastreador y que este se distinga de los de otras manos. Se incluyen el 239 y su extensión, el 245, el 251 y su confirmación, y los dos grupos nuevos.
+El guion de reproducción coteja las semillas frente al historial de 12.482 semillas, 94.557 claves y 95.216 huellas distintas. Las tres colecciones se comprueban por separado, porque una clave histórica puede tener varias codificaciones. Se verifican físicamente tanto los 1.920 MP4 del 251 como los 384 de su confirmación y las huellas de los manifiestos congelados. El cotejo visual independiente comprueba que todas las variantes de una misma mano compartan el primer fotograma a la resolución del rastreador y que este se distinga de los de otras manos. Se incluyen el 239 y su extensión, el 245, el 251 y su confirmación, y los dos grupos nuevos.
 
 El historial se amplía con el 257 antes de comprobar la nueva confirmación. Sus 48 manos de las semillas 17400001–17400048 generan 384 MP4, 192 recuperaciones de 6 a menos de 8 s y 192 controles. Se asignan 12 manos a cada combinación de cámara y contraste, con tres por intervalo de medio segundo. Los resultados de ambas pruebas se mantienen separados.
 
