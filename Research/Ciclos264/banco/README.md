@@ -34,3 +34,18 @@ El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay 
 [ConfirmacionEntradas.json](ConfirmacionEntradas.json) registra las 48 manos nuevas con 384 perfiles completos. Incluye 20 manos con guante y 28 sin guante, 192 recuperaciones, 96 detenciones bruscas y 96 suaves. Las 768 combinaciones entre recuperación y control de una misma mano tienen diferencias en el archivo completo, el rastreo, el atlas y el conjunto de campos numéricos.
 
 En el [cotejo visual](Escenas.json) se decodificó el primer fotograma de 13.632 MP4. A la resolución del rastreador, las variantes de cada mano comparten la misma imagen inicial. Las 1.696 manos tienen imágenes iniciales distintas. Esta comprobación incluye tanto los bancos principal y confirmatorio del 263 como los del 269.
+
+## Integridad del examen 269
+
+[Integridad.json](Integridad.json) y [Previos.json](Previos.json) registran las entradas disponibles para el lector. Los perfiles disponibles indican cuántas películas conservaron la señal de entrada. El denominador de cobertura de T90 sigue incluyendo los videos sin perfil.
+
+| Grupo | Recuperaciones con perfil | Controles con perfil | Total con perfil |
+|---|---:|---:|---:|
+| Principal 173 | 384/384 | 576/576 | 960/960 |
+| Deriva | 94/96 | 94/96 | 188/192 |
+| Reto lento | 380/384 | 380/384 | 760/768 |
+| Total | 858/864 | 1.050/1.056 | 1.908/1.920 |
+
+Las doce pérdidas de perfil corresponden a cuatro películas por cada mano 19200012, 19300045 y 19300070. En las recuperaciones de 6 a menos de 8 s hay 474 perfiles de 480. El [cotejo por parejas](Parejas.json) incluye 4.032 combinaciones de recuperación y control con 4.004 que disponen de ambos perfiles.
+
+Los 1.920 videos tienen claves distintas y 1.918 huellas diferentes. Las posiciones 0 y 1 de las manos 19300005 y 19300033 tienen, dentro de cada pareja, idénticos bytes de MP4, registros de seguimiento, atlas y campos numéricos. Ambas parejas completas y sus etiquetas originales permanecen en el examen. No hay coincidencias de semillas, claves ni huellas con el historial verificado. La [auditoría de visibilidad](Visibilidad.md) muestra cómo cambian las dos parejas al recodificar los mismos cuadros RGB con menor compresión.
