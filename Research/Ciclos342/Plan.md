@@ -1,0 +1,21 @@
+# Capilar 342–346 · Plan de evaluación
+
+Se mantiene 334R como referencia congelada y se separa el lector experimental de la aplicación. Se pueden generar imágenes y producir archivos de referencia ciegos antes de congelar el candidato. La selección de modelos, regularización y umbrales solo usa ajuste y calibración. Las decisiones del examen y del archivo 340 se puntúan después del cierre. No entrenar con el examen ni con la reserva 2.1.5.
+
+- **342**. Estimar los tres cambios de ganancia a partir de regiones exteriores, comparar con la falange y medir el error frente a la ganancia conocida. Los parámetros reales del generador no pueden entrar en la inferencia.
+- **343**. Predecir la imagen de las zonas en ausencia de cambio tisular a partir del reposo registrado, el movimiento estimado y la iluminación. Medir la discrepancia del contraste de la misma mano con y sin cambio de luz y la señal espuria en ausencia de recuperación.
+- **344**. Conservar por separado déficit ponderado de 13 zonas, contraste ideal antes de la cámara y señal visible. El objetivo primario es el T90 programado desde la retirada. Una recuperación aparente de color no cambia la etiqueta de una detención.
+- **345**. Entrenar una red temporal en secuencias de las mismas manos con y sin la perturbación, incluyendo el gemelo detenido. Supervisar la curva, el cruce y la fecha. Comparar con una versión de control que no reciba la corrección. Separar la evidencia de cruce de la estimación temporal.
+- **346**. Comparar en condiciones nuevas sin cambiar nada tras abrir las decisiones. Evaluar una rama estricta que solo puede revisar o retirar lecturas de 334R y una ampliación independiente cuyo umbral se decide en calibración. Ninguna rama puede heredar como fecha de emisión un momento anterior a la evidencia usada. El análisis es retrospectivo. Mantener la salida al público limitada a ≥8 s y evaluar tiempos internos completos.
+
+## Particiones y controles
+
+400 identidades sintéticas nuevas, 240 de ajuste, 60 de calibración y 100 de examen. Series 28201001, 28202001 y 28203001. En cada una se equilibran las dos dinámicas histórica y Hill y los tramos [1,35–3), [3–6), [6–7,5), [7,5–8) y [8–9,65). Una sola intensidad 1×. Cada mano aporta recuperación y detención en dos condiciones de luz más una toma sin señal de la zona objetivo con foco móvil. El fondo, la presión, el operador y el movimiento se comparten entre intervenciones por mano. El contraste de luz base mantiene los demás artefactos. Ninguna variante de una mano aparece en otro grupo.
+
+El examen añade dos perturbaciones ajenas al entrenamiento, una rampa con rebote y un gradiente horizontal de ganancia con retardo. Los niveles CRF 16, 22 y 28 del H.264 se reservan para este examen entre los nuevos bancos. Son condiciones de codificación simuladas, sin teléfonos reales independientes. La prueba principal es la versión con perturbación, 100 recuperaciones, 100 detenciones y 100 nulas. Se informan también las 200 películas sin perturbación adicional. El archivo anterior de 850 se usa como regresión y las 19 falsas alarmas anteriores se presentan por identidad.
+
+## Criterios
+
+Acierto útil por intento significa una emisión válida, error absoluto estrictamente menor de 0,5 s y lado correcto del límite de 8 s. Una abstención cuenta como fallo en este criterio. Informar cobertura temporal, MAE condicionado a lecturas, error con soporte común, errores ≥1 s, direcciones de clasificación y alarmas sin cruce o emitidas antes de él. Comparar identidades exactas contra 334R. Cualquier alarma nueva en examen o regresión excluye una ampliación del lector de referencia. Corregir el tiempo nunca convierte por sí solo una emisión prematura en un acierto. Se conserva además la auditoría de emisiones heredadas.
+
+Objetivo de mejora general, al menos tres puntos porcentuales más de acierto útil en cada familia principal, menor MAE y sin menor cobertura temporal global ni falsas alarmas nuevas. Para una decisión parcial se identifican explícitamente los intercambios de cobertura, tiempo y seguridad. Remuestreo de 10 000 réplicas por mano dentro de familia y tramo. Si falta evidencia, mantener 334R para comparar. El motor de iPhone y la práctica clínica quedan fuera de toda promoción por esta prueba sintética.
