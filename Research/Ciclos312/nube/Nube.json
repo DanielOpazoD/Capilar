@@ -1,0 +1,84 @@
+{
+  "cycle": 312,
+  "build": 0,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "dbb4a5d3f463648f614011aee39e41e7aa8b398682fbb36641294b1e2b861dab",
+    "model": "700f87fd6eb88655d17f350f9d3923372cdae88a7f83efc879f504ca92fcd298",
+    "input": "a97d9b9892d1a307c9deeeba3a2a05e92bcfc70824bc1da79a9f299c4b682def"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 133.709679,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 142.25917487498373,
+      "workerStartsFromRequest": [
+        31.656,
+        36.254
+      ],
+      "workerTrainingSeconds": [
+        95.296,
+        96.497
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 180.825126,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 192.09741212520748,
+      "workerStartsFromRequest": [
+        70.232,
+        64.831
+      ],
+      "workerTrainingSeconds": [
+        112.602,
+        97.988
+      ]
+    }
+  ],
+  "networks": 8,
+  "peak": 4,
+  "overlapSeconds": 57.540663719177246,
+  "presentations": 2252800,
+  "steps": 17600,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.182870535627,
+  "usdWithWait": 0.1943949196819112,
+  "cumulativeWithWait": 0.1943949196819112,
+  "verified": true,
+  "buildTimes": {
+    "default": 0,
+    "fast": 0
+  },
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 1,
+      "accounts": 1
+    }
+  },
+  "priorEstimateUSD": 31.265205758372755,
+  "seriesEstimateUSD": 31.459600678054667,
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "usdPerSecond": 0.0002907
+}
