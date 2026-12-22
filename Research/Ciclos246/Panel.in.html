@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 250 · Evaluación de rellenos lentos</title>
+<style>
+:root{--ink:#132e3c;--mute:#4b6371;--green:#006c60;--fog:#f2f6f6;--line:#d4e0e1;--warm:#cd8531;--gray:#dce5e6}
+*{box-sizing:border-box}body{margin:0;background:var(--fog);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1060px;margin:auto;padding:0 26px}header,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-top:23px;padding-bottom:18px}header strong{font-size:19px;display:flex;align-items:center;gap:9px}svg{background:var(--green);border-radius:9px}
+header span,.kicker{font-weight:650;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+article,section{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px}
+article{background:#102e3c;color:white;border:none;padding:30px 32px}article .kicker{color:#8de0ce}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;line-height:1.16;margin:8px 0 13px}article p{max-width:790px;color:#dfebef}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.25}h3{font-size:16px}
+small,.small,footer{font-size:14px;color:var(--mute)}.small{margin:9px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:23px;border-top:1px solid #395761;padding-top:18px}.metrics strong{display:block;font-size:29px;letter-spacing:-.75px;color:white}.metrics span{color:#c0d4da;font-size:14px}
+select,button{color:var(--ink);font:inherit;font-weight:600;background:white;border:1px solid #b0c5c9;border-radius:9px;padding:9px 12px;cursor:pointer;font-size:14px;max-width:100%}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+nav{gap:5px;justify-content:flex-start}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e4993e;outline-offset:2px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}th{color:var(--mute);font-size:13px;font-weight:570}th,td{padding:11px 8px;border-bottom:1px solid #e6eded}th:first-child,td:first-child{text-align:left;font-weight:650}
+tr.active{background:#e3f5ef;color:#005b51}td span{display:none}
+.note{padding:12px 14px;background:#eff6f6;color:#274c55;border-radius:10px;margin-top:16px;font-size:14px}
+.rail{background:var(--gray);height:12px;display:flex;border-radius:4px;overflow:hidden}.rail i{background:var(--green)}.rail b{background:var(--warm)}
+.graph{margin:17px 0 6px}.bar{display:grid;grid-template-columns:126px 1fr 98px;align-items:center;gap:14px;font-size:14px;margin:15px 0}.bar strong{text-align:right}
+.key{display:flex;flex-wrap:wrap;gap:6px 17px}.key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two section{min-width:0}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:14px;color:var(--mute)}summary{cursor:pointer;font-weight:650;color:var(--ink)}details p{margin-top:10px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600}footer{padding-bottom:32px}footer p{margin-top:14px}
+@media(max-width:760px){header,main,footer{padding-left:13px;padding-right:13px}article,section{padding:18px}header span{font-size:10px}.two{display:block}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:baseline;gap:8px}.metrics strong{font-size:20px}.metrics span{font-size:12px}.bar{gap:7px;grid-template-columns:85px 1fr 70px;font-size:12px}.between select{width:100%}#comparison thead{display:none}#comparison tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:8px 0}#comparison td{display:block;padding:5px;text-align:left;border:none;font-size:14px}#comparison td:first-child{grid-column:1/-1;color:var(--green)}td span{display:block;font-size:11px;color:var(--mute)}th,td{font-size:13px;padding:8px 4px}.small,small{font-size:13px}button{padding:8px 9px}}
+#plot{display:block;width:100%;height:245px;background:transparent;border-radius:0}
+#tick{width:100%;accent-color:var(--green);height:24px;cursor:pointer}
+#live{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;font-weight:620}
+@media(max-width:540px){#live{font-size:13px}#plot{height:211px}}
+</style>
+<header><strong><svg width="28" height="28" aria-hidden="true"><path d="M6 20C14 20 8 8 18 8H22" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>Capilar 250</strong><span>Laboratorio · 246–250</span></header>
+<main>
+<article><div class="kicker">Prueba principal · 6 a menos de 8 segundos</div>
+<h1 id="headline"></h1><p id="intro"></p>
+<div class="metrics" id="metrics"></div></article>
+<section><div class="between"><h2>Resultados por grupo</h2><select id="bank" aria-label="Conjunto de videos"></select></div>
+<p class="small" id="total" aria-live="polite"></p>
+<table id="comparison"><thead><tr><th>Motor</th><th>Válidas</th><th>Cobertura</th><th>Aciertos</th><th>% en válidas</th><th>Error medio</th><th>FP</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="comment"></p>
+<details><summary>Qué se cuenta y cuándo empieza el reloj</summary><p>El T90 cuenta desde el inicio de la retirada del operador hasta el 90 % del cambio de color simulado en el pulpejo. Se decide con 9,9 s de observación posterior. Una cifra válida exige un cruce real ya ocurrido. Un acierto exige además un error absoluto menor de 0,50 s. El error medio es el promedio de los errores absolutos entre las cifras válidas.</p>
+<p>La cobertura incluye todas las recuperaciones, también las que quedaron sin seguimiento. Una cifra en un control o emitida antes del cruce real cuenta como falso positivo (FP). Los tramos de duración solo contienen recuperaciones. La confirmación usa otras 48 manos. El histórico incluye versiones de un mismo archivo y se presenta aparte.</p></details>
+</section>
+<section><div class="between"><h2>¿Dónde se concentran los errores?</h2><nav id="motors" aria-label="Lector para comparar duraciones"></nav></div>
+<p class="small">Aciertos sobre todas las recuperaciones del examen principal en cada tramo de 0,25 s.</p>
+<div class="graph" id="bars" aria-live="polite"></div>
+<div class="key small"><span style="--c:var(--green)">Error &lt;0,50 s</span><span style="--c:var(--warm)">Error ≥0,50 s</span><span style="--c:var(--gray)">Sin cifra</span></div>
+<p class="note" id="constant"></p></section>
+<section><div class="between"><h2>El control que engañó al 250</h2><span class="kicker">Histórico · banco 215</span></div>
+<p class="small">Las curvas muestran la recuperación programada en dos versiones de la misma escena. El operador comenzó a retirar el dedo en el segundo cero. Mueve el control para comparar el tramo final desde los 6 s.</p>
+<svg id="plot" role="img" aria-label="Recuperación simulada de la misma escena. Una curva pasa el 90 % y otra queda por debajo."></svg>
+<input type="range" min="22" max="37" value="30" id="tick" aria-label="Instante en cuartos de segundo, desde los seis segundos de recuperación">
+<div id="live" aria-live="polite"></div>
+<p class="note">En un caso hubo cruce a los 7,64 s y el 250 estimó 7,73 s. En el otro, la recuperación seguía por debajo del 90 % al final y el modelo informó 7,60 s. Le asignó un 97,15 % de probabilidad de cruce. El 244 dejó ambos sin cifra.</p></section>
+<section><h2>¿Qué pasa si se cambia solo el reloj?</h2><p class="small">Análisis posterior con las admisiones del 244. Se comparan exactamente los mismos videos. La cobertura y las identidades de falsos positivos se mantienen por construcción.</p>
+<table><thead><tr><th>Grupo</th><th>Válidas</th><th>Error 244</th><th>Solo reloj</th></tr></thead><tbody id="safe"></tbody></table>
+<p class="note">El histórico registra un FP adicional al ampliar admisiones con el 250 completo. En las 48 manos de confirmación aumentó el número de aciertos y también el error medio. Se conserva el 244 como referencia.</p></section>
+<div class="two"><section><h2>¿Por qué falta una cifra?</h2><p class="small">Primer motivo registrado por el motor 250 en las recuperaciones lentas del examen.</p><div id="missing"></div>
+<p class="note">La ausencia de cifra puede reflejar pérdida de visibilidad o duda sobre el cruce. No equivale a un relleno de ocho segundos o más.</p></section>
+<section><h2>Reconstrucción del verde</h2><p class="small">Error absoluto del cambio medio de verde respecto al tejido simulado con luz constante. En niveles de 0 a 255, menor es mejor.</p>
+<table><thead><tr><th>Señal</th><th>Total</th><th>6 a &lt;8 s</th></tr></thead><tbody id="green"></tbody></table>
+<p class="note" id="gtext"></p></section></div>
+<section><h2>¿Se estabilizó después del cruce?</h2>
+<p class="small" id="coherence"></p><table><thead><tr><th>Motor</th><th>Brier de cruce</th><th>Brier de meseta</th></tr></thead><tbody id="prob"></tbody></table>
+<p class="small">El índice de Brier mide la diferencia cuadrática entre probabilidad y resultado observado. Un valor menor indica menos error. Se puede alcanzar el 90 % y seguir cambiando de color.</p>
+<details><summary>Limitaciones de la prueba</summary><p>La evaluación incluye la anatomía registrada de los videos simulados. El seguimiento nativo del centro y el control previo de exposición del iPhone se ensayaron por separado. La reproducibilidad en personas y cámaras independientes queda por evaluar.</p></details></section>
+</main>
+<footer><nav><a href="Tomas.csv" download>Descargar las 1.920 lecturas</a> · <a href="README.md">Informe de la ronda</a> · <a href="Protocolo.md">Criterios previos</a></nav><p>Capilar · Videos simulados · Uso exclusivo de investigación</p></footer>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id),keys=['232','238','244','250'];
+const dec=(n,k=0)=>n==null?'—':n.toLocaleString('es-CL',{maximumFractionDigits:k,minimumFractionDigits:k}),pct=n=>n==null?'—':dec(n*100,2)+' %';
+const bank=el('bank'),S=data.sets,q=S.t2['250'],p=S.t2['244'],c=data.calibration;
+el('headline').textContent=dec(q.hit)+' aciertos en '+dec(q.positive)+' rellenos lentos';
+el('intro').textContent='El 244 acertó en '+p.hit+' de '+p.valid+' mediciones. El 250 entregó '+q.valid+' tiempos. '+data.decision;
+el('metrics').innerHTML=[[pct(q.coverage),'con cifra entre las recuperaciones'],[pct(q.precision),'de esas cifras con error <0,50 s'],[S.total['250'].fp+' FP','examen completo con 1.056 controles']].map(([n,t])=>'<div><strong>'+n+'</strong><span>'+t+'</span></div>').join('');
+for(const [k,s] of Object.entries(data.labels))bank.add(new Option(s,k));
+function update(){
+ const k=bank.value,C=S[k],v=C['250'];
+ el('total').textContent=dec(v.positive)+' recuperaciones · '+dec(v.controls)+' controles · '+dec(v.hands)+' manos simuladas';
+ el('rows').innerHTML=keys.map(m=>{const t=C[m],values=[m,t.valid,pct(t.coverage),t.hit,pct(t.precision),t.mae==null?'—':dec(t.mae,4)+' s',t.fp];
+ return '<tr class="'+(m==='250'?'active':'')+'">'+values.map((x,i)=>'<td>'+(i?'<span>'+['','Válidas','Cobertura','Aciertos','% en válidas','Error medio','FP'][i]+'</span>':'')+x+'</td>').join('')+'</tr>'}).join('');
+ el('comment').textContent='El 250 acertó en '+pct(v.hit/v.positive)+' de todas las recuperaciones. '+(v.controls===0?'Este grupo solo contiene casos con cruce.':'Los grupos de controles se evalúan por identidad de video.');
+}
+function plot(k){
+ Array.from(el('motors').children).forEach(b=>b.setAttribute('aria-pressed',String(k===b.value)));
+ el('bars').innerHTML=Array.from({length:8},(_,i)=>{const t=S['band'+i][k];return '<div class="bar"><span>'+dec(6+i/4,2)+'–'+dec(6.25+i/4,2)+'</span><div class="rail" role="img" aria-label="'+t.hit+' aciertos, '+(t.valid-t.hit)+' errores, '+(t.positive-t.valid)+' sin cifra"><i style="width:'+100*t.hit/t.positive+'%"></i><b style="width:'+100*(t.valid-t.hit)/t.positive+'%"></b></div><strong>'+t.hit+' / '+t.positive+'</strong></div>'}).join('');
+ el('constant').textContent='Entre los '+S.t2[k].valid+' casos que midió el '+k+', responder siempre 7 s daría '+data.clocks[k].constantHits+' aciertos. El lector obtuvo '+S.t2[k].hit+'.';
+}
+keys.forEach(k=>{const b=document.createElement('button');b.textContent=k;b.value=k;b.onclick=()=>plot(k);el('motors').append(b)});
+el('missing').innerHTML=Object.entries(data.missing).sort((a,b)=>b[1]-a[1]).map(([s,n])=>'<div class="between small"><span>'+s.charAt(0).toUpperCase()+s.slice(1)+'</span><strong>'+n+'</strong></div>').join('');
+el('green').innerHTML=['Directo','Con testigos','Reconstruido'].map((k,i)=>'<tr><td>'+k+'</td><td>'+dec(data.color.trial.green[i],2)+'</td><td>'+dec(data.color.slow.green[i],2)+'</td></tr>').join('');
+el('gtext').textContent='Se pudieron comparar '+dec(data.color.slow.n)+' curvas lentas registradas. El error de color se mide por separado del error temporal.';
+el('coherence').textContent='De '+dec(c.profiles)+' perfiles, el 244 asignó a la meseta más probabilidad que al cruce en '+c['244'].inversions+'. El 250 tuvo '+c['250'].inversions+' inversiones.';
+el('prob').innerHTML=['244','250'].map(k=>'<tr><td>'+k+'</td><td>'+dec(c[k].brier[0],5)+'</td><td>'+dec(c[k].brier[1],5)+'</td></tr>').join('');
+const plotNode=el('plot'),tick=el('tick');
+function curve(){
+ const W=plotNode.clientWidth,H=plotNode.clientHeight,pos=+tick.value,colors=['#006c60','#ad540c'],labels=['Cruza','Se detiene'];
+ const x=j=>40+(W-53)*(j-22)/15,y=r=>12+(H-42)*(1-r)/.30;
+ let s='';
+ for(const i of [70,80,90,100]){const a=y(i/100);
+ s+='<text x="0" y="'+(a+4)+'" font-size="11" fill="#496471">'+i+' %</text><path stroke="'+(i===90?'#527581':'#dce5e6')+'" stroke-dasharray="'+(i===90?'5 4':'0')+'" d="M40 '+a+'H'+(W-13)+'"/>';}
+ for(const i of [22,26,30,34,37])s+='<text x="'+x(i)+'" y="'+(H-6)+'" font-size="11" text-anchor="'+(i===37?'end':'middle')+'" fill="#496471">'+dec(.5+i/4,i===37?2:0)+' s</text>';
+ s+='<path d="M'+x(pos)+' 12V'+(H-30)+'" stroke="#859ba2" stroke-dasharray="3 3"/>';
+ let live='<span>'+dec(.5+pos/4,2)+' s</span>';
+ data.pair.forEach((row,j)=>{
+  const r=row.recovery;
+  s+='<polyline points="'+r.slice(22).map((v,i)=>x(i+22)+','+y(v)).join(' ')+'" fill="none" stroke="'+colors[j]+'" stroke-width="3" stroke-dasharray="'+(j?'7 3':'0')+'"/>';
+  s+='<circle cx="'+x(pos)+'" cy="'+y(r[pos])+'" r="5" stroke="white" fill="'+colors[j]+'"/>';
+  live+='<span style="color:'+colors[j]+'">'+labels[j]+' · '+pct(r[pos])+'</span>';
+ });
+ plotNode.innerHTML=s;el('live').innerHTML=live;
+}
+tick.oninput=curve;window.addEventListener('resize',curve);curve();
+el('safe').innerHTML=Object.entries({slow:'6 a <8 s',trial:'Examen',extra:'Confirmación',archive:'Histórico'}).map(([k,x])=>{
+ const a=data.safe[k];return '<tr><td>'+x+'</td><td>'+dec(a.safe.valid)+'</td><td>'+dec(a['244'].mae,4)+' s</td><td>'+dec(a.safe.mae,4)+' s</td></tr>'
+}).join('');
+bank.onchange=update;update();plot('250');
+</script></html>
