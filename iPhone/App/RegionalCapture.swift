@@ -51,9 +51,13 @@ enum RegionalCapture {
     let settings: Settings?
 
     var beaconGreen: Double? = nil
+    // Solo banco 271. La media completa y el orden de las zonas no cambian.
+    // Un valor nulo dentro de la lista señala recorte en el núcleo o borde.
+    var coreGreen: [Double?]? = nil
 
     static func sample(_ buffer: CVPixelBuffer, at us: Int64,
-                       settings: Settings? = nil, sync: Bool = false) throws -> Frame {
+                       settings: Settings? = nil, sync: Bool = false,
+                       compareCore: Bool = false) throws -> Frame {
       let w = CVPixelBufferGetWidth(buffer), h = CVPixelBufferGetHeight(buffer)
       guard w >= 128, h > w, CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA,
             CVPixelBufferLockBaseAddress(buffer, .readOnly) == kCVReturnSuccess else { throw Failure.image }
@@ -86,7 +90,29 @@ enum RegionalCapture {
                             redHigh:redHigh, greenHigh:high, greenLow:low))
       }
       let mark = sync ? values.removeLast().g : nil
-      return Frame(us:us,colors:values,settings:settings,beaconGreen:mark)
+      var frame = Frame(us:us,colors:values,settings:settings,beaconGreen:mark)
+      if sync && compareCore {
+        let half = radius/3
+        let count = (2*half+1)*(2*half+1)
+        frame.coreGreen = zip(regions,values).map { region, color -> Double? in
+          let x = w/2 + Int((Double(w)*region.dx).rounded())
+          let y = h/2 + Int((Double(w)*region.dy).rounded())
+          var sum = 0, clipped = 0
+          for row in (y-half)...(y+half) {
+            var pixel = p.advanced(by:row*stride+4*(x-half))
+            for _ in 0...2*half {
+              let g = Int(pixel[1])
+              sum += g
+              if g <= 1 || g >= 254 { clipped += 1 }
+              pixel += 4
+            }
+          }
+          let border = color.greenLow+color.greenHigh-clipped
+          guard 20*clipped<count, 20*border<Int(n)-count else { return nil }
+          return Double(sum)/Double(count)
+        }
+      }
+      return frame
     }
   }
 
@@ -110,6 +136,33 @@ enum RegionalCapture {
     let cameraDrops, gaps, unlocked, redWarnings: Int
     let maximumOffsetUS: Int64
     let near, far: Statistics
+  }
+
+  // Este tipo carece de una secuencia decodificada. Es incompatible con
+  // Report y por diseño no puede intervenir en una comparación de color.
+  struct Unpaired: Codable, Sendable {
+    let schema: String
+    let width, height, cameraDrops: Int
+    let regions: [Region]
+    let direct: [Frame]
+  }
+  enum Completion: Sendable {
+    case paired(Report)
+    case directOnly(Unpaired)
+  }
+
+  static func resolveStudy(_ direct:[Frame], width:Int, height:Int, drops:Int,
+                           complete:() throws -> Report) throws -> Completion {
+    do { return .paired(try complete()) }
+    catch let error as Failure {
+      guard (2...maximum).contains(direct.count), direct.first?.us==0,
+            direct.allSatisfy({ $0.beaconGreen != nil && $0.colors.count == 7 &&
+                               $0.coreGreen?.count == 7 }),
+            zip(direct,direct.dropFirst()).allSatisfy({ $0.us < $1.us }) else { throw error }
+      if case .closed = error { throw error }
+      return .directOnly(Unpaired(schema:"capilar-direct-only-271",width:width,height:height,
+                                  cameraDrops:drops,regions:regions,direct:direct))
+    }
   }
 
   // Señal diferencial de verde. La mediana exige las cinco zonas centrales
@@ -229,8 +282,9 @@ extension RegionalCapture {
     private var error: Error?
     let width, height: Int
 
-    let sync: Bool
-    init(width:Int,height:Int,sync:Bool) {
+    let sync, compareCore: Bool
+    init(width:Int,height:Int,sync:Bool,compareCore:Bool) {
+      self.compareCore = compareCore
       self.width = width
       self.height = height
       self.sync = sync
@@ -276,7 +330,7 @@ extension RegionalCapture {
             try check(status)
             guard let buffer, CVPixelBufferGetWidth(buffer) == self.width,
                   CVPixelBufferGetHeight(buffer) == self.height else { throw Failure.image }
-            return try Frame.sample(buffer,at:stamp(pts),sync:self.sync)
+            return try Frame.sample(buffer,at:stamp(pts),sync:self.sync,compareCore:self.compareCore)
           })
         }))
     }
@@ -311,15 +365,17 @@ extension RegionalCapture {
     private let sink: Decoder
     private var direct: [Frame] = []
     private var drops = 0
+    private var encoderError: Failure?
     var count: Int { direct.count }
 
-    init(width:Int = 1080, height:Int = 1920, bitrate:Int = 12_000_000, sync: Bool = false) throws {
+    init(width:Int = 1080, height:Int = 1920, bitrate:Int = 12_000_000, sync: Bool = false,
+         compareCore: Bool = false) throws {
       guard (128...2160).contains(width), height > width, height <= 3840,
             width % 2 == 0, height % 2 == 0, bitrate > 0 else { throw Failure.image }
       self.width = width
       self.height = height
       self.bitrate = bitrate
-      sink = Decoder(width:width,height:height,sync:sync)
+      sink = Decoder(width:width,height:height,sync:sync,compareCore:compareCore)
       let attributes = [kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA]
       try check(VTCompressionSessionCreate(allocator:nil,width:Int32(width),height:Int32(height),
         codecType:kCMVideoCodecType_H264,encoderSpecification:nil,
@@ -349,12 +405,20 @@ extension RegionalCapture {
             CVPixelBufferGetWidth(frame) == width, CVPixelBufferGetHeight(frame) == height else {
         throw Failure.image
       }
-      let source = try Frame.sample(frame,at:us,settings:settings,sync:sink.sync)
-      try check(VTCompressionSessionEncodeFrame(encoder,imageBuffer:frame,
-        presentationTimeStamp:relative,duration:CMTime(value:1,timescale:30),
-        frameProperties:nil,infoFlagsOut:nil,outputHandler:{ [sink] status, _, encoded in
-          sink.enqueue(status,encoded)
-        }))
+      let source = try Frame.sample(frame,at:us,settings:settings,sync:sink.sync,
+                                    compareCore:sink.compareCore)
+      if encoderError == nil {
+        let status = VTCompressionSessionEncodeFrame(encoder,imageBuffer:frame,
+          presentationTimeStamp:relative,duration:CMTime(value:1,timescale:30),
+          frameProperties:nil,infoFlagsOut:nil,outputHandler:{ [sink] status, _, encoded in
+            sink.enqueue(status,encoded)
+          })
+        if status != noErr {
+          guard sink.sync && sink.compareCore else { throw Failure.codec(status) }
+          // Solo el banco óptico puede completar una serie exclusivamente directa.
+          encoderError = .codec(status)
+        }
+      }
       if start == nil { start = pts }
       direct.append(source)
       return true
@@ -363,9 +427,16 @@ extension RegionalCapture {
     func finish() throws -> Report {
       guard let encoder else { throw Failure.closed }
       defer { cancel() }
+      if let encoderError { throw encoderError }
       try check(VTCompressionSessionCompleteFrames(encoder,untilPresentationTimeStamp:.invalid))
       let decoded = try sink.finish()
       return try compare(direct,decoded,width:width,height:height,bitrate:bitrate,drops:drops)
+    }
+
+    func finishForStudy() throws -> Completion {
+      guard encoder != nil else { throw Failure.closed }
+      guard sink.sync && sink.compareCore else { return .paired(try finish()) }
+      return try resolveStudy(direct,width:width,height:height,drops:drops) { try finish() }
     }
 
     func cancel() {

@@ -17,6 +17,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   enum State {
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
     case regional(RegionalCapture.Report)
+    case directOnly(RegionalCapture.Unpaired)
     case report(CaptureLab.Report, OpticalTarget.Comparison?, Export?)
   }
 
@@ -153,9 +154,12 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       session.stopRunning()
       self.regions = nil
       do {
-        let report = try regions.finish()
+        let result = try regions.finishForStudy()
         finished = true
-        publish(.regional(report))
+        switch result {
+        case .paired(let report): publish(.regional(report))
+        case .directOnly(let direct): publish(.directOnly(direct))
+        }
       } catch {
         fail("Faltan cuadros emparejados o el códec no respondió. Se descartó la prueba.")
       }
@@ -379,7 +383,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         camera.focusMode = .locked
       }
       if useRegions {
-        regions = try RegionalCapture.Take(sync:useBeacon)
+        regions = try RegionalCapture.Take(sync:useBeacon,compareCore:useBeacon)
       } else {
         take = try PhoneMovie.fresh(.camera)
       }
@@ -508,7 +512,7 @@ struct RecordingView: View {
   @State private var exportPicker = false
   private var completeReport: Bool {
     switch camera.state {
-    case .report, .regional: return true
+    case .report, .regional, .directOnly: return true
     default: return false
     }
   }
@@ -535,6 +539,8 @@ struct RecordingView: View {
         Text(reason).multilineTextAlignment(.center)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
         Spacer()
+      } else if case .directOnly(let data) = camera.state {
+        DirectOnlyPanel(data:data)
       } else if case .regional(let report) = camera.state {
         RegionalReport(report:report) { end(nil) }
       } else if case .report(let report,let timing,let item) = camera.state {
@@ -752,7 +758,8 @@ struct RecordingView: View {
           if camera.protectedRed {
             Text("Exposición reducida antes de grabar").font(.footnote)
           }
-          Text(mode == .temporal ? "Activa el patrón una vez. Espera a que diga «Fin» y detén la grabación." : camera.research && mode == .fixed ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
+          Text(mode == .regional && beacon ? "Inicia la baliza. Mantén el patrón encuadrado y detén la prueba cuando terminen los pulsos." :
+                mode == .temporal ? "Activa el patrón una vez. Espera a que diga «Fin» y detén la grabación." : camera.research && mode == .fixed ? "Mantén la cámara fija. Mueve el objeto lentamente dentro del encuadre." : elapsed < 2 ? "Mantén el pulpejo descubierto." :
                 "Aplica la presión. Tras soltar, espera 10 s o 15 s si el color sigue cambiando.")
             .font(.subheadline).multilineTextAlignment(.center)
         }
@@ -770,6 +777,49 @@ struct RecordingView: View {
 
 #if os(iOS)
 import UniformTypeIdentifiers
+
+private struct DirectOnlyDocument: FileDocument {
+  static var readableContentTypes: [UTType] { [.json] }
+  let series: RegionalCapture.Unpaired
+  init(_ series:RegionalCapture.Unpaired) { self.series = series }
+  init(configuration:ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
+  func fileWrapper(configuration:WriteConfiguration) throws -> FileWrapper {
+    FileWrapper(regularFileWithContents:try JSONEncoder().encode(series))
+  }
+}
+
+private struct DirectOnlyPanel: View {
+  let data: RegionalCapture.Unpaired
+  @State private var warning = false
+  @State private var exporting = false
+  @State private var message = ""
+
+  var body: some View {
+    ScrollView {
+      VStack(alignment:.leading,spacing:14) {
+        Text("Solo señal directa").font(.title2.bold())
+        Text("No se pudo obtener un par H.264 completo. La comparación quedó descartada. Para comparar las dos vías, repite la toma.").foregroundStyle(.yellow)
+        LabeledContent("Cuadros directos",value:String(data.direct.count))
+        LabeledContent("Descartes de cámara",value:String(data.cameraDrops))
+        Text("Se conservan temporalmente las medias de color y los ajustes de cámara. No se verificó la sincronización externa. Cierra para descartar los datos.")
+        Button("Guardar solo señal directa…") { warning = true }.buttonStyle(WideAction(light:true))
+          .confirmationDialog("Son señales sensibles. Guarda únicamente con autorización y elige En mi iPhone para mantenerlas en el dispositivo.",
+                              isPresented:$warning,titleVisibility:.visible) {
+            Button("Elegir destino") { exporting = true }
+            Button("Cancelar",role:.cancel) {}
+          }
+          .fileExporter(isPresented:$exporting,document:DirectOnlyDocument(data),contentType:.json,
+                        defaultFilename:"Solo-directa-271") { result in
+            switch result {
+            case .success: message = "Se guardó la señal directa."
+            case .failure: message = "No se guardó el archivo."
+            }
+          }
+        if !message.isEmpty { Text(message) }
+      }
+    }
+  }
+}
 
 private struct RegionalDocument: FileDocument {
   static var readableContentTypes: [UTType] { [.json] }
@@ -790,11 +840,14 @@ private struct RegionalReport: View {
   @State private var exporting = false
   @State private var message = ""
 
+  @State private var study: RegionalStudy.Summary?
+  private let pairSummary: RegionalStudy.PairSummary
   private let centerRing, nearFar: RegionalCapture.Statistics
 
   init(report: RegionalCapture.Report, close: @escaping () -> Void) {
     self.report = report
     self.close = close
+    pairSummary = RegionalStudy.PairSummary(report)
     centerRing = RegionalCapture.Spatial.centerRing.analyze(report)
     nearFar = RegionalCapture.Spatial.nearFar.analyze(report)
   }
@@ -846,7 +899,7 @@ private struct RegionalReport: View {
         }
         Divider().overlay(.white)
         if report.direct.first?.beaconGreen != nil {
-          InstrumentPanel(report:report)
+          InstrumentPanel(report:report,study:$study)
           Divider().overlay(.white)
         }
         Text("Contrastes locales · 262").font(.headline)
@@ -857,7 +910,10 @@ private struct RegionalReport: View {
         block("Testigo cercano",report.near)
         block("Testigo lejano",report.far)
         Text("Cada cambio cubre unos 250 ms. Se incluye si el cambio directo alcanza 0,010 en contraste logarítmico. Las inversiones también cuentan como atenuación. Los intervalos se superponen.").font(.footnote)
-        Text("Solo se exportan promedios de color, recuentos de saturación, tiempos relativos y ajustes. Al cerrar se descarta la toma.").font(.footnote)
+        Divider().overlay(.white)
+        StudyExportButton(pair:pairSummary,study:study)
+        Divider().overlay(.white)
+        Text("El archivo completo conserva promedios de color, recuentos de saturación, tiempos relativos y ajustes. Al cerrar se descarta la toma.").font(.footnote)
         Button("Guardar señales en JSON…") { warning = true }.buttonStyle(WideAction(light:true))
           .confirmationDialog("El archivo incluye datos de la toma. Archivos puede sincronizar con la nube. Para conservarlo local elige En mi iPhone.",isPresented:$warning,titleVisibility:.visible) {
             Button("Elegir destino") { exporting = true }
@@ -879,6 +935,7 @@ private struct RegionalReport: View {
 
 private struct InstrumentPanel: View {
   let report: RegionalCapture.Report
+  @Binding var study: RegionalStudy.Summary?
   @State private var choosing = false
   @State private var busy = false
   @State private var output: RegionalReference.Result?
@@ -890,18 +947,21 @@ private struct InstrumentPanel: View {
 
   private func load(_ url:URL) {
     output = nil
+    study = nil
     error = ""
     busy = true
     Task {
       defer { busy = false }
       do {
-        output = try await Task.detached(priority:.utility) { [report] in
+        let result = try await Task.detached(priority:.utility) { [report] in
           let access = url.startAccessingSecurityScopedResource()
           defer { if access { url.stopAccessingSecurityScopedResource() } }
           let bytes = try RegionalReference.read(url)
           let source = try JSONDecoder().decode(RegionalReference.Source.self,from:bytes)
-          return try RegionalReference.compare(report,source)
+          return try RegionalStudy.inspect(report,source)
         }.value
+        output = result.0
+        study = result.1
       } catch let failure as RegionalReference.Failure {
         self.error = failure.localizedDescription
       } catch {
@@ -925,13 +985,13 @@ private struct InstrumentPanel: View {
   var body: some View {
     VStack(alignment:.leading,spacing:10) {
       Text("Banco óptico · 268").font(.headline)
-      Text("Elige el JSON del instrumento calibrado que registró las siete zonas y los pulsos, o el del patrón de pantalla para revisar solo el reloj. La baliza añade una media de verde.")
+      Text("Elige el JSON del instrumento calibrado que registró las siete zonas y los pulsos, o el del patrón de pantalla para revisar solo el reloj. Se añade el verde de la baliza y del núcleo de cada zona.")
       Button("Comparar con referencia externa…") { choosing = true }
         .buttonStyle(WideAction(light:true)).disabled(busy)
         .fileImporter(isPresented:$choosing,allowedContentTypes:[.json]) { selection in
           switch selection {
           case .success(let url): load(url)
-          case .failure: error = "No se seleccionó una referencia."; output = nil
+          case .failure: error = "No se seleccionó una referencia."; output = nil; study = nil
           }
         }
       if busy { ProgressView().tint(.white) }
@@ -945,14 +1005,119 @@ private struct InstrumentPanel: View {
         if output.origin == "display" {
           Text("Los pulsos son marcas del navegador. No miden el color ni el instante físico de emisión de la pantalla.")
         } else {
+          if let study { StudyPanel(study:study) }
+          Divider().overlay(.white)
+          Text("Comparación 268").font(.subheadline.bold())
           LabeledContent("Ventanas comunes",value:String(output.windows))
           Text("Error medio absoluto del cambio logarítmico en unos 250 ms. Se prueba también desplazar el reloj ±" +
                number(output.clock.sensitivityUS/1000,1) + " ms. Los errores no se suman.")
           ForEach(output.metrics,id:\.region) { metric in block(metric) }
         }
-        Text("La aplicación no verifica el origen, la calibración ni la independencia de la referencia. La exportación conserva la toma, sin adjuntar el archivo externo.")
+        Text("La aplicación no verifica el origen, la calibración ni la independencia de la referencia. El archivo de la referencia no se adjunta a las exportaciones.")
       }
     }.font(.footnote).monospacedDigit()
+  }
+}
+
+private struct StudyPanel: View {
+  let study: RegionalStudy.Summary
+
+  private var identification:String {
+    switch study.consistency {
+    case "aligned": return "Los códigos conservan su orden. Una zona aún puede incluir parte del fondo."
+    case "permuted": return "Otra distribución encaja mejor en ambas mitades. Revisa la posición de las zonas."
+    case "changed": return "La correspondencia cambió entre mitades. Comprueba si se movió el patrón."
+    default: return "El ensayo no permite distinguir con seguridad el orden de las zonas."
+    }
+  }
+
+  private func number(_ x:Double) -> String {
+    x.formatted(.number.precision(.fractionLength(5)))
+  }
+
+  private func detail(_ label:String, _ metrics:RegionalStudy.ErrorSummary) -> some View {
+    VStack(alignment:.leading,spacing:4) {
+      Text(label).font(.subheadline.bold())
+      LabeledContent("Error directo",value:number(metrics.direct))
+      LabeledContent("Error tras H.264",value:number(metrics.decoded))
+      LabeledContent("Error compartido",value:number(metrics.shared))
+      LabeledContent("Rango del compartido",
+                     value:number(metrics.sharedMin)+" – "+number(metrics.sharedMax))
+      LabeledContent("Añadido por H.264",value:number(metrics.created))
+      LabeledContent("Retirado por H.264",value:number(metrics.removed))
+    }
+  }
+
+  var body: some View {
+    VStack(alignment:.leading,spacing:10) {
+      Text("Error compartido · 271").font(.headline)
+      Text(identification)
+        .foregroundStyle(study.consistency == "aligned" ? Palette.jade : Color.yellow)
+      Text("Se contrastan los órdenes posibles de siete zonas. No se cambia la asignación ni se verifica la anatomía.")
+      Text("El error compartido es la parte que persiste en la misma dirección antes y después de comprimir. Los valores son diferencias absolutas medias en escala logarítmica.")
+      if study.uncertainty == "clockOnly" {
+        Text("El rango solo contempla el reloj. Falta la incertidumbre del instrumento.").foregroundStyle(.yellow)
+      } else {
+        Text("El rango contempla el reloj y las cotas declaradas por el instrumento. No es un intervalo de confianza.")
+      }
+      if let s = study.support {
+        Text("Núcleo y borde de los siete parches").font(.subheadline.bold())
+        LabeledContent("Diferencia directa",value:number(s.direct))
+        LabeledContent("Diferencia tras H.264",value:number(s.decoded))
+        LabeledContent("Zonas comparables",value:"\(s.observations) de \(study.frames*7)")
+        Text("Un cambio dentro de un parche puede deberse a movimiento, brillo o textura. Se conserva el verde de la zona completa.")
+      }
+      detail("Nivel de verde · siete zonas",study.levels)
+      detail("Cambio en 250 ms · siete zonas",study.changes)
+      DisclosureGroup("Ver contrastes espaciales") {
+        detail("Centro frente al anillo",study.centerRing)
+        detail("Testigo cercano frente al lejano",study.nearFar)
+      }.tint(.white)
+      Text("Una reducción del error puede ser accidental. Estas cifras no son tiempos de relleno.")
+    }.font(.footnote).monospacedDigit()
+  }
+}
+
+private struct StudyDocument: FileDocument {
+  static var readableContentTypes: [UTType] { [.json] }
+  let item: RegionalStudy.Observation
+  init(_ item:RegionalStudy.Observation) { self.item = item }
+  init(configuration:ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
+  func fileWrapper(configuration:WriteConfiguration) throws -> FileWrapper {
+    FileWrapper(regularFileWithContents:try item.data())
+  }
+}
+
+private struct StudyExportButton: View {
+  let pair: RegionalStudy.PairSummary
+  let study: RegionalStudy.Summary?
+  @State private var warning = false
+  @State private var exporting = false
+  @State private var message = ""
+
+  var body: some View {
+    VStack(alignment:.leading,spacing:7) {
+      Text("Resumen para investigación").font(.headline)
+      Text(study == nil
+           ? "Solo la comparación con H.264. No hay una referencia de color emparejada."
+           : "Incluye los errores agregados frente a la referencia y la correspondencia entre zonas.")
+      Text("Sin imágenes, series individuales, fechas, ajustes de cámara ni identificadores directos. El resumen aún puede ser sensible.")
+      Button("Guardar resumen 271…") { warning = true }.buttonStyle(WideAction(light:true))
+        .confirmationDialog("Guarda el resumen solo con autorización. Para mantenerlo local elige En mi iPhone.",
+                            isPresented:$warning,titleVisibility:.visible) {
+          Button("Elegir destino") { exporting = true }
+          Button("Cancelar",role:.cancel) {}
+        }
+        .fileExporter(isPresented:$exporting,
+                      document:StudyDocument(study.map(RegionalStudy.Observation.reference) ?? .pair(pair)),
+                      contentType:.json,defaultFilename:"Resumen-Capilar-271") { result in
+          switch result {
+          case .success: message = "Se guardó el resumen."
+          case .failure: message = "No se guardó el resumen. Puedes volver a intentarlo."
+          }
+        }
+      if !message.isEmpty { Text(message) }
+    }.font(.footnote)
   }
 }
 #endif

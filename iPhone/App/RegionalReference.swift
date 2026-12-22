@@ -22,6 +22,13 @@ enum RegionalReference {
     var calibrated: Bool
     var pulseUS: [Int64]
     var frames: [Row]
+
+    // Opcional en 268. Errores absolutos adicionales del instrumento.
+    struct Bounds: Codable, Sendable {
+      var greenCodes: [Double]
+      var timingUS: Int64
+    }
+    var uncertainty: Bounds? = nil
   }
 
   struct Clock: Codable, Sendable {
@@ -109,17 +116,26 @@ enum RegionalReference {
 
   static func validate(_ source:Source) throws {
     if source.schema == "capilar-clock-268" {
-      guard source.origin == "display", !source.calibrated, source.frames.isEmpty
+      guard source.origin == "display", !source.calibrated, source.frames.isEmpty, source.uncertainty == nil
       else { throw Failure.format }
       return
     }
     guard source.schema == "capilar-green-268", source.calibrated,
           ["instrument","synthetic"].contains(source.origin),
           (2...30_000).contains(source.frames.count) else { throw Failure.format }
+    if let u = source.uncertainty {
+      guard u.greenCodes.count == 7, u.greenCodes.allSatisfy({ $0.isFinite && $0 >= 0 }),
+            (0...250_000).contains(u.timingUS) else { throw Failure.format }
+    }
     var last: Int64?
     for row in source.frames {
       guard (0...120_000_000).contains(row.us), row.green.count == 7,
             row.green.allSatisfy({ (2...253).contains($0) }) else { throw Failure.format }
+      if let u = source.uncertainty {
+        guard zip(row.green,u.greenCodes).allSatisfy({ $0 > $1 && $0+$1 <= 255 }) else {
+          throw Failure.format
+        }
+      }
       if let last, !(1...8_000).contains(row.us-last) { throw Failure.continuity }
       last = row.us
     }
@@ -146,8 +162,7 @@ enum RegionalReference {
     return [g[0],r,g[0]/r,g[5]/g[6]].map { 2.2*log($0) }
   }
 
-  static func compare(_ input:R.Report, _ source:Source) throws -> Result {
-    try validate(source)
+  static func reviewed(_ input:R.Report) throws -> R.Report {
     guard input.version == 256, input.width == 1080, input.height == 1920,
           input.pixelsPerRegion == 1521, input.regions.count == R.regions.count,
           zip(input.regions,R.regions).allSatisfy({ $0.name == $1.name && $0.dx == $1.dx && $0.dy == $1.dy }),
@@ -161,8 +176,13 @@ enum RegionalReference {
     }
     // Recalcular las marcas de calidad al leer un archivo en vez de confiar
     // en el resumen que acompaña a los datos.
-    let report = try R.compare(input.direct,input.decoded,width:1080,height:1920,
-                               bitrate:input.bitrate,drops:input.cameraDrops)
+    return try R.compare(input.direct,input.decoded,width:1080,height:1920,
+                         bitrate:input.bitrate,drops:input.cameraDrops)
+  }
+
+  static func compare(_ input:R.Report, _ source:Source) throws -> Result {
+    try validate(source)
+    let report = try reviewed(input)
     let clock = try align(report,source)
     if source.schema == "capilar-clock-268" {
       return Result(origin:"display",clock:clock,windows:0,metrics:[])
