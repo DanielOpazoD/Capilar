@@ -29,3 +29,41 @@ La variante de controles cercanos al 90 % usa el máximo de las 38 muestras can�
 ## Reproducción de la compresión
 
 Para las parejas aún idénticas al T90, el simulador vuelve a producir ambas películas y verifica que sus huellas SHA-256 coincidan con las originales. Compara los cuadros RGB de ocho bits antes de codificar y recodifica los mismos bytes en H.264 YUV 4:2:0 con CRF 14 y 27. Las posiciones de fotogramas empiezan en cero y un índice de primera diferencia igual a la longitud de la película indica igualdad completa. La comparación se limita a esta selección de casos difíciles. Las variantes temporales se eliminan sin sustituir los MP4 del banco. Se reutiliza el nombre interno `rgb269` del protocolo histórico.
+
+## Resultados por etapa
+
+Las listas [Gemelos281.csv](Gemelos281.csv) y [GemelosConfirmacion.csv](GemelosConfirmacion.csv) detallan las 672 parejas del examen y las 192 de confirmación. Los datos por pareja figuran en [Etapas.csv](Etapas.csv) y sus recuentos en [Etapas.json](Etapas.json). Cada fila de la tabla conserva el denominador original. La suma de las tres primeras columnas cuenta cuántas parejas mantienen exactamente los mismos píxeles al decodificar los videos.
+
+| Grupo y plazo | Curva igual | RGB igual | Codificación | Sin comparación | Canales iguales | Sin persistencia | Persistente | Fuera de 10 s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Examen, T90 | 15 | 0 | 31 | 6 | 68 | 242 | 310 | 0 |
+| Examen, +0,25 s | 0 | 0 | 4 | 6 | 6 | 263 | 393 | 0 |
+| Examen, +0,5 s | 0 | 0 | 3 | 8 | 0 | 168 | 493 | 0 |
+| Examen, +1 s | 0 | 0 | 2 | 10 | 0 | 44 | 591 | 25 |
+| Confirmación, T90 | 0 | 0 | 10 | 1 | 21 | 60 | 100 | 0 |
+| Confirmación, +0,25 s | 0 | 0 | 3 | 1 | 5 | 58 | 125 | 0 |
+| Confirmación, +0,5 s | 0 | 0 | 1 | 1 | 2 | 44 | 144 | 0 |
+| Confirmación, +1 s | 0 | 0 | 1 | 1 | 0 | 19 | 171 | 0 |
+
+El [resumen de divergencias](Divergencias.json) muestra que todas las parejas acaban diferenciándose en los fotogramas decodificados. Al T90 había 46 parejas primarias todavía indistinguibles, de 26 manos. En 15 parejas el déficit simulado seguía sin diferenciarse en la retícula de 30 fps. Las otras 31 ya tenían diferencias en los cuadros RGB anteriores a la codificación. Las diez parejas aún indistinguibles de confirmación pertenecen a ocho manos y ya tenían píxeles RGB distintos al T90.
+
+El [cotejo individual de compresión](Compresion.csv) y el [resumen por subgrupo](Compresion.json) muestran que CRF 14 permitió distinguir al menos un píxel hasta el T90 en 28 de las 46 parejas difíciles y en las diez de confirmación. Con CRF 27 se diferenciaron tres de las 46 y dos de las diez, respectivamente. Esta diferencia en los píxeles no garantiza que pueda identificarse el desenlace a partir de un solo video.
+
+## Persistencia en las cuatro condiciones de la misma mano
+
+Se comparan las cuatro condiciones simultáneamente en el reto lento y en la confirmación. La primera columna de cada plazo indica cuántas manos tienen al menos una diferencia de píxel en cada una de sus cuatro parejas. La segunda indica cuántas alcanzan la etapa de persistencia en las cuatro. Faltan perfiles en dos manos del reto y una de la confirmación. Se muestran por separado los subconjuntos cuyo control alcanza de 89 % a menos de 90 % en la retícula canónica.
+
+| Grupo | Píxeles al T90 | Persistencia al T90 | Píxeles a +0,5 s | Persistencia a +0,5 s | Píxeles a +1 s | Persistencia a +1 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Reto lento | 86/96 | 29/94 | 93/96 | 47/94 | 94/96 | 66/94 |
+| Confirmación | 40/48 | 18/47 | 47/48 | 26/47 | 47/48 | 35/47 |
+| Reto lento, control próximo al 90 % | 13/20 | 0/20 | 19/20 | 2/20 | 19/20 | 12/20 |
+| Confirmación, control próximo al 90 % | 9/12 | 0/12 | 11/12 | 1/12 | 11/12 | 7/12 |
+
+Cuando los controles quedan cerca del 90 %, a +0,5 s hubo persistencia en alguna condición perturbada y ninguna en limpio en 11 de 20 manos del reto y nueve de 12 de confirmación. El resultado depende por tanto de las condiciones de imagen aunque las trayectorias de tejido permanezcan iguales. En ese subconjunto la variación de la mediana de verde menos rojo entre las ocho películas de una mano atribuible al cruce aislado fue de 4,8 % en el reto y 3,4 % en la confirmación. La luz aislada explicó el 55,4 % y 40,2 %, respectivamente. El movimiento con sus interacciones explicó el 38,6 % y 55,6 %. Estos porcentajes de varianza no indican precisión.
+
+## Perturbaciones que imitan una recuperación
+
+En el [ensayo de artefactos](Artefactos.json) cada perturbación se compara con la misma curva bajo condiciones limpias. El artefacto cromático aplicado a una detención imitó durante dos ventanas el signo de la separación entre recuperación y detención limpias en 69 de 92 manos comparables. En 51 igualó o superó su magnitud en ambas ventanas. Con brillo móvil ocurrió en 24 y ocho de 92, respectivamente. En el grupo de deriva, al introducir la perturbación cromática sobre una detención, se registraron 28 coincidencias de signo y 24 de signo y magnitud en 44 manos comparables.
+
+Poder diferenciar los píxeles, observar persistencia y demostrar recuperación son preguntas distintas. El análisis usa películas simuladas emparejadas y no permite inferir la probabilidad de cruce en pacientes.
