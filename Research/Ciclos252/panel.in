@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 256 · ¿Qué evidencia confirma el final del relleno?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142f40;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:20px 30px 48px}header,.row,.tags{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cad6d9;padding-bottom:15px;color:#38576a;font-size:13px}header b{color:#12394a;font-size:19px;display:flex;gap:10px;align-items:center}header svg{background:#086958;border-radius:10px}h1,h2,p{margin:0}h1{font-size:clamp(26px,3.8vw,39px);line-height:1.15;letter-spacing:-.035em;margin:26px 0 9px}h2{font-size:19px;letter-spacing:-.02em}p{color:#486474;margin:7px 0 12px}article{background:white;border:1px solid #cfdbdd;padding:22px 24px;border-radius:16px;margin-top:16px;min-width:0}.lede{max-width:780px;font-size:16px}select,button{background:white;color:inherit;font:inherit;border:1px solid #abc0c6;border-radius:9px;padding:8px 13px;font-weight:600;font-size:14px;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#086958;border-color:#086958;color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5aa7bf}a{color:#006856}#verdict{background:#e4eef2;border-radius:9px;padding:12px 16px;margin-top:18px;color:#274c61}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;padding:12px 9px;border-bottom:1px solid #e5ebee}th{font-weight:500;font-size:13px;color:#476072}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}tr:last-child td{border-bottom:0}#rows tr:last-child{background:#edf7f4;color:#065b4f}small,.small{color:#506979;font-size:13px}#diff{margin-top:14px;font-size:14px;line-height:1.55}#desc{margin-top:10px}#desc strong{color:#183849}#tabs{display:flex;gap:5px}.pair{display:grid;grid-template-columns:1.33fr 1fr;gap:16px}.pair article{padding:20px}.tags{justify-content:flex-start;gap:18px;font-size:13px}.a{color:#006d60}.b{color:#ac4c16}#plot{display:block;width:100%;margin-top:10px}input[type=range]{width:100%;accent-color:#066c60}#live{font-size:14px;background:#f3f6f6;border-radius:8px;padding:10px;text-align:center}#bars{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin-top:14px}#bars div{text-align:center;font-size:13px}#bars i{height:102px;display:flex;align-items:flex-end;background:#edf1f3;border-radius:5px;overflow:hidden;margin:5px 0}#bars em{display:block;width:100%;background:#94b4bc}#bars span{width:100%;background:#087568;display:block}#bands p{margin-bottom:0}.key{display:inline-block;width:10px;height:10px;margin-right:4px;background:#087568;border-radius:3px}details{border-top:1px solid #dbe4e6;padding:12px 0;font-size:14px}summary{cursor:pointer;font-weight:600}footer{margin:16px 0 0;font-size:13px;color:#476072}.large{font-size:22px;line-height:1.15;font-weight:650}#audit{padding:14px 0 0;border-top:1px solid #dbe4e6;font-size:14px}#audit p{margin-top:5px}.support{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.support div{background:#f3f6f6;padding:14px;border-radius:9px}.support strong{display:block;font-size:21px}#rejected{font-size:14px}#rejected div{border-bottom:1px dotted #c6d2d4;padding:5px 0}.muted{color:#5d7180}
+@media(max-width:810px){.pair{grid-template-columns:1fr}main{padding:15px}article,.pair article{padding:16px}td,th{padding:9px 5px}#bars{grid-template-columns:repeat(4,1fr)}.support{grid-template-columns:1fr}header{gap:5px}}@media(max-width:645px){thead{display:none}tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}tr{display:block;background:#f3f6f6;border-radius:8px}td{display:block;text-align:left;font-size:15px;padding:6px 7px;white-space:nowrap}td:before{content:attr(data-col);display:block;color:#4d6777;font-size:11px}td:first-child{font-size:17px}select{width:100%}#bars div{font-size:12px}#bars{gap:5px}header span{font-size:12px}.lede{font-size:15px}}
+</style>
+<main>
+<header><b><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 24C18 24 11 12 22 12H30" fill="none" stroke="white" stroke-width="3"/></svg>Capilar 252–256</b><span>Investigación · Examen 257 · Videos simulados</span></header>
+<h1>¿Cuándo se puede confirmar el 90 %?</h1>
+<p class="lede">El reloj empieza al iniciarse la retirada del dedo del operador. El lector espera 9,9 segundos para comprobar si el pulpejo recuperó el color suficiente. Cuando la evidencia es ambigua, se abstiene.</p>
+<div id="verdict"></div>
+<article>
+<div class="row"><h2>Resultados por grupo</h2><select id="bank" aria-label="Grupo de videos"></select></div>
+<p id="desc"></p>
+<table><thead><tr><th>Lector</th><th>Cifras</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>FP</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="diff"></div>
+<p class="small">Un acierto exige un error absoluto menor de 0,50 s. La precisión se calcula entre las cifras válidas. La cobertura incluye todas las recuperaciones, aunque falle el seguimiento. FP indica una cifra en un control o emitida antes del cruce real. Los grupos definidos por duración solo incluyen recuperaciones.</p>
+</article>
+<article id="bands">
+<div class="row"><h2>Rellenos lentos por tramo de 0,25 s</h2><div id="tabs" aria-label="Versión"></div></div>
+<p class="small">Examen principal · Aciertos sobre todas las recuperaciones simuladas de cada tramo</p>
+<div id="bars"></div>
+<p class="small"><span class="key"></span>Acierto &nbsp; <span class="key" style="background:#94b4bc"></span>Error de 0,50 s o más &nbsp; <span class="key" style="background:#edf1f3"></span>Sin cifra válida</p>
+<p id="bias" class="small"></p>
+</article>
+<div class="pair">
+<article>
+<h2>Las dos curvas que confundió el 250</h2>
+<p>En este ejemplo histórico, una señal cruzó a los 7,64 s. La otra se detuvo al 89,42 %. El gráfico muestra el color programado por el simulador.</p>
+<div class="tags"><b class="a">━ Cruza el 90 %</b><b class="b">┄ Se detiene</b></div>
+<svg id="plot" viewBox="0 0 500 225" role="img" aria-label="Porcentaje de recuperación en la cola de las dos señales"></svg>
+<input id="tick" type="range" min="22" max="37" value="37" aria-label="Momento de la recuperación simulada"><div id="live"></div>
+<p id="history" class="small"></p>
+</article>
+<article><h2>Por qué el 256 se abstuvo</h2><p id="count"></p><div id="rejected"></div><p class="small">El primer motivo registrado en cada caso explica la decisión del lector. Varias comprobaciones pueden fallar al mismo tiempo.</p></article>
+</div>
+<article>
+<h2>¿Cuánto aporta el final del video?</h2>
+<p>En desarrollo igualamos el inicio de 1.647 parejas hasta los 5,75 s. Medimos cuántas veces el final del video que cruza obtiene más evidencia que el que se detiene. Los empates aportan medio punto.</p>
+<div class="support" id="results"></div><p class="small">La comparación de dos videos es más fácil que decidir si una sola grabación alcanza el 90 %. Se usaron 445 manos simuladas, con varias pruebas por mano.</p>
+<div id="audit"></div>
+<details><summary>Qué cambió en el iPhone</summary><p>El modo opcional Señales 256 compara cinco zonas del pulpejo y dos de la falange antes y después de H.264. En dos estímulos sintéticos lentos el orden correcto se conservó en 68 de 68 fotogramas directos y 55 de 68 tras comprimir. Las zonas son fijas. Falta probar el modo en un iPhone físico.</p></details>
+<details><summary>Cómo leer la incertidumbre</summary><p>Los intervalos de las diferencias reponderan 30.000 veces las manos completas dentro de cada banco. Solo representan variación entre las manos simuladas disponibles. Cero falsos positivos observados no garantiza riesgo cero. Los resultados de archivo incluyen variantes relacionadas.</p></details>
+</article>
+<footer>Uso experimental. Sin validación clínica. &nbsp; <a href="Tomas.csv" download>Descargar 2.304 lecturas</a> · <a href="README.md">Informe</a> · <a href="Protocolo.md">Criterios previos</a></footer></main>
+<script>
+const D=@DATOS@, $=id=>document.getElementById(id), fmt=(v,n=1)=>v==null?'—':v.toFixed(n).replace('.',','),pct=v=>v==null?'—':fmt(100*v)+' %',sign=(v,d=0)=>(v>0?'+':'')+fmt(v,d),models=['244','250','256'];
+const labels={t2:'Examen · 6 a <8 s',total:'Examen completo',principal:'Examen · Grupo principal',deriva:'Examen · Deriva',base:'Reto lento · Contraste base',alto:'Reto lento · Contraste alto',t0:'Examen · Menos de 3 s',t1:'Examen · 3 a <6 s',t3:'Examen · Desde 8 s',extra:'Confirmación · 6 a <8 s',extraBase:'Confirmación · Contraste base',extraAlto:'Confirmación · Contraste alto',old:'Archivo completo',oldSlow:'Archivo · 6 a <8 s'};
+$('bank').innerHTML=Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+$('verdict').textContent=D.passed?'El 256 cumplió los criterios técnicos para proponer su revisión.':'Se mantiene el 244 como referencia. El 256 no cumplió todos los criterios de mejora.';
+function render(){
+ const k=$('bank').value, data=D.sets[k],a=data['244'],b=data['256'];
+ $('desc').innerHTML='<strong>'+b.positive+' recuperaciones</strong> · '+b.controls+' controles · '+b.hands+' manos simuladas';
+ const cols=['Versión','Cifras','Cobertura','Aciertos','Precisión','Error medio','FP'];
+ $('rows').innerHTML=models.map(v=>{let m=data[v];return '<tr>'+[v,m.valid,pct(m.coverage),m.hit,pct(m.precision),m.mae==null?'—':fmt(m.mae,3)+' s',m.fp].map((x,i)=>'<td data-col="'+cols[i]+'">'+x+'</td>').join('')+'</tr>'}).join('');
+ let text='<b>256 frente a 244</b> · '+sign(b.valid-a.valid)+' cifras · '+sign(b.hit-a.hit)+' aciertos';
+ let m=D.paired['244'][k];
+ if(m&&m.prior.valid)text+='<br>En '+m.prior.valid+' mediciones comunes, el error medio pasó de '+fmt(m.prior.mae,4)+' a '+fmt(m.now.mae,4)+' s.';
+ if(m&&m.gained.valid)text+=' Las cifras nuevas aportaron '+m.gained.hit+' aciertos de '+m.gained.valid+'.';
+ const boot=D.bootstrap[k];
+ if(boot)text+='<br><span class="small">Intervalo central del 95 % para la diferencia de cobertura, '+boot.coverage.interval.map(x=>sign(x*100,2)).join(' a ')+' puntos porcentuales. Para la diferencia de error, '+boot.mae.interval.map(x=>sign(x,4)).join(' a ')+' s.</span>';
+ $('diff').innerHTML=text;
+}
+$('bank').onchange=render;render();
+function bands(k){
+ $('tabs').innerHTML=models.map(j=>'<button aria-pressed="'+(k===j)+'" data-model="'+j+'">'+j+'</button>').join('');
+ $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>bands(b.dataset.model));
+ $('bars').innerHTML=Array.from({length:8},(_,i)=>{const z=D.sets['band'+i][k];return '<div><strong>'+z.hit+' / '+z.positive+'</strong><i><em style="height:'+100*z.valid/z.positive+'%;display:flex;align-items:end"><span style="height:'+100*z.hit/Math.max(1,z.valid)+'%"></span></em></i>'+fmt(6+i/4,2)+' s</div>'}).join('');
+ const c=D.clocks[k];$('bias').textContent='Cada etiqueta indica el inicio del tramo. Entre los '+D.sets.t2[k].valid+' casos medidos, responder siempre 7 s habría dado '+c.constantHits+' aciertos. Capilar '+k+' obtuvo '+D.sets.t2[k].hit+'.';
+}
+bands('256');
+function plot(){
+ const j=+$('tick').value, x=i=>40+(i-22)*29.5, y=v=>196-(v-.5)*365, val=(u,i)=>D.pair[u].recovery[i];
+ let svg='';
+ for(let k=5;k<=10;k++)svg+='<line x1="40" x2="482" y1="'+y(k/10)+'" y2="'+y(k/10)+'" stroke="'+(k===9?'#577281':'#dae3e5')+'" stroke-dasharray="'+(k===9?'4 3':'0')+'"/><text x="33" text-anchor="end" y="'+(y(k/10)+4)+'" fill="#38576a" font-size="13">'+k*10+'</text>';
+ for(let i=22;i<=37;i+=4)svg+='<text x="'+x(i)+'" y="217" fill="#38576a" font-size="13" text-anchor="middle">'+(i*.25+.5)+' s</text>';
+ svg+='<line x1="'+x(j)+'" x2="'+x(j)+'" y1="10" y2="196" stroke="#8eabb7"/>';
+ for(let u=0;u<2;u++){
+  let points=Array.from({length:16},(_,i)=>x(i+22)+','+y(val(u,i+22))).join(' '), color=u?'#ac4c16':'#006d60';
+  svg+='<polyline stroke="'+color+'" fill="none" stroke-width="3" stroke-dasharray="'+(u?'5 4':'0')+'" points="'+points+'"/><circle cx="'+x(j)+'" cy="'+y(val(u,j))+'" r="5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+ }
+ $('plot').innerHTML=svg;
+ $('live').innerHTML=fmt(.5+j/4,2)+' s &nbsp; <b class="a">'+fmt(100*val(0,j),2)+' %</b> · <b class="b">'+fmt(100*val(1,j),2)+' %</b>';
+}
+$('tick').oninput=plot;plot();
+$('history').textContent='Lector 256. '+D.pair.map((a,j)=>(j?'Detención':'Cruce')+' → '+(a.candidate?fmt(a.candidate.t90,2)+' s':'sin cifra por '+a.why)).join('. ')+'.';
+$('count').textContent='En '+(480-D.sets.t2['256'].valid)+' de los 480 rellenos lentos del examen no hubo una cifra válida.';
+$('rejected').innerHTML=Object.entries(D.missing).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
+$('results').innerHTML=[['Inicio idéntico',D.stress.original],['Ruido de otras manos',D.stress.donor],['Solo la falange',D.stress.shaft]].map(([name,v])=>'<div>'+name+'<strong>'+pct(v.order)+'</strong><small>'+v.interval.map(pct).join(' a ')+'</small></div>').join('');
+$('audit').innerHTML=['exam','confirm'].map(k=>{let a=D.audit[k].at89;return a?'<p><b>'+(k==='exam'?'Examen':'Confirmación')+'</b> · En '+a.n+' parejas donde la detención llegó al 89 % sin alcanzar el 90 %, el lector 256 acertó el tiempo y descartó el control en '+a.byModel['256'].together+'. El 244 lo hizo en '+a.byModel['244'].together+'.</p>':''}).join('');
+</script></html>
