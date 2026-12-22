@@ -32,3 +32,18 @@ El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay 
 ## Comprobación independiente de 48 manos
 
 [ConfirmacionEntradas.json](ConfirmacionEntradas.json) recoge las 384 películas con perfil, 23 manos con guante y 25 sin guante. Los 192 controles incluyen 132 detenciones bruscas y 60 suaves. La comparación de las 768 combinaciones de recuperación y control dentro de la misma mano encontró diferencias en las cuatro representaciones estudiadas. La separación por semilla, clave y huella incluye el examen 257.
+
+## Integridad del examen 257
+
+[Integridad.json](Integridad.json) y [Previos.json](Previos.json) documentan la disponibilidad de señales. Las ausencias de perfil se concentran en cinco manos. La tabla cuenta películas que disponen de un perfil de entrada. La cobertura del T90 requiere además que el lector emita una estimación.
+
+| Grupo | Recuperaciones con perfil | Controles con perfil | Total con perfil |
+|---|---:|---:|---:|
+| Principal 173 | 372/384 | 559/576 | 931/960 |
+| Deriva | 94/96 | 94/96 | 188/192 |
+| Reto lento | 382/384 | 382/384 | 764/768 |
+| Total | 848/864 | 1.035/1.056 | 1.883/1.920 |
+
+Las recuperaciones de 6 a menos de 8 s conservan 476 de 480 perfiles. El [cotejo por parejas](Parejas.json) encontró 4.032 combinaciones con MP4 distintos y 3.944 con ambos perfiles disponibles. En estas últimas siempre hubo diferencias en cada representación completa. En ciertos casos la diferencia aparece bastante después del T90, como muestra el [desglose temporal](Gemelos.md).
+
+El [cotejo visual](Escenas.json) encontró 1.120 fotogramas iniciales distintos para 1.120 manos en 9.024 películas, incluidas ambas confirmaciones. El banco principal tiene 1.920 huellas de video distintas y ninguna coincidencia de semilla, clave o huella con el historial comprobado.
