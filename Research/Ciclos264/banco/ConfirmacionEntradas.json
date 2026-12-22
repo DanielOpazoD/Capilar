@@ -1,0 +1,123 @@
+{
+ "previous": [
+  13298,
+  101085,
+  101742
+ ],
+ "frames": {
+  "hands": 48,
+  "resolution": {
+   "108x192": 152,
+   "144x256": 192,
+   "180x320": 40
+  },
+  "distinctFirstFrames": 48,
+  "firstFramesSHA256": "a014a171fd79e3e35171154a183276cdd16b1d07af33e9117d3055ab018a2e59"
+ },
+ "family": {
+  "hands": 48,
+  "slots": 8,
+  "links": 384,
+  "cameras": {
+   "examen_base": 12,
+   "examen_alto": 12,
+   "replica_base": 12,
+   "replica_alto": 12
+  },
+  "interventions": {
+   "giro": 32,
+   "usual": 8,
+   "estable": 8
+  },
+  "variants": {
+   "completa": 192,
+   "suave": 96,
+   "brusca": 96
+  }
+ },
+ "inputs": {
+  "inputByT90": {
+   "control": {
+    "clips": 192,
+    "missing": 0,
+    "gloved": 80
+   },
+   "under4": {
+    "clips": 0,
+    "missing": 0,
+    "gloved": 0
+   },
+   "4to6": {
+    "clips": 0,
+    "missing": 0,
+    "gloved": 0
+   },
+   "6to8": {
+    "clips": 192,
+    "missing": 0,
+    "gloved": 80
+   },
+   "8plus": {
+    "clips": 0,
+    "missing": 0,
+    "gloved": 0
+   }
+  },
+  "missingByHand": {},
+  "missingGlovedClips": 0,
+  "hands": 48,
+  "videos": 384,
+  "profiles": 384,
+  "positive": 192,
+  "identical": [],
+  "gloves": 20,
+  "compression": {
+   "videosPerCRF": {
+    "27": 72,
+    "21": 8,
+    "23": 64,
+    "17": 80,
+    "25": 72,
+    "14": 8,
+    "24": 32,
+    "18": 24,
+    "26": 24
+   },
+   "handsPerCRF": {
+    "27": 9,
+    "21": 1,
+    "23": 8,
+    "17": 10,
+    "25": 9,
+    "14": 1,
+    "24": 4,
+    "18": 3,
+    "26": 3
+   }
+  },
+  "sha256": {
+   "x.npy": "1bc3d66568788dd1be9fa9fecf79f108465369ab8e0b84a2e3b6f21b2430a430",
+   "Lecturas.json": "0842c2607ce0ca8bb31387aebc1b7331bda3f9309f2db347cb8ce953fd9d3b6c",
+   "estres.npz": "f10522074956f14d570d4248070a418cd711fdff286fc6fa54a59f708e23447b",
+   "ready.json": "90eb2b37b39b56e458cc49772b1ad37ce52a6d8b0ae39afc06cd4bcc91ec28c9"
+  },
+  "shaVideos": "3931c6aad5428fcaa26b1e9847505a98f47cd1059b1e4e392382409a7f7279a7"
+ },
+ "pairs": {
+  "comparisons": 768,
+  "bothWithProfile": 768,
+  "identical": {
+   "mp4": [],
+   "track": [],
+   "atlas": [],
+   "allNumeric": []
+  }
+ },
+ "matrix": {
+  "clips": 384,
+  "profiles": 384,
+  "arrays": 24,
+  "sha256": "2cdc5eae68bc67bf749a02656ebc1dd7841775f40c41f32918dea1fc34c516a0",
+  "observed92SHA256": "f5409b1be568e3676ed3239335e06cf180a0a5b282f700c4a1debebf2f2544ba"
+ }
+}
