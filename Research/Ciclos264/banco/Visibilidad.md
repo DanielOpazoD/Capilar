@@ -1,6 +1,8 @@
 # Visibilidad de las diferencias en el examen 269
 
-El examen mantiene los plazos y las condiciones del [cotejo de parejas del 257](../../Ciclos252/banco/Gemelos.md) y del [análisis factorial del 263](../../Ciclos258/banco/Movimiento.md). Se preparan 672 parejas directas, además de 192 de confirmación. Cada mano puede contribuir a varias parejas. La separación técnica de los bancos se comprueba por semilla, clave, huella de archivo y primer fotograma de la mano. El procedimiento se limita a observaciones simuladas y no puntúa predicciones.
+El examen mantiene los plazos y las condiciones del cotejo de parejas del 257 y del análisis factorial del 263. Se preparan 672 parejas directas, además de 192 de confirmación. Cada mano puede contribuir a varias parejas. La separación técnica de los bancos se comprueba por semilla, clave, huella de archivo y primer fotograma de la mano. El procedimiento se limita a observaciones simuladas y no puntúa predicciones.
+
+Los protocolos originales están en el repositorio completo, en `Research/Ciclos252/banco/Gemelos.md` y `Research/Ciclos258/banco/Movimiento.md`.
 
 ## Qué pierde la codificación
 
