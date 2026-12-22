@@ -1,0 +1,148 @@
+{
+ "coherence": {
+  "n": 1902,
+  "inversions": 214,
+  "brierBefore": [
+   0.11407317478360242,
+   0.11546558522176428
+  ],
+  "brierAfter": [
+   0.11434531580609679,
+   0.11497846882981601
+  ]
+ },
+ "emitted": {
+  "n": 213,
+  "inversions": 1,
+  "brierBefore": [
+   8.753406342704226e-05,
+   0.08596005092665095
+  ],
+  "brierAfter": [
+   8.621160421423709e-05,
+   0.0859612746129133
+  ]
+ },
+ "gainedHands": 5,
+ "sameClockMax": 0.0,
+ "shared238": {
+  "n": 210,
+  "hits238only": 3,
+  "hits244only": 1
+ },
+ "slowMissing": {
+  "cruce incierto": 260,
+  "meseta incierta": 86,
+  "sin seguimiento": 2,
+  "geometría": 8,
+  "tiempo incierto": 18
+ },
+ "oldErrors": [
+  {
+   "group": "203",
+   "seed": 10300048,
+   "via": "acuerdo",
+   "support": 3,
+   "margin": -0.086703,
+   "p": [
+    0.975943,
+    0.9813894,
+    0.9383219,
+    0.9356855
+   ],
+   "sensitivity": 0.23798,
+   "key": "bb054159ae5dcd35e3000614",
+   "prior": [
+    "232",
+    "238",
+    "acuerdo",
+    "244"
+   ],
+   "t": 1.609553276205514
+  },
+  {
+   "group": "227",
+   "seed": 12100012,
+   "via": "acuerdo",
+   "support": 2,
+   "margin": -0.084678,
+   "p": [
+    0.9775444,
+    0.9712834,
+    0.9647765,
+    0.5380893
+   ],
+   "sensitivity": 0.37683,
+   "key": "0b750b192d9248d8a40e09f5",
+   "prior": [
+    "232",
+    "238",
+    "acuerdo",
+    "244"
+   ],
+   "t": 2.603959731558606
+  },
+  {
+   "group": "227",
+   "seed": 12300030,
+   "via": "acuerdo",
+   "support": 0,
+   "margin": -0.070634,
+   "p": [
+    0.9754671,
+    0.9638891,
+    0.6220056,
+    0.8066826
+   ],
+   "sensitivity": 0.604053,
+   "key": "c860203ca01ce857b179759b",
+   "prior": [
+    "232",
+    "238",
+    "acuerdo",
+    "244"
+   ],
+   "t": 7.13902555607684
+  },
+  {
+   "group": "estres",
+   "seed": 14300022,
+   "via": "veto previo",
+   "support": 3,
+   "margin": 0.006033,
+   "p": [
+    0.9592162,
+    0.9455901,
+    0.8306384,
+    0.7969478
+   ],
+   "sensitivity": 0.519559,
+   "key": "1a8ae6621f329d7365cb2d3e",
+   "prior": [
+    "232",
+    "238"
+   ],
+   "t": null
+  }
+ ],
+ "costs": [
+  {
+   "minimum": 1,
+   "lost": 38,
+   "hitsLost": 33,
+   "removedOld": 1
+  },
+  {
+   "minimum": 2,
+   "lost": 48,
+   "hitsLost": 41,
+   "removedOld": 1
+  },
+  {
+   "minimum": 3,
+   "lost": 55,
+   "hitsLost": 47,
+   "removedOld": 2
+  }
+ ]
+}
