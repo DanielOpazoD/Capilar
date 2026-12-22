@@ -17,6 +17,12 @@
 <div id="diff"></div>
 <p class="small">Un acierto exige un error absoluto menor de 0,50 s. La precisión se calcula entre las cifras válidas. La cobertura incluye todas las recuperaciones, aunque falle el seguimiento. FP indica una cifra en un control o emitida antes del cruce real. Los grupos definidos por duración solo incluyen recuperaciones.</p>
 </article>
+<article>
+<h2>¿Cuánto cambia el tiempo al mover la mano?</h2>
+<p>En esta comprobación posterior comparamos cuatro versiones de una misma recuperación, con y sin movimiento y con y sin cambios de luz. Estos datos incluyen también predicciones internas que no se mostraron al usuario.</p>
+<div class="support"><div>Examen · 95 manos<strong>−0,205 s</strong><small>Intervalo de −0,296 a −0,121 s</small></div><div>Confirmación · 48 manos<strong>−0,171 s</strong><small>Intervalo de −0,284 a −0,071 s</small></div><div>Cambio en la retirada detectada<strong>0,000 s</strong><small>En ambos grupos</small></div></div>
+<p class="small">Los cambios negativos indican que el reloj interno se adelantó. Son promedios de simulaciones y no justifican sumar un tiempo fijo a cada video. <a href="Movimiento.csv" download>Ver las observaciones</a></p>
+</article>
 <article id="bands">
 <div class="row"><h2>Rellenos lentos por tramo de 0,25 s</h2><div id="tabs" aria-label="Versión"></div></div>
 <p class="small">Examen principal · Aciertos sobre todas las recuperaciones simuladas de cada tramo</p>
@@ -26,8 +32,9 @@
 </article>
 <div class="pair">
 <article>
-<h2>Las dos curvas que confundió el 250</h2>
-<p>En este ejemplo histórico, una señal cruzó a los 7,64 s. La otra se detuvo al 89,42 %. El gráfico muestra el color programado por el simulador.</p>
+<h2>¿Qué pasó en los falsos positivos?</h2>
+<div class="row" style="margin-top:12px"><select aria-label="Pareja de señales" id="which"><option value="past">Archivo · Detención al 89,42 %</option><option value="current">Examen · Detención al 88,81 %</option></select></div>
+<p id="example"></p>
 <div class="tags"><b class="a">━ Cruza el 90 %</b><b class="b">┄ Se detiene</b></div>
 <svg id="plot" viewBox="0 0 500 225" role="img" aria-label="Porcentaje de recuperación en la cola de las dos señales"></svg>
 <input id="tick" type="range" min="22" max="37" value="37" aria-label="Momento de la recuperación simulada"><div id="live"></div>
@@ -48,7 +55,7 @@
 const D=@DATOS@, $=id=>document.getElementById(id), fmt=(v,n=1)=>v==null?'—':v.toFixed(n).replace('.',','),pct=v=>v==null?'—':fmt(100*v)+' %',sign=(v,d=0)=>(v>0?'+':'')+fmt(v,d),models=['244','250','256'];
 const labels={t2:'Examen · 6 a <8 s',total:'Examen completo',principal:'Examen · Grupo principal',deriva:'Examen · Deriva',base:'Reto lento · Contraste base',alto:'Reto lento · Contraste alto',t0:'Examen · Menos de 3 s',t1:'Examen · 3 a <6 s',t3:'Examen · Desde 8 s',extra:'Confirmación · 6 a <8 s',extraBase:'Confirmación · Contraste base',extraAlto:'Confirmación · Contraste alto',old:'Archivo completo',oldSlow:'Archivo · 6 a <8 s'};
 $('bank').innerHTML=Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
-$('verdict').textContent=D.passed?'El 256 cumplió los criterios técnicos para proponer su revisión.':'Se mantiene el 244 como referencia. El 256 no cumplió todos los criterios de mejora.';
+$('verdict').textContent=D.passed?'El 256 cumplió los criterios técnicos para proponer su revisión.':'Se mantiene el 244 como referencia. El 256 ganó cuatro aciertos entre 672 recuperaciones lentas, pero el error medio subió de 0,226 a 0,235 s. Ambos lectores produjeron el mismo falso positivo entre los 1.248 controles nuevos.';
 function render(){
  const k=$('bank').value, data=D.sets[k],a=data['244'],b=data['256'];
  $('desc').innerHTML='<strong>'+b.positive+' recuperaciones</strong> · '+b.controls+' controles · '+b.hands+' manos simuladas';
@@ -71,20 +78,24 @@ function bands(k){
 }
 bands('256');
 function plot(){
- const j=+$('tick').value, x=i=>40+(i-22)*29.5, y=v=>196-(v-.5)*365, val=(u,i)=>D.pair[u].recovery[i];
+ const latest=$('which').value==='current',pair=latest?D.current:D.pair,begin=latest?4:22, j=+$('tick').value, x=i=>40+(i-begin)*442/(37-begin), y=v=>196-(v-.5)*365, val=(u,i)=>pair[u].recovery[i];
  let svg='';
  for(let k=5;k<=10;k++)svg+='<line x1="40" x2="482" y1="'+y(k/10)+'" y2="'+y(k/10)+'" stroke="'+(k===9?'#577281':'#dae3e5')+'" stroke-dasharray="'+(k===9?'4 3':'0')+'"/><text x="33" text-anchor="end" y="'+(y(k/10)+4)+'" fill="#38576a" font-size="13">'+k*10+'</text>';
- for(let i=22;i<=37;i+=4)svg+='<text x="'+x(i)+'" y="217" fill="#38576a" font-size="13" text-anchor="middle">'+(i*.25+.5)+' s</text>';
+ for(let i=begin;i<=37;i+=(latest?8:4))svg+='<text x="'+x(i)+'" y="217" fill="#38576a" font-size="13" text-anchor="middle">'+fmt(i*.25+.5,latest?1:0)+' s</text>';
  svg+='<line x1="'+x(j)+'" x2="'+x(j)+'" y1="10" y2="196" stroke="#8eabb7"/>';
  for(let u=0;u<2;u++){
-  let points=Array.from({length:16},(_,i)=>x(i+22)+','+y(val(u,i+22))).join(' '), color=u?'#ac4c16':'#006d60';
+  let points=Array.from({length:38-begin},(_,i)=>x(i+begin)+','+y(val(u,i+begin))).join(' '), color=u?'#ac4c16':'#006d60';
   svg+='<polyline stroke="'+color+'" fill="none" stroke-width="3" stroke-dasharray="'+(u?'5 4':'0')+'" points="'+points+'"/><circle cx="'+x(j)+'" cy="'+y(val(u,j))+'" r="5" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
  }
  $('plot').innerHTML=svg;
  $('live').innerHTML=fmt(.5+j/4,2)+' s &nbsp; <b class="a">'+fmt(100*val(0,j),2)+' %</b> · <b class="b">'+fmt(100*val(1,j),2)+' %</b>';
+
+$('history').textContent='Lector 256. '+pair.map((a,j)=>(j?'Detención':'Cruce')+' → '+(a.candidate?fmt(a.candidate.t90,2)+' s':'sin cifra por '+a.why)).join('. ')+'.';
+
+$('example').textContent=(latest?'En el examen, las tres versiones dieron una cifra en la detención y se abstuvieron en el video con cruce real a los 3,19 s.':'El 250 aceptó ambas señales. El cruce verdadero ocurrió a los 7,64 s.')+' Las curvas muestran el color programado por el simulador.';
 }
+$('which').onchange=()=>{const input=$('tick');input.min=$('which').value==='current'?4:22;input.value=37;plot()};
 $('tick').oninput=plot;plot();
-$('history').textContent='Lector 256. '+D.pair.map((a,j)=>(j?'Detención':'Cruce')+' → '+(a.candidate?fmt(a.candidate.t90,2)+' s':'sin cifra por '+a.why)).join('. ')+'.';
 $('count').textContent='En '+(480-D.sets.t2['256'].valid)+' de los 480 rellenos lentos del examen no hubo una cifra válida.';
 $('rejected').innerHTML=Object.entries(D.missing).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>').join('');
 $('results').innerHTML=[['Inicio idéntico',D.stress.original],['Ruido de otras manos',D.stress.donor],['Solo la falange',D.stress.shaft]].map(([name,v])=>'<div>'+name+'<strong>'+pct(v.order)+'</strong><small>'+v.interval.map(pct).join(' a ')+'</small></div>').join('');

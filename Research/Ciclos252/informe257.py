@@ -15,7 +15,11 @@ def render():
         v.update(candidate=r["256"], why=r["via"], detail=r["scores"])
     groups = read(ROOT / "Trasplante255.json")
     data.update(
-        audit=audit, pair=pair, stress=groups, dev=read(ROOT / "Gemelos253.json")
+        current=read(ROOT / "Ejemplo257.json"),
+        audit=audit,
+        pair=pair,
+        stress=groups,
+        dev=read(ROOT / "Gemelos253.json"),
     )
     payload = json.dumps(
         data, ensure_ascii=False, allow_nan=False, separators=(",", ":")

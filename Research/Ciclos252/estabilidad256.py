@@ -1,5 +1,6 @@
 """Análisis exploratorio de sensibilidad de la selección en desarrollo."""
 
+from unittest.mock import patch
 import numpy as np
 from calibrar256 import calibrate
 from rutas252 import T, ROOT, LAST, DEV, read, write
@@ -24,7 +25,8 @@ def run():
     for k in DEV:
         valid = a["g"] == k
         f = take(a, ~valid)
-        log = calibrate(f, c[~valid], **take(data, ~valid))
+        with patch("calibrar256.DEV", tuple(j for j in DEV if j != k)):
+            log = calibrate(f, c[~valid], **take(data, ~valid))
         v, w, added, _ = decide(a, c, **data, rule=log["choice"])
         report[str(k)] = dict(
             rule=log["choice"],
