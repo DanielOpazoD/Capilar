@@ -1,0 +1,1217 @@
+{
+ "common": {
+  "0": {
+   "slow": {
+    "n": 361,
+    "fp": 0,
+    "hit": 341,
+    "mae": 0.2101874120871816,
+    "large": 1
+   },
+   "total": {
+    "n": 780,
+    "fp": 0,
+    "hit": 735,
+    "mae": 0.19451292938061315,
+    "large": 4
+   },
+   "folds": {
+    "149": {
+     "n": 100,
+     "fp": 0,
+     "hit": 94,
+     "mae": 0.18129918277295498,
+     "large": 0
+    },
+    "155": {
+     "n": 77,
+     "fp": 0,
+     "hit": 75,
+     "mae": 0.18596295844123792,
+     "large": 0
+    },
+    "161": {
+     "n": 79,
+     "fp": 0,
+     "hit": 70,
+     "mae": 0.26852644124781433,
+     "large": 0
+    },
+    "167": {
+     "n": 105,
+     "fp": 0,
+     "hit": 102,
+     "mae": 0.21157143645356571,
+     "large": 1
+    }
+   }
+  },
+  "1": {
+   "slow": {
+    "n": 361,
+    "fp": 0,
+    "hit": 342,
+    "mae": 0.20914726537538436,
+    "large": 1
+   },
+   "total": {
+    "n": 780,
+    "fp": 0,
+    "hit": 736,
+    "mae": 0.1940377994404307,
+    "large": 4
+   },
+   "folds": {
+    "149": {
+     "n": 100,
+     "fp": 0,
+     "hit": 94,
+     "mae": 0.1823732463474733,
+     "large": 0
+    },
+    "155": {
+     "n": 77,
+     "fp": 0,
+     "hit": 75,
+     "mae": 0.18171953652010894,
+     "large": 0
+    },
+    "161": {
+     "n": 79,
+     "fp": 0,
+     "hit": 70,
+     "mae": 0.26998164955531134,
+     "large": 0
+    },
+    "167": {
+     "n": 105,
+     "fp": 0,
+     "hit": 103,
+     "mae": 0.2089893670366519,
+     "large": 1
+    }
+   }
+  },
+  "2": {
+   "slow": {
+    "n": 361,
+    "fp": 0,
+    "hit": 342,
+    "mae": 0.2103327301415822,
+    "large": 2
+   },
+   "total": {
+    "n": 780,
+    "fp": 0,
+    "hit": 736,
+    "mae": 0.1951634867561408,
+    "large": 5
+   },
+   "folds": {
+    "149": {
+     "n": 100,
+     "fp": 0,
+     "hit": 95,
+     "mae": 0.183991385614954,
+     "large": 0
+    },
+    "155": {
+     "n": 77,
+     "fp": 0,
+     "hit": 75,
+     "mae": 0.1851694976926998,
+     "large": 0
+    },
+    "161": {
+     "n": 79,
+     "fp": 0,
+     "hit": 69,
+     "mae": 0.2697360249269781,
+     "large": 1
+    },
+    "167": {
+     "n": 105,
+     "fp": 0,
+     "hit": 103,
+     "mae": 0.209178854552825,
+     "large": 1
+    }
+   }
+  },
+  "3": {
+   "slow": {
+    "n": 361,
+    "fp": 0,
+    "hit": 341,
+    "mae": 0.2100430468607749,
+    "large": 2
+   },
+   "total": {
+    "n": 780,
+    "fp": 0,
+    "hit": 735,
+    "mae": 0.1951333488766144,
+    "large": 5
+   },
+   "folds": {
+    "149": {
+     "n": 100,
+     "fp": 0,
+     "hit": 94,
+     "mae": 0.18209226302763745,
+     "large": 0
+    },
+    "155": {
+     "n": 77,
+     "fp": 0,
+     "hit": 75,
+     "mae": 0.18525733035700936,
+     "large": 0
+    },
+    "161": {
+     "n": 79,
+     "fp": 0,
+     "hit": 69,
+     "mae": 0.271768599135779,
+     "large": 1
+    },
+    "167": {
+     "n": 105,
+     "fp": 0,
+     "hit": 103,
+     "mae": 0.20839790328342603,
+     "large": 1
+    }
+   }
+  }
+ },
+ "policies": {
+  "inicial": {
+   "rule": {
+    "extra": 2,
+    "common": 1,
+    "contrast": 1.2,
+    "margin": 0.0,
+    "cap": 0.11,
+    "minimum": 0.55,
+    "support": 0.65
+   },
+   "slow": {
+    "n": 372,
+    "fp": 0,
+    "hit": 352,
+    "mae": 0.20937384379200047,
+    "large": 1
+   },
+   "total": {
+    "n": 791,
+    "fp": 0,
+    "hit": 746,
+    "mae": 0.19435447617401566,
+    "large": 4
+   },
+   "extra": {
+    "n": 11,
+    "fp": 0,
+    "hit": 10,
+    "mae": 0.21680973546458338,
+    "large": 0
+   },
+   "timeOptions": [
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.23911312929901596,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.23966710954847922,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.2268600940836089,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.2306549009606544,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.1625051167064786,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.15744903622744535,
+     "large": 0
+    },
+    "161": {
+     "n": 1,
+     "fp": 0,
+     "hit": 0,
+     "mae": 0.7191116088057488,
+     "large": 0
+    },
+    "167": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.173687627841875,
+     "large": 0
+    }
+   },
+   "without": {
+    "veto anterior": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 12,
+     "fp": 0,
+     "hit": 11,
+     "mae": 0.23643443727393051,
+     "large": 0
+    },
+    "sin apoyo previo": {
+     "n": 37,
+     "fp": 1,
+     "hit": 25,
+     "mae": 0.4934908527573913,
+     "large": 4
+    },
+    "contraste regional insuficiente": {
+     "n": 129,
+     "fp": 0,
+     "hit": 94,
+     "mae": 0.38476836507594403,
+     "large": 7
+    },
+    "detención compatible": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    "sensibilidad óptica": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    "incertidumbre compartida": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    "relojes discordantes": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    },
+    "falta confirmación tardía": {
+     "n": 11,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.21680973546458338,
+     "large": 0
+    }
+   }
+  },
+  "corroborada": {
+   "rule": {
+    "extra": 2,
+    "common": 1,
+    "contrast": 1.5,
+    "margin": 0.0,
+    "cap": 0.11,
+    "minimum": 0.55,
+    "support": 0.75
+   },
+   "slow": {
+    "n": 369,
+    "fp": 0,
+    "hit": 350,
+    "mae": 0.20849262399965482,
+    "large": 1
+   },
+   "total": {
+    "n": 788,
+    "fp": 0,
+    "hit": 744,
+    "mae": 0.19388464342499345,
+    "large": 4
+   },
+   "extra": {
+    "n": 8,
+    "fp": 0,
+    "hit": 8,
+    "mae": 0.1789519319198576,
+    "large": 0
+   },
+   "timeOptions": [
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.19460177422339298,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1989323258921969,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.18428551208857002,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 7,
+     "mae": 0.18823649569990564,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.21689137949030535,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.15744903622744535,
+     "large": 0
+    },
+    "161": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    },
+    "167": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.18559424179655482,
+     "large": 0
+    }
+   },
+   "without": {
+    "veto anterior": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 9,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.20932462361506776,
+     "large": 0
+    },
+    "sin apoyo previo": {
+     "n": 25,
+     "fp": 0,
+     "hit": 19,
+     "mae": 0.4254996763569083,
+     "large": 2
+    },
+    "contraste regional insuficiente": {
+     "n": 104,
+     "fp": 0,
+     "hit": 80,
+     "mae": 0.3661116233815592,
+     "large": 6
+    },
+    "detención compatible": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "sensibilidad óptica": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "incertidumbre compartida": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "relojes discordantes": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "falta confirmación tardía": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    }
+   }
+  },
+  "limitada": {
+   "rule": {
+    "extra": 2,
+    "common": 1,
+    "contrast": 1.5,
+    "margin": 0.0,
+    "cap": 0.1,
+    "minimum": 0.65,
+    "support": 0.65
+   },
+   "slow": {
+    "n": 369,
+    "fp": 0,
+    "hit": 350,
+    "mae": 0.20849262399965482,
+    "large": 1
+   },
+   "total": {
+    "n": 788,
+    "fp": 0,
+    "hit": 744,
+    "mae": 0.19388464342499345,
+    "large": 4
+   },
+   "extra": {
+    "n": 8,
+    "fp": 0,
+    "hit": 8,
+    "mae": 0.1789519319198576,
+    "large": 0
+   },
+   "timeOptions": [
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.19460177422339298,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1989323258921969,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.18428551208857002,
+     "large": 0
+    },
+    {
+     "n": 8,
+     "fp": 0,
+     "hit": 7,
+     "mae": 0.18823649569990564,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.21689137949030535,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.15744903622744535,
+     "large": 0
+    },
+    "161": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    },
+    "167": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.18559424179655482,
+     "large": 0
+    }
+   },
+   "without": {
+    "veto anterior": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 9,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.20932462361506776,
+     "large": 0
+    },
+    "sin apoyo previo": {
+     "n": 23,
+     "fp": 0,
+     "hit": 18,
+     "mae": 0.3602919639051293,
+     "large": 1
+    },
+    "contraste regional insuficiente": {
+     "n": 107,
+     "fp": 0,
+     "hit": 76,
+     "mae": 0.39256574724997223,
+     "large": 6
+    },
+    "detención compatible": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "sensibilidad óptica": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "incertidumbre compartida": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "relojes discordantes": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    },
+    "falta confirmación tardía": {
+     "n": 8,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.1789519319198576,
+     "large": 0
+    }
+   }
+  },
+  "acuerdo": {
+   "rule": {
+    "extra": 2,
+    "common": 1,
+    "contrast": 1.0,
+    "margin": 0.0,
+    "cap": 0.1,
+    "minimum": 0.55,
+    "support": 0.8
+   },
+   "slow": {
+    "n": 373,
+    "fp": 0,
+    "hit": 352,
+    "mae": 0.21120921630947828,
+    "large": 1
+   },
+   "total": {
+    "n": 794,
+    "fp": 0,
+    "hit": 746,
+    "mae": 0.19722496273809745,
+    "large": 5
+   },
+   "extra": {
+    "n": 14,
+    "fp": 0,
+    "hit": 10,
+    "mae": 0.37479548932238554,
+    "large": 1
+   },
+   "timeOptions": [
+    {
+     "n": 14,
+     "fp": 0,
+     "hit": 11,
+     "mae": 0.3865015615912887,
+     "large": 1
+    },
+    {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.3837995616987408,
+     "large": 1
+    },
+    {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.3686175907211772,
+     "large": 1
+    },
+    {
+     "n": 14,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.390464801017122,
+     "large": 1
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 3,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.6233489484325769,
+     "large": 1
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.15744903622744535,
+     "large": 0
+    },
+    "161": {
+     "n": 2,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.5458928747148732,
+     "large": 0
+    },
+    "167": {
+     "n": 6,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.3021595245172641,
+     "large": 0
+    }
+   },
+   "without": {
+    "veto anterior": {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    "seguimiento insuficiente": {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    "fuera del especialista lento": {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    "sin apoyo previo": {
+     "n": 39,
+     "fp": 1,
+     "hit": 24,
+     "mae": 0.4982197331553259,
+     "large": 4
+    },
+    "contraste regional insuficiente": {
+     "n": 74,
+     "fp": 0,
+     "hit": 58,
+     "mae": 0.36523614540433963,
+     "large": 5
+    },
+    "detención compatible": {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    "sensibilidad óptica": {
+     "n": 15,
+     "fp": 0,
+     "hit": 11,
+     "mae": 0.3689321155435712,
+     "large": 1
+    },
+    "incertidumbre compartida": {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    "relojes discordantes": {
+     "n": 14,
+     "fp": 0,
+     "hit": 10,
+     "mae": 0.37479548932238554,
+     "large": 1
+    },
+    "falta confirmación tardía": {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.31309883879004585,
+     "large": 1
+    }
+   }
+  },
+  "anterior": {
+   "rule": {
+    "extra": 2,
+    "common": 1,
+    "contrast": 1.25,
+    "margin": 0.0,
+    "cap": 0.11,
+    "minimum": 0.55,
+    "support": 1.0
+   },
+   "slow": {
+    "n": 367,
+    "fp": 0,
+    "hit": 348,
+    "mae": 0.20878623642056313,
+    "large": 1
+   },
+   "total": {
+    "n": 786,
+    "fp": 0,
+    "hit": 742,
+    "mae": 0.19398456683125817,
+    "large": 4
+   },
+   "extra": {
+    "n": 6,
+    "fp": 0,
+    "hit": 6,
+    "mae": 0.1870643276388179,
+    "large": 0
+   },
+   "timeOptions": [
+    {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.18742399579382507,
+     "large": 0
+    },
+    {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.18782761876911414,
+     "large": 0
+    },
+    {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.18017815960220482,
+     "large": 0
+    },
+    {
+     "n": 6,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.18216073564173488,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.21689137949030535,
+     "large": 0
+    },
+    "155": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.1631176191563828,
+     "large": 0
+    },
+    "161": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    },
+    "167": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.18559424179655482,
+     "large": 0
+    }
+   },
+   "without": {
+    "veto anterior": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "sin apoyo previo": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "contraste regional insuficiente": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "detención compatible": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "sensibilidad óptica": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "incertidumbre compartida": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "relojes discordantes": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.1870643276388179,
+     "large": 0
+    },
+    "falta confirmación tardía": {
+     "n": 10,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.2276788236187765,
+     "large": 0
+    }
+   }
+  },
+  "amplia": {
+   "rule": {
+    "extra": 2,
+    "common": 1,
+    "contrast": 0.9,
+    "margin": -0.1,
+    "cap": 0.12,
+    "minimum": 0.45,
+    "support": 0.6
+   },
+   "slow": {
+    "n": 377,
+    "fp": 0,
+    "hit": 356,
+    "mae": 0.21068680370789455,
+    "large": 1
+   },
+   "total": {
+    "n": 798,
+    "fp": 0,
+    "hit": 750,
+    "mae": 0.19704825529885991,
+    "large": 5
+   },
+   "extra": {
+    "n": 18,
+    "fp": 0,
+    "hit": 14,
+    "mae": 0.32750134249745766,
+    "large": 1
+   },
+   "timeOptions": [
+    {
+     "n": 18,
+     "fp": 0,
+     "hit": 15,
+     "mae": 0.3357902425645467,
+     "large": 1
+    },
+    {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.333898513071352,
+     "large": 1
+    },
+    {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.32750134249745766,
+     "large": 1
+    },
+    {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.3221016355851918,
+     "large": 1
+    },
+    {
+     "n": 18,
+     "fp": 0,
+     "hit": 13,
+     "mae": 0.33941619302409154,
+     "large": 1
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 5,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.42249580090992767,
+     "large": 1
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.15744903622744535,
+     "large": 0
+    },
+    "161": {
+     "n": 2,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.5458928747148732,
+     "large": 0
+    },
+    "167": {
+     "n": 8,
+     "fp": 0,
+     "hit": 7,
+     "mae": 0.27730153778656463,
+     "large": 0
+    }
+   },
+   "without": {
+    "veto anterior": {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.32750134249745766,
+     "large": 1
+    },
+    "seguimiento insuficiente": {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.32750134249745766,
+     "large": 1
+    },
+    "fuera del especialista lento": {
+     "n": 19,
+     "fp": 0,
+     "hit": 15,
+     "mae": 0.33407001695426247,
+     "large": 1
+    },
+    "sin apoyo previo": {
+     "n": 60,
+     "fp": 3,
+     "hit": 34,
+     "mae": 0.5382865971935629,
+     "large": 6
+    },
+    "contraste regional insuficiente": {
+     "n": 153,
+     "fp": 0,
+     "hit": 110,
+     "mae": 0.3792106381727323,
+     "large": 8
+    },
+    "detención compatible": {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.32750134249745766,
+     "large": 1
+    },
+    "sensibilidad óptica": {
+     "n": 19,
+     "fp": 0,
+     "hit": 15,
+     "mae": 0.3253615288207583,
+     "large": 1
+    },
+    "incertidumbre compartida": {
+     "n": 18,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.32750134249745766,
+     "large": 1
+    },
+    "relojes discordantes": {
+     "n": 19,
+     "fp": 0,
+     "hit": 14,
+     "mae": 0.34321908939570894,
+     "large": 1
+    },
+    "falta confirmación tardía": {
+     "n": 21,
+     "fp": 0,
+     "hit": 16,
+     "mae": 0.35894536318675907,
+     "large": 2
+    }
+   }
+  }
+ },
+ "selected": "limitada"
+}

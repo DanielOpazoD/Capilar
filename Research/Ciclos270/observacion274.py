@@ -62,7 +62,6 @@ def fit(x, y, p):
     cov = np.cov(nuisance.T)
     # Solo se interviene en direcciones originadas por cambios ópticos en entrenamiento.
     tmp = np.linalg.cholesky(cov + 0.03 * np.eye(len(cov)))
-    n = len(x)
     radius = np.sqrt(np.sum((np.linalg.solve(tmp, a.T).T) ** 2, 1) / a.shape[1])
     # Dos signos de cada dirección de error compartido
     w, u = np.linalg.eigh(delt.T @ delt / len(delt))

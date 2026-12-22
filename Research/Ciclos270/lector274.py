@@ -1,0 +1,119 @@
+"""Candidato de investigación y sus comparadores en un único instante de decisión."""
+
+from pathlib import Path
+import numpy as np
+from estado import state
+from color247 import obs
+from contraste248 import summary
+from evidencia274 import test
+from rutas270 import ROOT, read
+from regla274 import decide
+from acuerdo264 import event as agreement
+
+
+def batch(a, raw):
+    if raw.shape != (len(a["profile"]), 39, 150, 4) or not np.isfinite(raw).all():
+        raise ValueError("Retícula inválida")
+    bundle, prior = test(a, raw)
+    a = bundle["a"]
+    ok, date, tests, scores = decide(**bundle, rule=read(ROOT / "Regla274.json"))
+    if not np.isfinite(scores).all():
+        raise ValueError("Perfil no finito")
+    out = []
+    for i, geom in enumerate(a["geom"]):
+
+        def event(accept, t):
+            if not geom or not accept[i]:
+                return None
+            onset = float(a["start"][i])
+            return dict(t90=float(t[i]), onset=onset, at=onset + 9.9)
+
+        why = (
+            "geometría"
+            if not geom
+            else "previa"
+            if a["admitted"][i]
+            else "adicional"
+            if ok[i]
+            else next(k for k, v in tests.items() if not v[i])
+        )
+        row = {
+            "256": event(a["from256"], prior),
+            "262": event(a["from262"], a["proposed"]),
+            "268": event(bundle["ok268"], bundle["time268"]),
+            "274": event(ok, date),
+            "via": why,
+            "scores": [round(float(v), 7) for v in scores[i]],
+        }
+        row["264"] = agreement(row)
+        out.append(row)
+    return out
+
+
+def analyze(path):
+    import torch
+    from sello274 import verify
+    from lector232 import analyze as video
+    from local142 import registered
+    from datos186 import transform
+    from atlas181 import detail
+    from preparar245 import inputs, previous
+    from lector244 import batch as old
+    from verde240 import profile
+
+    torch.set_num_threads(1)
+    verify()
+    r = video(Path(path))
+    if "checks232" not in r:
+        return {"274": None, "via": r.get("route232", "registro insuficiente")}
+    raw, start = registered(Path(path))
+    if raw is None:
+        return {"274": None, "via": "registro insuficiente"}
+    a = dict(
+        **inputs([r]),
+        x=transform(detail(raw[None])),
+        geom=np.array([True]),
+        start=np.array([start]),
+    )
+    raw = raw[None].astype("e")
+    v = profile(raw, a["base"])
+    p = previous(a)
+    b = old(a, v, p)[0]
+    tick = b["244"]
+    fields, aux = obs(raw)
+    a.update(
+        pred244=np.array([bool(tick)]),
+        date244=np.array([tick["t90"]]) if tick else a["base"],
+        q238=p["tests"],
+        green=v["margin"],
+        quality=v["available"],
+        fields=fields,
+        aux=aux,
+        risks244=np.array([b["riesgos"]]),
+    )
+    return dict(batch(state(a, summary(raw)), raw)[0], **{"244": tick})
+
+
+def show(r):
+    if not r["274"]:
+        return "Sin cifra · " + r["via"]
+    t = r["274"]["t90"]
+    return "≥8 s" if t >= 8 else f"{t:.2f} s".replace(".", ",")
+
+
+if __name__ == "__main__":
+    from anatomia222 import c
+    import argparse
+
+    p = argparse.ArgumentParser(description="T90 experimental del pulpejo")
+    p.add_argument("video", type=Path)
+    path = p.parse_args().video
+    try:
+        times, _ = c.atlas80.decode(path)
+        print("Investigación · Capilar 274")
+        if not len(times) or times[-1] < 9.9:
+            print("Sin cifra · Faltan 9,9 s de observación tras la retirada")
+        else:
+            print(show(analyze(path)))
+    except (ValueError, FileNotFoundError) as err:
+        p.exit(2, f"Sin cifra · {err}\n")
