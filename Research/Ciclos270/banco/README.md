@@ -34,3 +34,16 @@ El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay 
 [ConfirmacionEntradas.json](ConfirmacionEntradas.json) recoge 48 manos, 21 con guante y 27 sin guante. Las 192 recuperaciones se acompañan de 84 detenciones bruscas y 108 suaves. Las ocho películas de la mano 20400033 carecen de perfil. Se conservaron en el denominador. El seguimiento queda disponible en 188 recuperaciones y 188 controles. Las 768 combinaciones entre recuperación y control de una misma mano muestran diferencias de archivo. Las 752 con ambos perfiles son distintas también en el rastreo, el atlas y los campos numéricos.
 
 La [verificación visual](Escenas.json) comparó el primer fotograma de 15.936 MP4 a la resolución del rastreador. Las películas de cada mano comparten la misma imagen inicial y las 1.984 manos simuladas tienen imágenes iniciales diferentes.
+
+## Integridad del examen 275
+
+[Integridad.json](Integridad.json) y [Previos.json](Previos.json) documentan la disponibilidad de las señales antes de evaluar al lector. El denominador de la cobertura de T90 sigue incluyendo las recuperaciones sin perfil.
+
+| Grupo | Recuperaciones con perfil | Controles con perfil | Total con perfil |
+|---|---:|---:|---:|
+| Principal 173 | 380/384 | 567/576 | 947/960 |
+| Deriva | 94/96 | 94/96 | 188/192 |
+| Reto lento | 376/384 | 376/384 | 752/768 |
+| Total | 850/864 | 1.037/1.056 | 1.887/1.920 |
+
+Las 33 películas sin perfil pertenecen a ocho manos. Se conservaron perfiles para 472 de las 480 recuperaciones de 6 a menos de 8 segundos. Las 1.920 películas tienen claves y huellas distintas sin coincidencia con el historial comprobado. El [cotejo por parejas](Parejas.json) incluye 4.032 combinaciones con archivos distintos y 3.952 con ambos perfiles disponibles. En estas últimas hubo diferencias en el rastreo, el atlas y los campos numéricos de la película completa. El [estudio de visibilidad](Visibilidad.md) muestra cuándo aparecen las primeras diferencias y qué parte de ellas sobrevive a la compresión.
