@@ -1,0 +1,83 @@
+{
+  "cycle": 300,
+  "build": 0,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "a566acf915a5c50b17834053886cb97ad901e3602a81e955a515d825d848b84e",
+    "model": "965b09eeb1063b0be6f78e313ced19fb6d028cff02d5a76c3bb30674452f4fc3",
+    "input": "60f5e72fef74f073880de64d09586d5677955d9fb8e443b6427d5b56b4ea290d"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 96.6935,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 108.44702608278021,
+      "workerStartsFromRequest": [
+        31.618,
+        32.521
+      ],
+      "workerTrainingSeconds": [
+        55.627,
+        60.887
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 180.25675,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 189.6248737089336,
+      "workerStartsFromRequest": [
+        69.202,
+        77.599
+      ],
+      "workerTrainingSeconds": [
+        88.851,
+        100.191
+      ]
+    }
+  ],
+  "networks": 8,
+  "peak": 4,
+  "overlapSeconds": 10.392077684402466,
+  "presentations": 1766400,
+  "steps": 18400,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.16101887535,
+  "usdWithWait": 0.1732990025389024,
+  "verified": true,
+  "buildTimes": {
+    "default": 0,
+    "fast": 0
+  },
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 1,
+      "accounts": 1
+    }
+  },
+  "priorEstimateUSD": 30.929185562965124,
+  "seriesEstimateUSD": 31.102484565504025,
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "usdPerSecond": 0.0002907
+}
