@@ -1,0 +1,505 @@
+{
+  "input": "2ffeccc2b7362b26415864f828c74c22cc28c33b698bdd87df5c81df3497edd1",
+  "matrix": "df68b983ae065c63cde53691024135b5dbbe616d423958ea40fa6afc4490cb86",
+  "weights": [
+    "056c9cf08a358546697f54739b4368d65a8c62abb4dfa0eacfb52abb477bd3c0",
+    "f94fab7997248654f17b7142d7e5398aec90641499153f0bd10f7ef649ca3052"
+  ],
+  "script": "d6d5198d0f88ebd5d9c3f8b3e62696f6d91cdbbf0689351b5df244543ac6fcb9",
+  "stress": "dab26a0181c5eb7d78181c0ee9fe5e4935d0982d33d83e86fea683c6cdf0ef3b",
+  "tests": {
+    "clean": {
+      "hits": 465,
+      "over90": 7,
+      "mae": 0.7186274759925976,
+      "slow": {
+        "n": 288,
+        "hits": 189,
+        "mae": 0.44245077213064155,
+        "bias": 0.06277147644894687,
+        "ordered": 271,
+        "medianGap": 0.5540143915528746,
+        "correctAndHigh": 92,
+        "controlHigh": 3,
+        "contradictions": 204,
+        "joint": 91
+      }
+    },
+    "levels": {
+      "hits": 462,
+      "over90": 5,
+      "mae": 0.7358716677659921,
+      "slow": {
+        "n": 288,
+        "hits": 190,
+        "mae": 0.44683129337864347,
+        "bias": 0.025699040705354552,
+        "ordered": 264,
+        "medianGap": 0.5428367300121612,
+        "correctAndHigh": 89,
+        "controlHigh": 3,
+        "contradictions": 204,
+        "joint": 87
+      }
+    },
+    "temporal": {
+      "hits": 465,
+      "over90": 7,
+      "mae": 0.7191248758493766,
+      "slow": {
+        "n": 288,
+        "hits": 187,
+        "mae": 0.4411330139601125,
+        "bias": 0.06707723337839203,
+        "ordered": 271,
+        "medianGap": 0.550126792733426,
+        "correctAndHigh": 92,
+        "controlHigh": 3,
+        "contradictions": 200,
+        "joint": 91
+      }
+    },
+    "combined": {
+      "hits": 461,
+      "over90": 5,
+      "mae": 0.7372190841229259,
+      "slow": {
+        "n": 288,
+        "hits": 191,
+        "mae": 0.4454157687258051,
+        "bias": 0.03044616943241675,
+        "ordered": 263,
+        "medianGap": 0.5478022003381522,
+        "correctAndHigh": 91,
+        "controlHigh": 3,
+        "contradictions": 202,
+        "joint": 89
+      }
+    },
+    "halo": {
+      "hits": 423,
+      "over90": 2,
+      "mae": 0.7504828101269494,
+      "slow": {
+        "n": 288,
+        "hits": 176,
+        "mae": 0.4655167838057197,
+        "bias": 0.06986507277770868,
+        "ordered": 272,
+        "medianGap": 0.5246675980903284,
+        "correctAndHigh": 67,
+        "controlHigh": 1,
+        "contradictions": 141,
+        "joint": 67
+      }
+    },
+    "shaft": {
+      "hits": 456,
+      "over90": 8,
+      "mae": 0.7264052985498598,
+      "slow": {
+        "n": 288,
+        "hits": 192,
+        "mae": 0.45392512248208017,
+        "bias": -0.1519360999645496,
+        "ordered": 273,
+        "medianGap": 0.5102047713938775,
+        "correctAndHigh": 111,
+        "controlHigh": 6,
+        "contradictions": 175,
+        "joint": 110
+      }
+    },
+    "both": {
+      "hits": 432,
+      "over90": 6,
+      "mae": 0.7611119167777569,
+      "slow": {
+        "n": 288,
+        "hits": 181,
+        "mae": 0.4782428466478002,
+        "bias": -0.19702840346391323,
+        "ordered": 273,
+        "medianGap": 0.517664297163055,
+        "correctAndHigh": 89,
+        "controlHigh": 4,
+        "contradictions": 134,
+        "joint": 89
+      }
+    },
+    "low": {
+      "hits": 411,
+      "over90": 5,
+      "mae": 0.8007916652041881,
+      "slow": {
+        "n": 288,
+        "hits": 179,
+        "mae": 0.4763685917826464,
+        "bias": -0.09129317559928515,
+        "ordered": 268,
+        "medianGap": 0.36698098667187196,
+        "correctAndHigh": 78,
+        "controlHigh": 5,
+        "contradictions": 171,
+        "joint": 77
+      }
+    },
+    "jitter": {
+      "hits": 474,
+      "over90": 8,
+      "mae": 0.7230806114340298,
+      "slow": {
+        "n": 288,
+        "hits": 193,
+        "mae": 0.4459279100795332,
+        "bias": 0.03782597761689029,
+        "ordered": 271,
+        "medianGap": 0.5491422794676453,
+        "correctAndHigh": 94,
+        "controlHigh": 4,
+        "contradictions": 207,
+        "joint": 92
+      }
+    },
+    "lowJitter": {
+      "hits": 405,
+      "over90": 5,
+      "mae": 0.8034993307405918,
+      "slow": {
+        "n": 288,
+        "hits": 174,
+        "mae": 0.4845067758325496,
+        "bias": -0.1210700467724819,
+        "ordered": 268,
+        "medianGap": 0.37530288235311815,
+        "correctAndHigh": 81,
+        "controlHigh": 5,
+        "contradictions": 178,
+        "joint": 80
+      }
+    },
+    "quarter": {
+      "hits": 339,
+      "over90": 5,
+      "mae": 0.9141641267955909,
+      "slow": {
+        "n": 288,
+        "hits": 149,
+        "mae": 0.603221372064286,
+        "bias": -0.32436256581007655,
+        "ordered": 269,
+        "medianGap": 0.30341721979942093,
+        "correctAndHigh": 65,
+        "controlHigh": 4,
+        "contradictions": 206,
+        "joint": 64
+      }
+    },
+    "quarterNoise": {
+      "hits": 344,
+      "over90": 6,
+      "mae": 0.9175072149522823,
+      "slow": {
+        "n": 288,
+        "hits": 149,
+        "mae": 0.6160705505505578,
+        "bias": -0.35510506090493504,
+        "ordered": 268,
+        "medianGap": 0.29520395637958785,
+        "correctAndHigh": 65,
+        "controlHigh": 5,
+        "contradictions": 206,
+        "joint": 63
+      }
+    },
+    "fade": {
+      "hits": 432,
+      "over90": 38,
+      "mae": 0.7677113917261545,
+      "slow": {
+        "n": 288,
+        "hits": 188,
+        "mae": 0.4515403642058369,
+        "bias": -0.09136209722268346,
+        "ordered": 267,
+        "medianGap": 0.2855545529084292,
+        "correctAndHigh": 105,
+        "controlHigh": 25,
+        "contradictions": 392,
+        "joint": 92
+      }
+    },
+    "weakGreen": {
+      "hits": 379,
+      "over90": 17,
+      "mae": 0.8621257517329443,
+      "slow": {
+        "n": 288,
+        "hits": 162,
+        "mae": 0.5697914454071489,
+        "bias": -0.4064313673989555,
+        "ordered": 269,
+        "medianGap": 0.33836758382598475,
+        "correctAndHigh": 94,
+        "controlHigh": 10,
+        "contradictions": 164,
+        "joint": 90
+      }
+    },
+    "switch": {
+      "hits": 431,
+      "over90": 12,
+      "mae": 0.7690538427199751,
+      "slow": {
+        "n": 288,
+        "hits": 183,
+        "mae": 0.4491101450473771,
+        "bias": -0.19634812046361583,
+        "ordered": 273,
+        "medianGap": 0.5180504880017103,
+        "correctAndHigh": 102,
+        "controlHigh": 6,
+        "contradictions": 209,
+        "joint": 101
+      }
+    },
+    "reverse": {
+      "hits": 419,
+      "over90": 3,
+      "mae": 0.7616285930211238,
+      "slow": {
+        "n": 288,
+        "hits": 166,
+        "mae": 0.5342437107894873,
+        "bias": 0.05556511882458275,
+        "ordered": 272,
+        "medianGap": 0.45878074695353277,
+        "correctAndHigh": 59,
+        "controlHigh": 1,
+        "contradictions": 123,
+        "joint": 59
+      }
+    },
+    "greenPlus": {
+      "hits": 407,
+      "over90": 1,
+      "mae": 0.7920674028450537,
+      "slow": {
+        "n": 288,
+        "hits": 158,
+        "mae": 0.545166470398221,
+        "bias": 0.2687901719519815,
+        "ordered": 272,
+        "medianGap": 0.42791513176737306,
+        "correctAndHigh": 39,
+        "controlHigh": 0,
+        "contradictions": 181,
+        "joint": 39
+      }
+    },
+    "greenMinus": {
+      "hits": 438,
+      "over90": 23,
+      "mae": 0.7592371066950325,
+      "slow": {
+        "n": 288,
+        "hits": 175,
+        "mae": 0.5079245609877372,
+        "bias": -0.29188293886418065,
+        "ordered": 273,
+        "medianGap": 0.5012308082640649,
+        "correctAndHigh": 115,
+        "controlHigh": 9,
+        "contradictions": 221,
+        "joint": 114
+      }
+    },
+    "greenPulse": {
+      "hits": 450,
+      "over90": 7,
+      "mae": 0.7310749774861953,
+      "slow": {
+        "n": 288,
+        "hits": 176,
+        "mae": 0.4666972197390726,
+        "bias": 0.1496828785717827,
+        "ordered": 271,
+        "medianGap": 0.4829598488312876,
+        "correctAndHigh": 84,
+        "controlHigh": 4,
+        "contradictions": 178,
+        "joint": 83
+      }
+    },
+    "greenHalo": {
+      "hits": 430,
+      "over90": 3,
+      "mae": 0.7435263555414551,
+      "slow": {
+        "n": 288,
+        "hits": 166,
+        "mae": 0.47897992466826683,
+        "bias": 0.21446672062760447,
+        "ordered": 271,
+        "medianGap": 0.49997464360365623,
+        "correctAndHigh": 54,
+        "controlHigh": 1,
+        "contradictions": 180,
+        "joint": 54
+      }
+    },
+    "greenShaft": {
+      "hits": 475,
+      "over90": 11,
+      "mae": 0.7190041062210423,
+      "slow": {
+        "n": 288,
+        "hits": 195,
+        "mae": 0.43933280325049856,
+        "bias": -0.01753170415293731,
+        "ordered": 272,
+        "medianGap": 0.5807870645890405,
+        "correctAndHigh": 104,
+        "controlHigh": 5,
+        "contradictions": 198,
+        "joint": 103
+      }
+    },
+    "greenSwitch": {
+      "hits": 425,
+      "over90": 3,
+      "mae": 0.785842747472663,
+      "slow": {
+        "n": 288,
+        "hits": 182,
+        "mae": 0.44759327642320673,
+        "bias": 0.015656992274672734,
+        "ordered": 271,
+        "medianGap": 0.4873483818348179,
+        "correctAndHigh": 74,
+        "controlHigh": 2,
+        "contradictions": 192,
+        "joint": 74
+      }
+    },
+    "gradient": {
+      "hits": 456,
+      "over90": 7,
+      "mae": 0.7443210263395754,
+      "slow": {
+        "n": 288,
+        "hits": 190,
+        "mae": 0.46608987751254893,
+        "bias": 0.04274816788700013,
+        "ordered": 270,
+        "medianGap": 0.5162172134995768,
+        "correctAndHigh": 90,
+        "controlHigh": 4,
+        "contradictions": 198,
+        "joint": 89
+      }
+    },
+    "global": {
+      "hits": 255,
+      "over90": 100,
+      "mae": 1.4379916758284492,
+      "slow": {
+        "n": 288,
+        "hits": 84,
+        "mae": 1.4128314694214714,
+        "bias": -0.7384624733271453,
+        "ordered": 240,
+        "medianGap": 0.054567084475885874,
+        "correctAndHigh": 41,
+        "controlHigh": 45,
+        "contradictions": 267,
+        "joint": 23
+      }
+    },
+    "glint": {
+      "hits": 378,
+      "over90": 10,
+      "mae": 0.8906703605451757,
+      "slow": {
+        "n": 288,
+        "hits": 151,
+        "mae": 0.5838178219122171,
+        "bias": -0.031021236815068645,
+        "ordered": 265,
+        "medianGap": 0.40544957268052695,
+        "correctAndHigh": 67,
+        "controlHigh": 5,
+        "contradictions": 209,
+        "joint": 66
+      }
+    },
+    "ring": {
+      "hits": 456,
+      "over90": 6,
+      "mae": 0.7245777973150815,
+      "slow": {
+        "n": 288,
+        "hits": 184,
+        "mae": 0.4448469156970681,
+        "bias": 0.10119600317025644,
+        "ordered": 272,
+        "medianGap": 0.5301609073123137,
+        "correctAndHigh": 84,
+        "controlHigh": 2,
+        "contradictions": 197,
+        "joint": 83
+      }
+    },
+    "glintRing": {
+      "hits": 372,
+      "over90": 7,
+      "mae": 0.9169528556848342,
+      "slow": {
+        "n": 288,
+        "hits": 154,
+        "mae": 0.592612190542557,
+        "bias": -0.017322723202562756,
+        "ordered": 263,
+        "medianGap": 0.35887814774852633,
+        "correctAndHigh": 58,
+        "controlHigh": 3,
+        "contradictions": 206,
+        "joint": 57
+      }
+    },
+    "occluded": {
+      "hits": 347,
+      "over90": 34,
+      "mae": 1.0586478860351054,
+      "slow": {
+        "n": 288,
+        "hits": 120,
+        "mae": 0.8905740274890397,
+        "bias": -0.6770649989733436,
+        "ordered": 269,
+        "medianGap": 0.37531174171387377,
+        "correctAndHigh": 58,
+        "controlHigh": 10,
+        "contradictions": 265,
+        "joint": 58
+      }
+    },
+    "hiddenQuality": {
+      "hits": 301,
+      "over90": 51,
+      "mae": 1.2144733802402001,
+      "slow": {
+        "n": 288,
+        "hits": 99,
+        "mae": 1.083605873853085,
+        "bias": -0.778295938610008,
+        "ordered": 271,
+        "medianGap": 0.3064403992861877,
+        "correctAndHigh": 38,
+        "controlHigh": 16,
+        "contradictions": 297,
+        "joint": 38
+      }
+    }
+  }
+}
