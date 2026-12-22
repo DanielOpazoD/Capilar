@@ -14,7 +14,7 @@ def design(f, curved, omit=None, only=None):
     )
 
 
-def fit(x, y, p, strength):
+def fit(x, y, p, strength, intervention=None):
     mu = x.mean(0)
     sd = x.std(0).clip(0.001)
     a = np.column_stack([((x - mu) / sd).clip(-4, 4), np.ones(len(x))])
@@ -32,6 +32,10 @@ def fit(x, y, p, strength):
         b = a[i] - a[j]
         gram += penalty * (b.T @ b)
         rhs += penalty * (b.T @ (y[i] - y[j]))
+    if intervention is not None:
+        changed = ((intervention - mu) / sd).clip(-4, 4)
+        delta = changed - a[:, :-1]
+        gram[:-1, :-1] += 2 * (delta.T @ delta)
     gram += np.eye(len(gram)) * (len(a) * 0.03)
     gram[-1, -1] -= len(a) * 0.03
     beta = np.linalg.solve(gram, rhs)
