@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 244 · Evaluación del T90</title>
+<style>
+:root{--ink:#132e3c;--mute:#4b6371;--green:#006c60;--fog:#f2f6f6;--line:#d4e0e1;--warm:#cd8531;--gray:#dce5e6}
+*{box-sizing:border-box}body{margin:0;background:var(--fog);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1060px;margin:auto;padding:0 26px}header,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-top:23px;padding-bottom:18px}header strong{font-size:19px;display:flex;align-items:center;gap:9px}svg{background:var(--green);border-radius:9px}
+header span,.kicker{font-weight:650;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green)}
+article,section{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:17px}
+article{background:#102e3c;color:white;border:none;padding:30px 32px}article .kicker{color:#8de0ce}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;line-height:1.16;margin:8px 0 13px}article p{max-width:790px;color:#dfebef}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.25}h3{font-size:16px}
+small,.small,footer{font-size:14px;color:var(--mute)}.small{margin:9px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:23px;border-top:1px solid #395761;padding-top:18px}.metrics strong{display:block;font-size:29px;letter-spacing:-.75px;color:white}.metrics span{color:#c0d4da;font-size:14px}
+select,button{color:var(--ink);font:inherit;font-weight:600;background:white;border:1px solid #b0c5c9;border-radius:9px;padding:9px 12px;cursor:pointer;font-size:14px;max-width:100%}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+nav{gap:5px;justify-content:flex-start}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e4993e;outline-offset:2px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}th{color:var(--mute);font-size:13px;font-weight:570}th,td{padding:11px 8px;border-bottom:1px solid #e6eded}th:first-child,td:first-child{text-align:left;font-weight:650}
+tr.active{background:#e3f5ef;color:#005b51}td span{display:none}
+.note{padding:12px 14px;background:#eff6f6;color:#274c55;border-radius:10px;margin-top:16px;font-size:14px}
+.rail{background:var(--gray);height:12px;display:flex;border-radius:4px;overflow:hidden}.rail i{background:var(--green)}.rail b{background:var(--warm)}
+.graph{margin:17px 0 6px}.bar{display:grid;grid-template-columns:126px 1fr 98px;align-items:center;gap:14px;font-size:14px;margin:15px 0}.bar strong{text-align:right}
+.key{display:flex;flex-wrap:wrap;gap:6px 17px}.key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two section{min-width:0}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-size:14px;color:var(--mute)}summary{cursor:pointer;font-weight:650;color:var(--ink)}details p{margin-top:10px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600}footer{padding-bottom:32px}footer p{margin-top:14px}
+@media(max-width:760px){header,main,footer{padding-left:13px;padding-right:13px}article,section{padding:18px}header span{font-size:10px}.two{display:block}.metrics{grid-template-columns:1fr;gap:9px}.metrics div{display:flex;align-items:baseline;gap:8px}.metrics strong{font-size:20px}.metrics span{font-size:12px}.bar{gap:7px;grid-template-columns:85px 1fr 70px;font-size:12px}.between select{width:100%}#comparison thead{display:none}#comparison tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:8px 0}#comparison td{display:block;padding:5px;text-align:left;border:none;font-size:14px}#comparison td:first-child{grid-column:1/-1;color:var(--green)}td span{display:block;font-size:11px;color:var(--mute)}th,td{font-size:13px;padding:8px 4px}.small,small{font-size:13px}button{padding:8px 9px}}
+</style>
+<header><strong><svg width="28" height="28" aria-hidden="true"><path d="M6 20C14 20 8 8 18 8H22" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>Capilar 244</strong><span>Laboratorio · Simulación</span></header>
+<main>
+<article><div class="kicker">Examen 245 · 240 manos simuladas</div>
+<h1>Seis aciertos más frente al 232</h1>
+<p>De 864 recuperaciones, el lector dio 213 tiempos y dejó 651 sin cifra. Acertó en 196, el mismo número que el 238. La diferencia entre ambos está en los casos que admiten y en cómo calculan el tiempo.</p>
+<div class="metrics"><div><strong>24,65 %</strong><span>con tiempo entre las recuperaciones</span></div><div><strong>92,02 %</strong><span>de esos tiempos con error &lt;0,50 s</span></div><div><strong>0 / 1.056</strong><span>controles con falso positivo</span></div></div></article>
+<section><div class="between"><h2>Comparar lectores</h2><select id="bank" aria-label="Conjunto de videos"></select></div>
+<p class="small" id="total" aria-live="polite"></p>
+<table id="comparison"><thead><tr><th>Motor</th><th>Válidas</th><th>Cobertura</th><th>Aciertos</th><th>% en válidas</th><th>Error medio</th><th>FP</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="comment" class="note"></p>
+<details><summary>Cómo leer las cifras</summary><p>El T90 mide el tiempo desde el inicio de la retirada del operador al 90 % de recuperación del color simulado en el mismo pulpejo. El análisis mira hasta 9,9 s después de la retirada estimada. Una cifra válida requiere cruce real antes de emitirla. Un acierto requiere además error absoluto menor de 0,50 s. El error medio es el promedio de los errores absolutos entre las cifras válidas.</p>
+<p>La cobertura es la fracción de recuperaciones con cifra válida. Un falso positivo (FP) es una cifra en un control o emitida antes del cruce real. Las franjas de tiempo solo incluyen recuperaciones. Una abstención por sí sola no significa «≥8 s». El acuerdo combina decisiones a tres plazos y conserva los tiempos admitidos del 232.</p></details>
+</section>
+<section><div class="between"><h2>¿Qué duraciones se leen mejor?</h2><nav id="motors" aria-label="Lector para comparar duraciones"></nav></div>
+<p class="small">Examen nuevo · Aciertos sobre todas las recuperaciones de cada duración.</p>
+<div class="graph" id="bars" aria-live="polite"></div>
+<div class="key small"><span style="--c:var(--green)">Error &lt;0,50 s</span><span style="--c:var(--warm)">Error ≥0,50 s</span><span style="--c:var(--gray)">Sin cifra</span></div>
+<p class="note">Entre 6 y 8 s, el 244 dio 106 tiempos y acertó en 97. El 238 dio 104 y acertó en 98. A partir de 8 s solo hay tres cifras válidas por lector.</p></section>
+<div class="two"><section><h2>Por qué el 244 esperó</h2><p class="small">Primer motivo para dejar sin cifra 651 recuperaciones del examen.</p><div id="missing"></div><p class="small">En 260 de las 374 omisiones entre 6 y 8 s, el motor no pudo confirmar el cruce.</p></section>
+<section><h2>¿De qué color es el reposo?</h2><p class="small">Prueba secundaria del verde aislado, con la misma regla de tres señales entre cinco.</p>
+<table><thead><tr><th>Referencia</th><th>Aciertos</th><th>FP</th></tr></thead><tbody id="green"></tbody></table>
+<p class="small">Dar por recuperado el color final hace que muchas detenciones parezcan un cruce. Incluso con reposo previo, el verde por sí solo deja pasar demasiados controles.</p>
+<p class="note">Una recuperación de 6,90 s y una detención produjeron archivos idénticos. El lector se abstuvo en ambas por geometría.</p></section></div>
+<section><h2>Qué cambia respecto de la regla anterior</h2><p class="small">De los seis aciertos adicionales frente al 232, cinco provenían del acuerdo entre plazos. El sexto lo aportó la nueva regla. Entre los videos históricos quedan tres falsos positivos, todos compartidos con ese acuerdo. En el examen nuevo, la diferencia de error medio respecto del 232 es de −0,0024 s. El intervalo del 95 % por mano abarca de −0,0076 a +0,0011 s.</p>
+<details><summary>Verificación y límites</summary><p>La regla y los pesos se cerraron antes de evaluar las 240 manos nuevas. Se repitieron 40 MP4 completos. Las decisiones coincidieron. El histórico incluye transcodificaciones y otros videos correlacionados. Las pruebas espaciales con fotografías reales y movimientos generados se midieron aparte.</p><p>Se trata de una comparación técnica entre simulaciones de la misma familia. Queda pendiente verificar las cifras en personas y cámaras independientes.</p></details></section>
+</main><footer><nav><a href="Tomas.csv" download>Descargar las 1.920 lecturas</a> · <a href="README.md">Informe</a> · <a href="Protocolo.md">Criterios previos</a></nav><p>Capilar 240–244 · Uso exclusivo de investigación</p></footer>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id),keys=['232','238','acuerdo','244'],nameOf=k=>k==='acuerdo'?'Acuerdo':k;
+const dec=(n,k=0)=>n==null?'—':n.toLocaleString('es-CL',{maximumFractionDigits:k,minimumFractionDigits:k}),pct=n=>n==null?'—':dec(n*100,2)+' %';
+const bank=el('bank');
+for(const [k,s] of Object.entries(data.labels))bank.add(new Option(s,k));
+function update(){
+ const k=bank.value,S=data.sets[k],v=S['244'];
+ el('total').textContent=dec(v.positive)+' recuperaciones · '+dec(v.controls)+' controles · '+dec(v.hands)+' manos simuladas';
+ el('rows').innerHTML=keys.map(m=>{const t=S[m],values=[nameOf(m),t.valid,pct(t.coverage),t.hit,pct(t.precision),t.mae==null?'—':dec(t.mae,4)+' s',t.fp];
+ return '<tr class="'+(m==='244'?'active':'')+'">'+values.map((x,i)=>'<td>'+(i?'<span>'+['','Válidas','Cobertura','Aciertos','% en válidas','Error medio','FP'][i]+'</span>':'')+x+'</td>').join('')+'</tr>'}).join('');
+ el('comment').textContent='Capilar 244 acertó en '+pct(v.hit/v.positive)+' de todas las recuperaciones. '+(v.controls===0?'Este grupo solo contiene casos con cruce.':k==='old'||k==='all'?'Se cuentan lecturas, incluidas variantes comprimidas. Los tres FP ya aparecían con el acuerdo previo.':'La pérdida de seguimiento se mantiene en el denominador.');
+}
+function plot(k){
+ Array.from(el('motors').children).forEach(b=>b.setAttribute('aria-pressed',String(k===b.value)));
+ el('bars').innerHTML=['<3 s','3 a <6 s','6 a <8 s','≥8 s'].map((label,i)=>{const t=data.sets['t'+i][k];return '<div class="bar"><span>'+label+'</span><div class="rail" role="img" aria-label="'+t.hit+' aciertos, '+(t.valid-t.hit)+' errores, '+(t.positive-t.valid)+' sin cifra"><i style="width:'+100*t.hit/t.positive+'%"></i><b style="width:'+100*(t.valid-t.hit)/t.positive+'%"></b></div><strong>'+t.hit+' / '+t.positive+'</strong></div>'}).join('');
+}
+keys.forEach(k=>{const b=document.createElement('button');b.textContent=nameOf(k);b.value=k;b.onclick=()=>plot(k);el('motors').append(b)});
+el('missing').innerHTML=Object.entries(data.reasons).sort((a,b)=>b[1]-a[1]).map(([s,n])=>'<div class="between small"><span>'+s.charAt(0).toUpperCase()+s.slice(1)+'</span><strong>'+n+'</strong></div>').join('');
+el('green').innerHTML=['reposo','extremo'].map((k,i)=>'<tr><td>'+['Antes de presionar','Último segundo'][i]+'</td><td>'+data.optical[k].hit+'</td><td>'+data.optical[k].fp+'</td></tr>').join('');
+bank.onchange=update;update();plot('244');
+</script></html>
