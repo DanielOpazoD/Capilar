@@ -28,3 +28,7 @@ El historial se amplía con el 257 antes de comprobar la nueva confirmación. Su
 `Parejas.json` comprueba todas las combinaciones entre una recuperación y un control de la misma mano, aunque puedan tener distintas perturbaciones. Se cotejan los bytes por huella, los 150 puntos registrados con el origen temporal, los 192 descriptores del atlas por ventana y los 23 campos numéricos sin las claves. En material idéntico se exige que las entradas numéricas sean iguales. Si falta un perfil, esa combinación queda fuera del cotejo de señales.
 
 El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay además un subconjunto con la misma escena, la misma intervención y el mismo principio de curva. Se trata en [Gemelos.md](Gemelos.md). Las parejas no constituyen observaciones independientes. Tampoco la separación técnica entre bancos de un mismo simulador establece generalización a pacientes reales.
+
+## Comprobación independiente de 48 manos
+
+[ConfirmacionEntradas.json](ConfirmacionEntradas.json) recoge las 384 películas con perfil, 23 manos con guante y 25 sin guante. Los 192 controles incluyen 132 detenciones bruscas y 60 suaves. La comparación de las 768 combinaciones de recuperación y control dentro de la misma mano encontró diferencias en las cuatro representaciones estudiadas. La separación por semilla, clave y huella incluye el examen 257.
