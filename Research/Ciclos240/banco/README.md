@@ -24,3 +24,11 @@ Antes de iniciar una reproducción, `auditar245.py --diseno` coteja las semillas
 La extensión del 239 contiene 576 claves y 575 MP4 diferentes. Se verifican las huellas de los 576 originales contra los manifiestos por mano y la lista histórica. Dos registros de la mano 14500025 corresponden a archivos idénticos byte a byte en las posiciones 0 y 1. Se conservan ambas claves y una sola huella. Las predicciones históricas de esa lista no se utilizan en la auditoría.
 
 Una vez preparados los videos, `auditar245.py` verifica nuevamente la separación de semillas, claves y archivos. Comprueba la identidad de las escenas emparejadas, los manifiestos, la reconstrucción de las 13 zonas a iluminación fija y la alineación de los tres grupos con las curvas observadas. La auditoría conserva los pares internos indistinguibles y verifica que sus entradas de imagen sean iguales. Los recortes del 239 quedan fuera del nuevo banco.
+
+## Identidad de la imagen de entrada
+
+`escenas245.py` decodifica desde el MP4 la primera imagen de cada secuencia de los exámenes 239, Extra 239 y 245. La reduce a 48 × 80 píxeles con el mismo algoritmo del rastreador y coteja la huella de esos píxeles. Exige coincidencia exacta entre versiones de la misma mano y separación entre manos distintas de los tres grupos. Este control detectaría una primera imagen reutilizada aunque se modificaran los nombres o metadatos del contenedor. No detecta semejanzas parciales ni garantiza independencia entre simuladores de la misma familia.
+
+Además, contrasta la resolución vertical, el origen del primer fotograma y la frecuencia declarada de 30 fps. A partir del número de cuadros indicado en el contenedor comprueba que el último corresponde a 10 s después de iniciarse la retirada programada. Estos 10 s describen el tiempo de grabación tras la retirada.
+
+Se incluyen ocho pruebas unitarias. Cuatro proceden del 239 y comprueban la validez de los campos de entrada y del contraste por región. Las restantes verifican la identidad dentro de una mano y detectan el intercambio de imágenes entre manos, el cambio de imagen inicial dentro de una misma familia y el desplazamiento del reloj en un fotograma.
