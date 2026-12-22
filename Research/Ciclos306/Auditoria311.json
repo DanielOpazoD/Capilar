@@ -1,0 +1,1446 @@
+{
+  "parity": {
+    "checked": 40,
+    "required": 26,
+    "maxDiff": 9.689406077484364e-07
+  },
+  "under8": {
+    "244": 10,
+    "304": 10,
+    "310": 10
+  },
+  "families": {
+    "p0": {
+      "paired": 754,
+      "higher": 739,
+      "ties": 0,
+      "controls": 754,
+      "highControl": 4,
+      "p995": 0.9452210912108426,
+      "positives": 755,
+      "highPositive": 185,
+      "mae": 0.4803211312244082,
+      "hits": 480,
+      "large": 71,
+      "negativePairs": 374,
+      "moves": 172,
+      "maxChange": 0.9729419057257473,
+      "positivePairs": 375,
+      "medianShift": 0.2909252643585205,
+      "p90Shift": 0.8549873828887946
+    },
+    "p1": {
+      "paired": 754,
+      "higher": 742,
+      "ties": 0,
+      "controls": 754,
+      "highControl": 10,
+      "p995": 0.9758213220536709,
+      "positives": 755,
+      "highPositive": 360,
+      "mae": 0.4311175894934713,
+      "hits": 500,
+      "large": 53,
+      "negativePairs": 374,
+      "moves": 194,
+      "maxChange": 0.9534259522333741,
+      "positivePairs": 375,
+      "medianShift": 0.20639777183532715,
+      "p90Shift": 0.6996831417083741
+    },
+    "p2": {
+      "paired": 754,
+      "higher": 740,
+      "ties": 0,
+      "controls": 754,
+      "highControl": 11,
+      "p995": 0.9833221881091595,
+      "positives": 755,
+      "highPositive": 401,
+      "mae": 0.4328214727223842,
+      "hits": 511,
+      "large": 59,
+      "negativePairs": 374,
+      "moves": 159,
+      "maxChange": 0.9840626884251833,
+      "positivePairs": 375,
+      "medianShift": 0.18452215194702148,
+      "p90Shift": 0.6364359855651858
+    },
+    "p3": {
+      "paired": 754,
+      "higher": 739,
+      "ties": 0,
+      "controls": 754,
+      "highControl": 4,
+      "p995": 0.9527566571533683,
+      "positives": 755,
+      "highPositive": 375,
+      "mae": 0.42976884475237753,
+      "hits": 523,
+      "large": 52,
+      "negativePairs": 374,
+      "moves": 134,
+      "maxChange": 0.9778727845987305,
+      "positivePairs": 375,
+      "medianShift": 0.20179486274719238,
+      "p90Shift": 0.7022779941558839
+    },
+    "prob": {
+      "paired": 754,
+      "higher": 745,
+      "ties": 0,
+      "controls": 754,
+      "highControl": 4,
+      "p995": 0.9490269174054266,
+      "positives": 755,
+      "highPositive": 267,
+      "mae": 0.4244740717835488,
+      "hits": 513,
+      "large": 51,
+      "negativePairs": 374,
+      "moves": 169,
+      "maxChange": 0.9612814232932578,
+      "positivePairs": 375,
+      "medianShift": 0.2100811004638672,
+      "p90Shift": 0.6704807281494143
+    }
+  },
+  "tracking": {
+    "244": {
+      "none": 275,
+      "still": 24,
+      "motion": 14,
+      "both": 71,
+      "median": 0.1295634125933418,
+      "overHalf": 5
+    },
+    "304": {
+      "none": 266,
+      "both": 76,
+      "motion": 18,
+      "still": 24,
+      "median": 0.1366021288391921,
+      "overHalf": 7
+    },
+    "310": {
+      "none": 265,
+      "both": 78,
+      "motion": 16,
+      "still": 25,
+      "median": 0.1366021288391921,
+      "overHalf": 6
+    }
+  },
+  "interventions": {
+    "neutra": {
+      "n": 48,
+      "missing": 0,
+      "changed": 0,
+      "drift": 0.0,
+      "highControl": 0,
+      "highPositive": 12,
+      "flipped": 0
+    },
+    "entera": {
+      "n": 44,
+      "missing": 4,
+      "changed": 19,
+      "drift": 0.0902942829522689,
+      "highControl": 0,
+      "highPositive": 11,
+      "flipped": 1
+    },
+    "fraccion": {
+      "n": 40,
+      "missing": 8,
+      "changed": 15,
+      "drift": 0.09455277609345672,
+      "highControl": 0,
+      "highPositive": 9,
+      "flipped": 1
+    },
+    "deforma": {
+      "n": 42,
+      "missing": 6,
+      "changed": 17,
+      "drift": 0.10527460953139348,
+      "highControl": 0,
+      "highPositive": 8,
+      "flipped": 3
+    }
+  },
+  "failures": [
+    {
+      "serie": "203",
+      "key": "bb054159ae5dcd35e3000614",
+      "seed": "10300048",
+      "T": null,
+      "times": {
+        "244": 1.609553276205514,
+        "304": 1.609553276205514,
+        "310": 1.609553276205514
+      },
+      "risk": 0.9388483129441738,
+      "bound": 0.046992938965559006,
+      "reason": "previa"
+    },
+    {
+      "serie": "227",
+      "key": "0b750b192d9248d8a40e09f5",
+      "seed": "12100012",
+      "T": null,
+      "times": {
+        "244": 2.603959731558606,
+        "304": 2.603959731558606,
+        "310": 2.603959731558606
+      },
+      "risk": 0.5028064423240721,
+      "bound": 0.05827587842941284,
+      "reason": "previa"
+    },
+    {
+      "serie": "227",
+      "key": "c860203ca01ce857b179759b",
+      "seed": "12300030",
+      "T": null,
+      "times": {
+        "244": 7.13902555607684,
+        "304": 7.13902555607684,
+        "310": 7.13902555607684
+      },
+      "risk": 0.9791234135627747,
+      "bound": 0.05478041619062424,
+      "reason": "previa"
+    },
+    {
+      "serie": "Y173",
+      "key": "edd179110145f43d8f72dd3a",
+      "seed": "17100118",
+      "T": null,
+      "times": {
+        "244": null,
+        "304": null,
+        "310": 6.851954927243269
+      },
+      "risk": 0.9314412400126457,
+      "bound": 0.06175227835774422,
+      "reason": "adicional"
+    },
+    {
+      "serie": "Y173",
+      "key": "e1befdf410165b681a9c95d0",
+      "seed": "17100118",
+      "T": null,
+      "times": {
+        "244": null,
+        "304": null,
+        "310": 6.863998018414341
+      },
+      "risk": 0.942337192595005,
+      "bound": 0.06275983154773712,
+      "reason": "adicional"
+    },
+    {
+      "serie": "Y173",
+      "key": "f546d457de0ab71d58b0c65d",
+      "seed": "17100147",
+      "T": null,
+      "times": {
+        "244": 3.2634577917922094,
+        "304": 3.2634577917922094,
+        "310": 3.2634577917922094
+      },
+      "risk": 0.9981780126690865,
+      "bound": 0.009919553995132446,
+      "reason": "previa"
+    },
+    {
+      "serie": "Q173",
+      "key": "e8c71ffdcbfae9c98070fa2b",
+      "seed": "18100033",
+      "T": null,
+      "times": {
+        "244": 8.440996011966735,
+        "304": 8.440996011966735,
+        "310": 8.440996011966735
+      },
+      "risk": 0.922707661986351,
+      "bound": 0.07651705294847488,
+      "reason": "previa"
+    },
+    {
+      "serie": "Jestres",
+      "key": "714231af550a07c5b7348d7a",
+      "seed": "19300030",
+      "T": null,
+      "times": {
+        "244": null,
+        "304": 6.584143600316537,
+        "310": null
+      },
+      "risk": 0.8728451896458864,
+      "bound": 0.0582113154232502,
+      "reason": "soporte"
+    },
+    {
+      "serie": "examen305",
+      "key": "02a8b0dec468e4c42ab8a09b",
+      "seed": "25100005",
+      "T": null,
+      "times": {
+        "244": null,
+        "304": 6.150508789904059,
+        "310": null
+      },
+      "risk": 0.8150826618075371,
+      "bound": 0.0608164519071579,
+      "reason": "otros controles"
+    },
+    {
+      "serie": "227",
+      "key": "d5bdd8b8ecf217fabd00ffe8",
+      "seed": "12300052",
+      "T": 6.081265158220019,
+      "times": {
+        "244": null,
+        "304": null,
+        "310": 7.204885283642329
+      },
+      "risk": 0.929681558161974,
+      "bound": 0.05052914842963219,
+      "reason": "adicional"
+    },
+    {
+      "serie": "233",
+      "key": "1ff224afd20da2e522b840cd",
+      "seed": "13100131",
+      "T": 7.988583189876277,
+      "times": {
+        "244": null,
+        "304": 6.862183629667573,
+        "310": 6.931741496490382
+      },
+      "risk": 0.9526523016393185,
+      "bound": 0.05888357758522034,
+      "reason": "adicional"
+    }
+  ],
+  "copies": {
+    "copias": {
+      "244": {
+        "total": 192,
+        "positive": 96,
+        "controls": 96,
+        "valid": 23,
+        "precision": 0.7391304347826086,
+        "hit": 17,
+        "coverage": 0.23958333333333334,
+        "mae": 0.29626148345536596,
+        "large": 0,
+        "early": 6,
+        "fp": 0,
+        "false": [],
+        "hands": 24,
+        "measuredHands": 7
+      },
+      "304": {
+        "total": 192,
+        "positive": 96,
+        "controls": 96,
+        "valid": 23,
+        "precision": 0.7391304347826086,
+        "hit": 17,
+        "coverage": 0.23958333333333334,
+        "mae": 0.29626148345536596,
+        "large": 0,
+        "early": 6,
+        "fp": 0,
+        "false": [],
+        "hands": 24,
+        "measuredHands": 7
+      },
+      "310": {
+        "total": 192,
+        "positive": 96,
+        "controls": 96,
+        "valid": 23,
+        "precision": 0.7391304347826086,
+        "hit": 17,
+        "coverage": 0.23958333333333334,
+        "mae": 0.29626148345536596,
+        "large": 0,
+        "early": 6,
+        "fp": 0,
+        "false": [],
+        "hands": 24,
+        "measuredHands": 7
+      },
+      "interval": {
+        "n": 23,
+        "covered": 19,
+        "medianWidth": 1.0240055488383035,
+        "hands": 7,
+        "coveredHands": 5
+      },
+      "paired": {
+        "prior": {
+          "total": 23,
+          "positive": 23,
+          "controls": 0,
+          "valid": 23,
+          "precision": 0.7391304347826086,
+          "hit": 17,
+          "coverage": 1.0,
+          "mae": 0.29626148345536596,
+          "large": 0,
+          "early": 6,
+          "fp": 0,
+          "false": [],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "now": {
+          "total": 23,
+          "positive": 23,
+          "controls": 0,
+          "valid": 23,
+          "precision": 0.7391304347826086,
+          "hit": 17,
+          "coverage": 1.0,
+          "mae": 0.29626148345536596,
+          "large": 0,
+          "early": 6,
+          "fp": 0,
+          "false": [],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "gained": {
+          "total": 0,
+          "positive": 0,
+          "controls": 0,
+          "valid": 0,
+          "precision": null,
+          "hit": 0,
+          "coverage": null,
+          "mae": null,
+          "large": 0,
+          "early": 0,
+          "fp": 0,
+          "false": [],
+          "hands": 0,
+          "measuredHands": 0
+        },
+        "lost": {
+          "total": 0,
+          "positive": 0,
+          "controls": 0,
+          "valid": 0,
+          "precision": null,
+          "hit": 0,
+          "coverage": null,
+          "mae": null,
+          "large": 0,
+          "early": 0,
+          "fp": 0,
+          "false": [],
+          "hands": 0,
+          "measuredHands": 0
+        }
+      },
+      "vs304": {
+        "prior": {
+          "total": 23,
+          "positive": 23,
+          "controls": 0,
+          "valid": 23,
+          "precision": 0.7391304347826086,
+          "hit": 17,
+          "coverage": 1.0,
+          "mae": 0.29626148345536596,
+          "large": 0,
+          "early": 6,
+          "fp": 0,
+          "false": [],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "now": {
+          "total": 23,
+          "positive": 23,
+          "controls": 0,
+          "valid": 23,
+          "precision": 0.7391304347826086,
+          "hit": 17,
+          "coverage": 1.0,
+          "mae": 0.29626148345536596,
+          "large": 0,
+          "early": 6,
+          "fp": 0,
+          "false": [],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "gained": {
+          "total": 0,
+          "positive": 0,
+          "controls": 0,
+          "valid": 0,
+          "precision": null,
+          "hit": 0,
+          "coverage": null,
+          "mae": null,
+          "large": 0,
+          "early": 0,
+          "fp": 0,
+          "false": [],
+          "hands": 0,
+          "measuredHands": 0
+        },
+        "lost": {
+          "total": 0,
+          "positive": 0,
+          "controls": 0,
+          "valid": 0,
+          "precision": null,
+          "hit": 0,
+          "coverage": null,
+          "mae": null,
+          "large": 0,
+          "early": 0,
+          "fp": 0,
+          "false": [],
+          "hands": 0,
+          "measuredHands": 0
+        }
+      },
+      "via": {
+        "otros controles": 136,
+        "soporte": 8,
+        "previa": 23,
+        "inestable": 1,
+        "desacuerdo": 2,
+        "frontera": 2,
+        "sin registro": 18,
+        "existencia": 2
+      },
+      "newFP": [],
+      "newLarge": [],
+      "newUnder8": [],
+      "lostFast": []
+    },
+    "copias299": {
+      "244": {
+        "total": 480,
+        "positive": 240,
+        "controls": 240,
+        "valid": 40,
+        "precision": 0.325,
+        "hit": 13,
+        "coverage": 0.16666666666666666,
+        "mae": 1.2198479176356285,
+        "large": 22,
+        "early": 27,
+        "fp": 22,
+        "false": [
+          "0fc997fdd1f8339532f67389",
+          "3b27fc091d293ef656ced712",
+          "3ec1fd2a8b5511d78da14702",
+          "87d7305863e3ef922f0dcf81",
+          "96c3c803223f51ad91498b20",
+          "a74485e56dbff7d12484e9bf",
+          "ae994b21853e5b7543b4d344",
+          "c0caef0b31f8e45e678e1bcb",
+          "dc470a4a4a77f1c97c373b13",
+          "fab61ff68a063fc98b8dd6d4",
+          "ff54a13b9fabacc5b2681c64",
+          "4a7e95775c1638635faaa8fe",
+          "ca87c16541162ead9ff43008",
+          "d8f284f5cf2b10fd1b418637",
+          "04530f2293fbcde0a0c910c4",
+          "10ff8532041f09662b189b4f",
+          "19f13c3c85312a81ebf6dbad",
+          "4a7e95775c1638635faaa8fe",
+          "b475875f348ecc477afd4032",
+          "b7055398c173f970bb9caf62",
+          "ca87c16541162ead9ff43008",
+          "d8f284f5cf2b10fd1b418637"
+        ],
+        "hands": 24,
+        "measuredHands": 11
+      },
+      "304": {
+        "total": 480,
+        "positive": 240,
+        "controls": 240,
+        "valid": 10,
+        "precision": 0.9,
+        "hit": 9,
+        "coverage": 0.041666666666666664,
+        "mae": 0.2009796052559117,
+        "large": 0,
+        "early": 1,
+        "fp": 1,
+        "false": [
+          "4a7e95775c1638635faaa8fe"
+        ],
+        "hands": 24,
+        "measuredHands": 3
+      },
+      "310": {
+        "total": 480,
+        "positive": 240,
+        "controls": 240,
+        "valid": 11,
+        "precision": 0.8181818181818182,
+        "hit": 9,
+        "coverage": 0.04583333333333333,
+        "mae": 0.23310683872152652,
+        "large": 0,
+        "early": 2,
+        "fp": 1,
+        "false": [
+          "4a7e95775c1638635faaa8fe"
+        ],
+        "hands": 24,
+        "measuredHands": 4
+      },
+      "interval": {
+        "n": 11,
+        "covered": 10,
+        "medianWidth": 0.9420494003036399,
+        "hands": 4,
+        "coveredHands": 3
+      },
+      "paired": {
+        "prior": {
+          "total": 11,
+          "positive": 10,
+          "controls": 1,
+          "valid": 10,
+          "precision": 0.9,
+          "hit": 9,
+          "coverage": 1.0,
+          "mae": 0.2009796052559117,
+          "large": 0,
+          "early": 1,
+          "fp": 1,
+          "false": [
+            "4a7e95775c1638635faaa8fe"
+          ],
+          "hands": 4,
+          "measuredHands": 3
+        },
+        "now": {
+          "total": 11,
+          "positive": 10,
+          "controls": 1,
+          "valid": 10,
+          "precision": 0.9,
+          "hit": 9,
+          "coverage": 1.0,
+          "mae": 0.2009796052559117,
+          "large": 0,
+          "early": 1,
+          "fp": 1,
+          "false": [
+            "4a7e95775c1638635faaa8fe"
+          ],
+          "hands": 4,
+          "measuredHands": 3
+        },
+        "gained": {
+          "total": 1,
+          "positive": 1,
+          "controls": 0,
+          "valid": 1,
+          "precision": 0.0,
+          "hit": 0,
+          "coverage": 1.0,
+          "mae": 0.5543791733776748,
+          "large": 0,
+          "early": 1,
+          "fp": 0,
+          "false": [],
+          "hands": 1,
+          "measuredHands": 1
+        },
+        "lost": {
+          "total": 51,
+          "positive": 30,
+          "controls": 21,
+          "valid": 30,
+          "precision": 0.13333333333333333,
+          "hit": 4,
+          "coverage": 1.0,
+          "mae": 1.559470688428867,
+          "large": 22,
+          "early": 26,
+          "fp": 21,
+          "false": [
+            "0fc997fdd1f8339532f67389",
+            "3b27fc091d293ef656ced712",
+            "3ec1fd2a8b5511d78da14702",
+            "87d7305863e3ef922f0dcf81",
+            "96c3c803223f51ad91498b20",
+            "a74485e56dbff7d12484e9bf",
+            "ae994b21853e5b7543b4d344",
+            "c0caef0b31f8e45e678e1bcb",
+            "dc470a4a4a77f1c97c373b13",
+            "fab61ff68a063fc98b8dd6d4",
+            "ff54a13b9fabacc5b2681c64",
+            "ca87c16541162ead9ff43008",
+            "d8f284f5cf2b10fd1b418637",
+            "04530f2293fbcde0a0c910c4",
+            "10ff8532041f09662b189b4f",
+            "19f13c3c85312a81ebf6dbad",
+            "4a7e95775c1638635faaa8fe",
+            "b475875f348ecc477afd4032",
+            "b7055398c173f970bb9caf62",
+            "ca87c16541162ead9ff43008",
+            "d8f284f5cf2b10fd1b418637"
+          ],
+          "hands": 11,
+          "measuredHands": 11
+        }
+      },
+      "vs304": {
+        "prior": {
+          "total": 11,
+          "positive": 10,
+          "controls": 1,
+          "valid": 10,
+          "precision": 0.9,
+          "hit": 9,
+          "coverage": 1.0,
+          "mae": 0.2009796052559117,
+          "large": 0,
+          "early": 1,
+          "fp": 1,
+          "false": [
+            "4a7e95775c1638635faaa8fe"
+          ],
+          "hands": 4,
+          "measuredHands": 3
+        },
+        "now": {
+          "total": 11,
+          "positive": 10,
+          "controls": 1,
+          "valid": 10,
+          "precision": 0.9,
+          "hit": 9,
+          "coverage": 1.0,
+          "mae": 0.2009796052559117,
+          "large": 0,
+          "early": 1,
+          "fp": 1,
+          "false": [
+            "4a7e95775c1638635faaa8fe"
+          ],
+          "hands": 4,
+          "measuredHands": 3
+        },
+        "gained": {
+          "total": 1,
+          "positive": 1,
+          "controls": 0,
+          "valid": 1,
+          "precision": 0.0,
+          "hit": 0,
+          "coverage": 1.0,
+          "mae": 0.5543791733776748,
+          "large": 0,
+          "early": 1,
+          "fp": 0,
+          "false": [],
+          "hands": 1,
+          "measuredHands": 1
+        },
+        "lost": {
+          "total": 0,
+          "positive": 0,
+          "controls": 0,
+          "valid": 0,
+          "precision": null,
+          "hit": 0,
+          "coverage": null,
+          "mae": null,
+          "large": 0,
+          "early": 0,
+          "fp": 0,
+          "false": [],
+          "hands": 0,
+          "measuredHands": 0
+        }
+      },
+      "via": {
+        "otros controles": 387,
+        "sin registro": 24,
+        "previa": 11,
+        "iluminación": 51,
+        "existencia": 3,
+        "soporte": 3,
+        "adicional": 1
+      },
+      "newFP": [],
+      "newLarge": [],
+      "newUnder8": [],
+      "lostFast": []
+    },
+    "copias305": {
+      "244": {
+        "total": 384,
+        "positive": 192,
+        "controls": 192,
+        "valid": 22,
+        "precision": 0.18181818181818182,
+        "hit": 4,
+        "coverage": 0.11458333333333333,
+        "mae": 1.3844815616667996,
+        "large": 11,
+        "early": 18,
+        "fp": 10,
+        "false": [
+          "0f6417fb0f9f9619f2504e01",
+          "180bc48355b74c8a4af1b9cc",
+          "1a465e75f97b50d44d8f7e7d",
+          "39a241f42747801da8d3a4ca",
+          "af631f58d821f96c351992bc",
+          "b6a44d82979ef8c0b6985973",
+          "c1de6add1f08005866a847b8",
+          "d360f95d3030cfac39a4e50c",
+          "d8c100de29b7fd06a2d2c3df",
+          "d9c8d3db5f8be966bbcbed95"
+        ],
+        "hands": 12,
+        "measuredHands": 7
+      },
+      "304": {
+        "total": 384,
+        "positive": 192,
+        "controls": 192,
+        "valid": 19,
+        "precision": 0.2631578947368421,
+        "hit": 5,
+        "coverage": 0.09895833333333333,
+        "mae": 1.11200903720054,
+        "large": 6,
+        "early": 14,
+        "fp": 1,
+        "false": [
+          "180bc48355b74c8a4af1b9cc"
+        ],
+        "hands": 12,
+        "measuredHands": 7
+      },
+      "310": {
+        "total": 384,
+        "positive": 192,
+        "controls": 192,
+        "valid": 18,
+        "precision": 0.2777777777777778,
+        "hit": 5,
+        "coverage": 0.09375,
+        "mae": 1.1161636001578534,
+        "large": 6,
+        "early": 13,
+        "fp": 1,
+        "false": [
+          "180bc48355b74c8a4af1b9cc"
+        ],
+        "hands": 12,
+        "measuredHands": 7
+      },
+      "interval": {
+        "n": 18,
+        "covered": 8,
+        "medianWidth": 1.563351165295031,
+        "hands": 7,
+        "coveredHands": 2
+      },
+      "paired": {
+        "prior": {
+          "total": 17,
+          "positive": 16,
+          "controls": 1,
+          "valid": 16,
+          "precision": 0.25,
+          "hit": 4,
+          "coverage": 1.0,
+          "mae": 1.1964840631311062,
+          "large": 6,
+          "early": 12,
+          "fp": 1,
+          "false": [
+            "180bc48355b74c8a4af1b9cc"
+          ],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "now": {
+          "total": 17,
+          "positive": 16,
+          "controls": 1,
+          "valid": 16,
+          "precision": 0.25,
+          "hit": 4,
+          "coverage": 1.0,
+          "mae": 1.1964840631311062,
+          "large": 6,
+          "early": 12,
+          "fp": 1,
+          "false": [
+            "180bc48355b74c8a4af1b9cc"
+          ],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "gained": {
+          "total": 2,
+          "positive": 2,
+          "controls": 0,
+          "valid": 2,
+          "precision": 0.5,
+          "hit": 1,
+          "coverage": 1.0,
+          "mae": 0.47359989637183153,
+          "large": 0,
+          "early": 1,
+          "fp": 0,
+          "false": [],
+          "hands": 1,
+          "measuredHands": 1
+        },
+        "lost": {
+          "total": 15,
+          "positive": 6,
+          "controls": 9,
+          "valid": 6,
+          "precision": 0.0,
+          "hit": 0,
+          "coverage": 1.0,
+          "mae": 1.885808224428648,
+          "large": 5,
+          "early": 6,
+          "fp": 9,
+          "false": [
+            "0f6417fb0f9f9619f2504e01",
+            "1a465e75f97b50d44d8f7e7d",
+            "39a241f42747801da8d3a4ca",
+            "af631f58d821f96c351992bc",
+            "b6a44d82979ef8c0b6985973",
+            "c1de6add1f08005866a847b8",
+            "d360f95d3030cfac39a4e50c",
+            "d8c100de29b7fd06a2d2c3df",
+            "d9c8d3db5f8be966bbcbed95"
+          ],
+          "hands": 4,
+          "measuredHands": 3
+        }
+      },
+      "vs304": {
+        "prior": {
+          "total": 19,
+          "positive": 18,
+          "controls": 1,
+          "valid": 18,
+          "precision": 0.2777777777777778,
+          "hit": 5,
+          "coverage": 1.0,
+          "mae": 1.1206285858907759,
+          "large": 6,
+          "early": 13,
+          "fp": 1,
+          "false": [
+            "180bc48355b74c8a4af1b9cc"
+          ],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "now": {
+          "total": 19,
+          "positive": 18,
+          "controls": 1,
+          "valid": 18,
+          "precision": 0.2777777777777778,
+          "hit": 5,
+          "coverage": 1.0,
+          "mae": 1.1161636001578534,
+          "large": 6,
+          "early": 13,
+          "fp": 1,
+          "false": [
+            "180bc48355b74c8a4af1b9cc"
+          ],
+          "hands": 7,
+          "measuredHands": 7
+        },
+        "gained": {
+          "total": 0,
+          "positive": 0,
+          "controls": 0,
+          "valid": 0,
+          "precision": null,
+          "hit": 0,
+          "coverage": null,
+          "mae": null,
+          "large": 0,
+          "early": 0,
+          "fp": 0,
+          "false": [],
+          "hands": 0,
+          "measuredHands": 0
+        },
+        "lost": {
+          "total": 1,
+          "positive": 1,
+          "controls": 0,
+          "valid": 1,
+          "precision": 0.0,
+          "hit": 0,
+          "coverage": 1.0,
+          "mae": 0.9568571607762992,
+          "large": 0,
+          "early": 1,
+          "fp": 0,
+          "false": [],
+          "hands": 1,
+          "measuredHands": 1
+        }
+      },
+      "via": {
+        "otros controles": 310,
+        "sin registro": 33,
+        "previa": 17,
+        "adicional": 2,
+        "existencia": 2,
+        "soporte": 3,
+        "frontera": 1,
+        "inestable": 1,
+        "iluminación": 15
+      },
+      "newFP": [],
+      "newLarge": [],
+      "newUnder8": [],
+      "lostFast": []
+    }
+  },
+  "allFresh": {
+    "244": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 231,
+      "precision": 0.8831168831168831,
+      "hit": 204,
+      "coverage": 0.20052083333333334,
+      "mae": 0.24866927716237794,
+      "large": 4,
+      "early": 16,
+      "fp": 0,
+      "false": [],
+      "hands": 288,
+      "measuredHands": 85
+    },
+    "304": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 245,
+      "precision": 0.8775510204081632,
+      "hit": 215,
+      "coverage": 0.2126736111111111,
+      "mae": 0.25310602850540104,
+      "large": 4,
+      "early": 18,
+      "fp": 1,
+      "false": [
+        "b28016ed707aad8d10e8d4b5"
+      ],
+      "hands": 288,
+      "measuredHands": 90
+    },
+    "310": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 248,
+      "precision": 0.8709677419354839,
+      "hit": 216,
+      "coverage": 0.2152777777777778,
+      "mae": 0.2569515109137629,
+      "large": 4,
+      "early": 17,
+      "fp": 1,
+      "false": [
+        "b28016ed707aad8d10e8d4b5"
+      ],
+      "hands": 288,
+      "measuredHands": 92
+    },
+    "interval": {
+      "n": 248,
+      "covered": 233,
+      "medianWidth": 1.1911433062571697,
+      "hands": 92,
+      "coveredHands": 80
+    },
+    "paired": {
+      "prior": {
+        "total": 227,
+        "positive": 227,
+        "controls": 0,
+        "valid": 227,
+        "precision": 0.8854625550660793,
+        "hit": 201,
+        "coverage": 1.0,
+        "mae": 0.24634305422215041,
+        "large": 4,
+        "early": 15,
+        "fp": 0,
+        "false": [],
+        "hands": 81,
+        "measuredHands": 81
+      },
+      "now": {
+        "total": 227,
+        "positive": 227,
+        "controls": 0,
+        "valid": 227,
+        "precision": 0.8854625550660793,
+        "hit": 201,
+        "coverage": 1.0,
+        "mae": 0.24634305422215041,
+        "large": 4,
+        "early": 15,
+        "fp": 0,
+        "false": [],
+        "hands": 81,
+        "measuredHands": 81
+      },
+      "gained": {
+        "total": 22,
+        "positive": 21,
+        "controls": 1,
+        "valid": 21,
+        "precision": 0.7142857142857143,
+        "hit": 15,
+        "coverage": 1.0,
+        "mae": 0.37162387610404957,
+        "large": 0,
+        "early": 2,
+        "fp": 1,
+        "false": [
+          "b28016ed707aad8d10e8d4b5"
+        ],
+        "hands": 18,
+        "measuredHands": 17
+      },
+      "lost": {
+        "total": 4,
+        "positive": 4,
+        "controls": 0,
+        "valid": 4,
+        "precision": 0.75,
+        "hit": 3,
+        "coverage": 1.0,
+        "mae": 0.3806824290202895,
+        "large": 0,
+        "early": 1,
+        "fp": 0,
+        "false": [],
+        "hands": 4,
+        "measuredHands": 4
+      }
+    },
+    "vs304": {
+      "prior": {
+        "total": 237,
+        "positive": 236,
+        "controls": 1,
+        "valid": 236,
+        "precision": 0.885593220338983,
+        "hit": 209,
+        "coverage": 1.0,
+        "mae": 0.25044374663193103,
+        "large": 4,
+        "early": 16,
+        "fp": 1,
+        "false": [
+          "b28016ed707aad8d10e8d4b5"
+        ],
+        "hands": 87,
+        "measuredHands": 87
+      },
+      "now": {
+        "total": 237,
+        "positive": 236,
+        "controls": 1,
+        "valid": 236,
+        "precision": 0.8813559322033898,
+        "hit": 208,
+        "coverage": 1.0,
+        "mae": 0.25098793788348556,
+        "large": 4,
+        "early": 16,
+        "fp": 1,
+        "false": [
+          "b28016ed707aad8d10e8d4b5"
+        ],
+        "hands": 87,
+        "measuredHands": 87
+      },
+      "gained": {
+        "total": 12,
+        "positive": 12,
+        "controls": 0,
+        "valid": 12,
+        "precision": 0.6666666666666666,
+        "hit": 8,
+        "coverage": 1.0,
+        "mae": 0.3742351138425503,
+        "large": 0,
+        "early": 1,
+        "fp": 0,
+        "false": [],
+        "hands": 10,
+        "measuredHands": 10
+      },
+      "lost": {
+        "total": 9,
+        "positive": 9,
+        "controls": 0,
+        "valid": 9,
+        "precision": 0.6666666666666666,
+        "hit": 6,
+        "coverage": 1.0,
+        "mae": 0.32291697540972625,
+        "large": 0,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 9,
+        "measuredHands": 9
+      }
+    },
+    "via": {
+      "otros controles": 1858,
+      "previa": 227,
+      "existencia": 20,
+      "adicional": 22,
+      "frontera": 18,
+      "sesgo compartido": 4,
+      "geometría": 31,
+      "soporte": 109,
+      "inestable": 5,
+      "desacuerdo": 10
+    },
+    "newFP": [
+      "b28016ed707aad8d10e8d4b5"
+    ],
+    "newLarge": [],
+    "newUnder8": [],
+    "lostFast": []
+  },
+  "stopped": {
+    "244": {
+      "total": 384,
+      "positive": 0,
+      "controls": 384,
+      "valid": 0,
+      "precision": null,
+      "hit": 0,
+      "coverage": null,
+      "mae": null,
+      "large": 0,
+      "early": 0,
+      "fp": 0,
+      "false": [],
+      "hands": 96,
+      "measuredHands": 0
+    },
+    "304": {
+      "total": 384,
+      "positive": 0,
+      "controls": 384,
+      "valid": 0,
+      "precision": null,
+      "hit": 0,
+      "coverage": null,
+      "mae": null,
+      "large": 0,
+      "early": 0,
+      "fp": 0,
+      "false": [],
+      "hands": 96,
+      "measuredHands": 0
+    },
+    "310": {
+      "total": 384,
+      "positive": 0,
+      "controls": 384,
+      "valid": 0,
+      "precision": null,
+      "hit": 0,
+      "coverage": null,
+      "mae": null,
+      "large": 0,
+      "early": 0,
+      "fp": 0,
+      "false": [],
+      "hands": 96,
+      "measuredHands": 0
+    },
+    "interval": {
+      "n": 0,
+      "covered": 0,
+      "medianWidth": null,
+      "hands": 0,
+      "coveredHands": 0
+    },
+    "paired": {
+      "prior": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "now": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "gained": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "lost": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      }
+    },
+    "vs304": {
+      "prior": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "now": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "gained": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "lost": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      }
+    },
+    "via": {
+      "otros controles": 378,
+      "existencia": 1,
+      "geometría": 4,
+      "frontera": 1
+    },
+    "newFP": [],
+    "newLarge": [],
+    "newUnder8": [],
+    "lostFast": []
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Capilar 310 · Movimiento y recuperación</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f2;color:#192f36;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:0 auto;width:min(100% - 32px,960px);padding:30px 0 42px}
+header,footer,.flex,.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;align-items:center}
+header,footer{color:#4b6268;padding:0 0 14px;border-bottom:1px solid #cfd9d6;font-size:14px}
+header strong{color:#096358;letter-spacing:.05em}
+h1{font-size:clamp(26px,4.6vw,42px);line-height:1.12;letter-spacing:-.035em;max-width:740px;margin:32px 0 12px}
+p{max-width:78ch;margin:10px 0 18px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0 0 12px}
+section{background:white;border:1px solid #d6dfdc;border-radius:15px;padding:clamp(15px,3vw,26px);margin:18px 0}
+section p:last-child{margin-bottom:0}
+.note{color:#814317;padding:12px 14px;border-left:4px solid #c77833;background:#fff5e8}
+small,.sub,.legend{color:#486069;font-size:14px}
+input{clip-path:inset(50%);width:1px;height:1px;position:absolute}
+label{cursor:pointer;display:inline-block;border:1px solid #bacdc9;border-radius:7px;padding:7px 11px;margin:0 5px 6px 0;font-weight:600;font-size:14px}
+input:focus-visible+label{outline:3px solid #e29a54}
+input:checked+label{background:#075f56;color:white;border-color:#075f56}
+.plots{display:none}
+.legend{justify-content:flex-start;margin:10px 0 18px}
+i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}
+.ok{background:#087568}.miss{background:#dc9046}.empty{background:#e5eeeb}
+.track{height:18px;display:flex;overflow:hidden;border-radius:4px;background:#e5eeeb;margin:6px 0 5px}
+.row{padding:10px 0;border-top:1px solid #e5eeeb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid section{margin:0}
+table{font-size:15px;border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:10px 0 9px 5px;border-bottom:1px solid #e1eae9}
+th{font-size:13px;color:#435962}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+footer{padding-top:10px;border:0}
+@media(max-width:750px){.grid{grid-template-columns:1fr}main{width:calc(100% - 22px);padding-top:20px}label{padding:7px}.flex .sub{width:100%}td,th{font-size:13px}.legend{gap:6px 9px}.legend,.sub{font-size:13px}}
+#view0:checked~.chart0{display:block}#view1:checked~.chart1{display:block}#view2:checked~.chart2{display:block}#view3:checked~.chart3{display:block}#view4:checked~.chart4{display:block}#view5:checked~.chart5{display:block}#view6:checked~.chart6{display:block}</style>
+    <main><header><strong>CAPILAR / 306–310</strong><span>Evaluación 311 · Simulación</span></header>
+    <h1>Más aciertos en rellenos lentos, pero tres falsas alarmas nuevas</h1>
+    <p>Capilar 310 acertó en 170 de 768 recuperaciones de 6 a menos de 8 segundos. Son 12 más que la referencia. La precisión entre las cifras emitidas bajó del 87,8 % al 86,3 %.</p>
+    <p class="note"><b>Se conserva Capilar 244.</b> Frente a esa referencia, 310 añadió una falsa alarma alrededor de los 8 segundos y dos en el archivo histórico. El error medio subió en ambos exámenes principales.</p>
+    <section><h2>¿En qué escenarios cambia el resultado?</h2><input type="radio" name="serie" id="view0" checked><label for="view0">6 a 8 s</label><input type="radio" name="serie" id="view1" ><label for="view1">Con movimiento</label><input type="radio" name="serie" id="view2" ><label for="view2">Contraste base</label><input type="radio" name="serie" id="view3" ><label for="view3">Examen</label><input type="radio" name="serie" id="view4" ><label for="view4">Confirmación</label><input type="radio" name="serie" id="view5" ><label for="view5">Frontera de 8 s</label><input type="radio" name="serie" id="view6" ><label for="view6">Archivo</label>
+    <div class="legend"><span><i class="ok"></i>Error &lt;0,5 s</span><span><i class="miss"></i>Error ≥0,5 s</span><span><i class="empty"></i>Sin cifra válida</span></div>
+    <div class="plots chart0"><p class="sub">768 recuperaciones · 768 controles · 192 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>158 aciertos de 180 cifras · 23,4 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:20.5729%"></span><span class="miss" style="width:2.8646%"></span></div>
+        <div class="flex sub"><span>87,8 % de acierto entre cifras · Error medio 0,253 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>169 aciertos de 194 cifras · 25,3 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:22.0052%"></span><span class="miss" style="width:3.2552%"></span></div>
+        <div class="flex sub"><span>87,1 % de acierto entre cifras · Error medio 0,258 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>170 aciertos de 197 cifras · 25,7 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:22.1354%"></span><span class="miss" style="width:3.5156%"></span></div>
+        <div class="flex sub"><span>86,3 % de acierto entre cifras · Error medio 0,263 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div></div><div class="plots chart1"><p class="sub">384 recuperaciones · 384 controles · 192 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>75 aciertos de 85 cifras · 22,1 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:19.5312%"></span><span class="miss" style="width:2.6042%"></span></div>
+        <div class="flex sub"><span>88,2 % de acierto entre cifras · Error medio 0,257 s</span>
+        <span>0 falsas alarmas · 1 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>82 aciertos de 94 cifras · 24,5 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:21.3542%"></span><span class="miss" style="width:3.1250%"></span></div>
+        <div class="flex sub"><span>87,2 % de acierto entre cifras · Error medio 0,268 s</span>
+        <span>0 falsas alarmas · 1 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>82 aciertos de 94 cifras · 24,5 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:21.3542%"></span><span class="miss" style="width:3.1250%"></span></div>
+        <div class="flex sub"><span>87,2 % de acierto entre cifras · Error medio 0,265 s</span>
+        <span>0 falsas alarmas · 1 errores ≥1 s</span></div></div></div><div class="plots chart2"><p class="sub">384 recuperaciones · 384 controles · 96 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>31 aciertos de 32 cifras · 8,3 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:8.0729%"></span><span class="miss" style="width:0.2604%"></span></div>
+        <div class="flex sub"><span>96,9 % de acierto entre cifras · Error medio 0,192 s</span>
+        <span>0 falsas alarmas · 0 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>40 aciertos de 44 cifras · 11,5 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:10.4167%"></span><span class="miss" style="width:1.0417%"></span></div>
+        <div class="flex sub"><span>90,9 % de acierto entre cifras · Error medio 0,232 s</span>
+        <span>0 falsas alarmas · 0 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>42 aciertos de 47 cifras · 12,2 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:10.9375%"></span><span class="miss" style="width:1.3021%"></span></div>
+        <div class="flex sub"><span>89,4 % de acierto entre cifras · Error medio 0,251 s</span>
+        <span>0 falsas alarmas · 0 errores ≥1 s</span></div></div></div><div class="plots chart3"><p class="sub">384 recuperaciones · 384 controles · 96 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>78 aciertos de 92 cifras · 24,0 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:20.3125%"></span><span class="miss" style="width:3.6458%"></span></div>
+        <div class="flex sub"><span>84,8 % de acierto entre cifras · Error medio 0,258 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>86 aciertos de 103 cifras · 26,8 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:22.3958%"></span><span class="miss" style="width:4.4271%"></span></div>
+        <div class="flex sub"><span>83,5 % de acierto entre cifras · Error medio 0,266 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>82 aciertos de 98 cifras · 25,5 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:21.3542%"></span><span class="miss" style="width:4.1667%"></span></div>
+        <div class="flex sub"><span>83,7 % de acierto entre cifras · Error medio 0,267 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div></div><div class="plots chart4"><p class="sub">384 recuperaciones · 384 controles · 96 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>80 aciertos de 88 cifras · 22,9 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:20.8333%"></span><span class="miss" style="width:2.0833%"></span></div>
+        <div class="flex sub"><span>90,9 % de acierto entre cifras · Error medio 0,248 s</span>
+        <span>0 falsas alarmas · 0 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>83 aciertos de 91 cifras · 23,7 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:21.6146%"></span><span class="miss" style="width:2.0833%"></span></div>
+        <div class="flex sub"><span>91,2 % de acierto entre cifras · Error medio 0,250 s</span>
+        <span>0 falsas alarmas · 0 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>88 aciertos de 99 cifras · 25,8 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:22.9167%"></span><span class="miss" style="width:2.8646%"></span></div>
+        <div class="flex sub"><span>88,9 % de acierto entre cifras · Error medio 0,259 s</span>
+        <span>0 falsas alarmas · 0 errores ≥1 s</span></div></div></div><div class="plots chart5"><p class="sub">384 recuperaciones · 384 controles · 96 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>46 aciertos de 51 cifras · 13,3 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:11.9792%"></span><span class="miss" style="width:1.3021%"></span></div>
+        <div class="flex sub"><span>90,2 % de acierto entre cifras · Error medio 0,233 s</span>
+        <span>0 falsas alarmas · 2 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>46 aciertos de 51 cifras · 13,3 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:11.9792%"></span><span class="miss" style="width:1.3021%"></span></div>
+        <div class="flex sub"><span>90,2 % de acierto entre cifras · Error medio 0,233 s</span>
+        <span>1 falsa alarma · 2 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>46 aciertos de 51 cifras · 13,3 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:11.9792%"></span><span class="miss" style="width:1.3021%"></span></div>
+        <div class="flex sub"><span>90,2 % de acierto entre cifras · Error medio 0,233 s</span>
+        <span>1 falsa alarma · 2 errores ≥1 s</span></div></div></div><div class="plots chart6"><p class="sub">18.272 recuperaciones · 21.856 controles · 4.976 manos simuladas</p><div class="row"><div class="flex"><strong>Capilar 244</strong><span>3939 aciertos de 4263 cifras · 23,3 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:21.5576%"></span><span class="miss" style="width:1.7732%"></span></div>
+        <div class="flex sub"><span>92,4 % de acierto entre cifras · Error medio 0,206 s</span>
+        <span>5 falsas alarmas · 28 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 304</strong><span>4027 aciertos de 4395 cifras · 24,1 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:22.0392%"></span><span class="miss" style="width:2.0140%"></span></div>
+        <div class="flex sub"><span>91,6 % de acierto entre cifras · Error medio 0,211 s</span>
+        <span>7 falsas alarmas · 27 errores ≥1 s</span></div></div><div class="row"><div class="flex"><strong>Capilar 310</strong><span>4020 aciertos de 4364 cifras · 23,9 % de cobertura</span></div>
+        <div class="track"><span class="ok" style="width:22.0009%"></span><span class="miss" style="width:1.8827%"></span></div>
+        <div class="flex sub"><span>92,1 % de acierto entre cifras · Error medio 0,208 s</span>
+        <span>7 falsas alarmas · 27 errores ≥1 s</span></div></div></div><p class="sub">Cada barra representa el total de recuperaciones del grupo. Los controles se cuentan aparte. Los grupos se superponen y cada mano aporta varias tomas.</p></section>
+    <div class="grid"><section><h2>¿Seguimos el mismo lugar?</h2>
+    <p>Desacuerdo entre zonas en píxeles sobre una imagen de 144 × 256. El origen es la zona que el lector asigna al reposo previo a la compresión.</p>
+    <table><tr><th>Cambio</th><th>Pares</th><th>Origen</th><th>Trayecto</th></tr><tr><td>Recodificación</td><td>48/48</td><td>0,17</td><td>0,17</td></tr><tr><td>Píxel entero</td><td>44/48</td><td>2,44</td><td>2,03</td></tr><tr><td>Subpíxel</td><td>40/48</td><td>2,40</td><td>2,08</td></tr><tr><td>Deformación</td><td>42/48</td><td>2,44</td><td>2,10</td></tr><tr><td>Cámara nativa</td><td>48/48</td><td>1,59</td><td>1,67</td></tr></table>
+    <p class="sub">Mediana por toma y luego entre tomas. El trayecto descuenta la transformación programada. Las parejas sin registro comparable quedan fuera.</p></section>
+    <section><h2>¿Qué aprendieron las redes?</h2>
+    <p>Relojes internos en 755 recuperaciones. La última columna cuenta controles con puntuación superior a 0,95 entre 754.</p>
+    <table><tr><th>Familia</th><th>Aciertos</th><th>Error</th><th>Controles</th></tr><tr><td>Individual</td><td>480</td><td>0,480 s</td><td>4</td></tr><tr><td>Pares</td><td>500</td><td>0,431 s</td><td>10</td></tr><tr><td>+ Color</td><td>511</td><td>0,433 s</td><td>11</td></tr><tr><td>+ Mezcla local</td><td>523</td><td>0,430 s</td><td>4</td></tr><tr><td>Conjunto</td><td>513</td><td>0,424 s</td><td>4</td></tr></table>
+    <p class="sub">Son señales internas antes de decidir si se entrega una cifra. Una puntuación alta por sí sola puede llevar a errores.</p></section></div>
+    <section><h2>¿Qué pasa cuando el dedo se mueve?</h2>
+    <p>En la mano 26306031, el movimiento hizo que el modelo diese casi el mismo tiempo a dos desenlaces distintos. El primero sí alcanzó el 90 %. El otro se detuvo como máximo en el 89,16 %.</p>
+    <table><tr><th>Referencia</th><th>310 en reposo</th><th>310 con movimiento</th></tr>
+    <tr><td>8,17 s</td><td>Sin cifra</td><td>6,60 s</td></tr>
+    <tr><td>Sin cruce</td><td>Sin cifra</td><td>6,62 s</td></tr></table>
+    <p>Al intercambiar solo el registro de reposo, la puntuación de cruce del control bajó de 0,971 a 0,869. La toma quieta daba 0,280. Parte del efecto se mantiene en las imágenes posteriores.</p></section>
+    <section><h2>La misma detención engañó al lector dos veces</h2>
+    <p>La mano simulada 17100118 llegó como máximo al 88,81 %. El cruce del 90 % nunca ocurrió. Cambiar el brillo apenas alteró el resultado.</p>
+    <table><tr><th>Toma</th><th>244</th><th>304</th><th>310</th><th>Puntuación</th></tr>
+    <tr><td>Suave</td><td>Sin cifra</td><td>Sin cifra</td><td>6,85 s</td><td>0,931</td></tr><tr><td>Con brillo</td><td>Sin cifra</td><td>Sin cifra</td><td>6,86 s</td><td>0,942</td></tr></table>
+    <p>En 749 pares se intercambió solo el registro de reposo. Con el reposo de la toma quieta, la puntuación del video en movimiento se acercó a la de la toma quieta en 380 pares y se alejó en 369. Esta prueba requiere dos videos y se usa solo para investigar.</p></section>
+    <footer><span>Uso de investigación · Sin validación clínica</span><span>T90 desde el inicio estimado de la retirada</span></footer></main></html>
