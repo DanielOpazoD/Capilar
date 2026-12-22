@@ -51,11 +51,12 @@ Los [resultados de compatibilidad y el origen de los videos](Tests/RGB.md) disti
 
 ## Prueba opcional de cámara
 
-**Prueba de cámara · Laboratorio** procesa una toma local H.264 y descarta su copia temporal al cerrar. Sus tres modalidades están separadas de la lectura habitual. Solo la tercera permite guardar una copia explícitamente.
+**Prueba de cámara · Laboratorio** tiene cuatro modalidades separadas de la lectura habitual. Las tres primeras usan una película temporal y la descartan al cerrar. Solo Pulpejo 162 permite guardar esa película. Señales 256 trabaja en memoria y permite guardar únicamente los datos numéricos.
 
 * **Color fijo** compara 13 zonas centrales antes y después de comprimir. Centra un objeto de color, pulsa **Fijar luz y comparar**, mueve el objeto lentamente y detén la prueba. Consulta los [límites de Capilar 151](../Research/Ciclos150/captura/README.md).
 * **Patrón 156** requiere el [disco de calibración](../Research/Ciclos156/captura/Patron156.html) en otra pantalla. Encúadralo de frente. Empieza a grabar antes de activar el patrón y detén la toma cuando aparezca «Fin». Compara el tiempo de cambio de color de un objeto diseñado para la prueba, sin analizar tejido. Consulta el [protocolo y las abstenciones](../Research/Ciclos156/captura/README.md).
 * **Pulpejo 162** requiere una grabación autorizada. Evita caras e identificadores y mantén el teléfono vertical. Pulsa **Fijar luz y grabar par** para empezar. Este modo registra el video completo y las dos secuencias de color que recibe el lector de investigación. Al detenerte, puedes cerrar sin exportar o pulsar **Guardar copia del par…** y escoger un destino en Archivos. El archivo puede ocupar hasta 666 MB y contiene imágenes sensibles. Para mantenerlo local, elige **En mi iPhone**. Consulta el [formato y la herramienta local de comparación](../Research/Ciclos162/captura/README.md).
+* **Señales 256** compara directamente siete zonas antes y después de codificar H.264 sin crear una película. Mantén el iPhone vertical y quieto. Centra el pulpejo en los cinco cuadrados blancos y orienta la falange hacia los dos amarillos. Pulsa **Fijar luz y medir señales**. Al detenerte, revisa el contraste perdido. Las zonas permanecen fijas aunque se mueva la mano. Este modo no estima T90. Si cuentas con autorización, puedes seleccionar **Guardar señales en JSON…** y elegir **En mi iPhone**. Las señales pueden contener información sensible. Consulta el [ensayo y la auditoría de Señales 256](../Research/Ciclos252/captura/README.md).
 
 ### Protección opcional del rojo · 246
 
