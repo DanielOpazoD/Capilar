@@ -7,7 +7,7 @@ import UIKit
 /// única cola. Solo publicamos valores de interfaz en la cola principal.
 final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate,
                       AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
-  enum LabMode: Hashable, Sendable { case fixed, temporal, paired, regional }
+  enum LabMode: Hashable, Sendable { case direct, fixed, temporal, paired, regional }
   struct Export: Sendable {
     let url: URL
     // Conserva el directorio temporal mientras el informe esté visible.
@@ -18,6 +18,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
     case regional(RegionalCapture.Report)
     case directOnly(RegionalCapture.Unpaired)
+    case comparison328(DirectCapture.Summary)
     case report(CaptureLab.Report, OpticalTarget.Comparison?, Export?)
   }
 
@@ -41,6 +42,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private var regions: RegionalCapture.Take?
   private var paired = false
   private var pair: PairedCapture?
+  private var directProbe: DirectCapture?
   private var portrait = false
   private var armed = false
   private var earlyDrops = 0
@@ -122,6 +124,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         let w = CVPixelBufferGetWidth(image), h = CVPixelBufferGetHeight(image)
         guard min(w,h) == 1080, max(w,h) == 1920 else { throw CaptureLab.Failure.dimensions }
         var probe: CaptureLab.Probe? = target
+        if let directProbe { probe = directProbe }
         if paired {
           guard w == 1080, h == 1920, let pair else { throw CaptureLab.Failure.dimensions }
           probe = pair
@@ -130,6 +133,15 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         for _ in 0..<earlyDrops { lab?.noteDrop() }
       }
       guard let lab else { throw CaptureLab.Failure.encoding }
+      if let directProbe, let camera = device {
+        let gains = camera.deviceWhiteBalanceGains
+        directProbe.camera = DirectCapture.Camera(
+          seconds:camera.exposureDuration.seconds, iso:Double(camera.iso),
+          red:Double(gains.redGain), green:Double(gains.greenGain),
+          blue:Double(gains.blueGain), lens:Double(camera.lensPosition),
+          locked:camera.exposureMode == .locked && camera.focusMode == .locked &&
+                 camera.whiteBalanceMode == .locked)
+      }
       switch try lab.push(buffer) {
       case .recorded:
         if lab.count == 1 {
@@ -175,11 +187,13 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     let probe = target
     target = nil
     let archive = pair
-    lab.finish { [weak self, clip, probe, archive] reading in
+    let direct = directProbe
+    directProbe = nil
+    lab.finish { [weak self, clip, probe, archive, direct] reading in
       let result = reading.flatMap { report in
-        Result { () -> CaptureLab.Report in
+        Result { () -> (CaptureLab.Report, DirectCapture.Summary?) in
           try archive?.finalize(report)
-          return report
+          return (report,try direct?.finish(report))
         }
       }
       let export = archive.map { Export(url:$0.url,owner:clip) }
@@ -187,9 +201,13 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         guard let self, !self.finished else { return }
         self.pair = nil
         switch result {
-        case .success(let report):
+        case .success(let (report,comparison)):
           self.finished = true
-          self.publish(.report(report,probe?.result(),export))
+          if let comparison {
+            self.publish(.comparison328(comparison))
+          } else {
+            self.publish(.report(report,probe?.result(),export))
+          }
         case .failure:
           self.fail(self.paired ? "El par está incompleto o no pudo guardarse. Se ha descartado la toma." :
                     "No hay suficientes cuadros emparejados o sus tiempos no coinciden. Repite la prueba.")
@@ -308,11 +326,12 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
       if self.research && mode == .temporal { self.target = OpticalTarget() }
+      if self.research && mode == .direct { self.directProbe = DirectCapture() }
       self.paired = self.research && mode == .paired
       self.useRegions = self.research && mode == .regional
       self.useBeacon = self.useRegions && beacon
-      if (self.paired || self.useRegions) && !self.portrait {
-        self.fail("Esta cámara no permite obtener cuadros verticales para exportar.")
+      if (self.paired || self.useRegions || self.directProbe != nil) && !self.portrait {
+        self.fail("Esta cámara no permite obtener cuadros verticales para esta prueba.")
         return
       }
       self.publish(.locking)
@@ -388,10 +407,10 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         take = try PhoneMovie.fresh(.camera)
       }
       if research {
-        if paired, let clip = take {
+        if paired || directProbe != nil, let clip = take {
           try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete],
                                                 ofItemAtPath:clip.url.deletingLastPathComponent().path)
-          pair = try PairedCapture(movie:clip.url)
+          if paired { pair = try PairedCapture(movie:clip.url) }
         }
         armed = true
         queue.asyncAfter(deadline:.now()+3) { [weak self] in
@@ -449,6 +468,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     regions = nil
     pair?.cancel()
     pair = nil
+    directProbe = nil
     lab?.cancel()
     lab = nil
     if research { take = nil }
@@ -500,19 +520,20 @@ struct RecordingView: View {
   @StateObject private var camera: Recorder
   init(research: Bool = false, finish: @escaping (PhoneMovie?) -> Void) {
     self.finish = finish
+    _mode = State(initialValue:research ? .direct : .fixed)
     _camera = StateObject(wrappedValue: Recorder(research:research))
   }
   @Environment(\.scenePhase) private var scene
   @State private var previousIdle = false
   @State private var closed = false
-  @State private var mode = Recorder.LabMode.fixed
+  @State private var mode: Recorder.LabMode
   @State private var protectRed = false
   @State private var beacon = false
   @State private var exportWarning = false
   @State private var exportPicker = false
   private var completeReport: Bool {
     switch camera.state {
-    case .report, .regional, .directOnly: return true
+    case .report, .regional, .directOnly, .comparison328: return true
     default: return false
     }
   }
@@ -539,6 +560,8 @@ struct RecordingView: View {
         Text(reason).multilineTextAlignment(.center)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
         Spacer()
+      } else if case .comparison328(let summary) = camera.state {
+        DirectPanel(summary:summary) { end(nil) }
       } else if case .directOnly(let data) = camera.state {
         DirectOnlyPanel(data:data)
       } else if case .regional(let report) = camera.state {
@@ -556,6 +579,15 @@ struct RecordingView: View {
               LivePreview(session:camera.session).frame(width:width,height:height)
               FocusCorners().stroke(Palette.jade,style:StrokeStyle(lineWidth:3,lineCap:.round))
                 .frame(width:width*0.65,height:height*0.52).shadow(radius:3)
+              if mode == .direct, case .ready = camera.state {
+                ForEach(DirectCapture.locations.indices,id:\.self) { i in
+                  let pos=DirectCapture.locations[i]
+                  Circle().stroke(Color.cyan,lineWidth:1)
+                    .frame(width:width/40,height:width/40)
+                    .offset(x:width*CGFloat(pos.x)/1080,y:width*CGFloat(pos.y)/1080)
+                    .accessibilityHidden(true)
+                }
+              }
               if camera.research && mode == .regional {
                 if beacon {
                   let side = width * (2 * RegionalCapture.halfSide)
@@ -588,7 +620,7 @@ struct RecordingView: View {
     }.padding(.horizontal,18).padding(.bottom,12)
       .background(Palette.ink.ignoresSafeArea()).foregroundStyle(.white)
       .overlay {
-        if (mode == .paired || mode == .regional) && scene != .active {
+        if (mode == .paired || mode == .regional || mode == .direct) && scene != .active {
           Palette.ink.ignoresSafeArea().overlay(Image(systemName:"lock.fill"))
         }
       }
@@ -715,13 +747,18 @@ struct RecordingView: View {
       VStack(spacing:6) {
         if camera.research {
           Picker("Tipo de comparación",selection:$mode) {
+            Text("Directa 328").tag(Recorder.LabMode.direct)
             Text("Color fijo").tag(Recorder.LabMode.fixed)
             Text("Patrón 156").tag(Recorder.LabMode.temporal)
             Text("Pulpejo 162").tag(Recorder.LabMode.paired)
             Text("Señales 256").tag(Recorder.LabMode.regional)
           }.pickerStyle(.menu).tint(.white).environment(\.colorScheme,.dark)
         }
-        if mode == .temporal {
+        if mode == .direct {
+          Text("Centra la yema descubierta sobre los 13 puntos. Se comparará su color con el MOV temporal, que se borra al terminar. Solo con autorización.").font(.footnote)
+          Label(camera.guidance.message,systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
+            .font(.footnote).foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
+        } else if mode == .temporal {
           Text("Centra el disco del patrón 156 en otra pantalla. Inicia la grabación antes de activar el patrón. No uses un dedo.").font(.callout)
         } else if mode == .regional {
           Toggle("Baliza de referencia · 268",isOn:$beacon)
@@ -747,7 +784,7 @@ struct RecordingView: View {
         }
       }.multilineTextAlignment(.center)
       Button { camera.start(mode:mode, protectRed:protectRed, beacon:beacon) } label: {
-        Label(mode == .regional ? "Fijar luz y medir señales" : mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
+        Label(mode == .direct ? "Comparar captura directa" : mode == .regional ? "Fijar luz y medir señales" : mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
       TimelineView(.periodic(from:start,by:0.2)) { clock in
