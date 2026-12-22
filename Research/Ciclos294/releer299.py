@@ -3,10 +3,9 @@
 import json
 from concurrent.futures import ProcessPoolExecutor
 
+from lector298 import analyze
 from metricas287 import read
 from rutas282 import BUILD
-
-from lector298 import analyze
 from sello298 import ROOT, verify
 
 

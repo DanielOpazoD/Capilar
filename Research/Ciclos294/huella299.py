@@ -7,7 +7,7 @@ import json
 
 import numpy as np
 import torch
-from evaluar299 import inputs_for
+from evaluar299 import DEST, inputs_for
 from plano296 import flatten
 from red297 import ROOT, estimate
 from rutas282 import read
@@ -42,7 +42,7 @@ def network(x):
     z = np.concatenate(
         [estimate(x[i : i + 96], range(8)) for i in range(0, len(x), 96)]
     )
-    return z[:, :, 0].mean(1)
+    return z[:, :, 0].mean(1), np.median(z[:, :, 1], axis=1)
 
 
 def analyze():
@@ -52,9 +52,10 @@ def analyze():
         a, _, path = inputs_for(k)
         x = a["profile"]
         features = spatial(x)
-        features["net"] = network(x)
-        probe = network(mimics(x))
+        features["net"], dates = network(x)
+        probe, _ = network(mimics(x))
         rows = read(path.with_suffix(".json"))
+        how = {r["key"]: r["via"] for r in read(DEST / (k + ".json"))}
         for p, n in zip(rows[::2], rows[1::2]):
             assert n["seed"] == p["seed"] and p["slot"] + 1 == n["slot"]
             assert p["T"] is not None and n["T"] is None
@@ -66,12 +67,16 @@ def analyze():
                 plain=float(features["net"][j]),
                 changed=float(probe[j]),
                 positive=float(features["net"][i]),
+                hidden=how[p["key"]] == "otros controles",
+                error=abs(float(dates[i]) - p["T"]),
+                changedPositive=float(probe[i]),
             )
             blocks.append((p["contrast"] == 1, scores))
     out = {}
     for name, base in [("base", True), ("high", False)]:
         data = [r for b, r in blocks if b == base]
         cols = {k: np.array([r[k] for r in data]) for k in data[0]}
+        hidden = cols["hidden"] & (cols["positive"] > 0.95)
         out[name] = {
             "pairs": len(data),
             "order": {
@@ -81,6 +86,10 @@ def analyze():
             "controlsAbove95": int((cols["plain"] > 0.95).sum()),
             "withMimicAbove95": int((cols["changed"] > 0.95).sum()),
             "positivesAbove95": int((cols["positive"] > 0.95).sum()),
+            "changedPositivesAbove95": int((cols["changedPositive"] > 0.95).sum()),
+            "hiddenAbove95": int(hidden.sum()),
+            "hiddenHits": int((hidden & (cols["error"] < 0.5)).sum()),
+            "hiddenLarge": int((hidden & (cols["error"] >= 1)).sum()),
         }
     (ROOT / "Huella299.json").write_text(
         json.dumps(out, indent=2, allow_nan=False) + "\n"
