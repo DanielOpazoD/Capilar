@@ -1,0 +1,11 @@
+# Decisión previa al examen 293
+
+Se prueban dos bancos separados de 96 manos con 384 recuperaciones de 6 a menos de 8 segundos y 384 controles por banco. Cada mano aporta ocho MP4. Se usan las semillas de 23100001 a 23100096 para examen y de 23200001 a 23200096 para confirmación. Cada banco combina dos cámaras, cuatro tramos de medio segundo, dos grupos de contraste y las cuatro condiciones de luz y movimiento del reto 168. Se conservan las pérdidas de registro en los denominadores.
+
+Se entrena con las campañas 125, 131 y 137. En 143 se describe el error de nivel. Se exploran variantes en 149, 155 y 161. En 167 se calcula el cuantil del 95 % del máximo error normalizado por mano para dar margen al objetivo de cobertura del 90 %. El intervalo queda condicionado a la emisión. La separación entre los dos cruces también se incluye en el intervalo de las altas.
+
+La regla conserva las fechas de 244. Las ampliaciones requieren los controles de 286 salvo su criterio regional, sustituido por contraste superior a una vez el ruido, tres cuadrantes con recuperación sostenida por referencia y dos cruces estables que difieran menos de 0,5 s entre sí y menos de 0,75 s respecto de la propuesta. Se comprueban las últimas dos ventanas de 0,75 s. Se abstiene ante una deriva común en tres de cuatro referencias con dos cambios opuestos de rojo y verde respecto al azul, también en las fechas previas. Los testigos comparten el tejido observado y la cámara.
+
+Para avanzar se exige por separado en ambos bancos ganar cifras y aciertos con error <0,5 s, mantener o mejorar la precisión y el error medio, cubrir al menos el 90 % de las cifras válidas con los intervalos y evitar falsos positivos y aumentos de errores ≥1 s. En las 49 series históricas se exige conservar los aciertos rápidos, evitar errores grandes adicionales y evitar nuevas identidades de falsa alarma. El histórico sirve para detectar regresiones. El fallo de 303 y la rampa global previa ya eran conocidos.
+
+Se repetirán las 96 películas de las primeras doce manos de confirmación de 287 con recodificación neutra, rampa global y una rampa gaussiana centrada en la imagen. Cualquier emisión en controles alterados impide adoptar el lector. Las copias se informan aparte. No se escogerá otra regla según el examen. Todo el estudio usa simulación y quedan fuera la reserva 2.1.5 y los videos personales.
