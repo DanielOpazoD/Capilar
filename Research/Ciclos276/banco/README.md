@@ -34,3 +34,16 @@ El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay 
 [ConfirmacionEntradas.json](ConfirmacionEntradas.json) documenta 48 manos, 22 con guante y 26 sin guante. Se incluyeron 192 recuperaciones de 6 a menos de 8 s, 96 detenciones bruscas y 96 suaves. Faltaron dos perfiles de la mano 21400020, una recuperación y un control. Se conservaron los dos casos en el registro y en los denominadores. Las 768 combinaciones de recuperación y control dentro de la mano son distintas al comparar los archivos. Las 761 con ambos perfiles son distintas también en el rastreo, el atlas y los campos numéricos.
 
 La [auditoría visual](Escenas.json) verificó 18.240 fotogramas iniciales a la resolución del rastreador. Todas las variantes de cada mano comparten la misma imagen inicial y las 2.272 manos presentan imágenes iniciales diferentes.
+
+## Integridad del examen 281
+
+[Integridad.json](Integridad.json) y [Previos.json](Previos.json) registran las entradas disponibles antes de evaluar al lector. La cobertura del T90 se calcula sobre todas las recuperaciones, incluidas las seis que perdieron el perfil.
+
+| Grupo | Recuperaciones con perfil | Controles con perfil | Total con perfil |
+|---|---:|---:|---:|
+| Principal 173 | 384/384 | 575/576 | 959/960 |
+| Deriva | 92/96 | 92/96 | 184/192 |
+| Reto lento | 382/384 | 382/384 | 764/768 |
+| Total | 858/864 | 1.049/1.056 | 1.907/1.920 |
+
+Las 13 ausencias se concentran en cinco manos. Se conservaron perfiles para 478 de las 480 recuperaciones entre 6 y menos de 8 segundos. Las 1.920 claves y las 1.920 huellas de archivo son distintas y están separadas del historial verificado. El [cotejo por parejas](Parejas.json) verificó 4.032 combinaciones entre una recuperación y un control, con 4.006 que tienen ambos perfiles. Estas últimas presentan diferencias en las tres representaciones numéricas de la película completa. El [estudio de visibilidad](Visibilidad.md) distingue los empates tempranos de la persistencia posterior.
