@@ -139,6 +139,17 @@ def verify():
         "servicesRestored": True,
         "iamRestored": True,
     }
+    closure = read("Cierre.json")
+    assert closure["beforeServices"] == closure["afterServices"] == 37
+    assert closure["beforeRoles"] == closure["afterRoles"] == 4
+    assert (
+        closure["serviceDelta"]
+        == closure["roleDelta"]
+        == closure["extraArtifactRole"]
+        == closure["pilotBuckets"]
+        == 0
+    )
+    assert closure["removed"] == dict(jobs=2, buckets=2, registry=1, accounts=2)
     assert info["sources"] == {
         "program": sha("entrenar242.py"),
         "model": sha("../train242.py"),
