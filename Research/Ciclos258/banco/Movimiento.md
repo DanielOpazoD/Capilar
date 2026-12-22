@@ -1,0 +1,19 @@
+# Movimiento y diversidad del reto lento
+
+Análisis físico en manos simuladas, independiente de las predicciones del lector. Se conserva el [protocolo de gemelos del 257](../../Ciclos252/banco/Gemelos.md), incluidas las ventanas y los plazos. El detalle aparece en `Gemelos263.csv`, `GemelosConfirmacion.csv` y `Divergencias.json`. Este análisis adicional se restringe a las 96 manos del reto de 6 a menos de 8 segundos y, por separado, a las 48 manos de confirmación. Cada mano es una unidad experimental.
+
+## Qué cambia dentro de cada mano
+
+En cada una de las cuatro combinaciones de movimiento y luz hay una recuperación que cruza el 90 % y una que se detiene. Son ocho películas. La trayectoria del tejido bajo iluminación canónica se compara por igualdad exacta entre las cuatro variantes del mismo desenlace. Se verifican la identidad de mano, reloj y parámetros, y el cambio de cada intervención. El movimiento añadido es una transformación afín en el plano de la imagen con desplazamiento, giro y zoom. La luz añadida es un foco móvil. Las combinaciones incluyen el efecto de recodificar las escenas y de rastrearlas de nuevo. El montaje no permite aislar una deformación 3D real.
+
+Se comprueba cuántas trayectorias de cámara distintas se generan y cuándo empiezan a diferir las imágenes decodificadas. La auditoría del generador calcula el desplazamiento máximo del centro del pulpejo normalizado a una imagen de 90 píxeles de ancho. En los diez cuadros de mayor desplazamiento, calcula el error absoluto medio después de aplicar la transformación conocida a la imagen de partida, dividido por el error sin transformar. Se promedian los cuatro cocientes por mano. Un cociente cercano a cero indica que la geometría conocida explica gran parte de las diferencias visuales. El lector de una grabación real carece de esa información.
+
+## Cómo se atribuye la variación
+
+Se conservan las manos con las ocho observaciones y el mismo origen estimado. Cada observación se resume en cada ventana mediante la mediana espacial de verde menos rojo en los 127 puntos del tejido. Se contrasta con la mediana de los 13 puntos originales y con la diferencia entre la mediana de tejido y la mediana de los 15 puntos de falange. Los umbrales del lector se mantienen al margen.
+
+Las ocho observaciones forman un diseño factorial completo con tres factores binarios. Para cada mano y ventana se multiplica la señal por los signos de cada factor y por sus productos, y se promedia sobre las ocho películas. El cuadrado de cada uno de los siete coeficientes mide su contribución a la varianza dentro de esa mano. Se verifica que la suma de las siete contribuciones reproduzca la varianza observada. Se estudian los dos últimos cierres disponibles al T90 programado, a +0,5 s y a +1 s. Cada pareja de cierres abarca medio segundo. El reloj usa la retirada programada como referencia. El análisis es retrospectivo.
+
+Se suman las dos contribuciones de cada término y se normalizan por la suma de las siete. Las proporciones se promedian dando el mismo peso a cada mano con variación. Las manos sin variación se contabilizan aparte. Se informa la fracción del movimiento aislado y también la suma del movimiento y sus interacciones. Esta última abarca los términos que combinan movimiento con tejido, con luz o con ambos. La suma de bloques superpuestos no define un reparto válido. Los estratos de cámara y contraste comparan manos distintas.
+
+La cuestión adicional es si al introducir movimiento aparecen antes las diferencias persistentes entre el cruce y la detención. Se comparan las parejas del mismo desenlace bajo luz fija y bajo foco móvil, contando cambios de estado por mano al añadir movimiento. Una diferencia persistente supera 0,1 unidades de verde menos rojo en dos cierres consecutivos del mismo signo, según el protocolo del 257. Las cifras no predicen el desempeño al interpretar una sola película.
