@@ -2,7 +2,7 @@
 
 import numpy as np
 from rutas252 import ROOT, T, DEV, write
-from gemelos253 import development, twins, CUT
+from gemelos253 import development, twins
 from contrafactual254 import learn, forecast, evidence
 
 
