@@ -62,6 +62,10 @@ Los [resultados de compatibilidad y el origen de los videos](Tests/RGB.md) disti
 
 En **Señales 256**, el informe también compara el centro con los cuatro cuadrados de su alrededor y el testigo amarillo cercano con el lejano. El primero permite examinar cómo cambia el pulpejo sin restar la falange. El segundo permite revisar si las dos zonas de la falange cambian entre sí. Mantén el encuadre estable. Las marcas no se desplazan con la mano. Un cambio puede obedecer a la luz o al movimiento y no demuestra recuperación. El JSON conserva el formato 256. La [herramienta de comparación local](../Research/Ciclos258/captura/README.md) lee estos registros y permite contrastarlos con una señal externa sincronizada si existe.
 
+### Baliza de referencia · 268
+
+En **Señales 256**, activar **Baliza de referencia** añade un cuadrado celeste y guarda su verde antes y después de H.264. La función es opcional y está desactivada al inicio. Para probar el reloj, abre [el patrón de pantalla](../Research/Ciclos264/captura/Baliza268.html) en otro dispositivo. Al terminar usa **Comparar con referencia externa…** con el JSON de la misma secuencia. El patrón de pantalla permite comprobar la sincronización. Para comparar el color hacen falta también las siete series de un instrumento calibrado. El [protocolo 268](../Research/Ciclos264/captura/Instrumento.md) describe la disposición, la comparación local en el Mac y los límites. No se calcula T90 en esta vía.
+
 ### Protección opcional del rojo · 246
 
 Con el pulpejo descubierto, centrado y la luz estable, se puede activar **Proteger el rojo al grabar**. Si persiste el riesgo de recorte y hay suficiente verde, la cámara reduce la exposición hasta medio paso antes del bloqueo. Espera a ver «Grabando» para empezar la toma. Si no hay confirmación, repite con luz más difusa o desactiva la opción. El control es experimental y está desactivado inicialmente. Ver el [diseño y las pruebas pendientes](../Research/Ciclos246/Captura246.md).
