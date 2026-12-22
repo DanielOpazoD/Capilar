@@ -63,7 +63,7 @@ enum RegionalPhotometer {
     let points:[Reading]
     let clockRadius:Double
 
-    init(_ raw:[Raw], gamma:Double, radius:Double?, clockRadius:Double) throws {
+    init(_ raw:[Raw], gamma:Double, radius:Double?, clockRadius:Double, cameraFloor:Double=0.05) throws {
       self.clockRadius=clockRadius
       func anchor(_ start:Double) throws -> (Double,Double) {
         let a = raw.filter { $0.t>=start && $0.t<=start+0.5 }.map(\.value)
@@ -75,7 +75,7 @@ enum RegionalPhotometer {
       let (base,b) = try anchor(-0.8)
       // El instrumento aporta una cota por muestra. Para la cámara se
       // ensaya la excursión observada con un mínimo de 0,05 códigos.
-      let noise = max(radius ?? 0.05,e,b)
+      let noise = max(radius ?? cameraFloor,e,b)
       if let radius {
         // El patrón óptico se mantiene en el nivel inicial hasta la
         // subida de la línea eléctrica. Evita cronometrar una curva en curso.

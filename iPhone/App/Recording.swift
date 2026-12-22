@@ -939,9 +939,9 @@ private struct InstrumentPanel: View {
   private struct Header: Decodable { let schema:String }
   private enum Readout: Sendable {
     case color(RegionalReference.Result,RegionalStudy.Summary?)
-    case time(RegionalPhotometer.Summary)
+    case time(RegionalPhotometer.Summary,RegionalPhotometer.Source)
   }
-  @State private var photometer:RegionalPhotometer.Summary?
+  @State private var photometer:(RegionalPhotometer.Summary,RegionalPhotometer.Source)?
   @State private var choosing = false
   @State private var busy = false
   @State private var output: RegionalReference.Result?
@@ -967,14 +967,14 @@ private struct InstrumentPanel: View {
           let decoder = JSONDecoder()
           if try decoder.decode(Header.self,from:bytes).schema=="capilar-photodiode-280" {
             let sensor=try decoder.decode(RegionalPhotometer.Source.self,from:bytes)
-            return .time(try RegionalPhotometer.compare(report,sensor))
+            return .time(try RegionalPhotometer.compare(report,sensor),sensor)
           }
           let source = try decoder.decode(RegionalReference.Source.self,from:bytes)
           let analysis = try RegionalStudy.inspect(report,source)
           return .color(analysis.0,analysis.1)
         }.value
         switch result {
-        case .time(let x): photometer=x
+        case .time(let x,let y): photometer=(x,y)
         case .color(let x,let y): output=x; study=y
         }
       } catch let failure as RegionalPhotometer.Failure {
@@ -1014,7 +1014,11 @@ private struct InstrumentPanel: View {
         }
       if busy { ProgressView().tint(.white) }
       if !error.isEmpty { Text(error).foregroundStyle(.yellow) }
-      if let photometer { PhotometerPanel(result:photometer) }
+      if let photometer {
+        PhotometerPanel(result:photometer.0)
+        Divider().overlay(.white)
+        CalibrationPanel(report:report,source:photometer.1)
+      }
       if let output {
         Text(output.origin == "display" ? "Pantalla · solo sincronización" :
                output.origin == "synthetic" ? "Referencia sintética" : "Instrumento declarado por el archivo")
@@ -1035,6 +1039,127 @@ private struct InstrumentPanel: View {
         Text("La aplicación no verifica el origen, la calibración ni la independencia de la referencia. El archivo de la referencia no se adjunta a las exportaciones.")
       }
     }.font(.footnote).monospacedDigit()
+  }
+}
+
+private struct CalibrationSummaryDocument:FileDocument {
+  static var readableContentTypes:[UTType] { [.json] }
+  let summary:RegionalCalibration.Summary
+  init(_ summary:RegionalCalibration.Summary) { self.summary=summary }
+  init(configuration:ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
+  func fileWrapper(configuration:WriteConfiguration) throws -> FileWrapper {
+    FileWrapper(regularFileWithContents:try JSONEncoder().encode(summary))
+  }
+}
+
+private struct CalibrationPanel:View {
+  typealias C=RegionalCalibration
+  let report:RegionalCapture.Report
+  let source:RegionalPhotometer.Source
+  @State private var choosing=false
+  @State private var busy=false
+  @State private var message=""
+  @State private var summary:C.Summary?
+  @State private var warning=false
+  @State private var saving=false
+
+  private func load(_ urls:[URL]) {
+    message=""
+    summary=nil
+    busy=true
+    Task {
+      defer { busy=false }
+      do {
+        summary=try await Task.detached(priority:.utility) { [report,source] in
+          guard urls.count==2 else { throw C.Failure.files }
+          var train:RegionalCapture.Report?
+          var light:RegionalPhotometer.Source?
+          let decoder=JSONDecoder()
+          for url in urls {
+            let access=url.startAccessingSecurityScopedResource()
+            defer { if access { url.stopAccessingSecurityScopedResource() } }
+            let data=try RegionalReference.read(url)
+            if let pair=try? decoder.decode(RegionalCapture.Report.self,from:data) {
+              train=pair
+            } else {
+              light=try decoder.decode(RegionalPhotometer.Source.self,from:data)
+            }
+          }
+          guard let train,let light else { throw C.Failure.files }
+          let model=try C.fit(train,light)
+          return try C.verify(model,report,source)
+        }.value
+      } catch let error as C.Failure { message=error.localizedDescription }
+      catch let error as RegionalReference.Failure { message=error.localizedDescription }
+      catch let error as RegionalPhotometer.Failure { message=error.localizedDescription }
+      catch { message=C.Failure.files.localizedDescription }
+    }
+  }
+
+  private func format(_ x:Double) -> String {
+    x.formatted(.number.precision(.fractionLength(2)))
+  }
+  private func stage(_ name:String,_ row:C.Stage) -> some View {
+    VStack(alignment:.leading,spacing:3) {
+      Text(name).font(.subheadline.bold())
+      if let d=row.delay {
+        LabeledContent("Desfase",value:format(d.nominalMS)+" ms")
+        Text("Sensibilidad de "+format(d.minimumMS)+" a "+format(d.maximumMS)+" ms.")
+      } else {
+        Text(row.crossing.state=="sustained" ? "Cruce sin respaldo externo" :
+             row.crossing.state=="below" ? "Sin cruce sostenido" : "Indeterminado o con retroceso")
+          .foregroundStyle(.yellow)
+      }
+      if let mae=row.edgeMAE {
+        LabeledContent("Error de avance cerca del 90 %",value:format(mae)+" pp")
+      }
+      LabeledContent("Ventanas debilitadas",value:String(row.losses))
+    }
+  }
+
+  var body:some View {
+    VStack(alignment:.leading,spacing:10) {
+      Text("Calibración independiente · 286").font(.headline)
+      Text("Solo para banco óptico. Esta toma verifica el modelo. Elige juntos los dos JSON de otra toma con 20 escalones, sus seis parches fijos y una baliza diferente. Selecciona el par de cámara 256 y la referencia del fotodiodo.")
+      Button("Elegir los dos archivos de calibración…") { choosing=true }
+        .buttonStyle(WideAction(light:true)).disabled(busy)
+        .fileImporter(isPresented:$choosing,allowedContentTypes:[.json],allowsMultipleSelection:true) { result in
+          switch result {
+          case .success(let urls): load(urls)
+          case .failure: summary=nil; message="No se eligieron los archivos."
+          }
+        }
+      if busy { ProgressView().tint(.white) }
+      if let summary {
+        Text(summary.origin=="synthetic" ? "Banco sintético" : "Instrumento declarado")
+          .foregroundStyle(.yellow)
+        Text("Se examinan "+String(summary.frames)+" cuadros entre el 85 y el 95 % del patrón y "+String(summary.windows)+" ventanas con avance suficiente. El error se expresa en puntos porcentuales.")
+        stage("Directa original",summary.direct)
+        if let fixed=summary.witnesses, let lut=summary.calibrated {
+          stage("Con los testigos",fixed)
+          stage("Con testigos y respuesta tonal",lut)
+          Text("Una deriva exclusiva del centro o un cambio de cámara pueden invalidar la calibración. No se aplica a la lectura normal.")
+        } else {
+          Text(summary.state=="witness" ? C.Failure.witness.localizedDescription :
+               summary.state=="range" ? C.Failure.range.localizedDescription :
+               "No se pudo verificar la escala calibrada.").foregroundStyle(.yellow)
+        }
+        Button("Guardar resumen 286…") { warning=true }.buttonStyle(WideAction(light:true))
+          .confirmationDialog("Contiene métricas y tiempos relativos sensibles. Guarda solo con autorización en En mi iPhone.",
+                              isPresented:$warning,titleVisibility:.visible) {
+            Button("Elegir destino") { saving=true }
+            Button("Cancelar",role:.cancel) {}
+          }
+          .fileExporter(isPresented:$saving,document:CalibrationSummaryDocument(summary),
+                        contentType:.json,defaultFilename:"Resumen-Capilar-286") { result in
+            switch result {
+            case .success: message="Se guardó el resumen."
+            case .failure: message="No se guardó el resumen."
+            }
+          }
+      }
+      if !message.isEmpty { Text(message) }
+    }
   }
 }
 
