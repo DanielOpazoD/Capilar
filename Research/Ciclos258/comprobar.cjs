@@ -26,7 +26,7 @@ const result=require('./Resultado.json'), metrics=require('./Relojes.json');
    assert.match(await page.locator('#current').innerText(),/6,50/);
    await page.locator('#moment').fill('37');
    assert.match(await page.locator('#current').innerText(),/89,42/);
-   assert.equal(await page.locator('#secondary tr').count(),3);
+   assert.equal(await page.locator('#secondary tr').count(),4);
    for(const k of ['confirm','exam']){
     await page.selectOption('#group',k);
     assert.equal(await page.locator('#diagram circle').count(),4);
