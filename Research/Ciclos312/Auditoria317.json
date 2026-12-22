@@ -1,0 +1,3448 @@
+{
+  "identical": [
+    {
+      "244": null,
+      "310": null,
+      "316": null,
+      "via": "sin respaldo",
+      "track": "fuera",
+      "seed": "26606059"
+    }
+  ],
+  "gates": {
+    "main": {
+      "eligible": {
+        "events": 532,
+        "controls": 768,
+        "controlHands": 192
+      },
+      "requested": {
+        "events": 53,
+        "controls": 1,
+        "controlHands": 1
+      },
+      "tracked": {
+        "events": 46,
+        "controls": 1,
+        "controlHands": 1
+      },
+      "valid": {
+        "events": 43,
+        "controls": 1,
+        "controlHands": 1
+      },
+      "stable": {
+        "events": 32,
+        "controls": 1,
+        "controlHands": 1
+      },
+      "clear": {
+        "events": 18,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "emitted": {
+        "events": 11,
+        "controls": 0,
+        "controlHands": 0
+      }
+    },
+    "motion": {
+      "eligible": {
+        "events": 259,
+        "controls": 384,
+        "controlHands": 192
+      },
+      "requested": {
+        "events": 24,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "tracked": {
+        "events": 19,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "valid": {
+        "events": 17,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "stable": {
+        "events": 11,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "clear": {
+        "events": 9,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "emitted": {
+        "events": 6,
+        "controls": 0,
+        "controlHands": 0
+      }
+    },
+    "frontier": {
+      "eligible": {
+        "events": 311,
+        "controls": 383,
+        "controlHands": 96
+      },
+      "requested": {
+        "events": 15,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "tracked": {
+        "events": 15,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "valid": {
+        "events": 14,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "stable": {
+        "events": 12,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "clear": {
+        "events": 5,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "emitted": {
+        "events": 1,
+        "controls": 0,
+        "controlHands": 0
+      }
+    },
+    "archive": {
+      "eligible": {
+        "events": 14930,
+        "controls": 23003,
+        "controlHands": 5264
+      },
+      "requested": {
+        "events": 712,
+        "controls": 23,
+        "controlHands": 19
+      },
+      "tracked": {
+        "events": 652,
+        "controls": 22,
+        "controlHands": 18
+      },
+      "valid": {
+        "events": 610,
+        "controls": 22,
+        "controlHands": 18
+      },
+      "stable": {
+        "events": 464,
+        "controls": 17,
+        "controlHands": 13
+      },
+      "clear": {
+        "events": 253,
+        "controls": 3,
+        "controlHands": 3
+      },
+      "emitted": {
+        "events": 127,
+        "controls": 0,
+        "controlHands": 0
+      }
+    },
+    "copies": {
+      "eligible": {
+        "events": 443,
+        "controls": 496,
+        "controlHands": 60
+      },
+      "requested": {
+        "events": 14,
+        "controls": 3,
+        "controlHands": 2
+      },
+      "tracked": {
+        "events": 13,
+        "controls": 3,
+        "controlHands": 2
+      },
+      "valid": {
+        "events": 13,
+        "controls": 3,
+        "controlHands": 2
+      },
+      "stable": {
+        "events": 8,
+        "controls": 2,
+        "controlHands": 1
+      },
+      "clear": {
+        "events": 3,
+        "controls": 0,
+        "controlHands": 0
+      },
+      "emitted": {
+        "events": 2,
+        "controls": 0,
+        "controlHands": 0
+      }
+    }
+  },
+  "timing": {
+    "main": {
+      "n": 246,
+      "onsetMAE": 0.009078590785907982,
+      "onsetMax": 0.03333333333333499,
+      "endMAE": 0.21937196012794608,
+      "durationBias": -0.036003197112563036,
+      "endBias": -0.04508178789847102,
+      "early": 14,
+      "late": 9
+    },
+    "motion": {
+      "n": 130,
+      "onsetMAE": 0.008717948717948851,
+      "onsetMax": 0.03333333333333499,
+      "endMAE": 0.22304830700700118,
+      "durationBias": -0.09231598399923645,
+      "endBias": -0.10103393271718528,
+      "early": 11,
+      "late": 2
+    },
+    "frontier": {
+      "n": 74,
+      "onsetMAE": 0.009459459459459522,
+      "onsetMax": 0.0333333333333341,
+      "endMAE": 0.2825276596082382,
+      "durationBias": -0.2345246497224532,
+      "endBias": -0.24398410918191268,
+      "early": 13,
+      "late": 1
+    },
+    "6.0": {
+      "n": 70,
+      "onsetMAE": 0.010476190476190578,
+      "onsetMax": 0.03333333333333499,
+      "endMAE": 0.19162091533156878,
+      "durationBias": 0.06344692490080525,
+      "endBias": 0.052970734424614675,
+      "early": 0,
+      "late": 3
+    },
+    "6.5": {
+      "n": 74,
+      "onsetMAE": 0.010360360360360527,
+      "onsetMax": 0.0333333333333341,
+      "endMAE": 0.2225535510857029,
+      "durationBias": 0.012138120180721135,
+      "endBias": 0.0017777598203606072,
+      "early": 3,
+      "late": 5
+    },
+    "7.0": {
+      "n": 58,
+      "onsetMAE": 0.00862068965517256,
+      "onsetMax": 0.03333333333333499,
+      "endMAE": 0.16951643886255513,
+      "durationBias": -0.05031272162017767,
+      "endBias": -0.05893341127535023,
+      "early": 3,
+      "late": 0
+    },
+    "7.5": {
+      "n": 44,
+      "onsetMAE": 0.0053030303030303545,
+      "onsetMax": 0.0333333333333341,
+      "endMAE": 0.32388913372487954,
+      "durationBias": -0.2563216880034076,
+      "endBias": -0.26162471830643796,
+      "early": 8,
+      "late": 1
+    }
+  },
+  "deltas": {
+    "main": {
+      "tracks": {
+        "fuera": 1249,
+        "ok": 258,
+        "registro": 13,
+        "contacto": 6,
+        "final": 9,
+        "salida": 1
+      },
+      "shared": {
+        "244": {
+          "total": 235,
+          "positive": 235,
+          "controls": 0,
+          "valid": 235,
+          "precision": 0.9148936170212766,
+          "hit": 215,
+          "coverage": 1.0,
+          "mae": 0.2112790287037626,
+          "large": 0,
+          "early": 10,
+          "fp": 0,
+          "false": [],
+          "hands": 81,
+          "measuredHands": 81
+        },
+        "316": {
+          "total": 235,
+          "positive": 235,
+          "controls": 0,
+          "valid": 235,
+          "precision": 0.9191489361702128,
+          "hit": 216,
+          "coverage": 1.0,
+          "mae": 0.20881645511008096,
+          "large": 0,
+          "early": 10,
+          "fp": 0,
+          "false": [],
+          "hands": 81,
+          "measuredHands": 81
+        }
+      },
+      "corrected": {
+        "244": {
+          "total": 160,
+          "positive": 160,
+          "controls": 0,
+          "valid": 160,
+          "precision": 0.90625,
+          "hit": 145,
+          "coverage": 1.0,
+          "mae": 0.21638237110191333,
+          "large": 0,
+          "early": 8,
+          "fp": 0,
+          "false": [],
+          "hands": 56,
+          "measuredHands": 56
+        },
+        "316": {
+          "total": 160,
+          "positive": 160,
+          "controls": 0,
+          "valid": 160,
+          "precision": 0.9125,
+          "hit": 146,
+          "coverage": 1.0,
+          "mae": 0.21276546613619338,
+          "large": 0,
+          "early": 8,
+          "fp": 0,
+          "false": [],
+          "hands": 56,
+          "measuredHands": 56
+        }
+      },
+      "gained": 2,
+      "lost": 1,
+      "added": {
+        "total": 11,
+        "positive": 11,
+        "controls": 0,
+        "valid": 11,
+        "precision": 0.6363636363636364,
+        "hit": 7,
+        "coverage": 1.0,
+        "mae": 0.40529617965021564,
+        "large": 1,
+        "early": 4,
+        "fp": 0,
+        "false": [],
+        "hands": 9,
+        "measuredHands": 9
+      },
+      "removed": {
+        "total": 1,
+        "positive": 1,
+        "controls": 0,
+        "valid": 1,
+        "precision": 1.0,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.021539877260955187,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      },
+      "below8": {
+        "244": 0,
+        "310": 0,
+        "316": 0
+      }
+    },
+    "frontier": {
+      "tracks": {
+        "fuera": 693,
+        "ok": 62,
+        "registro": 1,
+        "contacto": 4,
+        "ausente": 8
+      },
+      "shared": {
+        "244": {
+          "total": 74,
+          "positive": 73,
+          "controls": 1,
+          "valid": 73,
+          "precision": 0.8356164383561644,
+          "hit": 61,
+          "coverage": 1.0,
+          "mae": 0.2630678918195846,
+          "large": 0,
+          "early": 11,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 24,
+          "measuredHands": 24
+        },
+        "316": {
+          "total": 74,
+          "positive": 73,
+          "controls": 1,
+          "valid": 73,
+          "precision": 0.821917808219178,
+          "hit": 60,
+          "coverage": 1.0,
+          "mae": 0.27133170288869995,
+          "large": 0,
+          "early": 12,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 24,
+          "measuredHands": 24
+        }
+      },
+      "corrected": {
+        "244": {
+          "total": 36,
+          "positive": 35,
+          "controls": 1,
+          "valid": 35,
+          "precision": 0.8571428571428571,
+          "hit": 30,
+          "coverage": 1.0,
+          "mae": 0.2585008220768896,
+          "large": 0,
+          "early": 5,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 17,
+          "measuredHands": 17
+        },
+        "316": {
+          "total": 36,
+          "positive": 35,
+          "controls": 1,
+          "valid": 35,
+          "precision": 0.8285714285714286,
+          "hit": 29,
+          "coverage": 1.0,
+          "mae": 0.27573677087818727,
+          "large": 0,
+          "early": 6,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 17,
+          "measuredHands": 17
+        }
+      },
+      "gained": 0,
+      "lost": 1,
+      "added": {
+        "total": 1,
+        "positive": 1,
+        "controls": 0,
+        "valid": 1,
+        "precision": 0.0,
+        "hit": 0,
+        "coverage": 1.0,
+        "mae": 0.8664991668011925,
+        "large": 0,
+        "early": 1,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      },
+      "removed": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "below8": {
+        "244": 26,
+        "310": 26,
+        "316": 27
+      }
+    },
+    "fresh": {
+      "tracks": {
+        "fuera": 1942,
+        "ok": 320,
+        "registro": 14,
+        "contacto": 10,
+        "final": 9,
+        "salida": 1,
+        "ausente": 8
+      },
+      "shared": {
+        "244": {
+          "total": 309,
+          "positive": 308,
+          "controls": 1,
+          "valid": 308,
+          "precision": 0.8961038961038961,
+          "hit": 276,
+          "coverage": 1.0,
+          "mae": 0.2235536618448503,
+          "large": 0,
+          "early": 21,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 105,
+          "measuredHands": 105
+        },
+        "316": {
+          "total": 309,
+          "positive": 308,
+          "controls": 1,
+          "valid": 308,
+          "precision": 0.8961038961038961,
+          "hit": 276,
+          "coverage": 1.0,
+          "mae": 0.22363338071994843,
+          "large": 0,
+          "early": 22,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 105,
+          "measuredHands": 105
+        }
+      },
+      "corrected": {
+        "244": {
+          "total": 196,
+          "positive": 195,
+          "controls": 1,
+          "valid": 195,
+          "precision": 0.8974358974358975,
+          "hit": 175,
+          "coverage": 1.0,
+          "mae": 0.22394209307178087,
+          "large": 0,
+          "early": 13,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 73,
+          "measuredHands": 73
+        },
+        "316": {
+          "total": 196,
+          "positive": 195,
+          "controls": 1,
+          "valid": 195,
+          "precision": 0.8974358974358975,
+          "hit": 175,
+          "coverage": 1.0,
+          "mae": 0.22406800801296148,
+          "large": 0,
+          "early": 14,
+          "fp": 1,
+          "false": [
+            "a67b84b724005dd5ec828c73"
+          ],
+          "hands": 73,
+          "measuredHands": 73
+        }
+      },
+      "gained": 2,
+      "lost": 2,
+      "added": {
+        "total": 12,
+        "positive": 12,
+        "controls": 0,
+        "valid": 12,
+        "precision": 0.5833333333333334,
+        "hit": 7,
+        "coverage": 1.0,
+        "mae": 0.44372976191279706,
+        "large": 1,
+        "early": 5,
+        "fp": 0,
+        "false": [],
+        "hands": 10,
+        "measuredHands": 10
+      },
+      "removed": {
+        "total": 1,
+        "positive": 1,
+        "controls": 0,
+        "valid": 1,
+        "precision": 1.0,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.021539877260955187,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      },
+      "below8": {
+        "244": 26,
+        "310": 26,
+        "316": 27
+      }
+    },
+    "archive": {
+      "tracks": {
+        "fuera": 38525,
+        "ok": 3160,
+        "registro": 100,
+        "final": 53,
+        "ausente": 362,
+        "contacto": 201,
+        "salida": 31
+      },
+      "shared": {
+        "244": {
+          "total": 4486,
+          "positive": 4481,
+          "controls": 5,
+          "valid": 4481,
+          "precision": 0.9218924347243919,
+          "hit": 4131,
+          "coverage": 1.0,
+          "mae": 0.20831771149730136,
+          "large": 32,
+          "early": 189,
+          "fp": 5,
+          "false": [
+            "bb054159ae5dcd35e3000614",
+            "0b750b192d9248d8a40e09f5",
+            "c860203ca01ce857b179759b",
+            "f546d457de0ab71d58b0c65d",
+            "e8c71ffdcbfae9c98070fa2b"
+          ],
+          "hands": 1797,
+          "measuredHands": 1797
+        },
+        "316": {
+          "total": 4486,
+          "positive": 4481,
+          "controls": 5,
+          "valid": 4481,
+          "precision": 0.923231421557688,
+          "hit": 4137,
+          "coverage": 1.0,
+          "mae": 0.20859859624746138,
+          "large": 34,
+          "early": 190,
+          "fp": 5,
+          "false": [
+            "bb054159ae5dcd35e3000614",
+            "0b750b192d9248d8a40e09f5",
+            "c860203ca01ce857b179759b",
+            "f546d457de0ab71d58b0c65d",
+            "e8c71ffdcbfae9c98070fa2b"
+          ],
+          "hands": 1797,
+          "measuredHands": 1797
+        }
+      },
+      "corrected": {
+        "244": {
+          "total": 1799,
+          "positive": 1798,
+          "controls": 1,
+          "valid": 1798,
+          "precision": 0.921579532814238,
+          "hit": 1657,
+          "coverage": 1.0,
+          "mae": 0.21146737844556693,
+          "large": 11,
+          "early": 76,
+          "fp": 1,
+          "false": [
+            "c860203ca01ce857b179759b"
+          ],
+          "hands": 792,
+          "measuredHands": 792
+        },
+        "316": {
+          "total": 1799,
+          "positive": 1798,
+          "controls": 1,
+          "valid": 1798,
+          "precision": 0.924916573971079,
+          "hit": 1663,
+          "coverage": 1.0,
+          "mae": 0.2121674032316998,
+          "large": 13,
+          "early": 77,
+          "fp": 1,
+          "false": [
+            "c860203ca01ce857b179759b"
+          ],
+          "hands": 792,
+          "measuredHands": 792
+        }
+      },
+      "gained": 15,
+      "lost": 9,
+      "added": {
+        "total": 127,
+        "positive": 127,
+        "controls": 0,
+        "valid": 127,
+        "precision": 0.7637795275590551,
+        "hit": 97,
+        "coverage": 1.0,
+        "mae": 0.31767214986723774,
+        "large": 0,
+        "early": 23,
+        "fp": 0,
+        "false": [],
+        "hands": 110,
+        "measuredHands": 110
+      },
+      "removed": {
+        "total": 13,
+        "positive": 13,
+        "controls": 0,
+        "valid": 13,
+        "precision": 0.9230769230769231,
+        "hit": 12,
+        "coverage": 1.0,
+        "mae": 0.20014349073975637,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 13,
+        "measuredHands": 13
+      },
+      "below8": {
+        "244": 57,
+        "310": 58,
+        "316": 57
+      }
+    },
+    "copies": {
+      "tracks": {
+        "fuera": 887,
+        "ok": 81,
+        "contacto": 9,
+        "ausente": 75,
+        "registro": 4
+      },
+      "shared": {
+        "244": {
+          "total": 51,
+          "positive": 49,
+          "controls": 2,
+          "valid": 49,
+          "precision": 0.6122448979591837,
+          "hit": 30,
+          "coverage": 1.0,
+          "mae": 0.5707664322883721,
+          "large": 6,
+          "early": 19,
+          "fp": 2,
+          "false": [
+            "4a7e95775c1638635faaa8fe",
+            "180bc48355b74c8a4af1b9cc"
+          ],
+          "hands": 18,
+          "measuredHands": 17
+        },
+        "316": {
+          "total": 51,
+          "positive": 49,
+          "controls": 2,
+          "valid": 49,
+          "precision": 0.6122448979591837,
+          "hit": 30,
+          "coverage": 1.0,
+          "mae": 0.575249046139206,
+          "large": 6,
+          "early": 19,
+          "fp": 2,
+          "false": [
+            "4a7e95775c1638635faaa8fe",
+            "180bc48355b74c8a4af1b9cc"
+          ],
+          "hands": 18,
+          "measuredHands": 17
+        }
+      },
+      "corrected": {
+        "244": {
+          "total": 21,
+          "positive": 21,
+          "controls": 0,
+          "valid": 21,
+          "precision": 0.5714285714285714,
+          "hit": 12,
+          "coverage": 1.0,
+          "mae": 0.4460416358422206,
+          "large": 2,
+          "early": 9,
+          "fp": 0,
+          "false": [],
+          "hands": 9,
+          "measuredHands": 9
+        },
+        "316": {
+          "total": 21,
+          "positive": 21,
+          "controls": 0,
+          "valid": 21,
+          "precision": 0.5714285714285714,
+          "hit": 12,
+          "coverage": 1.0,
+          "mae": 0.45650106816083297,
+          "large": 2,
+          "early": 9,
+          "fp": 0,
+          "false": [],
+          "hands": 9,
+          "measuredHands": 9
+        }
+      },
+      "gained": 0,
+      "lost": 0,
+      "added": {
+        "total": 2,
+        "positive": 2,
+        "controls": 0,
+        "valid": 2,
+        "precision": 0.5,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.3064068157951043,
+        "large": 0,
+        "early": 1,
+        "fp": 0,
+        "false": [],
+        "hands": 2,
+        "measuredHands": 2
+      },
+      "removed": {
+        "total": 66,
+        "positive": 36,
+        "controls": 30,
+        "valid": 36,
+        "precision": 0.1111111111111111,
+        "hit": 4,
+        "coverage": 1.0,
+        "mae": 1.6138602777621642,
+        "large": 27,
+        "early": 32,
+        "fp": 30,
+        "false": [
+          "0fc997fdd1f8339532f67389",
+          "3b27fc091d293ef656ced712",
+          "3ec1fd2a8b5511d78da14702",
+          "87d7305863e3ef922f0dcf81",
+          "96c3c803223f51ad91498b20",
+          "a74485e56dbff7d12484e9bf",
+          "ae994b21853e5b7543b4d344",
+          "c0caef0b31f8e45e678e1bcb",
+          "dc470a4a4a77f1c97c373b13",
+          "fab61ff68a063fc98b8dd6d4",
+          "ff54a13b9fabacc5b2681c64",
+          "ca87c16541162ead9ff43008",
+          "d8f284f5cf2b10fd1b418637",
+          "04530f2293fbcde0a0c910c4",
+          "10ff8532041f09662b189b4f",
+          "19f13c3c85312a81ebf6dbad",
+          "4a7e95775c1638635faaa8fe",
+          "b475875f348ecc477afd4032",
+          "b7055398c173f970bb9caf62",
+          "ca87c16541162ead9ff43008",
+          "d8f284f5cf2b10fd1b418637",
+          "0f6417fb0f9f9619f2504e01",
+          "1a465e75f97b50d44d8f7e7d",
+          "39a241f42747801da8d3a4ca",
+          "af631f58d821f96c351992bc",
+          "b6a44d82979ef8c0b6985973",
+          "c1de6add1f08005866a847b8",
+          "d360f95d3030cfac39a4e50c",
+          "d8c100de29b7fd06a2d2c3df",
+          "d9c8d3db5f8be966bbcbed95"
+        ],
+        "hands": 15,
+        "measuredHands": 14
+      },
+      "below8": {
+        "244": 0,
+        "310": 0,
+        "316": 0
+      }
+    },
+    "motion": {
+      "tracks": {
+        "fuera": 620,
+        "ok": 126,
+        "registro": 10,
+        "final": 9,
+        "salida": 1,
+        "contacto": 2
+      },
+      "shared": {
+        "244": {
+          "total": 124,
+          "positive": 124,
+          "controls": 0,
+          "valid": 124,
+          "precision": 0.9112903225806451,
+          "hit": 113,
+          "coverage": 1.0,
+          "mae": 0.2091459303528538,
+          "large": 0,
+          "early": 8,
+          "fp": 0,
+          "false": [],
+          "hands": 74,
+          "measuredHands": 74
+        },
+        "316": {
+          "total": 124,
+          "positive": 124,
+          "controls": 0,
+          "valid": 124,
+          "precision": 0.9193548387096774,
+          "hit": 114,
+          "coverage": 1.0,
+          "mae": 0.20670190859575482,
+          "large": 0,
+          "early": 8,
+          "fp": 0,
+          "false": [],
+          "hands": 74,
+          "measuredHands": 74
+        }
+      },
+      "corrected": {
+        "244": {
+          "total": 76,
+          "positive": 76,
+          "controls": 0,
+          "valid": 76,
+          "precision": 0.8947368421052632,
+          "hit": 68,
+          "coverage": 1.0,
+          "mae": 0.21755803949984245,
+          "large": 0,
+          "early": 6,
+          "fp": 0,
+          "false": [],
+          "hands": 48,
+          "measuredHands": 48
+        },
+        "316": {
+          "total": 76,
+          "positive": 76,
+          "controls": 0,
+          "valid": 76,
+          "precision": 0.9078947368421053,
+          "hit": 69,
+          "coverage": 1.0,
+          "mae": 0.21357042505404936,
+          "large": 0,
+          "early": 6,
+          "fp": 0,
+          "false": [],
+          "hands": 48,
+          "measuredHands": 48
+        }
+      },
+      "gained": 1,
+      "lost": 0,
+      "added": {
+        "total": 6,
+        "positive": 6,
+        "controls": 0,
+        "valid": 6,
+        "precision": 0.5,
+        "hit": 3,
+        "coverage": 1.0,
+        "mae": 0.5137493858051775,
+        "large": 1,
+        "early": 3,
+        "fp": 0,
+        "false": [],
+        "hands": 6,
+        "measuredHands": 6
+      },
+      "removed": {
+        "total": 1,
+        "positive": 1,
+        "controls": 0,
+        "valid": 1,
+        "precision": 1.0,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.021539877260955187,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      },
+      "below8": {
+        "244": 0,
+        "310": 0,
+        "316": 0
+      }
+    }
+  },
+  "failures": {
+    "fresh": [
+      {
+        "serie": "examen",
+        "key": "78db02f1e687c016e8e3fa76",
+        "seed": "26400073",
+        "arm": "movimiento",
+        "T": 7.991236141533825,
+        "moment": 1.1,
+        "ceiling": 0.0,
+        "track": "ok",
+        "via": "adicional",
+        "prior": "adicional",
+        "minP": 0.9521193280816078,
+        "bound": 0.039674904942512516,
+        "spanT": 0.27893805503845215,
+        "apart": 0.4462118148803711,
+        "post": 0.8877325766577993,
+        "loop": 0.06314729154109955,
+        "confidence": 0.7908338829874992,
+        "drift": 3.9827311038970947,
+        "fp": [],
+        "large": [
+          "316"
+        ],
+        "times": {
+          "244": null,
+          "310": 7.090783937344753,
+          "316": 6.971372006098923
+        }
+      },
+      {
+        "serie": "frontera",
+        "key": "a67b84b724005dd5ec828c73",
+        "seed": "26606060",
+        "arm": "movimiento",
+        "T": null,
+        "moment": 0.5,
+        "ceiling": 0.10249121576120879,
+        "track": "ok",
+        "via": "corrección",
+        "prior": "previa",
+        "minP": 0.9772550240159035,
+        "bound": 0.05632190778851509,
+        "spanT": 0.10377812385559082,
+        "apart": 0.8547004461288452,
+        "post": 0.2975421369212786,
+        "loop": 0.07767663896083832,
+        "confidence": 0.8495428040623665,
+        "drift": 9.944442749023438,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 7.935365899629679,
+          "310": 7.935365899629679,
+          "316": 7.91876031020601
+        }
+      }
+    ],
+    "archive": [
+      {
+        "serie": "203",
+        "key": "bb054159ae5dcd35e3000614",
+        "seed": "10300048",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "previa",
+        "prior": "previa",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 1.609553276205514,
+          "310": 1.609553276205514,
+          "316": 1.609553276205514
+        }
+      },
+      {
+        "serie": "227",
+        "key": "0b750b192d9248d8a40e09f5",
+        "seed": "12100012",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "previa",
+        "prior": "previa",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 2.603959731558606,
+          "310": 2.603959731558606,
+          "316": 2.603959731558606
+        }
+      },
+      {
+        "serie": "227",
+        "key": "c860203ca01ce857b179759b",
+        "seed": "12300030",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "corrección",
+        "prior": "previa",
+        "minP": 0.8386116027832031,
+        "bound": 0.08645365685224535,
+        "spanT": 0.1474747657775879,
+        "apart": 0.3345746397972107,
+        "post": 0.7653257397145231,
+        "loop": 0.1599530428647995,
+        "confidence": 0.5273648202419281,
+        "drift": 0.3307175934314728,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 7.13902555607684,
+          "310": 7.13902555607684,
+          "316": 7.161802483573441
+        }
+      },
+      {
+        "serie": "Y173",
+        "key": "edd179110145f43d8f72dd3a",
+        "seed": "17100118",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "ambigüedad",
+        "prior": "adicional",
+        "minP": 0.9154320880770683,
+        "bound": 0.04915785938501359,
+        "spanT": 0.1618061065673828,
+        "apart": 0.7219247817993164,
+        "post": 0.6833623680991263,
+        "loop": 0.2740776836872101,
+        "confidence": 0.603197056800127,
+        "drift": 4.2868170738220215,
+        "fp": [
+          "310"
+        ],
+        "large": [],
+        "times": {
+          "244": null,
+          "310": 6.851954927243269,
+          "316": null
+        }
+      },
+      {
+        "serie": "Y173",
+        "key": "e1befdf410165b681a9c95d0",
+        "seed": "17100118",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "ambigüedad",
+        "prior": "adicional",
+        "minP": 0.9364727288484573,
+        "bound": 0.042718059569597254,
+        "spanT": 0.125213623046875,
+        "apart": 0.7762112617492676,
+        "post": 0.6833623680991263,
+        "loop": 0.07997210323810577,
+        "confidence": 0.6065121330320835,
+        "drift": 4.410555839538574,
+        "fp": [
+          "310"
+        ],
+        "large": [],
+        "times": {
+          "244": null,
+          "310": 6.863998018414341,
+          "316": null
+        }
+      },
+      {
+        "serie": "Y173",
+        "key": "f546d457de0ab71d58b0c65d",
+        "seed": "17100147",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "previa",
+        "prior": "previa",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 3.2634577917922094,
+          "310": 3.2634577917922094,
+          "316": 3.2634577917922094
+        }
+      },
+      {
+        "serie": "Q173",
+        "key": "e8c71ffdcbfae9c98070fa2b",
+        "seed": "18100033",
+        "arm": "",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "previa",
+        "prior": "previa",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 8.440996011966735,
+          "310": 8.440996011966735,
+          "316": 8.440996011966735
+        }
+      },
+      {
+        "serie": "frontera299",
+        "key": "d8c309c6ba985abbd05b3d16",
+        "seed": "24300079",
+        "arm": "",
+        "T": 8.231230159906332,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "corrección",
+        "prior": "previa",
+        "minP": 0.9245031028985977,
+        "bound": 0.07040054351091385,
+        "spanT": 0.09566879272460938,
+        "apart": 0.18871314823627472,
+        "post": 1.381948761809865,
+        "loop": 0.043753497302532196,
+        "confidence": 0.5283828750252724,
+        "drift": 0.15302321314811707,
+        "fp": [],
+        "large": [
+          "316"
+        ],
+        "times": {
+          "244": 7.233862576178135,
+          "310": 7.233862576178135,
+          "316": 7.229394204117565
+        }
+      },
+      {
+        "serie": "frontera305",
+        "key": "68a40596119ad79846f8a69b",
+        "seed": "25300083",
+        "arm": "",
+        "T": 8.27249575279242,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "corrección",
+        "prior": "previa",
+        "minP": 0.797582246363163,
+        "bound": 0.08723848164081574,
+        "spanT": 0.17830133438110352,
+        "apart": 0.4882379174232483,
+        "post": 0.4326005650537238,
+        "loop": 0.05353684723377228,
+        "confidence": 0.5340982470661402,
+        "drift": 6.6979498863220215,
+        "fp": [],
+        "large": [
+          "316"
+        ],
+        "times": {
+          "244": 7.272888485979329,
+          "310": 7.272888485979329,
+          "316": 7.266318172944185
+        }
+      },
+      {
+        "serie": "frontera311",
+        "key": "b28016ed707aad8d10e8d4b5",
+        "seed": "26306031",
+        "arm": "movimiento",
+        "T": null,
+        "moment": null,
+        "ceiling": 0.10841576351749381,
+        "track": "ok",
+        "via": "ambigüedad",
+        "prior": "adicional",
+        "minP": 0.8226475082337856,
+        "bound": 0.061554640531539924,
+        "spanT": 0.1641232967376709,
+        "apart": 0.4351247549057007,
+        "post": 1.211745330612978,
+        "loop": 0.09470494091510773,
+        "confidence": 0.5773877799510956,
+        "drift": 9.025686264038086,
+        "fp": [
+          "310"
+        ],
+        "large": [],
+        "times": {
+          "244": null,
+          "310": 6.623105080063776,
+          "316": null
+        }
+      }
+    ],
+    "copies": [
+      {
+        "serie": "copias299",
+        "key": "0fc997fdd1f8339532f67389",
+        "seed": "24100009",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.381034257633492,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "3b27fc091d293ef656ced712",
+        "seed": "24100002",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.157918471402165,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "3ec1fd2a8b5511d78da14702",
+        "seed": "24100012",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.9970477297902107,
+        "bound": 0.00115744173526764,
+        "spanT": 0.11629486083984375,
+        "apart": 0.17601165175437927,
+        "post": 1.5249636076432889,
+        "loop": 0.023541182279586792,
+        "confidence": 0.9093064144253731,
+        "drift": 0.22256113588809967,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.686765193337452,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "87d7305863e3ef922f0dcf81",
+        "seed": "24100012",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.99733667075634,
+        "bound": -0.010134777426719664,
+        "spanT": 0.1476893424987793,
+        "apart": 0.48493140935897827,
+        "post": 0.25616088624115435,
+        "loop": 0.11014801263809204,
+        "confidence": 0.9137635082006454,
+        "drift": 7.717427730560303,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.653076132379512,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "96c3c803223f51ad91498b20",
+        "seed": "24100005",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.9944222643971443,
+        "bound": 0.015255971252918252,
+        "spanT": 0.29192352294921875,
+        "apart": 0.10621562600135803,
+        "post": 0.18539596958132387,
+        "loop": 0.024185825139284134,
+        "confidence": 0.856414794921875,
+        "drift": 0.12617725133895874,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 6.388505536688108,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "a74485e56dbff7d12484e9bf",
+        "seed": "24100009",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.198717523417896,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "ae994b21853e5b7543b4d344",
+        "seed": "24100012",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.9982127770781517,
+        "bound": -0.007935449481010435,
+        "spanT": 0.13236165046691895,
+        "apart": 0.15824919939041138,
+        "post": 1.521682314932864,
+        "loop": 0.0468735434114933,
+        "confidence": 0.916552409529686,
+        "drift": 0.2641058564186096,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.752919576622076,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "c0caef0b31f8e45e678e1bcb",
+        "seed": "24100002",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 4.964875022474797,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "dc470a4a4a77f1c97c373b13",
+        "seed": "24100009",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.133340341276778,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "fab61ff68a063fc98b8dd6d4",
+        "seed": "24100002",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.271380197759683,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "ff54a13b9fabacc5b2681c64",
+        "seed": "24100012",
+        "arm": "moving",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.9970384836196899,
+        "bound": -0.00016666948795318365,
+        "spanT": 0.04346776008605957,
+        "apart": 0.4867185950279236,
+        "post": 0.25112998167336986,
+        "loop": 0.21188068389892578,
+        "confidence": 0.9057637080550194,
+        "drift": 7.69022274017334,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.683510252266508,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "4a7e95775c1638635faaa8fe",
+        "seed": "22400011",
+        "arm": "local",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "previa",
+        "prior": "previa",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.280524308717202,
+          "310": 5.280524308717202,
+          "316": 5.280524308717202
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "ca87c16541162ead9ff43008",
+        "seed": "22400011",
+        "arm": "local",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.471181768417714,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "d8f284f5cf2b10fd1b418637",
+        "seed": "22400001",
+        "arm": "local",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 3.835966013858281,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "04530f2293fbcde0a0c910c4",
+        "seed": "22400008",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.354686957714289,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "10ff8532041f09662b189b4f",
+        "seed": "22400003",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 3.69740273029204,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "19f13c3c85312a81ebf6dbad",
+        "seed": "22400001",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 3.518513447238089,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "4a7e95775c1638635faaa8fe",
+        "seed": "22400011",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 4.673297892890764,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "b475875f348ecc477afd4032",
+        "seed": "22400011",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 4.546448927265573,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "b7055398c173f970bb9caf62",
+        "seed": "22400008",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "contacto",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.6360533883813675,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "ca87c16541162ead9ff43008",
+        "seed": "22400011",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 4.978747157566533,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias299",
+        "key": "d8f284f5cf2b10fd1b418637",
+        "seed": "22400001",
+        "arm": "ramp",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 3.6340581522307778,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "0f6417fb0f9f9619f2504e01",
+        "seed": "25100005",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.7192028993740678,
+        "bound": 0.06491366475820542,
+        "spanT": 0.13350868225097656,
+        "apart": 0.15899911522865295,
+        "post": 0.038095485302442396,
+        "loop": 0.043759800493717194,
+        "confidence": 0.5476831523701549,
+        "drift": 0.12510672211647034,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 6.372371674381109,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "180bc48355b74c8a4af1b9cc",
+        "seed": "25100005",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "previa",
+        "prior": "previa",
+        "minP": 0.5842965766787529,
+        "bound": 0.0806691125035286,
+        "spanT": 0.389479398727417,
+        "apart": 0.4399779736995697,
+        "post": 0.9170998767929714,
+        "loop": 0.05930980294942856,
+        "confidence": 0.451030146330595,
+        "drift": 6.421960353851318,
+        "fp": [
+          "244",
+          "310",
+          "316"
+        ],
+        "large": [],
+        "times": {
+          "244": 6.103237692760948,
+          "310": 6.103237692760948,
+          "316": 6.103237692760948
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "1a465e75f97b50d44d8f7e7d",
+        "seed": "25100006",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.9703085124492645,
+        "bound": 0.030894568562507628,
+        "spanT": 0.4505496025085449,
+        "apart": 0.09056947380304337,
+        "post": 0.20295424833533912,
+        "loop": 0.0238165482878685,
+        "confidence": 0.6763991937041283,
+        "drift": 0.1220390573143959,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 6.672300262094925,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "39a241f42747801da8d3a4ca",
+        "seed": "25100002",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.5883577726781368,
+        "bound": 0.009610511362552646,
+        "spanT": 0.4766678810119629,
+        "apart": 0.3204887807369232,
+        "post": 0.3895979869039653,
+        "loop": 0.060563743114471436,
+        "confidence": 0.2439408670179546,
+        "drift": 5.762894153594971,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.572818094103928,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "af631f58d821f96c351992bc",
+        "seed": "25100005",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.952270433306694,
+        "bound": 0.03143427222967148,
+        "spanT": 0.05204176902770996,
+        "apart": 0.1976286768913269,
+        "post": 0.02528552333644825,
+        "loop": 0.030999314039945602,
+        "confidence": 0.7812306135892868,
+        "drift": 0.1560722142457962,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 6.418097368953016,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "b6a44d82979ef8c0b6985973",
+        "seed": "25100009",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "fuera",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": null,
+        "bound": null,
+        "spanT": null,
+        "apart": null,
+        "post": null,
+        "loop": null,
+        "confidence": null,
+        "drift": null,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 3.9465075266629075,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "c1de6add1f08005866a847b8",
+        "seed": "25100002",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.6544038821011782,
+        "bound": 0.00779390037059784,
+        "spanT": 0.5572562217712402,
+        "apart": 0.059772394597530365,
+        "post": 0.05262161969521692,
+        "loop": 0.008208103477954865,
+        "confidence": 0.2804113435558975,
+        "drift": 0.10818219929933548,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.600075554532744,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "d360f95d3030cfac39a4e50c",
+        "seed": "25100002",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.6914015579968691,
+        "bound": 0.007410575449466705,
+        "spanT": 0.4534780979156494,
+        "apart": 0.044606439769268036,
+        "post": 0.045666342853546274,
+        "loop": 0.005321819335222244,
+        "confidence": 0.2807271354831755,
+        "drift": 0.09722846001386642,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.618551454996141,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "d8c100de29b7fd06a2d2c3df",
+        "seed": "25100006",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.9752725288271904,
+        "bound": 0.03064362406730652,
+        "spanT": 0.2932271957397461,
+        "apart": 0.12748408317565918,
+        "post": 0.19977116568644177,
+        "loop": 0.06904710829257965,
+        "confidence": 0.6417699083685875,
+        "drift": 0.15651102364063263,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 6.525595006839211,
+          "310": null,
+          "316": null
+        }
+      },
+      {
+        "serie": "copias305",
+        "key": "d9c8d3db5f8be966bbcbed95",
+        "seed": "25100002",
+        "arm": "spot",
+        "T": null,
+        "moment": null,
+        "ceiling": null,
+        "track": "ok",
+        "via": "luz",
+        "prior": "iluminación",
+        "minP": 0.6093831425532699,
+        "bound": 0.0068613007664680495,
+        "spanT": 0.6111898422241211,
+        "apart": 0.4822564125061035,
+        "post": 0.3900207043002033,
+        "loop": 0.1296032965183258,
+        "confidence": 0.25700495950877666,
+        "drift": 5.9446492195129395,
+        "fp": [
+          "244"
+        ],
+        "large": [],
+        "times": {
+          "244": 5.564340400685543,
+          "310": null,
+          "316": null
+        }
+      }
+    ]
+  },
+  "shifts": {
+    "None": {
+      "244": {
+        "total": 384,
+        "both": 93,
+        "median": 0.13291206984168813,
+        "p90": 0.36841288348352363,
+        "overHalf": 4,
+        "quietOnly": 18,
+        "mobileOnly": 32
+      },
+      "310": {
+        "total": 384,
+        "both": 99,
+        "median": 0.13724834278200948,
+        "p90": 0.3723266142224748,
+        "overHalf": 5,
+        "quietOnly": 20,
+        "mobileOnly": 33
+      },
+      "316": {
+        "total": 384,
+        "both": 98,
+        "median": 0.12602435424489267,
+        "p90": 0.33118133675859385,
+        "overHalf": 4,
+        "quietOnly": 18,
+        "mobileOnly": 32
+      }
+    },
+    "0.1": {
+      "244": {
+        "total": 128,
+        "both": 31,
+        "median": 0.13291206984168813,
+        "p90": 0.3235762701597489,
+        "overHalf": 0,
+        "quietOnly": 10,
+        "mobileOnly": 11
+      },
+      "310": {
+        "total": 128,
+        "both": 35,
+        "median": 0.14056428385491682,
+        "p90": 0.3443421782620066,
+        "overHalf": 1,
+        "quietOnly": 9,
+        "mobileOnly": 12
+      },
+      "316": {
+        "total": 128,
+        "both": 32,
+        "median": 0.12427198319209687,
+        "p90": 0.2902546418393439,
+        "overHalf": 0,
+        "quietOnly": 10,
+        "mobileOnly": 13
+      }
+    },
+    "0.5": {
+      "244": {
+        "total": 128,
+        "both": 32,
+        "median": 0.15440393257689555,
+        "p90": 0.4012641770438231,
+        "overHalf": 3,
+        "quietOnly": 4,
+        "mobileOnly": 11
+      },
+      "310": {
+        "total": 128,
+        "both": 33,
+        "median": 0.15240264875009135,
+        "p90": 0.3906038582679966,
+        "overHalf": 3,
+        "quietOnly": 7,
+        "mobileOnly": 10
+      },
+      "316": {
+        "total": 128,
+        "both": 35,
+        "median": 0.13129340088623564,
+        "p90": 0.3562923906653292,
+        "overHalf": 3,
+        "quietOnly": 4,
+        "mobileOnly": 10
+      }
+    },
+    "1.1": {
+      "244": {
+        "total": 128,
+        "both": 30,
+        "median": 0.11027577838097269,
+        "p90": 0.3716480946638341,
+        "overHalf": 1,
+        "quietOnly": 4,
+        "mobileOnly": 10
+      },
+      "310": {
+        "total": 128,
+        "both": 31,
+        "median": 0.11012108722869396,
+        "p90": 0.37096957510519335,
+        "overHalf": 1,
+        "quietOnly": 4,
+        "mobileOnly": 11
+      },
+      "316": {
+        "total": 128,
+        "both": 31,
+        "median": 0.10141140679133187,
+        "p90": 0.3329820558717813,
+        "overHalf": 1,
+        "quietOnly": 4,
+        "mobileOnly": 9
+      }
+    }
+  },
+  "neural": {
+    "n": 258,
+    "positive": 257,
+    "controls": 1,
+    "0": {
+      "mae": 0.2666868916819519,
+      "hit": 219,
+      "large": 4,
+      "highNeg": 1
+    },
+    "1": {
+      "mae": 0.27391393211930903,
+      "hit": 224,
+      "large": 3,
+      "highNeg": 1
+    },
+    "2": {
+      "mae": 0.27398443402918726,
+      "hit": 222,
+      "large": 2,
+      "highNeg": 0
+    },
+    "3": {
+      "mae": 0.28597904007406705,
+      "hit": 221,
+      "large": 4,
+      "highNeg": 0
+    },
+    "originalT": {
+      "mae": 0.2709089336736869,
+      "hit": 221,
+      "large": 2
+    },
+    "newT": {
+      "mae": 0.36341004679730754,
+      "hit": 206,
+      "large": 11
+    },
+    "clock": {
+      "mae": 0.36126089278917695,
+      "hit": 205,
+      "large": 10
+    }
+  },
+  "fresh": {
+    "244": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 309,
+      "precision": 0.8964401294498382,
+      "hit": 277,
+      "coverage": 0.2682291666666667,
+      "mae": 0.22289989555169856,
+      "large": 0,
+      "early": 21,
+      "fp": 1,
+      "false": [
+        "a67b84b724005dd5ec828c73"
+      ],
+      "hands": 288,
+      "measuredHands": 105
+    },
+    "310": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 325,
+      "precision": 0.8830769230769231,
+      "hit": 287,
+      "coverage": 0.2821180555555556,
+      "mae": 0.233850091721728,
+      "large": 0,
+      "early": 26,
+      "fp": 1,
+      "false": [
+        "a67b84b724005dd5ec828c73"
+      ],
+      "hands": 288,
+      "measuredHands": 109
+    },
+    "316": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 320,
+      "precision": 0.884375,
+      "hit": 283,
+      "coverage": 0.2777777777777778,
+      "mae": 0.23188699501468024,
+      "large": 1,
+      "early": 27,
+      "fp": 1,
+      "false": [
+        "a67b84b724005dd5ec828c73"
+      ],
+      "hands": 288,
+      "measuredHands": 109
+    },
+    "interval": {
+      "n": 320,
+      "covered": 293,
+      "medianWidth": 0.9244673135828467,
+      "hands": 109,
+      "coveredHands": 90
+    },
+    "paired": {
+      "prior": {
+        "total": 309,
+        "positive": 308,
+        "controls": 1,
+        "valid": 308,
+        "precision": 0.8961038961038961,
+        "hit": 276,
+        "coverage": 1.0,
+        "mae": 0.2235536618448503,
+        "large": 0,
+        "early": 21,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 105,
+        "measuredHands": 105
+      },
+      "now": {
+        "total": 309,
+        "positive": 308,
+        "controls": 1,
+        "valid": 308,
+        "precision": 0.8961038961038961,
+        "hit": 276,
+        "coverage": 1.0,
+        "mae": 0.22363338071994843,
+        "large": 0,
+        "early": 22,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 105,
+        "measuredHands": 105
+      },
+      "gained": {
+        "total": 12,
+        "positive": 12,
+        "controls": 0,
+        "valid": 12,
+        "precision": 0.5833333333333334,
+        "hit": 7,
+        "coverage": 1.0,
+        "mae": 0.44372976191279706,
+        "large": 1,
+        "early": 5,
+        "fp": 0,
+        "false": [],
+        "hands": 10,
+        "measuredHands": 10
+      },
+      "lost": {
+        "total": 1,
+        "positive": 1,
+        "controls": 0,
+        "valid": 1,
+        "precision": 1.0,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.021539877260955187,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      }
+    },
+    "vs310": {
+      "prior": {
+        "total": 316,
+        "positive": 315,
+        "controls": 1,
+        "valid": 315,
+        "precision": 0.8888888888888888,
+        "hit": 280,
+        "coverage": 1.0,
+        "mae": 0.22781443816752597,
+        "large": 0,
+        "early": 24,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 107,
+        "measuredHands": 107
+      },
+      "now": {
+        "total": 316,
+        "positive": 315,
+        "controls": 1,
+        "valid": 315,
+        "precision": 0.8888888888888888,
+        "hit": 280,
+        "coverage": 1.0,
+        "mae": 0.2283463250209867,
+        "large": 1,
+        "early": 25,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 107,
+        "measuredHands": 107
+      },
+      "gained": {
+        "total": 5,
+        "positive": 5,
+        "controls": 0,
+        "valid": 5,
+        "precision": 0.6,
+        "hit": 3,
+        "coverage": 1.0,
+        "mae": 0.45494920461737304,
+        "large": 0,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 4,
+        "measuredHands": 4
+      },
+      "lost": {
+        "total": 10,
+        "positive": 10,
+        "controls": 0,
+        "valid": 10,
+        "precision": 0.7,
+        "hit": 7,
+        "coverage": 1.0,
+        "mae": 0.42397317867909046,
+        "large": 0,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 8,
+        "measuredHands": 8
+      }
+    },
+    "via": {
+      "sin respaldo": 1924,
+      "riesgo": 11,
+      "ambigüedad": 22,
+      "trayectorias": 13,
+      "previa": 113,
+      "corrección": 196,
+      "adicional": 12,
+      "geometría": 4,
+      "luz": 1,
+      "sin registro": 8
+    },
+    "newFP": [],
+    "newLarge": [
+      [
+        "examen",
+        "78db02f1e687c016e8e3fa76",
+        "movimiento"
+      ]
+    ],
+    "newUnder8": [
+      [
+        "frontera",
+        "034b8eca62a6e6efe7bf3954",
+        "movimiento"
+      ]
+    ],
+    "lostFast": []
+  },
+  "copies": {
+    "244": {
+      "total": 1056,
+      "positive": 528,
+      "controls": 528,
+      "valid": 85,
+      "precision": 0.4,
+      "hit": 34,
+      "coverage": 0.16098484848484848,
+      "mae": 1.0125473550772721,
+      "large": 33,
+      "early": 51,
+      "fp": 32,
+      "false": [
+        "0fc997fdd1f8339532f67389",
+        "3b27fc091d293ef656ced712",
+        "3ec1fd2a8b5511d78da14702",
+        "87d7305863e3ef922f0dcf81",
+        "96c3c803223f51ad91498b20",
+        "a74485e56dbff7d12484e9bf",
+        "ae994b21853e5b7543b4d344",
+        "c0caef0b31f8e45e678e1bcb",
+        "dc470a4a4a77f1c97c373b13",
+        "fab61ff68a063fc98b8dd6d4",
+        "ff54a13b9fabacc5b2681c64",
+        "4a7e95775c1638635faaa8fe",
+        "ca87c16541162ead9ff43008",
+        "d8f284f5cf2b10fd1b418637",
+        "04530f2293fbcde0a0c910c4",
+        "10ff8532041f09662b189b4f",
+        "19f13c3c85312a81ebf6dbad",
+        "4a7e95775c1638635faaa8fe",
+        "b475875f348ecc477afd4032",
+        "b7055398c173f970bb9caf62",
+        "ca87c16541162ead9ff43008",
+        "d8f284f5cf2b10fd1b418637",
+        "0f6417fb0f9f9619f2504e01",
+        "180bc48355b74c8a4af1b9cc",
+        "1a465e75f97b50d44d8f7e7d",
+        "39a241f42747801da8d3a4ca",
+        "af631f58d821f96c351992bc",
+        "b6a44d82979ef8c0b6985973",
+        "c1de6add1f08005866a847b8",
+        "d360f95d3030cfac39a4e50c",
+        "d8c100de29b7fd06a2d2c3df",
+        "d9c8d3db5f8be966bbcbed95"
+      ],
+      "hands": 60,
+      "measuredHands": 25
+    },
+    "310": {
+      "total": 1056,
+      "positive": 528,
+      "controls": 528,
+      "valid": 52,
+      "precision": 0.5961538461538461,
+      "hit": 31,
+      "coverage": 0.09848484848484848,
+      "mae": 0.5667141182356071,
+      "large": 6,
+      "early": 21,
+      "fp": 2,
+      "false": [
+        "4a7e95775c1638635faaa8fe",
+        "180bc48355b74c8a4af1b9cc"
+      ],
+      "hands": 60,
+      "measuredHands": 18
+    },
+    "316": {
+      "total": 1056,
+      "positive": 528,
+      "controls": 528,
+      "valid": 51,
+      "precision": 0.6078431372549019,
+      "hit": 31,
+      "coverage": 0.09659090909090909,
+      "mae": 0.5647062135766923,
+      "large": 6,
+      "early": 20,
+      "fp": 2,
+      "false": [
+        "4a7e95775c1638635faaa8fe",
+        "180bc48355b74c8a4af1b9cc"
+      ],
+      "hands": 60,
+      "measuredHands": 19
+    },
+    "interval": {
+      "n": 51,
+      "covered": 31,
+      "medianWidth": 0.9434839696073176,
+      "hands": 19,
+      "coveredHands": 8
+    },
+    "paired": {
+      "prior": {
+        "total": 51,
+        "positive": 49,
+        "controls": 2,
+        "valid": 49,
+        "precision": 0.6122448979591837,
+        "hit": 30,
+        "coverage": 1.0,
+        "mae": 0.5707664322883721,
+        "large": 6,
+        "early": 19,
+        "fp": 2,
+        "false": [
+          "4a7e95775c1638635faaa8fe",
+          "180bc48355b74c8a4af1b9cc"
+        ],
+        "hands": 18,
+        "measuredHands": 17
+      },
+      "now": {
+        "total": 51,
+        "positive": 49,
+        "controls": 2,
+        "valid": 49,
+        "precision": 0.6122448979591837,
+        "hit": 30,
+        "coverage": 1.0,
+        "mae": 0.575249046139206,
+        "large": 6,
+        "early": 19,
+        "fp": 2,
+        "false": [
+          "4a7e95775c1638635faaa8fe",
+          "180bc48355b74c8a4af1b9cc"
+        ],
+        "hands": 18,
+        "measuredHands": 17
+      },
+      "gained": {
+        "total": 2,
+        "positive": 2,
+        "controls": 0,
+        "valid": 2,
+        "precision": 0.5,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.3064068157951043,
+        "large": 0,
+        "early": 1,
+        "fp": 0,
+        "false": [],
+        "hands": 2,
+        "measuredHands": 2
+      },
+      "lost": {
+        "total": 66,
+        "positive": 36,
+        "controls": 30,
+        "valid": 36,
+        "precision": 0.1111111111111111,
+        "hit": 4,
+        "coverage": 1.0,
+        "mae": 1.6138602777621642,
+        "large": 27,
+        "early": 32,
+        "fp": 30,
+        "false": [
+          "0fc997fdd1f8339532f67389",
+          "3b27fc091d293ef656ced712",
+          "3ec1fd2a8b5511d78da14702",
+          "87d7305863e3ef922f0dcf81",
+          "96c3c803223f51ad91498b20",
+          "a74485e56dbff7d12484e9bf",
+          "ae994b21853e5b7543b4d344",
+          "c0caef0b31f8e45e678e1bcb",
+          "dc470a4a4a77f1c97c373b13",
+          "fab61ff68a063fc98b8dd6d4",
+          "ff54a13b9fabacc5b2681c64",
+          "ca87c16541162ead9ff43008",
+          "d8f284f5cf2b10fd1b418637",
+          "04530f2293fbcde0a0c910c4",
+          "10ff8532041f09662b189b4f",
+          "19f13c3c85312a81ebf6dbad",
+          "4a7e95775c1638635faaa8fe",
+          "b475875f348ecc477afd4032",
+          "b7055398c173f970bb9caf62",
+          "ca87c16541162ead9ff43008",
+          "d8f284f5cf2b10fd1b418637",
+          "0f6417fb0f9f9619f2504e01",
+          "1a465e75f97b50d44d8f7e7d",
+          "39a241f42747801da8d3a4ca",
+          "af631f58d821f96c351992bc",
+          "b6a44d82979ef8c0b6985973",
+          "c1de6add1f08005866a847b8",
+          "d360f95d3030cfac39a4e50c",
+          "d8c100de29b7fd06a2d2c3df",
+          "d9c8d3db5f8be966bbcbed95"
+        ],
+        "hands": 15,
+        "measuredHands": 14
+      }
+    },
+    "vs310": {
+      "prior": {
+        "total": 52,
+        "positive": 50,
+        "controls": 2,
+        "valid": 50,
+        "precision": 0.6,
+        "hit": 30,
+        "coverage": 1.0,
+        "mae": 0.5704386871101582,
+        "large": 6,
+        "early": 20,
+        "fp": 2,
+        "false": [
+          "4a7e95775c1638635faaa8fe",
+          "180bc48355b74c8a4af1b9cc"
+        ],
+        "hands": 19,
+        "measuredHands": 18
+      },
+      "now": {
+        "total": 52,
+        "positive": 50,
+        "controls": 2,
+        "valid": 50,
+        "precision": 0.6,
+        "hit": 30,
+        "coverage": 1.0,
+        "mae": 0.5749922842453441,
+        "large": 6,
+        "early": 20,
+        "fp": 2,
+        "false": [
+          "4a7e95775c1638635faaa8fe",
+          "180bc48355b74c8a4af1b9cc"
+        ],
+        "hands": 19,
+        "measuredHands": 18
+      },
+      "gained": {
+        "total": 1,
+        "positive": 1,
+        "controls": 0,
+        "valid": 1,
+        "precision": 1.0,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.05040268014409666,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      },
+      "lost": {
+        "total": 2,
+        "positive": 2,
+        "controls": 0,
+        "valid": 2,
+        "precision": 0.5,
+        "hit": 1,
+        "coverage": 1.0,
+        "mae": 0.47359989637183153,
+        "large": 0,
+        "early": 1,
+        "fp": 0,
+        "false": [],
+        "hands": 1,
+        "measuredHands": 1
+      }
+    },
+    "via": {
+      "sin respaldo": 848,
+      "corrección": 21,
+      "ambigüedad": 7,
+      "previa": 30,
+      "sin registro": 75,
+      "adicional": 2,
+      "riesgo": 1,
+      "luz": 66,
+      "trayectorias": 6
+    },
+    "newFP": [],
+    "newLarge": [],
+    "newUnder8": [],
+    "lostFast": []
+  },
+  "prior311": {
+    "244": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 231,
+      "precision": 0.8831168831168831,
+      "hit": 204,
+      "coverage": 0.20052083333333334,
+      "mae": 0.24866927716237794,
+      "large": 4,
+      "early": 16,
+      "fp": 0,
+      "false": [],
+      "hands": 288,
+      "measuredHands": 85
+    },
+    "310": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 248,
+      "precision": 0.8709677419354839,
+      "hit": 216,
+      "coverage": 0.2152777777777778,
+      "mae": 0.2569515109137629,
+      "large": 4,
+      "early": 17,
+      "fp": 1,
+      "false": [
+        "b28016ed707aad8d10e8d4b5"
+      ],
+      "hands": 288,
+      "measuredHands": 92
+    },
+    "316": {
+      "total": 2304,
+      "positive": 1152,
+      "controls": 1152,
+      "valid": 248,
+      "precision": 0.8709677419354839,
+      "hit": 216,
+      "coverage": 0.2152777777777778,
+      "mae": 0.25316781036776187,
+      "large": 4,
+      "early": 18,
+      "fp": 0,
+      "false": [],
+      "hands": 288,
+      "measuredHands": 93
+    },
+    "interval": {
+      "n": 248,
+      "covered": 225,
+      "medianWidth": 0.9748498785918422,
+      "hands": 93,
+      "coveredHands": 76
+    },
+    "paired": {
+      "prior": {
+        "total": 231,
+        "positive": 231,
+        "controls": 0,
+        "valid": 231,
+        "precision": 0.8831168831168831,
+        "hit": 204,
+        "coverage": 1.0,
+        "mae": 0.24866927716237794,
+        "large": 4,
+        "early": 16,
+        "fp": 0,
+        "false": [],
+        "hands": 85,
+        "measuredHands": 85
+      },
+      "now": {
+        "total": 231,
+        "positive": 231,
+        "controls": 0,
+        "valid": 231,
+        "precision": 0.8831168831168831,
+        "hit": 204,
+        "coverage": 1.0,
+        "mae": 0.24754374058479614,
+        "large": 4,
+        "early": 16,
+        "fp": 0,
+        "false": [],
+        "hands": 85,
+        "measuredHands": 85
+      },
+      "gained": {
+        "total": 17,
+        "positive": 17,
+        "controls": 0,
+        "valid": 17,
+        "precision": 0.7058823529411765,
+        "hit": 12,
+        "coverage": 1.0,
+        "mae": 0.3295889938892376,
+        "large": 0,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 16,
+        "measuredHands": 16
+      },
+      "lost": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      }
+    },
+    "vs310": {
+      "prior": {
+        "total": 236,
+        "positive": 236,
+        "controls": 0,
+        "valid": 236,
+        "precision": 0.8728813559322034,
+        "hit": 206,
+        "coverage": 1.0,
+        "mae": 0.25382500031266864,
+        "large": 4,
+        "early": 16,
+        "fp": 0,
+        "false": [],
+        "hands": 84,
+        "measuredHands": 84
+      },
+      "now": {
+        "total": 236,
+        "positive": 236,
+        "controls": 0,
+        "valid": 236,
+        "precision": 0.8728813559322034,
+        "hit": 206,
+        "coverage": 1.0,
+        "mae": 0.25259315384995434,
+        "large": 4,
+        "early": 16,
+        "fp": 0,
+        "false": [],
+        "hands": 84,
+        "measuredHands": 84
+      },
+      "gained": {
+        "total": 12,
+        "positive": 12,
+        "controls": 0,
+        "valid": 12,
+        "precision": 0.8333333333333334,
+        "hit": 10,
+        "coverage": 1.0,
+        "mae": 0.2644693885513089,
+        "large": 0,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 12,
+        "measuredHands": 12
+      },
+      "lost": {
+        "total": 13,
+        "positive": 12,
+        "controls": 1,
+        "valid": 12,
+        "precision": 0.8333333333333334,
+        "hit": 10,
+        "coverage": 1.0,
+        "mae": 0.3184395527352825,
+        "large": 0,
+        "early": 1,
+        "fp": 1,
+        "false": [
+          "b28016ed707aad8d10e8d4b5"
+        ],
+        "hands": 10,
+        "measuredHands": 9
+      }
+    },
+    "via": {
+      "sin respaldo": 2002,
+      "corrección": 133,
+      "ambigüedad": 24,
+      "adicional": 17,
+      "riesgo": 9,
+      "previa": 98,
+      "trayectorias": 16,
+      "geometría": 5
+    },
+    "newFP": [],
+    "newLarge": [],
+    "newUnder8": [],
+    "lostFast": []
+  },
+  "near": {
+    "244": {
+      "total": 612,
+      "positive": 0,
+      "controls": 612,
+      "valid": 0,
+      "precision": null,
+      "hit": 0,
+      "coverage": null,
+      "mae": null,
+      "large": 0,
+      "early": 0,
+      "fp": 1,
+      "false": [
+        "a67b84b724005dd5ec828c73"
+      ],
+      "hands": 153,
+      "measuredHands": 0
+    },
+    "310": {
+      "total": 612,
+      "positive": 0,
+      "controls": 612,
+      "valid": 0,
+      "precision": null,
+      "hit": 0,
+      "coverage": null,
+      "mae": null,
+      "large": 0,
+      "early": 0,
+      "fp": 1,
+      "false": [
+        "a67b84b724005dd5ec828c73"
+      ],
+      "hands": 153,
+      "measuredHands": 0
+    },
+    "316": {
+      "total": 612,
+      "positive": 0,
+      "controls": 612,
+      "valid": 0,
+      "precision": null,
+      "hit": 0,
+      "coverage": null,
+      "mae": null,
+      "large": 0,
+      "early": 0,
+      "fp": 1,
+      "false": [
+        "a67b84b724005dd5ec828c73"
+      ],
+      "hands": 153,
+      "measuredHands": 0
+    },
+    "interval": {
+      "n": 0,
+      "covered": 0,
+      "medianWidth": null,
+      "hands": 0,
+      "coveredHands": 0
+    },
+    "paired": {
+      "prior": {
+        "total": 1,
+        "positive": 0,
+        "controls": 1,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 1,
+        "measuredHands": 0
+      },
+      "now": {
+        "total": 1,
+        "positive": 0,
+        "controls": 1,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 1,
+        "measuredHands": 0
+      },
+      "gained": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "lost": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      }
+    },
+    "vs310": {
+      "prior": {
+        "total": 1,
+        "positive": 0,
+        "controls": 1,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 1,
+        "measuredHands": 0
+      },
+      "now": {
+        "total": 1,
+        "positive": 0,
+        "controls": 1,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 1,
+        "false": [
+          "a67b84b724005dd5ec828c73"
+        ],
+        "hands": 1,
+        "measuredHands": 0
+      },
+      "gained": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      },
+      "lost": {
+        "total": 0,
+        "positive": 0,
+        "controls": 0,
+        "valid": 0,
+        "precision": null,
+        "hit": 0,
+        "coverage": null,
+        "mae": null,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 0,
+        "measuredHands": 0
+      }
+    },
+    "via": {
+      "sin respaldo": 608,
+      "ambigüedad": 1,
+      "corrección": 1,
+      "sin registro": 2
+    },
+    "newFP": [],
+    "newLarge": [],
+    "newUnder8": [],
+    "lostFast": []
+  },
+  "parity": {
+    "n": 47,
+    "required": 14,
+    "error": 7.836465263366676e-07
+  }
+}
