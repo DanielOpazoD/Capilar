@@ -166,6 +166,24 @@ extension RegionalTests {
     try expect(identical.far.informative == 3 && identical.far.weakened == 0,"Ventanas válidas")
     try expect(identical.near.informative == 0 && identical.far.meanAbsoluteError == 0,"Testigos")
     try expect(identical.unlocked == 10 && identical.redWarnings == 10 && identical.cameraDrops == 2,"Alertas")
+    try expect(R.Spatial.centerRing.analyze(identical).informative == 0,"Verde central uniforme")
+    try expect(R.Spatial.nearFar.analyze(identical).informative == 3,"Cambio exclusivo de testigo")
+    func isolated(_ input: [R.Frame], index: Int) -> [R.Frame] {
+      input.map { f in
+        var c = Array(repeating:f.colors[6], count:7)
+        c[index] = f.colors[0]
+        return R.Frame(us:f.us,colors:c,settings:nil)
+      }
+    }
+    let centerOnly = try compare(isolated(a,index:0),isolated(frames(-1),index:0))
+    try expect(R.Spatial.centerRing.analyze(centerOnly).reversed == 3,"Cambio exclusivo de centro")
+    try expect(R.Spatial.nearFar.analyze(centerOnly).informative == 0,"Testigos sin cambio")
+    let ringClip = try compare(isolated(frames(1,clip:true),index:1),a)
+    try expect(R.Spatial.centerRing.analyze(ringClip).valid == 9,"Saturación en anillo")
+    try expect(R.Spatial.nearFar.analyze(ringClip).valid == 10,"Testigos independientes del anillo")
+    let witnessClip = try compare(isolated(frames(1,clip:true),index:5),a)
+    try expect(R.Spatial.centerRing.analyze(witnessClip).valid == 10,"Anillo independiente del testigo")
+    try expect(R.Spatial.nearFar.analyze(witnessClip).valid == 9,"Saturación en testigo")
     let flat = try compare(a,frames(0,offset:4_000))
     try expect(flat.maximumOffsetUS == 4000 && flat.far.weakened == 3 && flat.far.reversed == 0,"Atenuación")
     let reversed = try compare(a,frames(-1))

@@ -776,6 +776,15 @@ private struct RegionalReport: View {
   @State private var exporting = false
   @State private var message = ""
 
+  private let centerRing, nearFar: RegionalCapture.Statistics
+
+  init(report: RegionalCapture.Report, close: @escaping () -> Void) {
+    self.report = report
+    self.close = close
+    centerRing = RegionalCapture.Spatial.centerRing.analyze(report)
+    nearFar = RegionalCapture.Spatial.nearFar.analyze(report)
+  }
+
   private func number(_ x: Double, digits: Int = 4) -> String {
     x.formatted(.number.precision(.fractionLength(digits)))
   }
@@ -821,6 +830,11 @@ private struct RegionalReport: View {
         if report.unlocked + report.gaps + report.cameraDrops > 0 {
           Text("Revisa la continuidad y el bloqueo antes de usar estas señales.").foregroundStyle(.yellow)
         }
+        Divider().overlay(.white)
+        Text("Contrastes locales · 262").font(.headline)
+        Text("El anillo reúne los cuatro cuadros blancos alrededor del centro. Los testigos amarillos se comparan también entre sí. Un cambio puede deberse al desplazamiento del dedo o de la luz.").font(.footnote)
+        block("Centro frente al anillo",centerRing)
+        block("Testigo cercano frente al lejano",nearFar)
         Divider().overlay(.white)
         block("Testigo cercano",report.near)
         block("Testigo lejano",report.far)

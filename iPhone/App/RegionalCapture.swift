@@ -117,9 +117,37 @@ enum RegionalCapture {
     return 2.2*log(median/ref.g)
   }
 
+  // Contrastes locales sin usar un testigo como sustituto del otro.
+  enum Spatial: String {
+    case centerRing, nearFar
+
+    func contrast(_ frame: Frame, pixels: Int) -> Double? {
+      guard frame.colors.count == 7 else { return nil }
+      let c = frame.colors
+      switch self {
+      case .centerRing:
+        guard c[0...4].allSatisfy({ $0.usable(pixels) }) else { return nil }
+        let ring = c[1...4].map(\.g).sorted()
+        return 2.2*log(c[0].g / ((ring[1]+ring[2])/2))
+      case .nearFar:
+        guard c[5].usable(pixels), c[6].usable(pixels) else { return nil }
+        return 2.2*log(c[5].g/c[6].g)
+      }
+    }
+
+    func analyze(_ report: Report) -> Statistics {
+      RegionalCapture.analyze(report.direct, report.decoded, pixels:report.pixelsPerRegion,
+                              reference:5, spatial:self)
+    }
+  }
+
   static func analyze(_ direct: [Frame], _ decoded: [Frame], pixels: Int,
-                      reference: Int) -> Statistics {
-    var stats = Statistics(reference:regions[reference].name)
+                      reference: Int, spatial: Spatial? = nil) -> Statistics {
+    var stats = Statistics(reference:spatial?.rawValue ?? regions[reference].name)
+    func read(_ frame:Frame) -> Double? {
+      if let spatial { return spatial.contrast(frame,pixels:pixels) }
+      return contrast(frame,reference:reference,pixels:pixels)
+    }
     var error = 0.0, start = 0
     var history: [(Double,Double)] = []
     for (k,pair) in zip(direct,decoded).enumerated() {
@@ -127,8 +155,7 @@ enum RegionalCapture {
       if k > 0 && (a.us-direct[k-1].us > 50_000 || b.us-decoded[k-1].us > 50_000) {
         start = k
       }
-      guard let u = contrast(a,reference:reference,pixels:pixels),
-            let v = contrast(b,reference:reference,pixels:pixels) else {
+      guard let u = read(a), let v = read(b) else {
         start = k+1
         history.append((0,0))
         continue
