@@ -243,6 +243,13 @@ enum DirectChecks {
     try check(
       s.zones.count == 13 && s.short.comparable > 0 && s.long.comparable == (count - 40) * 13
         && s.long.informative == s.long.comparable && s.maximumShiftPixels == 28, "Soporte del MOV")
+    #if os(macOS)
+      if let destination = ProcessInfo.processInfo.environment["CAPILAR_328_RESUMEN_SINTETICO"] {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(s).write(to: URL(fileURLWithPath: destination), options: .withoutOverwriting)
+      }
+    #endif
     print(
       "328 ·", count, "pares a 1080p · perdidos por textura", s.lost, "· desfase µs", s.maximumOffsetUS,
       "· cambios 1 s", s.long.informative, "· error", s.long.meanAbsoluteError ?? -1,

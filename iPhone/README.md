@@ -11,6 +11,8 @@ Aplicación nativa para iPhone con iOS 17 o posterior. Usa la misma implementaci
 
 El proyecto no contiene certificados ni cuentas. Un archivo de simulador solo se ejecuta en el simulador. La firma para el teléfono debe hacerse con un equipo de desarrollo que tenga acceso al dispositivo.
 
+Para actualizar desde el Mac que ya configuraste, conecta el iPhone, desbloquéalo y abre [Instalar Capilar.command](Instalar%20Capilar.command). El asistente busca un único teléfono emparejado y el equipo de desarrollo de esta aplicación. Si macOS solicita acceso para `codesign`, autorízalo directamente en el llavero. Verifica la firma, el identificador y la vigencia antes de instalar. El programa queda cerrado hasta que lo abras. La opción `--comprobar` solo verifica la conexión y la selección del equipo.
+
 ## Hacer una lectura
 
 * **Grabar video** abre la cámara trasera. Mantén el teléfono vertical. Centra la yema en el círculo y deja visible el primer pliegue dentro de las marcas. Tanto el marco como el círculo son guías fijas. El seguimiento automático se calcula al terminar la toma.

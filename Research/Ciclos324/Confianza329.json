@@ -1,0 +1,421 @@
+{
+  "examen": {
+    "n": 768,
+    "profiles": 758,
+    "positive": 379,
+    "controls": 379,
+    "omitted": 289,
+    "routes": {
+      "cruce": 114,
+      "óptica": 153,
+      "adicional": 3,
+      "tiempo": 19
+    },
+    "additional": 3,
+    "correctAdditional": 2,
+    "falseAdditional": 0,
+    "baseline": {
+      "mae": 0.44234188059232415,
+      "bias": 0.005612221397512696,
+      "hit": 259
+    },
+    "direct": {
+      "mae": 0.5058889261676193,
+      "bias": 0.005637446586439856,
+      "hit": 232
+    },
+    "end": {
+      "mae": 0.5097776875577514,
+      "bias": -0.07449428768031936,
+      "hit": 236
+    },
+    "guard": {
+      "mae": 0.4887068010999908,
+      "bias": -0.148716414228402,
+      "hit": 237
+    },
+    "clock": {
+      "mae": 0.49070237955649226,
+      "bias": -0.07781329856585492,
+      "hit": 244
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 148,
+      "controls": 3,
+      "brier": 0.08836366041348541
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 192,
+      "controls": 12,
+      "brier": 0.11144537761895534
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 112,
+      "controls": 1,
+      "brier": 0.08428536063428253
+    }
+  },
+  "frontera": {
+    "n": 768,
+    "profiles": 760,
+    "positive": 380,
+    "controls": 380,
+    "omitted": 331,
+    "routes": {
+      "cruce": 120,
+      "óptica": 194,
+      "sin registro": 3,
+      "tiempo": 10,
+      "frontera": 4
+    },
+    "additional": 1,
+    "correctAdditional": 0,
+    "falseAdditional": 1,
+    "baseline": {
+      "mae": 0.5490595830021796,
+      "bias": -0.4977795377563947,
+      "hit": 218
+    },
+    "direct": {
+      "mae": 0.522740984403348,
+      "bias": -0.4459223486281213,
+      "hit": 233
+    },
+    "end": {
+      "mae": 0.5727163258704226,
+      "bias": -0.5172004620685847,
+      "hit": 218
+    },
+    "guard": {
+      "mae": 0.6458485752335206,
+      "bias": -0.5918158602747935,
+      "hit": 192
+    },
+    "clock": {
+      "mae": 0.5745105092373629,
+      "bias": -0.5168628130494438,
+      "hit": 214
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 107,
+      "controls": 3,
+      "brier": 0.10775144265409321
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 165,
+      "controls": 6,
+      "brier": 0.12527698502118367
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 60,
+      "controls": 1,
+      "brier": 0.10531980647121271
+    }
+  },
+  "mp4": {
+    "n": 192,
+    "profiles": 190,
+    "positive": 95,
+    "controls": 95,
+    "omitted": 73,
+    "routes": {
+      "sin registro": 1,
+      "óptica": 37,
+      "cruce": 30,
+      "tiempo": 4,
+      "adicional": 1
+    },
+    "additional": 1,
+    "correctAdditional": 1,
+    "falseAdditional": 0,
+    "baseline": {
+      "mae": 0.40133910774012094,
+      "bias": -0.02235872823420472,
+      "hit": 67
+    },
+    "direct": {
+      "mae": 0.4387802680641879,
+      "bias": -0.05372514802638002,
+      "hit": 63
+    },
+    "end": {
+      "mae": 0.45566916232303806,
+      "bias": -0.11286465446679361,
+      "hit": 66
+    },
+    "guard": {
+      "mae": 0.5039113477246442,
+      "bias": -0.2277580407052933,
+      "hit": 59
+    },
+    "clock": {
+      "mae": 0.4567737259370764,
+      "bias": -0.14267372284544286,
+      "hit": 66
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 40,
+      "controls": 1,
+      "brier": 0.1014006798092743
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 49,
+      "controls": 2,
+      "brier": 0.13216744495936375
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 29,
+      "controls": 0,
+      "brier": 0.10451180442034537
+    }
+  },
+  "rgb": {
+    "n": 192,
+    "profiles": 192,
+    "positive": 96,
+    "controls": 96,
+    "omitted": 61,
+    "routes": {
+      "óptica": 18,
+      "adicional": 1,
+      "cruce": 33,
+      "tiempo": 9
+    },
+    "additional": 1,
+    "correctAdditional": 1,
+    "falseAdditional": 0,
+    "baseline": {
+      "mae": 0.3753967064885592,
+      "bias": -0.1385091279204687,
+      "hit": 76
+    },
+    "direct": {
+      "mae": 0.36759010232814865,
+      "bias": -0.1266940878585975,
+      "hit": 72
+    },
+    "end": {
+      "mae": 0.4162994206517567,
+      "bias": -0.22771225961605715,
+      "hit": 70
+    },
+    "guard": {
+      "mae": 0.5251965758423774,
+      "bias": -0.3964921667432786,
+      "hit": 55
+    },
+    "clock": {
+      "mae": 0.42146390823445623,
+      "bias": -0.2417101248359681,
+      "hit": 69
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 57,
+      "controls": 1,
+      "brier": 0.05361568782139533
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 66,
+      "controls": 2,
+      "brier": 0.06945401658795343
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 42,
+      "controls": 0,
+      "brier": 0.052522474996384926
+    }
+  },
+  "hevc": {
+    "n": 192,
+    "profiles": 190,
+    "positive": 95,
+    "controls": 95,
+    "omitted": 71,
+    "routes": {
+      "sin registro": 1,
+      "óptica": 39,
+      "cruce": 24,
+      "tiempo": 7
+    },
+    "additional": 0,
+    "correctAdditional": 0,
+    "falseAdditional": 0,
+    "baseline": {
+      "mae": 0.3794501399031173,
+      "bias": -0.06561392435381436,
+      "hit": 72
+    },
+    "direct": {
+      "mae": 0.4241514741870271,
+      "bias": -0.10882089968838335,
+      "hit": 67
+    },
+    "end": {
+      "mae": 0.4528202765872792,
+      "bias": -0.1760492997682109,
+      "hit": 67
+    },
+    "guard": {
+      "mae": 0.5098213187923342,
+      "bias": -0.30664130840910253,
+      "hit": 56
+    },
+    "clock": {
+      "mae": 0.45763697525601116,
+      "bias": -0.2064752360655774,
+      "hit": 62
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 46,
+      "controls": 1,
+      "brier": 0.0911076128351213
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 59,
+      "controls": 5,
+      "brier": 0.10941661516723776
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 28,
+      "controls": 0,
+      "brier": 0.09225727620972701
+    }
+  },
+  "yuv444": {
+    "n": 192,
+    "profiles": 188,
+    "positive": 94,
+    "controls": 94,
+    "omitted": 78,
+    "routes": {
+      "sin registro": 2,
+      "óptica": 47,
+      "cruce": 24,
+      "tiempo": 4,
+      "adicional": 1
+    },
+    "additional": 1,
+    "correctAdditional": 0,
+    "falseAdditional": 0,
+    "baseline": {
+      "mae": 0.6379663314176176,
+      "bias": -0.34238751483088864,
+      "hit": 50
+    },
+    "direct": {
+      "mae": 0.7093725981169445,
+      "bias": -0.4454375108822711,
+      "hit": 43
+    },
+    "end": {
+      "mae": 0.7455757932759007,
+      "bias": -0.49490071829961724,
+      "hit": 41
+    },
+    "guard": {
+      "mae": 0.8107129949024136,
+      "bias": -0.6042760505638073,
+      "hit": 39
+    },
+    "clock": {
+      "mae": 0.7469699928140707,
+      "bias": -0.5228225103400972,
+      "hit": 42
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 54,
+      "controls": 9,
+      "brier": 0.20757844797475442
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 58,
+      "controls": 15,
+      "brier": 0.19157428162359064
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 24,
+      "controls": 0,
+      "brier": 0.19322033579978312
+    }
+  },
+  "archive": {
+    "n": 48096,
+    "profiles": 47045,
+    "positive": 21789,
+    "controls": 25256,
+    "omitted": 17083,
+    "routes": {
+      "cruce": 4921,
+      "óptica": 11297,
+      "frontera": 60,
+      "tiempo": 511,
+      "adicional": 97,
+      "sin registro": 195,
+      "detención": 2
+    },
+    "additional": 98,
+    "correctAdditional": 71,
+    "falseAdditional": 1,
+    "baseline": {
+      "mae": 0.6205495040469703,
+      "bias": 0.03426986633555374,
+      "hit": 12641
+    },
+    "direct": {
+      "mae": 0.6278905076101774,
+      "bias": -0.029717647665907492,
+      "hit": 12457
+    },
+    "end": {
+      "mae": 0.6313296166700255,
+      "bias": -0.11339885411736929,
+      "hit": 12513
+    },
+    "guard": {
+      "mae": 0.6599881610942232,
+      "bias": -0.1965312633021041,
+      "hit": 11981
+    },
+    "clock": {
+      "mae": 0.626025586502161,
+      "bias": -0.1201569893769174,
+      "hit": 12577
+    },
+    "p": {
+      "cut": 0.94,
+      "positive": 7625,
+      "controls": 191,
+      "brier": 0.116889263619798
+    },
+    "lateP": {
+      "cut": 0.82,
+      "positive": 9206,
+      "controls": 740,
+      "brier": 0.14632378095842075
+    },
+    "cross": {
+      "cut": 0.98,
+      "positive": 5057,
+      "controls": 13,
+      "brier": 0.11288442978469189
+    }
+  }
+}
