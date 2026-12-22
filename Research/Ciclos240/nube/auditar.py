@@ -23,7 +23,7 @@ def verify_degradation(cards, digest):
     assert doc["weights"] == [c["sha256"] for c in cards]
     assert doc["inference"] == sha("../inferir242.py")
     assert doc["script"] == sha("estres.py")
-    historical = "../../Ciclos234/nube/Estres.json"
+    historical = "Estres236.json"
     assert (
         sha(historical)
         == "7beb0700981ee49358cb6a08caf6ee26a2782f5aa9ba952f121bebc0443f3f2b"
