@@ -25,6 +25,8 @@ enum RegionalCapture {
     Region(name:"near", dx:0, dy:0.20),
     Region(name:"far", dx:0, dy:0.36)
   ]
+  // Baliza del banco óptico, alineada con el centro para compartir su fila.
+  static let beacon = Region(name:"beacon", dx:-0.32, dy:0)
   static let halfSide = 0.018
   static let maximum = 1200
 
@@ -48,8 +50,10 @@ enum RegionalCapture {
     let colors: [Color]
     let settings: Settings?
 
+    var beaconGreen: Double? = nil
+
     static func sample(_ buffer: CVPixelBuffer, at us: Int64,
-                       settings: Settings? = nil) throws -> Frame {
+                       settings: Settings? = nil, sync: Bool = false) throws -> Frame {
       let w = CVPixelBufferGetWidth(buffer), h = CVPixelBufferGetHeight(buffer)
       guard w >= 128, h > w, CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA,
             CVPixelBufferLockBaseAddress(buffer, .readOnly) == kCVReturnSuccess else { throw Failure.image }
@@ -61,7 +65,7 @@ enum RegionalCapture {
       let radius = Int(Double(w)*halfSide)
       let n = Double((2*radius+1)*(2*radius+1))
       var values: [Color] = []
-      for region in regions {
+      for region in (sync ? regions + [beacon] : regions) {
         let x = w/2 + Int((Double(w)*region.dx).rounded())
         let y = h/2 + Int((Double(w)*region.dy).rounded())
         guard x-radius >= 0, y-radius >= 0, x+radius < w, y+radius < h else { throw Failure.image }
@@ -81,7 +85,8 @@ enum RegionalCapture {
         values.append(Color(r:Double(r)/n, g:Double(g)/n, b:Double(b)/n,
                             redHigh:redHigh, greenHigh:high, greenLow:low))
       }
-      return Frame(us:us,colors:values,settings:settings)
+      let mark = sync ? values.removeLast().g : nil
+      return Frame(us:us,colors:values,settings:settings,beaconGreen:mark)
     }
   }
 
@@ -224,7 +229,12 @@ extension RegionalCapture {
     private var error: Error?
     let width, height: Int
 
-    init(width:Int,height:Int) { self.width = width; self.height = height }
+    let sync: Bool
+    init(width:Int,height:Int,sync:Bool) {
+      self.width = width
+      self.height = height
+      self.sync = sync
+    }
 
     private func store(_ result: Result<Frame,Error>) {
       lock.lock()
@@ -266,7 +276,7 @@ extension RegionalCapture {
             try check(status)
             guard let buffer, CVPixelBufferGetWidth(buffer) == self.width,
                   CVPixelBufferGetHeight(buffer) == self.height else { throw Failure.image }
-            return try Frame.sample(buffer,at:stamp(pts))
+            return try Frame.sample(buffer,at:stamp(pts),sync:self.sync)
           })
         }))
     }
@@ -303,13 +313,13 @@ extension RegionalCapture {
     private var drops = 0
     var count: Int { direct.count }
 
-    init(width:Int = 1080, height:Int = 1920, bitrate:Int = 12_000_000) throws {
+    init(width:Int = 1080, height:Int = 1920, bitrate:Int = 12_000_000, sync: Bool = false) throws {
       guard (128...2160).contains(width), height > width, height <= 3840,
             width % 2 == 0, height % 2 == 0, bitrate > 0 else { throw Failure.image }
       self.width = width
       self.height = height
       self.bitrate = bitrate
-      sink = Decoder(width:width,height:height)
+      sink = Decoder(width:width,height:height,sync:sync)
       let attributes = [kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA]
       try check(VTCompressionSessionCreate(allocator:nil,width:Int32(width),height:Int32(height),
         codecType:kCMVideoCodecType_H264,encoderSpecification:nil,
@@ -339,7 +349,7 @@ extension RegionalCapture {
             CVPixelBufferGetWidth(frame) == width, CVPixelBufferGetHeight(frame) == height else {
         throw Failure.image
       }
-      let source = try Frame.sample(frame,at:us,settings:settings)
+      let source = try Frame.sample(frame,at:us,settings:settings,sync:sink.sync)
       try check(VTCompressionSessionEncodeFrame(encoder,imageBuffer:frame,
         presentationTimeStamp:relative,duration:CMTime(value:1,timescale:30),
         frameProperties:nil,infoFlagsOut:nil,outputHandler:{ [sink] status, _, encoded in

@@ -36,6 +36,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private var lab: CaptureLab.Take?
   private var target: OpticalTarget?
   private var useRegions = false
+  private var useBeacon = false
   private var regions: RegionalCapture.Take?
   private var paired = false
   private var pair: PairedCapture?
@@ -298,13 +299,14 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     publish(.ready)
   }
 
-  func start(mode: LabMode = .fixed, protectRed: Bool = false) {
+  func start(mode: LabMode = .fixed, protectRed: Bool = false, beacon: Bool = false) {
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
       if self.research && mode == .temporal { self.target = OpticalTarget() }
       self.paired = self.research && mode == .paired
       self.useRegions = self.research && mode == .regional
+      self.useBeacon = self.useRegions && beacon
       if (self.paired || self.useRegions) && !self.portrait {
         self.fail("Esta cámara no permite obtener cuadros verticales para exportar.")
         return
@@ -377,7 +379,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         camera.focusMode = .locked
       }
       if useRegions {
-        regions = try RegionalCapture.Take()
+        regions = try RegionalCapture.Take(sync:useBeacon)
       } else {
         take = try PhoneMovie.fresh(.camera)
       }
@@ -501,6 +503,7 @@ struct RecordingView: View {
   @State private var closed = false
   @State private var mode = Recorder.LabMode.fixed
   @State private var protectRed = false
+  @State private var beacon = false
   @State private var exportWarning = false
   @State private var exportPicker = false
   private var completeReport: Bool {
@@ -548,6 +551,13 @@ struct RecordingView: View {
               FocusCorners().stroke(Palette.jade,style:StrokeStyle(lineWidth:3,lineCap:.round))
                 .frame(width:width*0.65,height:height*0.52).shadow(radius:3)
               if camera.research && mode == .regional {
+                if beacon {
+                  let side = width * (2 * RegionalCapture.halfSide)
+                  Rectangle().stroke(Color.cyan,lineWidth:2)
+                    .frame(width:side,height:side)
+                    .offset(x:width*RegionalCapture.beacon.dx)
+                    .accessibilityHidden(true)
+                }
                 ForEach(RegionalCapture.regions.indices, id:\.self) { i in
                   let region = RegionalCapture.regions[i]
                   let side = width * (2 * RegionalCapture.halfSide)
@@ -708,7 +718,11 @@ struct RecordingView: View {
         if mode == .temporal {
           Text("Centra el disco del patrón 156 en otra pantalla. Inicia la grabación antes de activar el patrón. No uses un dedo.").font(.callout)
         } else if mode == .regional {
-          Text("Centra la yema en los cinco cuadrados blancos y orienta la falange hacia los dos amarillos. Solo se conservan señales numéricas.").font(.callout)
+          Toggle("Baliza de referencia · 268",isOn:$beacon)
+            .font(.footnote).tint(Palette.jade)
+          Text(beacon
+               ? "Solo para banco óptico. Alinea las siete zonas del patrón y la baliza con el cuadro celeste. Inicia los pulsos al ver Grabando."
+               : "Centra la yema en los cinco cuadrados blancos y orienta la falange hacia los dos amarillos. Solo se conservan señales numéricas.").font(.callout)
         } else if mode == .paired {
           Text("Solo con autorización y sin identificadores. Centra la yema en vertical. Se conserva todo el encuadre para exportación opcional, hasta 666 MB.").font(.callout)
         } else {
@@ -726,7 +740,7 @@ struct RecordingView: View {
             .accessibilityHint("Baja la exposición hasta medio paso si el rojo está al límite y hay suficiente luz.")
         }
       }.multilineTextAlignment(.center)
-      Button { camera.start(mode:mode, protectRed:protectRed) } label: {
+      Button { camera.start(mode:mode, protectRed:protectRed, beacon:beacon) } label: {
         Label(mode == .regional ? "Fijar luz y medir señales" : mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
@@ -831,6 +845,10 @@ private struct RegionalReport: View {
           Text("Revisa la continuidad y el bloqueo antes de usar estas señales.").foregroundStyle(.yellow)
         }
         Divider().overlay(.white)
+        if report.direct.first?.beaconGreen != nil {
+          InstrumentPanel(report:report)
+          Divider().overlay(.white)
+        }
         Text("Contrastes locales · 262").font(.headline)
         Text("El anillo reúne los cuatro cuadros blancos alrededor del centro. Los testigos amarillos se comparan también entre sí. Un cambio puede deberse al desplazamiento del dedo o de la luz.").font(.footnote)
         block("Centro frente al anillo",centerRing)
@@ -856,6 +874,85 @@ private struct RegionalReport: View {
         Button("Volver al inicio",action:close).buttonStyle(WideAction(light:true))
       }
     }
+  }
+}
+
+private struct InstrumentPanel: View {
+  let report: RegionalCapture.Report
+  @State private var choosing = false
+  @State private var busy = false
+  @State private var output: RegionalReference.Result?
+  @State private var error = ""
+
+  private func number(_ x:Double, _ digits:Int = 5) -> String {
+    x.formatted(.number.precision(.fractionLength(digits)))
+  }
+
+  private func load(_ url:URL) {
+    output = nil
+    error = ""
+    busy = true
+    Task {
+      defer { busy = false }
+      do {
+        output = try await Task.detached(priority:.utility) { [report] in
+          let access = url.startAccessingSecurityScopedResource()
+          defer { if access { url.stopAccessingSecurityScopedResource() } }
+          let bytes = try RegionalReference.read(url)
+          let source = try JSONDecoder().decode(RegionalReference.Source.self,from:bytes)
+          return try RegionalReference.compare(report,source)
+        }.value
+      } catch let failure as RegionalReference.Failure {
+        self.error = failure.localizedDescription
+      } catch {
+        self.error = "No se pudo leer el patrón. Comprueba el formato 268 y el acceso al archivo."
+      }
+    }
+  }
+
+  private func block(_ metric:RegionalReference.Metric) -> some View {
+    let titles = ["center":"Centro", "ring":"Anillo", "centerRing":"Centro frente al anillo",
+                  "nearFar":"Testigo cercano frente al lejano"]
+    return VStack(alignment:.leading,spacing:5) {
+      Text(titles[metric.region] ?? metric.region).font(.subheadline.bold())
+      LabeledContent("Directa frente a externa",value:number(metric.directError))
+      LabeledContent("H.264 frente a externa",value:number(metric.decodedError))
+      LabeledContent("Directa frente a H.264",value:number(metric.codecError))
+      LabeledContent("Sensibilidad al reloj",value:number(metric.clockSensitivity))
+    }
+  }
+
+  var body: some View {
+    VStack(alignment:.leading,spacing:10) {
+      Text("Banco óptico · 268").font(.headline)
+      Text("Elige el JSON del instrumento calibrado que registró las siete zonas y los pulsos, o el del patrón de pantalla para revisar solo el reloj. La baliza añade una media de verde.")
+      Button("Comparar con referencia externa…") { choosing = true }
+        .buttonStyle(WideAction(light:true)).disabled(busy)
+        .fileImporter(isPresented:$choosing,allowedContentTypes:[.json]) { selection in
+          switch selection {
+          case .success(let url): load(url)
+          case .failure: error = "No se seleccionó una referencia."; output = nil
+          }
+        }
+      if busy { ProgressView().tint(.white) }
+      if !error.isEmpty { Text(error).foregroundStyle(.yellow) }
+      if let output {
+        Text(output.origin == "display" ? "Pantalla · solo sincronización" :
+               output.origin == "synthetic" ? "Referencia sintética" : "Instrumento declarado por el archivo")
+          .font(.subheadline.bold()).foregroundStyle(.yellow)
+        LabeledContent("Pulsos emparejados",value:String(output.clock.directUS.count))
+        LabeledContent("Desajuste interior máximo",value:number(output.clock.residualUS/1000,1)+" ms")
+        if output.origin == "display" {
+          Text("Los pulsos son marcas del navegador. No miden el color ni el instante físico de emisión de la pantalla.")
+        } else {
+          LabeledContent("Ventanas comunes",value:String(output.windows))
+          Text("Error medio absoluto del cambio logarítmico en unos 250 ms. Se prueba también desplazar el reloj ±" +
+               number(output.clock.sensitivityUS/1000,1) + " ms. Los errores no se suman.")
+          ForEach(output.metrics,id:\.region) { metric in block(metric) }
+        }
+        Text("La aplicación no verifica el origen, la calibración ni la independencia de la referencia. La exportación conserva la toma, sin adjuntar el archivo externo.")
+      }
+    }.font(.footnote).monospacedDigit()
   }
 }
 #endif
