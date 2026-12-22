@@ -116,4 +116,5 @@ class Identity:
         ):
             return None
         self.score = min(scores)
+        self.aligned = aligned[0]
         return aligned[0] if self.score >= 0.94 else None
