@@ -66,6 +66,10 @@ En **Señales 256**, el informe también compara el centro con los cuatro cuadra
 
 En **Señales 256**, activar **Baliza de referencia** añade un cuadrado celeste y guarda su verde antes y después de H.264. La función es opcional y está desactivada al inicio. Para probar el reloj, abre [el patrón de pantalla](../Research/Ciclos264/captura/Baliza268.html) en otro dispositivo. Al terminar usa **Comparar con referencia externa…** con el JSON de la misma secuencia. El patrón de pantalla permite comprobar la sincronización. Para comparar el color hacen falta también las siete series de un instrumento calibrado. El [protocolo 268](../Research/Ciclos264/captura/Instrumento.md) describe la disposición, la comparación local en el Mac y los límites. No se calcula T90 en esta vía.
 
+### Error compartido · 271
+
+En **Señales 256**, **Guardar resumen 271…** permite exportar métricas agregadas del par sin guardar imágenes ni series. Con la baliza activa se conserva también el núcleo de cada cuadrado. Al importar una referencia independiente de color se informa cuánto error persiste tras comprimir y si la correspondencia de las zonas es concluyente. Si falla la compresión en este modo, se puede guardar la secuencia directa recuperable por separado. El resumen y las señales requieren autorización y pueden ser sensibles. Consulta el [ensayo 271 y sus límites](../Research/Ciclos270/captura/README.md).
+
 ### Protección opcional del rojo · 246
 
 Con el pulpejo descubierto, centrado y la luz estable, se puede activar **Proteger el rojo al grabar**. Si persiste el riesgo de recorte y hay suficiente verde, la cámara reduce la exposición hasta medio paso antes del bloqueo. Espera a ver «Grabando» para empezar la toma. Si no hay confirmación, repite con luz más difusa o desactiva la opción. El control es experimental y está desactivado inicialmente. Ver el [diseño y las pruebas pendientes](../Research/Ciclos246/Captura246.md).
