@@ -30,3 +30,9 @@ El historial se amplía con el 287 antes de comprobar la nueva confirmación. Su
 El examen contiene 4.032 combinaciones de este tipo y la confirmación 768. Hay además un subconjunto con la misma escena, la misma intervención y el mismo principio de curva. Se trata en [Visibilidad.md](Visibilidad.md). Las parejas no constituyen observaciones independientes. Tampoco la separación técnica entre bancos de un mismo simulador establece generalización a pacientes reales.
 
 La nueva comparación de [color alrededor del T90](Visibilidad.md#separación-del-color-alrededor-del-t90) conserva ventanas completas y registra separaciones entre los mismos pares de películas antes y después del cruce.
+
+## Confirmación del reto lento
+
+[ConfirmacionEntradas.json](ConfirmacionEntradas.json) registra 48 manos, 25 con guante y 23 sin guante. Sus 192 recuperaciones de 6 a menos de 8 s se comparan con 92 detenciones bruscas y 100 suaves. La mano 22400039 perdió un perfil de recuperación y uno de control. Ambos siguen en los denominadores. En 768 combinaciones de recuperación y control dentro de cada mano difieren los archivos. Las 761 combinaciones con ambos perfiles muestran también diferencias en el rastreo, el atlas y los campos numéricos.
+
+El [cotejo visual](Escenas.json) comparó 20.544 fotogramas iniciales a la resolución del rastreador. Cada una de las 2.560 manos tiene una imagen inicial diferente que comparten todas sus variantes.
