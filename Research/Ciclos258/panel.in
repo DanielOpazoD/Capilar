@@ -69,7 +69,7 @@ summary{cursor:pointer;font-weight:650}details+details{margin-top:14px}details p
 <p class="note">La segunda cifra es un falso positivo. Centro y anillo coincidieron en el error. La puntuación de cruce es una salida del modelo y no equivale a una probabilidad validada para una persona.</p>
 </div></div></section>
 <section><h2>Si exigimos el acuerdo de 256 y 262</h2>
-<p class="sub">Comparación exploratoria tras detectar el fallo del archivo. Solo se conserva el tiempo de 262 si ambos lectores emitieron una cifra. Comparten información, por lo que podrían equivocarse juntos.</p>
+<p class="sub">Comparación exploratoria tras detectar el fallo del archivo. Solo se conserva el tiempo de 262 si ambos lectores emitieron una cifra. Se ganaron dos aciertos en el examen y ninguno en la confirmación. Los dos motores compartieron el mismo falso positivo del examen.</p>
 <table class="shape"><thead><tr><th>Grupo lento</th><th>Cifras</th><th>Aciertos</th><th>MAE</th><th>Nuevos FP¹</th></tr></thead><tbody id="secondary"></tbody></table>
 <p class="light">¹ En todo el banco frente a 244. Esta comprobación requiere un examen nuevo. <a href="Acuerdo.md">Ver el diseño</a></p>
 </section>
@@ -99,7 +99,7 @@ summary{cursor:pointer;font-weight:650}details+details{margin-top:14px}details p
 const data=__JSON__;
 const el=k=>document.getElementById(k), text=(k,v)=>el(k).textContent=v;
 const fmt=(x,d=2)=>x==null?'—':x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=x=>x==null?'—':fmt(100*x,1)+' %',sec=x=>x==null?'—':fmt(x,3)+' s';
+const pct=x=>x==null?'—':fmt(100*x,2)+' %',sec=x=>x==null?'—':fmt(x,3)+' s';
 const interval=x=>'['+x.map(v=>fmt(v,3)).join(' a ')+'] s';
 const r=data.result, versions=['244','256','262'],row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
 const names={t2:'6 a <8 s · Examen',extra:'6 a <8 s · Confirmación',total:'Todos los tiempos · Examen',t0:'Menos de 3 s',t1:'3 a <6 s',t3:'Desde 8 s',base:'Reto · Contraste base',alto:'Reto · Contraste alto',combined:'Lentos · Ambos bancos',oldSlow:'Lentos · Archivo',old:'Todos · Archivo'};
@@ -141,7 +141,7 @@ text('motionText','Diferencia en la variación absoluta por movimiento de '+sec(
 chart();}
 el('group').onchange=motion;el('selector').oninput=chart;el('next').onclick=()=>{const o=el('selector');o.value=+o.value%(+o.max)+1;chart()};window.addEventListener('resize',chart);motion();
 const twin=data.example;
-el('twinTable').innerHTML=[['T90 real simulado',sec(twin.truth),'Sin cruce'],['Puntaje 261',...twin.scores.map(pct)],['Margen G/R',...twin.optical.map(v=>fmt(v))],['Cifra 262',...twin.readings.map(sec)]].map(row).join('');
+el('twinTable').innerHTML=[['T90 programado',sec(twin.truth),'Sin cruce'],['Puntaje 261',...twin.scores.map(pct)],['Margen G/R',...twin.optical.map(v=>fmt(v))],['Cifra 262',...twin.readings.map(sec)]].map(row).join('');
 function drawTwin(){
  const i=+el('moment').value;
  const x=j=>47+(j-24)*26.2,y=value=>178-(value-.75)*630;
@@ -157,7 +157,7 @@ function drawTwin(){
  text('current','A los '+fmt(twin.time[i])+' s la primera alcanza el '+fmt(100*twin.visible[0][i])+' % y el control el '+fmt(100*twin.visible[1][i])+' %.');
 }
 el('moment').oninput=drawTwin;drawTwin();
-el('secondary').innerHTML=[['Examen','trial'],['Confirmación','confirm'],['Archivo','archive']].map(([n,k])=>{
+el('secondary').innerHTML=[['Examen','trial'],['Confirmación','confirm'],['Ambos','combined'],['Archivo','archive']].map(([n,k])=>{
  const d=data.agree[k].slow.both;
  return row([n,d.valid+' / '+d.positive,d.hit,sec(d.mae),data.agree[k].all.both.new.length])}).join('');
 </script></body></html>

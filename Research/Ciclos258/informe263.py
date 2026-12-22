@@ -25,7 +25,7 @@ def run():
     decision = (
         "El 262 cumplió los criterios técnicos en ambos bancos. Falta validación en grabaciones reales."
         if r["passed"]
-        else "Se conserva el 244 como referencia de investigación. El 262 no cumplió todos los criterios de mejora en los dos bancos."
+        else "Se conserva el 244 como referencia de investigación. El 262 añadió cinco cifras en 672 rellenos lentos, con cuatro aciertos. Añadió un falso positivo en el archivo histórico."
     )
 
     def line(k, name):
@@ -178,6 +178,14 @@ Se usaron 20.000 reponderaciones de las manos completas para estos contrastes ex
 ## Ensayo complementario de seguimiento
 
 Al permitir que un cuadro reciente restaure el enlace con el inicial, se recuperaron 954 de 954 ventanas en las 18 grabaciones de desarrollo. La ganancia de una modulación artificial de verde fue 1,005. Este ensayo mide sensibilidad a una perturbación conocida, sin referencia anatómica real. En la simulación con oclusión siguieron perdiéndose 670 cuadros visibles. El método quedó fuera del lector sellado y de la aplicación. [Controles y límites](continuidad/README.md)
+
+## Prioridades para los próximos cinco ciclos
+
+* **264.** Evaluar el acuerdo de 256 y 262 con datos nuevos. Fijar la regla antes de simular y conservar el 244 como comparador. La ganancia observada de dos aciertos puede no repetirse.
+* **265.** Entrenar con más pares que solo se separen al final, incluidos controles con cambio óptico tardío. Medir dónde aparece la primera diferencia visible y si llega antes de la decisión de 9,9 s.
+* **266.** Estimar cuánto del cambio de color pueden explicar las referencias compartidas por centro y anillo. Comprobar si una referencia óptica separada refuta el cruce cuando una luz en movimiento engaña a ambas zonas.
+* **267.** Probar el enlace corto en nuevas manos con varios dedos y reaparición tras oclusión. Exigir una medida independiente de la posición para distinguir continuidad de identidad anatómica.
+* **268.** Comparar en una misma toma del iPhone la señal directa y la codificada con marcas de tiempo emparejadas y una referencia externa. Separar el error de seguimiento, el de captura y el del reloj. La concordancia entre dos procesamientos de una imagen no basta para validar el T90 en personas.
 
 ## Verificación
 
