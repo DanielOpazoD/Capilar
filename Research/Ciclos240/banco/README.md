@@ -32,3 +32,18 @@ Una vez preparados los videos, `auditar245.py` verifica nuevamente la separació
 Además, contrasta la resolución vertical, el origen del primer fotograma y la frecuencia declarada de 30 fps. A partir del número de cuadros indicado en el contenedor comprueba que el último corresponde a 10 s después de iniciarse la retirada programada. Estos 10 s describen el tiempo de grabación tras la retirada.
 
 Se incluyen ocho pruebas unitarias. Cuatro proceden del 239 y comprueban la validez de los campos de entrada y del contraste por región. Las restantes verifican la identidad dentro de una mano y detectan el intercambio de imágenes entre manos, el cambio de imagen inicial dentro de una misma familia y el desplazamiento del reloj en un fotograma.
+
+## Resultado de integridad del 245
+
+| Grupo | Videos | Perfiles disponibles | Sin perfil |
+|---|---:|---:|---:|
+| Principal | 960 | 950 | 10 |
+| Deriva | 192 | 184 | 8 |
+| Reto lento | 768 | 768 | 0 |
+| Total | 1.920 | 1.902 | 18 |
+
+Los perfiles disponibles indican qué videos superaron la etapa de extracción. La cobertura de T90 se debe calcular sobre todas las recuperaciones, conservando en el denominador las que no tienen perfil.
+
+Los 1.920 videos del 245 contienen 1.919 secuencias de bytes diferentes. En la mano 15300012, la recuperación y la detención de las posiciones 0 y 1 produjeron MP4 idénticos. Ambas claves se conservan. El auditor comprobó la igualdad exacta en los 23 campos numéricos de entrada. Una regla determinista que use esos datos tendrá que dar la misma respuesta en ambos casos.
+
+No se encontraron coincidencias con el historial en semillas, claves ni huellas de archivo. Al decodificar el primer fotograma de los 4.416 videos del 239, su extensión y el 245 se encontraron 544 imágenes iniciales diferentes, una por cada mano simulada. Estas comprobaciones documentan separación técnica dentro del mismo simulador. La generalización a pacientes y cámaras reales queda pendiente.

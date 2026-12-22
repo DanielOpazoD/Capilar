@@ -1,11 +1,13 @@
 """Separación del 245 frente a los datos del 239 y su extensión temporal."""
 
+import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 from unittest.mock import patch
 
 import auditar as previous
+import numpy as np
 import prefijos
 
 from generar import W
@@ -81,6 +83,30 @@ def families():
         familias.main()
 
 
+def compare_inputs(banks):
+    """La identidad del archivo tiene que extenderse a todas las entradas numéricas."""
+    matrices = prefijos.get(HERE / "Previos.json")
+    for k, bank in banks.items():
+        path = W.parent / f"previo{k}.npz"
+        assert previous.digest(path) == matrices[k]["sha256"]
+        assert bank["profiles"] == matrices[k]["profiles"]
+        if not bank["identical"]:
+            continue
+        rows = prefijos.get(W / k / "Lecturas.json")
+        index = {(r["seed"], r["slot"]): r["idx"] for r in rows}
+        with np.load(path, allow_pickle=False) as batch:
+            for seed, first, second in bank["identical"]:
+                i, j = index[seed, first], index[seed, second]
+                if i is None or j is None:
+                    assert i is j is None
+                    continue
+                assert batch["keys"][i] != batch["keys"][j]
+                for name in batch.files:
+                    if name != "keys":
+                        a, b = batch[name][[i, j]]
+                        np.testing.assert_array_equal(a, b, err_msg=name)
+
+
 def main():
     assert __debug__ and previous.B == OLD / "banco"
     seen = history()
@@ -91,6 +117,7 @@ def main():
         return
     families()
     banks = {k: previous.audit(k, seen) for k in previous.ARMS}
+    compare_inputs(banks)
     assert len(seen[0]) == totals[0] + 240 and len(seen[1]) == totals[1] + 1920
     result = {
         "previousSeeds": totals[0],
@@ -105,7 +132,9 @@ def main():
             "duplicate": pair,
         },
     }
-    prefijos.write(HERE / "Integridad.json", result)
+    # En JSON los niveles de compresión se guardan como claves de texto.
+    normalized = json.loads(json.dumps(result, allow_nan=False))
+    prefijos.write(HERE / "Integridad.json", normalized)
     print("240 manos y 1920 MP4 verificados", flush=True)
 
 
