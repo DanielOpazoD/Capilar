@@ -67,7 +67,12 @@ def crossing(v, ratio):
 def optical(raw, when, show=False):
     z, q, refs, refq = material(raw)
     # Testigo común al mapa para una vista. Se comparan todos los testigos por separado.
-    cent = z @ MASK.T
+    # Un parche sin señal no equivale a un retorno al color de reposo.
+    support = (q > 1.0e-5).astype(float) @ MASK.T
+    cent = (z @ MASK.T) / support.clip(1.0e-5)
+    available = (support[:, :, 0].min(1) > 0.55) & (refq.min((1, 2)) > 0.0)
+    registered = np.mean(raw[:, 1:, :127, 3], axis=(1, 2)) > 0.015
+    available &= registered
     ref = np.concatenate([np.zeros_like(refs[:, :, :1]), refs], 2)
     raw_views = (cent[:, :, :, None] - ref[:, :, None, :]).reshape(len(z), 38, 25)
     # Filtro simétrico. El lector es retrospectivo.
@@ -86,6 +91,7 @@ def optical(raw, when, show=False):
     late = central - end[:, None]
     tailt, tailok = crossing(late, 0.1)
     quality = (q[:, :, INNER].mean((1, 2)) > 0.03) & (refq.mean((1, 2)) > 0.025)
+    quality &= available
     count = ok[:, :5].sum(1)
     median = np.sort(t[:, :5])[np.arange(len(t)), ((count - 1) // 2).clip(0)]
     # Nunca producir una fecha sin evidencia de al menos dos testigos además del directo.
@@ -162,16 +168,21 @@ def optical(raw, when, show=False):
             refq.min((1, 2)),
         ]
     )
-    f = np.column_stack(vals)
+    from robustez241 import margins
+
+    m = margins(views, when)
+    f = np.column_stack([*vals, m])
     assert np.isfinite(f).all()
     return dict(
         features=f,
+        margin=m,
         green=median,
         ok=green_ok,
         spread=(hi - lo).mean(1),
         agreement=(abs(t - when[:, None]) < 0.50).mean(1),
         tail=tailt[:, 2],
-        tailok=tailok[:, 2],
+        tailok=tailok[:, 2] & quality,
+        available=available,
     )
 
 
