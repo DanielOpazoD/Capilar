@@ -32,3 +32,18 @@ El auditor de imágenes comprueba también el primer fotograma ya decodificado d
 El informe `Parejas.json` identifica cada coincidencia por semilla, posición de la recuperación y posición del control. `mp4` compara huellas de los archivos. `track` compara tanto el instante de retirada detectado como los 150 puntos registrados en reposo y 38 ventanas. `atlas` compara los 192 descriptores de cada ventana. `allNumeric` incluye los 23 campos numéricos de la matriz de entrada y excluye las claves de identificación. Los tres últimos análisis se hacen únicamente si ambas secuencias tienen un perfil utilizable. Las ausencias no se consideran coincidencias.
 
 Si una recuperación y una detención producen los mismos datos observables, una regla determinista limitada a esos datos dará la misma respuesta a ambas. La existencia de alguna diferencia numérica tampoco garantiza que baste para una decisión correcta. Estas comprobaciones técnicas se limitan a las familias simuladas.
+
+## Integridad del 251
+
+Los 1.920 MP4 tienen huellas distintas y están separados del historial. Se encontraron 784 primeras imágenes diferentes en 6.336 videos del 239, su extensión, el 245 y el 251. Cada imagen correspondió a una única mano y se repitió dentro de sus variantes. Esta prueba de igualdad exacta no descarta parecidos entre simulaciones.
+
+| Grupo | Perfiles en recuperaciones | Perfiles de 6 a menos de 8 s | Perfiles en controles | Total de perfiles |
+|---|---:|---:|---:|---:|
+| Principal | 380 / 384 | 62 / 64 | 568 / 576 | 948 / 960 |
+| Deriva | 94 / 96 | 30 / 32 | 94 / 96 | 188 / 192 |
+| Reto lento | 383 / 384 | 383 / 384 | 383 / 384 | 766 / 768 |
+| Total | 857 / 864 | 475 / 480 | 1.045 / 1.056 | 1.902 / 1.920 |
+
+De las 4.032 comparaciones entre una recuperación y un control de la misma mano, 3.989 disponían de ambos perfiles. Ninguna de estas 3.989 comparaciones mostró igualdad exacta en el seguimiento con origen temporal, el atlas o el conjunto de campos numéricos. Los 18 videos sin perfil permanecen en los manifiestos. La disponibilidad de entradas no establece la precisión ni la cobertura de un lector.
+
+La [confirmación independiente](Confirmacion.md) se conserva por separado.
