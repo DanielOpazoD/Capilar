@@ -86,6 +86,23 @@ enum DirectChecks {
     let data = try JSONEncoder().encode(r)
     let parsed = try JSONDecoder().decode(D.Summary.self, from: data)
     try check(parsed.long.erased == r.long.erased, "JSON")
+    try check(parsed.calibration == nil, "El resumen 334 excluye toda serie")
+    guard let calibration = r.calibration else { throw Failure.encoding }
+    let encoded = try JSONEncoder().encode(calibration)
+    let temporal = try JSONDecoder().decode(D.Calibration.self, from: encoded)
+    try check(temporal.schema == "capilar-calibration-340" && temporal.windowMS == 250,
+              "Versión temporal")
+    try check(temporal.bins.count == 4 * 13 && temporal.bins.allSatisfy {
+      (1...13).contains($0.zone) && (1...4).contains($0.block) && $0.count >= 3
+        && $0.cameraDelta == [8, 0, 0] && $0.movieDelta == [0, 0, 0]
+        && $0.meanAbsoluteLoss == [8, 0, 0]
+    }, "Cambio temporal y pérdida por canal")
+    // Al faltar el cuadro 20, el 28 puede emparejarse con el 21 (233 ms).
+    let afterGap = missed.calibration?.bins.filter { $0.block == 3 } ?? []
+    try check(afterGap.count == 13 && afterGap.allSatisfy { $0.count == 3 },
+              "No unir ventanas tras salto")
+    let brief = try D.summarize(Array(direct.prefix(10)), Array(replay.prefix(10)), dropped: 0, skipped: 0)
+    try check(brief.calibration == nil, "Dos pares no constituyen una ventana")
     let text = String(decoding: data, as: UTF8.self)
     for name in [
       "video", "decoded", "source", "exposure", "iso", "coordinates", "lens", "settings", "date",
@@ -420,6 +437,11 @@ enum DirectChecks {
         "Partición de la cobertura")
     }
     #if os(macOS)
+      if let destination = ProcessInfo.processInfo.environment["CAPILAR_340_SINTETICO"] {
+        guard let calibration = s.calibration else { throw Failure.fixture }
+        try JSONEncoder().encode(calibration).write(
+          to: URL(fileURLWithPath: destination), options: .withoutOverwriting)
+      }
       if let destination = ProcessInfo.processInfo.environment["CAPILAR_328_RESUMEN_SINTETICO"] {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]

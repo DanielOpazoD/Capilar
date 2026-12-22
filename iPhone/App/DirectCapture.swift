@@ -412,6 +412,40 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     }
   }
 
+  // Datos opcionales para contrastar el simulador. Sin valores RGB absolutos.
+  struct Calibration: Codable, Sendable {
+    struct Bin: Codable, Sendable {
+      let block, zone, count: Int
+      let cameraDelta, movieDelta, meanAbsoluteLoss: [Double]
+    }
+    let schema: String
+    let windowMS, pairs, skipped, dropped, gaps: Int
+    let bins: [Bin]
+  }
+
+  private struct Window {
+    var count = 0
+    var camera = RGB.zero, movie = RGB.zero, loss = RGB.zero
+
+    mutating func add(_ a: RGB, _ b: RGB) {
+      count += 1
+      camera += a
+      movie += b
+      let d = a - b
+      loss += RGB(abs(d.x), abs(d.y), abs(d.z))
+    }
+
+    func result(_ key: Int) -> Calibration.Bin? {
+      guard count >= 3 else { return nil }
+      func mean(_ v: RGB) -> [Double] {
+        [v.x, v.y, v.z].map { ($0 * 1_000 / Double(count)).rounded() / 1_000 }
+      }
+      return Calibration.Bin(
+        block: key / locations.count, zone: key % locations.count + 1, count: count,
+        cameraDelta: mean(camera), movieDelta: mean(movie), meanAbsoluteLoss: mean(loss))
+    }
+  }
+
   struct Summary: Codable, Sendable {
     let schema: String
     let pairs, dropped, skipped, gaps, unstable, lost: Int
@@ -421,6 +455,13 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     let zones: [Zone]
     let short, long: Changes
     let trackingVersion: Int?
+    // El archivo 334 siempre excluye las ventanas, incluso tras una exportación 340.
+    var calibration: Calibration? = nil
+    private enum CodingKeys: String, CodingKey {
+      case schema, pairs, dropped, skipped, gaps, unstable, lost
+      case unconfirmed, exposureChanges, balanceChanges, focusChanges
+      case maximumOffsetUS, maximumShiftPixels, zones, short, long, trackingVersion
+    }
     var qualified: Bool {
       short.informative > 0 && long.informative > 0
         && dropped + skipped + gaps + unstable + lost == 0 && zones.allSatisfy { $0.valid == pairs }
@@ -457,6 +498,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     var worst: Int64 = 0
     var starts = [0, 0]
     let durations: [Int64] = [250_000, 1_000_000]
+    var windows = [Int: Window]()
     for i in a.indices {
       let x = a[i]
       let y = b[i]
@@ -525,6 +567,8 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
           if k == 0 {
             zones[z].short.add(incoming, outgoing, chromaDelta: delta)
             short.add(incoming, outgoing, chromaDelta: delta)
+            let block = Int((x.us - a[0].us) / durations[0])
+            windows[block * zones.count + z, default: Window()].add(u - from, v - to)
           } else {
             zones[z].long.add(incoming, outgoing, chromaDelta: delta)
             long.add(incoming, outgoing, chromaDelta: delta)
@@ -532,6 +576,10 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
         }
       }
     }
+    let bins = windows.keys.sorted().compactMap { windows[$0]?.result($0) }
+    let calibration = Calibration(
+      schema: "capilar-calibration-340", windowMS: 250, pairs: a.count,
+      skipped: skipped, dropped: dropped, gaps: gaps, bins: bins)
     return Summary(
       schema: "capilar-direct-328", pairs: a.count, dropped: dropped, skipped: skipped,
       gaps: gaps, unstable: unstable, lost: lost,
@@ -541,6 +589,6 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
       focusChanges: a.filter { $0.quality.focus }.count,
       maximumOffsetUS: worst,
       maximumShiftPixels: excursion, zones: zones, short: short, long: long,
-      trackingVersion: 334)
+      trackingVersion: 334, calibration: bins.isEmpty ? nil : calibration)
   }
 }

@@ -13,6 +13,16 @@ El ensayo está separado del motor habitual. No detecta la retirada, no estima e
 5. Detén la grabación. Revisa **Calidad de la comparación**, los pares útiles de la zona central y **Detalles de las 13 zonas**. El dedo que comprime puede interrumpir el seguimiento. La zona 7 es el centro. Las demás se numeran por filas de arriba abajo y de izquierda a derecha, en grupos de 1, 3, 5, 3 y 1.
 6. Si hay autorización, usa **Guardar resumen 334…** y elige **En mi iPhone** para mantener el archivo local. Solo se exportan agregados, sin imágenes, series por cuadro, posiciones individuales, fecha ni identificadores. Trátalos como información sensible. La app libera el MOV temporal al completar la comparación y limpia posibles restos de interrupciones al siguiente arranque.
 
+## Calibración temporal 340
+
+Al terminar la comparación se conserva **Guardar resumen 334…** como opción inicial. Si hay suficientes pares válidos, puedes activar **Exportar calibración 340 en lugar del resumen**. Se requiere una confirmación para guardar el nuevo archivo. Contiene una serie temporal sensible. Usa únicamente tomas autorizadas y un destino privado. El resumen 334 sigue excluyendo esta serie. Si necesitas ambos archivos, guárdalos por separado antes de cerrar el informe.
+
+En el formato `capilar-calibration-340` cada fila de `bins` tiene un bloque de 250 ms desde el inicio del video, una zona de 1 a 13 y un recuento de ventanas. El bloque se asigna por el extremo final de cada ventana. Las ventanas duran 250 ±25 ms en ambas fuentes, se solapan y se exigen al menos tres en cada grupo. Se usan las mismas exclusiones por movimiento, saturación, pérdida de seguimiento, discontinuidad y cámara inestable que en el resumen habitual. Una fila ausente significa datos insuficientes.
+
+Los vectores en orden RGB expresan cambios medios con signo en cámara y MOV (`cameraDelta`, `movieDelta`) y el promedio de las diferencias absolutas entre ambos cambios (`meanAbsoluteLoss`). Las unidades son niveles de color. El cálculo se realiza antes de redondear a tres decimales. No hay color absoluto, fotogramas, identificadores, tiempos de reloj ni fecha. La serie mezcla maniobra, luz, movimiento y tejido. No fija la retirada ni la meseta.
+
+El informe local de Capilar 340 permite abrir esta exportación. Con NumPy también se puede ejecutar `python3 Research/Ciclos336/ventanas340.py /ruta/privada/Calibracion-Capilar-340.json` desde la raíz. La pendiente descriptiva de cada canal compara los cambios del MOV con los de cámara, por mínimos cuadrados sin intercepto, ponderando por cantidad de ventanas. Un canal constante no define una pendiente. La lectura de estos datos no sobrescribe la calibración congelada del ensayo.
+
 ## Qué se sigue
 
 El registro común de [Directa 328](Directa328.md) orienta la búsqueda. Cada zona compara su propia textura verde del primer cuadro con una vecindad de la posición esperada. Se usa una plantilla de 9 × 9 muestras promediadas sobre celdas de 2 × 2 píxeles, separadas por 4 píxeles. Se prueban desplazamientos de hasta ±12 píxeles por eje en pasos de 2. Se exige lo siguiente.

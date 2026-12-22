@@ -5,12 +5,20 @@
   private struct DirectDocument: FileDocument {
     static var readableContentTypes: [UTType] { [.json] }
     let summary: DirectCapture.Summary
+    let temporal: Bool
 
-    init(_ summary: DirectCapture.Summary) { self.summary = summary }
+    init(_ summary: DirectCapture.Summary, temporal: Bool) {
+      self.summary = summary
+      self.temporal = temporal
+    }
     init(configuration: ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
       let encoder = JSONEncoder()
       encoder.outputFormatting = [.sortedKeys, .prettyPrinted]
+      if temporal {
+        guard let data = summary.calibration else { throw CocoaError(.fileWriteUnknown) }
+        return FileWrapper(regularFileWithContents: try encoder.encode(data))
+      }
       return FileWrapper(regularFileWithContents: try encoder.encode(summary))
     }
   }
@@ -20,6 +28,7 @@
     let close: () -> Void
     @State private var warning = false
     @State private var exporting = false
+    @State private var temporal = false
     @State private var message = ""
 
     private func number(_ x: Double) -> String {
@@ -140,7 +149,17 @@
         Text(
           "El resumen contiene solo métricas agregadas. No incluye video, señales por fotograma, fecha ni identificadores. Puede contener información sensible."
         )
-        Button("Guardar resumen 334…") { warning = true }.buttonStyle(WideAction(light: true))
+        if let info = summary.calibration {
+          Toggle("Exportar calibración 340 en lugar del resumen", isOn: $temporal)
+            .disabled(exporting || warning)
+          if temporal {
+            Text(
+              "Incluye \(info.bins.count) grupos de cambios RGB por zona y por 250 ms, antes y después de guardar. Esta serie temporal es sensible. Omite los tramos sin suficientes pares válidos. No mide T90."
+            ).foregroundStyle(.yellow)
+          }
+        }
+        Button(temporal ? "Guardar calibración 340…" : "Guardar resumen 334…") { warning = true }
+          .buttonStyle(WideAction(light: true))
           .confirmationDialog(
             "Exporta solo con autorización. Para mantenerlo local elige En mi iPhone.",
             isPresented: $warning, titleVisibility: .visible
@@ -149,12 +168,13 @@
             Button("Cancelar", role: .cancel) {}
           }
           .fileExporter(
-            isPresented: $exporting, document: DirectDocument(summary),
-            contentType: .json, defaultFilename: "Resumen-Capilar-334"
+            isPresented: $exporting, document: DirectDocument(summary, temporal: temporal),
+            contentType: .json,
+            defaultFilename: temporal ? "Calibracion-Capilar-340" : "Resumen-Capilar-334"
           ) { result in
             switch result {
-            case .success: message = "Se guardó el resumen."
-            case .failure: message = "No se guardó el resumen."
+            case .success: message = "Se guardó el archivo."
+            case .failure: message = "No se guardó el archivo."
             }
           }
         if !message.isEmpty { Text(message) }
