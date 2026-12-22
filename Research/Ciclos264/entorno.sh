@@ -1,4 +1,4 @@
-# Cargar desde Research/Ciclos258.
+# Cargar desde Research/Ciclos264.
 m264="$PWD"
 cd ../Ciclos258 || return 1
 . ./entorno.sh || return 1
