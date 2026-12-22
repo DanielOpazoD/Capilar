@@ -7,7 +7,7 @@ import UIKit
 /// única cola. Solo publicamos valores de interfaz en la cola principal.
 final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate,
                       AVCaptureVideoDataOutputSampleBufferDelegate, @unchecked Sendable {
-  enum LabMode: Hashable, Sendable { case fixed, temporal, paired }
+  enum LabMode: Hashable, Sendable { case fixed, temporal, paired, regional }
   struct Export: Sendable {
     let url: URL
     // Conserva el directorio temporal mientras el informe esté visible.
@@ -16,6 +16,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
 
   enum State {
     case waiting, ready, locking, recording(Date), saving, failed(String), complete(PhoneMovie)
+    case regional(RegionalCapture.Report)
     case report(CaptureLab.Report, OpticalTarget.Comparison?, Export?)
   }
 
@@ -34,6 +35,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   let research: Bool
   private var lab: CaptureLab.Take?
   private var target: OpticalTarget?
+  private var useRegions = false
+  private var regions: RegionalCapture.Take?
   private var paired = false
   private var pair: PairedCapture?
   private var portrait = false
@@ -88,11 +91,28 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   func captureOutput(_ output: AVCaptureOutput, didDrop sampleBuffer: CMSampleBuffer,
                      from connection: AVCaptureConnection) {
     guard output === lightOutput && armed else { return }
+    if let regions { regions.noteDrop(); return }
     if let lab { lab.noteDrop() } else { earlyDrops += 1 }
   }
 
   private func appendLab(_ buffer: CMSampleBuffer) {
     do {
+      if let regions {
+        guard let camera = device else { throw RegionalCapture.Failure.image }
+        let gains = camera.deviceWhiteBalanceGains
+        let state = RegionalCapture.Settings(
+          exposureSeconds:camera.exposureDuration.seconds, iso:Double(camera.iso),
+          redGain:Double(gains.redGain), greenGain:Double(gains.greenGain),
+          blueGain:Double(gains.blueGain), lens:Double(camera.lensPosition),
+          exposureLocked:camera.exposureMode == .locked, focusLocked:camera.focusMode == .locked,
+          whiteBalanceLocked:camera.whiteBalanceMode == .locked)
+        guard try regions.push(buffer,settings:state) else { finishLab(); return }
+        if regions.count == 1 {
+          publish(.recording(Date()))
+          queue.asyncAfter(deadline:.now()+40) { [weak self] in self?.finishLab() }
+        }
+        return
+      }
       if lab == nil {
         guard let image = CMSampleBufferGetImageBuffer(buffer), let clip = take else {
           throw CaptureLab.Failure.dimensions
@@ -124,7 +144,23 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   }
 
   private func finishLab() {
-    guard !finished, armed, let lab, let clip = take else { return }
+    guard !finished, armed else { return }
+    if let regions {
+      armed = false
+      publish(.saving)
+      stopGuidance()
+      session.stopRunning()
+      self.regions = nil
+      do {
+        let report = try regions.finish()
+        finished = true
+        publish(.regional(report))
+      } catch {
+        fail("Faltan cuadros emparejados o el códec no respondió. Se descartó la prueba.")
+      }
+      return
+    }
+    guard let lab, let clip = take else { return }
     armed = false
     publish(.saving)
     stopGuidance()
@@ -268,7 +304,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       self.recordingRequested = true
       if self.research && mode == .temporal { self.target = OpticalTarget() }
       self.paired = self.research && mode == .paired
-      if self.paired && !self.portrait {
+      self.useRegions = self.research && mode == .regional
+      if (self.paired || self.useRegions) && !self.portrait {
         self.fail("Esta cámara no permite obtener cuadros verticales para exportar.")
         return
       }
@@ -339,21 +376,25 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
         camera.whiteBalanceMode = .locked
         camera.focusMode = .locked
       }
-      let clip = try PhoneMovie.fresh(.camera)
-      take = clip
+      if useRegions {
+        regions = try RegionalCapture.Take()
+      } else {
+        take = try PhoneMovie.fresh(.camera)
+      }
       if research {
-        if paired {
+        if paired, let clip = take {
           try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete],
                                                 ofItemAtPath:clip.url.deletingLastPathComponent().path)
           pair = try PairedCapture(movie:clip.url)
         }
         armed = true
         queue.asyncAfter(deadline:.now()+3) { [weak self] in
-          guard let self, self.armed, (self.lab?.count ?? 0) == 0 else { return }
+          guard let self, self.armed, (self.regions?.count ?? self.lab?.count ?? 0) == 0 else { return }
           self.fail("La cámara no entregó cuadros a tiempo. Repite la prueba.")
         }
       } else {
-        output.startRecording(to:clip.url, recordingDelegate:self)
+        guard let take else { throw CaptureLab.Failure.encoding }
+        output.startRecording(to:take.url, recordingDelegate:self)
       }
     } catch { fail((error as? Problem)?.message ?? "No se pudo iniciar la grabación.") }
   }
@@ -398,6 +439,8 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     finished = true
     armed = false
     target = nil
+    regions?.cancel()
+    regions = nil
     pair?.cancel()
     pair = nil
     lab?.cancel()
@@ -460,18 +503,24 @@ struct RecordingView: View {
   @State private var protectRed = false
   @State private var exportWarning = false
   @State private var exportPicker = false
+  private var completeReport: Bool {
+    switch camera.state {
+    case .report, .regional: return true
+    default: return false
+    }
+  }
   var body: some View {
     VStack(spacing:12) {
       HStack {
         Button {
           end(nil)
         } label: {
-          if case .report = camera.state { Text("Cerrar") } else { Text("Cancelar") }
+          if completeReport { Text("Cerrar") } else { Text("Cancelar") }
         }.frame(minHeight:44)
         Spacer()
         Text(camera.research ? "Prueba de cámara" : "Pulpejo").font(.headline)
         Spacer()
-        if case .report = camera.state {
+        if completeReport {
           Image(systemName:"checkmark.circle")
         } else {
           Label("40 s",systemImage:"timer").font(.subheadline)
@@ -483,6 +532,8 @@ struct RecordingView: View {
         Text(reason).multilineTextAlignment(.center)
         Button("Volver al inicio") { end(nil) }.buttonStyle(WideAction(light:true))
         Spacer()
+      } else if case .regional(let report) = camera.state {
+        RegionalReport(report:report) { end(nil) }
       } else if case .report(let report,let timing,let item) = camera.state {
         comparison(report,timing,item)
       } else {
@@ -496,6 +547,16 @@ struct RecordingView: View {
               LivePreview(session:camera.session).frame(width:width,height:height)
               FocusCorners().stroke(Palette.jade,style:StrokeStyle(lineWidth:3,lineCap:.round))
                 .frame(width:width*0.65,height:height*0.52).shadow(radius:3)
+              if camera.research && mode == .regional {
+                ForEach(RegionalCapture.regions.indices, id:\.self) { i in
+                  let region = RegionalCapture.regions[i]
+                  let side = width * (2 * RegionalCapture.halfSide)
+                  Rectangle().stroke(i < 5 ? Color.white : Color.yellow, lineWidth:1.5)
+                    .frame(width:side,height:side)
+                    .offset(x:width*region.dx,y:width*region.dy)
+                    .accessibilityHidden(true)
+                }
+              }
               if case .ready = camera.state {
                 let diameter = width * PreviewLight.diameterFraction
                 Circle().stroke(camera.guidance.warning ? Color.yellow : Color.white,
@@ -511,7 +572,7 @@ struct RecordingView: View {
     }.padding(.horizontal,18).padding(.bottom,12)
       .background(Palette.ink.ignoresSafeArea()).foregroundStyle(.white)
       .overlay {
-        if mode == .paired && scene != .active {
+        if (mode == .paired || mode == .regional) && scene != .active {
           Palette.ink.ignoresSafeArea().overlay(Image(systemName:"lock.fill"))
         }
       }
@@ -641,10 +702,13 @@ struct RecordingView: View {
             Text("Color fijo").tag(Recorder.LabMode.fixed)
             Text("Patrón 156").tag(Recorder.LabMode.temporal)
             Text("Pulpejo 162").tag(Recorder.LabMode.paired)
-          }.pickerStyle(.segmented).environment(\.colorScheme,.dark)
+            Text("Señales 256").tag(Recorder.LabMode.regional)
+          }.pickerStyle(.menu).tint(.white).environment(\.colorScheme,.dark)
         }
         if mode == .temporal {
           Text("Centra el disco del patrón 156 en otra pantalla. Inicia la grabación antes de activar el patrón. No uses un dedo.").font(.callout)
+        } else if mode == .regional {
+          Text("Centra la yema en los cinco cuadrados blancos y orienta la falange hacia los dos amarillos. Solo se conservan señales numéricas.").font(.callout)
         } else if mode == .paired {
           Text("Solo con autorización y sin identificadores. Centra la yema en vertical. Se conserva todo el encuadre para exportación opcional, hasta 666 MB.").font(.callout)
         } else {
@@ -663,7 +727,7 @@ struct RecordingView: View {
         }
       }.multilineTextAlignment(.center)
       Button { camera.start(mode:mode, protectRed:protectRed) } label: {
-        Label(mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
+        Label(mode == .regional ? "Fijar luz y medir señales" : mode == .paired ? "Fijar luz y grabar par" : camera.research ? "Fijar luz y comparar" : "Fijar luz y grabar",systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
       TimelineView(.periodic(from:start,by:0.2)) { clock in
@@ -685,6 +749,98 @@ struct RecordingView: View {
     case .locking: Text("Fijando luz y enfoque…")
     case .saving, .complete: Text(camera.research ? "Comparando cuadros…" : "Preparando la lectura…")
     default: Text("Preparando la cámara…")
+    }
+  }
+}
+#endif
+
+#if os(iOS)
+import UniformTypeIdentifiers
+
+private struct RegionalDocument: FileDocument {
+  static var readableContentTypes: [UTType] { [.json] }
+  let report: RegionalCapture.Report
+  init(_ report: RegionalCapture.Report) { self.report = report }
+  init(configuration: ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
+  func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.sortedKeys]
+    return FileWrapper(regularFileWithContents:try encoder.encode(report))
+  }
+}
+
+private struct RegionalReport: View {
+  let report: RegionalCapture.Report
+  let close: () -> Void
+  @State private var warning = false
+  @State private var exporting = false
+  @State private var message = ""
+
+  private func number(_ x: Double, digits: Int = 4) -> String {
+    x.formatted(.number.precision(.fractionLength(digits)))
+  }
+
+  @ViewBuilder private func block(_ title:String, _ stats:RegionalCapture.Statistics) -> some View {
+    VStack(alignment:.leading,spacing:7) {
+      Text(title).font(.headline)
+      LabeledContent("Pares con verde utilizable",value:"\(stats.valid) de \(report.direct.count)")
+      if let mae = stats.meanAbsoluteError {
+        LabeledContent("Error medio absoluto",value:number(mae))
+      }
+      LabeledContent("Cambios evaluables",value:"\(stats.informative) de \(stats.windows)")
+      if stats.informative > 0 {
+        LabeledContent("Atenuación de 25 % o más",value:String(stats.weakened))
+        LabeledContent("Inversiones de signo",value:String(stats.reversed))
+        if let loss = stats.worst {
+          let a = number(Double(loss.fromUS)/1e6,digits:3)
+          let b = number(Double(loss.toUS)/1e6,digits:3)
+          Text("Mayor pérdida entre \(a) y \(b) s desde el inicio de la toma.").foregroundStyle(Palette.jade)
+          LabeledContent("Cambio directo",value:number(loss.direct))
+          LabeledContent("Cambio tras H.264",value:number(loss.decoded))
+        }
+      } else {
+        Text("Sin cambios suficientes para estimar la pérdida de contraste.").foregroundStyle(.yellow)
+      }
+    }.font(.footnote).monospacedDigit()
+  }
+
+  var body: some View {
+    ScrollView {
+      VStack(alignment:.leading,spacing:15) {
+        Text("Señales regionales 256").font(.title2.bold())
+        Text("Contraste del verde en cinco zonas centrales respecto de cada testigo amarillo. Las zonas son fijas. La presión, el movimiento y el brillo también cambian la señal. No mide el tiempo de relleno.").font(.callout)
+        Text("Se compara el mismo cuadro antes de comprimir y tras decodificar H.264 en memoria. Los ajustes corresponden a la cámara al recibir cada cuadro.").font(.footnote)
+        Group {
+          LabeledContent("Cuadros emparejados",value:String(report.direct.count))
+          LabeledContent("Desfase máximo",value:"\(report.maximumOffsetUS) µs")
+          LabeledContent("Cuadros descartados",value:String(report.cameraDrops))
+          LabeledContent("Saltos mayores de 50 ms",value:String(report.gaps))
+          LabeledContent("Bloqueo sin confirmar",value:String(report.unlocked))
+          LabeledContent("Rojo cerca del máximo",value:String(report.redWarnings))
+        }.font(.footnote).monospacedDigit()
+        if report.unlocked + report.gaps + report.cameraDrops > 0 {
+          Text("Revisa la continuidad y el bloqueo antes de usar estas señales.").foregroundStyle(.yellow)
+        }
+        Divider().overlay(.white)
+        block("Testigo cercano",report.near)
+        block("Testigo lejano",report.far)
+        Text("Cada cambio cubre unos 250 ms. Se incluye si el cambio directo alcanza 0,010 en contraste logarítmico. Las inversiones también cuentan como atenuación. Los intervalos se superponen.").font(.footnote)
+        Text("Solo se exportan promedios de color, recuentos de saturación, tiempos relativos y ajustes. Al cerrar se descarta la toma.").font(.footnote)
+        Button("Guardar señales en JSON…") { warning = true }.buttonStyle(WideAction(light:true))
+          .confirmationDialog("El archivo incluye datos de la toma. Archivos puede sincronizar con la nube. Para conservarlo local elige En mi iPhone.",isPresented:$warning,titleVisibility:.visible) {
+            Button("Elegir destino") { exporting = true }
+            Button("Cancelar",role:.cancel) {}
+          }
+          .fileExporter(isPresented:$exporting,document:RegionalDocument(report),contentType:.json,
+                        defaultFilename:"Capilar-256") { result in
+            switch result {
+            case .success: message = "Se guardaron las señales."
+            case .failure: message = "No se guardó el archivo. Puedes volver a intentarlo."
+            }
+          }
+        if !message.isEmpty { Text(message).font(.footnote) }
+        Button("Volver al inicio",action:close).buttonStyle(WideAction(light:true))
+      }
     }
   }
 }
