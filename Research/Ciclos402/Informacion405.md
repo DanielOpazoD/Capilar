@@ -1,0 +1,9 @@
+# 405 · ¿Qué información aporta una toma por sí sola?
+
+La etiqueta de desarrollo vale uno cuando la probabilidad de evento del lector 400 en una recuperación supera a la de su detención emparejada por más de 0,05. Es una definición operativa de separabilidad para un lector concreto. Un mismo video puede no permitir un tiempo correcto aunque sea fácil distinguir las dos trayectorias. El valor no equivale a la probabilidad de que el sujeto alcance el 90 %.
+
+Se ajusta una regresión logística regularizada sobre 17 descriptores ópticos y sus desviaciones absolutas, con perfiles de recuperaciones y detenciones. Cada entrada usa exclusivamente su propio contraste inicial, estabilidad temporal, variación espacial, calidad de las referencias, magnitud de corrección y dinámica tardía. El lector se puede usar antes de conocer la etiqueta. La estimación es retrospectiva y puede depender de la cinética. El margen de 0,05 es exploratorio.
+
+La selección de pares exige dos trayectorias compatibles y una sola llegada y parada dentro de cada combinación. En desarrollo hubo 989 pares útiles. En los 348 de 400 que cumplieron las reglas, el error cuadrático de probabilidad pasó de 0,219 con la frecuencia de desarrollo a 0,204 con el estimador. Al dividir las recuperaciones por puntuación, la frecuencia observada en los cuatro grupos fue 52,9 %, 60,9 %, 72,4 % y 89,7 %. La predicción fue demasiado optimista en los dos grupos centrales. [Datos](Info405.json).
+
+La dispersión temporal se obtiene como desviación estándar entre las medias de las distribuciones producidas por las redes. Varias redes pueden cometer el mismo error. Esta magnitud no es un intervalo de confianza del tiempo real. El voto posterior transforma a escala 0–1 la concordancia de pendientes por zona descrita en [403](Optica403.md), en las ventanas de 7 a 8,5 s. Su punto neutro es 0,5. El valor neutro también se usa si no existe referencia exterior.
