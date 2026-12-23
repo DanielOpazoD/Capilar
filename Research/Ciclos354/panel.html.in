@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Capilar 358 · La misma mano bajo cuatro luces</title>
+<style>
+*{box-sizing:border-box}body{--ink:#173141;--soft:#4a6271;--base:#526ba5;--new:#00685e;--line:#d8e4e5;--amber:#934515;--ice:#edf5f5;background:#f3f7f7;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,header{margin:auto;max-width:1130px;padding:0 28px}header,.row,.brand,.legend,.options,nav{display:flex;flex-wrap:wrap;align-items:center;gap:11px}header,.row{justify-content:space-between}header{padding-block:20px;border-bottom:1px solid var(--line)}.brand{font-weight:700;font-size:20px;letter-spacing:-.65px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--new);letter-spacing:1.3px}.title{padding:29px 0 18px}h1,h2,h3{margin:0;line-height:1.13;letter-spacing:-.7px}h1{font-size:clamp(30px,3.65vw,44px);margin:9px 0 12px;letter-spacing:-1.7px}h2{font-size:23px}h3{font-size:18px}small,p,footer,.legend{color:var(--soft)}small,.legend{font-size:13px}small{display:block}p{margin:8px 0 14px}.title p{font-size:17px;max-width:850px;margin:6px 0 4px}
+button,select{font:inherit;font-size:14px;font-weight:600;background:white;color:var(--ink);padding:10px 13px;cursor:pointer;border:1px solid #b3c8cb;border-radius:9px;max-width:100%}button:hover{background:#eff7f5}button[aria-pressed=true]{background:var(--new);color:white;border-color:var(--new)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd7d36;outline-offset:2px}
+nav{gap:8px}section{margin-top:17px;border:1px solid var(--line);padding:22px 24px;background:white;border-radius:17px;box-shadow:0 4px 6px #182d4205}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}.cards>div{padding:14px 16px;background:var(--ice);border-radius:12px}.cards span{font-weight:600;font-size:14px}.cards b{display:block;color:var(--new);font-size:29px;letter-spacing:-1px;line-height:1.25;margin:6px 0}.cards>div:last-child{background:#faf2e9}.cards>div:last-child b{color:var(--amber)}
+.options{margin:15px 0}.options label{display:grid;gap:4px;color:var(--soft);font-size:13px;font-weight:600}.legend{gap:16px}.legend i{display:inline-block;background:var(--base);height:10px;width:10px;border-radius:3px;margin-right:5px}.legend .jade{background:var(--new)}.legend .amber{background:#b75a18}.scroll{overflow:auto;margin:12px 0}table{width:100%;white-space:nowrap;font-size:14px;border-collapse:collapse}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 11px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;padding-left:5px}th{color:#425968;font-size:13px}tr.sel td,tr.sel th{color:#00594e;background:#e5f4f1;font-weight:700}.note{margin:14px 0 4px;background:#f5f8fa;border-left:4px solid var(--base);border-radius:3px 11px 11px 3px;padding:13px 15px}.warn{background:#fcf2e6;border-color:#cc7830}.plots{display:grid;grid-template-columns:1fr 1fr;gap:23px}.plots>div{min-width:0}svg.chart{display:block;width:100%;height:auto}svg text{font-size:12px;fill:#486273}svg line{stroke:#d7e2e4}svg .focus{stroke:#283d4c;stroke-dasharray:4 4}.brow{display:grid;grid-template-columns:95px 1fr 83px;gap:13px;align-items:center;margin-top:14px}.brow strong{text-align:right}.bar{display:block;width:100%;height:10px;border-radius:3px;overflow:hidden;background:#edf2f5;margin:3px 0}.bar i{display:block;height:100%}#bars{margin:18px 0}.range{display:grid;grid-template-columns:1fr 82px;gap:16px;align-items:center;margin:12px 0}output{font-size:21px;color:var(--new);font-weight:700}input{accent-color:var(--new);width:100%}footer{font-size:13px;margin:21px 0 38px}.point{font-weight:700;color:var(--new)}summary{cursor:pointer;font-weight:600}
+@media(max-width:755px){main,header{padding-inline:13px}header{padding-block:13px}.brand{font-size:18px}header small{font-size:12px}section{padding:15px;margin-top:13px}.title{padding:19px 0 13px}.title p{font-size:15px}h2{font-size:20px}nav{gap:5px}nav button{padding:9px 10px;font-size:13px}.cards{grid-template-columns:1fr 1fr;gap:8px}.cards>div{padding:12px}.cards span{font-size:13px}.cards b{font-size:24px}.plots{grid-template-columns:1fr}select{width:100%}.options label{flex:1;min-width:136px}.row{gap:10px}.brow{grid-template-columns:77px 1fr 67px;font-size:13px;gap:9px}.options{gap:7px}th,td{padding:8px 10px}.legend{gap:10px}button{padding:9px 10px;font-size:13px}}
+</style></head>
+<body><header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#00695f"/><path d="M6 22 C16 22 11 10 22 10 H26" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Capilar 358</div><small>Laboratorio · Simulación</small></header>
+<main>
+<div class="title"><div class="eyebrow">Ciclos 354–358 · Revisión 358R</div>
+<h1>La misma mano bajo cuatro luces</h1>
+<p>¿Cuánto cambia la medición si el tejido se recupera exactamente igual y solo cambia la luz?</p></div>
+<nav><button data-view="result" aria-pressed="true">Resultados</button><button data-view="pairs" aria-pressed="false">Explorar las curvas</button><button data-view="reason" aria-pressed="false">Pruebas del modelo</button></nav>
+<div id="result">
+<section><div class="row"><h2 id="headline"></h2><select id="stage" aria-label="Banco de prueba">
+<option value="nuevo">Confirmación de 358R · 40 manos</option>
+<option value="control">Confirmación · Histórico y Hill</option>
+<option value="transferencia">Confirmación · Dos exponentes</option>
+<option value="exploracion">Examen de 358 · 60 manos</option>
+<option value="historia">Regresión · 660 videos anteriores</option>
+</select></div>
+<div id="which" class="options"></div>
+<div id="cards" class="cards" aria-live="polite"></div>
+<div id="scope" class="note"></div>
+<div class="scroll" id="table"></div>
+<p>Un acierto útil exige recuperación confirmada por el simulador, error absoluto menor de 0,5 s y clasificación correcta respecto a 8 s. La cobertura incluye las lecturas imprecisas. El error medio solo incluye lecturas correspondientes a recuperaciones alcanzadas.</p>
+<small>Las falsas alarmas incluyen aceptar una detención, un control nulo o anticiparse al cruce. Cada video nuevo se cuenta por separado. La última columna solo abarca lecturas válidas con lado equivocado del límite de 8 s.</small></section>
+<section><div class="row"><h2>Aciertos por tiempo de recuperación</h2>
+<div class="legend"><span><i></i>334R</span><span id="label"></span></div></div>
+<div id="bars"></div><small>Fracción de aciertos sobre todos los intentos de cada duración.</small>
+<div class="scroll" id="light"></div><div id="certainty" class="note"></div></section>
+<section><h2>Qué se cambió después de ver los fallos</h2>
+<p>En la evaluación histórica, 358 confundió dos detenciones de la misma mano con una recuperación completa. También situó una recuperación prolongada bajo los 8 s. La revisión exige acuerdo entre relojes, protege los tiempos con luz estable y bloquea nuevas admisiones cerca de los 8 s o por encima.</p>
+<div id="safety" class="scroll"></div>
+<div id="conclusion" class="note warn"></div></section>
+</div>
+<div id="pairs" hidden>
+<section><h2>Cuatro grabaciones de la misma escena</h2>
+<div class="options"><span>Casos clave</span>
+<button data-example="1">8 s estimados en 7,28 s</button>
+<button data-example="0">Cruce a 7,63 s</button>
+<button data-example="2">Detención al 89,5 %</button></div>
+<p id="example" class="note warn" hidden></p>
+<div class="options">
+<label>Mano sintética<select id="hand"></select></label>
+<label>Trayectoria<select id="slot"><option value="0">Primera recuperación</option><option value="1">Segunda recuperación</option><option value="2">Recuperación detenida</option><option value="3">Control sin señal</option></select></label>
+<label>Curva de la derecha<select id="signal"><option value="pred">Déficit estimado</option><option value="observed">Contraste corregido</option></select></label></div>
+<div class="note" id="case"></div>
+<div id="data" class="scroll"></div>
+<div class="legend" id="colors"></div>
+<div class="plots">
+<div><h3>Variación cromática exterior</h3><div id="lamp"></div></div>
+<div><h3 id="rightTitle"></h3><div id="tissue"></div></div></div>
+<div class="range"><input type="range" id="t" min="0" max="37" value="26" aria-label="Ventana temporal"><output id="time"></output></div>
+<div class="note" id="cursor"></div>
+<p>Las curvas muestran 38 ventanas desde la retirada detectada en cada toma. En el gráfico de déficit, la línea negra representa la trayectoria programada desde la retirada real. La línea horizontal en 0,10 marca el T90. Las ventanas pueden desplazarse si falla el inicio detectado.</p>
+<small>En el control nulo no hay déficit que recuperar. Un reloj interno presupone que hubo recuperación. Solo una medición admitida aparece en las columnas de los lectores.</small></section>
+</div>
+<div id="reason" hidden><section>
+<div class="row"><h2>¿El reloj resiste el cambio de luz?</h2><select id="wave" aria-label="Grupo de diagnóstico"><option value="nuevo">Confirmación · 40 manos</option><option value="original">Examen de 358 · 60 manos</option></select></div>
+<p>En recuperaciones conocidas, comparamos cada cambio de luz con la misma mano bajo luz estable. También cambiamos el tiempo de recuperación conservando la luz.</p>
+<div class="scroll" id="network"></div><div class="note" id="rank"></div>
+<small>El reloj fijo demuestra por qué la insensibilidad a la luz por sí sola es insuficiente. El control neuronal recibió los mismos videos y no recibió las pérdidas emparejadas.</small></section>
+<section><h2>Qué ocurriría al confiar solo en la categoría ≥8 s</h2>
+<div id="eight" class="scroll"></div>
+<p>La primera fila usa únicamente la cabeza de clasificación de la red. La segunda exige que la clasificación sobreviva a los dos cambios artificiales de iluminación. La tercera aplica directamente el límite al reloj interno. Ninguna de ellas comprueba que el tejido haya alcanzado el 90 %.</p></section>
+<section><h2>¿En qué momento se perdió la diferencia?</h2>
+<p>La misma mano sintética se recupera primero hasta el 90 % a los 7,63 s. En una segunda versión, se detiene al 89,5 %. La tabla cuenta los fotogramas en los que cambia al menos un píxel al comparar ambas versiones para cada luz.</p>
+<div id="codec" class="scroll"></div>
+<p class="note warn">Con CRF 28, cada par dio dos archivos idénticos. Un lector que solo reciba esos archivos carece de información para distinguir los desenlaces. Los fotogramas diferentes con otras calidades también pueden contener artefactos de compresión.</p>
+<small>Una mano, 108 × 192 píxeles, 30 fotogramas por segundo. El CRF controla la compresión de este codificador H.264. Este resultado no fija un requisito de calidad para el iPhone.</small></section>
+<section><h2>Cómo leer la evidencia</h2>
+<p>Los 960 videos de la primera evaluación y 660 históricos sirvieron para desarrollar la revisión. Solo los 640 de la confirmación son nuevos para 358R. Cada mano aporta 16 videos relacionados. Se remuestrean manos completas para estimar la incertidumbre.</p>
+<p>El sistema analiza el video completo de forma retrospectiva. La señal de cada zona es una aproximación óptica. El tiempo de referencia se conoce porque se programó en el simulador.</p></section>
+</div>
+<footer>Capilar · Laboratorio de investigación · Los datos son sintéticos. Falta validación en videos reales. La aplicación del iPhone no se ha modificado.</footer></main>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id), R=DATA.report,G=R.groups;
+const modes={base:'334R',mezcla:'352',principal:'358',revision:'358R'};
+const names={estable:'Estable',inversa:'Ascenso',descenso:'Descenso',rebote:'Rebote'};
+const palette=['#4c629f','#027465','#b35209','#a43a6e'];
+const frac=(n,d)=>d?n+' / '+d:'—';
+const fmt=(v,n=2)=>v==null||v===''?'—':Number(v).toFixed(n).replace(/^-0(?=\.0+$|$)/,'0').replace('.',',');
+const dur=v=>v==null||v===''?'—':fmt(v)+' s';
+const signed=(v,d=0)=>(Number(v.toFixed(d))>0?'+':'')+fmt(v,d);
+const percent=v=>fmt(v*100,1)+' %';
+const card=(label,b,s)=>'<div><span>'+label+'</span><b>'+b+'</b><small>'+s+'</small></div>';
+const table=(head,rows,pick)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===pick?'sel':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let mode='revision';
+function show(){
+ const k=$('stage').value,s=G[k],slow=G['lentos_'+k],x=slow[mode],a=slow.base,c=s[mode],label=modes[mode];
+ $('headline').textContent='Rellenos desde 6 s · '+label;
+ $('which').innerHTML=Object.keys(modes).slice(1).map(m=>'<button data-m="'+m+'" aria-pressed="'+(mode===m)+'">'+modes[m]+'</button>').join('');
+ $('cards').innerHTML=card('Aciertos útiles',frac(x.joint,x.n),signed(x.joint-a.joint)+' frente a 334R')+card('Cobertura',percent(x.valid/x.n),frac(x.valid,x.n)+' lecturas')+card('Error absoluto',dur(x.mae),'334R · '+dur(a.mae))+card('FP nuevos',c.added_false,c.controlFP+' de '+c.controls+' controles · '+c.early+' anticipaciones');
+ $('scope').textContent=(k==='exploracion'||k==='historia'?'Estos casos ya se conocían al definir 358R. ':'Estas manos se reservaron para la revisión 358R. ')+'Las tres primeras cifras se refieren a los rellenos lentos. La seguridad se evalúa en todo el banco.';
+ $('table').innerHTML=table(['Lector','Lecturas ≥6 s','Útiles ≥6 s','Error ≥6 s','Útiles totales','FP en controles','Anticipaciones','Lado erróneo'],Object.entries(modes).map(([m,v])=>{const u=s[m],z=slow[m];return [v,frac(z.valid,z.n),frac(z.joint,z.n),dur(z.mae),frac(u.joint,u.n),frac(u.controlFP,u.controls),u.early,u.over+u.under]}),label);
+ $('label').innerHTML='<i class="jade"></i>'+label;
+ const bar=(x,color)=>'<div class="bar"><i style="background:var(--'+color+');width:'+100*x.joint/Math.max(x.n,1)+'%"></i></div>';
+ $('bars').innerHTML=['<3 s','3 a <6 s','6 a <7,5 s','7,5 a <8 s','≥8 s'].map((t,i)=>{const v=G[k+'_'+i];return '<div class="brow"><span>'+t+'</span><div>'+bar(v.base,'base')+bar(v[mode],'new')+'</div><strong>'+frac(v[mode].joint,v[mode].n)+'</strong></div>'}).join('');
+ $('light').innerHTML=k==='historia'?'':table(['Iluminación','Útiles 334R','Útiles '+label,'Lecturas '+label,'Error '+label,'FP '+label],Object.entries(names).map(([l,t])=>{const g=G[k+'_'+l],u=g[mode];return [t,frac(g.base.joint,u.n),frac(u.joint,u.n),u.valid,dur(u.mae),frac(u.controlFP,u.controls)]}));
+ const b=R.bootstrap.lentos[mode];
+ $('certainty').textContent='En la confirmación completa de 40 manos, el 95 % central de 10.000 remuestreos dio una diferencia de '+signed(b.joint[0])+' a '+signed(b.joint[1])+' aciertos lentos y de '+signed(b.mae[0],2)+' a '+signed(b.mae[1],2)+' s de error medio frente a 334R.';
+ $('safety').innerHTML=table(['Banco','FP nuevos 358','FP nuevos 358R','Nuevo lado erróneo 358','Nuevo lado erróneo 358R'],[['exploracion','Primer examen y réplica'],['historia','Históricos'],['control','Confirmación inicial'],['transferencia','Confirmación doble']].map(([j,t])=>{const g=G[j],u=g.principal,v=g.revision;return [t,u.added_false,v.added_false,u.added_over+u.added_under,v.added_over+v.added_under]}));
+ const checks=R.gate.revision, failures=Object.entries({seguridad_examen:'seguridad en el primer grupo',seguridad_replica:'seguridad en la familia doble',seguridad_historia:'seguridad en los videos previos',lentos_examen:'mejora de los lentos en el primer grupo',lentos_replica:'mejora de los lentos en la familia doble',utiles:'conservar los aciertos globales'}).filter(([k,v])=>!checks[k]).map(x=>x[1]);
+ $('conclusion').textContent=checks.cumple?'358R supera la regla de selección experimental. Aún falta validación independiente en personas.':'358R queda en investigación. Falta cumplir el requisito de '+failures.join(' y el de ')+'. En la confirmación inicial, una recuperación de 8,00 s se estimó en 7,28 s. Se cuenta como error de categoría.';
+}
+$('stage').onchange=show;
+$('which').onclick=e=>{if(e.target.dataset.m){mode=e.target.dataset.m;show();$('which').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(q=>{q.setAttribute('aria-pressed',q===b);$(q.dataset.view).hidden=q!==b})});
+const hands=DATA.hands;
+const family={origen:'Cinética histórica',hill:'Curva de Hill',doble:'Dos exponentes'};
+const bankName={Examen:'Examen inicial',Replica:'Réplica inicial',Control:'Confirmación',Transferencia:'Confirmación doble'};
+const number={};
+for(const id of Object.keys(hands)){const b=hands[id][0].bank;number[b]=(number[b]||0)+1;$('hand').add(new Option(bankName[b]+' · '+String(number[b]).padStart(2,'0'),id))}
+$('hand').value=Object.keys(hands).find(k=>hands[k][0].bank==='Control');
+$('colors').innerHTML=Object.keys(names).map((k,i)=>'<span><i style="background:'+palette[i]+'"></i>'+names[k]+'</span>').join('')+'<span><i style="background:#243849"></i>Déficit programado</span>';
+function chart(id,series,k,mark){
+ const all=series.filter(Boolean).flat();
+ if(!all.length){$(id).innerHTML='<p>Sin seguimiento para estas curvas.</p>';return}
+ const hi=Math.max(...all,1),lo=Math.min(...all,0),x=i=>45+(i*.25+.5)*39,y=z=>204-(z-lo)*184/(hi-lo);
+ let svg='<svg role="img" class="chart" aria-label="Evolución de las cuatro luces" viewBox="0 0 454 240">';
+ for(let i=0;i<=4;i++){
+  const v=lo+(hi-lo)*i/4;
+  svg+='<line x1="45" x2="435" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="39" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,hi-lo>5?1:2)+'</text>';
+ }
+ for(let i=0;i<=10;i+=2)svg+='<text x="'+(45+i*39)+'" y="228" text-anchor="middle">'+i+' s</text>';
+ if(mark)svg+='<path d="M45 '+y(.1)+' H435" stroke="#a24003" stroke-dasharray="4 3"/>';
+ svg+='<line class="focus" x1="'+x(k)+'" x2="'+x(k)+'" y1="16" y2="204"/>';
+ series.forEach((v,j)=>{
+  if(!v)return;
+  const c=palette[j]||'#243849';
+  svg+='<polyline points="'+v.map((s,i)=>x(i)+','+y(s)).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.2" stroke-linejoin="round" '+(j===4?'stroke-dasharray="6 4"':'')+'/>';
+  svg+='<circle r="4" cx="'+x(k)+'" cy="'+y(v[k])+'" fill="'+c+'" stroke="white" stroke-width="1"/>';
+ });
+ $(id).innerHTML=svg+'</svg>';
+}
+const date=(t,side)=>!t?'—':side==='0'?'Incierto':+t>=8?'≥8 s':+t>=7.995?'<8 s':dur(t);
+function plot(){
+ const j=+$('slot').value,g=hands[$('hand').value].filter(r=>+r.slot===j),a=g[0],sig=$('signal').value,k=+$('t').value;
+ const twin=a.seed==='28406014'&&(j===0||j===2),boundary=a.seed==='28405006'&&j===1;
+ $('example').hidden=!twin&&!boundary;
+ $('example').textContent=twin?'Alterna entre «Cruce a 7,63 s» y «Detención al 89,5 %». Con luz estable y en ascenso, los archivos de ambas trayectorias resultaron idénticos tras la compresión. Cambia la curva programada en negro. El lector solo recibe el video.':boundary?'Con la luz en ascenso, dos relojes concordaron en una estimación demasiado corta. El acierto exige estar del lado correcto de los 8 s.':'';
+ document.querySelectorAll('[data-example]').forEach(b=>b.setAttribute('aria-pressed',(twin||boundary)&&+b.dataset.example===j));
+ const line=j===2?'Detención al '+fmt(+a.limit*100,1)+' % · comparte inicio con la recuperación '+(+a.match+1):j===3?'Control nulo':'T90 programado · '+date(a.T);
+ $('case').textContent=family[a.family]+' · '+(a.glove==='True'?'Con guante':'Sin guante')+' · '+line+' · Identidad '+a.seed;
+ $('data').innerHTML=table(['Luz','334R','358','358R','Reloj interno 355','Inicio detectado − real'],g.map(r=>[names[r.light],date(r.base_t,r.base_side),date(r.principal_t,r.principal_side),date(r.revision_t,r.revision_side),r.T?dur(r.obs_clock):'—',r.obs_start?signed(+r.obs_start-Number(r.start),2)+' s':'—']));
+ const pred=sig==='pred', values=g.map(r=>r.curves?.[sig]??null);
+ if(pred&&j!==3)values.push(g.find(r=>r.curves)?.curves.target);
+ $('rightTitle').textContent=$('signal').selectedOptions[0].textContent;
+ chart('lamp',g.map(r=>r.curves?.light),k,false);chart('tissue',values,k,pred&&j!==3);
+ $('time').textContent=dur(.5+.25*k);
+ $('cursor').textContent=g.map((r,i)=>names[r.light]+' · '+fmt(values[i]?.[k],3)).join('　 ')+(pred&&j===3?' El déficit de un control nulo carece de una recuperación asociada.':'');
+}
+for(const id of ['t','signal','slot','hand'])$(id).oninput=plot;
+document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{
+ const step=b.dataset.example;
+ $('hand').value=step==='1'?'28405006':'28406014';
+ $('slot').value=step;$('signal').value='pred';$('t').value=30;plot();
+});
+function model(){
+ const codec=DATA.codec,lights=codec.lights;
+ const count=u=>frac(u.frames,codec.frames);
+ $('codec').innerHTML=table(['Condición','Luz estable','En ascenso'],[['RGB original',count(lights.estable.before),count(lights.inversa.before)],...lights.estable.encoded.map((r,i)=>['CRF '+r.crf,count(r),count(lights.inversa.encoded[i])])],'CRF 28');
+ const fresh=$('wave').value==='nuevo',d=fresh?R.clock:DATA.original.clocks.nuevo, h=fresh?R.long8:DATA.original.long8;
+ const title={t:'350',control:'Control sin pares',clock:'355 con pares',constante:'Constante 5 s'};
+ $('network').innerHTML=table(['Reloj','Error (s)','Cambio con luz (s)','Dirección acertada','Error del cambio temporal (s)'],Object.entries(title).map(([k,v])=>{const m=d.clocks[k];return [v,fmt(m.error,3),fmt(m.drift,3),frac(m.correct,m.changes),fmt(m.sensitivity,3)]}),title.clock);
+ $('rank').textContent='En '+d.slow.event+' de '+d.slow.n+' pares de rellenos lentos y detenciones, la red asignó más evidencia a la recuperación que llegó al 90 %. Al ocultar las últimas doce ventanas de color acertó el orden en '+d.slow.hidden+'. Ordenar dos videos no garantiza que la decisión sobre uno aislado sea correcta.';
+ $('eight').innerHTML=table(['Criterio','Reconoce ≥8 s','Falso ≥8 en <8 s','Falso ≥8 en controles'],[['late8','Solo clasificador'],['low8','Con perturbaciones'],['clock','Solo reloj']].map(([k,v])=>[v,...['larga','corta','control'].map(z=>frac(...h[k][z]))]));
+}
+$('wave').onchange=model;
+show();plot();model();
+</script></body></html>
