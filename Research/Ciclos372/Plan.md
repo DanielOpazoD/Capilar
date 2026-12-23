@@ -1,0 +1,9 @@
+# Capilar 372–376
+
+1. Separar los 5.264 intentos abiertos de 140 manos nuevas. Entrenar con perfiles temporales y espaciales de simulación, retirando entradas idénticas del ajuste. Los 840 y 520 últimos intentos abiertos sirven para comparar y ajustar. Los 660 sin curva se reservan para regresión histórica.
+2. Reconstruir cómo cambia simultáneamente el color a los 8 s y al final para un mismo escenario de iluminación. Comparar con un escenario central y con la regla de extremos independientes de 370.
+3. Entrenar con GPU dos arquitecturas temporales y cuatro inicializaciones por arquitectura. Estimar tiempo, ocurrencia y evolución residual. Evaluar en cada archivo sin acceder a parejas, etiquetas, metadatos del simulador ni información futura a los diez segundos.
+4. Elegir una política en los abiertos y fijarla antes de puntuar los datos de prueba. Conservar una comparación que solo cambia la regla de admisión. Auditar con las mismas métricas que 370, con tiempo desde el inicio de la retirada. Para ≥8 s interesa la categoría.
+5. Evaluar en 640 intentos principales de 40 manos, en dos series de 20, y 200 de estrés con iluminación descendente de 100 manos. Cada mano principal genera cuatro trayectorias bajo cuatro luces. Se contabilizan las colisiones. Semillas 29201001–29201020, 29202001–29202020 y 29204001–29204100.
+
+Para proponer una base experimental se buscan más cifras y más aciertos en ≥6 s y menor error medio en la prueba principal que 370R, sin nuevas admisiones en controles, anticipaciones ni confusiones respecto a los 8 s por archivo frente a 370R, 364 y 334R en cada serie. Se informan cambios en estrés, cifras comunes e intervalos por remuestreo de manos. Los lectores se comparan en pruebas sintéticas, sin tocar la reserva 2.1.5 ni la aplicación clínica. No se ajustarán modelos con estas nuevas manos.
