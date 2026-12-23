@@ -1,0 +1,11 @@
+# Selección previa a la prueba de 382
+
+El candidato combina los cuatro grupos de cuatro redes con igual peso. Para los cuatro comparadores se conserva la misma regla y se sustituye el conjunto por el grupo correspondiente. Las temperaturas de clase y tiempo del conjunto son 1,1 y 1,3, elegidas con 416 perfiles por pérdida logarítmica y puntuación de probabilidad acumulada, respectivamente. Son comunes a los comparadores. Los 6.104 intentos usados para diseñar las reglas incluyen datos de entrenamiento, selección de época y calibración. Sus resultados son exploratorios.
+
+La confianza de la red por sí sola produjo dos falsas alarmas con probabilidad superior a 0,90 en controles con rebote de luz. Se mantienen los controles de seguimiento y detalle, el límite de luz descendente, el respaldo de avance y déficit final, y la concordancia de las dos familias de 376. Para añadir una cifra se exige coherencia espacial de 0,80 o probabilidad de cruce de al menos 0,95 sobre una base mínima de 0,60 y 0,80 respectivamente. La probabilidad condicional de alcanzar 8 s debe ser inferior a 0,25. El tiempo es la mediana condicional con corrección empírica del retraso de las nuevas admisiones de hasta un intervalo de 0,25 s, progresiva entre 5 y 6 s. Es una hipótesis vulnerable a cambios en la mezcla de duraciones.
+
+En las cifras previas se combinan relojes cuando hay respaldo temporal. El de color participa en recuperaciones rápidas. Se conserva la marca de comprobación de 376 y se impide que un ajuste cruce por sí solo los 8 s. Se retira una cifra ante evidencia contradictoria de ambos lectores y baja probabilidad de cruce o ante una probabilidad condicional de al menos 0,85 de prolongación. La categoría prolongada previa se mantiene. Ver [política completa](politica380.py).
+
+En los abiertos hubo 341 → 360 cifras lentas, 179 → 193 aciertos lentos y 0,570 → 0,518 s de error medio. Las alarmas en el total bajaron de 71 a 51, sin añadir otras. La última serie abierta tuvo 43 → 47 cifras y 20 → 21 aciertos lentos, pero el error medio subió de 0,616 a 0,630 s. Se toma el riesgo de poner a prueba esa discrepancia en manos nuevas. Se aplicarán los criterios de Plan.md al candidato conjunto, sin elegir retrospectivamente otro grupo si fracasa.
+
+[Comparación exploratoria](Desarrollo380.json) · [Calibración](Calibracion380.json)
