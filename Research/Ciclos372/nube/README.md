@@ -1,0 +1,17 @@
+# Entrenamiento 372 en Cloud Run
+
+Se ejecuta código sobre matrices sintéticas. Ni el entrenamiento ni la carga de los pesos requieren archivos de pacientes. El lector local usa los ocho archivos NPZ en `pesos`, sin acceso de red. La huella de cada archivo se encuentra en el JSON homónimo y se comprueba en `verificar374.py`.
+
+## Datos y arquitectura
+
+En el repositorio completo, desde Ciclos372, ejecutar `source ./entorno.sh` y preparar el directorio `$W/nube`. En una copia de trabajo, `"$P" -Bu matrices372.py` genera los datos desde los perfiles anteriores. Se retiran archivos idénticos y perfiles inválidos para entrenamiento y selección de época. Se mantienen en la evaluación final. Las filas de las matrices no contienen identificadores. La función `tensor` conserva juntas las tres correcciones de un solo video. Los lotes contienen 38 muestras de 0,5 a 9,75 s. Los primeros 26 valores de cada muestra describen las regiones del tejido, la estimación de la red 355, las referencias y el tiempo. Los diez restantes resumen la señal.
+
+La red codifica los tres escenarios con pesos compartidos. La rama central anula las diferencias. La rama múltiple incorpora la diferencia y la curvatura entre luces. Ambas usan cuatro bloques residuales de convolución temporal, con dilataciones 1, 2, 4 y 8. Hay salidas de déficit por instante, evidencia del evento, lado de los 8 s y distribución condicional de tiempo. La pérdida combina error de nivel, error de cambio entre 8 s y el final, ocurrencia del evento y tiempo con penalización continua y discreta. Solo los eventos contribuyen a las pérdidas de tiempo. Las cuatro semillas son comunes a ambas variantes. Se eligió por red la época de menor pérdida en los abiertos de 370. Estos resultados de entrenamiento no acreditan generalización.
+
+## Repetición
+
+Se puede probar localmente `train372.train` con dos listas de tensores [x, label] bajo las claves `entrena` y `verifica`, un índice de 0 a 7, dispositivo, pasos, lote y límite de segundos. Los tensores se leen con `entrenar372.prepare`. Al repetir la ejecución pueden cambiar los pesos entre plataformas. La reproducción exacta del informe usa los pesos guardados.
+
+Para ejecutar en un proyecto propio habilitado para GPU se usaron dos trabajos de dos tareas en us-east4 y us-central1, una L4 sin redundancia zonal por tarea, 4 CPU, 16 GiB de RAM, máximo de 900 s y sin reintentos. Se usó la imagen pública de entrenamiento de PyTorch que identifica Nube.json. En cada trabajo se fija GRUPO a 0 o 1 respectivamente, PILOTO_PROYECTO al proyecto y PILOTO_SALIDA al nombre del bucket privado. El montaje de solo lectura en /estudio contiene en programa/ los archivos entrenar372.py, train372.py y banco372.npz. Se lanza python -B -u /estudio/programa/entrenar372.py. La cuenta temporal solo necesita lectura del bucket y creación sin sobrescritura en resultado/. El programa verifica la huella del conjunto de entrada. Si se regenera con otra huella, contrastar cada tensor con matrices.json y registrar el cambio antes de lanzar una nueva serie. La tarea escribe pesos y un informe por índice de red. Comprobar las ocho huellas antes de retirar los trabajos, la cuenta y el bucket temporales.
+
+El coste es una estimación de cómputo basada en la duración, sin créditos, transferencias, almacenamiento, impuestos ni redondeos de factura. El cálculo emplea 0,0002907 USD por segundo y tarea según las [tarifas de Cloud Run](https://cloud.google.com/run/pricing).
