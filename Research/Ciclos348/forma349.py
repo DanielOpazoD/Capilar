@@ -23,9 +23,15 @@ def smooth(x):
     return gaussian_filter1d(x, 0.92, axis=0, mode="nearest")
 
 
-def local(a, gain):
+def local(a, gain, linear=False):
     # La salida de la captura está en log RGB relativo al reposo bajo la luz estimada.
     expected, d = counterfactual(a, gain)
+    if linear:
+        # Diagnóstico separado. Deshacer la ganancia de cámara en el código RGB
+        # y aproximar la luz lineal con una potencia fija, sin conocer gamma real.
+        observed = (a["rgb"][1:, :127] + 0.5) * np.exp(-gain[:, None, :] / 100)
+        rest = a["rgb"][:1, :127] + 0.5
+        d = 100 * ((observed / 255.5) ** 2.2 - (rest / 255.5) ** 2.2)
     x = d[:, :, 1:] - d[:, :, :1]
     gr, br = np.moveaxis(x, 2, 0)
     # Rechazo suave de reflejos y de parches de registro impreciso.
