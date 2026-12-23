@@ -1,13 +1,14 @@
 """Entrenamiento determinista en CPU. Un lote contiene únicamente manos completas."""
 
 import json
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 import torch
 from red345 import Net, store
 
-from banco348 import HERE, B
+from banco348 import HERE, B, records
 from perfil350 import channels
 from red350 import GROUPS, SEEDS, loss
 
@@ -29,6 +30,12 @@ def batch(tag, name):
             z["x"] = torch.tensor(corpus(tag), dtype=torch.float32)
         else:
             z["x"] = torch.tensor(channels(data, name), dtype=torch.float32)
+    # Evitar objetivos incompatibles en clips H.264 idénticos al entrenar.
+    # Conservar los siete índices para no desordenar contrastes por mano.
+    if tag == "ajuste":
+        clips = records(tag)
+        counts = Counter(r["sha"] for r in clips)
+        z["valid"] &= torch.tensor([counts[r["sha"]] == 1 for r in clips])
     t = z["truth"].view(-1, 7)
     assert (t[:, :4] > 0).all() and (t[:, 4:] < 0).all()
     assert (t[:, 0] == t[:, 1]).all() and (t[:, 2] == t[:, 3]).all()

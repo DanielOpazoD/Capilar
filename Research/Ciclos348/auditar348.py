@@ -16,7 +16,16 @@ def check(hand):
     rows = json.loads((B / f"meta/{hand}.json").read_text())
     assert len(rows) == 7
     assert all(r["seed"] == hand and r["slot"] == i for i, r in enumerate(rows))
-    assert len({r["sha"] for r in rows}) == 7
+    assert len({r["raw"] for r in rows}) == 7
+    # Dos estados físicos pueden codificarse con exactamente los mismos bytes.
+    # Admitir ese resultado solo dentro de una mano y comprobar ambos archivos.
+    for i, a in enumerate(rows):
+        for b in rows[i + 1 :]:
+            if a["sha"] == b["sha"]:
+                assert a["contrast"] == b["contrast"]
+                assert (B / "clips" / (a["key"] + ".mp4")).read_bytes() == (
+                    B / "clips" / (b["key"] + ".mp4")
+                ).read_bytes()
     assert (
         len({(r["light"], r["crf"], r["family"], r["start"], r["glove"]) for r in rows})
         == 1
@@ -46,6 +55,7 @@ def main():
     seen = set()
     keys = set()
     summary = {}
+    hashes = set()
     with ProcessPoolExecutor(2) as pool:
         for tag in ("examen", "replica", "ajuste", "cal"):
             seeds = SETS[tag]
@@ -59,19 +69,35 @@ def main():
                     time.sleep(1)
                 tasks.append(pool.submit(check, s))
             first = []
+            collisions = []
             for f in tasks:
                 prefix, rr = f.result()
                 assert not set(prefix) & seen
                 seen.update(prefix)
                 assert keys.isdisjoint(r["key"] for r in rr)
                 keys.update(r["key"] for r in rr)
+                counts = Counter(r["sha"] for r in rr)
+                assert hashes.isdisjoint(counts)
+                hashes.update(counts)
+                for token, n in counts.items():
+                    if n > 1:
+                        collisions.append(
+                            {
+                                "seed": rr[0]["seed"],
+                                "sha": token,
+                                "slots": [r["slot"] for r in rr if r["sha"] == token],
+                            }
+                        )
                 first.append(rr[0])
             summary[tag] = {
                 k: Counter(str(r[k]) for r in first)
                 for k in ("family", "band", "crf", "glove", "light")
             }
             summary[tag].update(
-                hands=len(first), videos=7 * len(first), verified=2 * len(first)
+                hands=len(first),
+                videos=7 * len(first),
+                verified=2 * len(first),
+                collisions=collisions,
             )
             print(tag, len(first), flush=True)
     assert len(keys) == 2800
