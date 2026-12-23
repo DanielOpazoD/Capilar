@@ -1,0 +1,3474 @@
+{
+  "all": {
+    "pairs": {
+      "pairs": 384,
+      "observed": 382,
+      "previa": {
+        "higher": 332,
+        "tie": 1,
+        "lower": 49,
+        "gap": 0.24347138255017572
+      },
+      "ultima": {
+        "higher": 334,
+        "tie": 1,
+        "lower": 47,
+        "gap": 0.25912905890587007
+      },
+      "normal": {
+        "higher": 337,
+        "tie": 1,
+        "lower": 44,
+        "gap": 0.2811825829460336
+      },
+      "doble": {
+        "higher": 339,
+        "tie": 1,
+        "lower": 42,
+        "gap": 0.28086461855465794
+      },
+      "pares": {
+        "higher": 334,
+        "tie": 1,
+        "lower": 47,
+        "gap": 0.27234871276161227
+      },
+      "ambos": {
+        "higher": 335,
+        "tie": 1,
+        "lower": 46,
+        "gap": 0.2819716695752882
+      },
+      "conjunto": {
+        "higher": 337,
+        "tie": 1,
+        "lower": 44,
+        "gap": 0.279091895959398
+      },
+      "anterior_paired_success": 29,
+      "ultima_paired_success": 36,
+      "final_paired_success": 47
+    },
+    "profiles": 956,
+    "n_target": 256,
+    "profile_target": 254,
+    "clock_if_forced": {
+      "normal": {
+        "mae": 0.6235192325429428,
+        "bias": -0.3787852761940492,
+        "hit": 157,
+        "brier": 0.15788657376679202
+      },
+      "doble": {
+        "mae": 0.645651927983945,
+        "bias": -0.41588123644626773,
+        "hit": 148,
+        "brier": 0.16181246560791865
+      },
+      "pares": {
+        "mae": 0.4444233239354834,
+        "bias": -0.09662578507184622,
+        "hit": 174,
+        "brier": 0.15456055961693246
+      },
+      "ambos": {
+        "mae": 0.5276583505351834,
+        "bias": -0.20573123042926506,
+        "hit": 162,
+        "brier": 0.1571317933954145
+      },
+      "conjunto": {
+        "mae": 0.5777678580768012,
+        "bias": -0.30586325543847737,
+        "hit": 163,
+        "brier": 0.1564730108693516
+      }
+    },
+    "probability": [
+      {
+        "n": 230,
+        "mean": 0.015901069685571877,
+        "observed": 0.008695652173913044
+      },
+      {
+        "n": 61,
+        "mean": 0.1509517265398683,
+        "observed": 0.13114754098360656
+      },
+      {
+        "n": 56,
+        "mean": 0.2520857624681666,
+        "observed": 0.30357142857142855
+      },
+      {
+        "n": 63,
+        "mean": 0.3505465228492519,
+        "observed": 0.2698412698412698
+      },
+      {
+        "n": 67,
+        "mean": 0.4467039716056606,
+        "observed": 0.373134328358209
+      },
+      {
+        "n": 104,
+        "mean": 0.5504379551068616,
+        "observed": 0.40384615384615385
+      },
+      {
+        "n": 80,
+        "mean": 0.64589815055792,
+        "observed": 0.55
+      },
+      {
+        "n": 71,
+        "mean": 0.759827554873191,
+        "observed": 0.6056338028169014
+      },
+      {
+        "n": 106,
+        "mean": 0.8511447843693776,
+        "observed": 0.7452830188679245
+      },
+      {
+        "n": 118,
+        "mean": 0.9517150595250639,
+        "observed": 0.8898305084745762
+      }
+    ],
+    "numeric_target": {
+      "anterior": {
+        "decisions": 51,
+        "hands": 13,
+        "onset_n": 51,
+        "onset_mae": 0.013071899164735803,
+        "ahead": 10,
+        "behind": 10,
+        "joint": 31
+      },
+      "ultima": {
+        "decisions": 52,
+        "hands": 13,
+        "onset_n": 52,
+        "onset_mae": 0.012820522601787796,
+        "ahead": 3,
+        "behind": 10,
+        "joint": 39
+      },
+      "final": {
+        "decisions": 59,
+        "hands": 13,
+        "onset_n": 59,
+        "onset_mae": 0.011864430486819125,
+        "ahead": 4,
+        "behind": 5,
+        "joint": 50
+      }
+    },
+    "common": {
+      "anterior": {
+        "decisions": 49,
+        "hands": 13,
+        "onset_n": 49,
+        "onset_mae": 0.013605442176870665,
+        "ahead": 10,
+        "behind": 10,
+        "joint": 29
+      },
+      "ultima": {
+        "decisions": 49,
+        "hands": 13,
+        "onset_n": 49,
+        "onset_mae": 0.013605442176870665,
+        "ahead": 3,
+        "behind": 9,
+        "joint": 37
+      },
+      "final": {
+        "decisions": 49,
+        "hands": 13,
+        "onset_n": 49,
+        "onset_mae": 0.013605442176870665,
+        "ahead": 4,
+        "behind": 4,
+        "joint": 41
+      }
+    },
+    "refused": {
+      "target": {
+        "detenci\u00f3n plausible": 54,
+        "tejido sin respaldo": 123,
+        "fuera del intervalo de rescate": 16,
+        "sin seguimiento": 2,
+        "discrepancia entre lectores": 2
+      },
+      "long": {
+        "detenci\u00f3n plausible": 32,
+        "tejido sin respaldo": 72,
+        "fuera del intervalo de rescate": 3,
+        "discrepancia entre lectores": 3,
+        "lado incierto": 6
+      },
+      "controls": {
+        "detenci\u00f3n plausible": 123,
+        "tejido sin respaldo": 433,
+        "final sin respaldo": 2,
+        "sin seguimiento": 2,
+        "lado incierto": 5,
+        "fuera del intervalo de rescate": 2,
+        "discrepancia entre lectores": 2
+      }
+    },
+    "alarms": {
+      "detenida / estable / 28": 3,
+      "detenida / descenso / 28": 2,
+      "detenida / descenso / 18": 2
+    },
+    "physics_changes": 0
+  },
+  "family": {
+    "doble": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 192,
+        "previa": {
+          "higher": 166,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.22916298441237146
+        },
+        "ultima": {
+          "higher": 168,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.24689717941868486
+        },
+        "normal": {
+          "higher": 166,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.2600168277728591
+        },
+        "doble": {
+          "higher": 168,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.2617807966905098
+        },
+        "pares": {
+          "higher": 167,
+          "tie": 1,
+          "lower": 24,
+          "gap": 0.25922102294848637
+        },
+        "ambos": {
+          "higher": 168,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.2666063558144707
+        },
+        "conjunto": {
+          "higher": 168,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.2619062508065815
+        },
+        "anterior_paired_success": 8,
+        "ultima_paired_success": 8,
+        "final_paired_success": 15
+      },
+      "profiles": 384,
+      "n_target": 128,
+      "profile_target": 128,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.8051759791509941,
+          "bias": -0.5988047169431236,
+          "hit": 74,
+          "brier": 0.2036960393583002
+        },
+        "doble": {
+          "mae": 0.8444604700207594,
+          "bias": -0.6417182236184837,
+          "hit": 66,
+          "brier": 0.2082874189968192
+        },
+        "pares": {
+          "mae": 0.5138943481829781,
+          "bias": -0.1784764489197752,
+          "hit": 84,
+          "brier": 0.19941977428809401
+        },
+        "ambos": {
+          "mae": 0.6743309796532367,
+          "bias": -0.337293047405574,
+          "hit": 75,
+          "brier": 0.2023359765040753
+        },
+        "conjunto": {
+          "mae": 0.7447169558474577,
+          "bias": -0.49292229352224226,
+          "hit": 78,
+          "brier": 0.2018930305524275
+        }
+      },
+      "probability": [
+        {
+          "n": 22,
+          "mean": 0.07035652250216815,
+          "observed": 0.09090909090909091
+        },
+        {
+          "n": 26,
+          "mean": 0.15258072017258176,
+          "observed": 0.19230769230769232
+        },
+        {
+          "n": 26,
+          "mean": 0.25288112942848495,
+          "observed": 0.19230769230769232
+        },
+        {
+          "n": 32,
+          "mean": 0.3515312914768175,
+          "observed": 0.34375
+        },
+        {
+          "n": 40,
+          "mean": 0.44638592004964417,
+          "observed": 0.35
+        },
+        {
+          "n": 52,
+          "mean": 0.5506386539960106,
+          "observed": 0.4230769230769231
+        },
+        {
+          "n": 37,
+          "mean": 0.63969629854219,
+          "observed": 0.5675675675675675
+        },
+        {
+          "n": 32,
+          "mean": 0.7576389855687986,
+          "observed": 0.5625
+        },
+        {
+          "n": 58,
+          "mean": 0.8501583863430942,
+          "observed": 0.7068965517241379
+        },
+        {
+          "n": 59,
+          "mean": 0.9482025258508069,
+          "observed": 0.8983050847457628
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 17,
+          "hands": 8,
+          "onset_n": 17,
+          "onset_mae": 0.011764728321748626,
+          "ahead": 4,
+          "behind": 4,
+          "joint": 9
+        },
+        "ultima": {
+          "decisions": 16,
+          "hands": 8,
+          "onset_n": 16,
+          "onset_mae": 0.01250002185503643,
+          "ahead": 3,
+          "behind": 3,
+          "joint": 10
+        },
+        "final": {
+          "decisions": 21,
+          "hands": 9,
+          "onset_n": 21,
+          "onset_mae": 0.01111115501040507,
+          "ahead": 3,
+          "behind": 1,
+          "joint": 17
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 15,
+          "hands": 8,
+          "onset_n": 15,
+          "onset_mae": 0.01333334604899088,
+          "ahead": 4,
+          "behind": 4,
+          "joint": 7
+        },
+        "ultima": {
+          "decisions": 15,
+          "hands": 8,
+          "onset_n": 15,
+          "onset_mae": 0.01333334604899088,
+          "ahead": 3,
+          "behind": 3,
+          "joint": 9
+        },
+        "final": {
+          "decisions": 15,
+          "hands": 8,
+          "onset_n": 15,
+          "onset_mae": 0.01333334604899088,
+          "ahead": 3,
+          "behind": 1,
+          "joint": 11
+        }
+      },
+      "refused": {
+        "target": {
+          "tejido sin respaldo": 69,
+          "detenci\u00f3n plausible": 26,
+          "fuera del intervalo de rescate": 10,
+          "discrepancia entre lectores": 2
+        },
+        "long": {
+          "detenci\u00f3n plausible": 17,
+          "tejido sin respaldo": 37,
+          "fuera del intervalo de rescate": 3,
+          "discrepancia entre lectores": 3,
+          "lado incierto": 1
+        },
+        "controls": {
+          "tejido sin respaldo": 135,
+          "detenci\u00f3n plausible": 47,
+          "final sin respaldo": 1,
+          "lado incierto": 3,
+          "fuera del intervalo de rescate": 1,
+          "discrepancia entre lectores": 2
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 1,
+        "detenida / descenso / 28": 1,
+        "detenida / descenso / 18": 1
+      },
+      "physics_changes": 0
+    },
+    "hill": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 190,
+        "previa": {
+          "higher": 166,
+          "tie": 0,
+          "lower": 24,
+          "gap": 0.25793039540522006
+        },
+        "ultima": {
+          "higher": 166,
+          "tie": 0,
+          "lower": 24,
+          "gap": 0.2714896950192362
+        },
+        "normal": {
+          "higher": 171,
+          "tie": 0,
+          "lower": 19,
+          "gap": 0.30257113554208365
+        },
+        "doble": {
+          "higher": 171,
+          "tie": 0,
+          "lower": 19,
+          "gap": 0.30014932275421813
+        },
+        "pares": {
+          "higher": 167,
+          "tie": 0,
+          "lower": 23,
+          "gap": 0.2856145887832974
+        },
+        "ambos": {
+          "higher": 167,
+          "tie": 0,
+          "lower": 23,
+          "gap": 0.29749872348095646
+        },
+        "conjunto": {
+          "higher": 169,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.2964584426401388
+        },
+        "anterior_paired_success": 21,
+        "ultima_paired_success": 28,
+        "final_paired_success": 32
+      },
+      "profiles": 380,
+      "n_target": 128,
+      "profile_target": 126,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.4389790455125414,
+          "bias": -0.15527346336959258,
+          "hit": 83,
+          "brier": 0.18961189501834935
+        },
+        "doble": {
+          "mae": 0.4436876948036891,
+          "bias": -0.18645953519195296,
+          "hit": 82,
+          "brier": 0.19449471085696524
+        },
+        "pares": {
+          "mae": 0.3738495850173935,
+          "bias": -0.013475904337442137,
+          "hit": 90,
+          "brier": 0.18647209845447626
+        },
+        "ambos": {
+          "mae": 0.3786575844470023,
+          "bias": -0.07208113064380833,
+          "hit": 87,
+          "brier": 0.18910113935195702
+        },
+        "conjunto": {
+          "mae": 0.40816877462724555,
+          "bias": -0.11583502627401784,
+          "hit": 85,
+          "brier": 0.18810854207452493
+        }
+      },
+      "probability": [
+        {
+          "n": 20,
+          "mean": 0.06073684323094899,
+          "observed": 0.0
+        },
+        {
+          "n": 34,
+          "mean": 0.15058976988594355,
+          "observed": 0.08823529411764706
+        },
+        {
+          "n": 29,
+          "mean": 0.25038907832003765,
+          "observed": 0.41379310344827586
+        },
+        {
+          "n": 30,
+          "mean": 0.3508955556625102,
+          "observed": 0.2
+        },
+        {
+          "n": 27,
+          "mean": 0.4471751590960553,
+          "observed": 0.4074074074074074
+        },
+        {
+          "n": 52,
+          "mean": 0.5502372562177125,
+          "observed": 0.38461538461538464
+        },
+        {
+          "n": 42,
+          "mean": 0.6521019178146265,
+          "observed": 0.5476190476190477
+        },
+        {
+          "n": 39,
+          "mean": 0.7616233040460256,
+          "observed": 0.6410256410256411
+        },
+        {
+          "n": 48,
+          "mean": 0.8523366819844699,
+          "observed": 0.7916666666666666
+        },
+        {
+          "n": 59,
+          "mean": 0.9552275931993209,
+          "observed": 0.8813559322033898
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 34,
+          "hands": 10,
+          "onset_n": 34,
+          "onset_mae": 0.013725484586229393,
+          "ahead": 6,
+          "behind": 6,
+          "joint": 22
+        },
+        "ultima": {
+          "decisions": 36,
+          "hands": 11,
+          "onset_n": 36,
+          "onset_mae": 0.012962967378121736,
+          "ahead": 0,
+          "behind": 7,
+          "joint": 29
+        },
+        "final": {
+          "decisions": 38,
+          "hands": 11,
+          "onset_n": 38,
+          "onset_mae": 0.012280714302732155,
+          "ahead": 1,
+          "behind": 4,
+          "joint": 33
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 34,
+          "hands": 10,
+          "onset_n": 34,
+          "onset_mae": 0.013725484586229393,
+          "ahead": 6,
+          "behind": 6,
+          "joint": 22
+        },
+        "ultima": {
+          "decisions": 34,
+          "hands": 10,
+          "onset_n": 34,
+          "onset_mae": 0.013725484586229393,
+          "ahead": 0,
+          "behind": 6,
+          "joint": 28
+        },
+        "final": {
+          "decisions": 34,
+          "hands": 10,
+          "onset_n": 34,
+          "onset_mae": 0.013725484586229393,
+          "ahead": 1,
+          "behind": 3,
+          "joint": 30
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 28,
+          "tejido sin respaldo": 54,
+          "fuera del intervalo de rescate": 6,
+          "sin seguimiento": 2
+        },
+        "long": {
+          "detenci\u00f3n plausible": 15,
+          "tejido sin respaldo": 35,
+          "lado incierto": 5
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 49,
+          "tejido sin respaldo": 133,
+          "final sin respaldo": 1,
+          "sin seguimiento": 2,
+          "fuera del intervalo de rescate": 1,
+          "lado incierto": 2
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 2,
+        "detenida / descenso / 28": 1,
+        "detenida / descenso / 18": 1
+      },
+      "physics_changes": 0
+    }
+  },
+  "crf": {
+    "18": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 192,
+        "previa": {
+          "higher": 171,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.301812745414186
+        },
+        "ultima": {
+          "higher": 171,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.3190229118968154
+        },
+        "normal": {
+          "higher": 177,
+          "tie": 0,
+          "lower": 15,
+          "gap": 0.3539197787120217
+        },
+        "doble": {
+          "higher": 176,
+          "tie": 0,
+          "lower": 16,
+          "gap": 0.35413651759669856
+        },
+        "pares": {
+          "higher": 175,
+          "tie": 0,
+          "lower": 17,
+          "gap": 0.34493879792661647
+        },
+        "ambos": {
+          "higher": 175,
+          "tie": 0,
+          "lower": 17,
+          "gap": 0.3609342090802649
+        },
+        "conjunto": {
+          "higher": 177,
+          "tie": 0,
+          "lower": 15,
+          "gap": 0.3534823258289004
+        },
+        "anterior_paired_success": 16,
+        "ultima_paired_success": 22,
+        "final_paired_success": 30
+      },
+      "profiles": 480,
+      "n_target": 128,
+      "profile_target": 128,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.6140805490603514,
+          "bias": -0.404631559776392,
+          "hit": 87,
+          "brier": 0.12868996072529953
+        },
+        "doble": {
+          "mae": 0.6408500988197603,
+          "bias": -0.4379331542245644,
+          "hit": 80,
+          "brier": 0.1331056402017198
+        },
+        "pares": {
+          "mae": 0.41661013264472846,
+          "bias": -0.13223492010564453,
+          "hit": 94,
+          "brier": 0.12615891729718504
+        },
+        "ambos": {
+          "mae": 0.4969828461892416,
+          "bias": -0.2379887430378964,
+          "hit": 84,
+          "brier": 0.12817652330615087
+        },
+        "conjunto": {
+          "mae": 0.5799789691677599,
+          "bias": -0.3503378923715361,
+          "hit": 87,
+          "brier": 0.12763682377674349
+        }
+      },
+      "probability": [
+        {
+          "n": 120,
+          "mean": 0.017418124677149042,
+          "observed": 0.016666666666666666
+        },
+        {
+          "n": 30,
+          "mean": 0.1527456887545428,
+          "observed": 0.03333333333333333
+        },
+        {
+          "n": 24,
+          "mean": 0.25134045841518143,
+          "observed": 0.16666666666666666
+        },
+        {
+          "n": 36,
+          "mean": 0.35352694478458974,
+          "observed": 0.2777777777777778
+        },
+        {
+          "n": 34,
+          "mean": 0.44920285382463854,
+          "observed": 0.3235294117647059
+        },
+        {
+          "n": 47,
+          "mean": 0.5518002642657436,
+          "observed": 0.3191489361702128
+        },
+        {
+          "n": 43,
+          "mean": 0.6404748907340136,
+          "observed": 0.5348837209302325
+        },
+        {
+          "n": 35,
+          "mean": 0.7597782324880575,
+          "observed": 0.6285714285714286
+        },
+        {
+          "n": 52,
+          "mean": 0.8500884377215419,
+          "observed": 0.8653846153846154
+        },
+        {
+          "n": 59,
+          "mean": 0.9484207710555557,
+          "observed": 1.0
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 28,
+          "hands": 11,
+          "onset_n": 28,
+          "onset_mae": 0.015476179122924696,
+          "ahead": 5,
+          "behind": 6,
+          "joint": 17
+        },
+        "ultima": {
+          "decisions": 31,
+          "hands": 11,
+          "onset_n": 31,
+          "onset_mae": 0.013978500776393366,
+          "ahead": 1,
+          "behind": 6,
+          "joint": 24
+        },
+        "final": {
+          "decisions": 37,
+          "hands": 11,
+          "onset_n": 37,
+          "onset_mae": 0.012612637528428044,
+          "ahead": 2,
+          "behind": 3,
+          "joint": 32
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 28,
+          "hands": 11,
+          "onset_n": 28,
+          "onset_mae": 0.015476179122924696,
+          "ahead": 5,
+          "behind": 6,
+          "joint": 17
+        },
+        "ultima": {
+          "decisions": 28,
+          "hands": 11,
+          "onset_n": 28,
+          "onset_mae": 0.015476179122924696,
+          "ahead": 1,
+          "behind": 5,
+          "joint": 22
+        },
+        "final": {
+          "decisions": 28,
+          "hands": 11,
+          "onset_n": 28,
+          "onset_mae": 0.015476179122924696,
+          "ahead": 2,
+          "behind": 2,
+          "joint": 24
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 35,
+          "fuera del intervalo de rescate": 12,
+          "tejido sin respaldo": 44
+        },
+        "long": {
+          "detenci\u00f3n plausible": 27,
+          "tejido sin respaldo": 24,
+          "fuera del intervalo de rescate": 3,
+          "lado incierto": 3
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 103,
+          "tejido sin respaldo": 181,
+          "lado incierto": 2
+        }
+      },
+      "alarms": {
+        "detenida / descenso / 18": 2
+      },
+      "physics_changes": 0
+    },
+    "28": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 190,
+        "previa": {
+          "higher": 161,
+          "tie": 1,
+          "lower": 28,
+          "gap": 0.18451590007707064
+        },
+        "ultima": {
+          "higher": 163,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.19860474430449376
+        },
+        "normal": {
+          "higher": 160,
+          "tie": 1,
+          "lower": 29,
+          "gap": 0.20767973248777197
+        },
+        "doble": {
+          "higher": 163,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.2068214363648063
+        },
+        "pares": {
+          "higher": 159,
+          "tie": 1,
+          "lower": 30,
+          "gap": 0.19899452143697646
+        },
+        "ambos": {
+          "higher": 160,
+          "tie": 1,
+          "lower": 29,
+          "gap": 0.20217794544394335
+        },
+        "conjunto": {
+          "higher": 160,
+          "tie": 1,
+          "lower": 29,
+          "gap": 0.2039184089333745
+        },
+        "anterior_paired_success": 13,
+        "ultima_paired_success": 14,
+        "final_paired_success": 17
+      },
+      "profiles": 476,
+      "n_target": 128,
+      "profile_target": 126,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.6331077363982737,
+          "bias": -0.35252873414214536,
+          "hit": 70,
+          "brier": 0.18732853649770878
+        },
+        "doble": {
+          "mae": 0.6505299766586723,
+          "bias": -0.39347928822704553,
+          "hit": 68,
+          "brier": 0.19076052484106037
+        },
+        "pares": {
+          "mae": 0.47267799445307573,
+          "bias": -0.06045142567243206,
+          "hit": 80,
+          "brier": 0.18320087119987105
+        },
+        "ambos": {
+          "mae": 0.5588207676485213,
+          "bias": -0.17296169381097287,
+          "hit": 78,
+          "brier": 0.18633038508206692
+        },
+        "conjunto": {
+          "mae": 0.575521649984399,
+          "bias": -0.2606826718874336,
+          "hit": 76,
+          "brier": 0.18555151886189755
+        }
+      },
+      "probability": [
+        {
+          "n": 110,
+          "mean": 0.014246100603851333,
+          "observed": 0.0
+        },
+        {
+          "n": 31,
+          "mean": 0.14921563407405425,
+          "observed": 0.22580645161290322
+        },
+        {
+          "n": 32,
+          "mean": 0.25264474050790553,
+          "observed": 0.40625
+        },
+        {
+          "n": 27,
+          "mean": 0.34657262693546803,
+          "observed": 0.25925925925925924
+        },
+        {
+          "n": 33,
+          "mean": 0.4441293656830774,
+          "observed": 0.42424242424242425
+        },
+        {
+          "n": 57,
+          "mean": 0.549314647554801,
+          "observed": 0.47368421052631576
+        },
+        {
+          "n": 37,
+          "mean": 0.6522008579208384,
+          "observed": 0.5675675675675675
+        },
+        {
+          "n": 36,
+          "mean": 0.7598755071920705,
+          "observed": 0.5833333333333334
+        },
+        {
+          "n": 54,
+          "mean": 0.8521620070672934,
+          "observed": 0.6296296296296297
+        },
+        {
+          "n": 59,
+          "mean": 0.955009347994572,
+          "observed": 0.7796610169491526
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 23,
+          "hands": 10,
+          "onset_n": 23,
+          "onset_mae": 0.01014494965041889,
+          "ahead": 5,
+          "behind": 4,
+          "joint": 14
+        },
+        "ultima": {
+          "decisions": 21,
+          "hands": 10,
+          "onset_n": 21,
+          "onset_mae": 0.01111112624879862,
+          "ahead": 2,
+          "behind": 4,
+          "joint": 15
+        },
+        "final": {
+          "decisions": 22,
+          "hands": 10,
+          "onset_n": 22,
+          "onset_mae": 0.010606082280476851,
+          "ahead": 2,
+          "behind": 2,
+          "joint": 18
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 21,
+          "hands": 10,
+          "onset_n": 21,
+          "onset_mae": 0.01111112624879862,
+          "ahead": 5,
+          "behind": 4,
+          "joint": 12
+        },
+        "ultima": {
+          "decisions": 21,
+          "hands": 10,
+          "onset_n": 21,
+          "onset_mae": 0.01111112624879862,
+          "ahead": 2,
+          "behind": 4,
+          "joint": 15
+        },
+        "final": {
+          "decisions": 21,
+          "hands": 10,
+          "onset_n": 21,
+          "onset_mae": 0.01111112624879862,
+          "ahead": 2,
+          "behind": 2,
+          "joint": 17
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 19,
+          "tejido sin respaldo": 79,
+          "sin seguimiento": 2,
+          "fuera del intervalo de rescate": 4,
+          "discrepancia entre lectores": 2
+        },
+        "long": {
+          "tejido sin respaldo": 48,
+          "detenci\u00f3n plausible": 5,
+          "discrepancia entre lectores": 3,
+          "lado incierto": 3
+        },
+        "controls": {
+          "tejido sin respaldo": 252,
+          "final sin respaldo": 2,
+          "sin seguimiento": 2,
+          "detenci\u00f3n plausible": 20,
+          "lado incierto": 3,
+          "fuera del intervalo de rescate": 2,
+          "discrepancia entre lectores": 2
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 3,
+        "detenida / descenso / 28": 2
+      },
+      "physics_changes": 0
+    }
+  },
+  "motion": {
+    "0": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 192,
+        "previa": {
+          "higher": 165,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.2684600152756563
+        },
+        "ultima": {
+          "higher": 167,
+          "tie": 1,
+          "lower": 24,
+          "gap": 0.277939767520325
+        },
+        "normal": {
+          "higher": 168,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.2911857278669155
+        },
+        "doble": {
+          "higher": 171,
+          "tie": 1,
+          "lower": 20,
+          "gap": 0.3024807019993981
+        },
+        "pares": {
+          "higher": 167,
+          "tie": 1,
+          "lower": 24,
+          "gap": 0.2850041896605396
+        },
+        "ambos": {
+          "higher": 167,
+          "tie": 1,
+          "lower": 24,
+          "gap": 0.29400251146720974
+        },
+        "conjunto": {
+          "higher": 171,
+          "tie": 1,
+          "lower": 20,
+          "gap": 0.29316828274851564
+        },
+        "anterior_paired_success": 18,
+        "ultima_paired_success": 22,
+        "final_paired_success": 28
+      },
+      "profiles": 480,
+      "n_target": 128,
+      "profile_target": 128,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.6494540188800535,
+          "bias": -0.40738539936658646,
+          "hit": 81,
+          "brier": 0.15722995741013282
+        },
+        "doble": {
+          "mae": 0.6453819828643215,
+          "bias": -0.42294800571021607,
+          "hit": 76,
+          "brier": 0.15451621214316216
+        },
+        "pares": {
+          "mae": 0.41106144913941245,
+          "bias": -0.054801657773438366,
+          "hit": 90,
+          "brier": 0.15355264399897017
+        },
+        "ambos": {
+          "mae": 0.46181672476857544,
+          "bias": -0.13072152863962355,
+          "hit": 84,
+          "brier": 0.1557728297117454
+        },
+        "conjunto": {
+          "mae": 0.5845253427023532,
+          "bias": -0.31123590642384213,
+          "hit": 86,
+          "brier": 0.15375973788011915
+        }
+      },
+      "probability": [
+        {
+          "n": 125,
+          "mean": 0.02039551403636131,
+          "observed": 0.016
+        },
+        {
+          "n": 37,
+          "mean": 0.15086066023875014,
+          "observed": 0.1891891891891892
+        },
+        {
+          "n": 36,
+          "mean": 0.24921094986231956,
+          "observed": 0.3333333333333333
+        },
+        {
+          "n": 31,
+          "mean": 0.35166611564265726,
+          "observed": 0.3225806451612903
+        },
+        {
+          "n": 37,
+          "mean": 0.44852185891477636,
+          "observed": 0.3783783783783784
+        },
+        {
+          "n": 49,
+          "mean": 0.5482225101995879,
+          "observed": 0.46938775510204084
+        },
+        {
+          "n": 32,
+          "mean": 0.6429723411845918,
+          "observed": 0.65625
+        },
+        {
+          "n": 31,
+          "mean": 0.7584528808331062,
+          "observed": 0.5483870967741935
+        },
+        {
+          "n": 51,
+          "mean": 0.8519163621924281,
+          "observed": 0.7843137254901961
+        },
+        {
+          "n": 51,
+          "mean": 0.9556579443233603,
+          "observed": 0.9019607843137255
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 30,
+          "hands": 11,
+          "onset_n": 30,
+          "onset_mae": 0.015555530124240314,
+          "ahead": 4,
+          "behind": 6,
+          "joint": 20
+        },
+        "ultima": {
+          "decisions": 32,
+          "hands": 11,
+          "onset_n": 32,
+          "onset_mae": 0.014583320418993517,
+          "ahead": 0,
+          "behind": 6,
+          "joint": 26
+        },
+        "final": {
+          "decisions": 34,
+          "hands": 11,
+          "onset_n": 34,
+          "onset_mae": 0.013725489261103514,
+          "ahead": 0,
+          "behind": 3,
+          "joint": 31
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 30,
+          "hands": 11,
+          "onset_n": 30,
+          "onset_mae": 0.015555530124240314,
+          "ahead": 4,
+          "behind": 6,
+          "joint": 20
+        },
+        "ultima": {
+          "decisions": 30,
+          "hands": 11,
+          "onset_n": 30,
+          "onset_mae": 0.015555530124240314,
+          "ahead": 0,
+          "behind": 5,
+          "joint": 25
+        },
+        "final": {
+          "decisions": 30,
+          "hands": 11,
+          "onset_n": 30,
+          "onset_mae": 0.015555530124240314,
+          "ahead": 0,
+          "behind": 2,
+          "joint": 28
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 25,
+          "tejido sin respaldo": 63,
+          "fuera del intervalo de rescate": 6
+        },
+        "long": {
+          "detenci\u00f3n plausible": 17,
+          "tejido sin respaldo": 35,
+          "fuera del intervalo de rescate": 2,
+          "lado incierto": 3,
+          "discrepancia entre lectores": 1
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 66,
+          "tejido sin respaldo": 212,
+          "final sin respaldo": 1,
+          "fuera del intervalo de rescate": 1,
+          "discrepancia entre lectores": 2,
+          "lado incierto": 1
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 2,
+        "detenida / descenso / 28": 1,
+        "detenida / descenso / 18": 2
+      },
+      "physics_changes": 0
+    },
+    "1": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 190,
+        "previa": {
+          "higher": 167,
+          "tie": 0,
+          "lower": 23,
+          "gap": 0.21821971158547956
+        },
+        "ultima": {
+          "higher": 167,
+          "tie": 0,
+          "lower": 23,
+          "gap": 0.24012034283231556
+        },
+        "normal": {
+          "higher": 169,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.2710741417628266
+        },
+        "doble": {
+          "higher": 168,
+          "tie": 0,
+          "lower": 22,
+          "gap": 0.25902099738944684
+        },
+        "pares": {
+          "higher": 167,
+          "tie": 0,
+          "lower": 23,
+          "gap": 0.2595600203163805
+        },
+        "ambos": {
+          "higher": 168,
+          "tie": 0,
+          "lower": 22,
+          "gap": 0.2698141872423991
+        },
+        "conjunto": {
+          "higher": 166,
+          "tie": 0,
+          "lower": 24,
+          "gap": 0.26486733667776324
+        },
+        "anterior_paired_success": 11,
+        "ultima_paired_success": 14,
+        "final_paired_success": 19
+      },
+      "profiles": 476,
+      "n_target": 128,
+      "profile_target": 126,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.5971727829306399,
+          "bias": -0.34973118281242405,
+          "hit": 76,
+          "brier": 0.15854870790796094
+        },
+        "doble": {
+          "mae": 0.645926157946737,
+          "bias": -0.4087022962416217,
+          "hit": 72,
+          "brier": 0.16917003212700094
+        },
+        "pares": {
+          "mae": 0.478314752299746,
+          "bias": -0.13911378740673677,
+          "hit": 84,
+          "brier": 0.1555769451140373
+        },
+        "ambos": {
+          "mae": 0.5945450814726901,
+          "bias": -0.2819315624060437,
+          "hit": 78,
+          "brier": 0.1585021769419716
+        },
+        "conjunto": {
+          "mae": 0.5709031117905262,
+          "bias": -0.3004053242787418,
+          "hit": 77,
+          "brier": 0.15920908447193893
+        }
+      },
+      "probability": [
+        {
+          "n": 105,
+          "mean": 0.010550540696536841,
+          "observed": 0.0
+        },
+        {
+          "n": 24,
+          "mean": 0.1510921204207588,
+          "observed": 0.041666666666666664
+        },
+        {
+          "n": 20,
+          "mean": 0.2572604251586914,
+          "observed": 0.25
+        },
+        {
+          "n": 32,
+          "mean": 0.34946191733064047,
+          "observed": 0.21875
+        },
+        {
+          "n": 30,
+          "mean": 0.4444619105910847,
+          "observed": 0.36666666666666664
+        },
+        {
+          "n": 55,
+          "mean": 0.55241171511516,
+          "observed": 0.34545454545454546
+        },
+        {
+          "n": 48,
+          "mean": 0.6478486901401389,
+          "observed": 0.4791666666666667
+        },
+        {
+          "n": 40,
+          "mean": 0.7608929272542564,
+          "observed": 0.65
+        },
+        {
+          "n": 55,
+          "mean": 0.8504293212970944,
+          "observed": 0.7090909090909091
+        },
+        {
+          "n": 67,
+          "mean": 0.9487137591562115,
+          "observed": 0.8805970149253731
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 21,
+          "hands": 9,
+          "onset_n": 21,
+          "onset_mae": 0.009523854936872219,
+          "ahead": 6,
+          "behind": 4,
+          "joint": 11
+        },
+        "ultima": {
+          "decisions": 20,
+          "hands": 9,
+          "onset_n": 20,
+          "onset_mae": 0.010000046094258641,
+          "ahead": 3,
+          "behind": 4,
+          "joint": 13
+        },
+        "final": {
+          "decisions": 25,
+          "hands": 9,
+          "onset_n": 25,
+          "onset_mae": 0.009333390553792356,
+          "ahead": 4,
+          "behind": 2,
+          "joint": 19
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 19,
+          "hands": 9,
+          "onset_n": 19,
+          "onset_mae": 0.010526355944181743,
+          "ahead": 6,
+          "behind": 4,
+          "joint": 9
+        },
+        "ultima": {
+          "decisions": 19,
+          "hands": 9,
+          "onset_n": 19,
+          "onset_mae": 0.010526355944181743,
+          "ahead": 3,
+          "behind": 4,
+          "joint": 12
+        },
+        "final": {
+          "decisions": 19,
+          "hands": 9,
+          "onset_n": 19,
+          "onset_mae": 0.010526355944181743,
+          "ahead": 4,
+          "behind": 2,
+          "joint": 13
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 29,
+          "tejido sin respaldo": 60,
+          "fuera del intervalo de rescate": 10,
+          "sin seguimiento": 2,
+          "discrepancia entre lectores": 2
+        },
+        "long": {
+          "detenci\u00f3n plausible": 15,
+          "tejido sin respaldo": 37,
+          "discrepancia entre lectores": 2,
+          "lado incierto": 3,
+          "fuera del intervalo de rescate": 1
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 57,
+          "tejido sin respaldo": 221,
+          "final sin respaldo": 1,
+          "sin seguimiento": 2,
+          "lado incierto": 4,
+          "fuera del intervalo de rescate": 1
+        }
+      },
+      "alarms": {
+        "detenida / descenso / 28": 1,
+        "detenida / estable / 28": 1
+      },
+      "physics_changes": 0
+    }
+  },
+  "light": {
+    "descenso": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 191,
+        "previa": {
+          "higher": 172,
+          "tie": 0,
+          "lower": 19,
+          "gap": 0.23299842042724864
+        },
+        "ultima": {
+          "higher": 173,
+          "tie": 0,
+          "lower": 18,
+          "gap": 0.25214281015373796
+        },
+        "normal": {
+          "higher": 170,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.27124598738563654
+        },
+        "doble": {
+          "higher": 174,
+          "tie": 0,
+          "lower": 17,
+          "gap": 0.27128681894792855
+        },
+        "pares": {
+          "higher": 170,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.2616403799937195
+        },
+        "ambos": {
+          "higher": 171,
+          "tie": 0,
+          "lower": 20,
+          "gap": 0.2710621071480862
+        },
+        "conjunto": {
+          "higher": 172,
+          "tie": 0,
+          "lower": 19,
+          "gap": 0.26880882336884265
+        },
+        "anterior_paired_success": 15,
+        "ultima_paired_success": 16,
+        "final_paired_success": 23
+      },
+      "profiles": 478,
+      "n_target": 128,
+      "profile_target": 127,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.6318578147732102,
+          "bias": -0.34816569211719306,
+          "hit": 79,
+          "brier": 0.160157213917183
+        },
+        "doble": {
+          "mae": 0.6579844474308361,
+          "bias": -0.3951555094062539,
+          "hit": 73,
+          "brier": 0.1646346803320218
+        },
+        "pares": {
+          "mae": 0.4554861788789847,
+          "bias": -0.07826624694272977,
+          "hit": 88,
+          "brier": 0.15747326074822993
+        },
+        "ambos": {
+          "mae": 0.52123580159331,
+          "bias": -0.1661216894412051,
+          "hit": 81,
+          "brier": 0.16058597245563289
+        },
+        "conjunto": {
+          "mae": 0.599944366197828,
+          "bias": -0.2931897161522818,
+          "hit": 81,
+          "brier": 0.15943698328466865
+        }
+      },
+      "probability": [
+        {
+          "n": 115,
+          "mean": 0.016834914010510765,
+          "observed": 0.008695652173913044
+        },
+        {
+          "n": 28,
+          "mean": 0.15137371505483904,
+          "observed": 0.10714285714285714
+        },
+        {
+          "n": 27,
+          "mean": 0.2521068139799636,
+          "observed": 0.4074074074074074
+        },
+        {
+          "n": 33,
+          "mean": 0.35012671837860054,
+          "observed": 0.2727272727272727
+        },
+        {
+          "n": 30,
+          "mean": 0.4443404022178573,
+          "observed": 0.26666666666666666
+        },
+        {
+          "n": 54,
+          "mean": 0.5483968375370962,
+          "observed": 0.42592592592592593
+        },
+        {
+          "n": 38,
+          "mean": 0.6450584443621846,
+          "observed": 0.5263157894736842
+        },
+        {
+          "n": 41,
+          "mean": 0.757679112389321,
+          "observed": 0.5609756097560976
+        },
+        {
+          "n": 59,
+          "mean": 0.8474085691939617,
+          "observed": 0.8135593220338984
+        },
+        {
+          "n": 53,
+          "mean": 0.9490680237567435,
+          "observed": 0.8490566037735849
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 29,
+          "hands": 12,
+          "onset_n": 29,
+          "onset_mae": 0.011494266027691661,
+          "ahead": 5,
+          "behind": 8,
+          "joint": 16
+        },
+        "ultima": {
+          "decisions": 28,
+          "hands": 12,
+          "onset_n": 28,
+          "onset_mae": 0.011904772122700944,
+          "ahead": 2,
+          "behind": 7,
+          "joint": 19
+        },
+        "final": {
+          "decisions": 31,
+          "hands": 12,
+          "onset_n": 31,
+          "onset_mae": 0.010752713808449332,
+          "ahead": 2,
+          "behind": 4,
+          "joint": 25
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 28,
+          "hands": 12,
+          "onset_n": 28,
+          "onset_mae": 0.011904772122700944,
+          "ahead": 5,
+          "behind": 8,
+          "joint": 15
+        },
+        "ultima": {
+          "decisions": 28,
+          "hands": 12,
+          "onset_n": 28,
+          "onset_mae": 0.011904772122700944,
+          "ahead": 2,
+          "behind": 7,
+          "joint": 19
+        },
+        "final": {
+          "decisions": 28,
+          "hands": 12,
+          "onset_n": 28,
+          "onset_mae": 0.011904772122700944,
+          "ahead": 2,
+          "behind": 4,
+          "joint": 22
+        }
+      },
+      "refused": {
+        "target": {
+          "tejido sin respaldo": 54,
+          "fuera del intervalo de rescate": 11,
+          "detenci\u00f3n plausible": 30,
+          "sin seguimiento": 1,
+          "discrepancia entre lectores": 1
+        },
+        "long": {
+          "detenci\u00f3n plausible": 17,
+          "tejido sin respaldo": 36,
+          "lado incierto": 4
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 62,
+          "tejido sin respaldo": 212,
+          "final sin respaldo": 2,
+          "sin seguimiento": 1,
+          "fuera del intervalo de rescate": 2,
+          "discrepancia entre lectores": 1,
+          "lado incierto": 4
+        }
+      },
+      "alarms": {
+        "detenida / descenso / 28": 2,
+        "detenida / descenso / 18": 2
+      },
+      "physics_changes": 0
+    },
+    "estable": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 191,
+        "previa": {
+          "higher": 160,
+          "tie": 1,
+          "lower": 30,
+          "gap": 0.2539443446731028
+        },
+        "ultima": {
+          "higher": 161,
+          "tie": 1,
+          "lower": 29,
+          "gap": 0.26611530765800223
+        },
+        "normal": {
+          "higher": 167,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.29111917850643065
+        },
+        "doble": {
+          "higher": 165,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.2904424181613873
+        },
+        "pares": {
+          "higher": 164,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.28305704552950506
+        },
+        "ambos": {
+          "higher": 164,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.29288123200249017
+        },
+        "conjunto": {
+          "higher": 165,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.28937496854995326
+        },
+        "anterior_paired_success": 14,
+        "ultima_paired_success": 20,
+        "final_paired_success": 24
+      },
+      "profiles": 478,
+      "n_target": 128,
+      "profile_target": 127,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.6151806503126754,
+          "bias": -0.40940486027090534,
+          "hit": 78,
+          "brier": 0.155615933616401
+        },
+        "doble": {
+          "mae": 0.6333194085370536,
+          "bias": -0.4366069634862814,
+          "hit": 75,
+          "brier": 0.15899025088381552
+        },
+        "pares": {
+          "mae": 0.4333604689919821,
+          "bias": -0.11498532320096266,
+          "hit": 86,
+          "brier": 0.151647858485635
+        },
+        "ambos": {
+          "mae": 0.5340808994770571,
+          "bias": -0.24534077141732505,
+          "hit": 81,
+          "brier": 0.1536776143351961
+        },
+        "conjunto": {
+          "mae": 0.5555913499557745,
+          "bias": -0.318536794724673,
+          "hit": 82,
+          "brier": 0.1535090384540345
+        }
+      },
+      "probability": [
+        {
+          "n": 115,
+          "mean": 0.014967225360632993,
+          "observed": 0.008695652173913044
+        },
+        {
+          "n": 33,
+          "mean": 0.150593675678681,
+          "observed": 0.15151515151515152
+        },
+        {
+          "n": 29,
+          "mean": 0.2520661627847694,
+          "observed": 0.20689655172413793
+        },
+        {
+          "n": 30,
+          "mean": 0.35100830776696834,
+          "observed": 0.26666666666666666
+        },
+        {
+          "n": 37,
+          "mean": 0.44862037921739306,
+          "observed": 0.4594594594594595
+        },
+        {
+          "n": 50,
+          "mean": 0.5526423620822082,
+          "observed": 0.38
+        },
+        {
+          "n": 42,
+          "mean": 0.6466578847350141,
+          "observed": 0.5714285714285714
+        },
+        {
+          "n": 30,
+          "mean": 0.7627637596011465,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 47,
+          "mean": 0.8558349268236228,
+          "observed": 0.6595744680851063
+        },
+        {
+          "n": 65,
+          "mean": 0.953873411766925,
+          "observed": 0.9230769230769231
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 22,
+          "hands": 8,
+          "onset_n": 22,
+          "onset_mae": 0.015151506481748537,
+          "ahead": 5,
+          "behind": 2,
+          "joint": 15
+        },
+        "ultima": {
+          "decisions": 24,
+          "hands": 8,
+          "onset_n": 24,
+          "onset_mae": 0.013888898160722455,
+          "ahead": 1,
+          "behind": 3,
+          "joint": 20
+        },
+        "final": {
+          "decisions": 28,
+          "hands": 8,
+          "onset_n": 28,
+          "onset_mae": 0.013095259666442824,
+          "ahead": 2,
+          "behind": 1,
+          "joint": 25
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 21,
+          "hands": 8,
+          "onset_n": 21,
+          "onset_mae": 0.015873002249096956,
+          "ahead": 5,
+          "behind": 2,
+          "joint": 14
+        },
+        "ultima": {
+          "decisions": 21,
+          "hands": 8,
+          "onset_n": 21,
+          "onset_mae": 0.015873002249096956,
+          "ahead": 1,
+          "behind": 2,
+          "joint": 18
+        },
+        "final": {
+          "decisions": 21,
+          "hands": 8,
+          "onset_n": 21,
+          "onset_mae": 0.015873002249096956,
+          "ahead": 2,
+          "behind": 0,
+          "joint": 19
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 24,
+          "tejido sin respaldo": 69,
+          "sin seguimiento": 1,
+          "fuera del intervalo de rescate": 5,
+          "discrepancia entre lectores": 1
+        },
+        "long": {
+          "detenci\u00f3n plausible": 15,
+          "tejido sin respaldo": 36,
+          "fuera del intervalo de rescate": 3,
+          "discrepancia entre lectores": 3,
+          "lado incierto": 2
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 61,
+          "tejido sin respaldo": 221,
+          "sin seguimiento": 1,
+          "lado incierto": 1,
+          "discrepancia entre lectores": 1
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 3
+      },
+      "physics_changes": 0
+    }
+  },
+  "glove": {
+    "False": {
+      "pairs": {
+        "pairs": 224,
+        "observed": 222,
+        "previa": {
+          "higher": 195,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.27344377040566653
+        },
+        "ultima": {
+          "higher": 195,
+          "tie": 1,
+          "lower": 26,
+          "gap": 0.28749733671140365
+        },
+        "normal": {
+          "higher": 199,
+          "tie": 1,
+          "lower": 22,
+          "gap": 0.31379548261793483
+        },
+        "doble": {
+          "higher": 198,
+          "tie": 1,
+          "lower": 23,
+          "gap": 0.31465643349583705
+        },
+        "pares": {
+          "higher": 196,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.30975115025974825
+        },
+        "ambos": {
+          "higher": 196,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.32030606111637844
+        },
+        "conjunto": {
+          "higher": 196,
+          "tie": 1,
+          "lower": 25,
+          "gap": 0.31462728187247463
+        },
+        "anterior_paired_success": 20,
+        "ultima_paired_success": 20,
+        "final_paired_success": 29
+      },
+      "profiles": 556,
+      "n_target": 160,
+      "profile_target": 158,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.39368761839216393,
+          "bias": -0.05843174767609613,
+          "hit": 110,
+          "brier": 0.15193794775913574
+        },
+        "doble": {
+          "mae": 0.4116763729894905,
+          "bias": -0.09255369978310779,
+          "hit": 104,
+          "brier": 0.15510656804695727
+        },
+        "pares": {
+          "mae": 0.38025968756767864,
+          "bias": 0.06862671188678712,
+          "hit": 109,
+          "brier": 0.14630883920060667
+        },
+        "ambos": {
+          "mae": 0.41833802826545124,
+          "bias": 0.002223856027807487,
+          "hit": 103,
+          "brier": 0.1483863110164495
+        },
+        "conjunto": {
+          "mae": 0.3893840894164988,
+          "bias": -0.024161482867876182,
+          "hit": 110,
+          "brier": 0.14925985937441086
+        }
+      },
+      "probability": [
+        {
+          "n": 139,
+          "mean": 0.014931430248043007,
+          "observed": 0.0
+        },
+        {
+          "n": 42,
+          "mean": 0.15302072662717375,
+          "observed": 0.09523809523809523
+        },
+        {
+          "n": 26,
+          "mean": 0.2542528482636725,
+          "observed": 0.3076923076923077
+        },
+        {
+          "n": 31,
+          "mean": 0.34863488317457514,
+          "observed": 0.2903225806451613
+        },
+        {
+          "n": 31,
+          "mean": 0.45444968549775505,
+          "observed": 0.3870967741935484
+        },
+        {
+          "n": 56,
+          "mean": 0.5454927096807989,
+          "observed": 0.39285714285714285
+        },
+        {
+          "n": 40,
+          "mean": 0.6420585260523572,
+          "observed": 0.575
+        },
+        {
+          "n": 40,
+          "mean": 0.7578818579817515,
+          "observed": 0.525
+        },
+        {
+          "n": 65,
+          "mean": 0.8489935356781042,
+          "observed": 0.6923076923076923
+        },
+        {
+          "n": 86,
+          "mean": 0.9509815940513758,
+          "observed": 0.9069767441860465
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 33,
+          "hands": 8,
+          "onset_n": 33,
+          "onset_mae": 0.009090947623204662,
+          "ahead": 2,
+          "behind": 9,
+          "joint": 22
+        },
+        "ultima": {
+          "decisions": 32,
+          "hands": 8,
+          "onset_n": 32,
+          "onset_mae": 0.009375039736429808,
+          "ahead": 0,
+          "behind": 9,
+          "joint": 23
+        },
+        "final": {
+          "decisions": 36,
+          "hands": 8,
+          "onset_n": 36,
+          "onset_mae": 0.00833338984736688,
+          "ahead": 0,
+          "behind": 4,
+          "joint": 32
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 31,
+          "hands": 8,
+          "onset_n": 31,
+          "onset_mae": 0.009677454220351303,
+          "ahead": 2,
+          "behind": 9,
+          "joint": 20
+        },
+        "ultima": {
+          "decisions": 31,
+          "hands": 8,
+          "onset_n": 31,
+          "onset_mae": 0.009677454220351303,
+          "ahead": 0,
+          "behind": 8,
+          "joint": 23
+        },
+        "final": {
+          "decisions": 31,
+          "hands": 8,
+          "onset_n": 31,
+          "onset_mae": 0.009677454220351303,
+          "ahead": 0,
+          "behind": 3,
+          "joint": 28
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 30,
+          "tejido sin respaldo": 76,
+          "fuera del intervalo de rescate": 14,
+          "sin seguimiento": 2,
+          "discrepancia entre lectores": 2
+        },
+        "long": {
+          "tejido sin respaldo": 32,
+          "fuera del intervalo de rescate": 3,
+          "discrepancia entre lectores": 3,
+          "detenci\u00f3n plausible": 10,
+          "lado incierto": 6
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 66,
+          "tejido sin respaldo": 252,
+          "final sin respaldo": 2,
+          "sin seguimiento": 2,
+          "lado incierto": 5,
+          "fuera del intervalo de rescate": 2,
+          "discrepancia entre lectores": 1
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 3,
+        "detenida / descenso / 28": 1,
+        "detenida / descenso / 18": 2
+      },
+      "physics_changes": 0
+    },
+    "True": {
+      "pairs": {
+        "pairs": 160,
+        "observed": 160,
+        "previa": {
+          "higher": 137,
+          "tie": 0,
+          "lower": 23,
+          "gap": 0.20188469440068224
+        },
+        "ultima": {
+          "higher": 139,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.21976807345069224
+        },
+        "normal": {
+          "higher": 138,
+          "tie": 0,
+          "lower": 22,
+          "gap": 0.2359321846512706
+        },
+        "doble": {
+          "higher": 141,
+          "tie": 0,
+          "lower": 19,
+          "gap": 0.233978475323772
+        },
+        "pares": {
+          "higher": 138,
+          "tie": 0,
+          "lower": 22,
+          "gap": 0.22045283073294852
+        },
+        "ambos": {
+          "higher": 139,
+          "tie": 0,
+          "lower": 21,
+          "gap": 0.22878270131202552
+        },
+        "conjunto": {
+          "higher": 141,
+          "tie": 0,
+          "lower": 19,
+          "gap": 0.22978654800500414
+        },
+        "anterior_paired_success": 9,
+        "ultima_paired_success": 16,
+        "final_paired_success": 18
+      },
+      "profiles": 400,
+      "n_target": 96,
+      "profile_target": 96,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 1.0017837641660996,
+          "bias": -0.906033791879847,
+          "hit": 47,
+          "brier": 0.16615516391743423
+        },
+        "doble": {
+          "mae": 1.0307366955789847,
+          "bias": -0.9480244738710516,
+          "hit": 44,
+          "brier": 0.17113366321765505
+        },
+        "pares": {
+          "mae": 0.5500259754574954,
+          "bias": -0.3686038529829303,
+          "hit": 65,
+          "brier": 0.16603045099562533
+        },
+        "ambos": {
+          "mae": 0.707581380937451,
+          "bias": -0.5479906435565303,
+          "hit": 59,
+          "brier": 0.16928801390217585
+        },
+        "conjunto": {
+          "mae": 0.8878161439968824,
+          "bias": -0.7694974227942585,
+          "hit": 53,
+          "brier": 0.16649929144731918
+        }
+      },
+      "probability": [
+        {
+          "n": 91,
+          "mean": 0.017382167287951143,
+          "observed": 0.02197802197802198
+        },
+        {
+          "n": 19,
+          "mean": 0.14637814739950886,
+          "observed": 0.21052631578947367
+        },
+        {
+          "n": 30,
+          "mean": 0.2502076214453949,
+          "observed": 0.3
+        },
+        {
+          "n": 32,
+          "mean": 0.3523984237840951,
+          "observed": 0.25
+        },
+        {
+          "n": 36,
+          "mean": 0.44003405130969053,
+          "observed": 0.3611111111111111
+        },
+        {
+          "n": 48,
+          "mean": 0.5562074081039347,
+          "observed": 0.4166666666666667
+        },
+        {
+          "n": 40,
+          "mean": 0.649737775063483,
+          "observed": 0.525
+        },
+        {
+          "n": 31,
+          "mean": 0.7623381315073062,
+          "observed": 0.7096774193548387
+        },
+        {
+          "n": 41,
+          "mean": 0.85455530058725,
+          "observed": 0.8292682926829268
+        },
+        {
+          "n": 32,
+          "mean": 0.9536862479855999,
+          "observed": 0.84375
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 18,
+          "hands": 5,
+          "onset_n": 18,
+          "onset_mae": 0.020370310324209565,
+          "ahead": 8,
+          "behind": 1,
+          "joint": 9
+        },
+        "ultima": {
+          "decisions": 20,
+          "hands": 5,
+          "onset_n": 20,
+          "onset_mae": 0.018333295186360576,
+          "ahead": 3,
+          "behind": 1,
+          "joint": 16
+        },
+        "final": {
+          "decisions": 23,
+          "hands": 5,
+          "onset_n": 23,
+          "onset_mae": 0.017391276705092204,
+          "ahead": 4,
+          "behind": 1,
+          "joint": 18
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 18,
+          "hands": 5,
+          "onset_n": 18,
+          "onset_mae": 0.020370310324209565,
+          "ahead": 8,
+          "behind": 1,
+          "joint": 9
+        },
+        "ultima": {
+          "decisions": 18,
+          "hands": 5,
+          "onset_n": 18,
+          "onset_mae": 0.020370310324209565,
+          "ahead": 3,
+          "behind": 1,
+          "joint": 14
+        },
+        "final": {
+          "decisions": 18,
+          "hands": 5,
+          "onset_n": 18,
+          "onset_mae": 0.020370310324209565,
+          "ahead": 4,
+          "behind": 1,
+          "joint": 13
+        }
+      },
+      "refused": {
+        "target": {
+          "tejido sin respaldo": 47,
+          "detenci\u00f3n plausible": 24,
+          "fuera del intervalo de rescate": 2
+        },
+        "long": {
+          "detenci\u00f3n plausible": 22,
+          "tejido sin respaldo": 40
+        },
+        "controls": {
+          "tejido sin respaldo": 181,
+          "detenci\u00f3n plausible": 57,
+          "discrepancia entre lectores": 1
+        }
+      },
+      "alarms": {
+        "detenida / descenso / 28": 1
+      },
+      "physics_changes": 0
+    }
+  },
+  "tag": {
+    "examen": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 190,
+        "previa": {
+          "higher": 171,
+          "tie": 1,
+          "lower": 18,
+          "gap": 0.26904887570171715
+        },
+        "ultima": {
+          "higher": 172,
+          "tie": 1,
+          "lower": 17,
+          "gap": 0.28953905841066785
+        },
+        "normal": {
+          "higher": 171,
+          "tie": 1,
+          "lower": 18,
+          "gap": 0.3128937194579341
+        },
+        "doble": {
+          "higher": 174,
+          "tie": 1,
+          "lower": 15,
+          "gap": 0.3152840290202529
+        },
+        "pares": {
+          "higher": 171,
+          "tie": 1,
+          "lower": 18,
+          "gap": 0.30086609837722367
+        },
+        "ambos": {
+          "higher": 171,
+          "tie": 1,
+          "lower": 18,
+          "gap": 0.3105554865772693
+        },
+        "conjunto": {
+          "higher": 172,
+          "tie": 1,
+          "lower": 17,
+          "gap": 0.30989983335816995
+        },
+        "anterior_paired_success": 17,
+        "ultima_paired_success": 23,
+        "final_paired_success": 28
+      },
+      "profiles": 476,
+      "n_target": 128,
+      "profile_target": 126,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.4055554819080985,
+          "bias": -0.17062874281848592,
+          "hit": 85,
+          "brier": 0.1453737287251438
+        },
+        "doble": {
+          "mae": 0.42696874610934304,
+          "bias": -0.21371303944458603,
+          "hit": 79,
+          "brier": 0.14778142926671897
+        },
+        "pares": {
+          "mae": 0.35670189670709274,
+          "bias": -0.012096719100190344,
+          "hit": 96,
+          "brier": 0.14507625175168676
+        },
+        "ambos": {
+          "mae": 0.39772767640062745,
+          "bias": -0.1197401412771781,
+          "hit": 93,
+          "brier": 0.14663833380371435
+        },
+        "conjunto": {
+          "mae": 0.3882798028354103,
+          "bias": -0.132589834291916,
+          "hit": 90,
+          "brier": 0.14497591116572886
+        }
+      },
+      "probability": [
+        {
+          "n": 115,
+          "mean": 0.015172271010771751,
+          "observed": 0.0
+        },
+        {
+          "n": 34,
+          "mean": 0.14846324480335182,
+          "observed": 0.11764705882352941
+        },
+        {
+          "n": 26,
+          "mean": 0.2537564247993569,
+          "observed": 0.23076923076923078
+        },
+        {
+          "n": 34,
+          "mean": 0.35715243036284194,
+          "observed": 0.29411764705882354
+        },
+        {
+          "n": 40,
+          "mean": 0.445554281253502,
+          "observed": 0.4
+        },
+        {
+          "n": 51,
+          "mean": 0.548231275816944,
+          "observed": 0.37254901960784315
+        },
+        {
+          "n": 33,
+          "mean": 0.6584990532647049,
+          "observed": 0.5757575757575758
+        },
+        {
+          "n": 31,
+          "mean": 0.7611301743900711,
+          "observed": 0.7419354838709677
+        },
+        {
+          "n": 47,
+          "mean": 0.8521503406430492,
+          "observed": 0.7872340425531915
+        },
+        {
+          "n": 65,
+          "mean": 0.9561552196695713,
+          "observed": 0.8615384615384616
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 32,
+          "hands": 8,
+          "onset_n": 32,
+          "onset_mae": 0.018749950329462486,
+          "ahead": 7,
+          "behind": 7,
+          "joint": 18
+        },
+        "ultima": {
+          "decisions": 33,
+          "hands": 8,
+          "onset_n": 33,
+          "onset_mae": 0.01818177579629282,
+          "ahead": 0,
+          "behind": 8,
+          "joint": 25
+        },
+        "final": {
+          "decisions": 35,
+          "hands": 8,
+          "onset_n": 35,
+          "onset_mae": 0.01809519813174275,
+          "ahead": 1,
+          "behind": 5,
+          "joint": 29
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 32,
+          "hands": 8,
+          "onset_n": 32,
+          "onset_mae": 0.018749950329462486,
+          "ahead": 7,
+          "behind": 7,
+          "joint": 18
+        },
+        "ultima": {
+          "decisions": 32,
+          "hands": 8,
+          "onset_n": 32,
+          "onset_mae": 0.018749950329462486,
+          "ahead": 0,
+          "behind": 7,
+          "joint": 25
+        },
+        "final": {
+          "decisions": 32,
+          "hands": 8,
+          "onset_n": 32,
+          "onset_mae": 0.018749950329462486,
+          "ahead": 1,
+          "behind": 4,
+          "joint": 27
+        }
+      },
+      "refused": {
+        "target": {
+          "detenci\u00f3n plausible": 19,
+          "tejido sin respaldo": 65,
+          "fuera del intervalo de rescate": 7,
+          "sin seguimiento": 2
+        },
+        "long": {
+          "detenci\u00f3n plausible": 16,
+          "tejido sin respaldo": 35,
+          "fuera del intervalo de rescate": 1,
+          "discrepancia entre lectores": 1,
+          "lado incierto": 1
+        },
+        "controls": {
+          "detenci\u00f3n plausible": 53,
+          "tejido sin respaldo": 223,
+          "final sin respaldo": 2,
+          "sin seguimiento": 2,
+          "lado incierto": 3,
+          "fuera del intervalo de rescate": 1,
+          "discrepancia entre lectores": 1
+        }
+      },
+      "alarms": {
+        "detenida / estable / 28": 2,
+        "detenida / descenso / 28": 1
+      },
+      "physics_changes": 0
+    },
+    "replica": {
+      "pairs": {
+        "pairs": 192,
+        "observed": 192,
+        "previa": {
+          "higher": 161,
+          "tie": 0,
+          "lower": 31,
+          "gap": 0.21816032161896284
+        },
+        "ultima": {
+          "higher": 162,
+          "tie": 0,
+          "lower": 30,
+          "gap": 0.22903583022924726
+        },
+        "normal": {
+          "higher": 166,
+          "tie": 0,
+          "lower": 26,
+          "gap": 0.24980177077279883
+        },
+        "doble": {
+          "higher": 165,
+          "tie": 0,
+          "lower": 27,
+          "gap": 0.24680374361474625
+        },
+        "pares": {
+          "higher": 163,
+          "tie": 0,
+          "lower": 29,
+          "gap": 0.2441283832461634
+        },
+        "ambos": {
+          "higher": 164,
+          "tie": 0,
+          "lower": 28,
+          "gap": 0.25368560066707785
+        },
+        "conjunto": {
+          "higher": 165,
+          "tie": 0,
+          "lower": 27,
+          "gap": 0.24860487457519656
+        },
+        "anterior_paired_success": 12,
+        "ultima_paired_success": 13,
+        "final_paired_success": 19
+      },
+      "profiles": 480,
+      "n_target": 128,
+      "profile_target": 128,
+      "clock_if_forced": {
+        "normal": {
+          "mae": 0.8380772995741177,
+          "bias": -0.5836893637356193,
+          "hit": 72,
+          "brier": 0.1702951450997598
+        },
+        "doble": {
+          "mae": 0.8609181851417562,
+          "bias": -0.6148905553697981,
+          "hit": 69,
+          "brier": 0.17572657664627506
+        },
+        "pares": {
+          "mae": 0.5307741038634305,
+          "bias": -0.17983408438769496,
+          "hit": 78,
+          "brier": 0.16396583158330114
+        },
+        "ambos": {
+          "mae": 0.655558857886387,
+          "bias": -0.2903787088133506,
+          "hit": 69,
+          "brier": 0.16753780749051714
+        },
+        "conjunto": {
+          "mae": 0.7642951624550454,
+          "bias": -0.4764292793796237,
+          "hit": 73,
+          "brier": 0.16787430140877746
+        }
+      },
+      "probability": [
+        {
+          "n": 115,
+          "mean": 0.016629868360372006,
+          "observed": 0.017391304347826087
+        },
+        {
+          "n": 27,
+          "mean": 0.15408537020807422,
+          "observed": 0.14814814814814814
+        },
+        {
+          "n": 30,
+          "mean": 0.2506378551144684,
+          "observed": 0.36666666666666664
+        },
+        {
+          "n": 29,
+          "mean": 0.3428016657643531,
+          "observed": 0.2413793103448276
+        },
+        {
+          "n": 27,
+          "mean": 0.4484072165718217,
+          "observed": 0.3333333333333333
+        },
+        {
+          "n": 53,
+          "mean": 0.5525613634801785,
+          "observed": 0.4339622641509434
+        },
+        {
+          "n": 47,
+          "mean": 0.6370507082318796,
+          "observed": 0.5319148936170213
+        },
+        {
+          "n": 40,
+          "mean": 0.7588180247476086,
+          "observed": 0.5
+        },
+        {
+          "n": 59,
+          "mean": 0.8503437480157746,
+          "observed": 0.711864406779661
+        },
+        {
+          "n": 53,
+          "mean": 0.9462695801025549,
+          "observed": 0.9245283018867925
+        }
+      ],
+      "numeric_target": {
+        "anterior": {
+          "decisions": 19,
+          "hands": 5,
+          "onset_n": 19,
+          "onset_mae": 0.0035088656241434955,
+          "ahead": 3,
+          "behind": 3,
+          "joint": 13
+        },
+        "ultima": {
+          "decisions": 19,
+          "hands": 5,
+          "onset_n": 19,
+          "onset_mae": 0.0035088723165948607,
+          "ahead": 3,
+          "behind": 2,
+          "joint": 14
+        },
+        "final": {
+          "decisions": 24,
+          "hands": 5,
+          "onset_n": 24,
+          "onset_mae": 0.002777894337972172,
+          "ahead": 3,
+          "behind": 0,
+          "joint": 21
+        }
+      },
+      "common": {
+        "anterior": {
+          "decisions": 17,
+          "hands": 5,
+          "onset_n": 17,
+          "onset_mae": 0.003921662124933115,
+          "ahead": 3,
+          "behind": 3,
+          "joint": 11
+        },
+        "ultima": {
+          "decisions": 17,
+          "hands": 5,
+          "onset_n": 17,
+          "onset_mae": 0.003921662124933115,
+          "ahead": 3,
+          "behind": 2,
+          "joint": 12
+        },
+        "final": {
+          "decisions": 17,
+          "hands": 5,
+          "onset_n": 17,
+          "onset_mae": 0.003921662124933115,
+          "ahead": 3,
+          "behind": 0,
+          "joint": 14
+        }
+      },
+      "refused": {
+        "target": {
+          "tejido sin respaldo": 58,
+          "detenci\u00f3n plausible": 35,
+          "fuera del intervalo de rescate": 9,
+          "discrepancia entre lectores": 2
+        },
+        "long": {
+          "tejido sin respaldo": 37,
+          "detenci\u00f3n plausible": 16,
+          "lado incierto": 5,
+          "fuera del intervalo de rescate": 2,
+          "discrepancia entre lectores": 2
+        },
+        "controls": {
+          "tejido sin respaldo": 210,
+          "detenci\u00f3n plausible": 70,
+          "fuera del intervalo de rescate": 1,
+          "lado incierto": 2,
+          "discrepancia entre lectores": 1
+        }
+      },
+      "alarms": {
+        "detenida / descenso / 28": 1,
+        "detenida / descenso / 18": 2,
+        "detenida / estable / 28": 1
+      },
+      "physics_changes": 0
+    }
+  },
+  "hands": {
+    "30501001": {
+      "anterior": {
+        "joint": 0,
+        "valid": 5,
+        "useful": 0,
+        "fp": 1,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 6,
+        "useful": 0,
+        "fp": 1,
+        "under": 0
+      },
+      "final": {
+        "joint": 3,
+        "valid": 7,
+        "useful": 3,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501002": {
+      "anterior": {
+        "joint": 0,
+        "valid": 1,
+        "useful": 0,
+        "fp": 1,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 1,
+        "under": 0
+      },
+      "final": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501003": {
+      "anterior": {
+        "joint": 6,
+        "valid": 7,
+        "useful": 6,
+        "fp": 2,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 7,
+        "valid": 7,
+        "useful": 7,
+        "fp": 2,
+        "under": 0
+      },
+      "final": {
+        "joint": 7,
+        "valid": 7,
+        "useful": 7,
+        "fp": 1,
+        "under": 0
+      }
+    },
+    "30501004": {
+      "anterior": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 1,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501005": {
+      "anterior": {
+        "joint": 0,
+        "valid": 2,
+        "useful": 0,
+        "fp": 1,
+        "under": 2
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 2,
+        "useful": 0,
+        "fp": 0,
+        "under": 2
+      },
+      "final": {
+        "joint": 0,
+        "valid": 2,
+        "useful": 0,
+        "fp": 0,
+        "under": 2
+      }
+    },
+    "30501006": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501007": {
+      "anterior": {
+        "joint": 5,
+        "valid": 11,
+        "useful": 5,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 10,
+        "valid": 11,
+        "useful": 10,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 11,
+        "valid": 12,
+        "useful": 11,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501008": {
+      "anterior": {
+        "joint": 3,
+        "valid": 4,
+        "useful": 3,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 3,
+        "valid": 4,
+        "useful": 3,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 4,
+        "valid": 4,
+        "useful": 4,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501009": {
+      "anterior": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 1,
+        "valid": 1,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501010": {
+      "anterior": {
+        "joint": 2,
+        "valid": 2,
+        "useful": 2,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 2,
+        "valid": 2,
+        "useful": 2,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 2,
+        "valid": 2,
+        "useful": 2,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30501011": {
+      "anterior": {
+        "joint": 0,
+        "valid": 10,
+        "useful": 0,
+        "fp": 4,
+        "under": 10
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 9,
+        "useful": 0,
+        "fp": 4,
+        "under": 9
+      },
+      "final": {
+        "joint": 0,
+        "valid": 8,
+        "useful": 0,
+        "fp": 2,
+        "under": 8
+      }
+    },
+    "30501012": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502001": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502002": {
+      "anterior": {
+        "joint": 1,
+        "valid": 3,
+        "useful": 1,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 3,
+        "valid": 5,
+        "useful": 3,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 5,
+        "valid": 7,
+        "useful": 5,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502003": {
+      "anterior": {
+        "joint": 9,
+        "valid": 9,
+        "useful": 9,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 7,
+        "valid": 7,
+        "useful": 7,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 7,
+        "valid": 7,
+        "useful": 7,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502004": {
+      "anterior": {
+        "joint": 0,
+        "valid": 1,
+        "useful": 0,
+        "fp": 1,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 1,
+        "useful": 0,
+        "fp": 1,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 1,
+        "useful": 0,
+        "fp": 1,
+        "under": 0
+      }
+    },
+    "30502005": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502006": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502007": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502008": {
+      "anterior": {
+        "joint": 2,
+        "valid": 4,
+        "useful": 2,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 2,
+        "valid": 4,
+        "useful": 2,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 7,
+        "valid": 7,
+        "useful": 7,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502009": {
+      "anterior": {
+        "joint": 1,
+        "valid": 2,
+        "useful": 1,
+        "fp": 2,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 2,
+        "valid": 2,
+        "useful": 2,
+        "fp": 2,
+        "under": 0
+      },
+      "final": {
+        "joint": 2,
+        "valid": 2,
+        "useful": 2,
+        "fp": 2,
+        "under": 0
+      }
+    },
+    "30502010": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502011": {
+      "anterior": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      },
+      "final": {
+        "joint": 0,
+        "valid": 0,
+        "useful": 0,
+        "fp": 0,
+        "under": 0
+      }
+    },
+    "30502012": {
+      "anterior": {
+        "joint": 0,
+        "valid": 7,
+        "useful": 0,
+        "fp": 3,
+        "under": 7
+      },
+      "ultima": {
+        "joint": 0,
+        "valid": 7,
+        "useful": 2,
+        "fp": 4,
+        "under": 7
+      },
+      "final": {
+        "joint": 0,
+        "valid": 2,
+        "useful": 0,
+        "fp": 1,
+        "under": 2
+      }
+    }
+  }
+}

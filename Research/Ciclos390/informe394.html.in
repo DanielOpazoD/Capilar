@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Capilar 394 · Laboratorio del T90</title>
+<style>
+:root{--ink:#173747;--sub:#4b6572;--dim:#edf4f4;--line:#d5e2e3;--teal:#006f65;--violet:#6350ad;--amber:#945201;--light:#e7f5f2;--red:#9a352a;font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f3f7f7}
+*{box-sizing:border-box}body{margin:auto}header,main,footer{max-width:1170px;margin:auto;padding:0 24px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(28px,4vw,43px);margin-bottom:10px}h2{font-size:clamp(21px,3vw,28px)}h3{font-size:18px}
+small,label,p,footer,summary{color:var(--sub)}p{max-width:85ch}small{display:block;font-size:13px}footer{font-size:14px;margin-block:22px 42px}
+header,.row,.controls,.brand,.line,.legend,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}header{padding-block:16px;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:740;color:var(--ink);letter-spacing:-.6px}
+a{color:var(--teal);text-underline-offset:4px;font-size:14px;font-weight:620}.bar{gap:20px}.intro{margin:28px 0 20px}
+section{background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:20px;overflow:hidden}
+.pad{padding:22px 24px}.pad+.pad{border-top:1px solid var(--line)}.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--teal);margin-bottom:6px}
+select,button{line-height:1.3;font-family:inherit;font-size:14px;font-weight:580;color:var(--ink);padding:9px 12px;background:#fff;border:1px solid #b9cccf;min-height:40px;border-radius:8px;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal);background:var(--dim)}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #249297;outline-offset:3px}
+button[aria-pressed=true],button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.primary:hover{background:#00574e}button[hidden]{display:none}
+label{display:grid;gap:5px;font-size:13px;min-width:0}label>select{width:100%}
+.controls{gap:12px;align-items:end}.controls>*{flex:1;min-width:130px}.controls .wide{flex:1.4}.line{gap:6px;flex-wrap:nowrap}.line select{min-width:0;flex:1}
+.arrow{width:37px;min-width:37px;padding:0;font-size:18px}.top{margin-top:16px}.sp{margin-top:10px}.below{margin-bottom:16px}
+#counter{font-weight:600;color:var(--teal)}.subtle{background:#f9fbfb}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.comparison article{padding-left:13px;border-left:4px solid var(--teal);min-width:0}.comparison article+article{border-color:var(--violet)}.comparison article b{color:var(--teal);font-size:14px}.comparison article+article b{color:var(--violet)}
+.big{font-size:clamp(19px,2.2vw,25px);letter-spacing:-.04em;font-weight:690}.metric{font-size:14px;color:var(--sub)}
+.plot{width:100%;margin-top:8px}.plot svg{display:block;width:100%;touch-action:pan-y;user-select:none}.legend{font-size:13px;color:var(--sub);column-gap:18px;row-gap:5px}.legend span:before{display:inline-block;content:"";border-top:3px solid currentColor;width:18px;vertical-align:middle;margin-right:6px}
+.legend span.dashed:before{border-top-style:dashed}.a{color:var(--teal)}.b{color:var(--violet)}.amber{color:var(--amber)}.bad{color:var(--red)}
+input[type=range]{accent-color:var(--teal);width:100%;margin:0;min-height:27px;cursor:ew-resize}.scrub{display:grid;grid-template-columns:65px 1fr;gap:12px;align-items:center;font-size:14px;font-weight:670}
+.note{background:#edf4f7;color:#284857;border-radius:8px;font-size:14px;padding:12px 15px}.note.alert{background:#fff3df;color:#7a4405}
+summary{cursor:pointer;font-weight:620;font-size:14px}details{margin-top:14px}details>small{margin-top:10px}details[open] summary{margin-bottom:12px}
+code{font-size:12px;overflow-wrap:anywhere}#probes{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
+.muted{color:var(--sub)}.numbers,td,.big,output,#probe{font-variant-numeric:tabular-nums}
+table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:600;color:var(--sub);text-align:right}
+th:first-child,td:first-child{text-align:left}tr:last-of-type td{border-bottom:0}.highlight td{background:var(--light);color:#07574f;font-weight:650}
+.scroller{overflow-x:auto;overscroll-behavior-inline:contain}.scrollnote{display:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.cards>div{padding:13px 15px;border-radius:10px;background:#eff5f5}.cards b{display:block;font-size:clamp(21px,2.6vw,30px);font-weight:675;letter-spacing:-.03em;margin:4px 0}
+#sweep{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#sweep button{text-align:left}#sweep button small{color:inherit;font-size:12px;margin-bottom:4px;font-weight:500}
+@media(max-width:850px){.controls{display:grid;grid-template-columns:1fr 1fr}.controls>*{min-width:0}.wide:first-child{grid-column:span 2}.cards{grid-template-columns:repeat(2,1fr)}#sweep{grid-template-columns:repeat(2,1fr)}.scrollnote{display:block;margin-bottom:6px}.scroller :is(td,th):first-child{position:sticky;left:0;background:#fff}.scroller tr.highlight td:first-child{background:var(--light)}}
+@media(max-width:600px){header,main,footer{padding-inline:13px}header{padding-block:11px}.bar{gap:10px}.bar a{font-size:13px}.intro{margin-block:21px 14px}.intro p{font-size:14px}.pad{padding:16px 13px}.brand{font-size:17px;gap:7px}header small{display:none}.controls{gap:9px}select,button{font-size:13px;padding:8px;min-height:42px}.comparison{gap:10px}.comparison article{padding-left:9px}.comparison article b,.metric,small{font-size:12px}.comparison article .big{font-size:18px}.cards{gap:7px}.cards>div{padding:11px 10px}.cards b{font-size:21px}.legend{font-size:12px;column-gap:10px}.legend span:before{width:13px}.note{padding:11px 12px;font-size:13px}.legendbar{align-items:start;flex-direction:column-reverse}.row{gap:12px}th,td{padding:10px 8px}.sp{margin-top:9px}.top{margin-top:14px}.bar small{display:none}#probes{font-size:13px}.plot+small{font-size:12px}.jumps{flex-wrap:wrap}.jumps button{font-size:12px;min-height:34px;padding:6px}.switch{align-items:end}.switch label{min-width:0;flex:1}.switch button{max-width:48%}.pad{padding-block:13px}.legendbar label{display:flex;align-items:center;justify-content:space-between;width:100%}.legendbar label select{max-width:69%}.intro p{font-size:13px}.intro{margin-block:17px 12px}}
+@media(max-width:365px){.controls{grid-template-columns:minmax(0,1fr)}.wide:first-child{grid-column:auto}.comparison{grid-template-columns:1fr}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006f65"/><path d="M6 23C16 23 11 9 23 9" stroke="#fff" fill="none" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="9" r="2.4" fill="#9df1db"/></svg>Capilar 394</div>
+<div class="bar"><a href="Limite394.html">Ver cuadros</a><a href="#results">Ver rendimiento ↓</a></div></header>
+<main>
+<div class="intro"><div class="kicker" id="counter"></div>
+<h1>Una mano, distintas grabaciones</h1>
+<p>Compara dos videos simulados del mismo pulpejo. Cambia una condición y observa si el modelo sigue detectando cuándo se recupera el 90 % del color.</p></div>
+<section id="lab">
+<div class="pad">
+<div class="row"><h2>Resultado de Capilar 394</h2><div class="line jumps">
+<button id="alarm" hidden>Falso positivo</button><button id="rescue" hidden>Acierto nuevo</button><button id="identical" class="primary" hidden>MP4 idénticos</button>
+</div></div>
+<div class="controls top">
+<div class="wide"><label for="hand">Mano</label><div class="line" style="margin-top:5px"><button class="arrow" id="back" aria-label="Mano anterior">‹</button><select id="hand" aria-label="Mano"></select><button class="arrow" id="next" aria-label="Mano siguiente">›</button></div></div>
+<label>Trayectoria A<select id="event"></select></label>
+<label>Luz en A<select id="light"><option value="estable">Estable</option><option value="descenso">En descenso</option></select></label>
+<label>Movimiento en A<select id="motion"><option value="0">Propio</option><option value="1">Adicional</option></select></label>
+<label>Compresión en A<select id="crf"><option value="18">Menor · CRF 18</option><option value="28">Mayor · CRF 28</option></select></label>
+</div>
+<div class="row top switch">
+<label>¿Qué cambia en B?<select id="contrast">
+<option value="case">Desenlace</option><option value="family">Tipo de recuperación</option>
+<option value="light">Iluminación</option><option value="motion">Movimiento</option>
+<option value="crf">Compresión</option><option value="duplicate">Mismo archivo</option></select></label>
+<button id="zoom" aria-label="Alternar entre el tramo final y toda la curva" aria-pressed="true">Ver toda la curva</button></div>
+</div>
+<div class="pad subtle">
+<div class="comparison" id="cards" aria-live="polite"></div>
+<div class="note top" id="reason"></div>
+</div>
+<div class="pad">
+<div class="row legendbar"><div class="legend" id="legend"></div>
+<label>Curvas<select id="view" aria-label="Curvas que se muestran"><option value="pair">Dos videos · 394</option><option value="models">A · 388 y 394</option><option value="fit">A · Dos hipótesis</option><option value="trace">Señal auxiliar de cruce</option></select></label></div>
+<div id="plot" class="plot"></div>
+<div class="scrub"><output id="time" for="slider"></output><input id="slider" aria-label="Segundos desde la retirada" type="range" min="0" max="37" value="30"></div>
+<div id="probe" class="legend"></div><small id="explain" class="top"></small>
+<details><summary>Inspeccionar los dos registros</summary><div id="probes"></div></details>
+<details id="variations"><summary>Ver las ocho grabaciones de esta trayectoria</summary><div id="sweep"></div>
+<small>Selecciona una grabación para convertirla en A. CRF es el factor de calidad del códec. Un valor más alto indica mayor compresión.</small></details>
+</div>
+</section>
+<section id="results">
+<div class="pad"><div class="row"><h2>Rendimiento por grupo</h2>
+<label>Videos incluidos<select id="group"></select></label></div>
+<div class="cards numbers" id="totals"></div>
+<div id="summary" class="note top"></div>
+<div class="top"><small class="scrollnote">Desliza la tabla para ver las columnas restantes →</small><div id="table" class="scroller"></div></div>
+<p class="metric top">La cobertura cuenta las cifras emitidas tras el cruce. Un acierto exige error inferior a 0,5 s y una clasificación correcta respecto a los 8 s. El error medio absoluto incluye solo las cifras emitidas tras el cruce.</p>
+<details><summary>Entender los controles y las abstenciones</summary>
+<small>El simulador también genera recuperaciones detenidas por debajo del 90 % y videos sin evento. Una respuesta en esos controles cuenta como falso positivo. Las confirmaciones anteriores al cruce programado se contabilizan por separado. Un caso sin respuesta sigue en el denominador. Los grupos definidos por duración solo incluyen recuperaciones. El botón «Acierto nuevo» señala un acierto puntual de 394 que 376 no obtuvo.</small></details>
+</div>
+<div class="pad"><h3>¿Dónde cambia el resultado?</h3>
+<p class="metric sp">Cada fila resume Capilar 394. Pulsa en un grupo para comparar los cuatro lectores. Una grabación puede aparecer en varias filas.</p>
+<div class="scroller top" id="groups"></div>
+</div></section>
+<a href="Limite394.html">Comparar los cuadros del MP4 →</a> <a href="#lab">Volver a las curvas ↑</a>
+</main>
+<footer>Capilar 390–394 · Laboratorio sin conexión. Las grabaciones de una misma mano están correlacionadas. Uso de investigación sin validación clínica.</footer>
+<script>
+"use strict";
+const cases=__CASES__;
+const $=id=>document.getElementById(id);
+const fmt=(v,n=2)=>v==null?'—':v.toFixed(n).replace('.',',');
+const sec=v=>v==null?'—':fmt(v)+' s', pct=v=>v==null?'—':fmt(100*v,1)+' %';
+const ratio=(v,n)=>n?v+' / '+n:'—', average=vs=>vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null;
+const escapeHTML=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+
+const families={hill:'Hill',doble:'Doble',nula:'Sin evento'};
+const version=['376','382','388','394'];
+const signature=r=>[r.seed,r.family,r.case,r.light,r.motion,r.crf].join('_');
+const refs=new Map(cases.map(r=>[signature(r),r])), hands=[...new Set(cases.map(r=>r.seed))];
+const sha=new Map();
+for(const r of cases){
+ if(!sha.has(r.sha))sha.set(r.sha,[]);
+ sha.get(r.sha).push(r);
+}
+const sameFile=r=>sha.get(r.sha).find(t=>t.case!==r.case)||sha.get(r.sha).find(t=>t!==r);
+function alternate(r,field){
+ if(field==='duplicate')return sameFile(r);
+ const flip={case:['llega','detenida'],family:['hill','doble'],light:['estable','descenso'],motion:[0,1],crf:['18','28']}[field];
+ if(!flip.includes(r[field]))return;
+ return refs.get(signature({...r,[field]:flip[1-flip.indexOf(r[field])]}));
+}
+const condition=r=>({
+ case:r.case==='llega'?'Cruce':r.case==='detenida'?'Detención':'Sin evento',
+ family:families[r.family],light:r.light==='estable'?'Luz estable':'Luz en descenso',
+ motion:r.motion?'Movimiento adicional':'Movimiento propio',crf:'CRF '+r.crf
+});
+const profiles=[...new Set(cases.map(r=>r.family+'_'+r.case))];
+const first=cases.find(r=>r.valid&&r.T&&r.models[3].joint&&alternate(r,'case')?.valid)||cases.find(r=>r.T&&r.valid)||cases[0];
+const twins=cases.filter(r=>r.T&&sameFile(r));
+let A=first,B,zoom=true;
+$('counter').textContent=hands.length+' manos simuladas  ·  '+cases.length+' videos';
+$('hand').replaceChildren(...hands.map(s=>new Option(s,s)));
+$('event').replaceChildren(...profiles.map(k=>{
+ const [family,event]=k.split('_');
+ return new Option(families[family]+(family==='nula'?'':event==='llega'?' · Cruce':' · Detención'),k);
+}));
+function read(model){
+ if(model.side===null)return 'Sin respuesta';
+ if(model.side===1)return '≥8 s';
+ return sec(model.t)+(model.side===0?' · Lado incierto':'');
+}
+function outcome(r){
+ if(r.T)return 'T90 simulado de '+sec(r.T);
+ if(r.case==='detenida')return 'Se detiene al '+pct(r.limit);
+ return 'Sin evento simulado';
+}
+function card(r,label){
+ const m=r.models[3];
+ const which=$('contrast').value==='duplicate'?'case':$('contrast').value;
+ const status=m.controlFP?'Falso positivo':m.early?'Confirmación anticipada':m.under?'Subestima ≥8 s':m.over?'Sobrestima el tramo':m.long?'Reconoce ≥8 s':m.joint?'Acierto':m.valid?'Fuera del criterio':!r.T?'Control sin alarma':'Abstención';
+ return '<article><b>'+label+' · '+condition(r)[which]+'</b><div class="big">'+read(m)+'</div><div class="metric">'+outcome(r)+'</div><small class="'+(m.controlFP||m.under||m.over||m.early?'bad':'')+'">'+status+(m.valid?' · Error '+sec(m.error):'')+'</small><small>'+escapeHTML(r.decision)+'</small></article>';
+}
+function fileDetail(r,label){
+ const vals=condition(r);
+ const signals=r.valid?'<p>Perfil disponible · Desfase de retirada '+fmt(r.delta,3)+' s</p><p>Probabilidad de cruce de la red · '+pct(r.conjunto_event)+'</p><p>Ajuste predominante · '+escapeHTML(r.hypothesis)+'</p><p>Peso del cruce en el ajuste · '+pct(r.fit_cross)+'</p><p>Señal auxiliar al final · '+pct(r.conjunto_ended)+'</p>':'<p>Sin perfil disponible para predecir.</p>';
+ return '<div><strong>'+label+' · '+escapeHTML(r.seed)+'</strong><p>'+Object.values(vals).join(' · ')+'</p>'+signals+'<p class="sp">'+version.map((v,i)=>v+' · '+read(r.models[i])).join('<br>')+'</p><p class="sp">Archivo</p><code>'+escapeHTML(r.key)+'.mp4</code><p>SHA-256</p><code>'+escapeHTML(r.sha)+'</code></div>';
+}
+function inspect(){
+ const same=A.sha===B.sha, m=A.models[3], n=B.models[3], missing=!A.valid||!B.valid;
+ let msg;
+ if(same){
+  msg=A.case===B.case?'Ambos MP4 tienen la misma huella SHA-256.':'Dos desenlaces simulados comparten exactamente el mismo MP4. La grabación por sí sola no permite distinguir cuál ocurrió.';
+ }else if($('contrast').value==='case'){
+  msg='Las dos versiones comparten la evolución inicial. Una versión cruza el 90 % y la otra se detiene antes.';
+ }else{
+  msg='Se conservan la mano y el desenlace simulado. ';
+  if(m.valid&&n.valid)msg+='Las cifras internas difieren en '+sec(Math.abs(m.t-n.t))+'.';
+  else if((m.side!==null)!==(n.side!==null))msg+='Solo una versión recibe respuesta.';
+  else if(m.side===null)msg+='El modelo se abstiene en ambas grabaciones.';
+  else msg+='Compara las categorías que entrega el modelo.';
+ }
+ if(missing)msg+=' Se ocultan las predicciones de curva cuando falta el perfil.';
+ $('reason').textContent=msg;
+ $('reason').className='note top'+(same?' alert':'');
+ $('cards').innerHTML=card(A,'A')+card(B,'B');
+ $('probes').innerHTML=fileDetail(A,'A')+fileDetail(B,'B');
+ const related=cases.filter(r=>r.seed===A.seed&&r.family===A.family&&r.case===A.case);
+ $('sweep').replaceChildren(...related.map(r=>{
+  const btn=document.createElement('button');
+  btn.setAttribute('aria-pressed',String(r===A));
+  btn.innerHTML='<small>'+condition(r).light+' · CRF '+r.crf+'<br>'+condition(r).motion+'</small>'+read(r.models[3]);
+  btn.onclick=()=>choose(r);
+  return btn;
+ }));
+ render();
+}
+function choose(r,contrast=$('contrast').value){
+ A=r;
+ $('hand').value=r.seed;
+ $('event').value=r.family+'_'+r.case;
+ for(const k of ['light','motion','crf'])$(k).value=r[k];
+ for(const option of $('contrast').options)option.disabled=!alternate(r,option.value);
+ if(!alternate(r,contrast))contrast='light';
+ $('contrast').value=contrast;
+ B=alternate(r,contrast);
+ inspect();
+}
+function control(){
+ const [family,event]=$('event').value.split('_');
+ choose(refs.get(signature({seed:$('hand').value,family,case:event,light:$('light').value,motion:$('motion').value,crf:$('crf').value})));
+}
+for(const k of ['hand','event','light','motion','crf','contrast'])$(k).onchange=control;
+for(const [k,step] of [['back',-1],['next',1]])$(k).onclick=()=>choose(refs.get(signature({...A,seed:hands[(hands.indexOf(A.seed)+step+hands.length)%hands.length]})));
+function jump(id,items,contrast){
+ if(!items.length)return;
+ let i=0;
+ $(id).hidden=false;
+ $(id).onclick=()=>{
+  $('view').value='pair';
+  choose(items[i++%items.length],contrast);
+  if(id==='identical')$('probe').parentElement.querySelector('details').open=true;
+ };
+}
+jump('identical',twins,'duplicate');
+jump('alarm',cases.filter(r=>r.models[3].controlFP),'case');
+jump('rescue',cases.filter(r=>r.models[3].joint&&!r.models[0].joint),'case');
+const teal='#006f65',purple='#6350ad',navy='#1b4057',orange='#a05500';
+function lines(){
+ const a=[A,'multi','A · 394',teal], b=[B,'multi','B · 394',purple];
+ const targetA=[A,'target','Simulación A',navy,true],targetB=[B,'target','Simulación B',orange,true];
+ let list=[targetA,targetB,b,a];
+ switch($('view').value){
+  case 'models': list=[targetA,[A,'prior','A · 388',purple],a];break;
+  case 'fit': list=[targetA,[A,'fit','Si cruza',teal],[A,'stalled','Si se detiene',purple]];break;
+  case 'trace': list=[[A,'trace','A · Cruce',teal],[B,'trace','B · Cruce',purple]];break;
+  default:
+   if(String(A.curves.target)===String(B.curves.target)){
+    list=[[A,'target','Simulación A y B',navy,true],b,a];
+   }
+ }
+ return list.filter(([r,key])=>r.curves[key]).map(([r,key,name,color,dash])=>({
+  vs:r.curves[key],label:name,c:color,dash,offset:key==='target'?0:r.delta
+ }));
+}
+function sample(line,t){
+ const u=(t-line.offset-.5)*4;
+ if(u<0||u>37)return null;
+ const i=Math.floor(u);
+ return line.vs[i]+(u-i)*(line.vs[Math.ceil(u)]-line.vs[i]);
+}
+function render(){
+ const l=lines(),trace=$('view').value==='trace', focus=zoom&&!trace;
+ const shared=['pair','trace'].includes($('view').value)&&A.valid&&B.valid&&A.delta===B.delta&&String(A.curves[trace?'trace':'multi'])===String(B.curves[trace?'trace':'multi']);
+ if(shared){
+  l.pop();
+  Object.assign(l[l.length-1],{label:trace?'A y B · Cruce':'A y B · 394',c:teal});
+ }
+ const w=$('plot').clientWidth, narrow=w<560, h=narrow?230:275;
+ const x0=zoom?4:.5,x1=10,y0=focus?65:0,y1=100;
+ const left=39,right=w-16,bottom=h-29,top=13;
+ const X=t=>left+(right-left)*(t-x0)/(x1-x0),Y=v=>top+(bottom-top)*(y1-v)/(y1-y0);
+ const t=+.5+Number($('slider').value)*.25;
+ const txt=(x,y,s,anchor='end',color='#526c78')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+anchor+'" font-size="12">'+s+'</text>';
+ let drawing='<defs><clipPath id="frame"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/></clipPath></defs>';
+ for(const y of focus?[70,80,90,100]:[0,25,50,75,100]){
+  drawing+='<path d="M'+left+' '+Y(y)+'H'+right+'" stroke="#d5e2e3"/>'+txt(left-7,Y(y)+4,y+'%');
+ }
+ for(let x=zoom?4:1;x<=10;x++){
+  if(narrow&&x%2)continue;
+  drawing+=txt(X(x),bottom+20,x+' s','middle');
+ }
+ drawing+='<g clip-path="url(#frame)">';
+ if(!trace){
+  drawing+='<path d="M'+left+' '+Y(90)+'H'+right+'" stroke="#75919a" stroke-dasharray="3 4"/>';
+ }
+ for(const d of l){
+  const points=d.vs.map((v,i)=>[X(.5+i*.25+d.offset),Y(v)].join(',')).join(' ');
+  drawing+='<polyline fill="none" stroke="'+d.c+'" points="'+points+'" stroke-width="'+(d.dash?2:2.8)+'" stroke-linecap="round" stroke-linejoin="round" '+(d.dash?'stroke-dasharray="5 5"':'')+'/>';
+ }
+ drawing+='<path d="M'+X(t)+' '+top+'V'+bottom+'" stroke="#587580"/>';
+ for(const d of l){
+  const v=sample(d,t);
+  if(v!=null)drawing+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" stroke="white" stroke-width="1.5" fill="'+d.c+'"/>';
+ }
+ drawing+='</g>';
+ if(!l.length)drawing+=txt((left+right)/2,h/2,'Sin curvas para esta vista','middle');
+ else if(!l.some(d=>d.vs.some(y=>y>=y0&&y<=y1)))drawing+=txt((left+right)/2,h/2,'Fuera del rango ampliado','middle');
+ $('plot').innerHTML='<svg role="img" aria-label="'+(trace?'Estimación auxiliar de cruce':'Recuperación cromática')+' en función del tiempo desde la retirada" viewBox="0 0 '+w+' '+h+'">'+drawing+'</svg>';
+ $('legend').innerHTML=l.map(d=>'<span class="'+(d.dash?'dashed':'')+'" style="color:'+d.c+'">'+d.label+'</span>').join('');
+ $('time').value=sec(t);
+ $('probe').innerHTML=l.map(d=>'<b style="color:'+d.c+'">'+d.label+' '+(sample(d,t)==null?'—':fmt(sample(d,t),1)+' %')+'</b>').join('');
+ const explanation={
+  pair:'La línea de puntos marca el 90 % de recuperación. Las curvas de la red pueden cruzarla aunque el lector decida abstenerse.',
+  models:'Ambas estimaciones usan la grabación A. La línea horizontal de puntos marca el 90 % de recuperación.',
+  fit:'Las dos hipótesis describen posibles finales de A a partir de la misma señal. Por sí solas no certifican que el color se haya recuperado.',
+  trace:'La red estima si el cruce ya habría ocurrido en cada ventana. Esta señal auxiliar usa el video completo y puede disminuir.'
+ };
+ $('explain').textContent=(shared?'Las dos predicciones coinciden y se dibujan juntas. ':'')+explanation[$('view').value]+' El tiempo parte de la retirada simulada. Las curvas estimadas se desplazan según la retirada detectada. Los puntos intermedios se interpolan.'+(A.case==='nula'?' En los controles sin evento no se define un porcentaje real de recuperación.':'');
+ $('plot').onclick=e=>{
+  const f=(e.clientX-$('plot').getBoundingClientRect().left-left)/(right-left);
+  $('slider').value=Math.round(4*(x0+f*(x1-x0)-.5));
+  render();
+ };
+}
+$('slider').oninput=render;
+$('view').onchange=render;
+$('zoom').onclick=()=>{
+ zoom=!zoom;
+ $('zoom').setAttribute('aria-pressed',String(zoom));
+ $('zoom').textContent=zoom?'Ver toda la curva':'Ver tramo final';
+ $('slider').min=zoom?14:0;
+ render();
+};
+$('slider').min=14;
+window.addEventListener('resize',render);
+const groups=[
+ ['Todos los videos',()=>true],['6 a <8 s',r=>r.T!=null&&r.T>=6&&r.T<8],['Desde 8 s',r=>r.T!=null&&r.T>=8],
+ ['Primera serie',r=>r.tag==='examen'],['Réplica',r=>r.tag==='replica'],
+ ['Hill',r=>r.family==='hill'],['Dos velocidades',r=>r.family==='doble'],
+ ['Luz estable',r=>r.light==='estable'],['Luz en descenso',r=>r.light==='descenso'],
+ ['Movimiento propio',r=>r.motion===0],['Movimiento adicional',r=>r.motion===1],
+ ['CRF 18',r=>r.crf==='18'],['CRF 28',r=>r.crf==='28'],
+ ['Con guante',r=>r.glove],['Sin guante',r=>!r.glove],
+ ['Detenciones',r=>r.case==='detenida'],['Sin evento',r=>r.case==='nula']
+].map(([name,match])=>[name,cases.filter(match)]).filter(([,rr])=>rr.length);
+function metrics(rr,k){
+ const ms=rr.map(r=>r.models[k]),count=field=>ms.filter(m=>m[field]).length;
+ const n=rr.filter(r=>r.T!=null).length,valid=count('valid'),controls=rr.length-n;
+ const prolonged=rr.filter(r=>r.T>=8).length;
+ return {n,controls,valid,prolonged,coverage:n?pct(valid/n):'—',fp:count('controlFP'),mae:average(ms.filter(m=>m.valid).map(m=>m.error)),
+         hits:count('joint'),under:count('under'),long:count('long'),useful:count('useful'),early:count('early')};
+}
+const htmlTable=(head,rows,selected)=>'<table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===selected?'highlight':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function report(){
+ const index=$('group').selectedIndex, rr=groups[index][1];
+ const results=version.map((v,i)=>metrics(rr,i)),a=results[0],b=results[3];
+ const cards=[['Cobertura puntual',b.coverage,ratio(b.valid,b.n)+' recuperaciones'],['Aciertos',ratio(b.hits,b.n),'Error <0,5 s y tramo correcto'],['Error medio',sec(b.mae),b.valid+' cifras'],['Falsos positivos',ratio(b.fp,b.controls),b.controls+' controles']];
+ $('totals').innerHTML=cards.map(([title,v,n])=>'<div><small>394 · '+title+'</small><b>'+v+'</b><small>'+n+'</small></div>').join('');
+ const common=rr.filter(r=>r.models[0].valid&&r.models[3].valid);
+ const mae=i=>sec(average(common.map(r=>r.models[i].error)));
+ const fp=rr.filter(r=>r.models[3].controlFP&&!r.models[0].controlFP).length;
+ $('summary').textContent=(a.n?(common.length?'Al comparar las mismas cifras ('+common.length+'), el error medio fue de '+mae(0)+' con 376 y '+mae(3)+' con 394. ':'En este grupo no hay cifras comunes a 376 y 394. '):'')+
+ (b.controls?'En los mismos controles, 394 registró '+fp+(fp===1?' falso positivo nuevo':' falsos positivos nuevos')+' frente a 376.':'Este grupo no incluye controles.');
+ const heading=['Cifras','Cobertura','Aciertos','Error medio','Reconoce ≥8 s','Subestima ≥8 s','Falsos positivos','Anticipaciones'];
+ const fields=m=>[ratio(m.valid,m.n),m.coverage,ratio(m.hits,m.n),sec(m.mae),ratio(m.long,m.prolonged),ratio(m.under,m.prolonged),ratio(m.fp,m.controls),ratio(m.early,m.n)];
+ $('table').innerHTML=htmlTable(['Lector',...heading],results.map((m,i)=>[version[i],...fields(m)]),3);
+ $('groups').innerHTML=htmlTable(['Grupo',...heading],groups.map(([name,items],i)=>['<button data-group="'+i+'" aria-pressed="'+(i===index)+'">'+name+'</button>',...fields(metrics(items,3))]),index);
+ for(const button of document.querySelectorAll('[data-group]'))button.onclick=()=>{
+  $('group').selectedIndex=Number(button.dataset.group);
+  report();
+  $('results').scrollIntoView();
+  $('group').focus({preventScroll:true});
+ };
+}
+$('group').replaceChildren(...groups.map(([k],i)=>new Option(k,i)));
+$('group').onchange=report;
+report();
+choose(first);
+</script>
+</body>
+</html>

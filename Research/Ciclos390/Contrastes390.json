@@ -1,0 +1,6542 @@
+{
+ "levels": {
+  "family": [
+   "hill",
+   "doble"
+  ],
+  "light": [
+   "estable",
+   "descenso"
+  ],
+  "motion": [
+   "0",
+   "1"
+  ],
+  "crf": [
+   "18",
+   "28"
+  ]
+ },
+ "models": {
+  "anterior": 376,
+  "final": 394
+ },
+ "events": {
+  "family": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      48,
+      22
+     ],
+     "pp": -13.542,
+     "interval": [
+      -23.958,
+      -3.646
+     ],
+     "plus": 9,
+     "minus": 35
+    },
+    "joint": {
+     "counts": [
+      22,
+      9
+     ],
+     "pp": -6.771,
+     "interval": [
+      -11.979,
+      -1.562
+     ],
+     "plus": 3,
+     "minus": 16
+    },
+    "useful": {
+     "counts": [
+      22,
+      9
+     ],
+     "pp": -6.771,
+     "interval": [
+      -11.979,
+      -1.562
+     ],
+     "plus": 3,
+     "minus": 16
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      14,
+      5
+     ],
+     "pp": -4.688,
+     "interval": [
+      -11.979,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 11
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 13,
+     "hands": 6,
+     "error": [
+      0.508163,
+      0.405255
+     ],
+     "bias": [
+      -0.275613,
+      -0.113285
+     ]
+    },
+    "commonBothModels": {
+     "n": 10,
+     "hands": 6,
+     "error": [
+      0.557372,
+      0.407782
+     ],
+     "bias": [
+      -0.270583,
+      -0.036237
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      47,
+      24
+     ],
+     "pp": -11.979,
+     "interval": [
+      -20.326,
+      -4.167
+     ],
+     "plus": 7,
+     "minus": 30
+    },
+    "joint": {
+     "counts": [
+      33,
+      17
+     ],
+     "pp": -8.333,
+     "interval": [
+      -16.146,
+      -0.521
+     ],
+     "plus": 6,
+     "minus": 22
+    },
+    "useful": {
+     "counts": [
+      33,
+      17
+     ],
+     "pp": -8.333,
+     "interval": [
+      -16.146,
+      -0.521
+     ],
+     "plus": 6,
+     "minus": 22
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      9,
+      3
+     ],
+     "pp": -3.125,
+     "interval": [
+      -7.292,
+      0.0
+     ],
+     "plus": 1,
+     "minus": 7
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 17,
+     "hands": 8,
+     "error": [
+      0.343803,
+      0.421536
+     ],
+     "bias": [
+      -0.041011,
+      -0.149609
+     ]
+    },
+    "commonBothModels": {
+     "n": 10,
+     "hands": 6,
+     "error": [
+      0.376031,
+      0.426566
+     ],
+     "bias": [
+      -0.186625,
+      -0.158553
+     ]
+    }
+   }
+  },
+  "light": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      30,
+      40
+     ],
+     "pp": 5.208,
+     "interval": [
+      -2.083,
+      11.458
+     ],
+     "plus": 22,
+     "minus": 12
+    },
+    "joint": {
+     "counts": [
+      15,
+      16
+     ],
+     "pp": 0.521,
+     "interval": [
+      -5.208,
+      6.25
+     ],
+     "plus": 11,
+     "minus": 10
+    },
+    "useful": {
+     "counts": [
+      15,
+      16
+     ],
+     "pp": 0.521,
+     "interval": [
+      -5.208,
+      6.25
+     ],
+     "plus": 11,
+     "minus": 10
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      8,
+      11
+     ],
+     "pp": 1.562,
+     "interval": [
+      -0.521,
+      3.646
+     ],
+     "plus": 5,
+     "minus": 2
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 18,
+     "hands": 7,
+     "error": [
+      0.5854,
+      0.519007
+     ],
+     "bias": [
+      -0.451147,
+      -0.349201
+     ]
+    },
+    "commonBothModels": {
+     "n": 13,
+     "hands": 6,
+     "error": [
+      0.495281,
+      0.422401
+     ],
+     "bias": [
+      -0.312078,
+      -0.190765
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      33,
+      38
+     ],
+     "pp": 2.604,
+     "interval": [
+      -4.167,
+      8.854
+     ],
+     "plus": 21,
+     "minus": 16
+    },
+    "joint": {
+     "counts": [
+      25,
+      25
+     ],
+     "pp": 0.0,
+     "interval": [
+      -6.25,
+      5.729
+     ],
+     "plus": 13,
+     "minus": 13
+    },
+    "useful": {
+     "counts": [
+      25,
+      25
+     ],
+     "pp": 0.0,
+     "interval": [
+      -6.25,
+      5.729
+     ],
+     "plus": 13,
+     "minus": 13
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      7
+     ],
+     "pp": 1.042,
+     "interval": [
+      -2.083,
+      3.125
+     ],
+     "plus": 5,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 17,
+     "hands": 8,
+     "error": [
+      0.329512,
+      0.34118
+     ],
+     "bias": [
+      -0.080566,
+      0.019172
+     ]
+    },
+    "commonBothModels": {
+     "n": 13,
+     "hands": 6,
+     "error": [
+      0.31458,
+      0.325302
+     ],
+     "bias": [
+      -0.190029,
+      -0.04511
+     ]
+    }
+   }
+  },
+  "motion": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      39,
+      31
+     ],
+     "pp": -4.167,
+     "interval": [
+      -9.375,
+      1.042
+     ],
+     "plus": 13,
+     "minus": 21
+    },
+    "joint": {
+     "counts": [
+      20,
+      11
+     ],
+     "pp": -4.688,
+     "interval": [
+      -9.896,
+      1.042
+     ],
+     "plus": 5,
+     "minus": 14
+    },
+    "useful": {
+     "counts": [
+      20,
+      11
+     ],
+     "pp": -4.688,
+     "interval": [
+      -9.896,
+      1.042
+     ],
+     "plus": 5,
+     "minus": 14
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      9,
+      10
+     ],
+     "pp": 0.521,
+     "interval": [
+      0.0,
+      1.562
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 18,
+     "hands": 8,
+     "error": [
+      0.545734,
+      0.621171
+     ],
+     "bias": [
+      -0.462803,
+      -0.469573
+     ]
+    },
+    "commonBothModels": {
+     "n": 13,
+     "hands": 7,
+     "error": [
+      0.449674,
+      0.550405
+     ],
+     "bias": [
+      -0.334846,
+      -0.343186
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      40,
+      31
+     ],
+     "pp": -4.688,
+     "interval": [
+      -10.417,
+      1.042
+     ],
+     "plus": 14,
+     "minus": 23
+    },
+    "joint": {
+     "counts": [
+      31,
+      19
+     ],
+     "pp": -6.25,
+     "interval": [
+      -10.417,
+      -2.604
+     ],
+     "plus": 7,
+     "minus": 19
+    },
+    "useful": {
+     "counts": [
+      31,
+      19
+     ],
+     "pp": -6.25,
+     "interval": [
+      -10.417,
+      -2.604
+     ],
+     "plus": 7,
+     "minus": 19
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      6,
+      6
+     ],
+     "pp": 0.0,
+     "interval": [
+      -2.083,
+      2.083
+     ],
+     "plus": 4,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 17,
+     "hands": 8,
+     "error": [
+      0.273145,
+      0.40852
+     ],
+     "bias": [
+      -0.120054,
+      -0.15152
+     ]
+    },
+    "commonBothModels": {
+     "n": 13,
+     "hands": 7,
+     "error": [
+      0.284129,
+      0.38921
+     ],
+     "bias": [
+      -0.186699,
+      -0.203702
+     ]
+    }
+   }
+  },
+  "crf": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      38,
+      32
+     ],
+     "pp": -3.125,
+     "interval": [
+      -9.375,
+      3.125
+     ],
+     "plus": 13,
+     "minus": 19
+    },
+    "joint": {
+     "counts": [
+      17,
+      14
+     ],
+     "pp": -1.562,
+     "interval": [
+      -6.25,
+      3.125
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "useful": {
+     "counts": [
+      17,
+      14
+     ],
+     "pp": -1.562,
+     "interval": [
+      -6.25,
+      3.125
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      10,
+      9
+     ],
+     "pp": -0.521,
+     "interval": [
+      -3.646,
+      2.604
+     ],
+     "plus": 3,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 19,
+     "hands": 8,
+     "error": [
+      0.49616,
+      0.555952
+     ],
+     "bias": [
+      -0.34548,
+      -0.303615
+     ]
+    },
+    "commonBothModels": {
+     "n": 16,
+     "hands": 8,
+     "error": [
+      0.435165,
+      0.478642
+     ],
+     "bias": [
+      -0.256232,
+      -0.178993
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      44,
+      27
+     ],
+     "pp": -8.854,
+     "interval": [
+      -16.146,
+      -2.604
+     ],
+     "plus": 10,
+     "minus": 27
+    },
+    "joint": {
+     "counts": [
+      32,
+      18
+     ],
+     "pp": -7.292,
+     "interval": [
+      -14.062,
+      -1.562
+     ],
+     "plus": 6,
+     "minus": 20
+    },
+    "useful": {
+     "counts": [
+      32,
+      18
+     ],
+     "pp": -7.292,
+     "interval": [
+      -14.062,
+      -1.562
+     ],
+     "plus": 6,
+     "minus": 20
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      7,
+      5
+     ],
+     "pp": -1.042,
+     "interval": [
+      -3.125,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 17,
+     "hands": 9,
+     "error": [
+      0.310914,
+      0.411702
+     ],
+     "bias": [
+      -0.173201,
+      -0.168989
+     ]
+    },
+    "commonBothModels": {
+     "n": 16,
+     "hands": 8,
+     "error": [
+      0.31128,
+      0.422903
+     ],
+     "bias": [
+      -0.164959,
+      -0.16502
+     ]
+    }
+   }
+  },
+  "family*light": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      22,
+      26,
+      8,
+      14
+     ],
+     "pp": 2.083,
+     "interval": [
+      -6.25,
+      10.417
+     ],
+     "plus": 13,
+     "minus": 11
+    },
+    "joint": {
+     "counts": [
+      10,
+      12,
+      5,
+      4
+     ],
+     "pp": -3.125,
+     "interval": [
+      -12.5,
+      6.25
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "useful": {
+     "counts": [
+      10,
+      12,
+      5,
+      4
+     ],
+     "pp": -3.125,
+     "interval": [
+      -12.5,
+      6.25
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      7,
+      7,
+      1,
+      4
+     ],
+     "pp": 3.125,
+     "interval": [
+      0.0,
+      7.292
+     ],
+     "plus": 4,
+     "minus": 1
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      22,
+      25,
+      11,
+      13
+     ],
+     "pp": -1.042,
+     "interval": [
+      -9.375,
+      8.333
+     ],
+     "plus": 12,
+     "minus": 13
+    },
+    "joint": {
+     "counts": [
+      15,
+      18,
+      10,
+      7
+     ],
+     "pp": -6.25,
+     "interval": [
+      -13.542,
+      1.042
+     ],
+     "plus": 6,
+     "minus": 12
+    },
+    "useful": {
+     "counts": [
+      15,
+      18,
+      10,
+      7
+     ],
+     "pp": -6.25,
+     "interval": [
+      -13.542,
+      1.042
+     ],
+     "plus": 6,
+     "minus": 12
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      4,
+      0,
+      3
+     ],
+     "pp": 4.167,
+     "interval": [
+      0.0,
+      10.417
+     ],
+     "plus": 5,
+     "minus": 1
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "family*motion": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      26,
+      22,
+      13,
+      9
+     ],
+     "pp": 0.0,
+     "interval": [
+      -12.5,
+      13.542
+     ],
+     "plus": 13,
+     "minus": 11
+    },
+    "joint": {
+     "counts": [
+      13,
+      9,
+      7,
+      2
+     ],
+     "pp": -1.042,
+     "interval": [
+      -10.417,
+      7.292
+     ],
+     "plus": 5,
+     "minus": 5
+    },
+    "useful": {
+     "counts": [
+      13,
+      9,
+      7,
+      2
+     ],
+     "pp": -1.042,
+     "interval": [
+      -10.417,
+      7.292
+     ],
+     "plus": 5,
+     "minus": 5
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      7,
+      7,
+      2,
+      3
+     ],
+     "pp": 1.042,
+     "interval": [
+      -7.292,
+      11.458
+     ],
+     "plus": 4,
+     "minus": 2
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      24,
+      23,
+      16,
+      8
+     ],
+     "pp": -7.292,
+     "interval": [
+      -20.833,
+      6.25
+     ],
+     "plus": 10,
+     "minus": 15
+    },
+    "joint": {
+     "counts": [
+      18,
+      15,
+      13,
+      4
+     ],
+     "pp": -6.25,
+     "interval": [
+      -19.792,
+      6.25
+     ],
+     "plus": 6,
+     "minus": 10
+    },
+    "useful": {
+     "counts": [
+      18,
+      15,
+      13,
+      4
+     ],
+     "pp": -6.25,
+     "interval": [
+      -19.792,
+      6.25
+     ],
+     "plus": 6,
+     "minus": 10
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      4,
+      5,
+      2,
+      1
+     ],
+     "pp": -2.083,
+     "interval": [
+      -8.333,
+      4.167
+     ],
+     "plus": 2,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "family*crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      29,
+      19,
+      9,
+      13
+     ],
+     "pp": 14.583,
+     "interval": [
+      5.208,
+      25.0
+     ],
+     "plus": 21,
+     "minus": 7
+    },
+    "joint": {
+     "counts": [
+      14,
+      8,
+      3,
+      6
+     ],
+     "pp": 9.375,
+     "interval": [
+      1.042,
+      17.708
+     ],
+     "plus": 12,
+     "minus": 3
+    },
+    "useful": {
+     "counts": [
+      14,
+      8,
+      3,
+      6
+     ],
+     "pp": 9.375,
+     "interval": [
+      1.042,
+      17.708
+     ],
+     "plus": 12,
+     "minus": 3
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      8,
+      6,
+      2,
+      3
+     ],
+     "pp": 3.125,
+     "interval": [
+      0.0,
+      7.292
+     ],
+     "plus": 4,
+     "minus": 1
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      29,
+      18,
+      15,
+      9
+     ],
+     "pp": 5.208,
+     "interval": [
+      -4.167,
+      14.583
+     ],
+     "plus": 14,
+     "minus": 9
+    },
+    "joint": {
+     "counts": [
+      21,
+      12,
+      11,
+      6
+     ],
+     "pp": 4.167,
+     "interval": [
+      -3.125,
+      12.5
+     ],
+     "plus": 11,
+     "minus": 7
+    },
+    "useful": {
+     "counts": [
+      21,
+      12,
+      11,
+      6
+     ],
+     "pp": 4.167,
+     "interval": [
+      -3.125,
+      12.5
+     ],
+     "plus": 11,
+     "minus": 7
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      4,
+      2,
+      1
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 2
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*motion": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      16,
+      14,
+      23,
+      17
+     ],
+     "pp": -4.167,
+     "interval": [
+      -15.625,
+      8.333
+     ],
+     "plus": 13,
+     "minus": 16
+    },
+    "joint": {
+     "counts": [
+      9,
+      6,
+      11,
+      5
+     ],
+     "pp": -3.125,
+     "interval": [
+      -15.625,
+      10.417
+     ],
+     "plus": 7,
+     "minus": 10
+    },
+    "useful": {
+     "counts": [
+      9,
+      6,
+      11,
+      5
+     ],
+     "pp": -3.125,
+     "interval": [
+      -15.625,
+      10.417
+     ],
+     "plus": 7,
+     "minus": 10
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      4,
+      4,
+      5,
+      6
+     ],
+     "pp": 1.042,
+     "interval": [
+      0.0,
+      3.125
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      18,
+      15,
+      22,
+      16
+     ],
+     "pp": -3.125,
+     "interval": [
+      -14.583,
+      8.333
+     ],
+     "plus": 14,
+     "minus": 17
+    },
+    "joint": {
+     "counts": [
+      15,
+      10,
+      16,
+      9
+     ],
+     "pp": -2.083,
+     "interval": [
+      -13.542,
+      10.417
+     ],
+     "plus": 10,
+     "minus": 12
+    },
+    "useful": {
+     "counts": [
+      15,
+      10,
+      16,
+      9
+     ],
+     "pp": -2.083,
+     "interval": [
+      -13.542,
+      10.417
+     ],
+     "plus": 10,
+     "minus": 12
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      2,
+      3,
+      4,
+      3
+     ],
+     "pp": -2.083,
+     "interval": [
+      -6.25,
+      0.0
+     ],
+     "plus": 3,
+     "minus": 5
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      17,
+      13,
+      21,
+      19
+     ],
+     "pp": 2.083,
+     "interval": [
+      -9.375,
+      13.542
+     ],
+     "plus": 12,
+     "minus": 11
+    },
+    "joint": {
+     "counts": [
+      9,
+      6,
+      8,
+      8
+     ],
+     "pp": 3.125,
+     "interval": [
+      -6.25,
+      13.542
+     ],
+     "plus": 8,
+     "minus": 5
+    },
+    "useful": {
+     "counts": [
+      9,
+      6,
+      8,
+      8
+     ],
+     "pp": 3.125,
+     "interval": [
+      -6.25,
+      13.542
+     ],
+     "plus": 8,
+     "minus": 5
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      3,
+      5,
+      7,
+      4
+     ],
+     "pp": -5.208,
+     "interval": [
+      -9.375,
+      -1.042
+     ],
+     "plus": 1,
+     "minus": 5
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      23,
+      10,
+      21,
+      17
+     ],
+     "pp": 9.375,
+     "interval": [
+      -5.208,
+      25.0
+     ],
+     "plus": 16,
+     "minus": 9
+    },
+    "joint": {
+     "counts": [
+      18,
+      7,
+      14,
+      11
+     ],
+     "pp": 8.333,
+     "interval": [
+      -3.125,
+      20.833
+     ],
+     "plus": 11,
+     "minus": 6
+    },
+    "useful": {
+     "counts": [
+      18,
+      7,
+      14,
+      11
+     ],
+     "pp": 8.333,
+     "interval": [
+      -3.125,
+      20.833
+     ],
+     "plus": 11,
+     "minus": 6
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      2,
+      3,
+      5,
+      2
+     ],
+     "pp": -4.167,
+     "interval": [
+      -8.333,
+      0.0
+     ],
+     "plus": 1,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "motion*crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "valid": {
+     "counts": [
+      22,
+      17,
+      16,
+      15
+     ],
+     "pp": 4.167,
+     "interval": [
+      -5.208,
+      13.542
+     ],
+     "plus": 13,
+     "minus": 9
+    },
+    "joint": {
+     "counts": [
+      11,
+      9,
+      6,
+      5
+     ],
+     "pp": 1.042,
+     "interval": [
+      -4.167,
+      6.25
+     ],
+     "plus": 5,
+     "minus": 4
+    },
+    "useful": {
+     "counts": [
+      11,
+      9,
+      6,
+      5
+     ],
+     "pp": 1.042,
+     "interval": [
+      -4.167,
+      6.25
+     ],
+     "plus": 5,
+     "minus": 4
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      4,
+      5,
+      5
+     ],
+     "pp": 1.042,
+     "interval": [
+      0.0,
+      3.125
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      24,
+      16,
+      20,
+      11
+     ],
+     "pp": -1.042,
+     "interval": [
+      -12.5,
+      10.417
+     ],
+     "plus": 10,
+     "minus": 10
+    },
+    "joint": {
+     "counts": [
+      18,
+      13,
+      14,
+      5
+     ],
+     "pp": -4.167,
+     "interval": [
+      -13.542,
+      5.208
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "useful": {
+     "counts": [
+      18,
+      13,
+      14,
+      5
+     ],
+     "pp": -4.167,
+     "interval": [
+      -13.542,
+      5.208
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      3,
+      3,
+      4,
+      2
+     ],
+     "pp": -2.083,
+     "interval": [
+      -6.25,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  }
+ },
+ "target": {
+  "family": {
+   "blocks": 128,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      34,
+      17
+     ],
+     "pp": -13.281,
+     "interval": [
+      -25.781,
+      -1.562
+     ],
+     "plus": 7,
+     "minus": 24
+    },
+    "joint": {
+     "counts": [
+      22,
+      9
+     ],
+     "pp": -10.156,
+     "interval": [
+      -17.969,
+      -3.125
+     ],
+     "plus": 3,
+     "minus": 16
+    },
+    "useful": {
+     "counts": [
+      22,
+      9
+     ],
+     "pp": -10.156,
+     "interval": [
+      -17.969,
+      -3.125
+     ],
+     "plus": 3,
+     "minus": 16
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 10,
+     "hands": 5,
+     "error": [
+      0.4188,
+      0.248171
+     ],
+     "bias": [
+      -0.116485,
+      0.131389
+     ]
+    },
+    "commonBothModels": {
+     "n": 8,
+     "hands": 5,
+     "error": [
+      0.484839,
+      0.305204
+     ],
+     "bias": [
+      -0.126353,
+      0.159227
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      38,
+      21
+     ],
+     "pp": -13.281,
+     "interval": [
+      -25.0,
+      -2.344
+     ],
+     "plus": 6,
+     "minus": 23
+    },
+    "joint": {
+     "counts": [
+      33,
+      17
+     ],
+     "pp": -12.5,
+     "interval": [
+      -24.219,
+      -0.781
+     ],
+     "plus": 6,
+     "minus": 22
+    },
+    "useful": {
+     "counts": [
+      33,
+      17
+     ],
+     "pp": -12.5,
+     "interval": [
+      -24.219,
+      -0.781
+     ],
+     "plus": 6,
+     "minus": 22
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 15,
+     "hands": 7,
+     "error": [
+      0.264753,
+      0.347811
+     ],
+     "bias": [
+      0.078412,
+      -0.039626
+     ]
+    },
+    "commonBothModels": {
+     "n": 8,
+     "hands": 5,
+     "error": [
+      0.235868,
+      0.289588
+     ],
+     "bias": [
+      0.000889,
+      0.045428
+     ]
+    }
+   }
+  },
+  "light": {
+   "blocks": 128,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      22,
+      29
+     ],
+     "pp": 5.469,
+     "interval": [
+      -4.688,
+      14.844
+     ],
+     "plus": 17,
+     "minus": 10
+    },
+    "joint": {
+     "counts": [
+      15,
+      16
+     ],
+     "pp": 0.781,
+     "interval": [
+      -8.594,
+      9.375
+     ],
+     "plus": 11,
+     "minus": 10
+    },
+    "useful": {
+     "counts": [
+      15,
+      16
+     ],
+     "pp": 0.781,
+     "interval": [
+      -8.594,
+      9.375
+     ],
+     "plus": 11,
+     "minus": 10
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 12,
+     "hands": 5,
+     "error": [
+      0.403844,
+      0.343434
+     ],
+     "bias": [
+      -0.202465,
+      -0.088725
+     ]
+    },
+    "commonBothModels": {
+     "n": 11,
+     "hands": 5,
+     "error": [
+      0.43897,
+      0.372599
+     ],
+     "bias": [
+      -0.222458,
+      -0.098847
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      28,
+      31
+     ],
+     "pp": 2.344,
+     "interval": [
+      -7.031,
+      10.938
+     ],
+     "plus": 16,
+     "minus": 13
+    },
+    "joint": {
+     "counts": [
+      25,
+      25
+     ],
+     "pp": 0.0,
+     "interval": [
+      -9.375,
+      8.594
+     ],
+     "plus": 13,
+     "minus": 13
+    },
+    "useful": {
+     "counts": [
+      25,
+      25
+     ],
+     "pp": 0.0,
+     "interval": [
+      -9.375,
+      8.594
+     ],
+     "plus": 13,
+     "minus": 13
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 15,
+     "hands": 7,
+     "error": [
+      0.251062,
+      0.277084
+     ],
+     "bias": [
+      0.031076,
+      0.131315
+     ]
+    },
+    "commonBothModels": {
+     "n": 11,
+     "hands": 5,
+     "error": [
+      0.204889,
+      0.235012
+     ],
+     "bias": [
+      -0.057692,
+      0.096125
+     ]
+    }
+   }
+  },
+  "motion": {
+   "blocks": 128,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      30,
+      21
+     ],
+     "pp": -7.031,
+     "interval": [
+      -14.844,
+      0.781
+     ],
+     "plus": 9,
+     "minus": 18
+    },
+    "joint": {
+     "counts": [
+      20,
+      11
+     ],
+     "pp": -7.031,
+     "interval": [
+      -15.625,
+      1.562
+     ],
+     "plus": 5,
+     "minus": 14
+    },
+    "useful": {
+     "counts": [
+      20,
+      11
+     ],
+     "pp": -7.031,
+     "interval": [
+      -15.625,
+      1.562
+     ],
+     "plus": 5,
+     "minus": 14
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 12,
+     "hands": 6,
+     "error": [
+      0.367859,
+      0.462162
+     ],
+     "bias": [
+      -0.243462,
+      -0.234765
+     ]
+    },
+    "commonBothModels": {
+     "n": 11,
+     "hands": 6,
+     "error": [
+      0.386289,
+      0.502589
+     ],
+     "bias": [
+      -0.250583,
+      -0.257694
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      34,
+      25
+     ],
+     "pp": -7.031,
+     "interval": [
+      -14.844,
+      0.781
+     ],
+     "plus": 10,
+     "minus": 19
+    },
+    "joint": {
+     "counts": [
+      31,
+      19
+     ],
+     "pp": -9.375,
+     "interval": [
+      -15.625,
+      -3.906
+     ],
+     "plus": 7,
+     "minus": 19
+    },
+    "useful": {
+     "counts": [
+      31,
+      19
+     ],
+     "pp": -9.375,
+     "interval": [
+      -15.625,
+      -3.906
+     ],
+     "plus": 7,
+     "minus": 19
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 15,
+     "hands": 7,
+     "error": [
+      0.186714,
+      0.343765
+     ],
+     "bias": [
+      -0.013211,
+      -0.052499
+     ]
+    },
+    "commonBothModels": {
+     "n": 11,
+     "hands": 6,
+     "error": [
+      0.168265,
+      0.297398
+     ],
+     "bias": [
+      -0.053122,
+      -0.078161
+     ]
+    }
+   }
+  },
+  "crf": {
+   "blocks": 128,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      28,
+      23
+     ],
+     "pp": -3.906,
+     "interval": [
+      -12.5,
+      3.906
+     ],
+     "plus": 10,
+     "minus": 15
+    },
+    "joint": {
+     "counts": [
+      17,
+      14
+     ],
+     "pp": -2.344,
+     "interval": [
+      -9.375,
+      4.688
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "useful": {
+     "counts": [
+      17,
+      14
+     ],
+     "pp": -2.344,
+     "interval": [
+      -9.375,
+      4.688
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 13,
+     "hands": 6,
+     "error": [
+      0.369147,
+      0.380252
+     ],
+     "bias": [
+      -0.148922,
+      -0.011452
+     ]
+    },
+    "commonBothModels": {
+     "n": 13,
+     "hands": 6,
+     "error": [
+      0.369147,
+      0.380252
+     ],
+     "bias": [
+      -0.148922,
+      -0.011452
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      37,
+      22
+     ],
+     "pp": -11.719,
+     "interval": [
+      -22.656,
+      -2.344
+     ],
+     "plus": 8,
+     "minus": 23
+    },
+    "joint": {
+     "counts": [
+      32,
+      18
+     ],
+     "pp": -10.938,
+     "interval": [
+      -21.094,
+      -2.344
+     ],
+     "plus": 6,
+     "minus": 20
+    },
+    "useful": {
+     "counts": [
+      32,
+      18
+     ],
+     "pp": -10.938,
+     "interval": [
+      -21.094,
+      -2.344
+     ],
+     "plus": 6,
+     "minus": 20
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 14,
+     "hands": 7,
+     "error": [
+      0.188874,
+      0.272817
+     ],
+     "bias": [
+      -0.021651,
+      0.021906
+     ]
+    },
+    "commonBothModels": {
+     "n": 13,
+     "hands": 6,
+     "error": [
+      0.179937,
+      0.275919
+     ],
+     "bias": [
+      0.000149,
+      0.041475
+     ]
+    }
+   }
+  },
+  "family*light": {
+   "blocks": 64,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      15,
+      19,
+      7,
+      10
+     ],
+     "pp": -1.562,
+     "interval": [
+      -12.5,
+      9.375
+     ],
+     "plus": 9,
+     "minus": 10
+    },
+    "joint": {
+     "counts": [
+      10,
+      12,
+      5,
+      4
+     ],
+     "pp": -4.688,
+     "interval": [
+      -18.75,
+      9.375
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "useful": {
+     "counts": [
+      10,
+      12,
+      5,
+      4
+     ],
+     "pp": -4.688,
+     "interval": [
+      -18.75,
+      9.375
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      17,
+      21,
+      11,
+      10
+     ],
+     "pp": -7.812,
+     "interval": [
+      -18.75,
+      3.125
+     ],
+     "plus": 7,
+     "minus": 12
+    },
+    "joint": {
+     "counts": [
+      15,
+      18,
+      10,
+      7
+     ],
+     "pp": -9.375,
+     "interval": [
+      -20.312,
+      1.562
+     ],
+     "plus": 6,
+     "minus": 12
+    },
+    "useful": {
+     "counts": [
+      15,
+      18,
+      10,
+      7
+     ],
+     "pp": -9.375,
+     "interval": [
+      -20.312,
+      1.562
+     ],
+     "plus": 6,
+     "minus": 12
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "family*motion": {
+   "blocks": 64,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      19,
+      15,
+      11,
+      6
+     ],
+     "pp": -1.562,
+     "interval": [
+      -17.188,
+      14.062
+     ],
+     "plus": 9,
+     "minus": 9
+    },
+    "joint": {
+     "counts": [
+      13,
+      9,
+      7,
+      2
+     ],
+     "pp": -1.562,
+     "interval": [
+      -15.625,
+      10.938
+     ],
+     "plus": 5,
+     "minus": 5
+    },
+    "useful": {
+     "counts": [
+      13,
+      9,
+      7,
+      2
+     ],
+     "pp": -1.562,
+     "interval": [
+      -15.625,
+      10.938
+     ],
+     "plus": 5,
+     "minus": 5
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      20,
+      18,
+      14,
+      7
+     ],
+     "pp": -7.812,
+     "interval": [
+      -26.562,
+      10.938
+     ],
+     "plus": 8,
+     "minus": 12
+    },
+    "joint": {
+     "counts": [
+      18,
+      15,
+      13,
+      4
+     ],
+     "pp": -9.375,
+     "interval": [
+      -29.688,
+      9.375
+     ],
+     "plus": 6,
+     "minus": 10
+    },
+    "useful": {
+     "counts": [
+      18,
+      15,
+      13,
+      4
+     ],
+     "pp": -9.375,
+     "interval": [
+      -29.688,
+      9.375
+     ],
+     "plus": 6,
+     "minus": 10
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "family*crf": {
+   "blocks": 64,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      21,
+      13,
+      7,
+      10
+     ],
+     "pp": 17.188,
+     "interval": [
+      3.125,
+      31.25
+     ],
+     "plus": 17,
+     "minus": 6
+    },
+    "joint": {
+     "counts": [
+      14,
+      8,
+      3,
+      6
+     ],
+     "pp": 14.062,
+     "interval": [
+      1.562,
+      26.562
+     ],
+     "plus": 12,
+     "minus": 3
+    },
+    "useful": {
+     "counts": [
+      14,
+      8,
+      3,
+      6
+     ],
+     "pp": 14.062,
+     "interval": [
+      1.562,
+      26.562
+     ],
+     "plus": 12,
+     "minus": 3
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      24,
+      14,
+      13,
+      8
+     ],
+     "pp": 7.812,
+     "interval": [
+      -6.25,
+      20.312
+     ],
+     "plus": 12,
+     "minus": 7
+    },
+    "joint": {
+     "counts": [
+      21,
+      12,
+      11,
+      6
+     ],
+     "pp": 6.25,
+     "interval": [
+      -4.688,
+      18.75
+     ],
+     "plus": 11,
+     "minus": 7
+    },
+    "useful": {
+     "counts": [
+      21,
+      12,
+      11,
+      6
+     ],
+     "pp": 6.25,
+     "interval": [
+      -4.688,
+      18.75
+     ],
+     "plus": 11,
+     "minus": 7
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*motion": {
+   "blocks": 64,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      12,
+      10,
+      18,
+      11
+     ],
+     "pp": -7.812,
+     "interval": [
+      -25.0,
+      10.938
+     ],
+     "plus": 9,
+     "minus": 13
+    },
+    "joint": {
+     "counts": [
+      9,
+      6,
+      11,
+      5
+     ],
+     "pp": -4.688,
+     "interval": [
+      -21.875,
+      15.625
+     ],
+     "plus": 7,
+     "minus": 10
+    },
+    "useful": {
+     "counts": [
+      9,
+      6,
+      11,
+      5
+     ],
+     "pp": -4.688,
+     "interval": [
+      -21.875,
+      15.625
+     ],
+     "plus": 7,
+     "minus": 10
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      16,
+      12,
+      18,
+      13
+     ],
+     "pp": -1.562,
+     "interval": [
+      -18.75,
+      15.625
+     ],
+     "plus": 11,
+     "minus": 12
+    },
+    "joint": {
+     "counts": [
+      15,
+      10,
+      16,
+      9
+     ],
+     "pp": -3.125,
+     "interval": [
+      -20.312,
+      15.625
+     ],
+     "plus": 10,
+     "minus": 12
+    },
+    "useful": {
+     "counts": [
+      15,
+      10,
+      16,
+      9
+     ],
+     "pp": -3.125,
+     "interval": [
+      -20.312,
+      15.625
+     ],
+     "plus": 10,
+     "minus": 12
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*crf": {
+   "blocks": 64,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      14,
+      8,
+      14,
+      15
+     ],
+     "pp": 10.938,
+     "interval": [
+      -4.688,
+      26.562
+     ],
+     "plus": 11,
+     "minus": 6
+    },
+    "joint": {
+     "counts": [
+      9,
+      6,
+      8,
+      8
+     ],
+     "pp": 4.688,
+     "interval": [
+      -9.375,
+      20.312
+     ],
+     "plus": 8,
+     "minus": 5
+    },
+    "useful": {
+     "counts": [
+      9,
+      6,
+      8,
+      8
+     ],
+     "pp": 4.688,
+     "interval": [
+      -9.375,
+      20.312
+     ],
+     "plus": 8,
+     "minus": 5
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      21,
+      7,
+      16,
+      15
+     ],
+     "pp": 20.312,
+     "interval": [
+      0.0,
+      43.75
+     ],
+     "plus": 15,
+     "minus": 5
+    },
+    "joint": {
+     "counts": [
+      18,
+      7,
+      14,
+      11
+     ],
+     "pp": 12.5,
+     "interval": [
+      -6.25,
+      31.25
+     ],
+     "plus": 11,
+     "minus": 6
+    },
+    "useful": {
+     "counts": [
+      18,
+      7,
+      14,
+      11
+     ],
+     "pp": 12.5,
+     "interval": [
+      -6.25,
+      31.25
+     ],
+     "plus": 11,
+     "minus": 6
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "motion*crf": {
+   "blocks": 64,
+   "hands": 16,
+   "anterior": {
+    "valid": {
+     "counts": [
+      17,
+      13,
+      11,
+      10
+     ],
+     "pp": 4.688,
+     "interval": [
+      -9.375,
+      18.75
+     ],
+     "plus": 9,
+     "minus": 6
+    },
+    "joint": {
+     "counts": [
+      11,
+      9,
+      6,
+      5
+     ],
+     "pp": 1.562,
+     "interval": [
+      -6.25,
+      9.375
+     ],
+     "plus": 5,
+     "minus": 4
+    },
+    "useful": {
+     "counts": [
+      11,
+      9,
+      6,
+      5
+     ],
+     "pp": 1.562,
+     "interval": [
+      -6.25,
+      9.375
+     ],
+     "plus": 5,
+     "minus": 4
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      21,
+      13,
+      16,
+      9
+     ],
+     "pp": 1.562,
+     "interval": [
+      -15.625,
+      18.75
+     ],
+     "plus": 8,
+     "minus": 7
+    },
+    "joint": {
+     "counts": [
+      18,
+      13,
+      14,
+      5
+     ],
+     "pp": -6.25,
+     "interval": [
+      -20.312,
+      7.812
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "useful": {
+     "counts": [
+      18,
+      13,
+      14,
+      5
+     ],
+     "pp": -6.25,
+     "interval": [
+      -20.312,
+      7.812
+     ],
+     "plus": 6,
+     "minus": 9
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  }
+ },
+ "late": {
+  "family": {
+   "blocks": 64,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      14,
+      5
+     ],
+     "pp": -14.062,
+     "interval": [
+      -35.938,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 11
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      14,
+      5
+     ],
+     "pp": -14.062,
+     "interval": [
+      -35.938,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 11
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 3,
+     "hands": 1,
+     "error": [
+      0.806039,
+      0.928866
+     ],
+     "bias": [
+      -0.806039,
+      -0.928866
+     ]
+    },
+    "commonBothModels": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.847503,
+      0.818092
+     ],
+     "bias": [
+      -0.847503,
+      -0.818092
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      9,
+      3
+     ],
+     "pp": -9.375,
+     "interval": [
+      -21.875,
+      0.0
+     ],
+     "plus": 1,
+     "minus": 7
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      9,
+      3
+     ],
+     "pp": -9.375,
+     "interval": [
+      -21.875,
+      0.0
+     ],
+     "plus": 1,
+     "minus": 7
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.936683,
+      0.974478
+     ],
+     "bias": [
+      -0.936683,
+      -0.974478
+     ]
+    },
+    "commonBothModels": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.936683,
+      0.974478
+     ],
+     "bias": [
+      -0.936683,
+      -0.974478
+     ]
+    }
+   }
+  },
+  "light": {
+   "blocks": 64,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      8,
+      11
+     ],
+     "pp": 4.688,
+     "interval": [
+      -1.562,
+      10.938
+     ],
+     "plus": 5,
+     "minus": 2
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      8,
+      11
+     ],
+     "pp": 4.688,
+     "interval": [
+      -1.562,
+      10.938
+     ],
+     "plus": 5,
+     "minus": 2
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 6,
+     "hands": 2,
+     "error": [
+      0.948513,
+      0.870153
+     ],
+     "bias": [
+      -0.948513,
+      -0.870153
+     ]
+    },
+    "commonBothModels": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.804994,
+      0.69631
+     ],
+     "bias": [
+      -0.804994,
+      -0.69631
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      5,
+      7
+     ],
+     "pp": 3.125,
+     "interval": [
+      -6.25,
+      9.375
+     ],
+     "plus": 5,
+     "minus": 3
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      7
+     ],
+     "pp": 3.125,
+     "interval": [
+      -6.25,
+      9.375
+     ],
+     "plus": 5,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.917881,
+      0.821899
+     ],
+     "bias": [
+      -0.917881,
+      -0.821899
+     ]
+    },
+    "commonBothModels": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.917881,
+      0.821899
+     ],
+     "bias": [
+      -0.917881,
+      -0.821899
+     ]
+    }
+   }
+  },
+  "motion": {
+   "blocks": 64,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      9,
+      10
+     ],
+     "pp": 1.562,
+     "interval": [
+      0.0,
+      4.688
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      9,
+      10
+     ],
+     "pp": 1.562,
+     "interval": [
+      0.0,
+      4.688
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 6,
+     "hands": 2,
+     "error": [
+      0.901484,
+      0.939189
+     ],
+     "bias": [
+      -0.901484,
+      -0.939189
+     ]
+    },
+    "commonBothModels": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.798292,
+      0.813392
+     ],
+     "bias": [
+      -0.798292,
+      -0.813392
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      6,
+      6
+     ],
+     "pp": 0.0,
+     "interval": [
+      -6.25,
+      6.25
+     ],
+     "plus": 4,
+     "minus": 4
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      6,
+      6
+     ],
+     "pp": 0.0,
+     "interval": [
+      -6.25,
+      6.25
+     ],
+     "plus": 4,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.921378,
+      0.894179
+     ],
+     "bias": [
+      -0.921378,
+      -0.894179
+     ]
+    },
+    "commonBothModels": {
+     "n": 2,
+     "hands": 1,
+     "error": [
+      0.921378,
+      0.894179
+     ],
+     "bias": [
+      -0.921378,
+      -0.894179
+     ]
+    }
+   }
+  },
+  "crf": {
+   "blocks": 64,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      10,
+      9
+     ],
+     "pp": -1.562,
+     "interval": [
+      -10.938,
+      7.812
+     ],
+     "plus": 3,
+     "minus": 4
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      10,
+      9
+     ],
+     "pp": -1.562,
+     "interval": [
+      -10.938,
+      7.812
+     ],
+     "plus": 3,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 6,
+     "hands": 2,
+     "error": [
+      0.771355,
+      0.936635
+     ],
+     "bias": [
+      -0.771355,
+      -0.936635
+     ]
+    },
+    "commonBothModels": {
+     "n": 3,
+     "hands": 2,
+     "error": [
+      0.721239,
+      0.904999
+     ],
+     "bias": [
+      -0.721239,
+      -0.904999
+     ]
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      7,
+      5
+     ],
+     "pp": -3.125,
+     "interval": [
+      -9.375,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 4
+    },
+    "joint": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      7,
+      5
+     ],
+     "pp": -3.125,
+     "interval": [
+      -9.375,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "common": {
+     "n": 3,
+     "hands": 2,
+     "error": [
+      0.880431,
+      1.059833
+     ],
+     "bias": [
+      -0.880431,
+      -1.059833
+     ]
+    },
+    "commonBothModels": {
+     "n": 3,
+     "hands": 2,
+     "error": [
+      0.880431,
+      1.059833
+     ],
+     "bias": [
+      -0.880431,
+      -1.059833
+     ]
+    }
+   }
+  },
+  "family*light": {
+   "blocks": 32,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      7,
+      7,
+      1,
+      4
+     ],
+     "pp": 9.375,
+     "interval": [
+      0.0,
+      21.875
+     ],
+     "plus": 4,
+     "minus": 1
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      7,
+      7,
+      1,
+      4
+     ],
+     "pp": 9.375,
+     "interval": [
+      0.0,
+      21.875
+     ],
+     "plus": 4,
+     "minus": 1
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      5,
+      4,
+      0,
+      3
+     ],
+     "pp": 12.5,
+     "interval": [
+      0.0,
+      31.25
+     ],
+     "plus": 5,
+     "minus": 1
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      4,
+      0,
+      3
+     ],
+     "pp": 12.5,
+     "interval": [
+      0.0,
+      31.25
+     ],
+     "plus": 5,
+     "minus": 1
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "family*motion": {
+   "blocks": 32,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      7,
+      7,
+      2,
+      3
+     ],
+     "pp": 3.125,
+     "interval": [
+      -21.875,
+      34.375
+     ],
+     "plus": 4,
+     "minus": 2
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      7,
+      7,
+      2,
+      3
+     ],
+     "pp": 3.125,
+     "interval": [
+      -21.875,
+      34.375
+     ],
+     "plus": 4,
+     "minus": 2
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      4,
+      5,
+      2,
+      1
+     ],
+     "pp": -6.25,
+     "interval": [
+      -25.0,
+      12.5
+     ],
+     "plus": 2,
+     "minus": 3
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      4,
+      5,
+      2,
+      1
+     ],
+     "pp": -6.25,
+     "interval": [
+      -25.0,
+      12.5
+     ],
+     "plus": 2,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "family*crf": {
+   "blocks": 32,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      8,
+      6,
+      2,
+      3
+     ],
+     "pp": 9.375,
+     "interval": [
+      0.0,
+      21.875
+     ],
+     "plus": 4,
+     "minus": 1
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      8,
+      6,
+      2,
+      3
+     ],
+     "pp": 9.375,
+     "interval": [
+      0.0,
+      21.875
+     ],
+     "plus": 4,
+     "minus": 1
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      5,
+      4,
+      2,
+      1
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 2
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      4,
+      2,
+      1
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 2
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*motion": {
+   "blocks": 32,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      4,
+      4,
+      5,
+      6
+     ],
+     "pp": 3.125,
+     "interval": [
+      0.0,
+      9.375
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      4,
+      4,
+      5,
+      6
+     ],
+     "pp": 3.125,
+     "interval": [
+      0.0,
+      9.375
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      2,
+      3,
+      4,
+      3
+     ],
+     "pp": -6.25,
+     "interval": [
+      -18.75,
+      0.0
+     ],
+     "plus": 3,
+     "minus": 5
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      2,
+      3,
+      4,
+      3
+     ],
+     "pp": -6.25,
+     "interval": [
+      -18.75,
+      0.0
+     ],
+     "plus": 3,
+     "minus": 5
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*crf": {
+   "blocks": 32,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      3,
+      5,
+      7,
+      4
+     ],
+     "pp": -15.625,
+     "interval": [
+      -28.125,
+      -3.125
+     ],
+     "plus": 1,
+     "minus": 5
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      3,
+      5,
+      7,
+      4
+     ],
+     "pp": -15.625,
+     "interval": [
+      -28.125,
+      -3.125
+     ],
+     "plus": 1,
+     "minus": 5
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      2,
+      3,
+      5,
+      2
+     ],
+     "pp": -12.5,
+     "interval": [
+      -25.0,
+      0.0
+     ],
+     "plus": 1,
+     "minus": 4
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      2,
+      3,
+      5,
+      2
+     ],
+     "pp": -12.5,
+     "interval": [
+      -25.0,
+      0.0
+     ],
+     "plus": 1,
+     "minus": 4
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "motion*crf": {
+   "blocks": 32,
+   "hands": 8,
+   "anterior": {
+    "valid": {
+     "counts": [
+      5,
+      4,
+      5,
+      5
+     ],
+     "pp": 3.125,
+     "interval": [
+      0.0,
+      9.375
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      5,
+      4,
+      5,
+      5
+     ],
+     "pp": 3.125,
+     "interval": [
+      0.0,
+      9.375
+     ],
+     "plus": 4,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "valid": {
+     "counts": [
+      3,
+      3,
+      4,
+      2
+     ],
+     "pp": -6.25,
+     "interval": [
+      -18.75,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 3
+    },
+    "joint": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "useful": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "early": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    },
+    "under": {
+     "counts": [
+      3,
+      3,
+      4,
+      2
+     ],
+     "pp": -6.25,
+     "interval": [
+      -18.75,
+      0.0
+     ],
+     "plus": 2,
+     "minus": 3
+    },
+    "over": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  }
+ },
+ "stops": {
+  "family": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      7,
+      8
+     ],
+     "pp": 0.521,
+     "interval": [
+      -3.646,
+      4.167
+     ],
+     "plus": 7,
+     "minus": 6
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      4,
+      3
+     ],
+     "pp": -0.521,
+     "interval": [
+      -3.125,
+      1.562
+     ],
+     "plus": 2,
+     "minus": 3
+    }
+   }
+  },
+  "light": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      4,
+      11
+     ],
+     "pp": 3.646,
+     "interval": [
+      0.0,
+      7.292
+     ],
+     "plus": 9,
+     "minus": 2
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      3,
+      4
+     ],
+     "pp": 0.521,
+     "interval": [
+      -1.562,
+      3.125
+     ],
+     "plus": 3,
+     "minus": 2
+    }
+   }
+  },
+  "motion": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      8,
+      7
+     ],
+     "pp": -0.521,
+     "interval": [
+      -3.646,
+      2.083
+     ],
+     "plus": 6,
+     "minus": 7
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      5,
+      2
+     ],
+     "pp": -1.562,
+     "interval": [
+      -4.688,
+      1.562
+     ],
+     "plus": 2,
+     "minus": 5
+    }
+   }
+  },
+  "crf": {
+   "blocks": 192,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      4,
+      11
+     ],
+     "pp": 3.646,
+     "interval": [
+      0.0,
+      7.292
+     ],
+     "plus": 10,
+     "minus": 3
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      2,
+      5
+     ],
+     "pp": 1.562,
+     "interval": [
+      -1.562,
+      4.688
+     ],
+     "plus": 5,
+     "minus": 2
+    }
+   }
+  },
+  "family*light": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      2,
+      5,
+      2,
+      6
+     ],
+     "pp": 1.042,
+     "interval": [
+      -5.208,
+      7.292
+     ],
+     "plus": 5,
+     "minus": 4
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      2,
+      2,
+      1,
+      2
+     ],
+     "pp": 1.042,
+     "interval": [
+      -2.083,
+      4.167
+     ],
+     "plus": 2,
+     "minus": 1
+    }
+   }
+  },
+  "family*motion": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      4,
+      3,
+      4,
+      4
+     ],
+     "pp": 1.042,
+     "interval": [
+      -6.25,
+      10.417
+     ],
+     "plus": 5,
+     "minus": 5
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      3,
+      1,
+      2,
+      1
+     ],
+     "pp": 1.042,
+     "interval": [
+      -3.125,
+      6.25
+     ],
+     "plus": 3,
+     "minus": 2
+    }
+   }
+  },
+  "family*crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      2,
+      5,
+      2,
+      6
+     ],
+     "pp": 1.042,
+     "interval": [
+      -6.25,
+      8.333
+     ],
+     "plus": 6,
+     "minus": 5
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      1,
+      3,
+      1,
+      2
+     ],
+     "pp": -1.042,
+     "interval": [
+      -6.25,
+      3.125
+     ],
+     "plus": 2,
+     "minus": 3
+    }
+   }
+  },
+  "light*motion": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      2,
+      2,
+      6,
+      5
+     ],
+     "pp": -1.042,
+     "interval": [
+      -8.333,
+      6.25
+     ],
+     "plus": 4,
+     "minus": 5
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      2,
+      1,
+      3,
+      1
+     ],
+     "pp": -1.042,
+     "interval": [
+      -6.25,
+      3.125
+     ],
+     "plus": 2,
+     "minus": 3
+    }
+   }
+  },
+  "light*crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      4,
+      4,
+      7
+     ],
+     "pp": -1.042,
+     "interval": [
+      -8.333,
+      5.208
+     ],
+     "plus": 4,
+     "minus": 5
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      3,
+      2,
+      2
+     ],
+     "pp": -3.125,
+     "interval": [
+      -8.333,
+      2.083
+     ],
+     "plus": 1,
+     "minus": 4
+    }
+   }
+  },
+  "motion*crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      3,
+      5,
+      1,
+      6
+     ],
+     "pp": 3.125,
+     "interval": [
+      -4.167,
+      11.458
+     ],
+     "plus": 6,
+     "minus": 4
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      2,
+      3,
+      0,
+      2
+     ],
+     "pp": 1.042,
+     "interval": [
+      -4.167,
+      7.292
+     ],
+     "plus": 4,
+     "minus": 3
+    }
+   }
+  }
+ },
+ "nulls": {
+  "light": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "motion": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "crf": {
+   "blocks": 96,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*motion": {
+   "blocks": 48,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "light*crf": {
+   "blocks": 48,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  },
+  "motion*crf": {
+   "blocks": 48,
+   "hands": 24,
+   "anterior": {
+    "controlFP": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   },
+   "final": {
+    "controlFP": {
+     "counts": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "pp": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "plus": 0,
+     "minus": 0
+    }
+   }
+  }
+ }
+}
