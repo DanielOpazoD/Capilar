@@ -1,0 +1,13 @@
+# Protocolo prospectivo de Capilar 378–382
+
+El objetivo es T90 desde la primera retirada. Se mantiene la categoría ≥8 s solo si hay recuperación confirmada. Una detención antes del 90 % sigue siendo control. Todas las inferencias son de investigación. La referencia es 376. También se contrasta con 370R, 364 y 334R.
+
+1. Reconstruir la iluminación en cada región del pulpejo mediante referencias externas y de la falange. Examinar qué aporta frente a las entradas de 376.
+2. Aprender tres desenlaces (sin señal, detención y cruce) y una distribución condicional de T90. Contrastar una matriz factorial de cuatro grupos con las mismas cuatro semillas, con o sin reconstrucción local y con o sin énfasis en errores heredados.
+3. Elegir las reglas de decisión en datos abiertos, incluyendo los fallos previos, y comprobar la calibración. Estudiar cobertura, cambios de categoría y errores de tiempo por separado. Preservar tanto la evidencia de cruce como el control de calidad.
+4. Estudiar videos cortos y comienzo con dedo cubierto por separado, sin inventar fotogramas futuros. La detección de movimiento o de una retirada candidata no autoriza por sí sola una cifra de relleno.
+5. Antes de puntuar fijar las decisiones del candidato. Abrir 640 intentos con 40 manos simuladas nuevas, 29801001–29801020 y 29802001–29802020, y 200 de estrés en otras 100 manos, 29804001–29804100. Cada mano de la serie principal aporta cuatro trayectorias bajo cuatro luces. La prueba bajo luz descendente aporta una recuperación y una detención por mano. La generación, extracción y lectura por motores anteriores pueden preceder al cierre. Se mantienen las colisiones entre películas y las abstenciones.
+
+Los 6.104 intentos anteriores se consideran abiertos. Para las redes, usar 4.604 con curva de 366 y su repetición para entrenamiento, y 840 de 372 para seleccionar época y calibrar por manos separadas. Hay 660 históricos para regresión. Retirar duplicados por huella y perfiles sin seguimiento del aprendizaje. La entrada de inferencia es una sola película, sin etiquetas.
+
+Para relevar 376 en investigación se buscan más cifras, más aciertos puntuales y menor error absoluto medio en ≥6 s de la prueba principal. Se exige que cada serie no añada falsas alarmas por archivo (lecturas de controles o prematuras) ni confusiones nuevas de lado de 8 s frente a 376, 370R, 364 y 334R. Un acierto puntual exige evento alcanzado, error <0,5 s y lado correcto. Informar el error en cifras comunes, efectos por banco y dispersión remuestreando manos. No reajustar en la prueba de 382. La app Swift y la reserva 2.1.5 quedan fuera.
