@@ -95,3 +95,14 @@ if __name__ == "__main__":
         cache(tag)
         rr, z = get(tag)
         print(tag, len(rr), int(z["valid"].sum()), flush=True)
+
+
+def cache_dir(tag):
+    # Examen y examen se confunden en APFS. Las rutas no dependen de mayúsculas.
+    if tag in STAGES and tag in ("Examen", "Replica"):
+        root = B / "aprendidos"
+    elif tag in ("examen", "replica"):
+        root = B / "prueba"
+    else:
+        root = B
+    return root
