@@ -12,17 +12,18 @@ SETS = {
     "examen": range(28501001, 28501031),
     "replica": range(28502001, 28502031),
     "factor": range(28503001, 28503013),
+    "estres": range(28504001, 28504151),
 }
 
 
 def init():
     old.B = B
-    old.SETS = {k: v for k, v in SETS.items() if k != "factor"}
+    old.SETS = {k: v for k, v in SETS.items() if k in ("examen", "replica")}
     old.init()
 
 
 def make(seed):
-    if seed in SETS["factor"]:
+    if seed in SETS["factor"] or seed in SETS["estres"]:
         from factorial362 import create
 
         return create(seed)

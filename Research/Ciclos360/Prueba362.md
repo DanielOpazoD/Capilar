@@ -1,0 +1,9 @@
+# Prueba complementaria de detenciones bajo luz descendente
+
+Antes de abrir los resultados del nuevo lector se añadió una prueba de estrés independiente. El motivo fue una revisión técnica externa sobre el riesgo de diluir en el total los errores de las detenciones. El objetivo es refutar el modelo en una condición que ya causaba fallos. El protocolo principal sigue intacto.
+
+Se generan 150 manos nuevas (28504001–28504150) con una recuperación y una interrupción por mano, ambas en descenso de señal verde y azul respecto del rojo. Las trayectorias tienen la misma cinética, amplitud, mano, luz, movimiento y compresión hasta detenerse. Cincuenta tiempos se programan desde 6 hasta menos de 8 s y cien desde 8 hasta menos de 9,67 s. Se alternan tres familias de recuperación y cinco niveles de detención entre 82 y 89,9 %. Los parámetros de compresión toman los valores 17, 22, 25 o 28. Se varía el desplazamiento añadido.
+
+La hipótesis de trabajo es que la pérdida de detalle y el progreso final deben evaluarse conjuntamente. Se informan todas las falsas alarmas frente a 334R, la sensibilidad de la categoría y los aciertos de tiempo. Como objetivo exigente se busca además aceptar como máximo dos detenciones de 150 y reconocer al menos 20 de los 100 prolongados. Los dos requisitos son independientes del criterio de no añadir alarmas por identidad. Este conjunto queda separado del principal y de los 384 videos factoriales.
+
+El detector robusto examina la ventana centrada en 8 s y las últimas tres a 9,25, 9,5 y 9,75 s bajo tres correcciones de luz. Si la trayectoria programada es monótona y se conoce sin error, para cumplir este criterio debe haber llegado al 90 % a los 9,25 s. Las estimaciones de color y retirada pueden diferir de las marcas reales. Se informará cuántas trayectorias programadas quedan después de esa ventana sin retirar ninguna del denominador.
