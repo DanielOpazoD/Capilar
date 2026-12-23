@@ -1,0 +1,84 @@
+{
+  "cycle": 378,
+  "build": 0,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "8636f9f498f91fda17646836b4a0494cbc0bc7749b27a736a9ec2306812f24a6",
+    "model": "87774d844d239b653e757f8d64dc1661196769439cacfc103548f415c9f533ec",
+    "input": "c9128fb9dbb994e9dab760d99bb8b2b791f9d68a7a8161bd23249eddd44bfb38"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 120.871904,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 128.9670869577676,
+      "workerStartsFromRequest": [
+        26.402,
+        26.992
+      ],
+      "workerTrainingSeconds": [
+        89.271,
+        89.34
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 174.933693,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 198.1711069168523,
+      "workerStartsFromRequest": [
+        88.89,
+        87.686
+      ],
+      "workerTrainingSeconds": [
+        92.669,
+        94.42
+      ]
+    }
+  ],
+  "networks": 16,
+  "peak": 4,
+  "overlapSeconds": 28.88549280166626,
+  "presentations": 3481600,
+  "steps": 27200,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.1719813740958,
+  "usdWithWait": 0.19019814591870404,
+  "cumulativeWithWait": 0.19019814591870404,
+  "verified": true,
+  "buildTimes": {
+    "default": 0,
+    "fast": 0
+  },
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 1,
+      "accounts": 1
+    }
+  },
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "usdPerSecond": 0.0002907,
+  "priorEstimateUSD": 32.72207351993249,
+  "seriesEstimateUSD": 32.9122716658512
+}
