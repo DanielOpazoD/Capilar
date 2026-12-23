@@ -1,0 +1,7 @@
+# Control adicional de 8 segundos
+
+**Motivación posterior al examen.** La revisión del tiempo mantuvo la identidad de las emisiones. En el archivo histórico introdujo 20 clasificaciones nuevas de ≥8 s en recuperaciones más rápidas. Catorce corresponden a la condición de contraste 3,25×. Este fallo se distingue de declarar una recuperación inexistente. No cambia la puntuación del examen original.
+
+**Regla para contrastar.** Si el lado de 8 s propuesto por la revisión temporal difiere del de 334R, conservar la lectura completa de 334R. Conservar también la incertidumbre del lado si la había. En otro caso usar la revisión. Las admisiones y los instantes auditados permanecen iguales. Esta restricción protege también frente a los cambios favorables y no resuelve errores de clasificación previos.
+
+**Nueva prueba.** Sin reentrenamiento, 40 manos sintéticas 28204001–28204040. Cuatro tomas por mano, con la misma cinética y luz. Recuperación y detención, cada una con amplitud 1× y 3,25×. Se conservan tiempos estratificados, niveles de compresión y las dos perturbaciones de luz del examen. Las 80 recuperaciones forman 40 pares correlacionados. Comparar error, aciertos útiles sobre intentos y falsas alarmas con 334R y con la revisión sin protección. Se considerará una mejora replicada si la versión protegida reduce el error absoluto medio y gana aciertos útiles en cada intensidad por separado, sin perder lecturas ni introducir alarmas o cambios de lado. Si no se cumple, mantener el comparador. Sin ajuste tras conocer los resultados.
