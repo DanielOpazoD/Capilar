@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Capilar 370 · El contraste del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{--ink:#173141;--soft:#4a6271;--base:#526ba5;--new:#00685e;--line:#d8e4e5;--amber:#934515;--ice:#edf5f5;background:#f3f7f7;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,header{margin:auto;max-width:1130px;padding:0 28px}header,.row,.brand,.legend,.options,nav{display:flex;flex-wrap:wrap;align-items:center;gap:11px}header,.row{justify-content:space-between}header{padding-block:20px;border-bottom:1px solid var(--line)}.brand{font-weight:700;font-size:20px;letter-spacing:-.65px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--new);letter-spacing:1.3px}.title{padding:29px 0 18px}h1,h2,h3{margin:0;line-height:1.13;letter-spacing:-.7px}h1{font-size:clamp(30px,3.65vw,44px);margin:9px 0 12px;letter-spacing:-1.7px}h2{font-size:23px}h3{font-size:18px}small,p,footer,.legend{color:var(--soft)}small,.legend{font-size:13px}small{display:block}p{margin:8px 0 14px}.title p{font-size:17px;max-width:850px;margin:6px 0 4px}
+button,select{font:inherit;font-size:14px;font-weight:600;background:white;color:var(--ink);padding:10px 13px;cursor:pointer;border:1px solid #b3c8cb;border-radius:9px;max-width:100%}button:hover{background:#eff7f5}button[aria-pressed=true]{background:var(--new);color:white;border-color:var(--new)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd7d36;outline-offset:2px}
+nav{gap:8px}section{margin-top:17px;border:1px solid var(--line);padding:22px 24px;background:white;border-radius:17px;box-shadow:0 4px 6px #182d4205}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}.cards>div{padding:14px 16px;background:var(--ice);border-radius:12px}.cards span{font-weight:600;font-size:14px}.cards b{display:block;color:var(--new);font-size:29px;letter-spacing:-1px;line-height:1.25;margin:6px 0}.cards>div:last-child{background:#faf2e9}.cards>div:last-child b{color:var(--amber)}
+.options{margin:15px 0}.options label{display:grid;gap:4px;color:var(--soft);font-size:13px;font-weight:600}.legend{gap:16px}.legend i{display:inline-block;background:var(--base);height:10px;width:10px;border-radius:3px;margin-right:5px}.legend .jade{background:var(--new)}.legend .amber{background:#b75a18}.scroll{overflow:auto;margin:12px 0}table{width:100%;white-space:nowrap;font-size:14px;border-collapse:collapse}td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px 11px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;padding-left:5px}th{color:#425968;font-size:13px}tr.sel td,tr.sel th{color:#00594e;background:#e5f4f1;font-weight:700}.note{margin:14px 0 4px;background:#f5f8fa;border-left:4px solid var(--base);border-radius:3px 11px 11px 3px;padding:13px 15px}.warn{background:#fcf2e6;border-color:#cc7830}.plots{display:grid;grid-template-columns:1fr 1fr;gap:23px}.plots>div{min-width:0}svg.chart{display:block;width:100%;height:auto}svg text{font-size:12px;fill:#486273}svg line{stroke:#d7e2e4}svg .focus{stroke:#283d4c;stroke-dasharray:4 4}.brow{display:grid;grid-template-columns:95px 1fr 83px;gap:13px;align-items:center;margin-top:14px}.brow strong{text-align:right}.bar{display:block;width:100%;height:10px;border-radius:3px;overflow:hidden;background:#edf2f5;margin:3px 0}.bar i{display:block;height:100%}#bars{margin:18px 0}.range{display:grid;grid-template-columns:1fr 82px;gap:16px;align-items:center;margin:12px 0}output{font-size:21px;color:var(--new);font-weight:700}input{accent-color:var(--new);width:100%}footer{font-size:13px;margin:21px 0 38px}.point{font-weight:700;color:var(--new)}summary{cursor:pointer;font-weight:600}
+@media(max-width:755px){main,header{padding-inline:13px}header{padding-block:13px}.brand{font-size:18px}header small{font-size:12px}section{padding:15px;margin-top:13px}.title{padding:19px 0 13px}.title p{font-size:15px}h2{font-size:20px}nav{gap:5px}nav button{padding:9px 10px;font-size:13px}.cards{grid-template-columns:1fr 1fr;gap:8px}.cards>div{padding:12px}.cards span{font-size:13px}.cards b{font-size:24px}.plots{grid-template-columns:1fr}select{width:100%}.options label{flex:1;min-width:136px}.row{gap:10px}.brow{grid-template-columns:77px 1fr 67px;font-size:13px;gap:9px}.options{gap:7px}th,td{padding:8px 10px}.legend{gap:10px}button{padding:9px 10px;font-size:13px}}
+@media(max-width:755px){.options label{flex:1 0 100%;min-width:0;grid-template-columns:minmax(0,1fr)}th:first-child,td:first-child{white-space:normal;max-width:131px}nav button{flex:auto}}
+@media(min-width:756px){.brow{grid-template-columns:236px 1fr 97px}.cards b{font-size:27px}}@media(max-width:755px){.brow{grid-template-columns:122px 1fr 74px}.brow span{font-size:12px}}.brow strong{font-size:14px}.bar{height:12px}.legend .blue{background:var(--base)}#duo select{max-width:100%}.wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sub{font-weight:600;font-size:13px;color:var(--soft)}.plot p{min-height:23px}.plots{margin-top:20px}.sectionHead{margin-bottom:14px}.duration{height:41px;display:flex;align-items:center;justify-content:center;background:var(--ice);border-radius:8px}#nav{margin-top:14px}.legend .red{background:#b84242}.ice{color:var(--new)}.bar .jade{background:var(--new)}.bar .base{background:var(--base)}.brow strong{letter-spacing:-.25px}.title p{max-width:980px}.fast{font-size:14px;line-height:1.6}.eyebrow{line-height:1.3}#notice{margin:0 0 17px}.source{padding:12px;border:1px solid #d7e5e7;border-radius:10px}.source select{background:#fff}.brand svg{flex-shrink:0}
+</style></head>
+<body><header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#00695f"/><path d="M6 22 C16 22 11 10 22 10 H26" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>Capilar 370</div><small>Laboratorio · Simulación</small></header>
+<main>
+<div class="title"><div class="eyebrow">Investigación · Ciclos 366–370</div>
+<h1>¿Dónde se pierde el contraste?</h1>
+<p>Seguimos el color del pulpejo desde la imagen previa a la compresión hasta la decisión de si alcanzó el 90 %.</p></div>
+<nav>
+<button data-tab="steps" aria-pressed="true">Contraste</button>
+<button data-tab="duo" aria-pressed="false">Comparar curvas</button>
+<button data-tab="results" aria-pressed="false">Rendimiento</button>
+</nav>
+<div id="steps">
+<section>
+<div class="row sectionHead"><h2>De la cámara a la red</h2><select id="sample" aria-label="Serie de diagnóstico"><option value="Estres">Luz descendente · 150 pares</option><option value="Factor">Cuatro factores · 192 pares</option><option value="18">Compresión baja · CRF 18</option><option value="28">Compresión alta · CRF 28</option></select></div>
+<p>En cada par se mantuvieron la mano, el movimiento y la luz. Un video alcanza el T90 y el otro se detiene antes. Las barras muestran la mediana de la diferencia entre sus déficits finales.</p>
+<div id="bars"></div>
+<div class="note" id="first"></div><p class="fast">Las diferencias se expresan en puntos porcentuales. Hasta la normalización usamos una escala óptica aproximada, común a cada par. La red estima directamente el déficit. Los cambios entre barras no son porcentajes de información perdida.</p>
+<details><summary>Ver todas las etapas y el sentido del cambio</summary><div class="scroll" id="stages"></div>
+<small>El orden es correcto si queda más color por recuperar en la detención. Para aislar la compresión se usaron las mismas posiciones y ventanas de tiempo en ambas entradas. Luego se introdujo la retirada detectada y se siguió cada trayectoria independientemente. En cada video se promediaron las últimas tres ventanas.</small></details>
+</section>
+</div>
+<div class="row source" id="nav">
+<div class="wrap"><label for="round" class="sub">Evaluación</label><select id="round"><option value="initial">370 · Primera prueba</option><option value="fresh">370R · Confirmación</option></select></div>
+<div class="wrap"><label for="bank" class="sub">Banco</label><select id="bank"><option value="principal">Principal</option><option value="estres">Estrés con luz descendente</option><option value="examen">Histórica y Hill</option><option value="replica">Dos exponentes</option></select></div>
+</div>
+<div id="contrast">
+<section><h2>¿Qué recuperamos en manos nuevas?</h2>
+<p id="pairN"></p><div class="cards" id="gap"></div>
+<div class="scroll" id="methods"></div>
+<small>El error es la diferencia absoluta media entre el déficit programado y el estimado en cada película, en puntos porcentuales. El área bajo la curva ROC (AUC) compara cada recuperación con todas las detenciones. La columna final exige un déficit ≤10 % en la recuperación y >10 % en su pareja. Las dos curvas pueden quedar al mismo lado aunque el orden sea correcto.</small>
+<div class="note" id="pairNote"></div>
+<details><summary>Qué se compara</summary>
+<p>«Sin color tardío» congela el color del tejido desde los 7 s. «Pares barajados» rompe la correspondencia al entrenar. «Individual» aprende el déficit de cada película. «Pares de la misma mano» añade la diferencia entre trayectorias de la misma mano. «Mezcla» pondera los dos últimos métodos en 60 % y 40 % para evaluar el nivel final. La política de lectura considera además calidad, estimaciones de tiempo y tres escenarios de luz.</p></details>
+</section></div>
+<div hidden id="duo"><section>
+<h2>La misma mano, dos desenlaces</h2>
+<p>Compara las trayectorias extraídas. La línea azul representa la recuperación que alcanza el 90 % y la verde, la detención. Cada predicción utiliza un video por separado.</p>
+<div class="options">
+<label>Filtrar parejas<select id="filter"></select></label>
+<label>Mano y luz<select id="item"></select></label>
+<button id="next">Siguiente</button>
+</div>
+<div class="wrap"><button id="jumpWrong">Revisar el error de 7,37 s</button><button id="jumpSame">Ver archivos idénticos</button></div>
+<div id="pairBody"><div class="note" id="identity"></div>
+<div class="scroll" id="decisions"></div>
+<div class="row"><h3>Déficit de color</h3><div class="wrap"><select aria-label="Modelo" id="method"></select><button id="zoom" aria-pressed="true">Ampliar el final</button></div></div>
+<div class="plots"><div class="plot"><h3>Programado</h3><div id="program"></div></div><div class="plot"><h3>Estimado</h3><div id="estimate"></div></div></div>
+<div class="legend"><span><i class="blue"></i>Recuperación</span><span><i class="jade"></i>Detención</span><span><i class="amber"></i>Umbral del 90 %</span></div>
+<div class="range"><input id="step" type="range" min="22" max="37" value="37" aria-label="Tiempo desde la retirada"><output class="duration" id="time"></output></div>
+<div class="note" id="atTime"></div>
+<small>El déficit comienza cerca de 100 % y desciende hacia el reposo. Alcanzar 10 % de déficit equivale a recuperar 90 %. La referencia parte de la retirada programada y cada estimación de la retirada detectada. Los gráficos comparten escala. Los videos originales no se incluyen.</small></div></section></div>
+<div hidden id="results">
+<section><h2 id="perfTitle"></h2>
+<p id="scope"></p>
+<div class="cards" id="stats"></div><div class="scroll" id="slow"></div>
+<small>Un acierto puntual requiere que ya haya ocurrido el cruce, un error absoluto &lt;0,5 s y clasificar correctamente la duración respecto a 8 s. El error se calcula solo donde hay una cifra. Las abstenciones se mantienen en el denominador. Un prolongado se comunica como ≥8 s.</small>
+<div id="paired" class="note"></div></section>
+<section><h2>Falsos positivos y errores de clasificación</h2>
+<div class="scroll" id="safety"></div>
+<small>Un falso positivo (FP) es una lectura en un control o antes del T90. Se compara cada archivo con 334R. Un error de lado significa indicar menos de ocho segundos para un prolongado o viceversa.</small>
+<div class="note warn" id="warning"></div>
+<div class="scroll" id="ablations"></div>
+<small>«Aciertos útiles» cuenta los aciertos puntuales por debajo de 8 s y los prolongados correctamente reconocidos. La confirmación 370R se evalúa en manos distintas a las de la primera prueba.</small>
+</section>
+<section><h2>¿Por qué cuesta confirmar un relleno de 8 s o más?</h2>
+<p>Para abrir una lectura prolongada se busca al menos un 10,5 % de color pendiente a los 8 s y como máximo un 9,5 % al final. La tabla aísla esas dos condiciones. Las últimas dos columnas muestran cuántos casos podrían engañar a ese filtro por sí solo.</p>
+<div class="scroll" id="margins"></div>
+<div class="note" id="bottleneck"></div>
+<small>Análisis exploratorio de los casos con seguimiento. El final promedia las ventanas de 9,50 y 9,75 s. Se usa la retirada programada para el simulador y la detectada para las redes. La decisión completa considera también la calidad del video, las lecturas previas y la evidencia de avance. Los recuentos de esta tabla no son decisiones finales.</small>
+</section></div>
+<footer>Capilar · Laboratorio retrospectivo de investigación. Datos sintéticos sin validación clínica. La aplicación para iPhone sigue sin cambios.</footer>
+</main><script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id);
+const names={base:'334R',mezcla:'352',principal:'364',estricta:'364 estricta',candidato:'370',revisada:'370R'};
+const methods={target:'Programado',old:'Red anterior 355',masked:'Sin color tardío',shuffled:'Pares barajados',simple:'Individual',pares:'Pares de la misma mano',fusion:'Mezcla'};
+const stages=['Programado','RGB previo al códec','MP4, posiciones fijas','Retirada detectada','Seguimiento independiente','Referencia de reposo','Trece zonas','Ajuste de iluminación','Mediana de las zonas','Normalización','Red anterior 355'];
+const fmt=(v,n=2)=>v==null||v===''?'—':Number(v).toFixed(n).replace('.',',');
+const sec=v=>v==null||v===''?'—':fmt(v)+' s';
+const rate=(n,d)=>d?fmt(100*n/d,1)+' %':'—';
+const frac=(n,d)=>n+' / '+d;
+const cell=(a,b,c)=>'<div><span>'+a+'</span><b>'+b+'</b><small>'+c+'</small></div>';
+const table=(h,rr,focus='')=>'<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr class="'+(focus===r[0]?'sel':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const db=()=>DATA[$('round').value], mode=()=>$('round').value==='initial'?'candidato':'revisada',selected=()=>db().groups[$('bank').value];
+function physics(){
+ const q=DATA.physics[$('sample').value], ks=DATA.stages;
+ const width=Math.max(...ks.map(k=>q[k].median))*1.04;
+ $('bars').innerHTML=[0,1,2,4,7,9,10].map(i=>{const v=q[ks[i]].median;return '<div class="brow"><span>'+stages[i]+'</span><div class="bar"><i class="'+(i==10?'jade':'base')+'" style="width:'+100*v/width+'%"></i></div><strong>'+fmt(v*100)+' ptos.</strong></div>'}).join('');
+ $('first').textContent='La señal normalizada separa los desenlaces en '+fmt(100*q.scaled.median)+' puntos y la red anterior en '+fmt(100*q.network.median)+'. La red mantiene el orden en '+q.network.ordered+' de '+q.network.n+' pares.';
+ $('stages').innerHTML=table(['Etapa','Diferencia mediana','Orden correcto'],ks.map((k,i)=>[stages[i],fmt(100*q[k].median)+' puntos',frac(q[k].ordered,q[k].n)]));
+}
+function contrast(){
+ const q=db().contrast[$('bank').value],m=q.methods;
+ $('pairN').textContent='De '+q.total+' pares con T90 de al menos 6 s y su detención correspondiente, '+q.n+' permitieron extraer ambas curvas. Representan '+q.hands+' manos. Los resultados de lectura incluyen también los casos sin seguimiento.';
+ $('gap').innerHTML=['target','old','pares','fusion'].map(k=>cell(({target:'Programado',old:'Red anterior',pares:'Red con pares',fusion:'Mezcla'})[k],fmt(100*m[k].gap)+' ptos.',frac(m[k].ordered,q.n)+' en orden')).join('');
+ $('methods').innerHTML=table(['Método','Diferencia','Error por video','AUC','Separa al 90 %'],DATA.methods.map(k=>[methods[k],fmt(m[k].gap*100),fmt(m[k].mae*100),fmt(m[k].auc,3),frac(m[k].success,q.n)]),methods.pares);
+ $('pairNote').textContent='Al congelar el color tardío, la diferencia estimada por la red con pares pasa de '+fmt(100*m.pares.gap)+' a '+fmt(100*m.masked.gap)+' puntos. Recuperar una diferencia amplia no garantiza decidir bien sobre una sola grabación.';
+}
+function results(){
+ const g=selected(),k=mode(),v=g.slow[k],u=g.all[k],short=g.target[k],ref=g.slow.principal;
+ const keys=Object.keys(names).filter(x=>x in g.slow);
+ $('perfTitle').textContent=names[k]+' · Rellenos desde 6 s';
+ $('scope').textContent='Este banco contiene '+u.n+' recuperaciones y '+u.controls+' controles. Hay '+short.n+' intentos de 6 a menos de 8 s y '+v.prolonged+' prolongados.';
+ $('stats').innerHTML=cell('Cifras lentas',frac(v.valid,v.n),rate(v.valid,v.n)+' de cobertura')+cell('Aciertos lentos',frac(v.joint,v.n),'364 · '+ref.joint+' aciertos')+cell('Error medio',sec(v.mae),'364 · '+sec(ref.mae))+cell('Reconoce ≥8 s',frac(v.long,v.prolonged),'364 · '+ref.long+' reconocidos');
+ $('slow').innerHTML=table(['Lector','Cifras lentas','Aciertos lentos','Error medio','Error 6 a <8 s','Aciertos útiles'],keys.map(m=>{const t=g.slow[m];return [names[m],t.valid,t.joint,sec(t.mae),sec(g.target[m].mae),frac(t.useful,t.n)]}),names[k]);
+ const c=g.common.principal;
+ const interval=db().bounds.principal;
+ $('paired').textContent=(c.n?'En las '+c.n+' cifras lentas en común, el error medio de 364 fue '+sec(c.errors[0])+' y el de '+names[k]+' fue '+sec(c.errors[1])+'. ':'')+'Se ganaron '+c.plus_joint+' aciertos puntuales y se perdieron '+c.minus_joint+' respecto a 364.'+($('bank').value==='principal'?' Al remuestrear manos completas, la diferencia de aciertos tuvo un intervalo central del 95 % entre '+interval.joint.join(' y ')+'.':'');
+ $('safety').innerHTML=table(['Lector','Aciertos totales','FP en controles','Anticipados','FP nuevos','Errores de lado','Nuevos de lado'],keys.map(m=>{const t=g.all[m];return [names[m],frac(t.joint,t.n),frac(t.controlFP,t.controls),t.early,t.new_fp,t.under+t.over,t.new_under+t.new_over]}),names[k]);
+ const a=g.changes.principal;
+ const diag=db().margins[$('bank').value],cols={target:'Simulador',old:'Red 355',simple:'Individual',pares:'Por pares',both:'Dos redes',robust:'Dos redes y tres luces'};
+ $('margins').innerHTML=table(['Origen','Pendiente a 8 s en ≥8 s','Final en ≥8 s','Ambas en ≥8 s','Ambas en 6 a <8 s','Ambas en detenciones'],Object.entries(cols).map(([model,title])=>{
+   const {late,short,stop}=diag[model];
+   return [title,frac(late.pending,late.n),frac(late.finished,late.n),frac(late.both,late.n),frac(short.both,short.n),frac(stop.both,stop.n)];
+ }),cols.robust);
+ $('bottleneck').textContent='Con la luz estimada, las dos redes confirman ambos márgenes en '+diag.both.late.both+' de '+diag.both.late.n+' prolongados con seguimiento. Al exigir acuerdo en los tres escenarios de luz quedan '+diag.robust.late.both+'. En las detenciones se pasa de '+diag.both.stop.both+' a '+diag.robust.stop.both+'.';
+ $('warning').textContent='Frente a 364, '+names[k]+' añadió '+a.plus_fp+' falsas alarmas y '+(a.plus_over+a.plus_under)+' errores al clasificar respecto a 8 s en este banco. '+(db().gate.passed?'Se cumplieron los criterios experimentales del conjunto de pruebas.':'La serie completa no cumplió todos los criterios de relevo experimental.');
+ const variants={reloj:'Corrección del reloj',veto:'Con veto de detenciones',cifras:'Con nuevas cifras',prudente:'Regla prudente',abierta:'Regla amplia',candidato:'370',revisada:'370R'};
+ $('ablations').innerHTML=table(['Política','Cifras lentas','Aciertos lentos','Reconoce ≥8 s','FP totales','Errores de lado'],Object.keys(variants).filter(m=>g.all[m]).map(m=>{const s=g.slow[m],t=g.all[m];return [variants[m],s.valid,s.joint,s.long,t.fp,t.under+t.over]}),names[k]);
+}
+const light={estable:'Estable',descenso:'Descenso',inversa:'Ascenso',rebote:'Rebote'};
+const fam={origen:'Histórica',hill:'Hill',doble:'Dos exponentes'};
+const which=(a,bank)=>bank==='principal'?a.bank!=='estres':a.bank===bank;
+const pairList=()=>Object.values(db().cases).filter(r=>r.duo&&which(r,$('bank').value));
+const options={slow:'Recuperaciones desde 6 s',collision:'Archivos idénticos',alarm:'Detenciones aceptadas',wrong:'Error de lado',long:'Prolongados reconocidos',all:'Todos los pares'};
+const allowed=(f,r)=>({slow:+r.t>=6,all:true,wrong:r.flags.under||r.flags.over,alarm:db().cases[r.duo].flags.fp,long:r.flags.long,collision:r.collision})[f];
+function filters(){
+ const pairs=pairList();$('filter').replaceChildren();
+ for(const [f,label] of Object.entries(options)){const n=pairs.filter(r=>allowed(f,r)).length;if(n)$('filter').add(new Option(label+' · '+n,f))}
+ fill();
+}
+function fill(){
+ $('item').replaceChildren();
+ for(const r of pairList().filter(v=>allowed($('filter').value,v)))$('item').add(new Option(r.hand+' · '+light[r.light]+' · '+sec(r.t),r.key));
+ plot();
+}
+function draw(id,u,v,lo,hi,from,k){
+ const x=i=>46+381*(i-from)/(37-from), y=v=>190-(v-lo)*171/(hi-lo);
+ let svg='<svg role="img" aria-label="Déficit de color desde la retirada" class="chart" viewBox="0 0 465 230">';
+ for(let j=0;j<=4;j++){
+  const val=lo+(hi-lo)*j/4;
+  svg+='<line x1="46" x2="427" y1="'+y(val)+'" y2="'+y(val)+'"/><text x="40" text-anchor="end" y="'+(y(val)+4)+'">'+fmt(100*val,0)+' %</text>';
+ }
+ for(let i=from;i<38;i+=from?4:8)svg+='<text text-anchor="middle" x="'+x(i)+'" y="212">'+fmt(.5+.25*i,from?0:1)+' s</text>';
+ svg+='<text text-anchor="middle" x="427" y="212">9,75 s</text><path d="M46 '+y(.1)+' H427" stroke="#a44105" stroke-width="1.5" stroke-dasharray="4 3"/><line class="focus" x1="'+x(k)+'" x2="'+x(k)+'" y1="13" y2="191"/>';
+ [u,v].forEach((curve,i)=>{
+   const color=i?'#00685e':'#526ba5';
+   const point=curve.slice(from).map((val,n)=>x(n+from)+','+y(val)).join(' ');
+   svg+='<polyline points="'+point+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-linejoin="round" '+(i?'stroke-dasharray="6 2"':'')+'/><circle r="'+(i?4:6)+'" cx="'+x(k)+'" cy="'+y(curve[k])+'" fill="'+color+'" stroke="white"/>';
+ });
+ $(id).innerHTML=svg+'</svg>';
+}
+const measure=([s,t])=>s===''?'Sin lectura':s==='1'?'≥8 s':s==='0'?'Incierto':+t>=7.995?'&lt;8 s':sec(t);
+function plot(){
+ const a=db().cases[$('item').value],b=db().cases[a.duo],arm=$('method').value;
+ const use=a.track&&b.track;
+ const zoom=$('zoom').getAttribute('aria-pressed')==='true';
+ const from=zoom?22:0;
+ $('step').min=from;
+ const k=+$('step').value;
+ $('identity').textContent=(a.collision?'Ambos archivos tienen exactamente los mismos bytes. ':'')+fam[a.family]+' · Iluminación '+light[a.light].toLowerCase()+' · CRF '+a.crf+' · T90 de '+sec(a.t)+' frente a detención al '+fmt(100*b.limit,1)+' %.';
+ const ms=Object.keys(a.measurements);
+ $('decisions').innerHTML=table(['Video',...ms.map(k=>names[k]),'Motivo en 370',...(a.revision?['Revisión']:[])],[a,b].map((r,i)=>[i?'Detención':'Recuperación',...ms.map(k=>measure(r.measurements[k])),r.decision,...(r.revision?[r.revision]:[])]));
+ const curves=[a.curves.target,b.curves.target,a.curves[arm],b.curves[arm]];
+ const hi=Math.max(.2,...curves.flatMap(v=>v.slice(from)))*1.04;
+ draw('program',curves[0],curves[1],0,hi,from,k);
+ if(use)draw('estimate',curves[2],curves[3],0,hi,from,k);
+ else $('estimate').textContent='Sin seguimiento en al menos una grabación. No se muestran estimaciones de relleno.';
+ $('time').textContent=sec(.5+.25*k);
+ const diff=i=>fmt(100*(curves[i+1][k]-curves[i][k]));
+ $('atTime').textContent='Diferencia programada de '+diff(0)+' puntos.'+(use?' La estimación es de '+diff(2)+' puntos. Un valor negativo invierte el orden de las dos trayectorias.':'');
+}
+function change(){results();contrast();filters()}
+if(!DATA.fresh)$('round').options[1].remove();
+for(const k of ['old','simple','pares','shuffled','masked'])$('method').add(new Option(methods[k],k));
+$('method').value='pares';
+$('filter').onchange=fill;$('item').onchange=plot;$('step').oninput=plot;$('method').onchange=plot;$('sample').onchange=physics;
+$('bank').onchange=change;$('round').onchange=change;
+$('next').onclick=()=>{$('item').selectedIndex=($('item').selectedIndex+1)%$('item').options.length;plot()};
+$('zoom').onclick=()=>{$('zoom').setAttribute('aria-pressed',$('zoom').getAttribute('aria-pressed')!=='true');plot()};
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>{
+ for(const q of document.querySelectorAll('nav button')){$(q.dataset.tab).hidden=b!==q;q.setAttribute('aria-pressed',b===q)}
+ $('contrast').hidden=b.dataset.tab!=='steps';
+};
+function jump(bank,filter,hand){
+ $('round').value='initial';$('bank').value=bank;change();$('filter').value=filter;fill();
+ const opt=Array.from($('item').options).find(v=>db().cases[v.value].hand===hand);
+ if(opt){$('item').value=opt.value;$('step').value=30;$('method').value='pares';plot();}
+}
+$('jumpWrong').onclick=()=>jump('estres','wrong','28604006');
+$('jumpSame').onclick=()=>jump('principal','collision','28601007');
+physics();change();
+</script></body></html>
