@@ -1,0 +1,327 @@
+{
+  "n": 960,
+  "codecPairs": 480,
+  "design": {
+    "examen": {
+      "target": {
+        "hands": 12,
+        "gloves": 5,
+        "times": [
+          7.0,
+          7.433333333333334,
+          7.833333333333333,
+          7.1,
+          7.5,
+          7.933333333333334,
+          7.166666666666667,
+          7.6,
+          7.666666666666667,
+          7.266666666666667,
+          7.333333333333333,
+          7.766666666666667
+        ]
+      },
+      "late": {
+        "hands": 12,
+        "gloves": 11,
+        "times": [
+          8.1,
+          8.166666666666666,
+          8.366666666666667,
+          8.0,
+          8.2,
+          8.433333333333334,
+          8.033333333333333,
+          8.233333333333333,
+          8.466666666666667,
+          8.066666666666666,
+          8.266666666666667,
+          8.333333333333334
+        ]
+      }
+    },
+    "replica": {
+      "target": {
+        "hands": 12,
+        "gloves": 6,
+        "times": [
+          7.133333333333334,
+          7.533333333333333,
+          7.966666666666667,
+          7.2,
+          7.633333333333334,
+          7.7,
+          7.3,
+          7.366666666666666,
+          7.8,
+          7.033333333333333,
+          7.466666666666667,
+          7.866666666666666
+        ]
+      },
+      "late": {
+        "hands": 12,
+        "gloves": 5,
+        "times": [
+          8.033333333333333,
+          8.233333333333333,
+          8.466666666666667,
+          8.066666666666666,
+          8.266666666666667,
+          8.5,
+          8.1,
+          8.3,
+          8.366666666666667,
+          8.133333333333333,
+          8.2,
+          8.4
+        ]
+      }
+    }
+  },
+  "hands": 48,
+  "glovedHands": 27,
+  "raw": 240,
+  "feed": 480,
+  "unique": 952,
+  "cases": {
+    "llega": 384,
+    "detenida": 384,
+    "nula": 192
+  },
+  "duplicates": [
+    {
+      "sha": "4634bf8259b363527b4b7f6a665a7528d83d456f53ece76c809cc6a726a52745",
+      "scenes": [
+        {
+          "key": "19e3a1071a31a904b0edabfe",
+          "feed": "070d30cf75f49201dc706a51fb3c34336a09137a53e7f0ccc5779883c2ea3a8f",
+          "case": "llega",
+          "seed": 30701016,
+          "T": 8.033333333333333,
+          "limit": null,
+          "family": "hill",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        },
+        {
+          "key": "c18b76b9c5f0f3caa9155fe7",
+          "feed": "c21c6988a08d71ebbb8b08bd85429cf35d9e37edb68b7e7a323d0c091b6269fc",
+          "case": "detenida",
+          "seed": 30701016,
+          "T": null,
+          "limit": 0.89,
+          "family": "hill",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "f367823331185a69b887967813c20c3df294b35bda907539c703b8a778b423be",
+      "scenes": [
+        {
+          "key": "1e1d350ae3a36da5b6ce2354",
+          "feed": "dcbad9f47e474e7da4e20a5e828a81da083cf6e3df05d7bc2eecce50ba128414",
+          "case": "llega",
+          "seed": 30701016,
+          "T": 8.033333333333333,
+          "limit": null,
+          "family": "hill",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        },
+        {
+          "key": "c75c5be5b45537d9a5456754",
+          "feed": "deee374c1e4ba109c274ce8e3e70825dd4a5550755f4aa6294ff679d56ae0dea",
+          "case": "detenida",
+          "seed": 30701016,
+          "T": null,
+          "limit": 0.89,
+          "family": "hill",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "dcbc666ec98a264c1dc55e55cee1ee9d288d9dc6726e2dae61956946b752a283",
+      "scenes": [
+        {
+          "key": "47b5bc619ec00ce8a9d35097",
+          "feed": "78bc5af91fa05c0c61394a4b8050afadd83d8fe09f9c49af8186df0ed6627e54",
+          "case": "llega",
+          "seed": 30701016,
+          "T": 8.033333333333333,
+          "limit": null,
+          "family": "doble",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        },
+        {
+          "key": "e618d8b2402b800fec7c6b5c",
+          "feed": "dadaf801a36da60727c5a09075ee556b567f9c061b757e57efa8c2e56c6c0020",
+          "case": "detenida",
+          "seed": 30701016,
+          "T": null,
+          "limit": 0.89,
+          "family": "doble",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "50168605247881df1c1567ef580ed7811fe17a111d6e08710c2ea7633f062214",
+      "scenes": [
+        {
+          "key": "5aa998402d349e426bf4dc36",
+          "feed": "1ae6b4cfd62683da35c30a7dbdb11551956fe2b89330cd5ea6fcefa7a10c8ba4",
+          "case": "llega",
+          "seed": 30701016,
+          "T": 8.033333333333333,
+          "limit": null,
+          "family": "doble",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        },
+        {
+          "key": "176da1ba55beb85b994a307f",
+          "feed": "6b5015e7ab13e9b2402942e3c109407648261a90905435dfe1cddccc8138456d",
+          "case": "detenida",
+          "seed": 30701016,
+          "T": null,
+          "limit": 0.89,
+          "family": "doble",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "5dd13994b3e9570ae3f803e572e1f47af04cbb7aa3d4002bb1e614090dab134d",
+      "scenes": [
+        {
+          "key": "3df68b7901852992b89b3ac3",
+          "feed": "bb8a4633285e3296028865f6299feb9aafe3e851e0b87313ea855e2c2be64b53",
+          "case": "llega",
+          "seed": 30701018,
+          "T": 8.466666666666667,
+          "limit": null,
+          "family": "hill",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        },
+        {
+          "key": "42d0757b7a7bf50010962766",
+          "feed": "6f99260c58dcf43ee443485b1810807d644bfedef6f7e47828c8ec7d3ce43dac",
+          "case": "detenida",
+          "seed": 30701018,
+          "T": null,
+          "limit": 0.899,
+          "family": "hill",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "ac1944299434af818394340b8bf846ee6bdc12aef4441ceebe4d75663b884b01",
+      "scenes": [
+        {
+          "key": "d16b071be8fb97df25afd873",
+          "feed": "3974b395c8226daab95b760ebd27b6b2668313860621e0c72b0d2ac47e4f0759",
+          "case": "llega",
+          "seed": 30701018,
+          "T": 8.466666666666667,
+          "limit": null,
+          "family": "hill",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        },
+        {
+          "key": "3c248d265d92d69db1521bae",
+          "feed": "b9f55b8b4db80ccd6420ccc2db1eb3ab1c13e877339c6e025b4c8a7d0a9bdaeb",
+          "case": "detenida",
+          "seed": 30701018,
+          "T": null,
+          "limit": 0.899,
+          "family": "hill",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "9686f051665b0a4c62aa1d47b989b3671c0dd5d92b3a1fee87bb55836be16ca5",
+      "scenes": [
+        {
+          "key": "500a823510b22d98e6b54f26",
+          "feed": "9ed739197334b024b78cc32a5f3f0bbf6dfa6ce65aa61db500ccaf9e16c22748",
+          "case": "llega",
+          "seed": 30701018,
+          "T": 8.466666666666667,
+          "limit": null,
+          "family": "doble",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        },
+        {
+          "key": "7f3a79e434f35b7b03a7e9a6",
+          "feed": "83284b23f9d44526c22b1ad1a1070a896f99f871ba126d383e6bfbf54141d232",
+          "case": "detenida",
+          "seed": 30701018,
+          "T": null,
+          "limit": 0.899,
+          "family": "doble",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "2cbf35b90626ea587ca5e50754b6fcdea1ca808b98173e052c7fc281b68a8f43",
+      "scenes": [
+        {
+          "key": "493f6cfc861985df7b1960cb",
+          "feed": "a8f0bd576a142dd23036a9999e3f7a2cd009a323fd2db88d82cfa38c2fdcff87",
+          "case": "llega",
+          "seed": 30701018,
+          "T": 8.466666666666667,
+          "limit": null,
+          "family": "doble",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        },
+        {
+          "key": "cafaf01549bd96c467ec3184",
+          "feed": "93027574de3aeaf9b85a5d1feb561c48a708ba662a2556f082bdf760305833a5",
+          "case": "detenida",
+          "seed": 30701018,
+          "T": null,
+          "limit": 0.899,
+          "family": "doble",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        }
+      ]
+    }
+  ],
+  "proof": "abc07c9d743befd4dcffed4fa212744982b6cdf34067ccd1409e4eecdd9022f2"
+}
