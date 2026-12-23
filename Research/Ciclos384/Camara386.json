@@ -1,0 +1,2053 @@
+{
+  "schema": "capilar-phantom-386",
+  "all": {
+    "clips": 32,
+    "positive": 16,
+    "stopped": 16,
+    "maeLatePP": 2.7975636756540854,
+    "avgMbpsFile": 0.298167375,
+    "directCross": {
+      "crossed": 16,
+      "withinHalf": 16,
+      "mae": 0.04999999999999982,
+      "falseCross": 0
+    },
+    "movCross": {
+      "crossed": 13,
+      "withinHalf": 4,
+      "mae": 0.9846153846153846,
+      "falseCross": 8
+    },
+    "late340": {
+      "observedBins": 2496,
+      "informative": 662,
+      "nearZero": 208,
+      "reversed": 188,
+      "faint": 1078,
+      "faintNearZero": 458,
+      "faintReversed": 350
+    }
+  },
+  "profiles": {
+    "5": {
+      "n": 16,
+      "positive": 8,
+      "crossed": 8,
+      "mae": 0.10000000000000009,
+      "withinHalf": 8,
+      "falseCross": 0,
+      "bytesFor40s": 6000
+    },
+    "10": {
+      "n": 16,
+      "positive": 8,
+      "crossed": 8,
+      "mae": 0.04999999999999982,
+      "withinHalf": 8,
+      "falseCross": 0,
+      "bytesFor40s": 12000
+    },
+    "15": {
+      "n": 16,
+      "positive": 8,
+      "crossed": 8,
+      "mae": 0.05833325,
+      "withinHalf": 8,
+      "falseCross": 0,
+      "bytesFor40s": 18000
+    },
+    "30": {
+      "n": 16,
+      "positive": 8,
+      "crossed": 8,
+      "mae": 0.04583337499999973,
+      "withinHalf": 8,
+      "falseCross": 0,
+      "bytesFor40s": 36000
+    }
+  },
+  "drift": {
+    "-0.25": {
+      "positive": 8,
+      "withinHalf": 1,
+      "falseCross": 0
+    },
+    "-0.1": {
+      "positive": 8,
+      "withinHalf": 4,
+      "falseCross": 0
+    },
+    "0.1": {
+      "positive": 8,
+      "withinHalf": 7,
+      "falseCross": 8
+    },
+    "0.25": {
+      "positive": 8,
+      "withinHalf": 3,
+      "falseCross": 8
+    }
+  },
+  "witness": {
+    "0.0": {
+      "naiveWithinHalf": 7,
+      "naiveFP": 8,
+      "point": 5,
+      "withinHalf": 5,
+      "falseCross": 0,
+      "wrongSide": 0,
+      "uncertain": 11
+    },
+    "0.1": {
+      "naiveWithinHalf": 8,
+      "naiveFP": 0,
+      "point": 5,
+      "withinHalf": 5,
+      "falseCross": 0,
+      "wrongSide": 0,
+      "uncertain": 11
+    },
+    "0.2": {
+      "naiveWithinHalf": 4,
+      "naiveFP": 0,
+      "point": 2,
+      "withinHalf": 2,
+      "falseCross": 0,
+      "wrongSide": 0,
+      "uncertain": 6
+    },
+    "-0.1": {
+      "naiveWithinHalf": 4,
+      "naiveFP": 8,
+      "point": 6,
+      "withinHalf": 4,
+      "falseCross": 4,
+      "wrongSide": 0,
+      "uncertain": 6
+    }
+  },
+  "groups": {
+    "t90=6.4": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 2.8172257074108806,
+      "avgMbpsFile": 0.3025893333333333,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.04166666666666652,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 7,
+        "withinHalf": 2,
+        "mae": 1.0666666666666664,
+        "falseCross": 4
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 190,
+        "nearZero": 56,
+        "reversed": 62,
+        "faint": 434,
+        "faintNearZero": 148,
+        "faintReversed": 158
+      }
+    },
+    "t90=7.6": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 2.77790164389729,
+      "avgMbpsFile": 0.29374541666666665,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.058333333333333126,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 6,
+        "withinHalf": 2,
+        "mae": 0.888888888888889,
+        "falseCross": 4
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 472,
+        "nearZero": 152,
+        "reversed": 126,
+        "faint": 644,
+        "faintNearZero": 310,
+        "faintReversed": 192
+      }
+    },
+    "amplitude=6": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 4.16127954412423,
+      "avgMbpsFile": 0.27670216666666664,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.09999999999999964,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 5,
+        "withinHalf": 0,
+        "mae": 1.5866666666666664,
+        "falseCross": 4
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "faint": 856,
+        "faintNearZero": 362,
+        "faintReversed": 266
+      }
+    },
+    "amplitude=18": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 1.4338478071839411,
+      "avgMbpsFile": 0.3196325833333333,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.0,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 8,
+        "withinHalf": 4,
+        "mae": 0.6083333333333334,
+        "falseCross": 4
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 662,
+        "nearZero": 208,
+        "reversed": 188,
+        "faint": 222,
+        "faintNearZero": 96,
+        "faintReversed": 84
+      }
+    },
+    "double=False": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 2.6207555659386514,
+      "avgMbpsFile": 0.29943016666666666,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.04166666666666652,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 7,
+        "withinHalf": 2,
+        "mae": 0.9714285714285713,
+        "falseCross": 4
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 386,
+        "nearZero": 132,
+        "reversed": 102,
+        "faint": 496,
+        "faintNearZero": 188,
+        "faintReversed": 168
+      }
+    },
+    "double=True": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 2.9743717853695193,
+      "avgMbpsFile": 0.29690458333333325,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.058333333333333126,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 6,
+        "withinHalf": 2,
+        "mae": 1.0,
+        "falseCross": 4
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 276,
+        "nearZero": 76,
+        "reversed": 86,
+        "faint": 582,
+        "faintNearZero": 270,
+        "faintReversed": 182
+      }
+    },
+    "mbps=2": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 1.9947249809304037,
+      "avgMbpsFile": 0.31798249999999995,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.04999999999999982,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 8,
+        "withinHalf": 4,
+        "mae": 0.8791666666666667,
+        "falseCross": 8
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 331,
+        "nearZero": 104,
+        "reversed": 94,
+        "faint": 539,
+        "faintNearZero": 229,
+        "faintReversed": 175
+      }
+    },
+    "mbps=12": {
+      "clips": 16,
+      "positive": 8,
+      "stopped": 8,
+      "maeLatePP": 3.600402370377767,
+      "avgMbpsFile": 0.27835224999999997,
+      "directCross": {
+        "crossed": 8,
+        "withinHalf": 8,
+        "mae": 0.04999999999999982,
+        "falseCross": 0
+      },
+      "movCross": {
+        "crossed": 5,
+        "withinHalf": 0,
+        "mae": 1.153333333333333,
+        "falseCross": 0
+      },
+      "late340": {
+        "observedBins": 1248,
+        "informative": 331,
+        "nearZero": 104,
+        "reversed": 94,
+        "faint": 539,
+        "faintNearZero": 229,
+        "faintReversed": 175
+      }
+    }
+  },
+  "rows": [
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 397854,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": 6.466666666666667,
+      "movCross": 8.666666666666666,
+      "maeLatePP": 6.06424030021049,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 26,
+        "faintReversed": 26,
+        "absDeltaError": 0.07942307692307692,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": 6.6,
+        "10": 6.5,
+        "15": 6.466666999999999,
+        "30": 6.466666999999999
+      },
+      "witness": {
+        "0.0": {
+          "naive": 6.199999999999999,
+          "first": 5.7,
+          "last": 6.6,
+          "status": "intervalo aceptado",
+          "value": 6.15
+        },
+        "0.1": {
+          "naive": 6.5,
+          "first": 6.1,
+          "last": 6.9,
+          "status": "intervalo aceptado",
+          "value": 6.5
+        },
+        "0.2": {
+          "naive": 6.9,
+          "first": 6.4,
+          "last": 7.5,
+          "status": "tiempo incierto",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 5.9,
+          "first": 5.5,
+          "last": 6.300000000000001,
+          "status": "intervalo aceptado",
+          "value": 5.9
+        }
+      },
+      "drift": {
+        "-0.25": 7.9,
+        "-0.1": 6.9,
+        "0.1": 6.199999999999999,
+        "0.25": 5.7
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 457104,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": 6.466666666666667,
+      "movCross": 5.0,
+      "maeLatePP": 1.540037211223546,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 26,
+        "faintReversed": 26,
+        "absDeltaError": 0.07942307692307692,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 392080,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 4.971368521564883,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.051282051282051294,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 6.199999999999999,
+          "first": 5.7,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 6.1,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 5.9,
+          "first": 5.5,
+          "last": 6.300000000000001,
+          "status": "intervalo aceptado",
+          "value": 5.9
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 6.199999999999999,
+        "0.25": 5.7
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 451330,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": null,
+      "movCross": 5.0,
+      "maeLatePP": 3.0686461008580075,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.051282051282051294,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 464761,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": 6.4,
+      "movCross": 7.0,
+      "maeLatePP": 1.5598367795754322,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 15,
+        "faintNearZero": 6,
+        "faintReversed": 7,
+        "absDeltaError": 0.2196923076923077,
+        "informative": 63,
+        "nearZero": 20,
+        "reversed": 20,
+        "belowThreshold": 15
+      },
+      "compact": {
+        "5": 6.4,
+        "10": 6.4,
+        "15": 6.4,
+        "30": 6.4
+      },
+      "witness": {
+        "0.0": {
+          "naive": 6.300000000000001,
+          "first": 6.199999999999999,
+          "last": 6.5,
+          "status": "intervalo aceptado",
+          "value": 6.35
+        },
+        "0.1": {
+          "naive": 6.4,
+          "first": 6.300000000000001,
+          "last": 6.6,
+          "status": "intervalo aceptado",
+          "value": 6.45
+        },
+        "0.2": {
+          "naive": 6.6,
+          "first": 6.4,
+          "last": 6.800000000000001,
+          "status": "intervalo aceptado",
+          "value": 6.6000000000000005
+        },
+        "-0.1": {
+          "naive": 6.199999999999999,
+          "first": 6.1,
+          "last": 6.4,
+          "status": "intervalo aceptado",
+          "value": 6.25
+        }
+      },
+      "drift": {
+        "-0.25": 6.800000000000001,
+        "-0.1": 6.6,
+        "0.1": 6.300000000000001,
+        "0.25": 6.199999999999999
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 522524,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": 6.4,
+      "movCross": 6.566666666666666,
+      "maeLatePP": 1.446012950085374,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 15,
+        "faintNearZero": 6,
+        "faintReversed": 7,
+        "absDeltaError": 0.2196923076923077,
+        "informative": 63,
+        "nearZero": 20,
+        "reversed": 20,
+        "belowThreshold": 15
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 437439,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 2.000448014158054,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.05458974358974359,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.300000000000001,
+          "first": 6.199999999999999,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 6.300000000000001,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 6.199999999999999,
+          "first": 6.1,
+          "last": 7.699999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 7.300000000000001,
+        "0.25": 6.199999999999999
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 495202,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": null,
+      "movCross": 7.0,
+      "maeLatePP": 0.4376702172372591,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.05458974358974359,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 380305,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": 6.5,
+      "movCross": null,
+      "maeLatePP": 5.391475013526926,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 32,
+        "faintReversed": 26,
+        "absDeltaError": 0.06125641025641027,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": 6.6,
+        "10": 6.5,
+        "15": 6.533333000000001,
+        "30": 6.5
+      },
+      "witness": {
+        "0.0": {
+          "naive": 6.0,
+          "first": 5.5,
+          "last": 6.6,
+          "status": "tiempo incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": 6.5,
+          "first": 5.9,
+          "last": 7.199999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": 7.199999999999999,
+          "first": 6.4,
+          "last": 8.1,
+          "status": "lado incierto",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 5.7,
+          "first": 5.2,
+          "last": 6.199999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        }
+      },
+      "drift": {
+        "-0.25": 8.6,
+        "-0.1": 7.199999999999999,
+        "0.1": 6.0,
+        "0.25": 5.5
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 437191,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": 6.5,
+      "movCross": 5.0,
+      "maeLatePP": 2.073890507486299,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 32,
+        "faintReversed": 26,
+        "absDeltaError": 0.06125641025641027,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 373860,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 7.041171642873792,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.026500000000000003,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 6.0,
+          "first": 5.5,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 5.9,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 5.7,
+          "first": 5.2,
+          "last": 6.199999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 6.0,
+        "0.25": 5.5
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 430746,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": null,
+      "movCross": 5.0,
+      "maeLatePP": 3.013608901082342,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.026500000000000003,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 475334,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": 6.4,
+      "movCross": 7.633333333333333,
+      "maeLatePP": 2.0380152497134443,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 46,
+        "faintNearZero": 10,
+        "faintReversed": 20,
+        "absDeltaError": 0.14885897435897436,
+        "informative": 32,
+        "nearZero": 8,
+        "reversed": 11,
+        "belowThreshold": 46
+      },
+      "compact": {
+        "5": 6.4,
+        "10": 6.4,
+        "15": 6.4,
+        "30": 6.4
+      },
+      "witness": {
+        "0.0": {
+          "naive": 6.300000000000001,
+          "first": 6.1,
+          "last": 6.5,
+          "status": "intervalo aceptado",
+          "value": 6.3
+        },
+        "0.1": {
+          "naive": 6.4,
+          "first": 6.199999999999999,
+          "last": 6.699999999999999,
+          "status": "intervalo aceptado",
+          "value": 6.449999999999999
+        },
+        "0.2": {
+          "naive": 6.699999999999999,
+          "first": 6.4,
+          "last": 6.9,
+          "status": "intervalo aceptado",
+          "value": 6.65
+        },
+        "-0.1": {
+          "naive": 6.1,
+          "first": 5.9,
+          "last": 6.4,
+          "status": "intervalo aceptado",
+          "value": 6.15
+        }
+      },
+      "drift": {
+        "-0.25": 7.0,
+        "-0.1": 6.699999999999999,
+        "0.1": 6.300000000000001,
+        "0.25": 6.1
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 542563,
+      "maxOffsetMS": 0.0,
+      "truth": 6.4,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": 6.4,
+      "movCross": 6.0,
+      "maeLatePP": 1.4420595947325983,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 46,
+        "faintNearZero": 10,
+        "faintReversed": 20,
+        "absDeltaError": 0.14885897435897436,
+        "informative": 32,
+        "nearZero": 8,
+        "reversed": 11,
+        "belowThreshold": 46
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 12,
+      "t90": 6.4,
+      "bytes": 468311,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 1.6244715154904972,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.07428205128205129,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.300000000000001,
+          "first": 6.1,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 6.199999999999999,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 6.1,
+          "first": 5.9,
+          "last": 7.699999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 7.300000000000001,
+        "0.25": 6.1
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 2,
+      "t90": 6.4,
+      "bytes": 535540,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": null,
+      "movCross": 6.0,
+      "maeLatePP": 1.3626587987551433,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.07428205128205129,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 397535,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": 7.699999999999999,
+      "movCross": null,
+      "maeLatePP": 3.1319061044969696,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 32,
+        "faintReversed": 24,
+        "absDeltaError": 0.09187179487179485,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": 7.800000000000001,
+        "10": 7.699999999999999,
+        "15": 7.733333,
+        "30": 7.699999999999999
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.199999999999999,
+          "first": 6.699999999999999,
+          "last": 7.699999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": 7.699999999999999,
+          "first": 7.199999999999999,
+          "last": 8.2,
+          "status": "lado incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": 8.2,
+          "first": 7.699999999999999,
+          "last": 9.0,
+          "status": "lado incierto",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 6.800000000000001,
+          "first": 6.4,
+          "last": 7.300000000000001,
+          "status": "intervalo aceptado",
+          "value": 6.8500000000000005
+        }
+      },
+      "drift": {
+        "-0.25": 9.4,
+        "-0.1": 8.2,
+        "0.1": 7.199999999999999,
+        "0.25": 6.699999999999999
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 456634,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": 7.699999999999999,
+      "movCross": 6.333333333333334,
+      "maeLatePP": 3.872058988718875,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 32,
+        "faintReversed": 24,
+        "absDeltaError": 0.09187179487179485,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 392602,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 2.9414934467880585,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 64,
+        "faintNearZero": 26,
+        "faintReversed": 22,
+        "absDeltaError": 0.08341025641025639,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.199999999999999,
+          "first": 6.699999999999999,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 7.199999999999999,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 6.800000000000001,
+          "first": 6.4,
+          "last": 7.300000000000001,
+          "status": "intervalo aceptado",
+          "value": 6.8500000000000005
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 7.199999999999999,
+        "0.25": 6.699999999999999
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 451701,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": null,
+      "movCross": 6.333333333333334,
+      "maeLatePP": 4.1082531287371475,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 64,
+        "faintNearZero": 26,
+        "faintReversed": 22,
+        "absDeltaError": 0.08341025641025639,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 442700,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": 7.6,
+      "movCross": 8.3,
+      "maeLatePP": 2.7138225141195074,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.20651282051282052,
+        "informative": 78,
+        "nearZero": 30,
+        "reversed": 19,
+        "belowThreshold": 0
+      },
+      "compact": {
+        "5": 7.6,
+        "10": 7.6,
+        "15": 7.6,
+        "30": 7.6
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.5,
+          "first": 7.300000000000001,
+          "last": 7.699999999999999,
+          "status": "intervalo aceptado",
+          "value": 7.5
+        },
+        "0.1": {
+          "naive": 7.6,
+          "first": 7.5,
+          "last": 7.9,
+          "status": "intervalo aceptado",
+          "value": 7.7
+        },
+        "0.2": {
+          "naive": 7.9,
+          "first": 7.6,
+          "last": 8.1,
+          "status": "lado incierto",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 7.300000000000001,
+          "first": 7.199999999999999,
+          "last": 7.5,
+          "status": "intervalo aceptado",
+          "value": 7.35
+        }
+      },
+      "drift": {
+        "-0.25": 8.2,
+        "-0.1": 7.9,
+        "0.1": 7.5,
+        "0.25": 7.300000000000001
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": false,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 500261,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": 7.6,
+      "movCross": 8.0,
+      "maeLatePP": 0.8403425048184582,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 0,
+        "faintNearZero": 0,
+        "faintReversed": 0,
+        "absDeltaError": 0.20651282051282052,
+        "informative": 78,
+        "nearZero": 30,
+        "reversed": 19,
+        "belowThreshold": 0
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 434518,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 2.502172855804562,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 13,
+        "faintNearZero": 4,
+        "faintReversed": 5,
+        "absDeltaError": 0.16452564102564105,
+        "informative": 52,
+        "nearZero": 16,
+        "reversed": 12,
+        "belowThreshold": 26
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.5,
+          "first": 7.300000000000001,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 7.5,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 7.300000000000001,
+          "first": 7.199999999999999,
+          "last": 7.699999999999999,
+          "status": "intervalo aceptado",
+          "value": 7.449999999999999
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 7.5,
+        "0.25": 7.300000000000001
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": false,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 492079,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": null,
+      "movCross": 8.0,
+      "maeLatePP": 0.7337794166217978,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 13,
+        "faintNearZero": 4,
+        "faintReversed": 5,
+        "absDeltaError": 0.16452564102564105,
+        "informative": 52,
+        "nearZero": 16,
+        "reversed": 12,
+        "belowThreshold": 26
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 377657,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": 7.7333333333333325,
+      "movCross": null,
+      "maeLatePP": 6.244565305076262,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 38,
+        "faintReversed": 22,
+        "absDeltaError": 0.06585897435897438,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": 7.800000000000001,
+        "10": 7.699999999999999,
+        "15": 7.733333,
+        "30": 7.699999999999999
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.0,
+          "first": 6.5,
+          "last": 7.699999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": 7.699999999999999,
+          "first": 7.0,
+          "last": 8.5,
+          "status": "lado incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": 8.5,
+          "first": 7.699999999999999,
+          "last": 9.6,
+          "status": "lado incierto",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 6.6,
+          "first": 6.1,
+          "last": 7.199999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": 8.5,
+        "0.1": 7.0,
+        "0.25": 6.300000000000001
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 435277,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": 7.7333333333333325,
+      "movCross": 6.0,
+      "maeLatePP": 3.4085138602019143,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 78,
+        "faintNearZero": 38,
+        "faintReversed": 22,
+        "absDeltaError": 0.06585897435897438,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 375678,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.13648834019203804,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 6.068515919682838,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 52,
+        "faintNearZero": 27,
+        "faintReversed": 13,
+        "absDeltaError": 0.055833333333333325,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.0,
+          "first": 6.5,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 7.0,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 6.6,
+          "first": 6.1,
+          "last": 7.199999999999999,
+          "status": "tiempo incierto",
+          "value": null
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 7.0,
+        "0.25": 6.300000000000001
+      }
+    },
+    {
+      "amplitude": 6,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 433298,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": 0.09945130315500705,
+      "directCross": null,
+      "movCross": 6.0,
+      "maeLatePP": 3.6407277534593234,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 52,
+        "faintNearZero": 27,
+        "faintReversed": 13,
+        "absDeltaError": 0.055833333333333325,
+        "informative": 0,
+        "nearZero": 0,
+        "reversed": 0,
+        "belowThreshold": 78
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 439671,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": 7.6,
+      "movCross": 8.566666666666666,
+      "maeLatePP": 1.7543945167335353,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 17,
+        "faintNearZero": 15,
+        "faintReversed": 4,
+        "absDeltaError": 0.14466666666666667,
+        "informative": 61,
+        "nearZero": 20,
+        "reversed": 19,
+        "belowThreshold": 17
+      },
+      "compact": {
+        "5": 7.6,
+        "10": 7.6,
+        "15": 7.6,
+        "30": 7.6
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.4,
+          "first": 7.199999999999999,
+          "last": 7.699999999999999,
+          "status": "intervalo aceptado",
+          "value": 7.449999999999999
+        },
+        "0.1": {
+          "naive": 7.6,
+          "first": 7.4,
+          "last": 7.9,
+          "status": "intervalo aceptado",
+          "value": 7.65
+        },
+        "0.2": {
+          "naive": 7.9,
+          "first": 7.6,
+          "last": 8.2,
+          "status": "lado incierto",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 7.199999999999999,
+          "first": 7.0,
+          "last": 7.4,
+          "status": "intervalo aceptado",
+          "value": 7.2
+        }
+      },
+      "drift": {
+        "-0.25": 8.4,
+        "-0.1": 7.9,
+        "0.1": 7.4,
+        "0.25": 7.1
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 1,
+      "double": true,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 499826,
+      "maxOffsetMS": 0.0,
+      "truth": 7.6,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": 7.6,
+      "movCross": 8.0,
+      "maeLatePP": 0.48437323713879266,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 17,
+        "faintNearZero": 15,
+        "faintReversed": 4,
+        "absDeltaError": 0.14466666666666667,
+        "informative": 61,
+        "nearZero": 20,
+        "reversed": 19,
+        "belowThreshold": 17
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 12,
+      "t90": 7.6,
+      "bytes": 430149,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.33882030178326517,
+      "paleBias": -0.3086419753086318,
+      "directCross": null,
+      "movCross": null,
+      "maeLatePP": 1.55854022622902,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 20,
+        "faintNearZero": 13,
+        "faintReversed": 6,
+        "absDeltaError": 0.11733333333333332,
+        "informative": 45,
+        "nearZero": 10,
+        "reversed": 13,
+        "belowThreshold": 33
+      },
+      "compact": {
+        "5": null,
+        "10": null,
+        "15": null,
+        "30": null
+      },
+      "witness": {
+        "0.0": {
+          "naive": 7.4,
+          "first": 7.199999999999999,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.1": {
+          "naive": null,
+          "first": 7.4,
+          "last": null,
+          "status": "cruce incierto",
+          "value": null
+        },
+        "0.2": {
+          "naive": null,
+          "first": null,
+          "last": null,
+          "status": "sin cruce en ambos extremos",
+          "value": null
+        },
+        "-0.1": {
+          "naive": 7.199999999999999,
+          "first": 7.0,
+          "last": 7.699999999999999,
+          "status": "intervalo aceptado",
+          "value": 7.35
+        }
+      },
+      "drift": {
+        "-0.25": null,
+        "-0.1": null,
+        "0.1": 7.4,
+        "0.25": 7.1
+      }
+    },
+    {
+      "amplitude": 18,
+      "ceiling": 0.895,
+      "double": true,
+      "mbps": 2,
+      "t90": 7.6,
+      "bytes": 490304,
+      "maxOffsetMS": 0.0,
+      "truth": null,
+      "restBias": -0.7674897119341395,
+      "paleBias": -0.26200274348423136,
+      "directCross": null,
+      "movCross": 8.0,
+      "maeLatePP": 0.4429665237295795,
+      "late340": {
+        "blocks": 6,
+        "observedBins": 78,
+        "possibleBins": 78,
+        "completeZones": 13,
+        "centerComplete": true,
+        "interruptionsInTake": false,
+        "t90": null,
+        "faint": 20,
+        "faintNearZero": 13,
+        "faintReversed": 6,
+        "absDeltaError": 0.11733333333333332,
+        "informative": 45,
+        "nearZero": 10,
+        "reversed": 13,
+        "belowThreshold": 33
+      }
+    }
+  ]
+}
