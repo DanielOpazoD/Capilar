@@ -1,0 +1,225 @@
+{
+  "principal": {
+    "support": {
+      "late": {
+        "n": 116,
+        "independent": 0,
+        "same": 38,
+        "full": 1
+      },
+      "target": {
+        "n": 140,
+        "independent": 0,
+        "same": 29,
+        "full": 0
+      },
+      "stop": {
+        "n": 160,
+        "independent": 0,
+        "same": 10,
+        "full": 0
+      }
+    },
+    "color": {
+      "prior": {
+        "mae": 0.027795945000000002,
+        "bias": 0.001656437451923079,
+        "auc": 0.7609375,
+        "stopsBelow": 59
+      },
+      "central": {
+        "mae": 0.024976792669298475,
+        "bias": -0.0015372028675792934,
+        "auc": 0.77294921875,
+        "stopsBelow": 80
+      },
+      "multi": {
+        "mae": 0.024377274492257274,
+        "bias": 0.0015873232149923567,
+        "auc": 0.7719970703125,
+        "stopsBelow": 74
+      }
+    },
+    "clocks": {
+      "clock": {
+        "target": {
+          "n": 140,
+          "mae": 0.780254506667455,
+          "bias": 0.42538827050299866,
+          "hits": 54
+        },
+        "late": {
+          "n": 116,
+          "mae": 0.9496198996045125,
+          "bias": -0.7973444162429068,
+          "hits": 34
+        }
+      },
+      "net_central_t": {
+        "target": {
+          "n": 140,
+          "mae": 0.7043065790619168,
+          "bias": 0.30750080633731114,
+          "hits": 66
+        },
+        "late": {
+          "n": 116,
+          "mae": 0.9669566226416626,
+          "bias": -0.8545017312998063,
+          "hits": 34
+        }
+      },
+      "net_multi_t": {
+        "target": {
+          "n": 140,
+          "mae": 0.78041898781345,
+          "bias": 0.47655682339554734,
+          "hits": 51
+        },
+        "late": {
+          "n": 116,
+          "mae": 0.92470672051797,
+          "bias": -0.74395954749365,
+          "hits": 34
+        }
+      },
+      "net_mix_t": {
+        "target": {
+          "n": 140,
+          "mae": 0.7353509298108873,
+          "bias": 0.39202881486642926,
+          "hits": 61
+        },
+        "late": {
+          "n": 116,
+          "mae": 0.9444416738618384,
+          "bias": -0.7992306393967281,
+          "hits": 33
+        }
+      }
+    },
+    "remaining": {
+      "descenso.detenida": 7
+    },
+    "rejected": {
+      "avance incierto": 55,
+      "seguimiento o señal": 41,
+      "cruce sin confirmar": 67,
+      "detalle": 26,
+      "duración incierta": 38,
+      "posible detención": 3
+    }
+  },
+  "estres": {
+    "support": {
+      "late": {
+        "n": 50,
+        "independent": 1,
+        "same": 16,
+        "full": 0
+      },
+      "target": {
+        "n": 50,
+        "independent": 1,
+        "same": 3,
+        "full": 0
+      },
+      "stop": {
+        "n": 100,
+        "independent": 0,
+        "same": 13,
+        "full": 0
+      }
+    },
+    "color": {
+      "prior": {
+        "mae": 0.03041823765,
+        "bias": -0.0003787255499999986,
+        "auc": 0.73,
+        "stopsBelow": 45
+      },
+      "central": {
+        "mae": 0.02855363110186808,
+        "bias": -0.0032638043565836683,
+        "auc": 0.741,
+        "stopsBelow": 55
+      },
+      "multi": {
+        "mae": 0.027892790820928173,
+        "bias": -0.0013869742032417975,
+        "auc": 0.7384,
+        "stopsBelow": 52
+      }
+    },
+    "clocks": {
+      "clock": {
+        "target": {
+          "n": 50,
+          "mae": 0.8788462324142456,
+          "bias": 0.5033457784652711,
+          "hits": 16
+        },
+        "late": {
+          "n": 50,
+          "mae": 0.6696635866165161,
+          "bias": -0.557325182278951,
+          "hits": 24
+        }
+      },
+      "net_central_t": {
+        "target": {
+          "n": 50,
+          "mae": 0.8029708256721497,
+          "bias": 0.3954329924583436,
+          "hits": 17
+        },
+        "late": {
+          "n": 50,
+          "mae": 0.715440317471822,
+          "bias": -0.6635101893742879,
+          "hits": 19
+        }
+      },
+      "net_multi_t": {
+        "target": {
+          "n": 50,
+          "mae": 0.8384671659469605,
+          "bias": 0.5184895019531252,
+          "hits": 19
+        },
+        "late": {
+          "n": 50,
+          "mae": 0.6268981345494588,
+          "bias": -0.574946441968282,
+          "hits": 25
+        }
+      },
+      "net_mix_t": {
+        "target": {
+          "n": 50,
+          "mae": 0.8193807294368745,
+          "bias": 0.4569612472057344,
+          "hits": 18
+        },
+        "late": {
+          "n": 50,
+          "mae": 0.6693571675618489,
+          "bias": -0.619228315671285,
+          "hits": 23
+        }
+      }
+    },
+    "remaining": {
+      "descenso.detenida": 4
+    },
+    "rejected": {
+      "duración incierta": 11,
+      "avance incierto": 15,
+      "cruce sin confirmar": 26,
+      "seguimiento o señal": 17,
+      "detalle": 8,
+      "posible detención": 3,
+      "duración contradictoria": 1
+    }
+  }
+}
