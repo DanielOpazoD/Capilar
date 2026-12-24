@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Capilar 520 · Del tejido al T90</title>
+  <style>
+    :root {
+      font:
+        15px/1.45 system-ui,
+        sans-serif;
+      color: #173449;
+      background: #f0f5f5;
+      --sea: #006f68;
+      --line: #d8e3e5;
+      --ink: #153a57;
+      --muted: #486373;
+      font-variant-numeric: tabular-nums;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body,
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    main {
+      max-width: 1210px;
+      margin: auto;
+      padding: 22px;
+    }
+    header,
+    .row,
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      padding-bottom: 19px;
+    }
+    header b,
+    .kicker {
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--sea);
+    }
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.18rem);
+      letter-spacing: -0.038em;
+    }
+    h2 {
+      font-size: 1.15rem;
+    }
+    h3 {
+      font-size: 1rem;
+    }
+    p,
+    .muted,
+    small {
+      font-size: 0.865rem;
+      color: var(--muted);
+    }
+    .badge {
+      background: #dcece9;
+      color: #17584f;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+    }
+    section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 19px;
+      margin-bottom: 14px;
+    }
+    select,
+    button {
+      font: inherit;
+      background: #fff;
+      border: 1px solid #b9cdd1;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px;
+      min-height: 39px;
+      cursor: pointer;
+    }
+    select:hover,
+    button:hover {
+      border-color: var(--sea);
+      background: #ebf8f4;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    button.accent {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: white;
+    }
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+    select {
+      font-size: 0.91rem;
+      font-weight: 500;
+      width: 100%;
+    }
+    .filters {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr 1.32fr 1.12fr 1.65fr auto;
+      align-items: end;
+      margin: 14px 0;
+    }
+    table {
+      border-collapse: collapse;
+      text-align: right;
+      width: 100%;
+      font-size: 0.92rem;
+    }
+    td,
+    th {
+      padding: 9px;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    td:nth-child(4),
+    th:nth-child(4) {
+      background: #eef9f6;
+      color: #005e57;
+      font-weight: 650;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    td span {
+      margin-left: 7px;
+      font-size: 0.82rem;
+      color: #4a6976;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--sea);
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+    details {
+      margin-top: 12px;
+    }
+    details p {
+      margin-top: 6px;
+    }
+    .nav select {
+      max-width: 228px;
+    }
+    .nav button {
+      min-width: 39px;
+    }
+    #case {
+      margin-top: 6px;
+    }
+    .verdict {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 10px;
+    }
+    .verdict div {
+      display: grid;
+      border-radius: 10px;
+      padding: 11px;
+      background: #f2f6f8;
+    }
+    .verdict div:first-child {
+      background: #e9f5f2;
+    }
+    .verdict b {
+      font-size: 1.2rem;
+    }
+    .yes {
+      color: #006e62;
+    }
+    .no {
+      color: #a63d26;
+    }
+    #reason {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .panes {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr 1fr;
+      gap: 22px;
+      margin: 19px 0 8px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+    .panes > div {
+      min-width: 0;
+    }
+    .legend {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      margin: 5px 0 2px;
+    }
+    .legend span:before {
+      content: "";
+      display: inline-block;
+      width: 15px;
+      border-top: 3px solid;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    .sim {
+      color: #6449a2;
+    }
+    .opt {
+      color: var(--sea);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 12px 0 7px;
+    }
+    .tile {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      font-size: clamp(0.73rem, 1.06vw, 0.91rem);
+      font-weight: 600;
+      cursor: crosshair;
+      line-height: 1;
+      min-width: 0;
+    }
+    .tile.active {
+      outline: 2px solid #de790a;
+      outline-offset: 1px;
+    }
+    .legend label {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+    input {
+      accent-color: var(--sea);
+    }
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+    svg text {
+      font-size: 13px;
+      fill: var(--muted);
+    }
+    .note {
+      background: #f2f6f8;
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin: 12px 0 4px;
+    }
+    .panel-foot {
+      margin: 11px 0;
+    }
+    #blank {
+      padding: 32px 6px;
+      text-align: center;
+    }
+    footer {
+      font-size: 0.81rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    .tile:focus-visible {
+      outline: 3px solid #bb6200;
+    }
+    @media (max-width: 950px) {
+      .panes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .panes > div:first-child {
+        grid-column: 1/-1;
+      }
+      .grid {
+        max-width: 300px;
+      }
+      .tile {
+        font-size: 0.86rem;
+      }
+      .filters {
+        grid-template-columns: 1fr 1fr;
+      }
+      .filters button {
+        grid-column: 1/-1;
+      }
+    }
+    @media (max-width: 620px) {
+      main {
+        padding: 12px;
+      }
+      section {
+        padding: 13px;
+      }
+      header {
+        padding: 6px 2px 14px;
+      }
+      .badge {
+        width: 100%;
+      }
+      .verdict {
+        grid-template-columns: 1fr 1fr;
+      }
+      .panes {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        margin: 10px auto;
+      }
+      .tile {
+        font-size: 0.91rem;
+      }
+      .filters {
+        gap: 8px;
+      }
+      td,
+      th {
+        font-size: 0.78rem;
+        padding: 7px 3px;
+      }
+      td span {
+        display: block;
+        font-size: 0.72rem;
+        margin: 0;
+      }
+      .nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 6px;
+      }
+      .nav select {
+        max-width: none;
+        min-width: 0;
+      }
+      .verdict div {
+        padding: 9px;
+      }
+      .verdict b {
+        font-size: 1.05rem;
+      }
+      svg text {
+        font-size: 16px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <b>Capilar 520 &nbsp; / &nbsp; Laboratorio</b>
+        <h1>Del tejido al T90</h1>
+        <p>Recuperación local y global en videos simulados</p>
+      </div>
+      <div id="status" class="badge"></div>
+    </header>
+    <section>
+      <div class="row">
+        <h2>Comparación de lectores</h2>
+        <p id="sample" aria-live="polite"></p>
+      </div>
+      <div class="filters">
+        <label
+          >Serie<select id="series">
+            <option value="">Todas</option>
+          </select></label
+        >
+        <label
+          >T90 programado<select id="band">
+            <option value="">Todos</option>
+            <option value="prior">Menos de 8 s</option>
+            <option value="target">8 a 8,5 s</option>
+            <option value="after">Más de 8,5 s</option>
+            <option value="stop">Detenido</option>
+            <option value="null">Sin evento</option>
+          </select></label
+        >
+        <label
+          >Compresión<select id="crf">
+            <option value="">Todas</option>
+            <option value="0">RGB</option>
+            <option value="18">CRF 18</option>
+            <option value="28">CRF 28</option>
+          </select></label
+        >
+        <label
+          >Decisión de 520<select id="kind">
+            <option value="">Todas</option>
+            <option value="added">Añadida frente a 496</option>
+            <option value="gain">Acierto nuevo frente a 514R</option>
+            <option value="fp">Positivo en control</option>
+            <option value="alarma">Falsa prolongación</option>
+            <option value="corta">Cifra corta</option>
+            <option value="wrong">Cualquier error</option>
+            <option value="none">Abstención</option>
+          </select></label
+        >
+        <button id="reset">Restablecer</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>En esta selección</th>
+            <th>496</th>
+            <th>514R</th>
+            <th>520</th>
+          </tr>
+        </thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <details>
+        <summary>Cómo interpretar los resultados</summary>
+        <p>
+          La cobertura cuenta respuestas en recuperaciones programadas. Un
+          acierto exige que la respuesta se emita después de alcanzar el T90.
+          Para T90 &lt;8 s se exige una cifra con error absoluto &lt;0,5 s. Para
+          T90 ≥8 s se exige el aviso ≥8 s. La precisión divide aciertos por
+          respuestas en recuperaciones. Se muestran aparte las respuestas en
+          controles y las falsas prolongaciones. Cada archivo cuenta una vez.
+          Las variantes de una misma mano están relacionadas.
+        </p>
+      </details>
+    </section>
+    <section>
+      <div class="row">
+        <h2 id="index">Explorar una toma</h2>
+        <div class="nav">
+          <button id="prev" aria-label="Toma anterior">←</button
+          ><select id="pick" aria-label="Elegir toma"></select
+          ><button id="next" class="accent" aria-label="Toma siguiente">
+            →
+          </button>
+        </div>
+      </div>
+      <p id="blank" hidden>La selección está vacía. Prueba otros filtros.</p>
+      <div id="detail">
+        <p id="case"></p>
+        <div class="verdict" id="cards"></div>
+        <p id="reason"></p>
+        <p id="checks"></p>
+        <div class="panes">
+          <div>
+            <h3>Recuperación global</h3>
+            <div class="legend">
+              <span class="sim">Programada</span
+              ><span class="opt">Ajuste óptico</span
+              ><label
+                ><input id="zoom" type="checkbox" /> Ampliar el final</label
+              >
+            </div>
+            <svg
+              id="plot"
+              role="img"
+              aria-label="Porcentaje de recuperación desde la retirada programada"
+              viewBox="0 0 510 264"
+            ></svg>
+            <p id="offset"></p>
+          </div>
+          <div>
+            <h3>Tiempo local · segundos</h3>
+            <p>Desde la retirada estimada</p>
+            <div
+              class="grid"
+              id="times"
+              role="group"
+              aria-label="T90 de las celdas ópticas"
+            ></div>
+            <p>
+              El tono más oscuro indica más tiempo. La raya marca una zona sin
+              ajuste.
+            </p>
+          </div>
+          <div>
+            <h3>Peso neuronal · %</h3>
+            <p>Atención espacial del modelo</p>
+            <div
+              class="grid"
+              id="weights"
+              role="group"
+              aria-label="Pesos de la red"
+            ></div>
+            <p>
+              Más oscuro indica mayor peso. Un peso alto no garantiza una medida
+              fiable.
+            </p>
+          </div>
+        </div>
+        <p id="cell" class="note" aria-live="polite"></p>
+        <details>
+          <summary>¿Por qué pueden diferir las curvas y los mapas?</summary>
+          <p>
+            La curva programada combina 13 zonas del simulador, ponderadas a 30
+            cuadros por segundo. El ajuste óptico transforma el déficit agregado
+            de celdas estables en recuperación y se fija a los 8 s estimados. La
+            línea discontinua muestra su proyección. Las observaciones
+            posteriores corroboran el cruce por separado. Un control sin evento
+            carece de curva programada.
+          </p>
+          <p>
+            Los mapas muestran 25 posiciones del lector. El primero resume los
+            tiempos locales ajustados y el segundo los pesos de atención de la
+            red. El ajuste global usa sus propios pesos ópticos. Las 13 zonas
+            simuladas y las 25 posiciones observadas no tienen una
+            correspondencia directa. Los relojes internos pueden superar 8 s. El
+            lector solo emite un aviso para ese tramo.
+          </p>
+        </details>
+      </div>
+    </section>
+    __REPLICA__
+    <footer>
+      Investigación con datos sintéticos · Sin validación clínica · Funciona sin
+      conexión
+    </footer>
+  </main>
+  <script id="data" type="application/json">
+    __DATA__
+  </script>
+  <script>
+    "use strict"
+    const el = (id) => document.getElementById(id)
+    const { rows, reference, passed } = JSON.parse(el("data").textContent)
+    const fmt = (n, d = 2) =>
+      Number.isFinite(n) ? n.toFixed(d).replace(".", ",") : "—"
+    const time = (t) =>
+      t == null ? "Sin lectura" : (t === "≥8" ? t : fmt(t)) + " s"
+    const names = {
+      llega: "Recuperación",
+      detenida: "Detenida",
+      nula: "Sin evento",
+    }
+    const errors = {
+      alarma: "Falsa prolongación",
+      control: "Positivo en control",
+      anticipado: "Respuesta anticipada",
+      corta: "Cifra corta",
+      fuera: "Error ≥0,5 s",
+    }
+    const byBand = {
+      prior: (r) => r.T != null && r.T < 8,
+      target: (r) => r.T >= 8 && r.T <= 8.5,
+      after: (r) => r.T > 8.5,
+      stop: (r) => r.case === "detenida",
+      null: (r) => r.case === "nula",
+    }
+    const byKind = {
+      added: ([a, b, c]) => a.t == null && c.t != null,
+      gain: ([a, b, c]) => c.ok && !b.ok,
+      fp: ([a, b, c]) => c.error === "control",
+      alarma: ([a, b, c]) => c.error === "alarma",
+      corta: ([a, b, c]) => c.error === "corta",
+      wrong: ([a, b, c]) => !!c.error,
+      none: ([a, b, c]) => c.t == null,
+    }
+    let pool = [],
+      current = 0
+    function summary() {
+      const active = pool.filter((r) => r.T != null),
+        early = active.filter((r) => r.T < 8),
+        control = pool.length - active.length
+      el("sample").textContent =
+        new Set(pool.map((r) => r.hand)).size +
+        " manos · " +
+        active.length +
+        " recuperaciones · " +
+        control +
+        " controles"
+      const count = (ix, fn) => pool.filter((r) => fn(r.out[ix], r)).length
+      const decisions = (i) => count(i, (o, r) => o.t != null && r.T != null)
+      const lines = [
+        ["Cobertura", decisions, () => active.length],
+        ["Aciertos útiles", (i) => count(i, (o) => o.ok), () => active.length],
+        ["Precisión", (i) => count(i, (o) => o.ok), decisions],
+        [
+          "Positivos en controles",
+          (i) => count(i, (o) => o.error === "control"),
+          () => control,
+        ],
+        [
+          "Falsas prolongaciones",
+          (i) => count(i, (o) => o.error === "alarma"),
+          () => early.length,
+        ],
+      ]
+      el("metrics").innerHTML = lines
+        .map(
+          ([label, n, d]) =>
+            "<tr><td>" +
+            label +
+            "</td>" +
+            [0, 1, 2]
+              .map((i) => {
+                const a = n(i),
+                  b = d(i)
+                return (
+                  "<td>" +
+                  (b
+                    ? a +
+                      "/" +
+                      b +
+                      "<span>" +
+                      fmt((100 * a) / b, 1) +
+                      " %</span>"
+                    : "—") +
+                  "</td>"
+                )
+              })
+              .join("") +
+            "</tr>",
+        )
+        .join("")
+    }
+    function plot(r) {
+      const lab = reference[r.hand + "." + r.case],
+        optic = r.optical,
+        zoom = el("zoom").checked
+      const x = (t) => 44 + 44 * t,
+        y = (v) => 223 - (v - (zoom ? 75 : 0)) * (zoom ? 7.8 : 1.95)
+      const path = (pts, color, dash = "") =>
+        '<polyline clip-path="url(#frame)" fill="none" stroke="' +
+        color +
+        '" stroke-width="3" stroke-dasharray="' +
+        dash +
+        '" points="' +
+        pts.map(([a, b]) => x(a) + "," + y(b)).join(" ") +
+        '"/>'
+      let html =
+        '<defs><clipPath id="frame"><rect x="44" y="24" width="440" height="201"/></clipPath></defs>'
+      for (const v of zoom
+        ? [75, 80, 85, 90, 95, 100]
+        : [0, 25, 50, 75, 90, 100])
+        html +=
+          '<line x1="44" x2="484" y1="' +
+          y(v) +
+          '" y2="' +
+          y(v) +
+          '" stroke="' +
+          (v === 90 ? "#a46724" : "#d9e4e8") +
+          '" stroke-dasharray="' +
+          (v === 90 ? "5 3" : "none") +
+          '"/><text text-anchor="end" x="39" y="' +
+          (y(v) + 4) +
+          '">' +
+          v +
+          "%</text>"
+      for (let t = 0; t <= 10; t += 2)
+        html +=
+          '<text text-anchor="middle" x="' +
+          x(t) +
+          '" y="247">' +
+          t +
+          " s</text>"
+      html +=
+        '<line x1="396" x2="396" y1="22" y2="223" stroke="#8797a1" stroke-dasharray="3 4"/>'
+      if (lab)
+        html += path(
+          lab.map((v, i) => [i / 30, v]),
+          "#6449a2",
+        )
+      if (optic.length)
+        html +=
+          path(optic.slice(0, 16), "#006f68") +
+          path(optic.slice(15), "#006f68", "6 4")
+      el("plot").innerHTML = html
+      el("offset").textContent = [
+        lab ? "" : "Sin evento programado.",
+        optic.length
+          ? "Origen estimado " +
+            (r.delta >= 0 ? "+" : "") +
+            fmt(r.delta) +
+            " s respecto a la retirada programada. Trazo discontinuo para la proyección."
+          : "Sin ajuste óptico.",
+      ]
+        .filter(Boolean)
+        .join(" ")
+    }
+    function focusCell(r, i) {
+      document
+        .querySelectorAll(".tile")
+        .forEach((t) => t.classList.toggle("active", +t.dataset.i === i))
+      el("cell").textContent =
+        "Fila " +
+        (1 + Math.floor(i / 5)) +
+        " · Columna " +
+        ((i % 5) + 1) +
+        "   |   Tiempo local " +
+        (r.points[i] == null ? "sin ajuste" : time(r.points[i])) +
+        "   |   Peso neuronal " +
+        (r.weights[i] == null ? "sin dato" : fmt(100 * r.weights[i], 2) + " %")
+    }
+    function mesh(r, key, values) {
+      const root = el(key),
+        sec = key === "times"
+      root.replaceChildren()
+      values.forEach((v, i) => {
+        const b = document.createElement("div"),
+          ratio =
+            v == null ? 0 : Math.max(0, Math.min(1, sec ? v / 10 : v / 0.1))
+        b.className = "tile"
+        b.dataset.i = i
+        b.tabIndex = 0
+        b.textContent = v == null ? "—" : sec ? fmt(v, 2) : fmt(v * 100, 1)
+        b.style.background =
+          v == null
+            ? "#eff3f5"
+            : "hsl(" +
+              (sec ? "174" : "257") +
+              " 48% " +
+              (96 - 72 * ratio) +
+              "%)"
+        b.style.color = ratio > 0.6 ? "white" : "#112a3c"
+        b.setAttribute(
+          "aria-label",
+          "Fila " +
+            (Math.floor(i / 5) + 1) +
+            ", columna " +
+            ((i % 5) + 1) +
+            ", " +
+            (v == null
+              ? "sin dato"
+              : b.textContent + (sec ? " segundos" : " por ciento")),
+        )
+        b.onfocus = b.onpointerenter = b.onclick = () => focusCell(r, i)
+        root.appendChild(b)
+      })
+    }
+    function show(i) {
+      current = i
+      const r = pool[i]
+      el("blank").hidden = !!r
+      el("detail").hidden = !r
+      el("index").textContent = r
+        ? "Toma " + (i + 1) + " de " + pool.length
+        : "Sin tomas"
+      el("prev").disabled = el("next").disabled = pool.length < 2
+      el("pick").disabled = !r
+      if (!r) return
+      el("pick").value = i
+      el("case").textContent = [
+        names[r.case],
+        r.set,
+        r.family,
+        r.glove ? "con guante" : "sin guante",
+        r.neighbor ? "con dedo vecino" : "sin dedo vecino",
+      ].join(" · ")
+      const truth =
+        r.T != null
+          ? time(r.T)
+          : r.case === "nula"
+            ? "Sin evento"
+            : fmt(100 * r.limit, 1) + " %"
+      el("cards").innerHTML =
+        "<div><small>Programado</small><b>" +
+        truth +
+        "</b><small>" +
+        (r.T != null ? "T90 de referencia" : "Control sin T90") +
+        "</small></div>" +
+        r.out
+          .map(
+            (o, j) =>
+              "<div><small>Capilar " +
+              ["496", "514R", "520"][j] +
+              '</small><b class="' +
+              (o.ok ? "yes" : o.error ? "no" : "") +
+              '">' +
+              time(o.t) +
+              "</b><small>" +
+              (o.ok
+                ? "Acierto"
+                : errors[o.error] ||
+                  (r.T != null ? "Abstención" : "Control respetado")) +
+              "</small></div>",
+          )
+          .join("")
+      el("reason").textContent = "520 · " + r.why
+      el("checks").textContent = [
+        r.zone,
+        r.veto ? "Freno de aviso · " + r.veto : "",
+      ]
+        .filter(Boolean)
+        .join(" · ")
+      plot(r)
+      mesh(r, "times", r.points)
+      mesh(r, "weights", r.weights)
+      focusCell(r, 12)
+    }
+    function refresh() {
+      const [series, band, crf, kind] = filters.map((id) => el(id).value)
+      pool = rows.filter(
+        (r) =>
+          (!series || series === r.set) &&
+          (!band || byBand[band](r)) &&
+          (!crf || +crf === r.crf) &&
+          (!kind || byKind[kind](r.out)),
+      )
+      el("pick").replaceChildren(
+        ...pool.map(
+          (r, i) =>
+            new Option(
+              i +
+                1 +
+                " · Mano " +
+                r.hand +
+                " · " +
+                (r.crf ? "CRF " + r.crf : "RGB"),
+              i,
+            ),
+        ),
+      )
+      summary()
+      show(0)
+    }
+    const filters = ["series", "band", "crf", "kind"]
+    for (const s of new Set(rows.map((r) => r.set)))
+      el("series").add(
+        new Option(
+          { examen: "Examen", replica: "Réplica", extra: "Extra" }[s] || s,
+          s,
+        ),
+      )
+    for (const id of filters) el(id).onchange = refresh
+    el("reset").onclick = () => {
+      filters.forEach((id) => (el(id).value = ""))
+      el("zoom").checked = false
+      refresh()
+    }
+    el("pick").onchange = () => show(+el("pick").value)
+    el("zoom").onchange = () => {
+      if (pool.length) plot(pool[current])
+    }
+    el("prev").onclick = () => show((current - 1 + pool.length) % pool.length)
+    el("next").onclick = () => show((current + 1) % pool.length)
+    el("status").textContent =
+      "Banco completo · " +
+      (passed
+        ? "Cumple los criterios técnicos"
+        : "No cumple todos los criterios técnicos")
+    refresh()
+  </script>
+</html>
