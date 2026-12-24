@@ -1,0 +1,2255 @@
+{
+  "columns": [
+    "500",
+    "512@8.25",
+    "512@8.75",
+    "512@9.25",
+    "512@9.75"
+  ],
+  "indistinguishable": {
+    "stats": {
+      "pairs": 144,
+      "sameMatrix": 2,
+      "sameInput": 2
+    },
+    "after975": [
+      {
+        "seed": 31060004,
+        "crf": 28,
+        "first": 300,
+        "T": 9.4,
+        "sameMatrix": true,
+        "sameInput": true,
+        "startOffset": -0.03333320617675817,
+        "arrival": null,
+        "control": null,
+        "delta512": 0.0
+      },
+      {
+        "seed": 31060016,
+        "crf": 28,
+        "first": 296,
+        "T": 8.5,
+        "sameMatrix": true,
+        "sameInput": true,
+        "startOffset": -0.03333336512247698,
+        "arrival": null,
+        "control": null,
+        "delta512": 0.0
+      }
+    ]
+  },
+  "prior": {
+    "scores505": {
+      "event": {
+        "dual": {
+          "n": 432,
+          "auc": 0.9468074845679012,
+          "brier": 0.0889358748021345
+        },
+        "neural": {
+          "n": 432,
+          "auc": 0.9495322145061729,
+          "brier": 0.08732586997093451
+        },
+        "seq": {
+          "n": 432,
+          "auc": 0.956983024691358,
+          "brier": 0.08145896788126102
+        },
+        "0": {
+          "n": 432,
+          "auc": 0.9430217978395061,
+          "brier": 0.09290953579730747
+        },
+        "1": {
+          "n": 432,
+          "auc": 0.9455777391975309,
+          "brier": 0.09109697601118862
+        },
+        "2": {
+          "n": 432,
+          "auc": 0.9483748070987654,
+          "brier": 0.08963236792221888
+        },
+        "3": {
+          "n": 432,
+          "auc": 0.9476032021604939,
+          "brier": 0.08853268682466549
+        },
+        "p0": {
+          "n": 432,
+          "auc": 0.9333043981481481,
+          "brier": 0.11039086882217039
+        },
+        "p1": {
+          "n": 432,
+          "auc": 0.9406346450617284,
+          "brier": 0.09735942147961822
+        },
+        "p2": {
+          "n": 432,
+          "auc": 0.9479648919753086,
+          "brier": 0.08700006770205672
+        },
+        "p3": {
+          "n": 432,
+          "auc": 0.956983024691358,
+          "brier": 0.08145896788126102
+        }
+      },
+      "late": {
+        "dual": {
+          "n": 108,
+          "auc": 0.7534293552812071,
+          "brier": 0.2040463830335215
+        },
+        "neural": {
+          "n": 108,
+          "auc": 0.7438271604938271,
+          "brier": 0.21153233895915002
+        },
+        "seq": {
+          "n": 108,
+          "auc": 0.766803840877915,
+          "brier": 0.22705083952746616
+        },
+        "0": {
+          "n": 108,
+          "auc": 0.7150205761316872,
+          "brier": 0.22005128943123953
+        },
+        "1": {
+          "n": 108,
+          "auc": 0.7565157750342936,
+          "brier": 0.22158359213461712
+        },
+        "2": {
+          "n": 108,
+          "auc": 0.7465706447187929,
+          "brier": 0.23475177538352204
+        },
+        "3": {
+          "n": 108,
+          "auc": 0.7040466392318244,
+          "brier": 0.2875156786940574
+        },
+        "p0": {
+          "n": 108,
+          "auc": 0.7393689986282579,
+          "brier": 0.2062584873815375
+        },
+        "p1": {
+          "n": 108,
+          "auc": 0.7561728395061729,
+          "brier": 0.20178602943816257
+        },
+        "p2": {
+          "n": 108,
+          "auc": 0.7602880658436214,
+          "brier": 0.20861466844117385
+        },
+        "p3": {
+          "n": 108,
+          "auc": 0.766803840877915,
+          "brier": 0.22705083952746616
+        }
+      }
+    },
+    "groups": {
+      "total": {
+        "496": {
+          "eligible": 72,
+          "positive": 144,
+          "control": 288,
+          "prolonged": 72,
+          "emitted": 53,
+          "point": 29,
+          "error": 9.600520655978968,
+          "bias": 5.96258928828351,
+          "hit": 22,
+          "useful": 38,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 379,
+          "correctLong": 16,
+          "fp": 3,
+          "detenida": 3,
+          "wrong": 5,
+          "nula": 0,
+          "early": 0,
+          "files": 432,
+          "mae": 0.33105243641306786,
+          "coverage": 0.4027777777777778,
+          "common": 29,
+          "commonMAE": [
+            0.33105243641306786,
+            0.33105243641306786
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 20,
+          "ppv": 0.8,
+          "sensitivity": 0.2222222222222222,
+          "hands": 48,
+          "controlFP": 3,
+          "anyPositive": 50,
+          "precise": 0.7586206896551724,
+          "biasPerPoint": 0.20560652718219002,
+          "usefulHands": 26,
+          "precision": 0.76,
+          "response": 0.3472222222222222,
+          "yieldRate": 0.2638888888888889,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 2,
+          "new_alarma": 0,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "508": {
+          "eligible": 72,
+          "positive": 144,
+          "control": 288,
+          "prolonged": 72,
+          "emitted": 55,
+          "point": 29,
+          "error": 9.600520655978968,
+          "bias": 5.96258928828351,
+          "hit": 22,
+          "useful": 38,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 2,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 377,
+          "correctLong": 16,
+          "fp": 3,
+          "detenida": 3,
+          "wrong": 7,
+          "nula": 0,
+          "early": 0,
+          "files": 432,
+          "mae": 0.33105243641306786,
+          "coverage": 0.4027777777777778,
+          "common": 29,
+          "commonMAE": [
+            0.33105243641306786,
+            0.33105243641306786
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 22,
+          "ppv": 0.7272727272727273,
+          "sensitivity": 0.2222222222222222,
+          "hands": 48,
+          "controlFP": 3,
+          "anyPositive": 52,
+          "precise": 0.7586206896551724,
+          "biasPerPoint": 0.20560652718219002,
+          "usefulHands": 26,
+          "precision": 0.7307692307692307,
+          "response": 0.3611111111111111,
+          "yieldRate": 0.2638888888888889,
+          "newAnswers": 2,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 4,
+          "new_alarma": 2,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "514": {
+          "eligible": 72,
+          "positive": 144,
+          "control": 288,
+          "prolonged": 72,
+          "emitted": 55,
+          "point": 28,
+          "error": 9.54803173803609,
+          "bias": 6.015078206226387,
+          "hit": 21,
+          "useful": 39,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 1,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 1,
+          "new_point": 0,
+          "lost_point": 1,
+          "new_useful": 2,
+          "lost_useful": 1,
+          "abstain": 377,
+          "correctLong": 18,
+          "fp": 3,
+          "detenida": 3,
+          "wrong": 6,
+          "nula": 0,
+          "early": 0,
+          "files": 432,
+          "mae": 0.34100113350128897,
+          "coverage": 0.3888888888888889,
+          "common": 28,
+          "commonMAE": [
+            0.34100113350128897,
+            0.34100113350128897
+          ],
+          "new_long": 2,
+          "lost_long": 0,
+          "claims": 23,
+          "ppv": 0.782608695652174,
+          "sensitivity": 0.25,
+          "hands": 48,
+          "controlFP": 3,
+          "anyPositive": 52,
+          "precise": 0.75,
+          "biasPerPoint": 0.2148242216509424,
+          "usefulHands": 27,
+          "precision": 0.75,
+          "response": 0.3611111111111111,
+          "yieldRate": 0.2708333333333333,
+          "newAnswers": 2,
+          "lostAnswers": 0,
+          "modified": 1,
+          "removed": 0,
+          "lostCorrect": 1,
+          "alarma": 3,
+          "new_alarma": 1,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        }
+      },
+      "objetivo": {
+        "496": {
+          "eligible": 0,
+          "positive": 54,
+          "control": 0,
+          "prolonged": 54,
+          "abstain": 40,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "emitted": 14,
+          "correctLong": 11,
+          "useful": 11,
+          "wrong": 3,
+          "point": 0,
+          "hit": 0,
+          "fp": 0,
+          "detenida": 0,
+          "nula": 0,
+          "early": 0,
+          "files": 54,
+          "mae": null,
+          "coverage": null,
+          "common": 0,
+          "commonMAE": null,
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 11,
+          "ppv": 1.0,
+          "sensitivity": 0.2037037037037037,
+          "hands": 18,
+          "controlFP": 0,
+          "anyPositive": 14,
+          "precise": null,
+          "biasPerPoint": null,
+          "usefulHands": 7,
+          "precision": 0.7857142857142857,
+          "response": 0.25925925925925924,
+          "yieldRate": 0.2037037037037037,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 0,
+          "new_alarma": 0,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "508": {
+          "eligible": 0,
+          "positive": 54,
+          "control": 0,
+          "prolonged": 54,
+          "abstain": 40,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "emitted": 14,
+          "correctLong": 11,
+          "useful": 11,
+          "wrong": 3,
+          "point": 0,
+          "hit": 0,
+          "fp": 0,
+          "detenida": 0,
+          "nula": 0,
+          "early": 0,
+          "files": 54,
+          "mae": null,
+          "coverage": null,
+          "common": 0,
+          "commonMAE": null,
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 11,
+          "ppv": 1.0,
+          "sensitivity": 0.2037037037037037,
+          "hands": 18,
+          "controlFP": 0,
+          "anyPositive": 14,
+          "precise": null,
+          "biasPerPoint": null,
+          "usefulHands": 7,
+          "precision": 0.7857142857142857,
+          "response": 0.25925925925925924,
+          "yieldRate": 0.2037037037037037,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 0,
+          "new_alarma": 0,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "514": {
+          "eligible": 0,
+          "positive": 54,
+          "control": 0,
+          "prolonged": 54,
+          "abstain": 38,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 2,
+          "lost_useful": 0,
+          "emitted": 16,
+          "correctLong": 13,
+          "useful": 13,
+          "wrong": 3,
+          "point": 0,
+          "hit": 0,
+          "fp": 0,
+          "detenida": 0,
+          "nula": 0,
+          "early": 0,
+          "files": 54,
+          "mae": null,
+          "coverage": null,
+          "common": 0,
+          "commonMAE": null,
+          "new_long": 2,
+          "lost_long": 0,
+          "claims": 13,
+          "ppv": 1.0,
+          "sensitivity": 0.24074074074074073,
+          "hands": 18,
+          "controlFP": 0,
+          "anyPositive": 16,
+          "precise": null,
+          "biasPerPoint": null,
+          "usefulHands": 9,
+          "precision": 0.8125,
+          "response": 0.2962962962962963,
+          "yieldRate": 0.24074074074074073,
+          "newAnswers": 2,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 0,
+          "new_alarma": 0,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        }
+      },
+      "inferior": {
+        "496": {
+          "eligible": 54,
+          "positive": 54,
+          "control": 0,
+          "prolonged": 0,
+          "abstain": 36,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "emitted": 18,
+          "point": 17,
+          "error": 5.487134886769709,
+          "bias": 2.356046821969864,
+          "hit": 13,
+          "useful": 13,
+          "wrong": 1,
+          "correctLong": 0,
+          "fp": 0,
+          "detenida": 0,
+          "nula": 0,
+          "early": 0,
+          "files": 54,
+          "mae": 0.3227726403982182,
+          "coverage": 0.3148148148148148,
+          "common": 17,
+          "commonMAE": [
+            0.3227726403982182,
+            0.3227726403982182
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 1,
+          "ppv": 0.0,
+          "sensitivity": null,
+          "hands": 18,
+          "controlFP": 0,
+          "anyPositive": 18,
+          "precise": 0.7647058823529411,
+          "biasPerPoint": 0.13859098952763904,
+          "usefulHands": 10,
+          "precision": 0.7222222222222222,
+          "response": 0.3333333333333333,
+          "yieldRate": 0.24074074074074073,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 1,
+          "new_alarma": 0,
+          "corta": 0,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "508": {
+          "eligible": 54,
+          "positive": 54,
+          "control": 0,
+          "prolonged": 0,
+          "abstain": 34,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 2,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "emitted": 20,
+          "wrong": 3,
+          "useful": 13,
+          "point": 17,
+          "error": 5.487134886769709,
+          "bias": 2.356046821969864,
+          "hit": 13,
+          "correctLong": 0,
+          "fp": 0,
+          "detenida": 0,
+          "nula": 0,
+          "early": 0,
+          "files": 54,
+          "mae": 0.3227726403982182,
+          "coverage": 0.3148148148148148,
+          "common": 17,
+          "commonMAE": [
+            0.3227726403982182,
+            0.3227726403982182
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 3,
+          "ppv": 0.0,
+          "sensitivity": null,
+          "hands": 18,
+          "controlFP": 0,
+          "anyPositive": 20,
+          "precise": 0.7647058823529411,
+          "biasPerPoint": 0.13859098952763904,
+          "usefulHands": 10,
+          "precision": 0.65,
+          "response": 0.37037037037037035,
+          "yieldRate": 0.24074074074074073,
+          "newAnswers": 2,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 3,
+          "new_alarma": 2,
+          "corta": 0,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "514": {
+          "eligible": 54,
+          "positive": 54,
+          "control": 0,
+          "prolonged": 0,
+          "abstain": 36,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 1,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 1,
+          "new_point": 0,
+          "lost_point": 1,
+          "new_useful": 0,
+          "lost_useful": 1,
+          "emitted": 18,
+          "point": 16,
+          "error": 5.434645968826833,
+          "bias": 2.4085357399127405,
+          "hit": 12,
+          "useful": 12,
+          "wrong": 2,
+          "correctLong": 0,
+          "fp": 0,
+          "detenida": 0,
+          "nula": 0,
+          "early": 0,
+          "files": 54,
+          "mae": 0.33966537305167704,
+          "coverage": 0.2962962962962963,
+          "common": 16,
+          "commonMAE": [
+            0.33966537305167704,
+            0.33966537305167704
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 2,
+          "ppv": 0.0,
+          "sensitivity": null,
+          "hands": 18,
+          "controlFP": 0,
+          "anyPositive": 18,
+          "precise": 0.75,
+          "biasPerPoint": 0.15053348374454628,
+          "usefulHands": 9,
+          "precision": 0.6666666666666666,
+          "response": 0.3333333333333333,
+          "yieldRate": 0.2222222222222222,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 1,
+          "removed": 0,
+          "lostCorrect": 1,
+          "alarma": 2,
+          "new_alarma": 1,
+          "corta": 0,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        }
+      },
+      "familia_weibull": {
+        "496": {
+          "eligible": 36,
+          "positive": 72,
+          "control": 144,
+          "prolonged": 36,
+          "emitted": 29,
+          "point": 16,
+          "error": 5.587845708039377,
+          "bias": 4.333167427680711,
+          "hit": 13,
+          "useful": 23,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 187,
+          "correctLong": 10,
+          "wrong": 2,
+          "fp": 1,
+          "detenida": 1,
+          "nula": 0,
+          "early": 0,
+          "files": 216,
+          "mae": 0.34924035675246107,
+          "coverage": 0.4444444444444444,
+          "common": 16,
+          "commonMAE": [
+            0.34924035675246107,
+            0.34924035675246107
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 13,
+          "ppv": 0.7692307692307693,
+          "sensitivity": 0.2777777777777778,
+          "hands": 24,
+          "controlFP": 1,
+          "anyPositive": 28,
+          "precise": 0.8125,
+          "biasPerPoint": 0.2708229642300444,
+          "usefulHands": 15,
+          "precision": 0.8214285714285714,
+          "response": 0.3888888888888889,
+          "yieldRate": 0.3194444444444444,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 2,
+          "new_alarma": 0,
+          "corta": 0,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "508": {
+          "eligible": 36,
+          "positive": 72,
+          "control": 144,
+          "prolonged": 36,
+          "emitted": 29,
+          "point": 16,
+          "error": 5.587845708039377,
+          "bias": 4.333167427680711,
+          "hit": 13,
+          "useful": 23,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 187,
+          "correctLong": 10,
+          "wrong": 2,
+          "fp": 1,
+          "detenida": 1,
+          "nula": 0,
+          "early": 0,
+          "files": 216,
+          "mae": 0.34924035675246107,
+          "coverage": 0.4444444444444444,
+          "common": 16,
+          "commonMAE": [
+            0.34924035675246107,
+            0.34924035675246107
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 13,
+          "ppv": 0.7692307692307693,
+          "sensitivity": 0.2777777777777778,
+          "hands": 24,
+          "controlFP": 1,
+          "anyPositive": 28,
+          "precise": 0.8125,
+          "biasPerPoint": 0.2708229642300444,
+          "usefulHands": 15,
+          "precision": 0.8214285714285714,
+          "response": 0.3888888888888889,
+          "yieldRate": 0.3194444444444444,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 2,
+          "new_alarma": 0,
+          "corta": 0,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "514": {
+          "eligible": 36,
+          "positive": 72,
+          "control": 144,
+          "prolonged": 36,
+          "emitted": 31,
+          "point": 15,
+          "error": 5.5353567900965,
+          "bias": 4.3856563456235875,
+          "hit": 12,
+          "useful": 24,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 1,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 1,
+          "new_point": 0,
+          "lost_point": 1,
+          "new_useful": 2,
+          "lost_useful": 1,
+          "abstain": 185,
+          "correctLong": 12,
+          "wrong": 3,
+          "fp": 1,
+          "detenida": 1,
+          "nula": 0,
+          "early": 0,
+          "files": 216,
+          "mae": 0.3690237860064334,
+          "coverage": 0.4166666666666667,
+          "common": 15,
+          "commonMAE": [
+            0.3690237860064334,
+            0.3690237860064334
+          ],
+          "new_long": 2,
+          "lost_long": 0,
+          "claims": 16,
+          "ppv": 0.75,
+          "sensitivity": 0.3333333333333333,
+          "hands": 24,
+          "controlFP": 1,
+          "anyPositive": 30,
+          "precise": 0.8,
+          "biasPerPoint": 0.29237708970823917,
+          "usefulHands": 16,
+          "precision": 0.8,
+          "response": 0.4166666666666667,
+          "yieldRate": 0.3333333333333333,
+          "newAnswers": 2,
+          "lostAnswers": 0,
+          "modified": 1,
+          "removed": 0,
+          "lostCorrect": 1,
+          "alarma": 3,
+          "new_alarma": 1,
+          "corta": 0,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        }
+      },
+      "familia_doble": {
+        "496": {
+          "eligible": 36,
+          "positive": 72,
+          "control": 144,
+          "prolonged": 36,
+          "emitted": 24,
+          "point": 13,
+          "error": 4.012674947939591,
+          "bias": 1.6294218606027995,
+          "hit": 9,
+          "useful": 15,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 192,
+          "correctLong": 6,
+          "fp": 2,
+          "detenida": 2,
+          "wrong": 3,
+          "nula": 0,
+          "early": 0,
+          "files": 216,
+          "mae": 0.3086673036876609,
+          "coverage": 0.3611111111111111,
+          "common": 13,
+          "commonMAE": [
+            0.3086673036876609,
+            0.3086673036876609
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 7,
+          "ppv": 0.8571428571428571,
+          "sensitivity": 0.16666666666666666,
+          "hands": 24,
+          "controlFP": 2,
+          "anyPositive": 22,
+          "precise": 0.6923076923076923,
+          "biasPerPoint": 0.12534014312329228,
+          "usefulHands": 11,
+          "precision": 0.6818181818181818,
+          "response": 0.3055555555555556,
+          "yieldRate": 0.20833333333333334,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 0,
+          "new_alarma": 0,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "508": {
+          "eligible": 36,
+          "positive": 72,
+          "control": 144,
+          "prolonged": 36,
+          "emitted": 26,
+          "point": 13,
+          "error": 4.012674947939591,
+          "bias": 1.6294218606027995,
+          "hit": 9,
+          "useful": 15,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 2,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 190,
+          "correctLong": 6,
+          "fp": 2,
+          "detenida": 2,
+          "wrong": 5,
+          "nula": 0,
+          "early": 0,
+          "files": 216,
+          "mae": 0.3086673036876609,
+          "coverage": 0.3611111111111111,
+          "common": 13,
+          "commonMAE": [
+            0.3086673036876609,
+            0.3086673036876609
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 9,
+          "ppv": 0.6666666666666666,
+          "sensitivity": 0.16666666666666666,
+          "hands": 24,
+          "controlFP": 2,
+          "anyPositive": 24,
+          "precise": 0.6923076923076923,
+          "biasPerPoint": 0.12534014312329228,
+          "usefulHands": 11,
+          "precision": 0.625,
+          "response": 0.3333333333333333,
+          "yieldRate": 0.20833333333333334,
+          "newAnswers": 2,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 2,
+          "new_alarma": 2,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        },
+        "514": {
+          "eligible": 36,
+          "positive": 72,
+          "control": 144,
+          "prolonged": 36,
+          "emitted": 24,
+          "point": 13,
+          "error": 4.012674947939591,
+          "bias": 1.6294218606027995,
+          "hit": 9,
+          "useful": 15,
+          "new_fp": 0,
+          "lost_fp": 0,
+          "new_wrong": 0,
+          "lost_wrong": 0,
+          "new_hit": 0,
+          "lost_hit": 0,
+          "new_point": 0,
+          "lost_point": 0,
+          "new_useful": 0,
+          "lost_useful": 0,
+          "abstain": 192,
+          "correctLong": 6,
+          "fp": 2,
+          "detenida": 2,
+          "wrong": 3,
+          "nula": 0,
+          "early": 0,
+          "files": 216,
+          "mae": 0.3086673036876609,
+          "coverage": 0.3611111111111111,
+          "common": 13,
+          "commonMAE": [
+            0.3086673036876609,
+            0.3086673036876609
+          ],
+          "new_long": 0,
+          "lost_long": 0,
+          "claims": 7,
+          "ppv": 0.8571428571428571,
+          "sensitivity": 0.16666666666666666,
+          "hands": 24,
+          "controlFP": 2,
+          "anyPositive": 22,
+          "precise": 0.6923076923076923,
+          "biasPerPoint": 0.12534014312329228,
+          "usefulHands": 11,
+          "precision": 0.6818181818181818,
+          "response": 0.3055555555555556,
+          "yieldRate": 0.20833333333333334,
+          "newAnswers": 0,
+          "lostAnswers": 0,
+          "modified": 0,
+          "removed": 0,
+          "lostCorrect": 0,
+          "alarma": 0,
+          "new_alarma": 0,
+          "corta": 3,
+          "new_corta": 0,
+          "new_fuera": 0,
+          "anticipado": 0,
+          "new_control": 0,
+          "new_anticipado": 0,
+          "newMAE": null
+        }
+      }
+    }
+  },
+  "familia_weibull": {
+    "funnel": {
+      "positive": 72,
+      "valid": 72,
+      "abstained496": 44,
+      "followed": 40,
+      "complete": 38,
+      "partialAllowed": 38,
+      "new": 2,
+      "newUseful": 2,
+      "newHands": 2,
+      "newErrors": {
+        "acierto": 2
+      },
+      "inheritedErrors": {
+        "alarma": 2,
+        "control": 1,
+        "fuera": 3
+      },
+      "remaining": {
+        "cinética sin estimar": 1,
+        "recuperación sin persistencia": 24,
+        "lado tardío sin suficiente respaldo": 2,
+        "cierre distinto al previsto": 2,
+        "tejido persistente insuficiente": 2,
+        "incertidumbre óptica alta": 2,
+        "señal local inestable": 2,
+        "sin seguimiento": 4,
+        "frontera temporal incierta": 3
+      },
+      "medianOriginError": -1.5894571925301193e-07
+    },
+    "twins": {
+      "total": 72,
+      "valid": 72,
+      "hands": 24,
+      "order": [
+        0.9652777777777778,
+        0.9513888888888888,
+        0.9513888888888888,
+        0.9652777777777778,
+        0.9652777777777778
+      ],
+      "ties": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "medianGap": [
+        0.5586086945259012,
+        0.37806098302826285,
+        0.48246426112018526,
+        0.5465558057185262,
+        0.5652858258690685
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.013888888888888888,
+        "ci": [
+          0.0,
+          0.04166666666666674
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 50,
+        "total": 54,
+        "mae": 1.021036830677755,
+        "longErrors": 14,
+        "shortErrors": 2
+      },
+      "confirmed": {
+        "n": 22,
+        "total": 54,
+        "mae": 0.3451056414123476,
+        "longErrors": 4,
+        "shortErrors": 1
+      }
+    }
+  },
+  "familia_doble": {
+    "funnel": {
+      "positive": 72,
+      "valid": 72,
+      "abstained496": 50,
+      "followed": 43,
+      "complete": 40,
+      "partialAllowed": 40,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {
+        "control": 2,
+        "corta": 3,
+        "fuera": 4
+      },
+      "remaining": {
+        "tejido persistente insuficiente": 3,
+        "frontera temporal incierta": 8,
+        "señal local inestable": 5,
+        "recuperación sin persistencia": 19,
+        "lado tardío sin suficiente respaldo": 3,
+        "sin seguimiento": 7,
+        "dispersión de los relojes": 2,
+        "llegada sin respaldo secuencial": 2,
+        "hipótesis temporal imprecisa": 1
+      },
+      "medianOriginError": -1.5894571969710114e-07
+    },
+    "twins": {
+      "total": 72,
+      "valid": 72,
+      "hands": 24,
+      "order": [
+        0.9652777777777778,
+        0.9652777777777778,
+        0.9513888888888888,
+        0.9652777777777778,
+        0.9652777777777778
+      ],
+      "ties": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "medianGap": [
+        0.45329790451796725,
+        0.4679016014270019,
+        0.4725111536681652,
+        0.5782328388886526,
+        0.5642414025496691
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 41,
+        "total": 54,
+        "mae": 0.7971269169512082,
+        "longErrors": 5,
+        "shortErrors": 6
+      },
+      "confirmed": {
+        "n": 20,
+        "total": 54,
+        "mae": 0.4460675764491951,
+        "longErrors": 2,
+        "shortErrors": 5
+      }
+    }
+  },
+  "total": {
+    "funnel": {
+      "positive": 144,
+      "valid": 144,
+      "abstained496": 94,
+      "followed": 83,
+      "complete": 78,
+      "partialAllowed": 78,
+      "new": 2,
+      "newUseful": 2,
+      "newHands": 2,
+      "newErrors": {
+        "acierto": 2
+      },
+      "inheritedErrors": {
+        "control": 3,
+        "corta": 3,
+        "fuera": 7,
+        "alarma": 2
+      },
+      "remaining": {
+        "tejido persistente insuficiente": 5,
+        "frontera temporal incierta": 11,
+        "señal local inestable": 7,
+        "recuperación sin persistencia": 43,
+        "lado tardío sin suficiente respaldo": 5,
+        "cinética sin estimar": 1,
+        "cierre distinto al previsto": 2,
+        "sin seguimiento": 11,
+        "dispersión de los relojes": 2,
+        "incertidumbre óptica alta": 2,
+        "llegada sin respaldo secuencial": 2,
+        "hipótesis temporal imprecisa": 1
+      },
+      "medianOriginError": -1.5894571969710114e-07
+    },
+    "twins": {
+      "total": 144,
+      "valid": 144,
+      "hands": 48,
+      "order": [
+        0.9652777777777778,
+        0.9583333333333334,
+        0.9513888888888888,
+        0.9652777777777778,
+        0.9652777777777778
+      ],
+      "ties": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "medianGap": [
+        0.5020675240084529,
+        0.42230801098048687,
+        0.47398062562569976,
+        0.5571437913458794,
+        0.5642414025496691
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.006944444444444444,
+        "ci": [
+          0.0,
+          0.02083333333333337
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 91,
+        "total": 108,
+        "mae": 0.9201543420756845,
+        "longErrors": 19,
+        "shortErrors": 8
+      },
+      "confirmed": {
+        "n": 42,
+        "total": 108,
+        "mae": 0.3931827533346559,
+        "longErrors": 6,
+        "shortErrors": 6
+      }
+    }
+  },
+  "rapido": {
+    "funnel": {
+      "positive": 18,
+      "valid": 18,
+      "abstained496": 5,
+      "followed": 5,
+      "complete": 4,
+      "partialAllowed": 4,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {
+        "fuera": 3,
+        "alarma": 1
+      },
+      "remaining": {
+        "tejido persistente insuficiente": 1,
+        "recuperación sin persistencia": 1,
+        "frontera temporal incierta": 1,
+        "señal local inestable": 2
+      },
+      "medianOriginError": -2.0662943489568875e-07
+    },
+    "twins": {
+      "total": 18,
+      "valid": 18,
+      "hands": 6,
+      "order": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianGap": [
+        0.7467212007613853,
+        0.7191680692776572,
+        0.8633837420493364,
+        0.880113003149745,
+        0.8583203848538687
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 0,
+        "total": 0,
+        "mae": null,
+        "longErrors": 0,
+        "shortErrors": 0
+      },
+      "confirmed": {
+        "n": 0,
+        "total": 0,
+        "mae": null,
+        "longErrors": 0,
+        "shortErrors": 0
+      }
+    }
+  },
+  "inferior": {
+    "funnel": {
+      "positive": 54,
+      "valid": 54,
+      "abstained496": 36,
+      "followed": 32,
+      "complete": 32,
+      "partialAllowed": 32,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {
+        "alarma": 1,
+        "fuera": 4
+      },
+      "remaining": {
+        "frontera temporal incierta": 5,
+        "señal local inestable": 3,
+        "lado tardío sin suficiente respaldo": 1,
+        "recuperación sin persistencia": 17,
+        "sin seguimiento": 4,
+        "incertidumbre óptica alta": 2,
+        "llegada sin respaldo secuencial": 2,
+        "hipótesis temporal imprecisa": 1,
+        "cierre distinto al previsto": 1
+      },
+      "medianOriginError": -9.536743172944284e-08
+    },
+    "twins": {
+      "total": 54,
+      "valid": 54,
+      "hands": 18,
+      "order": [
+        0.9814814814814815,
+        0.9814814814814815,
+        0.9814814814814815,
+        0.9814814814814815,
+        0.9814814814814815
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianGap": [
+        0.7168657000147505,
+        0.6151001811958849,
+        0.713980101281777,
+        0.7318430250743404,
+        0.7405650636646897
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 45,
+        "total": 54,
+        "mae": 0.9598881096837268,
+        "longErrors": 19,
+        "shortErrors": 0
+      },
+      "confirmed": {
+        "n": 21,
+        "total": 54,
+        "mae": 0.414205356929176,
+        "longErrors": 6,
+        "shortErrors": 0
+      }
+    }
+  },
+  "objetivo": {
+    "funnel": {
+      "positive": 54,
+      "valid": 54,
+      "abstained496": 40,
+      "followed": 33,
+      "complete": 29,
+      "partialAllowed": 29,
+      "new": 2,
+      "newUseful": 2,
+      "newHands": 2,
+      "newErrors": {
+        "acierto": 2
+      },
+      "inheritedErrors": {
+        "corta": 3
+      },
+      "remaining": {
+        "lado tardío sin suficiente respaldo": 4,
+        "recuperación sin persistencia": 15,
+        "cierre distinto al previsto": 1,
+        "tejido persistente insuficiente": 4,
+        "dispersión de los relojes": 2,
+        "frontera temporal incierta": 4,
+        "sin seguimiento": 7,
+        "señal local inestable": 1
+      },
+      "medianOriginError": -3.1789143895011307e-07
+    },
+    "twins": {
+      "total": 54,
+      "valid": 54,
+      "hands": 18,
+      "order": [
+        0.9537037037037037,
+        0.9351851851851852,
+        0.8981481481481481,
+        0.9351851851851852,
+        0.9537037037037037
+      ],
+      "ties": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "medianGap": [
+        0.48635959159582853,
+        0.27123414212837815,
+        0.4192879502661526,
+        0.5159719765651971,
+        0.5604909788817167
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.018518518518518517,
+        "ci": [
+          0.0,
+          0.05555555555555558
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 46,
+        "total": 54,
+        "mae": 0.8812843520243387,
+        "longErrors": 0,
+        "shortErrors": 8
+      },
+      "confirmed": {
+        "n": 21,
+        "total": 54,
+        "mae": 0.372160149740136,
+        "longErrors": 0,
+        "shortErrors": 6
+      }
+    }
+  },
+  "posteriores": {
+    "funnel": {
+      "positive": 18,
+      "valid": 18,
+      "abstained496": 13,
+      "followed": 13,
+      "complete": 13,
+      "partialAllowed": 13,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {},
+      "remaining": {
+        "recuperación sin persistencia": 10,
+        "cinética sin estimar": 1,
+        "señal local inestable": 1,
+        "frontera temporal incierta": 1
+      },
+      "medianOriginError": -7.152557368605983e-08
+    },
+    "twins": {
+      "total": 18,
+      "valid": 18,
+      "hands": 6,
+      "order": [
+        0.9166666666666666,
+        0.9166666666666666,
+        0.9722222222222222,
+        0.9722222222222222,
+        0.9166666666666666
+      ],
+      "ties": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "medianGap": [
+        0.12362326495349407,
+        0.05757878161966801,
+        0.07715575397014618,
+        0.13233886752277613,
+        0.12717739958316088
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 0,
+        "total": 0,
+        "mae": null,
+        "longErrors": 0,
+        "shortErrors": 0
+      },
+      "confirmed": {
+        "n": 0,
+        "total": 0,
+        "mae": null,
+        "longErrors": 0,
+        "shortErrors": 0
+      }
+    }
+  },
+  "examen": {
+    "funnel": {
+      "positive": 48,
+      "valid": 48,
+      "abstained496": 31,
+      "followed": 28,
+      "complete": 26,
+      "partialAllowed": 26,
+      "new": 1,
+      "newUseful": 1,
+      "newHands": 1,
+      "newErrors": {
+        "acierto": 1
+      },
+      "inheritedErrors": {
+        "control": 1,
+        "corta": 2
+      },
+      "remaining": {
+        "tejido persistente insuficiente": 2,
+        "frontera temporal incierta": 3,
+        "señal local inestable": 2,
+        "recuperación sin persistencia": 12,
+        "lado tardío sin suficiente respaldo": 3,
+        "cinética sin estimar": 1,
+        "cierre distinto al previsto": 1,
+        "sin seguimiento": 3,
+        "dispersión de los relojes": 2,
+        "incertidumbre óptica alta": 1
+      },
+      "medianOriginError": -1.748402915779934e-07
+    },
+    "twins": {
+      "total": 48,
+      "valid": 48,
+      "hands": 16,
+      "order": [
+        0.9375,
+        0.9375,
+        0.9583333333333334,
+        0.9583333333333334,
+        0.9375
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianGap": [
+        0.6885272145300405,
+        0.6151001811958849,
+        0.7217874569032574,
+        0.763270996423671,
+        0.8008225292142015
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 33,
+        "total": 36,
+        "mae": 0.7626737045548676,
+        "longErrors": 5,
+        "shortErrors": 3
+      },
+      "confirmed": {
+        "n": 18,
+        "total": 36,
+        "mae": 0.3759437052214573,
+        "longErrors": 2,
+        "shortErrors": 2
+      }
+    }
+  },
+  "replica": {
+    "funnel": {
+      "positive": 48,
+      "valid": 48,
+      "abstained496": 35,
+      "followed": 31,
+      "complete": 30,
+      "partialAllowed": 30,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {
+        "fuera": 4,
+        "control": 2,
+        "alarma": 1
+      },
+      "remaining": {
+        "recuperación sin persistencia": 19,
+        "frontera temporal incierta": 4,
+        "tejido persistente insuficiente": 1,
+        "lado tardío sin suficiente respaldo": 1,
+        "sin seguimiento": 4,
+        "señal local inestable": 3,
+        "llegada sin respaldo secuencial": 2,
+        "incertidumbre óptica alta": 1
+      },
+      "medianOriginError": -6.357828752356909e-08
+    },
+    "twins": {
+      "total": 48,
+      "valid": 48,
+      "hands": 16,
+      "order": [
+        1.0,
+        0.9791666666666666,
+        0.9375,
+        0.9791666666666666,
+        1.0
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianGap": [
+        0.3566022364393575,
+        0.2918113236082718,
+        0.3626330582774244,
+        0.41356983920559287,
+        0.4187319609336555
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.020833333333333332,
+        "ci": [
+          0.0,
+          0.0625
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 29,
+        "total": 36,
+        "mae": 1.1672191303594777,
+        "longErrors": 9,
+        "shortErrors": 3
+      },
+      "confirmed": {
+        "n": 11,
+        "total": 36,
+        "mae": 0.4528654680026473,
+        "longErrors": 3,
+        "shortErrors": 2
+      }
+    }
+  },
+  "extra": {
+    "funnel": {
+      "positive": 48,
+      "valid": 48,
+      "abstained496": 28,
+      "followed": 24,
+      "complete": 22,
+      "partialAllowed": 22,
+      "new": 1,
+      "newUseful": 1,
+      "newHands": 1,
+      "newErrors": {
+        "acierto": 1
+      },
+      "inheritedErrors": {
+        "corta": 1,
+        "fuera": 3,
+        "alarma": 1
+      },
+      "remaining": {
+        "recuperación sin persistencia": 12,
+        "lado tardío sin suficiente respaldo": 1,
+        "sin seguimiento": 4,
+        "señal local inestable": 2,
+        "hipótesis temporal imprecisa": 1,
+        "tejido persistente insuficiente": 2,
+        "frontera temporal incierta": 4,
+        "cierre distinto al previsto": 1
+      },
+      "medianOriginError": -1.748402911339042e-07
+    },
+    "twins": {
+      "total": 48,
+      "valid": 48,
+      "hands": 16,
+      "order": [
+        0.9583333333333334,
+        0.9583333333333334,
+        0.9583333333333334,
+        0.9583333333333334,
+        0.9583333333333334
+      ],
+      "ties": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "medianGap": [
+        0.48728649178519845,
+        0.37978697242215276,
+        0.4241765380720608,
+        0.5159719765651971,
+        0.5824273773469031
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 29,
+        "total": 36,
+        "mae": 0.8522916585569588,
+        "longErrors": 5,
+        "shortErrors": 2
+      },
+      "confirmed": {
+        "n": 13,
+        "total": 36,
+        "mae": 0.3665514460030922,
+        "longErrors": 1,
+        "shortErrors": 2
+      }
+    }
+  },
+  "codec0": {
+    "funnel": {
+      "positive": 48,
+      "valid": 48,
+      "abstained496": 20,
+      "followed": 17,
+      "complete": 16,
+      "partialAllowed": 16,
+      "new": 2,
+      "newUseful": 2,
+      "newHands": 2,
+      "newErrors": {
+        "acierto": 2
+      },
+      "inheritedErrors": {
+        "corta": 1,
+        "alarma": 1,
+        "control": 1,
+        "fuera": 2
+      },
+      "remaining": {
+        "frontera temporal incierta": 5,
+        "lado tardío sin suficiente respaldo": 2,
+        "cinética sin estimar": 1,
+        "sin seguimiento": 3,
+        "dispersión de los relojes": 1,
+        "recuperación sin persistencia": 3,
+        "llegada sin respaldo secuencial": 1,
+        "hipótesis temporal imprecisa": 1,
+        "tejido persistente insuficiente": 1
+      },
+      "medianOriginError": -1.5894571969710114e-07
+    },
+    "twins": {
+      "total": 48,
+      "valid": 48,
+      "hands": 48,
+      "order": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianGap": [
+        0.698519463010598,
+        0.5625777691602707,
+        0.7832221586722881,
+        0.8032839483930729,
+        0.849171769048553
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 31,
+        "total": 36,
+        "mae": 0.32717783776698367,
+        "longErrors": 2,
+        "shortErrors": 4
+      },
+      "confirmed": {
+        "n": 25,
+        "total": 36,
+        "mae": 0.293199928643207,
+        "longErrors": 2,
+        "shortErrors": 4
+      }
+    }
+  },
+  "codec18": {
+    "funnel": {
+      "positive": 48,
+      "valid": 48,
+      "abstained496": 33,
+      "followed": 31,
+      "complete": 30,
+      "partialAllowed": 30,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {
+        "corta": 2,
+        "fuera": 4,
+        "control": 1
+      },
+      "remaining": {
+        "frontera temporal incierta": 6,
+        "recuperación sin persistencia": 16,
+        "lado tardío sin suficiente respaldo": 3,
+        "cierre distinto al previsto": 2,
+        "sin seguimiento": 2,
+        "dispersión de los relojes": 1,
+        "llegada sin respaldo secuencial": 1,
+        "incertidumbre óptica alta": 1,
+        "tejido persistente insuficiente": 1
+      },
+      "medianOriginError": -1.5894571969710114e-07
+    },
+    "twins": {
+      "total": 48,
+      "valid": 48,
+      "hands": 48,
+      "order": [
+        1.0,
+        1.0,
+        0.9791666666666666,
+        1.0,
+        1.0
+      ],
+      "ties": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "medianGap": [
+        0.6376406765775755,
+        0.4948989301919937,
+        0.5876910953084007,
+        0.6709823319688439,
+        0.6619402930373326
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 31,
+        "total": 36,
+        "mae": 0.6856103462647183,
+        "longErrors": 6,
+        "shortErrors": 3
+      },
+      "confirmed": {
+        "n": 16,
+        "total": 36,
+        "mae": 0.503479612487728,
+        "longErrors": 3,
+        "shortErrors": 2
+      }
+    }
+  },
+  "codec28": {
+    "funnel": {
+      "positive": 48,
+      "valid": 48,
+      "abstained496": 41,
+      "followed": 35,
+      "complete": 32,
+      "partialAllowed": 32,
+      "new": 0,
+      "newUseful": 0,
+      "newHands": 0,
+      "newErrors": {},
+      "inheritedErrors": {
+        "control": 1,
+        "fuera": 1,
+        "alarma": 1
+      },
+      "remaining": {
+        "tejido persistente insuficiente": 3,
+        "señal local inestable": 7,
+        "recuperación sin persistencia": 24,
+        "sin seguimiento": 6,
+        "incertidumbre óptica alta": 1
+      },
+      "medianOriginError": -1.4305114781620887e-07
+    },
+    "twins": {
+      "total": 48,
+      "valid": 48,
+      "hands": 48,
+      "order": [
+        0.8958333333333334,
+        0.875,
+        0.875,
+        0.8958333333333334,
+        0.8958333333333334
+      ],
+      "ties": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "medianGap": [
+        0.21274635940790176,
+        0.1361838225275278,
+        0.2217374835163355,
+        0.2178274835459888,
+        0.2529645236209035
+      ],
+      "vs500": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "vsFirst": {
+        "delta": 0.020833333333333332,
+        "ci": [
+          0.0,
+          0.0625
+        ]
+      }
+    },
+    "clocks": {
+      "tracked": {
+        "n": 29,
+        "total": 36,
+        "mae": 1.8047452215139492,
+        "longErrors": 11,
+        "shortErrors": 1
+      },
+      "confirmed": {
+        "n": 1,
+        "total": 36,
+        "mae": 1.1280036241717282,
+        "longErrors": 1,
+        "shortErrors": 0
+      }
+    }
+  }
+}
