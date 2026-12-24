@@ -1,0 +1,121 @@
+"""Compara dos películas hasta que difieran o hasta 15 cuadros tras T90 inclusive."""
+
+import json
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+from pathlib import Path
+
+from banco472 import CRFS, GROUPS, ROOT
+
+HERE = Path(__file__).resolve().parent
+TAGS = ("examen", "replica")
+MARGIN = 15
+
+
+def compare(job):
+    import cv2 as cv
+    import numpy as np
+
+    cv.setNumThreads(1)
+    tag, x, y = job
+    assert x["seed"] == y["seed"] and x["seed"] in GROUPS[tag]
+    assert x["case"] == "llega" and y["case"] == "detenida"
+    assert (
+        x["start"] == y["start"] and x["crf"] == y["crf"] and x["frames"] == y["frames"]
+    )
+    assert x["feed"] != y["feed"]
+    n = round(x["start"] * 30)
+    cross = round(x["T"] * 30)
+    stop = n + cross + MARGIN
+    assert stop < x["frames"]
+    caps = []
+    first = None
+    try:
+        for r in (x, y):
+            path = ROOT / "clips" / (r["key"] + ".mp4")
+            assert sha256(path.read_bytes()).hexdigest() == r["sha"]
+            cap = cv.VideoCapture(str(path), cv.CAP_FFMPEG, [cv.CAP_PROP_N_THREADS, 1])
+            caps.append(cap)
+            assert cap.isOpened() and abs(cap.get(cv.CAP_PROP_FPS) - 30) < 1e-5
+        for i in range(stop + 1):
+            a, p = caps[0].read()
+            b, q = caps[1].read()
+            assert a and b and p.shape == q.shape
+            if not np.array_equal(p, q):
+                first = i - n
+                break
+    finally:
+        for cap in caps:
+            cap.release()
+    assert x["sha"] != y["sha"] or first is None
+    return {
+        "seed": x["seed"],
+        "tag": tag,
+        "crf": x["crf"],
+        "key": x["key"],
+        "control": y["key"],
+        "neighbor": x["neighbor"],
+        "T": x["T"],
+        "limit": y["limit"],
+        "firstFrame": first,
+        "sameFile": x["sha"] == y["sha"],
+    }
+
+
+def summarize(pairs):
+    return {
+        "n": len(pairs),
+        "sameFile": sum(r["sameFile"] for r in pairs),
+        "throughT90": sum(
+            r["firstFrame"] is None or r["firstFrame"] > round(r["T"] * 30)
+            for r in pairs
+        ),
+        "throughHalf": sum(r["firstFrame"] is None for r in pairs),
+        "beforeRelease": sum(
+            r["firstFrame"] is not None and r["firstFrame"] < 0 for r in pairs
+        ),
+    }
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Se requieren las aserciones")
+    meta = [
+        (tag, (ROOT / "meta" / f"{s}.json").read_bytes())
+        for tag in TAGS
+        for s in GROUPS[tag]
+    ]
+    tasks = []
+    for c in reversed(CRFS):
+        for tag, raw in meta:
+            x, y = [r for r in json.loads(raw) if r["case"] != "nula" and r["crf"] == c]
+            tasks.append((tag, x, y))
+    assert len(tasks) == 144
+    pairs = []
+    with ProcessPoolExecutor(2) as pool:
+        for r in pool.map(compare, tasks):
+            pairs.append(r)
+            if len(pairs) % 12 == 0:
+                print(len(pairs), r["crf"], flush=True)
+    out = {
+        "proof": sha256(b"".join(raw for _, raw in meta)).hexdigest(),
+        "fps": 30,
+        "marginFrames": MARGIN,
+        "results": {
+            f"{tag}/{c}": summarize(
+                [r for r in pairs if r["tag"] == tag and r["crf"] == c]
+            )
+            for tag in TAGS
+            for c in CRFS
+        },
+        "pairs": pairs,
+    }
+    for c in CRFS:
+        print(c, summarize([r for r in pairs if r["crf"] == c]))
+    (HERE / "Colisiones472.json").write_text(
+        json.dumps(out, separators=(",", ":"), allow_nan=False) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

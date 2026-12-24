@@ -1,0 +1,3 @@
+# Confirmación independiente final
+
+La primera ampliación dio dos aciertos lentos nuevos, perdió otros dos y el error medio aumentó. Se fija un último grupo de 24 manos consecutivas 31031001–31031024 siguiendo el diseño de 472. Se mantiene sin cambios 472R. Se informan la primera y la segunda ampliación por separado y juntas frente a 466S y 460. La colección original es exploratoria para esta variante. Se detallan todos los FP nuevos y las confusiones de lado. Se exigen conjuntamente los criterios de la decisión original para avanzar en estas 40 manos y que no bajen los aciertos en ninguna de las dos ampliaciones. La primera ya impide la promoción global. Este ensayo mide cuánto se reproduce la señal de mejora en los casos lentos.
