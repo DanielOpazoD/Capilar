@@ -1,4 +1,4 @@
-# Directa 334 · Seguimiento del color en 13 zonas del pulpejo
+# Directa 450 · Seguimiento del color en 13 zonas del pulpejo
 
 La pregunta de este laboratorio es cuánto cambia la señal de color del mismo lugar al guardar una toma de iPhone. El teléfono compara el búfer BGRA de la cámara con el MOV H.264 que acaba de escribir. La entrada ya pasó por el procesado de cámara. La diferencia observada incluye las conversiones de color y la lectura del archivo.
 
@@ -6,16 +6,24 @@ El ensayo está separado del motor habitual. No detecta la retirada, no estima e
 
 ## Grabar una toma
 
-1. Con autorización, abre **Prueba de cámara · Laboratorio** y confirma **Directa 334**. Evita caras e identificadores. Para una primera prueba técnica puedes usar un objeto mate con textura.
+1. Con autorización, abre **Prueba de cámara · Laboratorio** y confirma **Directa 450**. Evita caras e identificadores. Para una primera prueba técnica puedes usar un objeto mate con textura.
 2. Mantén el iPhone vertical e inmóvil, con luz difusa. Comprueba que la yema descubierta ocupa los 13 puntos celestes. Revisa foco, brillo y avisos de cámara.
 3. Pulsa **Comparar captura directa**. Al aparecer **Grabando**, conserva el pulpejo descubierto durante 1 a 2 segundos. El primer cuadro aporta las referencias de textura. Una zona sin detalle al inicio puede quedar inutilizable durante toda la toma.
 4. Aplica la presión de tu protocolo y retira el dedo evitando arrastrar la yema. Continúa al menos 10 segundos, o 15 si a los 5 el color continúa cambiando. El máximo total son 40 segundos.
 5. Detén la grabación. Revisa **Calidad de la comparación**, los pares útiles de la zona central y **Detalles de las 13 zonas**. El dedo que comprime puede interrumpir el seguimiento. La zona 7 es el centro. Las demás se numeran por filas de arriba abajo y de izquierda a derecha, en grupos de 1, 3, 5, 3 y 1.
-6. Si hay autorización, usa **Guardar resumen 334…** y elige **En mi iPhone** para mantener el archivo local. Solo se exportan agregados, sin imágenes, series por cuadro, posiciones individuales, fecha ni identificadores. Trátalos como información sensible. La app libera el MOV temporal al completar la comparación y limpia posibles restos de interrupciones al siguiente arranque.
+6. Si hay autorización, deja **Resumen 334** seleccionado, pulsa **Guardar archivo…** y elige **En mi iPhone** para mantener el archivo local. Solo se exportan agregados, sin imágenes, series por cuadro, posiciones individuales, fecha ni identificadores. Trátalos como información sensible. La app libera el MOV temporal al completar la comparación y limpia posibles restos de interrupciones al siguiente arranque.
+
+## Serie por cuadro 450
+
+Para estudiar cambios lentos sin agrupar los cuadros, selecciona **Serie 450 · cada cuadro** y pulsa **Guardar archivo…**. Se ofrece cuando hay al menos una muestra directa utilizable. Confirma la exportación y elige **En mi iPhone**. El archivo `Serie-Capilar-450.json` contiene una señal temporal sensible. Otros destinos pueden sincronizarla. La app no envía la serie ni la conserva como historial. Cierra el informe después de guardar los archivos necesarios.
+
+Se conservan las diferencias de color de las 13 zonas respecto del primer cuadro de cámara utilizable de cada una. Ese origen puede ser posterior al inicio y diferir del reposo. Una zona válida en cámara sigue disponible cuando el MOV se satura. El archivo omite fotografías, video, colores absolutos, fecha, posiciones individuales e identificadores. No contiene la hora de retirada ni un T90. Una ausencia de señal carece de valor numérico.
+
+El [analizador local](../Research/Ciclos450/serie450.py) comprueba la sincronía y calcula la pérdida por zona sin unir fragmentos interrumpidos. Desde la raíz del repositorio ejecuta `python3 Research/Ciclos450/serie450.py /ruta/privada/Serie-Capilar-450.json`. Si se conoce la retirada, la opción `--retirada-us` limita el análisis a los diez segundos siguientes a esa marca relativa en microsegundos. El [contrato y las pruebas](../Research/Ciclos450/Captura450.md) describen cómo reproducir el ensayo.
 
 ## Calibración temporal 340
 
-Al terminar la comparación se conserva **Guardar resumen 334…** como opción inicial. Si hay suficientes pares válidos, puedes activar **Exportar calibración 340 en lugar del resumen**. Se requiere una confirmación para guardar el nuevo archivo. Contiene una serie temporal sensible. Usa únicamente tomas autorizadas y un destino privado. El resumen 334 sigue excluyendo esta serie. Si necesitas ambos archivos, guárdalos por separado antes de cerrar el informe.
+Al terminar la comparación se conserva **Resumen 334** como opción inicial. Si hay suficientes pares válidos, puedes elegir **Calibración 340 · 250 ms** y pulsar **Guardar archivo…**. Se requiere una confirmación para guardar el nuevo archivo. Contiene una serie temporal sensible. Usa únicamente tomas autorizadas y un destino privado. El resumen 334 sigue excluyendo esta serie. Si necesitas ambos archivos, guárdalos por separado antes de cerrar el informe.
 
 En el formato `capilar-calibration-340` cada fila de `bins` tiene un bloque de 250 ms desde el inicio del video, una zona de 1 a 13 y un recuento de ventanas. El bloque se asigna por el extremo final de cada ventana. Las ventanas duran 250 ±25 ms en ambas fuentes, se solapan y se exigen al menos tres en cada grupo. Se usan las mismas exclusiones por movimiento, saturación, pérdida de seguimiento, discontinuidad y cámara inestable que en el resumen habitual. Una fila ausente significa datos insuficientes.
 

@@ -455,8 +455,9 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     let zones: [Zone]
     let short, long: Changes
     let trackingVersion: Int?
-    // El archivo 334 siempre excluye las ventanas, incluso tras una exportación 340.
+    // Las series sensibles quedan fuera del archivo 334 por construcción.
     var calibration: Calibration? = nil
+    var signal: Signal? = nil
     private enum CodingKeys: String, CodingKey {
       case schema, pairs, dropped, skipped, gaps, unstable, lost
       case unconfirmed, exposureChanges, balanceChanges, focusChanges
@@ -589,6 +590,119 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
       focusChanges: a.filter { $0.quality.focus }.count,
       maximumOffsetUS: worst,
       maximumShiftPixels: excursion, zones: zones, short: short, long: long,
-      trackingVersion: 334, calibration: bins.isEmpty ? nil : calibration)
+      trackingVersion: 334, calibration: bins.isEmpty ? nil : calibration,
+      signal: try Signal.make(a, b, dropped: dropped, skipped: skipped, gaps: gaps, worst: worst))
+  }
+}
+
+extension DirectCapture {
+  /// Comparación por cuadro. Se construye después de verificar ambas cronologías
+  /// para no añadir trabajo a la cola de cámara. Nunca codifica las referencias RGB.
+  struct Signal: Codable, Sendable {
+    enum Status: String, Codable, Sendable {
+      case paired, movieClipped, cameraClipped, bothClipped
+      case weakTexture, ambiguous, mismatch, edge, unstable, lost
+    }
+    struct Sample: Codable, Sendable {
+      let status: Status
+      var camera: [Int]? = nil
+      var movie: [Int]? = nil
+    }
+    struct Frame: Codable, Sendable {
+      let cameraUS, movieUS: Int64
+      let gap: Bool
+      let issues: [String]
+      let zones: [Sample]
+    }
+    let schema: String
+    let pixelsPerZone, pairs, dropped, skipped, gaps: Int
+    let maximumOffsetUS: Int64
+    let originUSByZone: [Int64?]
+    let frames: [Frame]
+
+    // El origen es el primer cuadro directo utilizable de cada zona. Mantenerlo
+    // fijo conserva el sesgo del MOV y los cambios lentos. No certifica reposo.
+    fileprivate static func make(
+      _ a: [Observation], _ b: [Observation], dropped: Int, skipped: Int, gaps: Int, worst: Int64
+    ) throws -> Signal? {
+      let pixels = 27 * 27
+      var origins = [Int64?](repeating: nil, count: locations.count)
+      var base = [RGB](repeating: .zero, count: locations.count)
+      var frames = [Frame]()
+      frames.reserveCapacity(a.count)
+      for i in a.indices {
+        let x = a[i], y = b[i]
+        var issues = [String]()
+        if x.quality.unconfirmed { issues.append("unconfirmed") }
+        if x.quality.exposure { issues.append("exposure") }
+        if x.quality.balance { issues.append("balance") }
+        if x.quality.focus { issues.append("focus") }
+        if x.shift == nil { issues.append("lost") }
+        let zones = try locations.indices.map { k -> Sample in
+          guard x.stable else { return Sample(status: .unstable) }
+          guard x.shift != nil else { return Sample(status: .lost) }
+          switch x.local[k] {
+          case .weakTexture: return Sample(status: .weakTexture)
+          case .ambiguous: return Sample(status: .ambiguous)
+          case .mismatch: return Sample(status: .mismatch)
+          case .edge: return Sample(status: .edge)
+          case .found: break
+          }
+          guard let u = x.values[k] else {
+            return Sample(status: y.values[k] == nil ? .bothClipped : .cameraClipped)
+          }
+          // El MOV puede estar recortado aunque la cámara aún sea válida.
+          guard u.sum().isFinite, u.min() >= 0, u.max() <= 255, u.x + u.y > 0 else {
+            throw CaptureLab.Failure.dimensions
+          }
+          if origins[k] == nil {
+            origins[k] = x.us
+            base[k] = u
+          }
+          func relative(_ rgb: RGB) -> [Int] {
+            let delta = (rgb - base[k]) * Double(pixels)
+            return [delta.x, delta.y, delta.z].map { Int($0.rounded()) }
+          }
+          let movie = y.values[k].map(relative)
+          return Sample(status: movie == nil ? .movieClipped : .paired,
+                        camera: relative(u), movie: movie)
+        }
+        let gap = i > 0 && (x.us - a[i - 1].us > 50_000 || y.us - b[i - 1].us > 50_000)
+        frames.append(Frame(cameraUS: x.us, movieUS: y.us, gap: gap, issues: issues, zones: zones))
+      }
+      guard origins.contains(where: { $0 != nil }) else { return nil }
+      return Signal(schema: "capilar-signal-450", pixelsPerZone: pixels, pairs: a.count,
+                    dropped: dropped, skipped: skipped, gaps: gaps, maximumOffsetUS: worst,
+                    originUSByZone: origins, frames: frames)
+    }
+  }
+
+  enum Export: Sendable {
+    case summary, calibration, signal
+    var filename: String {
+      switch self {
+      case .summary: "Resumen-Capilar-334"
+      case .calibration: "Calibracion-Capilar-340"
+      case .signal: "Serie-Capilar-450"
+      }
+    }
+  }
+}
+
+extension DirectCapture.Summary {
+  func data(for format: DirectCapture.Export) throws -> Data {
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.sortedKeys]
+    switch format {
+    case .summary:
+      encoder.outputFormatting.insert(.prettyPrinted)
+      return try encoder.encode(self)
+    case .calibration:
+      guard let calibration else { throw CocoaError(.fileWriteUnknown) }
+      return try encoder.encode(calibration)
+    case .signal:
+      guard let signal else { throw CocoaError(.fileWriteUnknown) }
+      return try encoder.encode(signal)
+    }
   }
 }

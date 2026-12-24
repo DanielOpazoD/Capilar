@@ -5,21 +5,15 @@
   private struct DirectDocument: FileDocument {
     static var readableContentTypes: [UTType] { [.json] }
     let summary: DirectCapture.Summary
-    let temporal: Bool
+    let format: DirectCapture.Export
 
-    init(_ summary: DirectCapture.Summary, temporal: Bool) {
+    init(_ summary: DirectCapture.Summary, format: DirectCapture.Export) {
       self.summary = summary
-      self.temporal = temporal
+      self.format = format
     }
     init(configuration: ReadConfiguration) throws { throw CocoaError(.fileReadUnsupportedScheme) }
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-      let encoder = JSONEncoder()
-      encoder.outputFormatting = [.sortedKeys, .prettyPrinted]
-      if temporal {
-        guard let data = summary.calibration else { throw CocoaError(.fileWriteUnknown) }
-        return FileWrapper(regularFileWithContents: try encoder.encode(data))
-      }
-      return FileWrapper(regularFileWithContents: try encoder.encode(summary))
+      FileWrapper(regularFileWithContents: try summary.data(for: format))
     }
   }
 
@@ -28,7 +22,7 @@
     let close: () -> Void
     @State private var warning = false
     @State private var exporting = false
-    @State private var temporal = false
+    @State private var format = DirectCapture.Export.summary
     @State private var message = ""
 
     private func number(_ x: Double) -> String {
@@ -84,6 +78,12 @@
         let available = summary.zones.map(\.valid)
         if let center = summary.zones.first(where: { $0.number == 7 }) {
           LabeledContent("Pares útiles en el centro", value: "\(center.valid) de \(summary.pairs)")
+        }
+        if let signal = summary.signal {
+          let cameraOnly = signal.frames.reduce(0) { total, frame in
+            total + frame.zones.filter { $0.status == .movieClipped }.count
+          }
+          LabeledContent("Muestras útiles solo en cámara por recorte del MOV", value: String(cameraOnly))
         }
         LabeledContent(
           "Pares útiles según zona", value: "\(available.min() ?? 0) a \(available.max() ?? 0)")
@@ -146,19 +146,24 @@
 
     private var save: some View {
       VStack(alignment: .leading, spacing: 8) {
-        Text(
-          "El resumen contiene solo métricas agregadas. No incluye video, señales por fotograma, fecha ni identificadores. Puede contener información sensible."
-        )
-        if let info = summary.calibration {
-          Toggle("Exportar calibración 340 en lugar del resumen", isOn: $temporal)
-            .disabled(exporting || warning)
-          if temporal {
-            Text(
-              "Incluye \(info.bins.count) grupos de cambios RGB por zona y por 250 ms, antes y después de guardar. Esta serie temporal es sensible. Omite los tramos sin suficientes pares válidos. No mide T90."
-            ).foregroundStyle(.yellow)
+        Picker("Archivo a guardar", selection: $format) {
+          Text("Resumen 334").tag(DirectCapture.Export.summary)
+          if summary.calibration != nil {
+            Text("Calibración 340 · 250 ms").tag(DirectCapture.Export.calibration)
           }
+          if summary.signal != nil {
+            Text("Serie 450 · cada cuadro").tag(DirectCapture.Export.signal)
+          }
+        }.pickerStyle(.menu).tint(.white).disabled(exporting || warning)
+        switch format {
+        case .summary:
+          Text("Solo métricas agregadas. Sin video, señales por fotograma, fecha ni identificadores. Puede contener información sensible.")
+        case .calibration:
+          Text("Cambios RGB por zona y por 250 ms, antes y después de guardar. Esta serie temporal es sensible. Omite los tramos sin suficientes pares válidos.").foregroundStyle(.yellow)
+        case .signal:
+          Text("Serie sensible de cambios RGB por zona y cuadro en cámara y MOV. Incluye tiempos relativos e interrupciones. El primer color utilizable de cada zona sirve de origen y puede diferir del reposo. Sin imágenes.").foregroundStyle(.yellow)
         }
-        Button(temporal ? "Guardar calibración 340…" : "Guardar resumen 334…") { warning = true }
+        Button("Guardar archivo…") { warning = true }
           .buttonStyle(WideAction(light: true))
           .confirmationDialog(
             "Exporta solo con autorización. Para mantenerlo local elige En mi iPhone.",
@@ -168,9 +173,9 @@
             Button("Cancelar", role: .cancel) {}
           }
           .fileExporter(
-            isPresented: $exporting, document: DirectDocument(summary, temporal: temporal),
+            isPresented: $exporting, document: DirectDocument(summary, format: format),
             contentType: .json,
-            defaultFilename: temporal ? "Calibracion-Capilar-340" : "Resumen-Capilar-334"
+            defaultFilename: format.filename
           ) { result in
             switch result {
             case .success: message = "Se guardó el archivo."
@@ -185,7 +190,7 @@
     var body: some View {
       ScrollView {
         VStack(alignment: .leading, spacing: 16) {
-          Text("Captura directa 334").font(.title2.bold())
+          Text("Captura directa 450").font(.title2.bold())
           Text(
             "La misma toma antes y después de guardar en H.264. Se compara el cambio de rojo menos verde en 13 zonas. Incluye las conversiones de color. No mide T90."
           ).font(.callout)

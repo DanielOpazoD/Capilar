@@ -747,7 +747,7 @@ struct RecordingView: View {
       VStack(spacing:6) {
         if camera.research {
           Picker("Tipo de comparación",selection:$mode) {
-            Text("Directa 334").tag(Recorder.LabMode.direct)
+            Text("Directa 450").tag(Recorder.LabMode.direct)
             Text("Color fijo").tag(Recorder.LabMode.fixed)
             Text("Patrón 156").tag(Recorder.LabMode.temporal)
             Text("Pulpejo 162").tag(Recorder.LabMode.paired)
@@ -755,7 +755,7 @@ struct RecordingView: View {
           }.pickerStyle(.menu).tint(.white).environment(\.colorScheme,.dark)
         }
         if mode == .direct {
-          Text("Centra la yema descubierta sobre los 13 puntos. Se comparará su color con el MOV temporal, que se borra al terminar. Solo con autorización.").font(.footnote)
+          Text("Centra la yema descubierta en los 13 puntos. Deja 1–2 s antes de presionar y al menos 10 s tras soltar. Se compara el color con el MOV temporal, que se borra al terminar. Solo con autorización.").font(.footnote)
           Label(camera.guidance.message,systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
             .font(.footnote).foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
         } else if mode == .temporal {
