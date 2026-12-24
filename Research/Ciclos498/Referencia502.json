@@ -1,0 +1,201 @@
+{
+  "reference": "496",
+  "criteria": {
+    "moreCorrect": true,
+    "betterPrecision": true,
+    "coverage": true,
+    "gain": false,
+    "elsewhere": false,
+    "noNewFP": true,
+    "side": false
+  },
+  "details": {
+    "total": {
+      "changes": {
+        "sin cambio": 36,
+        "abstención": 517,
+        "error de lado nuevo": 3,
+        "error de lado conservado": 8,
+        "ajuste de cifra": 2,
+        "error de cifra conservado": 5,
+        "nueva respuesta útil": 2,
+        "FP conservado": 3
+      },
+      "reasons": {
+        "cifra temprana contradicha": 2,
+        "corrección parcial del adelanto": 3,
+        "recuperación tardía confirmada": 3
+      },
+      "rejects": {
+        "sin revisión por seguimiento": 264,
+        "cierre óptico incierto": 15,
+        "llegada sin corroborar": 229,
+        "la red cuestiona la prolongación": 9
+      },
+      "losses": [
+        "d42005e177f8b6ba0b937f99",
+        "fcb85cab924614f31fea8ecc"
+      ],
+      "newFP": [],
+      "newWrong": [
+        "d42005e177f8b6ba0b937f99",
+        "648024ca21af6aec1388d174",
+        "fcb85cab924614f31fea8ecc"
+      ],
+      "hands": {
+        "up": 2,
+        "down": 2,
+        "same": 60
+      }
+    },
+    "objetivo": {
+      "changes": {
+        "sin cambio": 2,
+        "abstención": 63,
+        "error de lado conservado": 5,
+        "nueva respuesta útil": 2
+      },
+      "reasons": {
+        "recuperación tardía confirmada": 2
+      },
+      "rejects": {
+        "sin revisión por seguimiento": 11,
+        "cierre óptico incierto": 11,
+        "llegada sin corroborar": 38,
+        "la red cuestiona la prolongación": 3
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 2,
+        "down": 0,
+        "same": 22
+      }
+    },
+    "control": {
+      "changes": {
+        "abstención": 381,
+        "FP conservado": 3
+      },
+      "reasons": {},
+      "rejects": {
+        "sin revisión por seguimiento": 231,
+        "llegada sin corroborar": 148,
+        "la red cuestiona la prolongación": 1,
+        "cierre óptico incierto": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 64
+      }
+    },
+    "resto": {
+      "changes": {
+        "abstención": 73,
+        "sin cambio": 34,
+        "error de lado nuevo": 3,
+        "ajuste de cifra": 2,
+        "error de cifra conservado": 5,
+        "error de lado conservado": 3
+      },
+      "reasons": {
+        "cifra temprana contradicha": 2,
+        "corrección parcial del adelanto": 3,
+        "recuperación tardía confirmada": 1
+      },
+      "rejects": {
+        "sin revisión por seguimiento": 22,
+        "llegada sin corroborar": 43,
+        "cierre óptico incierto": 3,
+        "la red cuestiona la prolongación": 5
+      },
+      "losses": [
+        "d42005e177f8b6ba0b937f99",
+        "fcb85cab924614f31fea8ecc"
+      ],
+      "newFP": [],
+      "newWrong": [
+        "d42005e177f8b6ba0b937f99",
+        "648024ca21af6aec1388d174",
+        "fcb85cab924614f31fea8ecc"
+      ],
+      "hands": {
+        "up": 0,
+        "down": 2,
+        "same": 38
+      }
+    },
+    "posteriores": {
+      "changes": {
+        "abstención": 27,
+        "sin cambio": 7,
+        "error de lado conservado": 2
+      },
+      "reasons": {
+        "corrección parcial del adelanto": 1
+      },
+      "rejects": {
+        "sin revisión por seguimiento": 12,
+        "llegada sin corroborar": 15
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 12
+      }
+    },
+    "adyacentes": {
+      "changes": {
+        "abstención": 31,
+        "error de lado nuevo": 2,
+        "sin cambio": 9,
+        "ajuste de cifra": 1,
+        "error de cifra conservado": 4,
+        "error de lado conservado": 1
+      },
+      "reasons": {
+        "cifra temprana contradicha": 2,
+        "corrección parcial del adelanto": 1
+      },
+      "rejects": {
+        "cierre óptico incierto": 3,
+        "llegada sin corroborar": 22,
+        "sin revisión por seguimiento": 6
+      },
+      "losses": [
+        "d42005e177f8b6ba0b937f99",
+        "fcb85cab924614f31fea8ecc"
+      ],
+      "newFP": [],
+      "newWrong": [
+        "d42005e177f8b6ba0b937f99",
+        "fcb85cab924614f31fea8ecc"
+      ],
+      "hands": {
+        "up": 0,
+        "down": 2,
+        "same": 14
+      }
+    }
+  },
+  "hashes": {
+    "Evaluacion502.jsonl": "733a02bc261ccf09475431f6afdd7142c22d7dc7a12b2f8f94599cea6dd0c521",
+    "Entradas502.npz": "a86695bc3766c774286245f6b02344039e3f4cfdb8fa33956facfbb5b1d7666f",
+    "Sello502.json": "41e5176d98939b10947a2f5143aa213397ff1712ba206449f8444bbebc503877",
+    "Resultados502.json": "5c497a0abebc38d04112a0d60f4e96ac651729f667e29f78cefa31e5f2c063d2",
+    "Comparacion502.csv": "de5af78b438461b5aecdb18f44e84b9c8d6e574d5181514dae18a01e4eea4011",
+    "Revision502.csv": "b144e0cae59c1f1a87aa30e77cd1cd56e078f82d9eb9752e2157925c765ff5f6",
+    "Paridad502.json": "1208ba512be6806658ae817f6974812677d6c8352fa994880427acded13830d3",
+    "Auditoria502.json": "72e02fb123b1ab7cc5bedba222c4b62287d35d3ce104e7812115e9a2f51b3422",
+    "HuellaBanco502.json": "d2e680c742f0d94b37d90ddd098638aff07f38badd7fa66c0d1e52528bda73bb",
+    "Colisiones502.json": "d7788706ff97cb169f8dea105492d002ed1dc4a907b9e5a69cc41e3ebce995d6"
+  }
+}

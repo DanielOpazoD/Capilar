@@ -1,0 +1,2332 @@
+{
+  "490Completo": {
+    "scores": {
+      "dual": {
+        "event": {
+          "n": 1008,
+          "auc": 0.945540586026077,
+          "brier": 0.08792427052801473
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.6374401612496851,
+          "brier": 0.25044838925431073
+        }
+      },
+      "risk": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9511608028628118,
+          "brier": 0.0840652323223431
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.6190476190476191,
+          "brier": 0.2396654949818329
+        }
+      },
+      "neural": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9479941716269841,
+          "brier": 0.08466430458820474
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.5936004031242127,
+          "brier": 0.2578796167837231
+        }
+      },
+      "error": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9493715454931972,
+          "brier": 0.08815362402431441
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.5897581254724111,
+          "brier": 0.24940621206353822
+        }
+      },
+      "0": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9474715667517006,
+          "brier": 0.08552234998884592
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.6189216427311666,
+          "brier": 0.25714069895105435
+        }
+      },
+      "1": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9444156568877551,
+          "brier": 0.08991592970117845
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.5731922398589065,
+          "brier": 0.28216301721667914
+        }
+      },
+      "2": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9438841943027211,
+          "brier": 0.08748530537029052
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.5974426807760141,
+          "brier": 0.260689337236857
+        }
+      },
+      "3": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9404651183390023,
+          "brier": 0.09102260810455579
+        },
+        "side": {
+          "n": 252,
+          "auc": 0.5311161501637692,
+          "brier": 0.2841164060157493
+        }
+      }
+    },
+    "total": {
+      "496": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 109,
+        "useful": 62,
+        "correctLong": 22,
+        "wrong": 29,
+        "new_wrong": 0,
+        "hit": 40,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.42601957600891055,
+          0.42601957600891055
+        ]
+      },
+      "502": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 116,
+        "useful": 69,
+        "correctLong": 31,
+        "wrong": 28,
+        "new_wrong": 4,
+        "hit": 38,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.43066326658159787,
+          0.43717940135638833
+        ]
+      },
+      "sinApertura": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 109,
+        "useful": 65,
+        "correctLong": 27,
+        "wrong": 25,
+        "new_wrong": 1,
+        "hit": 38,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.43066326658159787,
+          0.43717940135638833
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 116,
+        "useful": 65,
+        "correctLong": 26,
+        "wrong": 32,
+        "new_wrong": 3,
+        "hit": 39,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.42601957600891055,
+          0.43242336363241146
+        ]
+      },
+      "sinResidual": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 146,
+        "useful": 89,
+        "correctLong": 55,
+        "wrong": 39,
+        "new_wrong": 19,
+        "hit": 34,
+        "fp": 10,
+        "new_fp": 6,
+        "commonMAE": [
+          0.4627864664303252,
+          0.45797495245778447
+        ]
+      },
+      "sinRed": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 116,
+        "useful": 72,
+        "correctLong": 33,
+        "wrong": 27,
+        "new_wrong": 5,
+        "hit": 39,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.42205286402812403,
+          0.42205286402812403
+        ]
+      },
+      "sinAjuste": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 116,
+        "useful": 70,
+        "correctLong": 31,
+        "wrong": 28,
+        "new_wrong": 4,
+        "hit": 39,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.43066326658159787,
+          0.43066326658159787
+        ]
+      },
+      "soloRetraso": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 109,
+        "useful": 62,
+        "correctLong": 38,
+        "wrong": 32,
+        "new_wrong": 19,
+        "hit": 24,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.5021271993438379,
+          0.5021271993438379
+        ]
+      }
+    },
+    "objetivo": {
+      "496": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 31,
+        "useful": 12,
+        "correctLong": 12,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "502": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 35,
+        "useful": 20,
+        "correctLong": 20,
+        "wrong": 15,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinApertura": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 31,
+        "useful": 16,
+        "correctLong": 16,
+        "wrong": 15,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinCorreccion": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 35,
+        "useful": 16,
+        "correctLong": 16,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinResidual": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 54,
+        "useful": 43,
+        "correctLong": 43,
+        "wrong": 11,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinRed": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 35,
+        "useful": 22,
+        "correctLong": 22,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinAjuste": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 35,
+        "useful": 20,
+        "correctLong": 20,
+        "wrong": 15,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "soloRetraso": {
+        "positive": 126,
+        "control": 0,
+        "anyPositive": 31,
+        "useful": 27,
+        "correctLong": 27,
+        "wrong": 4,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      }
+    },
+    "resto": {
+      "496": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 78,
+        "useful": 50,
+        "correctLong": 10,
+        "wrong": 10,
+        "new_wrong": 0,
+        "hit": 40,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.42601957600891055,
+          0.42601957600891055
+        ]
+      },
+      "502": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 81,
+        "useful": 49,
+        "correctLong": 11,
+        "wrong": 13,
+        "new_wrong": 4,
+        "hit": 38,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.43066326658159787,
+          0.43717940135638833
+        ]
+      },
+      "sinApertura": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 78,
+        "useful": 49,
+        "correctLong": 11,
+        "wrong": 10,
+        "new_wrong": 1,
+        "hit": 38,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.43066326658159787,
+          0.43717940135638833
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 81,
+        "useful": 49,
+        "correctLong": 10,
+        "wrong": 13,
+        "new_wrong": 3,
+        "hit": 39,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.42601957600891055,
+          0.43242336363241146
+        ]
+      },
+      "sinResidual": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 92,
+        "useful": 46,
+        "correctLong": 12,
+        "wrong": 28,
+        "new_wrong": 19,
+        "hit": 34,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4627864664303252,
+          0.45797495245778447
+        ]
+      },
+      "sinRed": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 81,
+        "useful": 50,
+        "correctLong": 11,
+        "wrong": 14,
+        "new_wrong": 5,
+        "hit": 39,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.42205286402812403,
+          0.42205286402812403
+        ]
+      },
+      "sinAjuste": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 81,
+        "useful": 50,
+        "correctLong": 11,
+        "wrong": 13,
+        "new_wrong": 4,
+        "hit": 39,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.43066326658159787,
+          0.43066326658159787
+        ]
+      },
+      "soloRetraso": {
+        "positive": 210,
+        "control": 0,
+        "anyPositive": 78,
+        "useful": 35,
+        "correctLong": 11,
+        "wrong": 28,
+        "new_wrong": 19,
+        "hit": 24,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.5021271993438379,
+          0.5021271993438379
+        ]
+      }
+    }
+  },
+  "490SinDesarrollo": {
+    "scores": {
+      "dual": {
+        "event": {
+          "n": 864,
+          "auc": 0.9456259645061729,
+          "brier": 0.0876157659534039
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.6329732510288066,
+          "brier": 0.25157645363889863
+        }
+      },
+      "risk": {
+        "event": {
+          "n": 864,
+          "auc": 0.9502555941358025,
+          "brier": 0.08430458416275405
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.6189986282578875,
+          "brier": 0.23960279285368624
+        }
+      },
+      "neural": {
+        "event": {
+          "n": 864,
+          "auc": 0.9489474826388888,
+          "brier": 0.0838327856433186
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.5968792866941015,
+          "brier": 0.25770931289393934
+        }
+      },
+      "error": {
+        "event": {
+          "n": 864,
+          "auc": 0.9498697916666666,
+          "brier": 0.0867389647416705
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.5740740740740741,
+          "brier": 0.2539357311871755
+        }
+      },
+      "0": {
+        "event": {
+          "n": 864,
+          "auc": 0.9471209490740741,
+          "brier": 0.08573215421559241
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.6182270233196159,
+          "brier": 0.25800664141001056
+        }
+      },
+      "1": {
+        "event": {
+          "n": 864,
+          "auc": 0.9446072048611112,
+          "brier": 0.08926359802979306
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.5721879286694102,
+          "brier": 0.28313250603532175
+        }
+      },
+      "2": {
+        "event": {
+          "n": 864,
+          "auc": 0.9443540219907407,
+          "brier": 0.08664513233043991
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.6166838134430727,
+          "brier": 0.2560025953192167
+        }
+      },
+      "3": {
+        "event": {
+          "n": 864,
+          "auc": 0.9433533468364198,
+          "brier": 0.08861843402576906
+        },
+        "side": {
+          "n": 216,
+          "auc": 0.5375514403292181,
+          "brier": 0.28420315019192904
+        }
+      }
+    },
+    "total": {
+      "496": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 99,
+        "useful": 56,
+        "correctLong": 19,
+        "wrong": 26,
+        "new_wrong": 0,
+        "hit": 37,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4311137518099788,
+          0.4311137518099788
+        ]
+      },
+      "502": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 106,
+        "useful": 63,
+        "correctLong": 27,
+        "wrong": 26,
+        "new_wrong": 4,
+        "hit": 36,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4362040261202476,
+          0.43708742460724814
+        ]
+      },
+      "sinApertura": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 99,
+        "useful": 59,
+        "correctLong": 23,
+        "wrong": 23,
+        "new_wrong": 1,
+        "hit": 36,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4362040261202476,
+          0.43708742460724814
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 106,
+        "useful": 60,
+        "correctLong": 23,
+        "wrong": 29,
+        "new_wrong": 3,
+        "hit": 37,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4311137518099788,
+          0.43198079106573856
+        ]
+      },
+      "sinResidual": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 129,
+        "useful": 80,
+        "correctLong": 48,
+        "wrong": 33,
+        "new_wrong": 15,
+        "hit": 32,
+        "fp": 10,
+        "new_fp": 6,
+        "commonMAE": [
+          0.4715813217416449,
+          0.45960635738905853
+        ]
+      },
+      "sinRed": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 106,
+        "useful": 65,
+        "correctLong": 29,
+        "wrong": 25,
+        "new_wrong": 5,
+        "hit": 36,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4270378379768652,
+          0.4270378379768652
+        ]
+      },
+      "sinAjuste": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 106,
+        "useful": 63,
+        "correctLong": 27,
+        "wrong": 26,
+        "new_wrong": 4,
+        "hit": 36,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4362040261202476,
+          0.4362040261202476
+        ]
+      },
+      "soloRetraso": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 99,
+        "useful": 54,
+        "correctLong": 32,
+        "wrong": 30,
+        "new_wrong": 17,
+        "hit": 22,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.5084025116412932,
+          0.5084025116412932
+        ]
+      }
+    },
+    "objetivo": {
+      "496": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 26,
+        "useful": 10,
+        "correctLong": 10,
+        "wrong": 16,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "502": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 30,
+        "useful": 17,
+        "correctLong": 17,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinApertura": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 26,
+        "useful": 13,
+        "correctLong": 13,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinCorreccion": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 30,
+        "useful": 14,
+        "correctLong": 14,
+        "wrong": 16,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinResidual": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 46,
+        "useful": 37,
+        "correctLong": 37,
+        "wrong": 9,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinRed": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 30,
+        "useful": 19,
+        "correctLong": 19,
+        "wrong": 11,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinAjuste": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 30,
+        "useful": 17,
+        "correctLong": 17,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "soloRetraso": {
+        "positive": 108,
+        "control": 0,
+        "anyPositive": 26,
+        "useful": 22,
+        "correctLong": 22,
+        "wrong": 4,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      }
+    },
+    "resto": {
+      "496": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 73,
+        "useful": 46,
+        "correctLong": 9,
+        "wrong": 10,
+        "new_wrong": 0,
+        "hit": 37,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4311137518099788,
+          0.4311137518099788
+        ]
+      },
+      "502": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 76,
+        "useful": 46,
+        "correctLong": 10,
+        "wrong": 13,
+        "new_wrong": 4,
+        "hit": 36,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4362040261202476,
+          0.43708742460724814
+        ]
+      },
+      "sinApertura": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 73,
+        "useful": 46,
+        "correctLong": 10,
+        "wrong": 10,
+        "new_wrong": 1,
+        "hit": 36,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4362040261202476,
+          0.43708742460724814
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 76,
+        "useful": 46,
+        "correctLong": 9,
+        "wrong": 13,
+        "new_wrong": 3,
+        "hit": 37,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4311137518099788,
+          0.43198079106573856
+        ]
+      },
+      "sinResidual": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 83,
+        "useful": 43,
+        "correctLong": 11,
+        "wrong": 24,
+        "new_wrong": 15,
+        "hit": 32,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4715813217416449,
+          0.45960635738905853
+        ]
+      },
+      "sinRed": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 76,
+        "useful": 46,
+        "correctLong": 10,
+        "wrong": 14,
+        "new_wrong": 5,
+        "hit": 36,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4270378379768652,
+          0.4270378379768652
+        ]
+      },
+      "sinAjuste": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 76,
+        "useful": 46,
+        "correctLong": 10,
+        "wrong": 13,
+        "new_wrong": 4,
+        "hit": 36,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.4362040261202476,
+          0.4362040261202476
+        ]
+      },
+      "soloRetraso": {
+        "positive": 180,
+        "control": 0,
+        "anyPositive": 73,
+        "useful": 32,
+        "correctLong": 10,
+        "wrong": 26,
+        "new_wrong": 17,
+        "hit": 22,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.5084025116412932,
+          0.5084025116412932
+        ]
+      }
+    }
+  },
+  "496Completo": {
+    "scores": {
+      "dual": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9130062181122449,
+          "brier": 0.10838067651146585
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5328798185941043,
+          "brier": 0.2805383223613857
+        }
+      },
+      "risk": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9205839888038548,
+          "brier": 0.1030738916882903
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5116213151927438,
+          "brier": 0.2756357099635737
+        }
+      },
+      "neural": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9259517609126984,
+          "brier": 0.10589149139880992
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5649092970521542,
+          "brier": 0.26138777876816555
+        }
+      },
+      "error": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9229002799036281,
+          "brier": 0.111575291179966
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5391156462585034,
+          "brier": 0.2565722313933354
+        }
+      },
+      "0": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9236531852324263,
+          "brier": 0.106071543305674
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5469104308390023,
+          "brier": 0.27251868701435605
+        }
+      },
+      "1": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9189940299036281,
+          "brier": 0.11304564961091687
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.6074263038548753,
+          "brier": 0.2600444060810406
+        }
+      },
+      "2": {
+        "event": {
+          "n": 1008,
+          "auc": 0.919007316468254,
+          "brier": 0.11071806058923657
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5253684807256236,
+          "brier": 0.2853160779763559
+        }
+      },
+      "3": {
+        "event": {
+          "n": 1008,
+          "auc": 0.9189320259353742,
+          "brier": 0.11026919155399421
+        },
+        "side": {
+          "n": 168,
+          "auc": 0.5467687074829932,
+          "brier": 0.27518218636037256
+        }
+      }
+    },
+    "total": {
+      "496": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 96,
+        "useful": 63,
+        "correctLong": 14,
+        "wrong": 24,
+        "new_wrong": 0,
+        "hit": 49,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.2981752667489765
+        ]
+      },
+      "502": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 100,
+        "useful": 73,
+        "correctLong": 23,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 50,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.28292891206952026
+        ]
+      },
+      "sinApertura": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 96,
+        "useful": 69,
+        "correctLong": 19,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 50,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.28292891206952026
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 100,
+        "useful": 68,
+        "correctLong": 18,
+        "wrong": 24,
+        "new_wrong": 0,
+        "hit": 50,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.28292891206952026
+        ]
+      },
+      "sinResidual": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 125,
+        "useful": 86,
+        "correctLong": 40,
+        "wrong": 31,
+        "new_wrong": 13,
+        "hit": 46,
+        "fp": 10,
+        "new_fp": 6,
+        "commonMAE": [
+          0.30786660578006003,
+          0.29149089149471824
+        ]
+      },
+      "sinRed": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 100,
+        "useful": 73,
+        "correctLong": 25,
+        "wrong": 18,
+        "new_wrong": 1,
+        "hit": 48,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.30251230075661806,
+          0.30251230075661806
+        ]
+      },
+      "sinAjuste": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 100,
+        "useful": 72,
+        "correctLong": 23,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 49,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.2981752667489765
+        ]
+      },
+      "soloRetraso": {
+        "positive": 336,
+        "control": 672,
+        "anyPositive": 96,
+        "useful": 63,
+        "correctLong": 28,
+        "wrong": 25,
+        "new_wrong": 15,
+        "hit": 35,
+        "fp": 4,
+        "new_fp": 0,
+        "commonMAE": [
+          0.3287571355269278,
+          0.3287571355269278
+        ]
+      }
+    },
+    "objetivo": {
+      "496": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 21,
+        "useful": 4,
+        "correctLong": 4,
+        "wrong": 17,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "502": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 25,
+        "useful": 12,
+        "correctLong": 12,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinApertura": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 21,
+        "useful": 8,
+        "correctLong": 8,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinCorreccion": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 25,
+        "useful": 8,
+        "correctLong": 8,
+        "wrong": 17,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinResidual": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 33,
+        "useful": 20,
+        "correctLong": 20,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinRed": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 25,
+        "useful": 14,
+        "correctLong": 14,
+        "wrong": 11,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinAjuste": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 25,
+        "useful": 12,
+        "correctLong": 12,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "soloRetraso": {
+        "positive": 84,
+        "control": 0,
+        "anyPositive": 21,
+        "useful": 16,
+        "correctLong": 16,
+        "wrong": 5,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      }
+    },
+    "resto": {
+      "496": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 59,
+        "correctLong": 10,
+        "wrong": 7,
+        "new_wrong": 0,
+        "hit": 49,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.2981752667489765
+        ]
+      },
+      "502": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 61,
+        "correctLong": 11,
+        "wrong": 6,
+        "new_wrong": 0,
+        "hit": 50,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.28292891206952026
+        ]
+      },
+      "sinApertura": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 61,
+        "correctLong": 11,
+        "wrong": 6,
+        "new_wrong": 0,
+        "hit": 50,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.28292891206952026
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 60,
+        "correctLong": 10,
+        "wrong": 7,
+        "new_wrong": 0,
+        "hit": 50,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.28292891206952026
+        ]
+      },
+      "sinResidual": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 92,
+        "useful": 66,
+        "correctLong": 20,
+        "wrong": 18,
+        "new_wrong": 13,
+        "hit": 46,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.30786660578006003,
+          0.29149089149471824
+        ]
+      },
+      "sinRed": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 59,
+        "correctLong": 11,
+        "wrong": 7,
+        "new_wrong": 1,
+        "hit": 48,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.30251230075661806,
+          0.30251230075661806
+        ]
+      },
+      "sinAjuste": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 60,
+        "correctLong": 11,
+        "wrong": 6,
+        "new_wrong": 0,
+        "hit": 49,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2981752667489765,
+          0.2981752667489765
+        ]
+      },
+      "soloRetraso": {
+        "positive": 252,
+        "control": 0,
+        "anyPositive": 75,
+        "useful": 47,
+        "correctLong": 12,
+        "wrong": 20,
+        "new_wrong": 15,
+        "hit": 35,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.3287571355269278,
+          0.3287571355269278
+        ]
+      }
+    }
+  },
+  "496SinDesarrollo": {
+    "scores": {
+      "dual": {
+        "event": {
+          "n": 864,
+          "auc": 0.9148612316743827,
+          "brier": 0.10515417754741083
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5347222222222222,
+          "brier": 0.2802132764470608
+        }
+      },
+      "risk": {
+        "event": {
+          "n": 864,
+          "auc": 0.9213535638503086,
+          "brier": 0.10127500661874393
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5075231481481481,
+          "brier": 0.27690024621966686
+        }
+      },
+      "neural": {
+        "event": {
+          "n": 864,
+          "auc": 0.9272852768132716,
+          "brier": 0.10458925027006306
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5503472222222222,
+          "brier": 0.2633665977082609
+        }
+      },
+      "error": {
+        "event": {
+          "n": 864,
+          "auc": 0.9226435908564815,
+          "brier": 0.11133469159587739
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5466820987654321,
+          "brier": 0.2537409727765231
+        }
+      },
+      "0": {
+        "event": {
+          "n": 864,
+          "auc": 0.9252899546682098,
+          "brier": 0.10431221594431958
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5584490740740741,
+          "brier": 0.26330369384113733
+        }
+      },
+      "1": {
+        "event": {
+          "n": 864,
+          "auc": 0.9199851707175926,
+          "brier": 0.11183955101668827
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5929783950617284,
+          "brier": 0.2637872110675569
+        }
+      },
+      "2": {
+        "event": {
+          "n": 864,
+          "auc": 0.9208411699459876,
+          "brier": 0.10869608479039182
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5119598765432098,
+          "brier": 0.28610951502363147
+        }
+      },
+      "3": {
+        "event": {
+          "n": 864,
+          "auc": 0.9188820167824074,
+          "brier": 0.10931657367565942
+        },
+        "side": {
+          "n": 144,
+          "auc": 0.5181327160493827,
+          "brier": 0.2835585023450172
+        }
+      }
+    },
+    "total": {
+      "496": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 85,
+        "useful": 54,
+        "correctLong": 12,
+        "wrong": 24,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2928818384867424
+        ]
+      },
+      "502": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 88,
+        "useful": 62,
+        "correctLong": 20,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2835701536237581
+        ]
+      },
+      "sinApertura": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 85,
+        "useful": 59,
+        "correctLong": 17,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2835701536237581
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 88,
+        "useful": 57,
+        "correctLong": 15,
+        "wrong": 24,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2835701536237581
+        ]
+      },
+      "sinResidual": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 109,
+        "useful": 74,
+        "correctLong": 36,
+        "wrong": 28,
+        "new_wrong": 10,
+        "hit": 38,
+        "fp": 8,
+        "new_fp": 5,
+        "commonMAE": [
+          0.3040409183673997,
+          0.2939015281832612
+        ]
+      },
+      "sinRed": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 88,
+        "useful": 63,
+        "correctLong": 22,
+        "wrong": 18,
+        "new_wrong": 1,
+        "hit": 41,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2979217866153536,
+          0.2979217866153536
+        ]
+      },
+      "sinAjuste": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 88,
+        "useful": 62,
+        "correctLong": 20,
+        "wrong": 19,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2928818384867424
+        ]
+      },
+      "soloRetraso": {
+        "positive": 288,
+        "control": 576,
+        "anyPositive": 85,
+        "useful": 57,
+        "correctLong": 26,
+        "wrong": 21,
+        "new_wrong": 11,
+        "hit": 31,
+        "fp": 3,
+        "new_fp": 0,
+        "commonMAE": [
+          0.3415171590217634,
+          0.3415171590217634
+        ]
+      }
+    },
+    "objetivo": {
+      "496": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 19,
+        "useful": 2,
+        "correctLong": 2,
+        "wrong": 17,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "502": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 22,
+        "useful": 9,
+        "correctLong": 9,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinApertura": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 19,
+        "useful": 6,
+        "correctLong": 6,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinCorreccion": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 22,
+        "useful": 5,
+        "correctLong": 5,
+        "wrong": 17,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinResidual": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 29,
+        "useful": 16,
+        "correctLong": 16,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinRed": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 22,
+        "useful": 11,
+        "correctLong": 11,
+        "wrong": 11,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinAjuste": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 22,
+        "useful": 9,
+        "correctLong": 9,
+        "wrong": 13,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "soloRetraso": {
+        "positive": 72,
+        "control": 0,
+        "anyPositive": 19,
+        "useful": 14,
+        "correctLong": 14,
+        "wrong": 5,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      }
+    },
+    "resto": {
+      "496": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 52,
+        "correctLong": 10,
+        "wrong": 7,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2928818384867424
+        ]
+      },
+      "502": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 53,
+        "correctLong": 11,
+        "wrong": 6,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2835701536237581
+        ]
+      },
+      "sinApertura": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 53,
+        "correctLong": 11,
+        "wrong": 6,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2835701536237581
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 52,
+        "correctLong": 10,
+        "wrong": 7,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2835701536237581
+        ]
+      },
+      "sinResidual": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 80,
+        "useful": 58,
+        "correctLong": 20,
+        "wrong": 15,
+        "new_wrong": 10,
+        "hit": 38,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.3040409183673997,
+          0.2939015281832612
+        ]
+      },
+      "sinRed": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 52,
+        "correctLong": 11,
+        "wrong": 7,
+        "new_wrong": 1,
+        "hit": 41,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2979217866153536,
+          0.2979217866153536
+        ]
+      },
+      "sinAjuste": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 53,
+        "correctLong": 11,
+        "wrong": 6,
+        "new_wrong": 0,
+        "hit": 42,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2928818384867424,
+          0.2928818384867424
+        ]
+      },
+      "soloRetraso": {
+        "positive": 216,
+        "control": 0,
+        "anyPositive": 66,
+        "useful": 43,
+        "correctLong": 12,
+        "wrong": 16,
+        "new_wrong": 11,
+        "hit": 31,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.3415171590217634,
+          0.3415171590217634
+        ]
+      }
+    }
+  },
+  "desarrollo502Completo": {
+    "scores": {
+      "dual": {
+        "event": {
+          "n": 72,
+          "auc": 0.9427083333333334,
+          "brier": 0.10007638585953285
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.7037037037037037,
+          "brier": 0.24912011329402783
+        }
+      },
+      "risk": {
+        "event": {
+          "n": 72,
+          "auc": 0.9496527777777778,
+          "brier": 0.08665097409974669
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.6111111111111112,
+          "brier": 0.24269545884910387
+        }
+      },
+      "neural": {
+        "event": {
+          "n": 72,
+          "auc": 0.9366319444444444,
+          "brier": 0.09579079299253074
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.7407407407407407,
+          "brier": 0.21546685415630004
+        }
+      },
+      "error": {
+        "event": {
+          "n": 72,
+          "auc": 0.9409722222222222,
+          "brier": 0.09623952579083565
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.8148148148148148,
+          "brier": 0.20681936675572418
+        }
+      },
+      "0": {
+        "event": {
+          "n": 72,
+          "auc": 0.9470486111111112,
+          "brier": 0.09318029795128477
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.6296296296296297,
+          "brier": 0.23648306844333258
+        }
+      },
+      "1": {
+        "event": {
+          "n": 72,
+          "auc": 0.9418402777777778,
+          "brier": 0.09479878908594691
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.8333333333333334,
+          "brier": 0.17858578902495578
+        }
+      },
+      "2": {
+        "event": {
+          "n": 72,
+          "auc": 0.9331597222222222,
+          "brier": 0.10168722591104991
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.5925925925925926,
+          "brier": 0.2540840634520944
+        }
+      },
+      "3": {
+        "event": {
+          "n": 72,
+          "auc": 0.9288194444444444,
+          "brier": 0.10047270053855772
+        },
+        "side": {
+          "n": 15,
+          "auc": 0.6666666666666666,
+          "brier": 0.21867577632408317
+        }
+      }
+    },
+    "total": {
+      "496": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.24146368838524
+        ]
+      },
+      "502": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 7,
+        "useful": 7,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinApertura": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 7,
+        "useful": 7,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinResidual": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 8,
+        "useful": 7,
+        "correctLong": 1,
+        "wrong": 1,
+        "new_wrong": 1,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinRed": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 7,
+        "useful": 7,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.24146368838524
+        ]
+      },
+      "sinAjuste": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 7,
+        "useful": 7,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.24146368838524
+        ]
+      },
+      "soloRetraso": {
+        "positive": 24,
+        "control": 48,
+        "anyPositive": 6,
+        "useful": 4,
+        "correctLong": 0,
+        "wrong": 2,
+        "new_wrong": 2,
+        "hit": 4,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2911620375733416,
+          0.2911620375733416
+        ]
+      }
+    },
+    "objetivo": {
+      "496": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 0,
+        "useful": 0,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "502": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 1,
+        "useful": 1,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinApertura": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 0,
+        "useful": 0,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinCorreccion": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 1,
+        "useful": 1,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinResidual": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 1,
+        "useful": 1,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinRed": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 1,
+        "useful": 1,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "sinAjuste": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 1,
+        "useful": 1,
+        "correctLong": 1,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      },
+      "soloRetraso": {
+        "positive": 9,
+        "control": 0,
+        "anyPositive": 0,
+        "useful": 0,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 0,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": null
+      }
+    },
+    "resto": {
+      "496": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.24146368838524
+        ]
+      },
+      "502": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinApertura": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinCorreccion": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinResidual": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 7,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 1,
+        "new_wrong": 1,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.23921220089036108
+        ]
+      },
+      "sinRed": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.24146368838524
+        ]
+      },
+      "sinAjuste": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 6,
+        "correctLong": 0,
+        "wrong": 0,
+        "new_wrong": 0,
+        "hit": 6,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.24146368838524,
+          0.24146368838524
+        ]
+      },
+      "soloRetraso": {
+        "positive": 15,
+        "control": 0,
+        "anyPositive": 6,
+        "useful": 4,
+        "correctLong": 0,
+        "wrong": 2,
+        "new_wrong": 2,
+        "hit": 4,
+        "fp": 0,
+        "new_fp": 0,
+        "commonMAE": [
+          0.2911620375733416,
+          0.2911620375733416
+        ]
+      }
+    }
+  }
+}
