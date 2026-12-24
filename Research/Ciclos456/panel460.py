@@ -1,0 +1,93 @@
+"""Panel local autocontenido. Solo agregados de las simulaciones."""
+
+from pathlib import Path
+import json
+
+HERE = Path(__file__).resolve().parent
+r = json.loads((HERE / "Resultados460.json").read_text())
+extra = json.loads((HERE / "Revision460.json").read_text())
+panels = {}
+
+
+def add(label, stats, explanation):
+    panels[label] = dict(
+        data={
+            m: {
+                k: v[k]
+                for k in [
+                    "point",
+                    "eligible",
+                    "hit",
+                    "fp",
+                    "control",
+                    "mae",
+                    "wrong",
+                    "files",
+                ]
+            }
+            for m, v in stats.items()
+            if m in ("448", "454", "460", "460R")
+        },
+        note=explanation,
+    )
+
+
+add(
+    "Prueba principal",
+    r["total"],
+    "48 manos · Cada escena tiene tres codificaciones. Frente a 448 hubo tres aciertos nuevos y uno perdido. Los seis falsos positivos ocurrieron en recuperaciones detenidas.",
+)
+add(
+    "De 6 a menos de 8 s",
+    r["total_lentos"],
+    "30 manos · Solo recuperaciones completas. Se excluyen controles y tiempos de 8 s o más.",
+)
+add(
+    "RGB conservado",
+    r["crf0"],
+    "48 manos · Simulación sin pérdida de color. No representa la captura directa de un iPhone.",
+)
+add(
+    "Compresión moderada",
+    r["crf18"],
+    "48 manos · H.264 con CRF 18. Cada mano incluye una toma completa, una detenida y otra sin blanqueamiento.",
+)
+add(
+    "Compresión fuerte",
+    r["crf28"],
+    "48 manos · H.264 con CRF 28. Una pareja con desenlaces distintos produjo archivos idénticos. El lector se abstuvo en ambos.",
+)
+add(
+    "Revisión retrospectiva",
+    extra["exploratorio"]["todos"],
+    "Las mismas 48 manos · Se diseñó 460R viendo los errores de estas tomas. Su aparente ventaja requiere confirmación independiente.",
+)
+add(
+    "Prueba adicional",
+    extra["prospectivo"]["todos"],
+    "16 manos nuevas · El veto de 460R nunca se activó. Ningún lector dio falsos positivos y 454 consiguió más aciertos.",
+)
+(HERE / "Capilar460.html").write_text(
+    """<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 460 · Resultados</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f5;color:#18343c;font:16px/1.5 system-ui;margin:0}main{max-width:940px;margin:0 auto;padding:30px 18px}header,.legend,.lead{display:flex;align-items:center;gap:15px;flex-wrap:wrap}header,.lead{justify-content:space-between}header{border-bottom:1px solid #cedada;padding-bottom:18px;font-size:14px}strong,a{color:#00685f}h1{font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-1px;margin:30px 0 10px}p{max-width:80ch;color:#425f68}article{background:white;border:1px solid #d6e2df;border-radius:16px;padding:clamp(12px,3vw,28px);margin:18px 0}select{border:1px solid #91aba8;border-radius:8px;padding:10px;background:#fff;color:inherit;font:inherit;max-width:100%}.legend,small,footer{font-size:14px;color:#425f68}.legend span:before{content:'';display:inline-block;width:12px;height:12px;background:#00776d;margin-right:6px;border-radius:3px}.legend span+span:before{background:#a8cbc7}.row{display:grid;grid-template-columns:44px auto 64px;gap:12px;align-items:center;margin:16px 0}.rail{display:flex;height:21px;border-radius:5px;background:#eef2f3;overflow:hidden}.rail b{background:#00776d}.rail i{background:#a8cbc7}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(12px,2vw,15px)}td,th{padding:12px 3px;text-align:right;border-bottom:1px solid #dee8e6}td:first-child,th:first-child{text-align:left}th{font-weight:600}tr.focus{background:#e9f6f2}h2{font-size:19px;margin:0}.legend{margin-top:22px}#note{min-height:3em}footer{padding-bottom:20px}a{font-weight:600}small{display:block;margin-top:14px}
+</style><main><header><strong>Capilar · 456–460</strong><span>Laboratorio de simulación</span></header>
+<h1>¿Cuándo acierta el lector?</h1><p>El objetivo es dar una cifra a menos de medio segundo del T90. Las barras incluyen todas las recuperaciones completas de menos de 8 segundos, incluso cuando el lector se abstuvo.</p>
+<article><div class="lead"><h2>Mediciones por versión</h2><select aria-label="Muestra de evaluación"></select></div>
+<p id="note" aria-live="polite"></p><div class="legend"><span>Error &lt; 0,5 s</span><span>Otras cifras</span></div><div id="bars" aria-hidden="true"></div>
+<table><thead><tr><th>Versión</th><th>Cifras</th><th>Aciertos</th><th>Error<br>medio</th><th>FP</th><th>Lado<br>erróneo</th></tr></thead><tbody></tbody></table>
+<small>El error absoluto medio se calcula entre las cifras evaluables. FP cuenta salidas en controles o antes del cruce. El lado erróneo indica una confusión entre menos de 8 s y al menos 8 s.</small></article>
+<article><h2>Una misma curva, dos interpretaciones</h2><p>El color de reposo puede cambiar la conclusión incluso con un ajuste matemático perfecto.</p><a href="Identidad456.html">Explorar la curva de recuperación →</a></article>
+<footer>Resultados experimentales en videos sintéticos. Sin validación clínica.</footer></main>
+<script>
+const sets=DATA,sel=document.querySelector('select'),fmt=n=>n.toFixed(3).replace('.',',');
+for(const name of Object.keys(sets))sel.add(new Option(name,name));
+function paint(){const {data,note}=sets[sel.value];document.querySelector('#note').textContent=note;const tb=document.querySelector('tbody'),bars=document.querySelector('#bars');tb.replaceChildren();bars.replaceChildren();
+for(const [v,s] of Object.entries(data)){
+const tr=tb.insertRow();if(v==='460')tr.className='focus';
+for(const t of [v,s.point+'/'+s.eligible,s.hit+'/'+s.eligible,fmt(s.mae)+' s',s.control?s.fp+'/'+s.control:'—',s.wrong])tr.insertCell().textContent=t;
+const row=document.createElement('div');row.className='row';row.innerHTML='<b>'+v+'</b><div class="rail"><b style="width:'+100*s.hit/s.eligible+'%"></b><i style="width:'+100*(s.point-s.hit)/s.eligible+'%"></i></div><span>'+s.hit+' / '+s.eligible+'</span>';bars.append(row)}}
+sel.onchange=paint;paint()</script></html>
+""".replace("DATA", json.dumps(panels, ensure_ascii=False))
+)
