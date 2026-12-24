@@ -1,0 +1,8 @@
+<section id="local"><h2>03 &nbsp; Explorar una serie del iPhone</h2>
+<p>En el laboratorio de la app, guarda «Serie 450 · cada cuadro». Abre aquí ese JSON para superponer el cambio de color en las dos fuentes.</p>
+<div class="row"><label style="max-width:100%">Serie local<br><input style="font-size:15px;max-width:100%" id="file" type="file" accept="application/json,.json"></label><select id="zone" aria-label="Zona de la serie" disabled></select><button id="clear" type="button" style="border:1px solid #a9c1c2;padding:10px;border-radius:8px;background:white;color:#143848;font:inherit">Quitar serie</button></div>
+<p id="status" role="status"></p><div id="signals" hidden>
+<div class="row"><b class="green">Antes de codificar</b><b class="orange">MOV guardado</b></div>
+<div class="plot"><svg id="signalsPlot" viewBox="0 0 840 240" role="img" aria-label="Evolución de rojo menos verde en niveles de color por segundo de grabación"></svg></div>
+<p class="note">Eje vertical en niveles de rojo menos verde, relativos al primer color directo utilizable de la zona. Eje horizontal en segundos de grabación. Solo se dibujan pares válidos sin unir los huecos. El primer color puede no ser el de reposo. La serie no identifica por sí sola la retirada ni determina el T90.</p></div>
+<p class="note">El archivo se procesa en memoria local. Este panel no lo guarda ni lo envía. Los datos pueden ser sensibles. Retíralos del visor al terminar.</p></section>

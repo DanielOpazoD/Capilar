@@ -48,6 +48,7 @@ def validate(doc):
     )
     origins = [None] * 13
     gaps = worst = 0
+    prev_c = prev_m = -1
     for i, f in enumerate(frames):
         c, m = f["cameraUS"], f["movieUS"]
         require(integer(c, 39999999) and integer(m, 40004999) and abs(c - m) <= 4000)
