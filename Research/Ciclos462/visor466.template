@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capilar 466 · Centro de compresión</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f5;color:#193541;font:16px/1.45 system-ui;margin:0}
+main{max-width:880px;margin:auto;padding:24px 16px}header{display:flex;justify-content:space-between;font-weight:650;color:#076c60;font-size:14px;padding-bottom:14px;border-bottom:1px solid #cedad9}a{color:inherit}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:22px 0 10px;letter-spacing:-1px}p{color:#42616b;margin:10px 0 18px}section{background:white;border:1px solid #d5e1df;border-radius:16px;padding:18px}.grid{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin:17px 0;align-items:start}canvas{width:100%;display:block;border-radius:10px;background:#102832}select,input{width:100%;font:inherit;accent-color:#086c60}select{background:white;border:1px solid #92a8ab;border-radius:9px;padding:10px;color:inherit}
+small{font-size:14px;color:#47636c}output{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}.ruler{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px}button{background:white;border:1px solid #a3b4b8;border-radius:7px;padding:5px 14px;font-size:20px;color:#154a56}button:disabled{opacity:.4}button:enabled{cursor:pointer}.values{display:flex;flex-wrap:wrap;gap:8px}.values div{flex:1;background:#eef5f4;padding:9px;border-radius:8px}.values b{font-size:21px;display:block}footer{color:#48626c;font-size:14px;padding-top:16px}@media(max-width:590px){.grid{grid-template-columns:1fr 1.8fr;gap:8px}.values b{font-size:16px}.values div{padding:6px}section{padding:12px}small{font-size:13px}.ruler{margin-top:8px}}
+</style>
+<main><header><a href="Capilar466.html">← Capilar 466</a><span>Geometría simulada</span></header>
+<h1>¿Seguimos el centro comprimido?</h1>
+<p>El simulador conoce la posición del tejido en cada instante. Mueve el control para comparar ese punto con las dos estimaciones.</p>
+<section>
+<select aria-label="Mano"><option>01 · Nueva medición aceptada</option><option>02 · Mejora con dedo vecino</option><option>03 · Empeora con dedo vecino</option></select>
+<div class="grid"><div><canvas id="full" width="288" height="512"></canvas><small>Campo completo</small></div><div><canvas id="zoom" width="640" height="400"></canvas><small>Detalle centrado en la referencia</small>
+<div class="ruler"><button aria-label="Anterior">−</button><output></output><button aria-label="Siguiente">+</button></div><input aria-label="Tiempo desde la retirada" type="range" min="0" max="18" value="10"></div></div>
+<div class="values"><div><small>＋ Referencia</small><b>Simulador</b></div><div><small>□ Anterior · 67</small><b id="a"></b></div><div><small>○ Nuevo · 462</small><b id="b"></b></div></div>
+<p id="note"></p><small>Distancias en píxeles sobre 144 × 256. Los símbolos señalan centros, no el tamaño de las áreas. Cada vista usa la versión RGB conservada de una recuperación completa.</small></section>
+<footer>Se seleccionaron tres ejemplos para mostrar un acierto y dos cambios de dirección opuesta. No representan el rendimiento global.</footer></main>
+<script>
+const cases=/*CAPTURE*/;
+const sel=document.querySelector('select'),s=document.querySelector('input'),btn=document.querySelectorAll('button'),out=document.querySelector('output');
+const explain=['La toma 31024017 fue la única cifra adicional frente a 460. El error medio del centro bajó de 0,99 a 0,88 px.','En la toma 31025017 el error medio bajó de 3,21 a 2,02 px.','En la toma 31025019 el error medio subió de 1,05 a 3,17 px. Un seguimiento estable puede mantener una zona equivocada.'];
+let tick=0;
+function paint(){
+ const k=sel.selectedIndex,i=+s.value,v=cases[k][i],ticket=++tick,img=new Image(),[x,y]=v.actual;
+ const dist=p=>Math.hypot(p[0]-x,p[1]-y).toFixed(2).replace('.',',')+' px';
+ out.textContent=v.time.toFixed(1).replace('.',',')+' s';btn[0].disabled=i===0;btn[1].disabled=i===18;
+ document.querySelector('#a').textContent=dist(v.prior);document.querySelector('#b').textContent=dist(v.current);
+ document.querySelector('#note').textContent=explain[k];
+ img.onload=()=>{if(ticket!==tick)return;
+ for(const id of ['full','zoom']){
+ const canvas=document.querySelector('#'+id),ctx=canvas.getContext('2d'),z=id==='full'?2:20,dx=z===2?0:320-z*(x+.5),dy=z===2?0:200-z*(y+.5);
+ ctx.fillStyle='#142b32';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,dx,dy,144*z,256*z);
+ for(const [p,c,kind] of [[v.prior,'#ffbb36','square'],[v.current,'#30ffe4','circle'],[v.actual,'white','target']]){
+ let a=dx+(p[0]+.5)*z,b=dy+(p[1]+.5)*z,r=z===2?6:11;ctx.beginPath();
+ if(kind==='circle')ctx.arc(a,b,r,0,Math.PI*2);else if(kind==='square')ctx.rect(a-r,b-r,r*2,r*2);else{ctx.moveTo(a-r,b);ctx.lineTo(a+r,b);ctx.moveTo(a,b-r);ctx.lineTo(a,b+r)}
+ ctx.strokeStyle='#102832';ctx.lineWidth=z===2?4:7;ctx.stroke();ctx.strokeStyle=c;ctx.lineWidth=z===2?2:4;ctx.stroke()
+ }}document.body.dataset.ready=k+'-'+i};
+ img.src='data:image/png;base64,'+v.image
+}
+s.oninput=sel.onchange=paint;btn.forEach((b,i)=>b.onclick=()=>{s.value=+s.value+(i?1:-1);paint()});paint()
+</script></html>
