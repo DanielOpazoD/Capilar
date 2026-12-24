@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 478 · Rellenos prolongados</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f5;color:#143442;margin:0;font:16px/1.5 system-ui}main{max-width:940px;padding:28px 16px;margin:auto}header,section{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{font-size:14px;padding-bottom:14px;border-bottom:1px solid #cddeda}h1{font-size:clamp(27px,4vw,38px);line-height:1.1;letter-spacing:-1px;margin-bottom:10px}p,footer{color:#466171}a,strong{color:#00675e;font-weight:700}h2{font-size:19px;margin:0}article{border:1px solid #d4e2df;background:white;border-radius:15px;padding:clamp(12px,3vw,25px);margin:18px 0}select{max-width:100%;padding:9px;color:inherit;font:inherit;border-radius:8px;border:1px solid #9ab3b2;background:white}.line{display:grid;grid-template-columns:46px 1fr 61px;gap:10px;align-items:center;margin:14px 0}.line div{background:#e7efed;height:18px;border-radius:4px;display:flex;overflow:hidden}.line i{background:#00766a}.line span{text-align:right;font-variant-numeric:tabular-nums}th,td{text-align:center;padding:9px 3px;border-bottom:1px solid #d6e2df;font-variant-numeric:tabular-nums}th{font-size:14px;color:#486572}td:first-child,th:first-child{text-align:left}tr:last-child td{background:#e9f6f2;font-weight:600}table{border-collapse:collapse;width:100%;margin-top:12px}small,footer{display:block;font-size:14px;color:#536d77}small{margin-top:16px}.tag{color:#815719;background:#fff2d9;padding:3px 9px;border-radius:6px}#stage{font-weight:600}#sample{margin-bottom:20px}a{display:inline-block} @media(max-width:570px){td,th{font-size:12px;padding:9px 2px}select{font-size:14px;width:100%}main{padding:14px 10px}}
+</style>
+<main><header><strong>Capilar · 474–478</strong><span class="tag">Simulación · Investigación</span></header>
+<h1>¿Cuántos rellenos prolongados reconoce?</h1>
+<p>La referencia es el primer cruce del 90 % desde la retirada. Si ocurre a partir de los 8 segundos, el objetivo es reconocer la categoría ≥8 s.</p>
+<article><section><h2>Grupo de prueba</h2><select aria-label="Grupo y formato"></select></section>
+<p id="stage"></p><p id="sample" aria-live="polite"></p>
+<h2>Aciertos entre los prolongados reales</h2><div id="bars"></div>
+<table><thead><tr><th>Motor</th><th>Detectados<br>de reales</th><th>Correctos<br>de avisos</th><th>FP en<br>controles</th><th>Lado<br>erróneo</th></tr></thead><tbody></tbody></table>
+<small>El segundo cociente evalúa la precisión de los avisos ≥8 s. Un control es una detención antes del 90 % o una escena sin blanqueamiento. El error de lado implica confundir ambos lados del corte de 8 s.</small></article>
+<article><h2>Mediciones de menos de 8 segundos</h2>
+<table><thead><tr><th>Motor</th><th>Cifras</th><th>Error &lt;0,5 s</th><th>Error medio</th></tr></thead><tbody></tbody></table>
+<small>El error absoluto medio incluye solo las cifras evaluables. Los denominadores de cobertura y aciertos incluyen las abstenciones.</small></article>
+<article><h2>Cuando cambia el dedo equivocado</h2><p>Examina en seis escenas históricas dónde presiona el operador y qué zona termina siguiendo el lector.</p><a href="Contacto474.html">Abrir el visor de contacto →</a></article>
+<footer>Las tres codificaciones de una misma escena están relacionadas. 472R es la referencia experimental anterior. 478 se fijó antes del examen y 478R es su revisión. Sin validación clínica.</footer></main>
+<script>
+const sets=__DATA__,sel=document.querySelector('select'),bars=document.querySelector('#bars'),[long,short]=document.querySelectorAll('tbody');
+sets.forEach((v,i)=>sel.add(new Option(v.title,i)));
+function row(parent,vals){let tr=parent.insertRow();for(const v of vals)tr.insertCell().textContent=v}
+function ratio(a,b){return b?a+'/'+b:'—'}
+function paint(){const s=sets[sel.value],t=s.rows[0];
+document.querySelector('#stage').textContent=s.independent?'Muestra independiente para 478R':'Análisis retrospectivo para 478R. Estos casos orientaron su diseño.';
+document.querySelector('#sample').textContent=t.files+' archivos · '+t.prolonged+' prolongados · '+t.eligible+' por debajo de 8 s · '+t.control+' controles';
+for(const el of [bars,long,short])el.replaceChildren();
+for(const v of s.rows){const k=v.correctLong;
+const b=document.createElement('div');b.className='line';b.innerHTML='<b>'+v.name+'</b><div><i style="width:'+100*k/Math.max(1,v.prolonged)+'%"></i></div><span>'+ratio(k,v.prolonged)+'</span>';bars.append(b);
+row(long,[v.name,ratio(k,v.prolonged),ratio(k,v.claims),ratio(v.fp,v.control),v.wrong]);
+row(short,[v.name,ratio(v.point,v.eligible),ratio(v.hit,v.eligible),v.mae==null?'—':v.mae.toFixed(3).replace('.',',')+' s'])}}
+sel.onchange=paint;paint()
+</script></html>
