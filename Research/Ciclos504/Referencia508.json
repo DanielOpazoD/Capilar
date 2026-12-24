@@ -1,0 +1,165 @@
+{
+  "reference": "496",
+  "criteria": {
+    "retains": true,
+    "controls": true,
+    "falseLong": true,
+    "short": true,
+    "coverage": false,
+    "useful": false,
+    "precision": true,
+    "slow": true
+  },
+  "details": {
+    "total": {
+      "changes": {
+        "abstención": 373,
+        "error de lado conservado": 12,
+        "sin cambio": 35,
+        "error de cifra conservado": 9,
+        "FP conservado": 3
+      },
+      "reasons": {},
+      "rejects": {
+        "celdas ópticas ausentes": 27,
+        "sin seguimiento": 173,
+        "llegada sin corroborar": 162,
+        "la red no corrobora el lado tardío": 6,
+        "déficit tardío sin corroborar": 3,
+        "llegada sin continuidad neuronal": 1,
+        "relojes neuronales dispersos": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 48
+      }
+    },
+    "objetivo": {
+      "changes": {
+        "abstención": 39,
+        "error de lado conservado": 10,
+        "sin cambio": 5
+      },
+      "reasons": {},
+      "rejects": {
+        "celdas ópticas ausentes": 7,
+        "sin seguimiento": 4,
+        "llegada sin corroborar": 22,
+        "la red no corrobora el lado tardío": 2,
+        "déficit tardío sin corroborar": 2,
+        "llegada sin continuidad neuronal": 1,
+        "relojes neuronales dispersos": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 18
+      }
+    },
+    "control": {
+      "changes": {
+        "abstención": 285,
+        "FP conservado": 3
+      },
+      "reasons": {},
+      "rejects": {
+        "celdas ópticas ausentes": 14,
+        "sin seguimiento": 162,
+        "llegada sin corroborar": 108,
+        "la red no corrobora el lado tardío": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 48
+      }
+    },
+    "resto": {
+      "changes": {
+        "abstención": 49,
+        "sin cambio": 30,
+        "error de cifra conservado": 9,
+        "error de lado conservado": 2
+      },
+      "reasons": {},
+      "rejects": {
+        "celdas ópticas ausentes": 6,
+        "llegada sin corroborar": 32,
+        "sin seguimiento": 7,
+        "la red no corrobora el lado tardío": 3,
+        "déficit tardío sin corroborar": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 30
+      }
+    },
+    "posteriores": {
+      "changes": {
+        "sin cambio": 4,
+        "abstención": 12,
+        "error de lado conservado": 2
+      },
+      "reasons": {},
+      "rejects": {
+        "llegada sin corroborar": 10,
+        "sin seguimiento": 2
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 6
+      }
+    },
+    "adyacentes": {
+      "changes": {
+        "abstención": 19,
+        "error de cifra conservado": 4,
+        "sin cambio": 7
+      },
+      "reasons": {},
+      "rejects": {
+        "llegada sin corroborar": 13,
+        "celdas ópticas ausentes": 3,
+        "la red no corrobora el lado tardío": 1,
+        "déficit tardío sin corroborar": 1,
+        "sin seguimiento": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 10
+      }
+    }
+  },
+  "hashes": {
+    "Evaluacion508.jsonl": "efa16030d45367e8c9c7addad9efc497436b09add985b0eb1dcd8107bf8d90df",
+    "Entradas508.npz": "797f94ebb0a4575a81962495795271315eb6f7a4d7b6d37d53a9238728236d90",
+    "Sello508.json": "5d686a0a2ddeebd665f03855b913be2e28fdeeed433c11eb75b8dc820af2c2b2",
+    "Resultados508.json": "ff5dafe58628c02f4c818e080e8117a3427dedb34d0826d0e7232d9510f082fd",
+    "Comparacion508.csv": "6acab0ebf05d1f43aec7f309d9243627c6b7fc45fc4c5eafce6f26aad8722ec2",
+    "Revision508.csv": "97772b4cb44a43e6fad7cb61eb2545ea5fc1c5343bfcf3915e48f54ae12c1742",
+    "Paridad508.json": "0f352365fd03d8cae4d126102f1316d99e66f32a15f281eb8e8fc9f590329851",
+    "Auditoria508.json": "48b5f2be38d5dbc00b16d22d60e3c6660bbb2b620c0b2c4b1eecf64eefb76959"
+  }
+}

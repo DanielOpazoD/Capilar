@@ -1,0 +1,202 @@
+"""Examen tras fijar el lector. La decisión recibe solo características de una toma."""
+
+from collections import Counter
+import json, csv, argparse
+import numpy as np
+from soporte507 import support
+from rutas508 import WORK, HERE
+from lector508 import verify
+from metricas508 import report, target, type_error
+from metricas490 import TAGS
+from evaluar502 import label
+from evidencia495 import INPUT, META, prior, hashes
+from incertidumbre495 import predict, load
+from politica496 import decide as original
+from politica502 import decide as previous
+from politica507 import decide, OMIT
+
+ARCHIVE = HERE / "Evaluacion508.jsonl"
+SIGNALS = HERE / "Entradas508.npz"
+METHODS = ("496", "502", "508", *OMIT)
+
+
+def blinded(r, n, s):
+    q = prior({k: r[k] for k in INPUT})
+    q["dual"] = r["dual"]
+    q["risk"] = predict(q)
+    original(q)
+    q["neural"] = n
+    previous(q)
+    q["visible"] = r["visible"]
+    q["seq"] = s
+    return decide(q, True)
+
+
+def compute(r, n, s):
+    q = blinded(r, n, s)
+    assert all(
+        r[k] == q[k] for k in ("496", "tracked", "risk", "489T", "windows", "tissue")
+    )
+    q.update({k: r[k] for k in META})
+    return q
+
+
+def records():
+    import banco508
+    from datos500 import feature
+
+    banco508.verify_identity()
+    assert hashes() == load()["hashes"]
+    out = []
+    signals = {}
+    for tag in TAGS:
+        base, net, seq = [
+            json.loads((WORK / f"{t}{tag}.json").read_text())
+            for t in ("base", "red", "secuencia")
+        ]
+        with np.load(WORK / f"signals{tag}.npz", allow_pickle=False) as f:
+            signals[tag] = f["x"]
+        batch = np.load(WORK / f"entrada{tag}.npy", allow_pickle=False)
+        for r, n, s, x, mat, m in zip(
+            base, net, seq, signals[tag], batch, banco508.read(tag), strict=True
+        ):
+            assert r["tag"] == tag and all(
+                r[k] == m[k]
+                for k in ("key", "seed", "sha", "pair", "start", "case", "T", "crf")
+            )
+            assert np.array_equal(feature(r, x), mat)
+            out.append(compute(dict(r, visible=support(x)), n, s))
+    np.savez_compressed(SIGNALS, **signals)
+    return out
+
+
+def check(rows):
+    assert len(rows) == len({r["key"] for r in rows}) == 432
+    assert len({r["sha"] for r in rows}) == 432
+    assert len({r["seed"] for r in rows}) == 48
+    assert Counter(r["case"] for r in rows) == dict(llega=144, detenida=144, nula=144)
+    assert Counter(r["tag"] for r in rows) == dict(examen=144, replica=144, extra=144)
+    assert (
+        sum(target(r) for r in rows) == 54
+        and sum(7 <= (r["T"] or 0) < 8 for r in rows) == 54
+    )
+    seen = {}
+    for r in rows:
+        assert 31054001 <= r["seed"] <= 31056016
+        assert r == compute(r, r["neural"], r["seq"])
+        signature = [label(r[k]) for k in METHODS]
+        assert seen.setdefault(r["sha"], signature) == signature
+        p, q = r["496"], r["508"]
+        assert not p or p == q
+        if q:
+            assert r["origin"] is not None and q["at"] <= r["origin"] + 9.90001
+            assert (q["side"] == 1 and q["t"] is None) or (
+                q["side"] == -1 and 0 < q["t"] < 8
+            )
+        if p != q:
+            assert r["tracked"] and abs(q["at"] - r["origin"] - 9.9) < 1e-6
+
+
+def replay(rows):
+    import torch, inferir493, inferir500, inferir505
+    from datos500 import feature
+
+    torch.set_num_threads(1)
+    peak = 0.0
+    with np.load(SIGNALS, allow_pickle=False) as f:
+        for tag in TAGS:
+            sub = [r for r in rows if r["tag"] == tag]
+            x = f[tag]
+            assert all(r["visible"] == support(m) for r, m in zip(sub, x, strict=True))
+            dual = inferir493.predict(x)
+            temp = [dict(r, dual=d) for r, d in zip(sub, dual, strict=True)]
+            mat = np.stack([feature(r, a) for r, a in zip(temp, x, strict=True)])
+            for old, t, n, s in zip(
+                sub, temp, inferir500.predict(mat), inferir505.predict(x), strict=True
+            ):
+                for model, z in [("dual", t["dual"]), ("neural", n), ("seq", s)]:
+                    for k in ("event", "point", "late", "before"):
+                        peak = max(peak, abs(z[k] - old[model][k]))
+                for k in inferir505.FIELDS:
+                    peak = max(
+                        peak,
+                        float(
+                            np.max(
+                                abs(np.array(s["curve"][k]) - old["seq"]["curve"][k])
+                            )
+                        ),
+                    )
+                q = blinded(t, n, s)
+                assert q["reason508"] == old["reason508"]
+                for k in METHODS:
+                    a, b = q[k], old[k]
+                    assert bool(a) == bool(b)
+                    if a:
+                        assert a["side"] == b["side"]
+                        peak = max(peak, abs((a["t"] or 0) - (b["t"] or 0)))
+    assert peak < 1e-4
+    print("Desviación máxima", peak)
+
+
+def export(rows):
+    keys = "tag seed key sha crf glove neighbor motion light family contrast case T limit tracked".split()
+    with (HERE / "Comparacion508.csv").open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(
+            [
+                *keys,
+                *[v + k for k in METHODS[:3] for v in ["T", "errorTipo"]],
+                "nueva",
+                "motivo",
+                "memoria",
+                "freno",
+                "persistencia",
+                "rebote",
+                "Tlocal",
+                *[f"llegada{i}" for i in range(4)],
+                "apoyoTardio",
+                *OMIT,
+            ]
+        )
+        for r in rows:
+            m = r["memory"]
+            w.writerow(
+                [
+                    *[r[k] for k in keys],
+                    *[a for k in METHODS[:3] for a in [label(r[k]), type_error(r, k)]],
+                    int(bool(r["508"] and not r["496"])),
+                    r["reason508"],
+                    m["reason"],
+                    r["brake"]["reason"],
+                    m.get("persistence"),
+                    m.get("rebound"),
+                    m.get("time"),
+                    *r["seq"]["curve"]["arrived"],
+                    r["seq"]["support"],
+                    *[label(r[k]) for k in OMIT],
+                ]
+            )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--recalcular", action="store_true")
+    p.add_argument("--red", action="store_true")
+    a = p.parse_args()
+    verify(archive=a.recalcular)
+    rows = (
+        list(map(json.loads, ARCHIVE.read_text().splitlines()))
+        if a.recalcular
+        else records()
+    )
+    check(rows)
+    if a.red or not a.recalcular:
+        replay(rows)
+    if not a.recalcular:
+        ARCHIVE.write_text(
+            "".join(
+                json.dumps(r, ensure_ascii=False, allow_nan=False) + "\n" for r in rows
+            )
+        )
+    export(rows)
+    report(rows, METHODS)

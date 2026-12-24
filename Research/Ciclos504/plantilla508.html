@@ -1,0 +1,111 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 508 · La frontera de ocho segundos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132f44;background:#f2f6f6;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main{width:min(1130px,94vw);margin:auto}header,.row,.actions,.split{display:flex;gap:14px;align-items:center;justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #cddade}h1,h2,p{margin:0}h1{font-size:clamp(26px,4.3vw,43px);letter-spacing:-.04em;line-height:1.12;margin:24px 0 10px}h2{font-size:19px;line-height:1.25}
+.lead{color:#466173;max-width:850px}.tag{color:#075f59;background:#d5eee9;border-radius:30px;padding:6px 11px;font-weight:700;font-size:13px}small,footer,.small{font-size:13px;color:#4b6674}footer{margin:20px 0 36px}
+.row{justify-content:flex-start;flex-wrap:wrap;gap:10px;margin:18px 0}label{font-size:13px;font-weight:600;display:grid;gap:4px;min-width:0}
+select,button{max-width:100%;min-width:0;color:inherit;background:#fff;border-radius:8px;border:1px solid #b7cbd0;font:inherit;padding:9px}
+button{cursor:pointer}button:hover{background:#dff2ef}button:focus-visible,select:focus-visible{outline:3px solid #e8ac4a}
+.tiles,.detail{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin:15px 0}
+article,section{background:white;border:1px solid #dbe5e7;border-radius:15px;padding:19px;min-width:0}
+.big{display:block;font-size:clamp(18px,2.05vw,26px);line-height:1.2;margin:9px 0 5px;color:#00685e;letter-spacing:-.03em}.big span{font-weight:400;color:#5b707e}
+.detail{grid-template-columns:1.65fr 1fr}.meter{display:flex;height:16px;border-radius:4px;overflow:hidden;margin:6px 0 13px;background:#e6ecef}.meter i{display:block}
+.good{background:#007768}.bad{background:#b84928}.silent{background:#dce6e8}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin:12px 0 16px}
+.legend i{display:inline-block;height:10px;width:10px;border-radius:3px;margin-right:5px}
+#note{margin-top:12px}.detail article p{margin-top:9px}.split{font-size:14px}.actions{gap:8px;justify-content:flex-start;margin:14px 0;flex-wrap:wrap}.actions label{flex:1 1 160px}.actions button{height:40px;align-self:end}
+section+section{margin-top:14px}#pairPlot{margin:14px 0 7px}#pairPlot .track{background:#edf3f4;height:12px;border-radius:4px;display:block;overflow:hidden}#pairPlot .track i{display:block;height:100%;background:#007768}.duel{display:grid;grid-template-columns:70px 1fr 95px;gap:8px;align-items:center;margin:7px 0;font-size:14px}.duel b{text-align:right}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid #e6eded}td:first-child,th:first-child{text-align:left}
+svg{display:block;width:100%;font-size:14px}#key{overflow-wrap:anywhere}#case{min-height:1.5em;color:#075f59}
+@media(max-width:830px){.tiles{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr}.row label{flex:1 1 40%}article,section{padding:13px}.tiles{gap:7px}.tiles article{padding:10px}.tiles small{font-size:12px}.big{font-size:20px}.big span{display:block;font-size:16px}header{font-size:14px}.tag{font-size:11px}.actions label{flex-basis:100%}.actions button{height:36px;padding:6px 13px}}
+</style>
+<header><b>Capilar · 504–508</b><span class="tag">Simulación · Referencia __REF__</span></header>
+<main>
+<h1>¿Qué recuerda el lector del pulpejo?</h1>
+<p class="lead">Capilar 508 conserva las respuestas de 496. Cuando 496 se abstiene, compara varias ventanas para comprobar el cruce del 90 % y decidir si ocurrió antes de ocho segundos.</p>
+<div class="row">
+<label>Serie<select id="series"><option value="">Todas las series</option><option value="examen">Examen</option><option value="replica">Réplica</option><option value="extra">Extra</option></select></label>
+<label>T90 programado<select id="band"><option value="all">Todos los tiempos</option><option value="target">8 a 8,5 s</option><option value="prior">Menos de 7 s</option><option value="near">7 a menos de 8 s</option><option value="after">Más de 8,5 s</option></select></label>
+<label>Codificación<select id="crf"><option value="">Todas</option><option value="0">RGB sin pérdida</option><option value="18">CRF 18</option><option value="28">CRF 28</option></select></label>
+<label>Escena<select id="scene"><option value="">Todas</option><option value="glove">Con guante</option><option value="bare">Sin guante</option><option value="neighbor">Vecino activo</option><option value="motion">Con traslación</option></select></label>
+<button id="reset">Restablecer</button></div>
+<div id="sample" class="small" aria-live="polite"></div><div class="tiles" id="tiles"></div>
+<p class="small" id="alarms"></p>
+<div class="detail">
+<article><h2>Qué ocurrió en las recuperaciones</h2><div class="legend"><span><i class="good"></i>Acierto útil</span><span><i class="bad"></i>Respuesta errónea</span><span><i class="silent"></i>Abstención</span></div>
+<div id="meters"></div><p class="small" id="note"></p><p class="small" id="hands"></p></article>
+<article><h2>Errores por tipo</h2><div id="errors"></div><p class="small">El control gemelo se detiene en 89 o 89,5 %. El otro control carece de blanqueo. Una falsa prolongación ocurre cuando se avisa ≥8 s en una recuperación más rápida.</p></article></div>
+<section>
+<h2>¿Ayuda observar más tiempo?</h2>
+<p class="small">En cada par se compara la recuperación con su control detenido. La barra cuenta cuántas veces la red asignó mayor apoyo a la recuperación que sí alcanzará el 90 %. Cada empate suma medio punto. Esta prueba requiere conocer ambas tomas y no forma parte de la decisión individual.</p>
+<div id="pairPlot"></div><p class="small" id="pairs"></p>
+</section><section>
+<h2>Revisar una toma</h2>
+<div class="actions"><label>Tipo de respuesta<select id="kind"><option value="">Todas las tomas</option><option value="added">Respuestas nuevas</option><option value="gain">Aciertos ganados</option><option value="loss">Aciertos perdidos</option><option value="long">Falsa prolongación en 508</option><option value="wrong">Lado equivocado en 508</option><option value="fp">Falsos positivos de algún lector</option><option value="silent">Abstenciones en recuperaciones</option><option value="stop">Detención</option><option value="none">Sin blanqueo</option></select></label><label>Mano y codificación<select id="pick"></select></label>
+<button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+<p id="case" aria-live="polite"></p><div id="review" class="detail"></div><div id="twins"></div>
+</section>
+<footer>Investigación con datos sintéticos. Una misma mano se codifica tres veces. El lector revisa hasta 9,9 s tras la retirada estimada. Por debajo de 8 s se exige un error absoluto menor de 0,5 s. A partir de 8 s el acierto es un aviso ≥8 s. Los resultados no acreditan rendimiento clínico. Los filtros son exploratorios y no modifican el modelo.</footer>
+</main>
+<script>
+const data=__DATA__;
+const el=k=>document.getElementById(k),v=k=>el(k).value,fmt=(x,n=2)=>x==null?'—':x.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n}),pc=(x,y)=>y?fmt(x/y*100,1)+'\u00a0%':'—',sec=x=>typeof x==='number'?fmt(x)+' s':x?'≥8 s':'Sin respuesta';
+let pool=[],list=[];
+function refresh(){
+const tests={all:t=>true,target:t=>t>=8&&t<=8.5,near:t=>t>=7&&t<8,prior:t=>t<7,after:t=>t>8.5};
+const active=data.filter(r=>r.T&&tests[v('band')](r.T)&&(!v('series')||v('series')===r.set)&&(!v('crf')||+v('crf')===r.crf)&&(!v('scene')||(v('scene')==='bare'?!r.glove:r[v('scene')])));
+const ids=new Set(active.map(r=>r.hand));pool=data.filter(r=>ids.has(r.hand)&&(!v('crf')||+v('crf')===r.crf));
+const n=active.length,ctrl=pool.length-n;
+el('sample').textContent=ids.size+' manos · '+n+' recuperaciones · '+ctrl+' controles de las mismas manos · 496 → 508';
+const stats=k=>{
+ const count=(g,f)=>g.filter(r=>f(r[k],r)).length;
+ const ok=count(active,x=>x.ok),answers=count(active,x=>x.t),fp=count(pool,x=>x.fp);
+ return {ok,answers,fp,coverage:pc(answers,n),precision:pc(ok,answers),long:count(active,x=>x.wrong&&x.t==="≥8"),short:count(active,x=>x.wrong&&x.t!=="≥8"),stop:count(pool,(x,r)=>x.fp&&r.case==='detenida'),none:count(pool,(x,r)=>x.fp&&r.case==='nula'),early:count(active,x=>x.fp),miss:answers-ok-count(active,x=>x.wrong||x.fp)};
+};
+const a=stats('a'),b=stats('b');
+el('tiles').innerHTML=[['Aciertos útiles','ok','Sobre '+n+' recuperaciones'],['Cobertura','coverage',a.answers+' → '+b.answers+' respuestas'],['Precisión','precision','Entre respuestas a recuperaciones'],['Falsos positivos','fp',pool.filter(r=>r.b.fp&&!r.a.fp).length+' nuevos por archivo']].map(([title,k,sub])=>'<article><small>'+title+'</small><b class="big"><span>'+a[k]+' → </span>'+b[k]+'</b><small>'+sub+'</small></article>').join('');
+const warning=k=>{const claims=pool.filter(r=>r[k].t==='≥8'),right=claims.filter(r=>r[k].ok).length;return right+' de '+claims.length};
+el('alarms').textContent='Avisos ≥8 s correctos en la selección · '+warning('a')+' → '+warning('b')+'. Los avisos en recuperaciones más rápidas son errores de lado. Selecciona todos los tiempos para incluirlos en la comparación.';
+const stops=new Map(pool.filter(r=>r.valid&&r.case==='detenida').map(r=>[r.hand+'-'+r.crf,r]));
+const paired=active.filter(r=>r.valid).map(r=>[r,stops.get(r.hand+'-'+r.crf)]).filter(([r,q])=>q);
+el('pairPlot').innerHTML=[8.25,8.75,9.25,9.75].map((t,j)=>{
+ const score=paired.reduce((s,[r,q])=>s+(r.event[j]>q.event[j]?1:r.event[j]===q.event[j] ? .5 : 0),0);
+ return '<div class="duel"><span>'+fmt(t)+' s</span><span class="track"><i style="width:'+100*score/(paired.length||1)+'%"></i></span><b>'+score.toLocaleString("es-CL")+' / '+paired.length+'</b></div>';
+}).join('');
+el('pairs').textContent='Cada fila usa la información acumulada hasta el tiempo indicado. El orden entre dos películas no indica en qué segundo ocurrió el cruce.';
+el('meters').innerHTML=[a,b].map((s,i)=>'<div class="split"><b>Capilar '+(i?508:496)+'</b><span>'+[s.ok,s.answers-s.ok,n-s.answers].join(' · ')+'</span></div><div class="meter">'+[s.ok,s.answers-s.ok,n-s.answers].map((x,j)=>'<i class="'+['good','bad','silent'][j]+'" style="width:'+x*100/(n||1)+'%"></i>').join('')+'</div>').join('');
+el('note').textContent=active.filter(r=>r.b.ok&&!r.a.ok).length+' aciertos ganados y '+active.filter(r=>r.a.ok&&!r.b.ok).length+' perdidos en la misma selección. La cobertura incluye las respuestas erróneas.';
+const stable=k=>{const totals=new Map();for(const r of active)totals.set(r.hand,(totals.get(r.hand)||0)+r[k].ok);return [...totals.values()].filter(x=>x>=2).length};
+el('hands').textContent=v('crf')?'Selecciona todas las codificaciones para evaluar la repetibilidad.':'Manos con acierto en al menos dos de tres codificaciones · '+stable('a')+' → '+stable('b')+' de '+ids.size+'.';
+el('errors').innerHTML='<table><tr><th>Tipo</th><th>496</th><th>508</th></tr>'+[['Falsa prolongación','long'],['Cifra en un T90 ≥8 s','short'],['Cifra fuera de tolerancia','miss'],['FP por detención','stop'],['FP sin blanqueo','none'],['FP antes del cruce','early']].map(([s,k])=>'<tr><td>'+s+'</td><td>'+a[k]+'</td><td>'+b[k]+'</td></tr>').join('')+'</table>';
+choose();
+}
+function choose(){
+list=pool.filter(r=>!v('kind')||({added:r.b.t&&!r.a.t,gain:r.b.ok&&!r.a.ok,loss:r.a.ok&&!r.b.ok,long:r.b.wrong&&r.b.t==="≥8",wrong:r.b.wrong,fp:r.a.fp||r.b.fp,silent:r.T&&!r.b.t,stop:r.case==='detenida',none:r.case==='nula'})[v('kind')]);
+el('pick').innerHTML=list.map((r,i)=>'<option value="'+i+'">'+(i+1)+'/'+list.length+' · '+r.hand+' · '+(r.crf?'CRF '+r.crf:'RGB')+' · '+r.case+'</option>').join('');
+for(const k of ['prev','next'])el(k).disabled=list.length<2;show();
+}
+function curve(r){
+const x=t=>51+79*(t-4),y=p=>205-(p-60)*3.75;
+let marks='',points='',prior=null;
+for(const t of [4,5,6,7,8,9])marks+='<text text-anchor="middle" x="'+x(t)+'" y="230">'+t+' s</text>';
+for(const p of [60,70,80,90,100,110])marks+='<path stroke="'+(p===90?'#b44c2c':'#e0e8eb')+'" stroke-dasharray="'+(p===90?'5 4':'0')+'" d="M44 '+y(p)+' H499"/><text x="38" y="'+(y(p)+5)+'" text-anchor="end">'+p+'</text>';
+r.local.forEach((p,i)=>{const t=(i+1)/2;if(p==null||t<4){prior=null;return}const a=(x(t))+' '+y(p);if(prior)points+='<path d="M'+prior+' L'+a+'" fill="none" stroke="#007768" stroke-width="3"/>';points+='<circle cx="'+(x(t))+'" cy="'+y(p)+'" r="4" fill="#007768"><title>'+fmt(t)+' s · '+fmt(p)+' %</title></circle>';prior=a});
+return '<svg viewBox="0 0 520 240" role="img" aria-label="Color local normalizado entre 4 y 9,5 segundos"><defs><clipPath id="area"><rect x="43" y="4" width="460" height="206"/></clipPath></defs><g fill="#476172">'+marks+'</g><path d="M'+(x(8))+' 8 v200" stroke="#344e88" stroke-width="2" stroke-dasharray="4 4"/><g clip-path="url(#area)">'+points+'</g></svg>';
+}
+function windows508(r){
+if(!r.tracked)return '<p class="small">Seguimiento insuficiente para revisar la toma.</p>';
+const row=(t,i)=>'<tr><td>'+fmt(t)+' s</td><td style="background:linear-gradient(to right,#d4f2e8 '+(r.arrived[i]*100)+'%,transparent 0)">'+fmt(r.arrived[i])+'</td><td style="background:linear-gradient(to right,#e2e9f7 '+(r.votes[i]*100)+'%,transparent 0)">'+fmt(r.votes[i])+'</td></tr>';
+return '<table id="memory"><tr><th>Hasta</th><th>Ya cruzó</th><th>≥8 s</th></tr>'+[8.25,8.75,9.25,9.75].map(row).join('')+'</table><p class="small">Cada fila resume el apoyo de la red a cada hipótesis usando la secuencia acumulada. El lado de ocho segundos solo se interpreta si hubo cruce. Son índices de 0 a 1 sin calibración clínica.</p>';
+}
+function show(){
+const r=list[+v('pick')];if(!r){el('case').textContent='No hay tomas para esta combinación de filtros.';el('review').innerHTML='';el('twins').innerHTML='';return}
+const versions=data.filter(q=>q.hand===r.hand&&q.case===r.case).sort((a,b)=>a.crf-b.crf);
+el('twins').innerHTML='<b>La misma toma en tres codificaciones</b><table><tr><th>Versión</th><th>496</th><th>508</th></tr>'+versions.map(q=>'<tr'+(q.crf===r.crf?' style="background:#eaf6f4"':'')+'><td>'+(q.crf?'CRF '+q.crf:'RGB')+'</td><td>'+sec(q.a.t)+'</td><td>'+sec(q.b.t)+'</td></tr>').join('')+'</table>';
+el('case').textContent=r.change.charAt(0).toUpperCase()+r.change.slice(1)+' · '+(r.T?'T90 simulado '+sec(r.T):r.case==='detenida'?'Detención al '+fmt(100*r.limit,1)+' %':'Sin blanqueo')+' · 496 → 508   '+sec(r.a.t)+' → '+sec(r.b.t);
+el('review').innerHTML='<div><b>Color local normalizado (%)</b>'+(r.local.some((p,i)=>p!=null&&i>=7)&&r.case!=='nula'?curve(r):'<p>Sin curva local interpretable.</p>')+'<p class="small">La línea naranja marca el 90 % y la azul los 8 s. Se muestra una zona del tejido desde la retirada estimada. La referencia del simulador combina 13 zonas y puede diferir de esta curva.</p></div><div><b>Decisión del lector</b><p>'+r.why.charAt(0).toUpperCase()+r.why.slice(1)+'</p><p class="small">Lectura óptica auxiliar · '+r.opt+'</p><p>Déficit a los 8 s <b>'+(r.residual==null?'—':fmt(r.residual*100,1)+' %')+'</b></p><p class="small">Revisión de aviso · '+r.veto+'</p>'+windows508(r)+'<p class="small" id="key">'+r.id+'</p></div>';
+}
+for(const k of ['series','band','crf','scene'])el(k).onchange=refresh;el('kind').onchange=choose;el('pick').onchange=show;
+for(const [k,d] of [['prev',-1],['next',1]])el(k).onclick=()=>{if(list.length)el('pick').selectedIndex=(+v('pick')+d+list.length)%list.length;show()};
+el('reset').onclick=()=>{document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);refresh()};refresh();
+</script></html>

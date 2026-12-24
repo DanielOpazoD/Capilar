@@ -90,7 +90,7 @@ def classify(
         return r["496"], "se conserva 496"
     if not r["valid"] or not r["tracked"]:
         return None, "sin seguimiento"
-    z, m, n, s, d = r["residual"], r["memory"], r["neural"], r["seq"], r["risk"]
+    m, s = r["memory"], r["seq"]
     if not r["visible"]["complete"]:
         return None, "celdas ópticas ausentes"
     at = r["origin"] + 9.9
