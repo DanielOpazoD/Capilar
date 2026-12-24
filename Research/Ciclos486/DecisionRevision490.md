@@ -1,0 +1,9 @@
+# Revisión secundaria 490R
+
+El examen inicial de 32 manos excluye la promoción del lector 490. En la banda, el veto por rebote retiró una cifra acertada y la ampliación situó un T90 de 8,5 s por debajo de 8. El ajuste 486 redujo el error de 0,520 a 0,401 s con las mismas nueve cifras. El control que mueve las cifras hacia 7,75 s llegó a 0,267 s, pero empeoró el error fuera de banda. Esto motivó probar si se puede corregir la duración en ambas direcciones sin modificar las emisiones.
+
+Se fija 490R después de desarrollo y examen. Solo cuentan como confirmación de esta idea la réplica y la serie extra. No se cambiará la prueba original. El comparador sigue siendo 478R y se publicarán también 486, 489T y el control de concentración. La revisión conserva cada abstención, el instante de emisión y el lado elegido por 478R. Esto impide añadir falsos positivos frente a ese lector, pero conserva los que ya cometía. Se verifican también las diferencias con los demás lectores.
+
+La revisión permite desplazar hasta 0,60 s si concuerdan las predicciones de dos relojes neuronales con evidencia de cruce, o si dos estimaciones regionales tempranas desmienten un pronóstico tardío. Mantiene la protección de 489T cuando la iluminación es incierta o hay dos tiempos ópticos concordantes. Las regiones y las redes comparten píxeles. Su acuerdo puede deberse a un artefacto común.
+
+Se considerará favorable frente a 478R si en ambas series combinadas disminuye el error medio en la banda, aumenta el recuento de aciertos y se mantienen o mejoran los aciertos fuera de ella, sin nuevos falsos positivos ni nuevos errores de lado. El valor adicional frente a 486 requiere que baje también su error en la banda sin perder aciertos dentro ni fuera. Se publicarán todos los resultados, incluso si el control de concentración supera al lector. Un resultado favorable justifica otra prueba independiente. El lector de referencia y la aplicación permanecen sin cambios.
