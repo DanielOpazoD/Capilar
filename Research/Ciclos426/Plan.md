@@ -1,0 +1,13 @@
+# Protocolo previo al examen de Capilar 430
+
+El tiempo de interés sigue siendo el primer cruce del 90 % en el pulpejo tras el inicio de la retirada del operador. La decisión es retrospectiva, tras observar hasta 9,90 s. Se confirma una cifra menor de 8 s o una recuperación prolongada si el cruce se produce desde los 8 s. Una cifra útil requiere lado correcto y error absoluto inferior a 0,5 s. Una confirmación antes del cruce o una respuesta en control es una falsa alarma. Se cuentan además ambas confusiones de lado.
+
+1. **426.** Mantener congelada la señal diferencial de 418 y calibrar el origen fuera de esa red. Comparar frente a 418 y 424 en 96 tríos de 6,5, 7,5 y 8,5 s y 144 parejas con distinto perfil y mismo tiempo. El reloj relativo anterior carece de escala absoluta calibrada.
+2. **427.** Incluir una pérdida específica por aceptar simultáneamente el control y su recuperación o dejar ambos al mismo lado. Medir por separado la clasificación por pareja y las decisiones por video aislado.
+3. **428.** Reconstruir la señal latente mediante supervisión entre dos compresiones de la misma escena. El profesor de menor compresión contribuye según su acierto. Cruce factorial con 427 en cuatro semillas. Ningún lector recibe como entrada la compresión declarada o el gemelo.
+4. **429.** Recuperar aciertos rápidos y valorar el veto óptico por separado de la temporización. Comparar retirando por turno el especialista y la corrección temporal. Seleccionar usando solo desarrollo hasta 424.
+5. **430.** Dos series de 24 manos del mismo simulador, distintas del desarrollo y de las 12 manos de velocidad. Por serie hay seis manos en cada una de cuatro bandas. El intervalo de 7,8 a 8,2 s está sobrerrepresentado deliberadamente. No descartar imágenes idénticas ni intentos fallidos.
+
+La base experimental sigue siendo 376. Para promover se exige mejoría estricta frente a 376, 412, 418 y 424 en cobertura numérica, aciertos y error medio absoluto entre 6 y <8 s, sin empeorar error de cifras comunes. Se piden más respuestas útiles en total y al menos tantos prolongados correctos como cada referencia, con mínimo uno. Cualquier nueva falsa alarma o confusión de lado respecto a cualquier lector histórico desde 334R, por archivo y serie, impide el reemplazo.
+
+El candidato usa las 16 redes. Las comparaciones de cuatro redes por grupo son descriptivas. Las decisiones y sus pesos quedan sellados antes de ver predicciones en las 60 manos. El banco no se usa para seleccionar reglas. Se estima la incertidumbre con 10.000 remuestreos por mano estratificados por serie y banda en el banco principal. La reserva 2.1.5 queda excluida. Todo el ensayo es sintético.
