@@ -1,0 +1,695 @@
+{
+  "reference": "496",
+  "scope": "simulación retrospectiva de laboratorio",
+  "clinicalUse": false,
+  "previous": "478R",
+  "timeControl": "489T",
+  "criteria": {
+    "tests": {
+      "478R": {
+        "moreUseful": true,
+        "moreAnswers": true,
+        "commonMAE": true,
+        "newFP": true,
+        "newWrong": true
+      },
+      "489T": {
+        "moreUseful": true,
+        "moreAnswers": true,
+        "commonMAE": true,
+        "newFP": true,
+        "newWrong": true
+      },
+      "prior": {
+        "484R": true,
+        "490": true
+      },
+      "partitions": {
+        "banda": true,
+        "fuera": true,
+        "examen": true,
+        "replica": true,
+        "extra": true
+      }
+    },
+    "promote": true
+  },
+  "proof": {
+    "Sello496.json": "cb7ad0ccba098e23de838c96ac50668303129595f487c58029e28decb7a251f1",
+    "Evaluacion496.jsonl": "6bb7953eb541e032347a0a18fae384ffa6a10e47cce30b745ee535718cf2e568",
+    "Resultados496.json": "b31dbb8c9234d802e55259c01a7181552717e7698890e3d5c17a83bad886ca21",
+    "Comparacion496.csv": "92dcc56af8f3152b0d92e17d02e7a31b3b31d2194ee0bbc5c592ff1dd1765de9"
+  },
+  "numeric": {
+    "total": {
+      "478R": {
+        "allNumbers": 71,
+        "numericControls": 4,
+        "realNumbers": 67,
+        "numericLate": 21,
+        "maeAllActual": 0.572661450008236,
+        "withinHalf": 37,
+        "strictNumbers": 34,
+        "pairedWith489T": 67,
+        "pairedMAE": [
+          0.5231017497749572,
+          0.572661450008236
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "484R": {
+        "allNumbers": 67,
+        "numericControls": 4,
+        "realNumbers": 63,
+        "numericLate": 19,
+        "maeAllActual": 0.5511555728560735,
+        "withinHalf": 36,
+        "strictNumbers": 33,
+        "pairedWith489T": 63,
+        "pairedMAE": [
+          0.5345956579836991,
+          0.5511555728560735
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "486": {
+        "allNumbers": 71,
+        "numericControls": 4,
+        "realNumbers": 67,
+        "numericLate": 21,
+        "maeAllActual": 0.5374901545224805,
+        "withinHalf": 38,
+        "strictNumbers": 35,
+        "pairedWith489T": 67,
+        "pairedMAE": [
+          0.5231017497749572,
+          0.5374901545224805
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "489T": {
+        "allNumbers": 71,
+        "numericControls": 4,
+        "realNumbers": 67,
+        "numericLate": 21,
+        "maeAllActual": 0.5231017497749572,
+        "withinHalf": 40,
+        "strictNumbers": 37,
+        "pairedWith489T": 67,
+        "pairedMAE": [
+          0.5231017497749572,
+          0.5231017497749572
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "490": {
+        "allNumbers": 69,
+        "numericControls": 4,
+        "realNumbers": 65,
+        "numericLate": 21,
+        "maeAllActual": 0.5203097361030193,
+        "withinHalf": 39,
+        "strictNumbers": 35,
+        "pairedWith489T": 64,
+        "pairedMAE": [
+          0.5235289122142996,
+          0.5235289122142996
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "centro": {
+        "allNumbers": 71,
+        "numericControls": 4,
+        "realNumbers": 67,
+        "numericLate": 21,
+        "maeAllActual": 0.4869168690549245,
+        "withinHalf": 48,
+        "strictNumbers": 38,
+        "pairedWith489T": 67,
+        "pairedMAE": [
+          0.5231017497749572,
+          0.4869168690549245
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "496T": {
+        "allNumbers": 71,
+        "numericControls": 4,
+        "realNumbers": 67,
+        "numericLate": 21,
+        "maeAllActual": 0.4972800364018592,
+        "withinHalf": 44,
+        "strictNumbers": 39,
+        "pairedWith489T": 67,
+        "pairedMAE": [
+          0.5231017497749572,
+          0.4972800364018592
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      },
+      "496": {
+        "allNumbers": 73,
+        "numericControls": 3,
+        "realNumbers": 70,
+        "numericLate": 21,
+        "maeAllActual": 0.47854736645225115,
+        "withinHalf": 47,
+        "strictNumbers": 42,
+        "pairedWith489T": 67,
+        "pairedMAE": [
+          0.5231017497749572,
+          0.4972800364018592
+        ],
+        "claims": 15,
+        "claimsCorrect": 12
+      }
+    },
+    "banda": {
+      "478R": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.5714076227322281,
+        "withinHalf": 13,
+        "strictNumbers": 10,
+        "pairedWith489T": 33,
+        "pairedMAE": [
+          0.4968972432772381,
+          0.5714076227322281
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "484R": {
+        "allNumbers": 31,
+        "numericControls": 0,
+        "realNumbers": 31,
+        "numericLate": 15,
+        "maeAllActual": 0.5168914579931804,
+        "withinHalf": 14,
+        "strictNumbers": 11,
+        "pairedWith489T": 31,
+        "pairedMAE": [
+          0.4882061858374172,
+          0.5168914579931804
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "486": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.5214424529121816,
+        "withinHalf": 14,
+        "strictNumbers": 11,
+        "pairedWith489T": 33,
+        "pairedMAE": [
+          0.4968972432772381,
+          0.5214424529121816
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "489T": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.4968972432772381,
+        "withinHalf": 16,
+        "strictNumbers": 13,
+        "pairedWith489T": 33,
+        "pairedMAE": [
+          0.4968972432772381,
+          0.4968972432772381
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "490": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.47784954524301365,
+        "withinHalf": 17,
+        "strictNumbers": 13,
+        "pairedWith489T": 32,
+        "pairedMAE": [
+          0.4829610165011991,
+          0.4829610165011991
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "centro": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.41757085409400885,
+        "withinHalf": 24,
+        "strictNumbers": 14,
+        "pairedWith489T": 33,
+        "pairedMAE": [
+          0.4968972432772381,
+          0.41757085409400885
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "496T": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.4535557493438899,
+        "withinHalf": 20,
+        "strictNumbers": 15,
+        "pairedWith489T": 33,
+        "pairedMAE": [
+          0.4968972432772381,
+          0.4535557493438899
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      },
+      "496": {
+        "allNumbers": 33,
+        "numericControls": 0,
+        "realNumbers": 33,
+        "numericLate": 17,
+        "maeAllActual": 0.4535557493438899,
+        "withinHalf": 20,
+        "strictNumbers": 15,
+        "pairedWith489T": 33,
+        "pairedMAE": [
+          0.4968972432772381,
+          0.4535557493438899
+        ],
+        "claims": 5,
+        "claimsCorrect": 2
+      }
+    },
+    "examen": {
+      "478R": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.46585013037661405,
+        "withinHalf": 13,
+        "strictNumbers": 11,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.46585013037661405
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "484R": {
+        "allNumbers": 20,
+        "numericControls": 1,
+        "realNumbers": 19,
+        "numericLate": 5,
+        "maeAllActual": 0.39031390970718993,
+        "withinHalf": 14,
+        "strictNumbers": 12,
+        "pairedWith489T": 19,
+        "pairedMAE": [
+          0.38014854127781705,
+          0.39031390970718993
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "486": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.4095204777500004,
+        "withinHalf": 14,
+        "strictNumbers": 12,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.4095204777500004
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "489T": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.40409712149844995,
+        "withinHalf": 14,
+        "strictNumbers": 12,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.40409712149844995
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "490": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.40409712149844995,
+        "withinHalf": 14,
+        "strictNumbers": 12,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.40409712149844995
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "centro": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.39399648821080513,
+        "withinHalf": 15,
+        "strictNumbers": 12,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.39399648821080513
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "496T": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.3732753647407153,
+        "withinHalf": 16,
+        "strictNumbers": 13,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.3732753647407153
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      },
+      "496": {
+        "allNumbers": 22,
+        "numericControls": 1,
+        "realNumbers": 21,
+        "numericLate": 7,
+        "maeAllActual": 0.3732753647407153,
+        "withinHalf": 16,
+        "strictNumbers": 13,
+        "pairedWith489T": 21,
+        "pairedMAE": [
+          0.40409712149844995,
+          0.3732753647407153
+        ],
+        "claims": 5,
+        "claimsCorrect": 4
+      }
+    },
+    "replica": {
+      "478R": {
+        "allNumbers": 28,
+        "numericControls": 2,
+        "realNumbers": 26,
+        "numericLate": 7,
+        "maeAllActual": 0.7951332775642522,
+        "withinHalf": 12,
+        "strictNumbers": 11,
+        "pairedWith489T": 26,
+        "pairedMAE": [
+          0.7446715330390459,
+          0.7951332775642522
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "484R": {
+        "allNumbers": 27,
+        "numericControls": 2,
+        "realNumbers": 25,
+        "numericLate": 7,
+        "maeAllActual": 0.7967191993611201,
+        "withinHalf": 11,
+        "strictNumbers": 10,
+        "pairedWith489T": 25,
+        "pairedMAE": [
+          0.7734338753039279,
+          0.7967191993611201
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "486": {
+        "allNumbers": 28,
+        "numericControls": 2,
+        "realNumbers": 26,
+        "numericLate": 7,
+        "maeAllActual": 0.767061267709423,
+        "withinHalf": 12,
+        "strictNumbers": 11,
+        "pairedWith489T": 26,
+        "pairedMAE": [
+          0.7446715330390459,
+          0.767061267709423
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "489T": {
+        "allNumbers": 28,
+        "numericControls": 2,
+        "realNumbers": 26,
+        "numericLate": 7,
+        "maeAllActual": 0.7446715330390459,
+        "withinHalf": 14,
+        "strictNumbers": 13,
+        "pairedWith489T": 26,
+        "pairedMAE": [
+          0.7446715330390459,
+          0.7446715330390459
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "490": {
+        "allNumbers": 26,
+        "numericControls": 2,
+        "realNumbers": 24,
+        "numericLate": 6,
+        "maeAllActual": 0.7561311274335685,
+        "withinHalf": 13,
+        "strictNumbers": 12,
+        "pairedWith489T": 24,
+        "pairedMAE": [
+          0.7561311274335685,
+          0.7561311274335685
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "centro": {
+        "allNumbers": 28,
+        "numericControls": 2,
+        "realNumbers": 26,
+        "numericLate": 7,
+        "maeAllActual": 0.7132556432465198,
+        "withinHalf": 15,
+        "strictNumbers": 14,
+        "pairedWith489T": 26,
+        "pairedMAE": [
+          0.7446715330390459,
+          0.7132556432465198
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "496T": {
+        "allNumbers": 28,
+        "numericControls": 2,
+        "realNumbers": 26,
+        "numericLate": 7,
+        "maeAllActual": 0.7416226181433161,
+        "withinHalf": 15,
+        "strictNumbers": 14,
+        "pairedWith489T": 26,
+        "pairedMAE": [
+          0.7446715330390459,
+          0.7416226181433161
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      },
+      "496": {
+        "allNumbers": 31,
+        "numericControls": 2,
+        "realNumbers": 29,
+        "numericLate": 7,
+        "maeAllActual": 0.6711290098089391,
+        "withinHalf": 18,
+        "strictNumbers": 17,
+        "pairedWith489T": 26,
+        "pairedMAE": [
+          0.7446715330390459,
+          0.7416226181433161
+        ],
+        "claims": 3,
+        "claimsCorrect": 3
+      }
+    },
+    "extra": {
+      "478R": {
+        "allNumbers": 21,
+        "numericControls": 1,
+        "realNumbers": 20,
+        "numericLate": 7,
+        "maeAllActual": 0.39559995979861784,
+        "withinHalf": 12,
+        "strictNumbers": 12,
+        "pairedWith489T": 20,
+        "pairedMAE": [
+          0.3600158912219746,
+          0.39559995979861784
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "484R": {
+        "allNumbers": 20,
+        "numericControls": 1,
+        "realNumbers": 19,
+        "numericLate": 7,
+        "maeAllActual": 0.38888720112989583,
+        "withinHalf": 11,
+        "strictNumbers": 11,
+        "pairedWith489T": 19,
+        "pairedMAE": [
+          0.37478196242612216,
+          0.38888720112989583
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "486": {
+        "allNumbers": 21,
+        "numericControls": 1,
+        "realNumbers": 20,
+        "numericLate": 7,
+        "maeAllActual": 0.3734158679905596,
+        "withinHalf": 12,
+        "strictNumbers": 12,
+        "pairedWith489T": 20,
+        "pairedMAE": [
+          0.3600158912219746,
+          0.3734158679905596
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "489T": {
+        "allNumbers": 21,
+        "numericControls": 1,
+        "realNumbers": 20,
+        "numericLate": 7,
+        "maeAllActual": 0.3600158912219746,
+        "withinHalf": 12,
+        "strictNumbers": 12,
+        "pairedWith489T": 20,
+        "pairedMAE": [
+          0.3600158912219746,
+          0.3600158912219746
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "490": {
+        "allNumbers": 21,
+        "numericControls": 1,
+        "realNumbers": 20,
+        "numericLate": 8,
+        "maeAllActual": 0.35934731184115815,
+        "withinHalf": 12,
+        "strictNumbers": 11,
+        "pairedWith489T": 19,
+        "pairedMAE": [
+          0.36171914588642545,
+          0.36171914588642545
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "centro": {
+        "allNumbers": 21,
+        "numericControls": 1,
+        "realNumbers": 20,
+        "numericLate": 7,
+        "maeAllActual": 0.29024286249217585,
+        "withinHalf": 18,
+        "strictNumbers": 12,
+        "pairedWith489T": 20,
+        "pairedMAE": [
+          0.3600158912219746,
+          0.29024286249217585
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "496T": {
+        "allNumbers": 21,
+        "numericControls": 1,
+        "realNumbers": 20,
+        "numericLate": 7,
+        "maeAllActual": 0.30983958538216627,
+        "withinHalf": 13,
+        "strictNumbers": 12,
+        "pairedWith489T": 20,
+        "pairedMAE": [
+          0.3600158912219746,
+          0.30983958538216627
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      },
+      "496": {
+        "allNumbers": 20,
+        "numericControls": 0,
+        "realNumbers": 20,
+        "numericLate": 7,
+        "maeAllActual": 0.30983958538216627,
+        "withinHalf": 13,
+        "strictNumbers": 12,
+        "pairedWith489T": 20,
+        "pairedMAE": [
+          0.3600158912219746,
+          0.30983958538216627
+        ],
+        "claims": 7,
+        "claimsCorrect": 5
+      }
+    }
+  }
+}
