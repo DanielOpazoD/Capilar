@@ -1,0 +1,356 @@
+{
+  "all": {
+    "original": {
+      "positives": 216,
+      "controls": 432,
+      "issued": 63,
+      "mae": 0.5359788359788358,
+      "bias": -0.06613756613756579,
+      "hit": 32,
+      "sameSide": 54,
+      "late": 15,
+      "lateDetected": 10,
+      "shortAsLate": 4,
+      "false": 10
+    },
+    "current": {
+      "positives": 216,
+      "controls": 432,
+      "issued": 42,
+      "mae": 0.4833333333333333,
+      "bias": 0.0007936507936512138,
+      "hit": 23,
+      "sameSide": 37,
+      "late": 13,
+      "lateDetected": 9,
+      "shortAsLate": 1,
+      "false": 0
+    }
+  },
+  "near": {
+    "original": {
+      "positives": 81,
+      "controls": 0,
+      "issued": 21,
+      "mae": 0.5380952380952375,
+      "bias": -0.49365079365079306,
+      "hit": 11,
+      "sameSide": 16,
+      "late": 11,
+      "lateDetected": 6,
+      "shortAsLate": 0,
+      "false": 0
+    },
+    "current": {
+      "positives": 81,
+      "controls": 0,
+      "issued": 14,
+      "mae": 0.5333333333333328,
+      "bias": -0.3761904761904754,
+      "hit": 9,
+      "sameSide": 10,
+      "late": 9,
+      "lateDetected": 5,
+      "shortAsLate": 0,
+      "false": 0
+    }
+  },
+  "shared": {
+    "original": {
+      "positives": 39,
+      "controls": 0,
+      "issued": 39,
+      "mae": 0.476068376068376,
+      "bias": -0.05042735042735002,
+      "hit": 21,
+      "sameSide": 34,
+      "late": 12,
+      "lateDetected": 8,
+      "shortAsLate": 1,
+      "false": 0
+    },
+    "current": {
+      "positives": 39,
+      "controls": 0,
+      "issued": 39,
+      "mae": 0.4717948717948718,
+      "bias": -0.03760683760683717,
+      "hit": 22,
+      "sameSide": 34,
+      "late": 12,
+      "lateDetected": 8,
+      "shortAsLate": 1,
+      "false": 0
+    }
+  },
+  "sectors": {
+    "positives": 158,
+    "available": 42,
+    "retained": {
+      "1": 1,
+      "2": 8,
+      "3": 13,
+      "4": 20
+    },
+    "flipsAcross8": 5,
+    "offByHalfSecond": 5,
+    "allFour": {
+      "positives": 20,
+      "controls": 0,
+      "issued": 20,
+      "mae": 0.41999999999999993,
+      "bias": 0.03333333333333377,
+      "hit": 11,
+      "sameSide": 19,
+      "late": 5,
+      "lateDetected": 4,
+      "shortAsLate": 0,
+      "false": 0
+    },
+    "controls": 168,
+    "falseAny": 5,
+    "falseAll": 0,
+    "affectedSeeds": [
+      31033006,
+      31034010,
+      31035018,
+      31035024
+    ],
+    "falseByCase": {
+      "detenida": 3,
+      "nula": 2
+    }
+  },
+  "byCase": {
+    "llega": {
+      "files": 216,
+      "forecasts": 148,
+      "filled": 3129,
+      "recovered": 0,
+      "reasons": {
+        "cruce no corroborado": 81,
+        "cruce apoyado": 42,
+        "sin soporte inicial": 59,
+        "rebote terminal": 2,
+        "trayectoria incompatible": 2,
+        "evidencia terminal insuficiente": 9,
+        "luz y tejido en desacuerdo": 16,
+        "gradiente discordante": 4,
+        "sin caída terminal coherente": 1
+      }
+    },
+    "detenida": {
+      "files": 216,
+      "forecasts": 147,
+      "filled": 3079,
+      "recovered": 0,
+      "reasons": {
+        "cruce no corroborado": 139,
+        "sin soporte inicial": 59,
+        "evidencia terminal insuficiente": 10,
+        "rebote terminal": 1,
+        "gradiente discordante": 1,
+        "sin caída terminal coherente": 2,
+        "luz y tejido en desacuerdo": 4
+      }
+    },
+    "nula": {
+      "files": 216,
+      "forecasts": 3,
+      "filled": 673,
+      "recovered": 0,
+      "reasons": {
+        "sin soporte inicial": 206,
+        "evidencia terminal insuficiente": 7,
+        "gradiente discordante": 1,
+        "rebote terminal": 1,
+        "cruce no corroborado": 1
+      }
+    }
+  },
+  "challenge": {
+    "0.5": {
+      "positiveFilesWithReconstruction": 149,
+      "hidden": 1265,
+      "recovered": 1044,
+      "maeSpatial": 9.442824529334391,
+      "maeCarry": 14.45659204980843,
+      "original": {
+        "positives": 152,
+        "controls": 162,
+        "issued": 42,
+        "mae": 0.4833333333333333,
+        "bias": 0.0007936507936512138,
+        "hit": 23,
+        "sameSide": 37,
+        "late": 13,
+        "lateDetected": 9,
+        "shortAsLate": 1,
+        "false": 0
+      },
+      "dropped": {
+        "positives": 152,
+        "controls": 162,
+        "issued": 41,
+        "mae": 0.4975609756097559,
+        "bias": -0.03739837398373939,
+        "hit": 19,
+        "sameSide": 35,
+        "late": 15,
+        "lateDetected": 10,
+        "shortAsLate": 1,
+        "false": 1
+      },
+      "falseControls": [
+        {
+          "seed": 31033006,
+          "crf": 28,
+          "case": "detenida",
+          "limit": 0.895,
+          "neighbor": true,
+          "prior": "cruce no corroborado",
+          "time": 3.9000000000000004,
+          "score": 0.09011703559625928,
+          "withoutRegion": 3.9000000000000004,
+          "restoredZones": 1,
+          "sensitivity": 0.0
+        }
+      ],
+      "masked": {
+        "positives": 152,
+        "controls": 162,
+        "issued": 41,
+        "mae": 0.4707317073170729,
+        "bias": -0.039837398373983264,
+        "hit": 19,
+        "sameSide": 35,
+        "late": 15,
+        "lateDetected": 10,
+        "shortAsLate": 1,
+        "false": 1
+      }
+    },
+    "1.0": {
+      "positiveFilesWithReconstruction": 145,
+      "hidden": 2494,
+      "recovered": 2032,
+      "maeSpatial": 10.364580044014927,
+      "maeCarry": 19.458995423228348,
+      "original": {
+        "positives": 150,
+        "controls": 160,
+        "issued": 42,
+        "mae": 0.4833333333333333,
+        "bias": 0.0007936507936512138,
+        "hit": 23,
+        "sameSide": 37,
+        "late": 13,
+        "lateDetected": 9,
+        "shortAsLate": 1,
+        "false": 0
+      },
+      "dropped": {
+        "positives": 150,
+        "controls": 160,
+        "issued": 41,
+        "mae": 0.4975609756097559,
+        "bias": -0.03739837398373939,
+        "hit": 19,
+        "sameSide": 35,
+        "late": 15,
+        "lateDetected": 10,
+        "shortAsLate": 1,
+        "false": 1
+      },
+      "falseControls": [
+        {
+          "seed": 31033006,
+          "crf": 28,
+          "case": "detenida",
+          "limit": 0.895,
+          "neighbor": true,
+          "prior": "cruce no corroborado",
+          "time": 3.9000000000000004,
+          "score": 0.09011703559625928,
+          "withoutRegion": 3.9000000000000004,
+          "restoredZones": 1,
+          "sensitivity": 0.0
+        }
+      ],
+      "masked": {
+        "positives": 150,
+        "controls": 160,
+        "issued": 41,
+        "mae": 0.4707317073170729,
+        "bias": -0.039837398373983264,
+        "hit": 19,
+        "sameSide": 35,
+        "late": 15,
+        "lateDetected": 10,
+        "shortAsLate": 1,
+        "false": 1
+      }
+    },
+    "1.5": {
+      "positiveFilesWithReconstruction": 145,
+      "hidden": 3696,
+      "recovered": 3009,
+      "maeSpatial": 10.446517780457588,
+      "maeCarry": 23.134244366899303,
+      "original": {
+        "positives": 148,
+        "controls": 158,
+        "issued": 42,
+        "mae": 0.4833333333333333,
+        "bias": 0.0007936507936512138,
+        "hit": 23,
+        "sameSide": 37,
+        "late": 13,
+        "lateDetected": 9,
+        "shortAsLate": 1,
+        "false": 0
+      },
+      "dropped": {
+        "positives": 148,
+        "controls": 158,
+        "issued": 41,
+        "mae": 0.4975609756097559,
+        "bias": -0.03739837398373939,
+        "hit": 19,
+        "sameSide": 35,
+        "late": 15,
+        "lateDetected": 10,
+        "shortAsLate": 1,
+        "false": 1
+      },
+      "falseControls": [
+        {
+          "seed": 31033006,
+          "crf": 28,
+          "case": "detenida",
+          "limit": 0.895,
+          "neighbor": true,
+          "prior": "cruce no corroborado",
+          "time": 3.9000000000000004,
+          "score": 0.08733470340698554,
+          "withoutRegion": 3.9000000000000004,
+          "restoredZones": 1,
+          "sensitivity": 0.0
+        }
+      ],
+      "masked": {
+        "positives": 148,
+        "controls": 158,
+        "issued": 41,
+        "mae": 0.4707317073170729,
+        "bias": -0.039837398373983264,
+        "hit": 19,
+        "sameSide": 35,
+        "late": 15,
+        "lateDetected": 10,
+        "shortAsLate": 1,
+        "false": 1
+      }
+    }
+  }
+}
