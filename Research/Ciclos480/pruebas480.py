@@ -49,6 +49,36 @@ OLD = Path(__file__).resolve().parents[2] / "build/ciclos468"
 
 
 class Tests480(unittest.TestCase):
+    def test_temporal_pairing(self):
+        # La comparación tardía conserva solo los cuadros comunes.
+        from auditar480 import trajectory
+
+        before = list(range(19))
+        after = [2 * v for v in before]
+        before[14] = None
+        after[16] = None
+        sample = dict(case="llega", crf=0, track=dict(prior=before, recentered=after))
+        q = trajectory([sample, dict(sample, crf=28)], 14, 17)
+        self.assertEqual(q["expected"], 3)
+        self.assertEqual(q["available_prior"], 2)
+        self.assertEqual(q["available_recentered"], 2)
+        self.assertEqual(q["prior"]["n"], 1)
+        self.assertEqual(q["prior"]["mean"], 15)
+        self.assertEqual(q["recentered"]["mean"], 30)
+
+    def test_anatomical_ownership(self):
+        from auditar480 import point
+
+        owner = np.zeros((256, 144), "i1")
+        owner[:, 60:] = 1
+        owner[:, 120:] = -1
+        ref = dict(zone=np.ones_like(owner) / owner.size, atlas=np.array([[50, 80]]))
+        p = dict(owner=owner, target=0)
+        self.assertFalse(point([50, 80], ref, p)["other"])
+        self.assertTrue(point([85, 80], ref, p)["other"])
+        self.assertTrue(point([125, 80], ref, p)["outside"])
+        self.assertEqual(point(None, ref, p), {})
+
     @unittest.skipUnless((OLD / "verdad/31028052.npz").is_file(), "banco 472 opcional")
     def test_neighbor_472(self):
         """Incidente ya conocido. Control nulo con blanqueo intenso en otro dedo."""

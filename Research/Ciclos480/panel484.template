@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 484 · Alrededor de ocho segundos</title>
+<style>
+:root{color-scheme:light;--ink:#142f43;--teal:#006c62;--muted:#475e6a;--line:#d9e3e5;--shade:#f0f5f5;--bad:#b14a2f}
+*{box-sizing:border-box}
+body{background:var(--shade);margin:0;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:0 27px 28px}
+header,.row,.keys,.filters{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+header b{font-size:19px}header span{color:var(--teal);font-weight:650}
+h1{font-size:clamp(29px,4vw,42px);line-height:1.12;letter-spacing:-.035em;margin:26px 0 10px}
+h2{font-size:21px;margin:0 0 8px;letter-spacing:-.02em}
+p{margin:7px 0;color:var(--muted)}
+article{background:white;border:1px solid var(--line);border-radius:14px;padding:23px;margin:16px 0}
+.filters{justify-content:flex-start;margin:18px 0 10px}
+label{flex:1;max-width:380px;font-size:14px;font-weight:660}
+select{background:white;width:100%;font:inherit;font-size:16px;padding:11px;color:var(--ink);border:1px solid #abc1c4;border-radius:8px;margin-top:4px}
+select:focus-visible,a:focus-visible{outline:3px solid #14756b;outline-offset:3px}
+.keys{justify-content:flex-start;font-size:13px;margin:18px 0;color:var(--muted);gap:6px 16px}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.chart{display:grid;grid-template-columns:56px 1fr 144px;align-items:center;gap:13px;margin:13px 0}
+.track{display:flex;height:23px;overflow:hidden;border-radius:4px}.track>*{height:100%}
+.chart strong{text-align:right;white-space:nowrap}.emph{color:var(--teal)}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}summary{font-weight:650;cursor:pointer}
+small,footer{color:var(--muted);font-size:14px}table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{text-align:right;border-bottom:1px solid #e4ebed;padding:12px 8px;vertical-align:middle}
+th{font-size:14px;font-weight:550;line-height:1.22;color:var(--muted)}
+td:first-child,th:first-child{text-align:left;font-weight:700}
+tr[data-model="484R"]{background:#e7f4ef;color:#005e54}td.bad{color:var(--bad);font-weight:630}
+a{color:var(--teal);font-weight:680;text-decoration-thickness:1px;text-underline-offset:4px}
+#note{font-size:14px;margin-top:12px}
+#note.warn{color:#854022}
+@media(max-width:640px){main{padding:0 12px 24px}header{gap:6px;font-size:12px}article{padding:15px 11px}label{flex:1 1 100%;max-width:none}.chart{grid-template-columns:44px 1fr 115px;font-size:13px;gap:4px}.track{height:18px}th,td{padding:10px 3px;font-size:12px;line-height:1.35}th{overflow-wrap:normal;font-size:11px}th:first-child,td:first-child{padding-left:1px}h2{font-size:19px}.keys{font-size:12px}p{font-size:15px}}
+</style></head><body><main>
+<header><b>Capilar 480–484</b><span>Simulación · Solo investigación</span></header>
+<h1>¿Qué pasa cerca de los 8 segundos?</h1>
+<p>Antes de 8 s, el acierto exige una cifra con error menor de 0,5 s. Desde 8 s, basta clasificar el relleno como prolongado. El T90 es el primer cruce del 90 % desde que empieza la retirada.</p>
+<div class="filters"><label>Grupo<select id="group"></select></label><label>Condición de grabación<select id="filter"></select></label></div>
+<p id="note"></p>
+<article aria-live="polite">
+<h2>Resultados útiles entre 7,5 y 8,5 s</h2>
+<p id="sample"></p>
+<div id="bars"></div><div class="keys"></div>
+<small>Cada barra incluye también los videos sin resultado. La cifra a la derecha suma los aciertos de ambos lados.</small>
+<table><thead><tr><th>Motor</th><th>Cifras<br>&lt;8 s</th><th>Aciertos<br>&lt;0,5 s</th><th>Error<br>medio</th><th>Aciertos<br>≥8 s</th><th>Lado<br>erróneo</th></tr></thead><tbody id="detail"></tbody></table>
+<small>El error absoluto medio solo incluye cifras emitidas del lado correcto. Los errores de lado se cuentan por separado, incluso si el tiempo estimado quedó muy cerca de 8 s.</small>
+<details><summary>¿Cómo leer los motores?</summary><p>478R es el comparador experimental. 484 incorpora seguimiento de la zona de presión y una red que estima el cruce y la duración. 484R exige más corroboración para abrir una cifra nueva y conserva los avisos prolongados previos con filtros. 460 es la referencia histórica.</p></details>
+</article>
+<article>
+<h2>Seguridad en todos los tiempos</h2>
+<p id="control"></p>
+<table><thead><tr><th>Motor</th><th>FP en<br>control</th><th>Antes<br>del T90</th><th>FP<br>nuevos</th><th>Lado<br>nuevo</th><th>Avisos ≥8 s<br>correctos</th></tr></thead><tbody id="safety"></tbody></table>
+<small>Los controles se detienen en 89 % o 89,5 %, o carecen de blanqueamiento. Cada medición en un control o antes del cruce verdadero es un falso positivo (FP). Las columnas de fallos nuevos comparan el mismo archivo con 478R.</small>
+</article>
+<article><h2>¿Y si solo corregimos el tiempo?</h2>
+<p id="tuned"></p><small>Este cálculo exploratorio se hizo después de conocer los resultados. Conserva todas las decisiones y los errores de lado de 478R, además de cualquier falso positivo.</small></article>
+<article><h2>¿Se sigue el mismo tejido?</h2><p>El visor muestra en qué punto se mide el color y cuándo se descarta una corrección que podría desplazar la lectura hacia otro dedo.</p>
+<div class="row"><a href="Trayectoria480.html">Explorar el seguimiento</a><a href="Seguimiento484.csv" download>Descargar resultados individuales</a></div></article>
+<footer>Lectura retrospectiva de videos simulados. Las tres codificaciones de una escena comparten una mano. La muestra concentra casos difíciles y no estima el desempeño clínico.</footer>
+</main>
+<script>
+const data=__DATA__,get=id=>document.getElementById(id),group=get('group'),filter=get('filter');
+const names=['478R','484','484R','460'];
+const categories=[['hits','Cifra correcta','#00746b'],['warnings','Prolongado correcto','#3179a8'],['miss','Error ≥0,5 s','#d49744'],['wrong','Lado erróneo','#b9543c'],['early','Prematura','#744a75'],['skipped','Sin resultado','#dae4e7']];
+const ratio=(a,b)=>b?a+'/'+b:'—',number=(v,n)=>v===null?'—':v.toFixed(n).replace('.',',');
+data.forEach((v,i)=>group.add(new Option(v.name,i)));data[0].views.forEach((v,i)=>filter.add(new Option(v.name,i)));
+for(const [,title,color] of categories){let item=document.createElement('span'),icon=document.createElement('i');icon.style.background=color;item.append(icon,title);document.querySelector('.keys').append(item)}
+function row(id,vs){let tr=get(id).insertRow();tr.dataset.model=vs[0];for(let i=0;i<vs.length;i++){const td=tr.insertCell();td.textContent=vs[i];if(id==='safety'&&(i===3||i===4)&&vs[i]>0)td.className='bad'}}
+function paint(){
+ const g=data[group.value],s=g.views[filter.value],base=s.methods['478R'];
+ get('note').textContent=group.value==='3'?'484R se diseñó después de ver esta serie. Su resultado aquí es retrospectivo.':'Las reglas de 484 y 484R se fijaron antes de consultar las dos confirmaciones.';
+ get('note').className=group.value==='3'?'warn':'';
+ get('sample').textContent=base.total+' videos de '+s.handsBand+' manos. Hay '+base.mild+' antes de 8 s y '+base.long+' desde 8 s.';
+ get('control').textContent=s.n+' videos en total de '+s.hands+' manos, incluidos '+base.control+' controles.';
+ get('tuned').textContent='En los mismos '+base.points+' videos con cifra evaluable entre 7,5 y menos de 8 s, 478R obtuvo '+base.hits+' aciertos a menos de 0,5 s. Al ajustar solo la cifra se obtuvieron '+s.tuned+'.';
+ for(const id of ['detail','safety','bars'])get(id).replaceChildren();
+ for(const name of names){
+   let m=s.methods[name],line=document.createElement('div'),plot=document.createElement('div'),title=document.createElement('b'),score=document.createElement('strong');
+   line.className='chart'+(name==='484R'?' emph':''); plot.className='track';title.textContent=name;
+   let summary=[];
+   for(const [key,text,color] of categories){let item=document.createElement('div');item.style.width=(100*m[key]/m.total)+'%';item.style.background=color;item.title=text+' · '+m[key];summary.push(item.title);plot.append(item)}
+   plot.setAttribute('role','img');plot.setAttribute('aria-label',summary.join(', '));
+   score.textContent=ratio(m.useful,m.total)+' · '+number(m.useful*100/m.total,1)+' %';
+   line.append(title,plot,score);get('bars').append(line);
+   row('detail',[name,ratio(m.points,m.mild),ratio(m.hits,m.mild),m.mae===null?'—':number(m.mae,3)+' s',ratio(m.warnings,m.long),m.wrong]);
+   row('safety',[name,ratio(m.false-m.earlyAll,m.control),m.earlyAll,name==='478R'?'—':m.new,name==='478R'?'—':m.mistakes,ratio(m.positive,m.claims)]);
+ }
+}
+group.onchange=filter.onchange=paint;paint()
+</script>
+</body></html>
