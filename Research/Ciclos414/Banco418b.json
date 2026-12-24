@@ -1,0 +1,197 @@
+{
+  "n": 960,
+  "trainingVideosChecked": 768,
+  "trainingHandsChecked": 24,
+  "trainingProof": "a6a5192f68ae360179aa3a571f48f07cf76effa58799977f124dd60a90623682",
+  "previous": {
+    "exam412": {
+      "hands": 48,
+      "n": 960,
+      "proof": "13d23c10c276f71f1135085c7e8e08ef0c6bce7ef1350e20043a741521f90f9b"
+    },
+    "training409": {
+      "hands": 24,
+      "n": 768,
+      "proof": "e0eaed4836ada935e5a5865399a4ad289c9503d6612f5574543daf1d4f12af11"
+    },
+    "speed412": {
+      "hands": 12,
+      "n": 288,
+      "proof": "22cc1daea1514eddbeb04ff30fc33d76d302d0852612d52c7c77813446da5bc1"
+    }
+  },
+  "codecPairs": 480,
+  "design": {
+    "examen": {
+      "fast": {
+        "hands": 6,
+        "gloves": 4,
+        "times": [
+          3.3333333333333335,
+          2.533333333333333,
+          2.0,
+          5.5,
+          4.8,
+          4.2
+        ]
+      },
+      "middle": {
+        "hands": 6,
+        "gloves": 3,
+        "times": [
+          6.5,
+          6.3,
+          6.133333333333334,
+          6.033333333333333,
+          6.866666666666666,
+          6.666666666666667
+        ]
+      },
+      "target": {
+        "hands": 6,
+        "gloves": 3,
+        "times": [
+          7.666666666666667,
+          7.5,
+          7.3,
+          7.133333333333334,
+          7.033333333333333,
+          7.866666666666666
+        ]
+      },
+      "late": {
+        "hands": 6,
+        "gloves": 2,
+        "times": [
+          8.466666666666667,
+          8.333333333333334,
+          8.266666666666667,
+          8.166666666666666,
+          8.066666666666666,
+          8.0
+        ]
+      }
+    },
+    "replica": {
+      "fast": {
+        "hands": 6,
+        "gloves": 3,
+        "times": [
+          3.7333333333333334,
+          2.933333333333333,
+          2.2666666666666666,
+          5.866666666666666,
+          5.133333333333334,
+          4.6
+        ]
+      },
+      "middle": {
+        "hands": 6,
+        "gloves": 4,
+        "times": [
+          6.566666666666666,
+          6.4,
+          6.233333333333333,
+          6.066666666666666,
+          6.933333333333334,
+          6.766666666666667
+        ]
+      },
+      "target": {
+        "hands": 6,
+        "gloves": 2,
+        "times": [
+          7.766666666666667,
+          7.566666666666666,
+          7.4,
+          7.233333333333333,
+          7.066666666666666,
+          7.933333333333334
+        ]
+      },
+      "late": {
+        "hands": 6,
+        "gloves": 4,
+        "times": [
+          8.5,
+          8.4,
+          8.3,
+          8.2,
+          8.1,
+          8.033333333333333
+        ]
+      }
+    }
+  },
+  "hands": 48,
+  "glovedHands": 25,
+  "raw": 240,
+  "feed": 480,
+  "unique": 958,
+  "cases": {
+    "llega": 384,
+    "detenida": 384,
+    "nula": 192
+  },
+  "duplicates": [
+    {
+      "sha": "702932dc79e0200528ea2655f140e6436bd27e3299bb2feac60fc26e8622581d",
+      "scenes": [
+        {
+          "key": "02d17e02bc30d1c6d612444e",
+          "feed": "6459ace95ca85ec0b53ea4c0e3b4c029e0a313b16f3f6bef36be555f1c8c65ff",
+          "case": "llega",
+          "seed": 30902012,
+          "T": 8.3,
+          "limit": null,
+          "family": "doble",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        },
+        {
+          "key": "7a21c354f013bde06ce4d05b",
+          "feed": "7b846e69b194795e421c36878bef6d71d7fc2a749e5adc07707e81883dad7d99",
+          "case": "detenida",
+          "seed": 30902012,
+          "T": null,
+          "limit": 0.899,
+          "family": "doble",
+          "motion": 1,
+          "light": "estable",
+          "crf": 28
+        }
+      ]
+    },
+    {
+      "sha": "4c3b3b377b26398c26c48d677b3c94bec5124983aeb992343168b83cb6c380c1",
+      "scenes": [
+        {
+          "key": "ba7ace24b29e6bf7fe3712aa",
+          "feed": "2575ff390d53f4020ef2089195b3116eec552811c39140e75003d89ff822503f",
+          "case": "llega",
+          "seed": 30902012,
+          "T": 8.3,
+          "limit": null,
+          "family": "doble",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        },
+        {
+          "key": "3bec8ee79abe0624a741ce16",
+          "feed": "448255b0916c9d189e65efaafd74405377b03dfcd2ca0faad19c3873e7e6c1e9",
+          "case": "detenida",
+          "seed": 30902012,
+          "T": null,
+          "limit": 0.899,
+          "family": "doble",
+          "motion": 0,
+          "light": "descenso",
+          "crf": 28
+        }
+      ]
+    }
+  ],
+  "proof": "e4a451186b8843a3dded61cf2d4f3f8457a2d7786de1e370f1752f2da2c82786"
+}
