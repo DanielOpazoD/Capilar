@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 474 · En qué dedo se fijó el lector</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f6;color:#123346;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px}header,.row,.bar,.screen{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #ccdcda;padding-bottom:15px;font-size:14px;color:#00665e}h1{font-size:clamp(25px,4vw,37px);line-height:1.12;letter-spacing:-.8px;margin-bottom:12px}p{color:#435d69}
+select{border:1px solid #849c9b;border-radius:8px;background:white;color:inherit;padding:8px;font:inherit;max-width:100%}
+article{padding:clamp(12px,2vw,20px);background:white;border:1px solid #d0dddb;border-radius:16px}
+.screen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0 12px;align-items:start}
+figure{margin:0;text-align:center;min-width:0}figcaption{font-size:14px;font-weight:650;margin-bottom:6px}
+svg{display:block;width:100%;height:auto;border-radius:9px;background:#1c2934}circle,path{vector-effect:non-scaling-stroke;fill:none;stroke-width:2.3;filter:drop-shadow(0 0 2px #000)}
+label,small,.bar{font-size:14px}.bar{justify-content:flex-start;gap:20px;flex-wrap:wrap}input{accent-color:#006e64}
+input[type=range]{width:100%;margin:14px 0}
+.bar b{color:#005e56}#metrics{padding:11px 14px;background:#f0f7f5;border-radius:10px;margin-top:14px}#finding{margin-bottom:4px}
+footer{font-size:14px;color:#476573;margin:18px 0}
+@media(max-width:600px){.screen{gap:6px}figcaption{font-size:12px}.bar{gap:7px}select{font-size:14px}}
+</style>
+<main><header><strong>Capilar 474</strong><span>Laboratorio · Simulación</span></header>
+<h1>¿Qué dedo cambió de color?</h1>
+<p>Compara el dedo que cubrió el operador con el que siguió el lector. En la primera escena el operador comprime el dedo derecho, mientras el vecino izquierdo cambia de color.</p>
+<article>
+<div class="row"><select aria-label="Escena histórica"></select><label><input type="checkbox" checked> Mostrar marcas</label></div>
+<div class="screen">
+<figure><figcaption>Reposo</figcaption><svg viewBox="0 0 144 164" role="img" aria-label="Sitio simulado y centro del lector en reposo"></svg></figure>
+<figure><figcaption id="stamp">Retirada</figcaption><svg viewBox="0 0 144 164" role="img" aria-label="Secuencia de retirada"></svg></figure>
+<figure><figcaption>Descubierto</figcaption><svg viewBox="0 0 144 164" role="img" aria-label="Centro del lector tras la retirada"></svg></figure>
+</div>
+<input type="range" min="0" max="11" value="1" step="1" aria-label="Momento respecto a la retirada estimada">
+<div class="bar"><b>+ Sitio simulado</b><b>○ Centro seguido</b><b>◇ Punta estimada</b></div>
+<div id="metrics" aria-live="polite"></div><p id="finding"></p></article>
+<p>La cruz marca el objetivo programado en reposo. El círculo marca el centro del lector histórico y su posición mediana entre 0,4 y 0,6 s después de la retirada. El rombo estima la punta del operador antes de retirarse y permanece fijo al mover la secuencia.</p>
+<footer>Seis ejemplos seleccionados de dos manos del banco 472 en RGB conservado. Tiempos de la secuencia respecto al inicio estimado, aproximados al fotograma disponible. Uso exclusivo de investigación.</footer></main>
+<script>
+const data=DATA474,times=TIMES474,sel=document.querySelector("select"),slider=document.querySelector("[type=range]"),check=document.querySelector("[type=checkbox]"),svgs=document.querySelectorAll("svg");
+const num=(v,n=2)=>v.toFixed(n).replace('.',',');
+const labels={nula:'Objetivo sin cambio',detenida:'Detención al 89,5 %',llega:'Recuperación completa'};
+for(const [i,d] of data.entries())sel.add(new Option((i<3?'Guante':'Sin guante')+' · '+labels[d.case],i));
+const circle=([x,y])=>'<circle stroke="white" cx="'+x+'" cy="'+y+'" r="8"/>';
+const mark=([x,y],path,color)=>'<path stroke="'+color+'" transform="translate('+x+' '+y+')" d="'+path+'"/>';
+function render(){
+const d=data[sel.selectedIndex],k=Number(slider.value),a=d.a;
+const icons=[circle(d.anchor)+mark(d.target,'M-5 0H5 M0 -5V5','#74ffea'),mark(a.tip,'M0 -9L9 0L0 9L-9 0Z','#ffd46c'),circle(a.point)];
+[0,k+1,11].forEach((j,i)=>svgs[i].innerHTML='<image width="144" height="164" href="data:image/png;base64,'+d.images[j]+'"/>'+(check.checked?icons[i]:''));
+document.querySelector('#stamp').textContent=(times[k]>0?'+':'')+num(times[k],3)+' s';
+slider.setAttribute('aria-valuetext',document.querySelector('#stamp').textContent);
+document.querySelector('#metrics').textContent='Distancia a la punta · '+num(a.distance,1)+' px   |   T90 programado · '+(d.t?num(d.t)+' s':'sin cruce')+'   |   Lector 472 · '+(d.read?num(d.read)+' s':'abstención');
+document.querySelector('#finding').textContent=sel.selectedIndex===0?'El lector se desvió al vecino y dio una cifra falsa. La huella del operador también cubre al vecino, pero su punta queda lejos del centro seguido.':d.case==='detenida'?'El tejido se aclara y recupera buena parte del color. Esta primera ventana no demuestra que llegue al 90 %.':d.case==='nula'?'La presión aparente por sí sola no demuestra que el tejido se haya aclarado.':'El objetivo se aclara tras retirar el operador. Las tres vistas solo muestran el comienzo del fenómeno.';
+}
+sel.onchange=render;check.onchange=render;slider.oninput=render;render();
+</script></html>
