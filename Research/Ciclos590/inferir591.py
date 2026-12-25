@@ -1,6 +1,7 @@
 """Los predictores por toma reciben medidas, sin referencias de los casos vecinos."""
 
 import json
+import os
 import sys
 from functools import lru_cache
 from hashlib import sha256
@@ -12,7 +13,8 @@ from torch.nn.functional import softplus
 from banco590 import HERE, WORK
 from train591 import Model, features
 
-torch.set_num_threads(3)
+DEVICE = os.environ.get("CAPILAR_591", "cpu")
+torch.set_num_threads(1 if DEVICE == "mps" else 3)
 
 
 def digest(path):
@@ -36,7 +38,7 @@ def load(i):
     net = Model(i // 4)
     with np.load(path, allow_pickle=False) as w:
         net.load_state_dict({k: torch.from_numpy(v) for k, v in w.items()})
-    return net.eval()
+    return net.eval().to(DEVICE)
 
 
 @torch.inference_mode()
@@ -47,10 +49,11 @@ def predict(x, arm):
     if data.shape[1] != n:
         raise ValueError("No hay suficientes cuadros")
     for group in data.split(128):
-        obs = features(group, arm)
+        obs = features(group, arm).to(DEVICE)
         estimates = []
-        for i in range(arm * 4, arm * 4 + 4):
-            f, p, _ = load(i)(obs)
+        rows = [load(i)(obs) for i in range(arm * 4, arm * 4 + 4)]
+        for a, b, _ in rows:
+            f, p = a.cpu(), b.cpu()
             estimates.append(
                 torch.cat(
                     [
