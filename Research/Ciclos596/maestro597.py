@@ -2,6 +2,7 @@
 
 import os
 import sys
+from copy import deepcopy
 from functools import lru_cache
 
 import numpy as np
@@ -21,7 +22,10 @@ torch.set_num_threads(1 if DEVICE == "mps" else 2)
 
 @lru_cache(None)
 def frozen(i):
-    return load(i).to(DEVICE)
+    # Module.to mueve los parámetros en el objeto original. El lector 588B
+    # conserva su caché en CPU al alternar los dos lectores en el mismo proceso.
+    model = load(i)
+    return model if DEVICE == "cpu" else deepcopy(model).to(DEVICE)
 
 
 @torch.inference_mode()
