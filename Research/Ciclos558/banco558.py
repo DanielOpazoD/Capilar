@@ -3,8 +3,11 @@
 import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
-from paneles558 import WORK as ROOT, seeds
+
+from paneles558 import WORK as ROOT
+from paneles558 import seeds
 
 group = os.environ["PANEL"]
 os.environ["SERIE"] = "control"
@@ -32,6 +35,21 @@ def design(s):
         (241, 255),
     ][p["cell"]]
     p["goal"] = int(rng.integers(lo, hi + 1)) / 30.0
+    if group.startswith("b"):
+        lo, hi = [
+            (40, 88),
+            (90, 144),
+            (145, 179),
+            (180, 194),
+            (195, 209),
+            (210, 224),
+            (225, 237),
+            (241, 255),
+        ][p["cell"]]
+        p["goal"] = int(rng.integers(lo, hi + 1)) / 30.0
+        p["contrast"] = round(float(rng.uniform(1.0, 2.8)), 4)
+        if (s % 4) == 0:
+            p["limit"] = round(float(rng.uniform(0.82, 0.899)), 5)
     if group == "suave":
         p["limit"] = round(float(rng.uniform(0.82, 0.899)), 5)
         p["contrast"] = round(float(rng.uniform(1.0, 2.7)), 4)
@@ -62,7 +80,15 @@ def soft(h, r, t):
     return z, ix, w, residual, r["goal"]
 
 
+def variants(h, r, t):
+    if (r["hand"] % 4) == 0:
+        return soft(h, r, t)
+    return b.previous(h, r, t)
+
+
 bank.design = design
+if group.startswith("b"):
+    bank.curve = variants
 if group == "suave":
     bank.curve = soft
 if __name__ == "__main__":

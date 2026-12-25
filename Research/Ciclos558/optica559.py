@@ -10,7 +10,7 @@ from canales547 import quality
 from nivel552 import IX, K, fixed
 
 from camara558 import GROUPS, WORK, J, T, bank, store, times
-from paneles558 import HERE
+from paneles558 import BLOCKS, HERE
 
 D = 60
 S = len(T)
@@ -136,7 +136,9 @@ def check(rows, s):
 
 
 def labels(s, z, m):
-    assert s in GROUPS["entrena"] or s in GROUPS["verifica"]
+    assert (
+        s in GROUPS["entrena"] + GROUPS["verifica"] + BLOCKS["forma"] + BLOCKS["epoca"]
+    )
     rows = json.loads((bank(s) / f"meta/{s}.json").read_text())
     check(rows, s)
     out = []
@@ -202,7 +204,7 @@ if __name__ == "__main__":
         if group == "nube":
             gather()
             continue
-        for i, s in enumerate(GROUPS[group]):
+        for i, s in enumerate({**GROUPS, **BLOCKS}[group]):
             make(s)
             if i % 8 == 0:
                 print(group, i + 1, s, flush=True)

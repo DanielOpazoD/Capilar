@@ -12,7 +12,7 @@ import cv2 as cv
 import numpy as np
 from matrices552 import times
 
-from paneles558 import BANK, BASE, NEW, WORK, seeds
+from paneles558 import BANK, BASE, BLOCKS, NEW, WORK, seeds
 
 T = np.arange(2, 41) / 5  # .4–8.0 inclusive
 GRID = np.arange(12, 241, 6)
@@ -64,7 +64,7 @@ def store(s):
     return (WORK if s >= 31101001 else prev.WORK) / "camara" / f"{s}.npz"
 
 
-def tiles(video, m):
+def tiles(video, m, *, support=False):
     """Retícula exterior 12×21 de recuadros de 9 px. Rechazo de piel y de bloques móviles."""
     _, small, t = video
     o = m["onset"]
@@ -110,6 +110,8 @@ def tiles(video, m):
         out.append(np.column_stack((d0, n, err, n / take.sum())))
     ans = np.column_stack(out).astype("f")
     ans[~hit] = 0
+    if support:
+        return ans, (valid & ok[None]), x, y
     return ans
 
 
@@ -175,5 +177,5 @@ if __name__ == "__main__":
         (WORK / folder).mkdir(exist_ok=True, parents=True)
     with ProcessPoolExecutor(int(os.environ.get("CPU", 5)), initializer=start) as pool:
         for group in sys.argv[1:]:
-            for j, s in enumerate(pool.map(run, GROUPS[group])):
+            for j, s in enumerate(pool.map(run, {**GROUPS, **BLOCKS}[group])):
                 print(group, j + 1, s, flush=True)
