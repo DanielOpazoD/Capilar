@@ -11,11 +11,20 @@ from pathlib import Path
 import numpy as np
 from anillo568 import measure
 from directa573 import colors, emergence, integrate, observe
+from observacion570 import features as features8
 from serie564 import require
 
 from observacion576 import WORK, features
 
-ERRORS = (AssertionError, IndexError, KeyError, TypeError, ValueError, OverflowError)
+ERRORS = (
+    AssertionError,
+    AttributeError,
+    IndexError,
+    KeyError,
+    TypeError,
+    ValueError,
+    OverflowError,
+)
 
 
 def _clip(doc, deadline):
@@ -39,7 +48,63 @@ def _clip(doc, deadline):
     }
 
 
-def _extend(doc, release, x):
+def nearest(axis, grid):
+    j = np.searchsorted(axis, grid).clip(1, len(axis) - 1)
+    k = j - (abs(axis[j - 1] - grid) < abs(axis[j] - grid))
+    require(np.max(abs(axis[k] - grid)) <= 23000, "Hueco en la rejilla")
+    return k
+
+
+def _gyro(t, samples, deadline):
+    """Solo se integra el tramo cuyo instante de movimiento llegó antes del corte."""
+    require(len(t) == len(samples), "Faltan muestras inerciales")
+    stop = len(t)
+    for i, sample in enumerate(samples):
+        # No consultar xyz de muestras posteriores al corte, aunque estuvieran
+        # asociadas a un cuadro de cámara que ya llegó.
+        spin = sample.get("spin") or {}
+        off = spin.get("offsetUS")
+        if type(off) is int and int(t[i]) + off > deadline:
+            stop = i
+            break
+    if stop == len(t):
+        return integrate(t, samples), 0
+    # Cierre de orden cero durante un máximo de 60 ms. Si falta más información,
+    # se marca el canal como ausente. No se inventan velocidades de rotación.
+    if stop < 2 or t[-1] - t[stop - 1] > 60_000:
+        return np.full((len(t), 2), np.nan), len(t) - stop
+    available = integrate(t[:stop], samples[:stop])
+    return np.concatenate(
+        [available, np.repeat(available[-1:], len(t) - stop, axis=0)]
+    ), len(t) - stop
+
+
+def _grid8(t, release):
+    return nearest(t, np.r_[np.arange(20) * 100000, release + np.arange(81) * 100000])
+
+
+def _observe8(doc, release):
+    t, _, rgb = colors(doc)
+    require(release in t, "Usar el cameraUS exacto del cuadro de retirada")
+    aux = doc["auxiliary570"]
+    samples = aux["samples"]
+    pose, delayed = _gyro(t, samples, release + 8_000_000)
+    if not delayed:
+        x, meta = observe(doc, release)
+    else:
+        # El lector histórico comprueba imagen, seguimiento, temporización y
+        # ajustes. Se le ocultan los giros posteriores a 8 s durante ese control.
+        usable = samples[:-delayed] + [{**s, "spin": None} for s in samples[-delayed:]]
+        _, meta = observe({**doc, "auxiliary570": {**aux, "samples": usable}}, release)
+        ids = _grid8(t, release)
+        texture = np.asarray([samples[i]["texture"] for i in ids], float)
+        x = features8(rgb[ids], texture, pose[ids])
+        meta["giro"] = bool(np.isfinite(pose).all())
+    meta["girosPosteriores8"] = delayed
+    return x, meta, pose
+
+
+def _extend(doc, release, x, prefix):
     """Mismo criterio de integridad y mismas coordenadas que en la ventana original."""
     t, gaps, rgb = colors(doc)
     samples = doc["auxiliary570"]["samples"]
@@ -64,15 +129,7 @@ def _extend(doc, release, x):
         "Cambió la fuente de luz en la cola",
     )
 
-    def nearest(axis, grid):
-        j = np.searchsorted(axis, grid).clip(1, len(axis) - 1)
-        k = j - (abs(axis[j - 1] - grid) < abs(axis[j] - grid))
-        require(np.max(abs(axis[k] - grid)) <= 23000, "Hueco en la rejilla")
-        return k
-
-    before = nearest(
-        t[:n8], np.r_[np.arange(20) * 100000, release + np.arange(81) * 100000]
-    )
+    before = _grid8(t[:n8], release)
     after = nearest(t, release + np.arange(81, 101) * 100000)
     ids = np.r_[before, after]
     texture = np.asarray([samples[i]["texture"] for i in ids], float)
@@ -84,8 +141,7 @@ def _extend(doc, release, x):
     )
     # La interpolación del último ángulo disponible cambia si se añade una muestra
     # posterior. Se inmoviliza el prefijo obtenido con los datos disponibles a 8 s.
-    prefix = integrate(t[:n8], samples[:n8])
-    pose = integrate(t, samples)
+    pose, delayed = _gyro(t, samples, release + 10_000_000)
     require(
         np.isfinite(prefix).all() == np.isfinite(pose).all(),
         "Se perdió el giro sincronizado en la cola",
@@ -94,7 +150,7 @@ def _extend(doc, release, x):
     longer = features(rgb[ids], texture, pose[ids])
     if not np.array_equal(x, longer[:81]):
         raise RuntimeError("El prefijo del capturador cambió tras añadir la cola")
-    return longer
+    return longer, delayed
 
 
 def observe580(doc, release_us):
@@ -113,7 +169,7 @@ def observe580(doc, release_us):
         )
         short = _clip(doc, release_us + 8_000_000)
         try:
-            x, meta = observe(short, release_us)
+            x, meta, prefix = _observe8(short, release_us)
         except ERRORS as exc:
             # Un sensor inválido no debe eliminar la línea de base 568 del comparador.
             meta["fallo"] = str(exc) or "Toma incompleta"
@@ -129,7 +185,9 @@ def observe580(doc, release_us):
         meta["fallo"] = str(exc) or "Toma incompleta"
         return x, longer, meta
     try:
-        longer = _extend(_clip(doc, release_us + 10_000_000), release_us, x)
+        longer, meta["girosPosteriores10"] = _extend(
+            _clip(doc, release_us + 10_000_000), release_us, x, prefix
+        )
     except ERRORS as exc:
         meta["falloLargo"] = str(exc) or "No se pudo confirmar la cola"
     return x, longer, meta

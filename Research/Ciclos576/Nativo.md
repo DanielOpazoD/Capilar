@@ -33,8 +33,9 @@ La copia exacta impone un límite explícito. Si una llegada recibe una cifra y 
 ## Ventanas de tiempo y controles de integridad
 
 - El lector fija la primera ventana desde el inicio externo de la retirada hasta los 8 s. Conserva el prefijo de 81 instantes al añadir 20 muestras de confirmación. Conservarlo exige congelar también la interpolación del último ángulo, pues el primer dato posterior podría modificarla.
+- El tiempo efectivo del giro es `cameraUS + offsetUS`. En 151 de los 328 archivos, la muestra asociada al cuadro de los 8 s correspondía a un instante hasta 4,099 ms posterior. A los 10 s ocurría en 173 archivos con un máximo de 4,056 ms. El lector descarta esas muestras en su respectiva ventana y mantiene la última orientación disponible durante un máximo de 60 ms. Un intervalo mayor invalida el canal inercial. El giro que se recibió después de los 8 s puede contribuir a la extensión, sin alterar el prefijo.
 - Las 328 series tuvieron prefijo y extensión completos. Las primeras 81 filas coincidieron exactamente en todas ellas. Se verificó la igualdad byte por byte de los ocho pares de exportaciones idénticas.
-- En los 32 perfiles se reprodujeron 192 pruebas de fallo posterior a los 8 s, una por cada combinación de perfil y anomalía. Se recortó la cola o se alteró por separado el giroscopio, una textura, los ajustes, la continuidad de cuadros o el nivel de la luz. En todos los casos se anuló la extensión y se conservó el prefijo. El prefijo también coincidió con el lector 573 sobre la toma completa de cada perfil.
+- En los 32 perfiles se reprodujeron 192 pruebas de fallo posterior a los 8 s, una por cada combinación de perfil y anomalía. Se recortó la cola o se alteró por separado el giroscopio, una textura, los ajustes, la continuidad de cuadros o el nivel de la luz. En todos los casos se anuló la extensión y se conservó el prefijo. Frente al lector 573 sin la corrección temporal, en los 328 archivos solo cambiaron columnas inerciales o derivadas del giro en la última muestra de la ventana de 8 s. Las [pruebas del lector](pruebasNativo580.py) alteran también las velocidades angulares posteriores al corte para comprobar que no cambian la observación disponible en ese instante.
 - Si se pierde la referencia inicial, el generador conserva el archivo mediante codificación de prueba para incluirlo entre los rechazos. La app no cambia. Un fallo de generación detiene la construcción en lugar de eliminar silenciosamente un ensayo.
 
 ## Reproducción y uso del lector
@@ -45,6 +46,7 @@ En macOS con Apple Silicon, Xcode, Python y NumPy, ejecutar dentro de esta carpe
 source entorno.sh
 bash nativo580.sh "$B"
 "$P" -B nativo580.py "$B"
+"$P" -B -m unittest pruebasNativo580
 ```
 
 El directorio `nativo/` contiene las series y el plan. El archivo `nativo_x.npz` almacena solo `x` de tamaño 328 × 81 × 60 y `largo` de tamaño 328 × 101 × 60. El archivo `nativo_y.json` guarda la información por fila, incluidas referencias y el comparador histórico. Los campos `grupo`, `reposo`, `luz`, `desfase`, `caso`, `verdad` e `id` son exclusivamente de evaluación. Para analizar un archivo del laboratorio 570 con retirada externa anotada en microsegundos respecto de la fase de medición, utilizar la función siguiente.
@@ -55,4 +57,4 @@ from nativo580 import observe580
 x, largo, meta = observe580(documento_json, retirada_us)
 ```
 
-La función requiere el documento JSON ya leído en memoria. No calcula un T90 nuevo. Si `meta` contiene `fallo`, ambas matrices carecen de datos válidos. Si solo aparece `falloLargo`, la matriz corta permanece disponible. Las matrices inválidas están llenas de NaN y deben causar abstención. La prueba no sustituye una retirada anotada por el momento en que reaparece la yema.
+La función requiere el contenido ya leído de `Senal-Capilar-570.json` de la captura directa con testigos y giroscopio opcional. Los resúmenes regionales y los videos no tienen este formato. Usar en `retirada_us` el valor exacto de `cameraUS` del primer cuadro de retirada anotado externamente. Se rechazan tiempos entre cuadros. La detección del origen no se evalúa en este banco. No calcula un T90 nuevo. Si `meta` contiene `fallo`, ambas matrices carecen de datos válidos. Si solo aparece `falloLargo`, la matriz corta permanece disponible. Las matrices inválidas están llenas de NaN y deben causar abstención. La prueba no sustituye una retirada anotada por el momento en que reaparece la yema.

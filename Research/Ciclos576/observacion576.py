@@ -1,6 +1,7 @@
 """Una toma con 20 muestras previas y 101 desde la retirada. Todo el cálculo utiliza datos observados."""
 
 from pathlib import Path
+
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -38,6 +39,19 @@ def features(color, texture, pose, mask=None):
         and texture.shape == (NT, 21)
         and pose.shape == (NT, 2)
     )
+    # Una avería solo en la cola invalida la segunda decisión, nunca el prefijo.
+    if (
+        not np.isfinite(color[101:]).all()
+        or not np.isfinite(texture[101:]).all()
+        or (np.isfinite(pose[:101]).all() and not np.isfinite(pose[101:]).all())
+        or (mask is not None and not np.all(mask[101:]))
+    ):
+        from observacion570 import features as early
+
+        prefix = early(
+            color[:101], texture[:101], pose[:101], None if mask is None else mask[:101]
+        )
+        return np.concatenate([prefix, np.full((20, D), np.nan, dtype=prefix.dtype)])
     assert np.isfinite(color).all() and np.isfinite(texture).all()
     has = np.isfinite(pose).all()
     if not has:
