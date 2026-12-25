@@ -10,4 +10,4 @@ cd ../reto
 . ./entorno.sh
 export PYTHONPATH="$lector:$PWD:$cap336/../Ciclos168/simulador:$PYTHONPATH"
 cd "$cap366"
-export PYTHONPATH="$cap366/../Ciclos540:$cap366/../Ciclos516:$PYTHONPATH";exec "$P" -Bu ../Huella545/banco545.py "$@"
+export PYTHONPATH="$cap366/../Ciclos540:$cap366/../Ciclos516:$PYTHONPATH";exec "$P" -Bu ../Huella545/"${SCRIPT545:-banco545.py}" "$@"
