@@ -1,0 +1,9 @@
+# 551 · Pregunta previa a la prueba
+
+¿Una señal que se vuelve estable permite fechar el final visible de la recuperación? ¿Se puede identificar ese instante con el retorno al color basal o con T90? Una salida distinta debe evaluarse con su propio nombre y referencia.
+
+Análisis exploratorio de bancos de 550 ya conocidos. Usar una vez cada mano, sin medir la precisión del lector. Trabajar directamente sobre las curvas de tejido, con seguimiento, amplitudes locales observadas y retirada sin error. Evaluar los 160 pares ordinarios por separado de los 32 con topes a ambos lados del 90 %. Excluir el nulo del cálculo de tiempos porque carece de denominador. Sin cambios de etiquetas, entrenamiento, ajustes sobre personas ni reserva 2.1.5.
+
+1. Comparar el cruce programado, el 90 % del cambio final de los controles y el inicio de su detención exacta. Probar en las curvas ordinarias dos significados del 88 % con la misma familia de recuperaciones. Reducir la ganancia a 0,88 o interrumpir el cambio a 0,88. Para la detención añadir un gemelo idéntico que reanude tras un segundo.
+2. Estimar el 90 % relativo a la mediana de los últimos 0,38 s del clip corto sin otras comprobaciones. Medir anticipos en los casos ordinarios que aún no llegan al T90 y error en los visibles. Comparar con observar hasta 8 s. Esta regla ingenua aísla el efecto del denominador.
+3. Como hipótesis simple considerar estable un cambio ≤ 2 % de la amplitud acumulada en 0,5, 1 o 1,5 s. Probar el promedio global y exigir además acuerdo en ≥ 90 % de la masa de las 13 regiones. Medir el primer aviso hasta los 8 s y por separado hasta el final del clip corto. Auditar si tras el aviso el color cambia otro 2 % o más hasta el segundo 10, sin usar el futuro para decidir. Usar 1 s como ejemplo central. Los criterios son ilustrativos y carecen de validación clínica.
