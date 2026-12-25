@@ -6,6 +6,8 @@ Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona l
 
 El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versión 2.1.16. Permite grabar o abrir videos desde Fotos y Archivos y revisar la trayectoria, el T90 y la incertidumbre. Consulta la [guía de instalación y uso](iPhone/README.md) y las [diferencias de decodificación entre equipos](iPhone/Tests/RGB.md). Se requiere una prueba en el teléfono físico. El [comparador sin conexión](Research/CompararIOS/README.md) revisa los dos CSV de una misma toma.
 
+Los [ciclos 570–574](Research/Ciclos570/README.md) añaden [giro sincronizado y luz continua opcional](iPhone/Directa570.md) a la captura directa. El [visor de pares](Research/Ciclos570/Capilar574.html) muestra en qué condiciones puede confundirse la luz con el tejido. Se conservó el lector habitual tras encontrar falsos positivos en las simulaciones de cámara.
+
 Los [ciclos 564–568](Research/Ciclos564/README.md) incorporan la [captura directa de 13 zonas y 8 testigos exteriores](iPhone/Directa564.md) al laboratorio, con exportación sin video. El candidato automático produjo un falso positivo y quedó fuera del cálculo de T90. [Explorar las 144 escenas sintéticas](Research/Ciclos564/Capilar568.html).
 
 ## Revisión experimental de 0,50 s

@@ -1,10 +1,12 @@
 """El protocolo de luz fija de la app se ensaya sin modificar el criterio 574."""
 
-from concurrent.futures import ProcessPoolExecutor
 import json
-from observacion570 import WORK
-import directa573
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
+
+import directa573
+from observacion570 import WORK
 
 
 def trial(entry):
@@ -25,8 +27,8 @@ if __name__ == "__main__":
     x = np.stack(x)
     assert np.array_equal(x[::13], x[12::13], equal_nan=True)
     np.savez(WORK / "luz_x.npz", x=x)
-    from inferir573 import infer
     from criterio574 import criteria
+    from inferir573 import infer
 
     z = infer(x)
     selected = criteria(x, z)["candidate"]
