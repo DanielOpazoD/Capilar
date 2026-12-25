@@ -21,7 +21,9 @@ export PYTHONPATH="../Ciclos552:../Ciclos546:../Huella545:../Ciclos540:../Ciclos
 "$P" -Bu compararR562.py tabla
 "$P" -Bu informar562.py
 "$P" -Bu exportar562.py
-for f in Resultados562.json ResultadosR562.json Informacion562.json Tomas562.csv Comparacion562.csv; do cmp "$base/$f" "$f"; done
+"$P" -Bu separacion562.py
+"$P" -B -c 'from compararR562 import manifest,S,C,digest; import json; assert manifest()==json.loads(S.read_text()) and digest(S)==json.loads(C.read_text())["sello"]'
+for f in Resultados562.json ResultadosR562.json Informacion562.json Separacion562.json Tomas562.csv Comparacion562.csv; do cmp "$base/$f" "$f"; done
 unzip -oq "$out/$name.zip" -d "$out"
 for f in Capilar562.html Tomas562.csv Comparacion562.csv;do cp "$f" "$out/$f";done
 ls -lh "$out/$name.zip"
