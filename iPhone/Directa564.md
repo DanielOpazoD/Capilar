@@ -109,3 +109,26 @@ Las coordenadas normalizadas `u` y `v` corresponden al desplazamiento horizontal
 - El control de reflejo simulado suma `(0,35, 1, 0,40) × A × [1 − 0,45 (u²+v²)] × 10^(−t/6,8)` en niveles RGB. A es la amplitud del perfil. El cambio es mayor en el centro.
 
 Son desafíos instrumentales. El reflejo se construye con una perturbación aditiva en niveles digitales. El cambio de color del tejido se limita al canal verde. Las diferencias entre perfiles mezclan amplitud e iluminación o fase. Se debe interpretar cada fallo en el contexto del montaje y evitar usar estas mismas condiciones para elegir umbrales y luego cuantificar su rendimiento.
+
+### Transferencia a otra ley de color
+
+[TransferSignal564.swift](Tests/TransferSignal564.swift) genera 32 pares adicionales con las mismas categorías y tiempos que el primer reto. El archivo de etiquetas se guarda fuera del directorio de señales. Los cuatro perfiles dependen de una semilla fija independiente. Ningún tiempo de cruce ni etiqueta de control forma parte del JSON de señal.
+
+```bash
+base="$(mktemp -d)"
+CAPILAR_564_TRANSFER="$base/transfer" bash iPhone/directa328.sh --transfer564
+```
+
+El ensayo utiliza la misma textura y la misma oclusión de 2 a 4 s. Cambian tres propiedades del modelo sintético.
+
+- La amplitud varía por zona con una forma elíptica descentrada y variaciones locales. Su media se normaliza a uno. La ley de retorno de cada zona es `p + h p (1−p)` con `|h| ≤ 0,65`. Se proyectan los coeficientes para que su media simple y su media ponderada por amplitud sean cero. El T90 global de la ley sin cuantizar sigue siendo el programado. Los tres canales varían por una ganancia exponencial del color de reposo en cada píxel. El campo `amplitude` fija la escala nominal antes de exponenciar y espacializar.
+- A la ganancia de los tres canales se superponen una onda de iluminación y una oscilación cromática, con fases distintas por posición. Las perturbaciones comienzan tras retirar la oclusión y actúan también en los controles. Se trabaja sobre niveles digitales y se cuantiza a 8 bits con un patrón fijo de fracciones en cada zona.
+- En los controles de iluminación el tejido permanece en reposo. Cada perfil usa un defecto óptico distinto. Uno reproduce exactamente el campo de color de una recuperación de ese perfil mediante iluminación. Otro cambia ligeramente su trayectoria temporal y su dirección cromática. Otros dos suman un reflejo ancho con decaimiento sigmoide o una mancha móvil de color más frío. El primero es una prueba de identificabilidad. Si dos observaciones completas son idénticas y se exige que ninguna detención o iluminación reciba una cifra, el algoritmo debe abstenerse también en la recuperación indistinguible.
+
+El manifiesto `transfer-manifiesto.json` conserva el formato del reto. Las 32 observaciones constituyen una prueba técnica sobre una textura sintética. No son muestras clínicas independientes. Esta prueba no estima la prevalencia de estos reflejos en un iPhone. La cámara y el MOV de cada toma deben compararse por separado, porque dos ejecuciones del codificador pueden producir diferencias aun con una entrada idéntica.
+
+Al abrir esta prueba, el perfil t1 contenía el reflejo ancho, el t2 la réplica exacta, el t3 la mancha móvil y el t4 la aproximación a una recuperación de 6 s. Una comprobación independiente del renderizado comparó los cuadros de `t2-68.json` y `t2-reflejo.json` antes de codificarlos. Coincidieron las 421 marcas de presentación y los 3.491.942.400 bytes BGRA activos. Los dos JSON pareados de esta ejecución también coincidieron byte a byte, con SHA-256 `cc92328f3c3ffab366f52878ebbd1eac65eb7e9e5ce4688d832ccecc9e168086`. Aunque las señales son idénticas, la etiqueta de una es una recuperación a los 6,8 s y la de la otra es únicamente iluminación.
+
+### Reproducibilidad del control y del primer reto
+
+En cinco repeticiones sucesivas, los tres archivos cortos coincidieron byte a byte con la ejecución inicial. En una prueba simultánea con otra codificación, los recuentos del MOV de la rampa variaron a 33 cambios conservados, 138 casi borrados y 111 invertidos. El control constante mantuvo sus recuentos. Al repetir el primer reto de 32 pares, los tiempos y vectores de cámara fueron idénticos en los 32. Una toma cambió en 3.237 vectores de MOV. No se ha aislado la causa de esas variaciones y estas repeticiones no aportan casos independientes.

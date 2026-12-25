@@ -590,6 +590,10 @@ enum DirectChecks {
   @main struct DirectCaptureTest {
     static func main() {
       do {
+        if CommandLine.arguments.contains("--transfer564") {
+          try TransferSignal564.run()
+          return
+        }
         if CommandLine.arguments.contains("--reto564") {
           try StressSignal564.run()
           return
