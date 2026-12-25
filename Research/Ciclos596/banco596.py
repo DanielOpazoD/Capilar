@@ -85,7 +85,7 @@ def pack(arg):
         hard = name == "dificil"
     fam = (
         transfer(seed)
-        if name == "externo"
+        if name in ("externo", "alterna")
         else (camera if phone else optical)(seed, shift=hard)
     )
     assert len(fam) == 8 and fam[0][0] == "llega" and fam[-1][0] == "pendiente"
@@ -105,7 +105,7 @@ def pack(arg):
         ).astype("f")
     else:
         lab = np.stack([features(*t[3:6]) for t in fam])
-    if name == "externo":
+    if name in ("externo", "alterna"):
         return x, lab, None, None, rows
     from profesor596 import active
 
