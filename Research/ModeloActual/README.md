@@ -1,0 +1,37 @@
+# Capilar · Modelo actual de investigación
+
+**588B** es el modelo actual por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+
+## Política de promoción
+
+En cada ronda se compara al candidato con el modelo actual en las mismas tomas. **Se promueve el candidato si la mejora global compensa claramente las pérdidas**, incluso cuando una métrica o un subgrupo empeoran un poco. Una falsa alarma nueva se investiga y se incluye en el balance. Por sí sola no veta una promoción de investigación.
+
+- Comparar aciertos con error absoluto menor de 0,5 s sobre todas las recuperaciones, cobertura de cifras, error en los casos medidos por ambos, falsos positivos totales y nuevos, anticipaciones y falsas prolongaciones cuando se estimen.
+- Mostrar las diferencias por banco, duración y tipo de captura, con atención a los 6–8 s. Valorar magnitud, incertidumbre y repetición en otras familias. Un banco numeroso con tomas duplicadas puede dominar el promedio.
+- Explicar qué gana y qué pierde el candidato y por qué el balance justifica la decisión. Si se promueve, actualizar el selector, la portada del proyecto y el registro de evidencia. Conservar los resultados anteriores y su protocolo original.
+
+La aplicación del iPhone requiere un modelo compatible con sus entradas. La promoción experimental no instala software ni acredita exactitud clínica.
+
+## Decisión entre 582, 588, 588B y 594
+
+En los siete bancos de la serie 588 hay 2.096 recuperaciones, 11.864 controles sin cruce y 2.032 casos que cruzan después de 8 s. Cada fila representa el sistema con las señales de que dispone.
+
+| Modelo | Aciertos | Error medio en recuperaciones con cifra | Falsos positivos | Anticipaciones |
+|---|---:|---:|---:|---:|
+| 582 | 285 | 0,088 s | 1.474 | 118 |
+| 588 | 886 | 0,085 s | 369 | 0 |
+| **588B** | **886** | **0,085 s** | **181** | **0** |
+| 594 | 243 | 0,072 s | 1.232 | 100 |
+
+588B conserva los aciertos de 588 y evita 188 falsos positivos. Una de las pruebas inspiró la corrección. En las dos réplicas posteriores, ambos acertaron 186 de 360 y los falsos bajaron de 173 a 89 de 1.992. Frente a 582, 588B introdujo 148 falsos en tomas antes rechazadas, aun cuando el total cayó de 1.474 a 181. La mejora en aciertos, falsos totales y anticipaciones justifica la promoción global.
+
+[588B](../Ciclos584/README.md) usa dos iluminadores virtuales. Algunas familias tienen exactamente el mismo video pasivo para distintas causas. [594](../Ciclos590/README.md) trabaja con la señal pasiva y midió muchas menos recuperaciones. Su menor error condicionado a dar una cifra no basta para preferirlo globalmente. Estas pruebas estudian en parte la ventaja de los sensores. Queda abierta la comparación en grabaciones reales de iPhone.
+
+## Ejecución
+
+Desde la raíz de Capilar, la primera instrucción consulta la referencia. El ejemplo requiere NumPy y PyTorch.
+
+```bash
+python3 Research/ModeloActual/actual.py
+python3 Research/ModeloActual/actual.py Research/Ciclos584/ejemplos/llega.npz
+```
