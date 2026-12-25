@@ -202,6 +202,7 @@ def csv_rows(d):
         "estimate",
         "elapsed",
         "cross",
+        "post",
         "stall",
         "confirmation",
         "time0",
@@ -279,6 +280,18 @@ def run():
             )
         extra[k] = detail
     main["detalle"] = extra
+    main["dosSegundosExtra"] = {
+        k: score(take(panel, panel["group"] == k), "post") for k in NEW
+    }
+    main["dosSegundosExtra"]["total"] = score(panel, "post")
+    assert np.all((np.isnan(panel["post"])) | (panel["post"] == panel["estimate"]))
+    main["lentas"]["constante7Informada"] = mean(abs(panel["y"][slow] - 7.0))
+    main["lentas"]["constante7Cerca"] = int((abs(panel["y"][slow] - 7.0) < 0.5).sum())
+    # Descripción por subintervalo del sesgo de selección, sin usar la duración como entrada.
+    main["bandas"] = {
+        str(lo): forced(take(panel, visible & (panel["y"] >= lo) & (panel["y"] < hi)))
+        for lo, hi in [(0, 3), (3, 5), (5, 6), (6, 7), (7, 7.5), (7.5, 8.001)]
+    }
     (HERE / "Resultados562.json").write_text(
         json.dumps(results, indent=2, allow_nan=False) + "\n"
     )

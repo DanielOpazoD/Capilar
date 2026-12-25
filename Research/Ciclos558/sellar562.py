@@ -43,6 +43,10 @@ def manifest():
             "lector562.py",
             "evaluar562.py",
             "estres562.py",
+            "Confirmacion562.md",
+            "Cola562.npz",
+            "cola562.py",
+            "Retardo562.json",
         )
     ]
     for root in (HERE, HERE / "onda"):
@@ -118,11 +122,23 @@ def blind():
                 scores=out["score"][:9],
             )
     verify()
+    # Todos los prefijos se han guardado. La verificación suplementaria se graba aparte.
+    from cola562 import test
+
+    late = {}
+    for name in NEW:
+        with np.load(OBS / f"{name}-8.npz", allow_pickle=False) as f:
+            readout = {k: f[k] for k in f.files if f[k].ndim == 1}
+        details = test(name, readout)
+        path = OBS / f"{name}-extra.npz"
+        np.savez_compressed(path, **details)
+        late[name] = digest(path)
     PRED.write_text(
         json.dumps(
             dict(
                 sello=digest(SEAL),
                 salidas=hashes,
+                extra=late,
                 repeticion=digest(HERE / "Repeticion562.npz"),
             ),
             indent=2,
@@ -137,6 +153,9 @@ def verify_predictions():
     p = json.loads(PRED.read_text())
     assert p["sello"] == digest(SEAL)
     assert set(p["salidas"]) == {f"{n}-{k}.npz" for n in NEW for k in CUTS}
+    assert set(p["extra"]) == set(NEW)
+    for name, h in p["extra"].items():
+        assert h == digest(OBS / f"{name}-extra.npz")
     for name, h in p["salidas"].items():
         assert h == digest(OBS / name)
 
@@ -152,6 +171,16 @@ def reveal():
         for cut in CUTS:
             with np.load(OBS / f"{name}-{cut}.npz", allow_pickle=False) as f:
                 e = {k: f[k] for k in f.files if f[k].ndim == 1}
+            if cut == 8:
+                with np.load(OBS / f"{name}-extra.npz", allow_pickle=False) as delayed:
+                    e.update(dict(delayed))
+            else:
+                e.update(
+                    {
+                        k: np.full(len(e["hands"]), np.nan)
+                        for k in ["post", "votePost", "tailPost"]
+                    }
+                )
             r = truth(d, cut, sealed=True)
             assert not set(e) & set(r) and np.array_equal(r["seed"], e["hands"])
             data.append(dict(group=np.repeat(name, len(d["z"])), **e, **r))
