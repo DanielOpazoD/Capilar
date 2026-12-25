@@ -12,10 +12,17 @@ trap 'rm -rf -- "$tmp"' EXIT
 unzip -q "$out/$name.zip" -d "$tmp"
 cd "$tmp/$name/Research/Ciclos534"
 export PYTHONPATH="../Ciclos528"
+for n in 0 1 2 3; do test -s "ejemplo/error$n.png"; done
 "$P" -B -m unittest pruebas538
-"$P" -B evaluar538.py
-"$P" -B confirmar538.py
-"$P" -B reto538.py
+"$P" -B evaluar538.py &
+mainpid=$!
+"$P" -B confirmar538.py &
+secondpid=$!
+"$P" -B reto538.py &
+thirdpid=$!
+wait "$mainpid"
+wait "$secondpid"
+wait "$thirdpid"
 "$P" -B panel538.py
 for f in Decisiones538.json Resultados538.json Confirmacion538.json VetoVecinos538.json Comparacion538.csv Capilar538.html;do cmp "$orig/$f" "$f";done
 unzip -oq "$out/$name.zip" -d "$out"
