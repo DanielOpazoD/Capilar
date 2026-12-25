@@ -4,7 +4,7 @@ Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona l
 
 ## Modelo actual de investigación
 
-**Capilar 588B** es la [referencia global del laboratorio](Research/ModeloActual/README.md). Se actualiza cuando otro candidato ofrece una mejora global clara, aunque tenga pérdidas pequeñas en algunas áreas. El [selector del modelo actual](Research/ModeloActual/actual.py) permite consultar y ejecutar la referencia. 588B requiere dos luces moduladas simuladas. [Capilar 594](Research/Ciclos590/README.md) sigue como candidato para estudiar la captura del iPhone sin accesorios.
+**Capilar 588B** es la [referencia global del laboratorio](Research/ModeloActual/README.md). Se actualiza cuando otro candidato ofrece una mejora global clara, aunque tenga pérdidas pequeñas en algunas áreas. El [selector del modelo actual](Research/ModeloActual/actual.py) permite consultar y ejecutar la referencia. 588B requiere dos luces moduladas simuladas. El [estudio 596–600](Research/Ciclos596/README.md) continuó el entrenamiento de [594](Research/Ciclos590/README.md) para la captura sin accesorios. [Comparar los lectores por tipo de señal y duración](Research/Ciclos596/Capilar600.html). El ensayo no cambia el motor del teléfono.
 
 ## Prototipo para iPhone
 

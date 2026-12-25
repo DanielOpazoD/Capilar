@@ -27,6 +27,12 @@ En los siete bancos de la serie 588 hay 2.096 recuperaciones, 11.864 controles s
 
 [588B](../Ciclos584/README.md) usa dos iluminadores virtuales. Algunas familias tienen exactamente el mismo video pasivo para distintas causas. [594](../Ciclos590/README.md) trabaja con la señal pasiva y midió muchas menos recuperaciones. Su menor error condicionado a dar una cifra no basta para preferirlo globalmente. Estas pruebas estudian en parte la ventaja de los sensores. Queda abierta la comparación en grabaciones reales de iPhone.
 
+## Revisión tras 596–600
+
+Se mantiene 588B como referencia global. En las [cuatro series emparejadas](../Ciclos596/README.md), el nuevo 600 ganó 532 aciertos netos frente al profesor y su balance con tasas normalizadas fue mejor. También introdujo 547 falsas alarmas en controles que el profesor había rechazado y evitó 21. Con el número de controles del experimento, descontando una cifra errónea y dos puntos por cada falsa alarma o anticipación, el recuento favorece a 588B por 780 a 195.
+
+En siete bancos históricos, 588B conserva más aciertos y evita miles de falsas alarmas frente a 600. Son pruebas deliberadas de ambigüedad con muchas señales pasivas duplicadas. En la serie Swift de 48 perfiles, 600 y el modo estricto sí consiguieron cifras donde 594 se abstenía. Los resultados se repiten en otros 32 perfiles. El modo estricto reduce mucho la cobertura y persisten falsos positivos al cambiar de simulador. Se conservan los [lectores experimentales](../Ciclos596/lector600.py) para evaluar exportaciones del iPhone. El selector general continúa apuntando a 588B.
+
 ## Ejecución
 
 Desde la raíz de Capilar, la primera instrucción consulta la referencia. El ejemplo requiere NumPy y PyTorch.
