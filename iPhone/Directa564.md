@@ -1,0 +1,83 @@
+# Directa 564 · Señal de cámara sin video
+
+El laboratorio mide cambios de color en 13 zonas del pulpejo y muestra las pérdidas de seguimiento. **No detecta el comienzo de la retirada, no identifica por sí solo el tejido comprimido y no calcula un T90.** Se mantiene separado del lector habitual de Capilar. Es una prueba técnica sin validación clínica.
+
+## Captura en el teléfono
+
+1. Con autorización, abre **Prueba de cámara · Laboratorio** y elige **Directa 564 · sin video**. Para comprobar el montaje puedes usar una superficie mate con textura. Evita caras e identificadores.
+2. Mantén el teléfono vertical y quieto. Centra la yema descubierta en los 13 puntos y revisa iluminación y foco. Pulsa **Capturar señal sin video**.
+3. Al aparecer **Midiendo color**, deja el pulpejo descubierto durante 2 s. Aplica la presión de tu protocolo y retira el dedo evitando arrastrar la yema. Continúa al menos 10 s, o 15 s si el color sigue cambiando a los 5 s. El límite total de 40 s incluye reposo y compresión.
+4. Pulsa **Detener y revisar señal**. La gráfica arranca en el primer fotograma recibido. Selecciona la zona que quieras revisar. La zona 7 está en el centro y las demás se numeran por filas, de arriba abajo y de izquierda a derecha. La línea de cero corresponde a la referencia de la zona. Un hueco indica señal ausente o incierta.
+5. Para guardar el registro autorizado, pulsa **Guardar señal 564…**, confirma y elige **En mi iPhone** si quieres mantenerlo local. Un destino sincronizado podría transferir el archivo. También puedes cerrar el informe sin exportar.
+
+La captura usa BGRA a 1080 × 1920 y una cadencia solicitada de 30 Hz. La salida ya refleja el procesamiento de la cámara. No se crea una película en esta modalidad. Los búferes se descartan tras extraer las muestras y el análisis se realiza en el dispositivo.
+
+## Comparación con el MOV
+
+En **Prueba de cámara · Laboratorio**, selecciona **Directa 450** y pulsa **Comparar captura directa**. Repite la maniobra. El informe [Directa 450](Directa334.md) conserva los archivos 334, 340 y 450. Al desplegar **Señal y referencia personal 564** se puede comparar el cambio de cámara con el del MOV temporal de esa misma toma y guardar una serie 564 pareada. El MOV se descarta. Si no se completa la comparación, la siguiente toma puede hacerse en Directa 564 sin depender del codificador.
+
+El modo 450 compara únicamente cuadros aceptados por el escritor, con un desfase máximo de 4 ms y el mismo seguimiento en ambas vías. Comparar dos maniobras distintas introduce variaciones del operador, de la iluminación y del tejido.
+
+## Referencia y límites
+
+El registro usa la textura del primer cuadro y una traslación general con corrección local por zona, como Directa 450. Cada zona aporta los promedios de los tres canales en 27 × 27 píxeles. Se rechazan muestras sin bloqueo estable, con recorte, medias de canal fuera del intervalo abierto de 1 a 254 o textura no identificable. La coincidencia de textura no garantiza que se siga el tejido correcto al reaparecer el dedo.
+
+Durante el primer segundo se calcula la mediana por zona de los tres componentes ópticos **22 × ln(R/G)**, **22 × ln(B/G)** y **22 × ln(G)**. Se necesitan 18 muestras válidas en total, con al menos 8 en cada mitad, una durante los primeros 200 ms y otra entre los 800 y los 1.000 ms. La desviación absoluta mediana máxima admitida por componente es 0,20, 0,35 y 0,35. El cambio absoluto entre medianas de ambas mitades admite hasta 0,33, 0,55 y 0,55, respectivamente. Son límites instrumentales experimentales. Una zona que falla queda sin referencia durante toda la toma. La estabilidad tampoco prueba que el operador haya respetado el reposo.
+
+La referencia inicial describe el contraste respecto del primer segundo. No se usa como meseta final. Se preservan las lagunas sin interpolar. El cálculo de cambios débiles empieza tras el primer segundo y usa ventanas de 250 ± 25 ms. No atraviesa pérdidas locales, marcas discontinuas de más de 50 ms ni descartes notificados en Directa 564. Una zona perdida en el MOV puede seguir siendo válida en cámara.
+
+Los cambios débiles tienen una amplitud de rojo menos verde entre 0,1 y menos de 0,5 niveles. El cociente entre el cambio de la película y el original identifica conservación entre 0,75 y 1,25, casi borrado hasta 0,1 en valor absoluto e inversión por debajo de cero. Las dos últimas cuentas pueden coincidir. Las ventanas se superponen y no representan muestras independientes.
+
+## Archivo Senal-Capilar-564.json
+
+El archivo es sensible. Solo se ofrece si al menos una zona dispone de referencia. No incluye imágenes, fechas, identificadores, ubicación de los puntos, números de serie de cámara ni valores de color absolutos. Los campos opcionales sin muestra se omiten. Las señales relativas no garantizan anonimato.
+
+| Campo | Contenido |
+|---|---|
+| `schema`, `path` | `capilar-direct-564` y `camera` o `paired` |
+| `dropped`, `skipped`, `gaps` | Descartes notificados por cámara, cuadros omitidos por el escritor y saltos en la serie de cámara |
+| `windowUS` | Duración de la ventana de referencia en microsegundos |
+| `references[13]` | `state` puede ser `ready`, `missing` o `unstable`. Incluye `count` y, si hay soporte, `mad` y `drift` del primer componente |
+| `frames[]` | Cada cuadro tiene `cameraUS` relativo, `gap` antes de ese cuadro, `issues` y 13 elementos en `zones`. En la vía pareada también incluye `movieUS` |
+| `zones[]` de cada cuadro | `status` y, si son utilizables, vectores `camera` y `movie`. A cada componente se le resta la referencia de cámara de su zona y se redondea el resultado a seis decimales |
+| `changes` | Conteos de ventanas útiles `windows`, débiles `weak`, débiles con MOV `paired`, conservadas `preserved`, casi borradas `erased` e invertidas `inverted` |
+
+Los estados con señal de cámara son `direct`, `paired` y `movieClipped`. Solo `paired` incluye valor de MOV. Los estados restantes son `cameraClipped`, `noReference`, `unstable`, `lost`, `weakTexture`, `ambiguous`, `mismatch` y `edge`. El vector de incidencias del cuadro puede incluir `unconfirmed`, `exposure`, `balance`, `focus` y `lost`.
+
+## Reproducción local con datos sintéticos
+
+Desde la raíz del repositorio, en macOS con Xcode, el siguiente comando escribe tres archivos nuevos en un directorio temporal y comprueba los resultados. La generación de los cuadros y la entrada al analizador usan el mismo código Swift que la app. La codificación H.264 corresponde al sistema que ejecuta la prueba.
+
+```bash
+out="$(mktemp -d)"
+CAPILAR_564_SINTETICO="$out/directa.json" \
+CAPILAR_564_PAR_SINTETICO="$out/pareja.json" \
+CAPILAR_564_CONTROL_SINTETICO="$out/constante.json" \
+  bash iPhone/directa328.sh --solo564
+```
+
+La primera toma incluye oclusión, desplazamiento, una omisión y un cambio de exposición. Las otras dos repiten el mismo montaje a 1080p durante 75 cuadros con una rampa de 0,032 niveles por cuadro desde el primer segundo o con niveles constantes. La prueba no valida el rendimiento de una cámara física ni estima la frecuencia clínica de errores.
+
+En la ejecución de referencia del Mac se comprobaron los 75 cuadros del control constante mediante comparación byte a byte de los píxeles BGRA. Las dos series generaron 481 ventanas solapadas. En el control, la cámara produjo cero cambios y la película introdujo 200 cambios débiles y 89 de al menos 0,5 niveles. En la rampa, 19 de 481 cambios débiles conservaron signo y amplitud dentro del intervalo indicado, 186 casi desaparecieron y 109 se invirtieron. Estos recuentos describen la cadena de codificación y decodificación de ese montaje. No son tasas de falsos positivos del lector de T90.
+
+### Rellenos lentos y controles a 1080p
+
+Para generar seis comparaciones pareadas con el mismo montaje y la ruta nativa de MOV en macOS, utiliza una carpeta vacía.
+
+```bash
+pares="$(mktemp -d)"
+CAPILAR_564_PARES="$pares" bash iPhone/directa328.sh --pares564
+```
+
+Cada archivo contiene 421 cuadros a 30 Hz. La toma comienza con 2 s de reposo. La oclusión entre 2 y 4 s sustituye la textura por un área uniforme. El primer cuadro visible de la recuperación aparece a los 4.000.000 µs. En esta prueba, la retirada se programa de forma instantánea. El último cuadro se obtiene a los 10 s de la retirada. Para evaluar el límite de observación de 8 s hay que respetar el corte de 12.000.000 µs desde el inicio del archivo.
+
+| Archivo | Ley programada desde la retirada | Estado a los 8 s tras soltar |
+|---|---|---|
+| `6.json` | D = 6 s | T90 a los 6 s |
+| `75.json` | D = 7,5 s | T90 a los 7,5 s |
+| `85.json` | D = 8,5 s | Pendiente |
+| `89.json` | D = 7,5 s, con tope de 89 % | Detenido antes del T90 |
+| `nula.json` | Color de reposo tras la misma oclusión | Sin blanqueamiento |
+| `0.json` | Imagen constante durante toda la toma | Sin oclusión ni retirada |
+
+La fracción de retorno programada es `1 − 10^(−t/D)`. Se reduce la media del canal verde hasta 8 niveles en las 13 zonas, con una resolución de 1/729 de nivel. Se mantienen constantes rojo y azul. El instante nominal de la ley puede diferir del cruce en una señal logarítmica, por cuantización y por la transformación de color. La referencia de la prueba es la ley programada. Los archivos comparten una sola textura y una sola iluminación. Carecen de variación biológica, desplazamiento y deformación del tejido. Estas seis condiciones aíslan el transporte de cambios de color muy pequeños y no aportan seis sujetos independientes.

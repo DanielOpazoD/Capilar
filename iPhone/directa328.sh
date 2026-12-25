@@ -3,6 +3,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-swiftc -O -target arm64-apple-macos14 iPhone/App/{CaptureLab,DirectCapture}.swift \
-  iPhone/Tests/DirectCaptureTest.swift -o "$out/ensayo"
+swiftc -O -target arm64-apple-macos14 iPhone/App/{CaptureLab,DirectCapture,DirectSignal564}.swift \
+  iPhone/Tests/{DirectCaptureTest,DirectSignal564Test}.swift -o "$out/ensayo"
 "$out/ensayo" "$@"

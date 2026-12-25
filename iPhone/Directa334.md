@@ -6,7 +6,7 @@ El ensayo está separado del motor habitual. No detecta la retirada, no estima e
 
 ## Grabar una toma
 
-1. Con autorización, abre **Prueba de cámara · Laboratorio** y confirma **Directa 450**. Evita caras e identificadores. Para una primera prueba técnica puedes usar un objeto mate con textura.
+1. Con autorización, abre **Prueba de cámara · Laboratorio** y selecciona **Directa 450** en el menú. El modo inicial [Directa 564](Directa564.md) permite capturar sin crear un MOV. Evita caras e identificadores. Para una primera prueba técnica puedes usar un objeto mate con textura.
 2. Mantén el iPhone vertical e inmóvil, con luz difusa. Comprueba que la yema descubierta ocupa los 13 puntos celestes. Revisa foco, brillo y avisos de cámara.
 3. Pulsa **Comparar captura directa**. Al aparecer **Grabando**, conserva el pulpejo descubierto durante 1 a 2 segundos. El primer cuadro aporta las referencias de textura. Una zona sin detalle al inicio puede quedar inutilizable durante toda la toma.
 4. Aplica la presión de tu protocolo y retira el dedo evitando arrastrar la yema. Continúa al menos 10 segundos, o 15 si a los 5 el color continúa cambiando. El máximo total son 40 segundos.

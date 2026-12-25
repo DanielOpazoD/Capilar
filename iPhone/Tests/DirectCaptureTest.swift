@@ -394,8 +394,9 @@ enum DirectChecks {
     let ready = DispatchSemaphore(value: 0)
   }
 
-  private static func roundTrip(
-    count: Int, generate: (Int) throws -> CMSampleBuffer
+  static func roundTrip(
+    count: Int, inspect: ((D, CaptureLab.Report) throws -> Void)? = nil,
+    generate: (Int) throws -> CMSampleBuffer
   ) throws -> (D.Summary, [Double]) {
     let url = FileManager.default.temporaryDirectory.appendingPathComponent(
       UUID().uuidString + ".mov")
@@ -430,7 +431,10 @@ enum DirectChecks {
     guard box.ready.wait(timeout: .now() + 60) == .success, let result = box.result else {
       throw Failure.encoding
     }
-    return (try probe.finish(result.get()), times)
+    let report = try result.get()
+    let summary = try probe.finish(report)
+    try inspect?(probe, report)
+    return (summary, times)
   }
 
   #if os(macOS)
@@ -586,6 +590,15 @@ enum DirectChecks {
   @main struct DirectCaptureTest {
     static func main() {
       do {
+        if CommandLine.arguments.contains("--pares564") {
+          try DirectChecks.series564()
+          return
+        }
+        try DirectChecks.reference564()
+        try DirectChecks.direct564()
+        try DirectChecks.paired564()
+        try DirectChecks.flat564()
+        if CommandLine.arguments.contains("--solo564") { return }
         try DirectChecks.temporal()
         try DirectChecks.tracking()
         if CommandLine.arguments.contains("--lentos") { try DirectChecks.slow() }

@@ -42,8 +42,8 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
   private var reference: Camera?
   private var template: Texture?
   private var localTemplates = [LocalPatch?]()
-  private var source = [Observation]()
-  private var replay = [Observation]()
+  private(set) var source = [Observation]()
+  private(set) var replay = [Observation]()
   private var sealed = false
 
   struct Observation {
