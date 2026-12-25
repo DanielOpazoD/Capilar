@@ -6,6 +6,8 @@ Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona l
 
 **Capilar 588B** es la [referencia global del laboratorio](Research/ModeloActual/README.md). Se actualiza cuando otro candidato ofrece una mejora global clara, aunque tenga pérdidas pequeñas en algunas áreas. El [selector del modelo actual](Research/ModeloActual/actual.py) permite consultar y ejecutar la referencia. 588B requiere dos luces moduladas simuladas. El [estudio 596–600](Research/Ciclos596/README.md) continuó el entrenamiento de [594](Research/Ciclos590/README.md) para la captura sin accesorios. [Comparar los lectores por tipo de señal y duración](Research/Ciclos596/Capilar600.html). El ensayo no cambia el motor del teléfono.
 
+La [evaluación de Capilar 601](Research/Ciclos601/README.md) compara el margen de 0,50 s con una tolerancia proporcional, separa las falsas detecciones del error de tiempo y estima la confianza en cada evento simulado. [Explorar los resultados y probar otros tiempos](Research/Ciclos601/Capilar601.html).
+
 ## Prototipo para iPhone
 
 El [proyecto de Xcode](Capilar.xcodeproj) comparte el motor Pulpejo de la versión 2.1.16. Permite grabar o abrir videos desde Fotos y Archivos y revisar la trayectoria, el T90 y la incertidumbre. Consulta la [guía de instalación y uso](iPhone/README.md) y las [diferencias de decodificación entre equipos](iPhone/Tests/RGB.md). Se requiere una prueba en el teléfono físico. El [comparador sin conexión](Research/CompararIOS/README.md) revisa los dos CSV de una misma toma.
