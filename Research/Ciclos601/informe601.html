@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 601 · Tiempo y recuperación</title>
+<style>
+:root{--ink:#142f41;--sub:#496374;--line:#d9e3e4;--teal:#006e64;--mint:#e4f4ef;--gold:#9c4a14;--peach:#fbebdb;--blue:#3b5791}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f5;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1056px,100%);margin:auto;padding:0 24px}
+header,.row,.legend,.tools,.meterlabel{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #ccd9db;color:var(--teal)}
+.brand{display:flex;align-items:center;font-weight:750;gap:10px;letter-spacing:-.35px;font-size:18px}
+h1,h2,h3,p{margin:0}h1{letter-spacing:-1.55px;line-height:1.1;font-size:clamp(32px,4.4vw,48px);margin:31px 0 10px}
+h2{font-size:22px;letter-spacing:-.55px;line-height:1.25}h3{font-size:16px;letter-spacing:-.2px}
+p,small,footer,.dim{color:var(--sub)}p{max-width:850px;margin:7px 0 0}
+small,footer,.dim{font-size:14px}
+section{border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:24px;background:white}
+.tools{align-items:flex-end;margin:24px 0 0;justify-content:flex-start;gap:16px}
+label{display:block;color:var(--sub);font-size:14px;font-weight:600}
+select{font:inherit;font-weight:560;color:var(--ink);padding:11px 30px 11px 12px;max-width:100%;border:1px solid #bacdd0;background:white;border-radius:9px;margin-top:4px;display:block}
+input,select{accent-color:var(--teal)}:focus-visible{outline:3px solid #16877e;outline-offset:3px}
+.kpis,.cols,.pair,.example{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(4,1fr);margin:18px 0}
+.kpi{padding:15px;background:#f1f5f6;border-radius:11px;font-size:14px;min-width:0}
+.kpi strong{font-size:clamp(23px,3.5vw,32px);display:block;letter-spacing:-.7px;line-height:1.28;margin:5px 0}
+.kpi.primary{background:var(--mint);color:var(--teal)}
+.cols{grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.track,.scale,.rail{background:#e3ebed;position:relative;border-radius:8px;overflow:hidden}
+.track{height:13px;display:flex;margin:10px 0}
+.track i,.rail i{display:block;background:var(--teal);height:100%}
+.track i:nth-child(2){background:#e29838}.track i:nth-child(3){background:#85689e}.track i:nth-child(4){background:#d7e2e4}
+.legend{justify-content:flex-start;font-size:13px;gap:8px 20px;color:var(--sub)}
+.legend span:before{display:inline-block;width:10px;height:10px;background:var(--c);border-radius:3px;content:"";margin-right:7px}
+.breakdown{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.accent{color:var(--teal)}.warn{color:var(--gold)}
+.callout{background:#f0f6f6;border-left:3px solid var(--teal);padding:11px 14px;font-size:15px;border-radius:2px 8px 8px 2px;margin:16px 0 0}
+.callout.amber{background:#fcf2e7;border-color:#c4782b}
+.badge{background:#e2edef;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;color:var(--sub)}
+.pair{grid-template-columns:1.1fr 1fr;gap:28px;margin-top:18px}
+.meterlabel{margin-top:12px;font-size:15px}
+output{font-size:20px;font-weight:700;color:var(--ink)}
+input[type=range]{width:100%;margin:12px 0;cursor:pointer}
+input:disabled,button:disabled{opacity:.35}
+.box{padding:18px;background:#f1f6f5;border-radius:12px;align-self:stretch}
+.box output{color:var(--teal);font-size:24px}
+.box h3{margin-bottom:9px}.box p{font-size:15px}
+.rail{height:9px;background:#d2e4e1;margin:12px 0}.rail i{transition:width .15s}
+.example{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.example>div{border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:9px;padding:13px 15px}
+.example>div:nth-child(2){border-top-color:#c4782b}.example>div:nth-child(3){border-top-color:var(--blue)}
+.example b{display:block;font-size:26px;margin:3px 0 0;letter-spacing:-.6px}
+.exLine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:right;font-size:14px;margin:9px 0 0}
+.exLine span:first-child{text-align:left}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:12px;font-size:14px}
+td,th{text-align:right;padding:8px 6px;border-bottom:1px solid #e5ebed}
+th{color:var(--sub);font-size:13px;font-weight:620}td:first-child,th:first-child{text-align:left}
+.scale{height:12px;overflow:visible;margin:0 8px;background:#e4edee}
+.scale b{position:absolute;left:0;top:3px;background:var(--blue);height:6px;border-radius:4px}
+.scale i{position:absolute;background:var(--teal);border:1px solid white;border-radius:50%;height:14px;width:14px;top:-1px;transform:translateX(-50%)}
+details{margin-top:15px}summary{cursor:pointer;font-weight:650;color:var(--teal)}
+footer{padding:3px 0 34px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+main{padding:0 14px}header{padding:15px 0}section{padding:17px 14px;margin:14px 0}
+h1{margin-top:23px;letter-spacing:-1px}h2{font-size:20px}.kpis{grid-template-columns:1fr 1fr;gap:9px}
+.kpi{padding:12px}.cols,.pair,.example{grid-template-columns:1fr;gap:15px}.tools{gap:10px}
+.tools label,.tools select,.row label,.row select{width:100%}.row{gap:8px}
+.example .exLine{font-size:15px}td,th{font-size:12px;padding:8px 3px}
+header .badge{font-size:11px;padding:6px 7px}small{font-size:13px}
+.scale{margin:0 4px;min-width:33px}.badge{white-space:normal}
+}
+@media print{section{break-inside:avoid}body{background:white}.tools{margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#006e64"/><path d="M6 21C14 21 11 9 21 9H24" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round"/></svg>Capilar 601</div><span class="badge">Laboratorio · Simulación</span></header>
+<h1>¿Cuánto importa la diferencia de tiempo?</h1>
+<p>El reloj comienza al iniciarse la retirada del dedo del operador. El T90 es el primer instante en que el tejido alcanza el 90 % de recuperación. El simulador permite separar los errores de reloj de las falsas detecciones.</p>
+<div class="tools">
+<label>Serie de prueba<select id="serie"></select></label>
+<label>Lector<select id="modelo"><option value="600">600 · Cámara</option><option value="588B">588B · Dos luces simuladas</option></select></label>
+<label>T90 de referencia<select id="banda"><option value="todas">Todos hasta 8 s</option><option value="rapidas">Menos de 3 s</option><option value="medias">De 3 a menos de 6 s</option><option value="lentas">De 6 a 8 s</option><option value="limite">De 7,5 a 8 s</option></select></label>
+</div>
+<section aria-live="polite">
+<div class="row"><h2>Precisión cuando hubo un cruce</h2><span class="badge" id="total"></span></div>
+<p id="desc" class="dim"></p>
+<div class="kpis" id="kpis"></div>
+<div class="track" id="pista" aria-hidden="true"></div>
+<div class="legend" id="leyenda"></div>
+<div id="nota" class="callout"></div>
+<div class="cols breakdown">
+<div><h3>¿Cuánto se desvía el reloj?</h3><p id="desvio"></p></div>
+<div><h3>Crédito gradual sobre 100</h3><p id="credito"></p></div>
+</div>
+</section>
+<section>
+<div class="row"><h2>¿Y si el tejido no llegó al 90 % a tiempo?</h2><span class="badge">Toda la serie</span></div>
+<div class="cols breakdown">
+<div><h3 class="warn" id="alarmas"></h3><p id="causas"></p></div>
+<div><h3 id="anticipa"></h3><p id="tarde"></p></div>
+</div>
+<div class="callout" id="cerca"></div>
+</section>
+<section id="caso">
+<div class="row"><h2>Tres escenas, casi el mismo tiempo</h2><span class="badge">Caso anterior · 5967338</span></div>
+<p>Estas son las tres escenas de la auditoría de Capilar 600. En cada tarjeta se compara la probabilidad estimada de que el tejido se recupere, aunque sea parcialmente, con la de que cruce el 90 % a tiempo.</p>
+<div class="example" id="ejemplos"></div>
+<div class="callout">El lector 600 confunde la recuperación parcial con la completa. Con dos luces simuladas, 588B distingue mejor estas tres escenas. Su regla de emisión se abstuvo en las tres, incluso en la completa.</div>
+</section>
+<section>
+<div class="row"><h2>Prueba otro tiempo</h2><span class="badge">Ejemplo independiente</span></div>
+<p>El margen flexible es el mayor entre 0,50 s y el 10 % del tiempo de referencia. Mueve los controles para ver cómo se reduce el crédito con el error.</p>
+<div class="pair">
+<div>
+<label>Resultado del tejido<select id="tipo"><option value="llega">Alcanza el 90 %</option><option value="mixta">Se recupera parcialmente</option><option value="sombra">Solo cambia la luz</option><option value="tardio">Cruza a los 8,10 s</option></select></label>
+<label for="ref" class="meterlabel">T90 de referencia <output id="refV"></output></label>
+<input id="ref" type="range" min="50" max="800" step="1" value="750">
+<label for="est" class="meterlabel">Cifra del lector <output id="estV"></output></label>
+<input id="est" type="range" min="1" max="800" step="1" value="690">
+</div>
+<div class="box" aria-live="polite"><h3 id="juicio"></h3><output id="puntos"></output><div class="rail" id="carril"><i id="ganado"></i></div><p id="razon"></p></div>
+</div>
+</section>
+<section>
+<div class="row"><h2>¿Se cumple la probabilidad estimada?</h2><span class="badge" id="grupo"></span></div>
+<p id="fuente"></p>
+<div class="tools">
+<label>Evento<select id="evento"><option value="cruce">T90 hasta 8 s</option><option value="tejido">Recuperación al menos parcial</option><option value="parcial">Parcial sin alcanzar el 90 %</option><option value="tardio">Cruce posterior a 8 s</option></select></label>
+<label>Observaciones<select id="filtro"><option value="emitidas">Con una cifra</option><option value="validas">Todas las entradas válidas</option></select></label>
+</div>
+<div id="pronostico" class="callout" aria-live="polite"></div>
+<div class="wrap">
+<table><thead><tr><th>Intervalo</th><th>Casos</th><th class="accent">Estimada</th><th style="width:32%">Escala 0–100 %</th><th style="color:var(--blue)">Observada</th></tr></thead>
+<tbody id="filas"></tbody></table></div>
+<p class="dim">El punto verde indica la predicción media y la barra azul, la frecuencia observada. Se omiten los intervalos vacíos. Los grupos pequeños pueden fluctuar mucho.</p>
+<details><summary>Cómo interpretar estas probabilidades</summary>
+<p>Se estiman cuatro posibilidades mutuamente excluyentes. El tejido puede llegar a tiempo, recuperarse parcialmente, llegar después de 8 s o permanecer sin recuperación. La probabilidad de recuperación al menos parcial suma las tres primeras.</p>
+<p>Se usaron 2.048 familias para ajustar el modelo y 1.024 familias distintas para calibrar las probabilidades. Cada una contiene ocho escenas. Las proporciones dependen de la mezcla de escenarios. La confianza en que exista un cruce tampoco indica la precisión de la cifra en segundos.</p>
+<p id="ece"></p></details>
+</section>
+<footer>Capilar 601 · Datos simulados para investigación. La retirada está anotada y la zona de estudio está definida de antemano. Observación hasta 10 s. No hay validación clínica. Una abstención deja el tiempo sin determinar.</footer>
+</main>
+<script>
+"use strict";
+const data=/*BANCO*/;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=0)=>x==null?"—":x.toLocaleString("es-CL",{minimumFractionDigits:n,maximumFractionDigits:n});
+const percent=x=>x==null?"—":fmt(100*x,1)+" %";
+const prob=x=>x>0&&x<.001?"&lt;0,1 %":x>.999&&x<1?"&gt;99,9 %":percent(x);
+const sec=x=>x==null?"—":fmt(x,2)+" s";
+const names={examen:"Examen principal",dificil:"Condiciones difíciles",alterno:"Simulador alternativo",original:"Auditoría original de 600",replica:"Réplica de 600",swift:"Cuadros Swift simulados"};
+const descriptions={examen:"Familias nuevas con distintas condiciones ópticas y de cámara.",dificil:"Más variación del movimiento, la cámara y las condiciones ópticas.",alterno:"Incluye 320 pares de señales idénticas con causas distintas. Solo se simuló la cámara.",original:"Cuatro series retrospectivas con los mismos lectores antes y después del cambio de margen.",replica:"Serie retrospectiva independiente de la auditoría original.",swift:"Cuadros sintéticos 1080p procesados con Swift en Mac. Solo se simuló la cámara."};
+for(const k of Object.keys(data.r)) $("serie").add(new Option(names[k],k));
+function kpi(title,value,caption,cls=""){return '<div class="kpi '+cls+'">'+title+'<strong>'+value+'</strong><small>'+caption+'</small></div>'}
+function update(){
+ const k=$("serie").value, models=data.r[k];
+ $("modelo").options[1].disabled=!models["588B"];
+ if(!models[$("modelo").value]) $("modelo").value="600";
+ const m=$("modelo").value,r=models[m],s=r.tramos[$("banda").value];
+ $("total").textContent=fmt(s.n)+" recuperaciones";
+ $("desc").textContent=descriptions[k];
+ $("kpis").innerHTML=kpi("Cobertura",percent(s.cifras/s.n),fmt(s.cifras)+" con cifra")+kpi("Error < 0,50 s",fmt(s.estricto),percent(s.estricto/s.n)+" del total")+kpi("Margen flexible",fmt(s.flexible),percent(s.flexible/s.n)+" del total","primary")+kpi("Error absoluto medio",s.mae==null?"—":fmt(s.mae,3)+" s","Solo con cifra");
+ const counts=[s.estricto,s.flexible-s.estricto,s.cifras-s.flexible,s.sinCifra];
+ $("pista").innerHTML=counts.map(n=>'<i style="width:'+100*n/s.n+'%"></i>').join("");
+ $("leyenda").innerHTML=["Estricto","Solo flexible","Fuera de margen","Sin cifra"].map((l,i)=>'<span style="--c:'+["#006e64","#e29838","#85689e","#d7e2e4"][i]+'">'+l+' · '+fmt(counts[i])+'</span>').join("");
+ $("nota").textContent=(counts[1]===0?"El margen flexible conserva el recuento.":counts[1]===1?"Una cifra adicional queda dentro del margen flexible.":fmt(counts[1])+" cifras adicionales quedan dentro del margen flexible.")+" El lector emitió exactamente las mismas cifras con ambos criterios.";
+ $("desvio").textContent=s.cifras?"En el 90 % de las mediciones, el error absoluto fue de hasta "+sec(s.p90)+". El sesgo medio fue de "+(s.sesgo>0?"+":"")+fmt(s.sesgo,3)+" s.":"Sin cifras en este tramo. No se puede estimar el error.";
+ $("credito").textContent=(s.cifras?fmt(s.creditoMedidas,1)+" entre las mediciones y ":"")+fmt(s.creditoTotal,1)+" sobre todas las recuperaciones, contando cada abstención con cero puntos.";
+ $("alarmas").textContent=fmt(r.fp)+" falsas alarmas en "+fmt(r.controles)+" controles";
+ $("causas").textContent=fmt(r.fpParcial)+" con recuperación parcial y "+fmt(r.fpOptico)+" por efectos ópticos o movimiento. En estos casos no hubo T90 para comparar.";
+ $("anticipa").textContent=fmt(r.anticipa)+" anticipaciones en "+fmt(r.tardios)+" cruces tardíos";
+ $("tarde").textContent=r.anticipa?"De "+fmt(r.anticipaConReferencia)+" con cruce posterior observable, "+fmt(r.adelantoMenor05)+" se adelantaron menos de 0,50 s. Se informan aparte.":"El lector se abstuvo en todos los cruces posteriores a 8 s.";
+ $("cerca").textContent="Cerca de 8 s · De "+fmt(r.cerca8)+" cifras entre 7,2 y 8 s, "+fmt(r.cerca8-r.anticipaCerca8-r.fpCerca8)+" corresponden a cruces a tiempo, "+fmt(r.anticipaCerca8)+" a anticipaciones y "+fmt(r.fpCerca8)+" a falsas alarmas.";
+ const a=r.confianza[$("filtro").value][$("evento").value];
+ $("grupo").textContent=fmt(a.n)+" tomas";
+ $("fuente").textContent=names[k]+" · Capilar "+m+". Se incluye todo el rango de tiempos."+(r.invalidas?" Entradas inválidas excluidas · "+fmt(r.invalidas):"");
+ $("pronostico").className="callout"+(Math.abs(a.predicha-a.observada)>.05?" amber":"");
+ $("pronostico").textContent="El modelo estimó en promedio un "+percent(a.predicha)+". La frecuencia observada fue del "+percent(a.observada)+".";
+ $("filas").innerHTML=a.grupos.map(g=>'<tr><td>'+fmt(g.desde*100)+'–'+fmt(100*g.desde+10)+' %</td><td>'+fmt(g.n)+'</td><td>'+percent(g.predicha)+'</td><td><div class="scale" aria-hidden="true"><b style="width:'+g.observada*100+'%"></b><i style="left:'+g.predicha*100+'%"></i></div></td><td>'+percent(g.observada)+'</td></tr>').join("");
+ $("ece").textContent="Error medio de calibración ponderado por el número de casos en los diez intervalos fijos de probabilidad (ECE) de "+fmt(a.ece*100,2)+" puntos porcentuales. Puntuación de Brier de "+fmt(a.brier,4)+". En ambos casos, un valor menor indica un mejor resultado.";
+}
+function demo(){
+ const y=+$("ref").value,t=+$("est").value,type=$("tipo").value,known=type==="llega";
+ $("ref").disabled=!known;
+ $("refV").textContent=known?sec(y/100):type==="tardio"?"8,10 s":"Sin cruce";
+ $("estV").textContent=sec(t/100)+(t>=720?" · Cerca de 8 s":"");
+ $("carril").hidden=!known;
+ if(!known){
+  const late=type==="tardio";
+  $("juicio").textContent=late?"Anticipación":"Falso positivo de T90";
+  $("puntos").textContent=late?"Adelanto de "+sec((810-t)/100):"Sin error temporal calculable";
+  $("razon").textContent=late?"Se emitió una cifra antes del límite para una recuperación que lo cruzó después. Se conserva por separado.":type==="mixta"?"Hubo recuperación parcial. El tejido nunca llegó al 90 %, así que no hay un T90 de referencia.":"Solo cambió la iluminación. No hubo recuperación del tejido.";
+  return;
+ }
+ const e=Math.abs(y-t),m=Math.max(500,y),score=100/(1+(10*e/m)**2);
+ $("juicio").textContent=e<50?"Dentro de ambos márgenes":10*e<m?"Dentro del margen flexible":"Fuera de ambos márgenes";
+ $("puntos").textContent=fmt(score,1)+" / 100 puntos";
+ $("ganado").style.width=score+"%";
+ $("razon").textContent="Error de "+sec(e/100)+" y margen flexible de "+fmt(m/1000,3)+" s. El error debe ser inferior al margen. Cuando son iguales se obtiene la mitad del crédito.";
+}
+function example(){
+ if(!data.sample.llega){$("caso").hidden=true;return}
+ for(const [i,k] of ["llega","mixta","sombra"].entries()){
+  const a=data.sample[k],s=a["600"];
+  $("ejemplos").innerHTML+='<div><h3>'+["Recuperación completa","Recuperación parcial","Solo sombra"][i]+'</h3><b>'+sec(s.estimacion_s)+'</b><small>600 · '+["T90 simulado de "+sec(s.referencia_s),"Se detiene al 83,6 %","Sin recuperación"][i]+'</small><div class="exLine dim"><span>Lector</span><span>Tejido</span><span>Cruce</span></div>'+["600","588B"].map(m=>'<div class="exLine"><span>'+m+'</span><span>'+prob(a[m].p_tejido)+'</span><span>'+prob(a[m].p_cruce)+'</span></div>').join("")+'</div>';
+ }
+}
+for(const id of ["serie","modelo","banda","evento","filtro"]) $(id).addEventListener("change",update);
+for(const id of ["ref","est","tipo"]) $(id).addEventListener("input",demo);
+update();demo();example();
+</script>
+</body>
+</html>

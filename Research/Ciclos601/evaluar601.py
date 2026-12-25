@@ -221,10 +221,10 @@ def main(previous):
         for key in NEW | OLD if previous else NEW:
             models = ["600"] if key in ("swift", "alterno") else ["600", "588B"]
             results[key] = {m: evaluate(key, m, w) for m in models}
-    (HERE / "Resultados601.json").write_text(
+    (WORK / "Resultados601.json").write_text(
         json.dumps(results, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
     )
-    with (HERE / "Resumen601.csv").open("w", newline="") as f:
+    with (WORK / "Resumen601.csv").open("w", newline="") as f:
         writer = None
         for key, models in results.items():
             for m, r in models.items():
