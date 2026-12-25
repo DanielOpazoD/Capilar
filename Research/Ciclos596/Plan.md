@@ -1,0 +1,13 @@
+# Capilar 596–600 · Protocolo de comparación
+
+Se fija antes de leer los resultados de los alumnos. Estimamos el primer cruce del 90 % tras un instante de retirada suministrado, con T90 hasta 8 s y observación hasta 10 s. El silencio indica incertidumbre. No se emite la categoría de prolongación.
+
+1. **596.** Simular señales de una misma escena con óptica activa y pasiva. El profesor 588B observa dos fuentes virtuales. El alumno solo ve los datos que admite Directa 570. Se reserva la captura real y la reserva 2.1.5.
+2. **597.** Partir de los cuatro pesos de geometría de 594. Factorial con las mismas semillas y familias. A continúa el entrenamiento, B añade el profesor, C añade 12 observaciones espaciales y de movimiento, D combina ambas. Comparar también el efecto medio de enseñar, (B − A + D − C) / 2. Un avance frente a 594 puede deberse al nuevo entrenamiento.
+3. **598.** Combinar el reloj neuronal y el ajuste físico. Fijar la regla y la selección del alumno con las 432 familias de ajuste y los 16 perfiles piloto Swift. Comparar los cuatro con regla común. Conservar una referencia sencilla con corte 0,5. Cerrar la regla antes de evaluar.
+4. **599.** Examinar por separado óptica, cámara, dificultad elevada y réplica independiente con sus iluminadores virtuales. Agrupar los cuatro con igual peso. Examinar aparte el generador alternativo con copias idénticas, los siete bancos históricos y el banco Swift. En las pruebas sin iluminadores, 588B carece de entrada. Conservar tanto fallos técnicos como copias y distinguir siempre entre controles sin cruce y cruce posterior a 8 s.
+5. **600.** Comprobar el lector aislado con trazas de Swift. Elegir el mejor modelo de investigación por balance global y distinguir su compatibilidad con el teléfono.
+
+Para cada banco se publican aciertos con error absoluto < 0,5 s sobre todas las llegadas, cobertura, error absoluto medio entre las cifras y en intersección, 6–8 y 7,5–8 s, falsos positivos totales y nuevos y anticipaciones. Intervalos de diferencias por remuestreo pareado de familias o perfiles, 3.000 extracciones. Las copias no cuentan como sujetos independientes.
+
+Como orientación de ingeniería, U(k) = 100 × [(aciertos − cifras erróneas) / llegadas − k × (FP / controles + anticipaciones / pendientes)]. Se usa k = 2 y se muestra la sensibilidad con 1 y 4. Es una ponderación explícita, sin interpretación clínica ni prevalencia asumida. Se revisan además los recuentos brutos. La promoción considera la repetición de las ganancias, la incertidumbre y el coste de las pérdidas, sin veto automático por una sola falsa alarma. No se rescata a posteriori otro brazo con los resultados de examen. Ningún resultado sintético acredita uso en pacientes.
