@@ -60,9 +60,12 @@ def spatial(z, q, pos):
 
 
 def capture(z, q, pos):
-    if not (np.isfinite(z).all() and np.isfinite(q).all()):
+    if not (np.isfinite(z[:101]).all() and np.isfinite(q[:101]).all()):
         return np.zeros((101, 32), "f"), np.full((101, 60), np.nan, "f")
-    return spatial(z, q, pos), features(z, q, pos)
+    prior = features(z, q, pos)
+    if not (np.isfinite(z).all() and np.isfinite(q).all()):
+        return np.zeros((101, 32), "f"), prior
+    return spatial(z, q, pos), prior
 
 
 def pack(arg):
