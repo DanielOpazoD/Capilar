@@ -4,5 +4,5 @@ cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 swiftc -O -target arm64-apple-macos14 iPhone/App/{CaptureLab,DirectCapture,DirectSignal564}.swift \
-  iPhone/Tests/{DirectCaptureTest,DirectSignal564Test}.swift -o "$out/ensayo"
+  iPhone/Tests/{DirectCaptureTest,DirectSignal564Test,StressSignal564}.swift -o "$out/ensayo"
 "$out/ensayo" "$@"
