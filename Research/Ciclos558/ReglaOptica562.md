@@ -1,0 +1,3 @@
+# Comprobación óptica exploratoria
+
+Tras observar las diferencias por disponibilidad del fondo en el examen de 104 manos, se fija una regla binaria. En cada muestra con referencia de fondo válida se usa el cambio de color de la segunda tanda de redes. En ausencia de fondo se usa el cambio de color de la falange. El origen de ambos sigue siendo la muestra de 0,60 s. Se evalúa la misma métrica de error de reconstrucción de la deriva en las tomas alineadas del examen y en las dos series adicionales de 48 manos. Se conservan las predicciones de tiempo originales. Las series adicionales ya fueron abiertas para el análisis de tiempo. Este análisis de la referencia de color es exploratorio y no autoriza una cifra.
