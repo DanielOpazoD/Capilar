@@ -41,7 +41,7 @@ def measure(video, mode="auto"):
     if not np.all(z[0, mask, -1]):
         return dict(t90=None, estado="cadencia discontinua")
     if mode == "corto":
-        a, b = clip_base(y, q, [duration])
+        a, b = clip_base(y, q, np.asarray([duration]))
         base = prior(a, b, anchor, [m])
     else:
         base = np.full((1, 16), np.nan)

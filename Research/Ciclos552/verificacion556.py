@@ -15,6 +15,40 @@ from nivel552 import trace
 from politica556 import MODES, digest, run, verify
 
 
+def verify_history():
+    """Se conservan los manifiestos originales de los dos experimentos."""
+    from hashlib import sha256
+
+    early = HERE / "Previos556"
+
+    def checked(name, edits):
+        old = json.loads((early / name).read_text())
+        for k, expected in edits.items():
+            assert old[k] == expected
+            old[k] = digest(HERE / k)
+        assert old == json.loads((HERE / name).read_text())
+
+    cli = (
+        (HERE / "lector556.py")
+        .read_bytes()
+        .replace(b"np.asarray([duration])", b"[duration]")
+    )
+    simulator = (HERE / "banco556.py").read_bytes().replace(b"design = b.design\n", b"")
+    prior = digest(early / "Sello556.json")
+    checked("Sello556.json", {"lector556.py": sha256(cli).hexdigest()})
+    checked(
+        "SelloR556.json",
+        {"Sello556.json": prior, "banco556.py": sha256(simulator).hexdigest()},
+    )
+    a = json.loads((early / "Registro556.json").read_text())
+    assert a["sello"] == prior
+    a["sello"] = digest(HERE / "Sello556.json")
+    assert a == json.loads((HERE / "Registro556.json").read_text())
+    print(
+        "OK · se conservan las huellas de las dieciséis salidas y las cuatro tablas originales"
+    )
+
+
 def verify_cloud():
     verify()
     info = json.loads((HERE / "nube/Nube.json").read_text())
@@ -102,5 +136,6 @@ def example(build=False):
 
 
 if __name__ == "__main__":
+    verify_history()
     verify_cloud()
     example("--exportar" in sys.argv)

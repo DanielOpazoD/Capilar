@@ -9,6 +9,7 @@ import banco555 as b  # noqa: E402
 
 WORK = b.B / "respaldo"
 bank = b.bank
+design = b.design
 bank.ROOT = WORK / "banco"
 SEEDS = range(31100001, 31100065)
 bank.GROUPS = b.referencia540.GROUPS = {"examen": SEEDS}
