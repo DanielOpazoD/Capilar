@@ -88,6 +88,7 @@ extension DirectChecks {
 
 #if os(iOS)
   final class DirectSignal564Test: XCTestCase {
+    func testSensorExport() throws { try DirectChecks.sensors570() }
     func testRing() throws { try DirectChecks.ring568() }
     func testReference() throws { try DirectChecks.reference564() }
     func testStaticControl() throws { try DirectChecks.flat564() }
@@ -476,5 +477,47 @@ extension DirectChecks {
       "568 · T90 programado", duration, "· 421 cuadros de 13 zonas y 8 testigos · p95 ms",
       costs.sorted()[costs.count * 95 / 100],
       "· bytes", data.count)
+  }
+}
+
+extension DirectChecks {
+  static func sensors570() throws {
+    typealias Spin = DirectSignal564.Spin570
+    try check(
+      Spin([0, 0, 0], offset: 0.021) == nil && Spin([0, 0], offset: 0) == nil
+        && Spin([0, 0, .nan], offset: 0) == nil, "Descartar giros inválidos")
+    let take = DirectSignal564.Take(sensors: true)
+    try reject { try take.separateLight() }
+    for i in 0...30 { _ = try take.push(scene(i, greenLoss: 8), camera: settings()) }
+    try take.separateLight()
+    try reject { try take.separateLight() }
+    try check(take.count == 0, "Reiniciar el reloj después de encender la luz")
+    for i in 0..<64 {
+      try autoreleasepool {
+        let spin = Spin([0.1, 0.2, 0.3], offset: i == 15 ? -0.05 : 0.003)
+        let sample = try scene(i + 50, flat: i == 39, greenLoss: 0)
+        _ = try take.push(
+          sample, camera: settings(), spin: spin, meteringEV: i == 3 ? .nan : 0.2, torch: 0.08)
+      }
+    }
+    let result = try take.finish()
+    let copy = try JSONDecoder().decode(DirectSignal564.self, from: result.data())
+    guard let aux = copy.auxiliary570, let ratio = aux.ambientRatio else { throw Failure.fixture }
+    try check(
+      copy.frames.count == 64 && copy.frames[0].cameraUS == 0 && aux.samples.count == 64
+        && ratio.count == 21, "Fases")
+    try check(ratio.allSatisfy { (0.89...0.98).contains($0 ?? 0) }, "La luz afecta la misma zona")
+    try check(
+      aux.samples[15].spin == nil && aux.samples[12].spin?.offsetUS == 3000
+        && aux.samples[3].ev == nil, "No inventar valores ausentes")
+    try check(
+      aux.samples[39].texture.compactMap { $0 }.isEmpty
+        && aux.samples[40].texture.compactMap { $0 }.count == 21,
+      "Textura inválida durante la oclusión")
+    let bad = DirectSignal564.Take(sensors: true)
+    for i in 0...30 { _ = try bad.push(scene(i, greenLoss: 0), camera: settings()) }
+    bad.noteDrop()
+    try reject { try bad.separateLight() }
+    print("570 · Fases de luz, reloj, textura, giro, pérdida de cuadros y exportación verificados")
   }
 }

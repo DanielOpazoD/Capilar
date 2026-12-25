@@ -2,6 +2,47 @@
 import AVFoundation
 import SwiftUI
 import UIKit
+import CoreMotion
+
+// El reloj de la sesión incluye la marca del cuadro. La llegada del callback no es su captura.
+final class Gyro570: @unchecked Sendable {
+  private let manager = CMMotionManager()
+  private let lock = NSLock()
+  private let delivery = OperationQueue()
+  private var entries = [(Double, CMRotationRate)]()
+
+  func start() {
+    guard manager.isGyroAvailable, !manager.isGyroActive else { return }
+    delivery.maxConcurrentOperationCount = 1
+    manager.gyroUpdateInterval = 0.01
+    manager.startGyroUpdates(to: delivery) { [weak self] item, _ in
+      guard let self, let item else { return }
+      self.lock.lock()
+      defer { self.lock.unlock() }
+      self.entries.append((item.timestamp, item.rotationRate))
+      if self.entries.count > 170 { self.entries.removeFirst(60) }
+    }
+  }
+
+  func sample(_ pts: CMTime, clock: CMClock?) -> DirectSignal564.Spin570? {
+    guard let clock, pts.isNumeric else { return nil }
+    let host = CMClockGetHostTimeClock()
+    let stamp = CMSyncConvertTime(pts, from:clock, to:host).seconds
+    let now = CMClockGetTime(host).seconds
+    let uptime = ProcessInfo.processInfo.systemUptime
+    guard stamp.isFinite, now >= stamp - 0.02, now - stamp < 1,
+          CMClockGetTime(host).seconds - now < 0.002 else { return nil }
+    let t = uptime - (now - stamp)
+    lock.lock()
+    defer { lock.unlock() }
+    guard let v = entries.min(by: { abs($0.0-t) < abs($1.0-t) }) else { return nil }
+    return DirectSignal564.Spin570([v.1.x,v.1.y,v.1.z], offset:v.0-t)
+  }
+
+  func stop() { manager.stopGyroUpdates() }
+  deinit { stop() }
+}
+
 
 /// La sesión, el dispositivo, el archivo y la finalización pertenecen a una
 /// única cola. Solo publicamos valores de interfaz en la cola principal.
@@ -45,6 +86,38 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
   private var pair: PairedCapture?
   private var directProbe: DirectCapture?
   private var sensorTake: DirectSignal564.Take?
+  private var gyro570: Gyro570?
+  private var beforeTorch = false
+  private var ownsTorch = false
+  private var waitForLight: Double?
+  private var sensorStart: Double?
+
+  private func releaseSensors() {
+    gyro570?.stop()
+    gyro570 = nil
+    if ownsTorch, let device {
+      do {
+        try device.lockForConfiguration()
+        defer { device.unlockForConfiguration() }
+        device.torchMode = .off
+      } catch { /* stopRunning también finaliza la sesión de captura. */ }
+    }
+    ownsTorch = false
+    waitForLight = nil
+  }
+
+  private func lightOnce(_ device: AVCaptureDevice, at seconds: Double) throws {
+    guard !ownsTorch, device.hasTorch, device.isTorchAvailable,
+          device.isTorchModeSupported(.on), device.torchMode == .off else {
+      throw Problem("Luz continua no disponible. Repite sin esta opción.")
+    }
+    try device.lockForConfiguration()
+    defer { device.unlockForConfiguration() }
+    try device.setTorchModeOn(level:0.08)
+    ownsTorch = true
+    beforeTorch = false
+    waitForLight = seconds + 0.6
+  }
   private var portrait = false
   private var armed = false
   private var earlyDrops = 0
@@ -114,11 +187,34 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
           locked:camera.exposureMode == .locked && camera.focusMode == .locked &&
                  camera.whiteBalanceMode == .locked)
         if let sensorTake {
-          guard try sensorTake.push(buffer, camera:settings) else { finishLab(); return }
-          if sensorTake.count == 1 {
-            publish(.recording(Date()))
+          let pts = CMSampleBufferGetPresentationTimeStamp(buffer)
+          guard pts.isNumeric else { throw CaptureLab.Failure.timing }
+          if sensorStart == nil {
+            sensorStart = pts.seconds
             queue.asyncAfter(deadline:.now()+40) { [weak self] in self?.finishLab() }
           }
+          if let sensorStart, pts.seconds - sensorStart >= 40 { finishLab(); return }
+          if let deadline = waitForLight {
+            guard pts.seconds >= deadline else { return }
+            waitForLight = nil
+          }
+          if ownsTorch && (!camera.isTorchActive || !camera.isTorchAvailable || !settings.locked) {
+            fail("Se perdió la luz continua o el bloqueo de cámara. Repite sin esta opción.")
+            return
+          }
+          let level = camera.isTorchActive ? Double(camera.torchLevel) : 0
+          guard try sensorTake.push(buffer, camera:settings,
+            spin:gyro570?.sample(pts,clock:session.synchronizationClock),
+            meteringEV:Double(camera.exposureTargetOffset), torch:level)
+          else { finishLab(); return }
+          if beforeTorch {
+            if sensorTake.elapsedUS >= 1_000_000 {
+              try sensorTake.separateLight()
+              try lightOnce(camera,at:pts.seconds)
+            }
+            return
+          }
+          if sensorTake.count == 1 { publish(.recording(Date())) }
           return
         }
         directProbe?.camera = settings
@@ -166,7 +262,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       }
     } catch {
       if sensorTake != nil {
-        fail("No se pudo leer la señal de cámara. Repite con el iPhone en vertical.")
+        fail(beforeTorch || ownsTorch ? "Falló la referencia de luz. Repite con la yema descubierta o sin luz continua." : "No se pudo leer la señal. Repite con el iPhone en vertical.")
         return
       }
       fail(paired ? "No se pudo guardar la pareja vertical completa. Revisa el espacio disponible antes de reintentar." :
@@ -180,6 +276,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
       armed = false
       publish(.saving)
       stopGuidance()
+      releaseSensors()
       session.stopRunning()
       self.sensorTake = nil
       do {
@@ -359,12 +456,16 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     publish(.ready)
   }
 
-  func start(mode: LabMode = .fixed, protectRed: Bool = false, beacon: Bool = false) {
+  func start(mode: LabMode = .fixed, protectRed: Bool = false, beacon: Bool = false, steady: Bool = false, gyro: Bool = false) {
     queue.async {
       guard !self.finished, !self.recordingRequested, self.session.isRunning else { return }
       self.recordingRequested = true
       if self.research && mode == .temporal { self.target = OpticalTarget() }
-      if self.research && mode == .signal564 { self.sensorTake = DirectSignal564.Take() }
+      if self.research && mode == .signal564 {
+        self.sensorTake = DirectSignal564.Take(sensors:true)
+        self.beforeTorch = steady
+        if gyro { self.gyro570 = Gyro570(); self.gyro570?.start() }
+      }
       if self.research && mode == .direct { self.directProbe = DirectCapture() }
       self.paired = self.research && mode == .paired
       self.useRegions = self.research && mode == .regional
@@ -508,6 +609,7 @@ final class Recorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDe
     pair?.cancel()
     pair = nil
     directProbe = nil
+    releaseSensors()
     sensorTake = nil
     lab?.cancel()
     lab = nil
@@ -569,6 +671,8 @@ struct RecordingView: View {
   @State private var mode: Recorder.LabMode
   @State private var protectRed = false
   @State private var beacon = false
+  @State private var steady = false
+  @State private var gyro = true
   @State private var exportWarning = false
   @State private var exportPicker = false
   private var completeReport: Bool {
@@ -797,7 +901,7 @@ struct RecordingView: View {
       VStack(spacing:6) {
         if camera.research {
           Picker("Prueba de cámara",selection:$mode) {
-            Text("Directa 564 · sin video").tag(Recorder.LabMode.signal564)
+            Text("Directa 570 · sin video").tag(Recorder.LabMode.signal564)
             Text("Directa 450").tag(Recorder.LabMode.direct)
             Text("Color fijo").tag(Recorder.LabMode.fixed)
             Text("Patrón 156").tag(Recorder.LabMode.temporal)
@@ -806,8 +910,12 @@ struct RecordingView: View {
           }.pickerStyle(.menu).tint(.white).environment(\.colorScheme,.dark)
         }
         if mode == .direct || mode == .signal564 {
+          if mode == .signal564 {
+            Toggle("Giro del teléfono", isOn:$gyro).font(.footnote).tint(Palette.jade)
+            Toggle("Luz continua de prueba", isOn:$steady).font(.footnote).tint(Palette.jade)
+          }
           Text(mode == .signal564
-               ? "Centra la yema en los 13 círculos. Los 8 cuadrados comparan el color periférico. Deja 2 s de reposo y al menos 10 s tras soltar. Sin guardar video ni calcular T90. Requiere autorización."
+               ? (steady ? "Se encenderá una vez antes de medir. " : "") + "Centra la yema en los círculos. Espera 2 s desde «Midiendo color» antes de presionar. Tras soltar, deja 10 s sin moverte. Sin video ni T90. Solo con autorización."
                : "Centra la yema descubierta en los 13 puntos. Deja 1–2 s antes de presionar y al menos 10 s tras soltar. Se compara el color con el MOV temporal, que se borra al terminar. Solo con autorización.").font(.footnote)
           Label(camera.guidance.message,systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
             .font(.footnote).foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)
@@ -836,7 +944,7 @@ struct RecordingView: View {
             .accessibilityHint("Baja la exposición hasta medio paso si el rojo está al límite y hay suficiente luz.")
         }
       }.multilineTextAlignment(.center)
-      Button { camera.start(mode:mode, protectRed:protectRed, beacon:beacon) } label: {
+      Button { camera.start(mode:mode, protectRed:protectRed, beacon:beacon, steady:steady, gyro:gyro) } label: {
         Label(startTitle,systemImage:"record.circle")
       }.buttonStyle(WideAction(light:true))
     case .recording(let start):
@@ -857,7 +965,7 @@ struct RecordingView: View {
       Button { camera.stop() } label: {
         Label(mode == .signal564 ? "Detener y revisar señal" : camera.research ? "Detener y comparar" : "Detener y analizar",systemImage:"stop.fill")
       }.buttonStyle(WideAction(light:true))
-    case .locking: Text("Fijando luz y enfoque…")
+    case .locking: Text(mode == .signal564 && steady ? "Calibrando la luz. Mantén la yema libre…" : "Fijando luz y enfoque…")
     case .saving, .complete: Text(mode == .signal564 ? "Revisando señal…" : camera.research ? "Comparando cuadros…" : "Preparando la lectura…")
     default: Text("Preparando la cámara…")
     }

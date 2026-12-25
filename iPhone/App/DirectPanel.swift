@@ -383,9 +383,9 @@
     private var save: some View {
       VStack(alignment: .leading, spacing: 8) {
         Text(
-          "La serie es sensible. Incluye tiempos relativos y cambios de color por zona. Se omiten imágenes, fechas, colores absolutos e identificadores."
+          "La serie es sensible. Incluye tiempos relativos, color y, si están disponibles, textura, giro y ajustes de cámara. Se omiten imágenes, fechas, colores absolutos e identificadores."
         )
-        Button("Guardar señal 564…") { warning = true }
+        Button(signal.auxiliary570 == nil ? "Guardar señal 564…" : "Guardar señal 570…") { warning = true }
           .buttonStyle(WideAction(light: true))
           .confirmationDialog(
             "Exporta solo con autorización. Para mantenerlo local elige En mi iPhone.",
@@ -396,7 +396,7 @@
           }
           .fileExporter(
             isPresented: $exporting, document: SignalDocument564(signal),
-            contentType: .json, defaultFilename: "Senal-Capilar-564"
+            contentType: .json, defaultFilename: signal.auxiliary570 == nil ? "Senal-Capilar-564" : "Senal-Capilar-570"
           ) { result in
             switch result {
             case .success: message = "Se guardó la señal."
@@ -413,7 +413,7 @@
       let frames = signal.frames
       let count = frames.filter { $0.zones[index].camera != nil }.count
       VStack(alignment: .leading, spacing: 13) {
-        Text(paired ? "Referencia personal 564" : "Captura directa 564").font(.title2.bold())
+        Text(paired ? "Referencia personal 564" : "Captura directa 570").font(.title2.bold())
         Text(
           paired
             ? "La señal de cámara se compara con los cuadros emparejados del MOV."
@@ -423,6 +423,23 @@
         LabeledContent("Cuadros de cámara", value: String(frames.count))
         LabeledContent("Descartados por cámara", value: String(signal.dropped))
         LabeledContent("Interrupciones de la serie", value: String(signal.gaps))
+        if let aux = signal.auxiliary570 {
+          let matched = aux.samples.compactMap { $0.spin }
+          LabeledContent("Cuadros con giro sincronizado", value:"\(matched.count) de \(frames.count)")
+          if !matched.isEmpty {
+            let peak = matched.map { abs($0.offsetUS) }.max() ?? 0
+            LabeledContent("Desfase máximo", value:String(format:"%.1f ms",Double(peak)/1000))
+          }
+          if let ratios = aux.ambientRatio {
+            let ok = ratios.compactMap { $0 }.sorted()
+            LabeledContent("Zonas con comparación de luz", value:"\(ok.count) de 21")
+            if !ok.isEmpty {
+              let ratio = (ok[(ok.count-1)/2]+ok[ok.count/2])/2
+              LabeledContent("Verde antes / después de encender", value:String(format:"%.2f",ratio))
+            }
+            Text("El cociente compara niveles de imagen. La luz automática del teléfono y el movimiento pueden alterarlo.").font(.footnote)
+          }
+        }
         if paired { LabeledContent("Omitidos al escribir el MOV", value: String(signal.skipped)) }
         if signal.readyCount == 0 {
           Text(

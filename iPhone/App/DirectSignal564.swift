@@ -68,6 +68,7 @@ struct DirectSignal564: Codable, Sendable {
   let ringReferences: [Reference]?
   let frames: [Frame]
   let changes: Weak
+  var auxiliary570: Auxiliary570? = nil
 
   var readyCount: Int { references.filter { $0.state == .ready }.count }
 
@@ -263,7 +264,29 @@ struct DirectSignal564: Codable, Sendable {
     private var dropped = 0
     private var interruptions = Set<Int>()
     private let probe: DirectCapture
-    init(withRing: Bool = true) { probe = DirectCapture(withRing: withRing) }
+    private let sensing: Bool
+    private var records = [Sample570]()
+    private var reference: DirectCapture.Camera?
+    private var ambient: [Double?]?
+    init(withRing: Bool = true, sensors: Bool = false) {
+      sensing = sensors && withRing
+      probe = DirectCapture(withRing: withRing, measureTexture: sensing)
+    }
+    var elapsedUS: Int64 { probe.source.last?.us ?? 0 }
+    func separateLight() throws {
+      guard sensing, ambient == nil, dropped == 0, elapsedUS >= 900000,
+        records.allSatisfy({ $0.torch == 0 })
+      else { throw CaptureLab.Failure.incomplete }
+      let initial = Auxiliary570.green(probe.source, probe.ringSource)
+      guard initial[6] != nil, initial.compactMap({ $0 }).count >= 16 else {
+        throw CaptureLab.Failure.incomplete
+      }
+      try probe.startLitPhase()
+      ambient = initial
+      start = nil
+      records.removeAll()
+      interruptions.removeAll()
+    }
     var count: Int { probe.source.count }
 
     func noteDrop() {
@@ -271,7 +294,10 @@ struct DirectSignal564: Codable, Sendable {
       if count > 0 { interruptions.insert(count) }
     }
 
-    func push(_ sample: CMSampleBuffer, camera: DirectCapture.Camera) throws -> Bool {
+    func push(
+      _ sample: CMSampleBuffer, camera: DirectCapture.Camera,
+      spin: Spin570? = nil, meteringEV: Double? = nil, torch: Double = 0
+    ) throws -> Bool {
       let pts = CMSampleBufferGetPresentationTimeStamp(sample)
       guard pts.isNumeric, let image = CMSampleBufferGetImageBuffer(sample) else {
         throw CaptureLab.Failure.timing
@@ -281,15 +307,128 @@ struct DirectSignal564: Codable, Sendable {
       guard seconds < 40, count < 1200 else { return false }
       probe.camera = camera
       try probe.record(image, at: seconds, decoded: false)
+      if sensing {
+        if reference == nil && camera.valid { reference = camera }
+        records.append(Sample570(camera, base: reference, spin: spin, ev: meteringEV, torch: torch))
+      }
       if start == nil { start = pts }
       return true
     }
 
     func finish() throws -> DirectSignal564 {
       try probe.sealSource()
-      return try DirectSignal564.make(
+      var result = try DirectSignal564.make(
         probe.source, dropped: dropped, interruptions: interruptions,
         ring: probe.ringSource.isEmpty ? nil : probe.ringSource)
+      if sensing {
+        result.auxiliary570 = try Auxiliary570(
+          signal: result, records: records, probe: probe, ambient: ambient)
+      }
+      return result
+    }
+  }
+}
+
+extension DirectSignal564 {
+  struct Spin570: Codable, Sendable {
+    let xyz: [Double]
+    let offsetUS: Int
+    init?(_ rates: [Double], offset: Double) {
+      guard rates.count == 3, rates.allSatisfy({ $0.isFinite && abs($0) <= 40 }),
+        offset.isFinite, abs(offset) <= 0.020
+      else { return nil }
+      xyz = rates.map { ($0 * 1e7).rounded() / 1e7 }
+      offsetUS = Int((offset * 1e6).rounded())
+    }
+  }
+
+  struct Sample570: Codable, Sendable {
+    let spin: Spin570?
+    let ev, torch: Double?
+    let settings: [Double]?
+    var texture: [Double?] = []
+    init(
+      _ c: DirectCapture.Camera, base: DirectCapture.Camera?, spin: Spin570?, ev: Double?,
+      torch: Double
+    ) {
+      self.spin = spin
+      self.ev = ev.flatMap { $0.isFinite && abs($0) < 32 ? rounded($0) : nil }
+      self.torch = torch.isFinite && (0...1).contains(torch) ? rounded(torch) : nil
+      if let b = base, c.valid, b.valid {
+        let a = [
+          log2(c.seconds / b.seconds), log2(c.iso / b.iso),
+          log2(c.red / b.red), log2(c.green / b.green), log2(c.blue / b.blue), c.lens - b.lens,
+        ]
+        settings = a.allSatisfy({ $0.isFinite }) ? a.map(rounded) : nil
+      } else {
+        settings = nil
+      }
+    }
+  }
+
+  struct Auxiliary570: Codable, Sendable {
+    let samples: [Sample570]
+    let ambientRatio: [Double?]?
+    static func middle(_ a: [Double]) -> Double? {
+      guard a.count >= 18 else { return nil }
+      let x = a.sorted()
+      return (x[(x.count - 1) / 2] + x[x.count / 2]) / 2
+    }
+    static func green(_ center: [Observation], _ ring: [Observation]) -> [Double?] {
+      (0..<21).map { k in
+        let observations = k < 13 ? center : ring
+        let j = k < 13 ? k : k - 13
+        return middle(
+          observations.prefix(while: { $0.us < 1_000_000 }).compactMap { a -> Double? in
+            guard a.stable, a.shift != nil, a.local.indices.contains(j), case .found = a.local[j],
+              let rgb = a.values[j], rgb.max() < 254, rgb.min() > 1
+            else { return nil }
+            return rgb.y
+          })
+      }
+    }
+    init(signal: DirectSignal564, records: [Sample570], probe: DirectCapture, ambient: [Double?]?)
+      throws
+    {
+      let frames = signal.frames
+      let tex = probe.texture570
+      guard frames.count == records.count, tex.count == records.count,
+        tex.allSatisfy({ $0.count == 21 })
+      else { throw CaptureLab.Failure.dimensions }
+      func usable(_ i: Int, _ k: Int) -> Double? {
+        let zone = k < 13 ? frames[i].zones[k] : frames[i].ring?[k - 13]
+        return zone?.camera == nil ? nil : tex[i][k]
+      }
+      let reference = (0..<21).map { k in
+        Self.middle(
+          frames.indices.prefix(while: { frames[$0].cameraUS < 1_000_000 }).compactMap {
+            usable($0, k)
+          })
+      }
+      samples = records.enumerated().map { i, item in
+        var a = item
+        a.texture = (0..<21).map { k in
+          guard let base = reference[k], let value = usable(i, k) else { return nil }
+          return rounded(value - base)
+        }
+        return a
+      }
+      if let ambient {
+        let lit = Self.green(probe.source, probe.ringSource)
+        guard ambient.count == 21, let first = records.first?.torch, first > 0,
+          records.allSatisfy({ abs(($0.torch ?? -1) - first) < 0.01 })
+        else { throw CaptureLab.Failure.incomplete }
+        ambientRatio = (0..<21).map { k in
+          guard let a = ambient[k], let b = lit[k], b > 0,
+            k < 13
+              ? signal.references[k].state == .ready
+              : signal.ringReferences?[k - 13].state == .ready
+          else { return nil }
+          return rounded(a / b)
+        }
+      } else {
+        ambientRatio = nil
+      }
     }
   }
 }

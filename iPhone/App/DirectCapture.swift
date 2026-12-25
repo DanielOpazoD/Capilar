@@ -19,7 +19,23 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
   private let withRing: Bool
   private var ringTemplates = [LocalPatch?]()
   private(set) var ringSource = [Observation]()
-  init(withRing: Bool = false) { self.withRing = withRing }
+  private let measureTexture: Bool
+  private(set) var texture570 = [[Double?]]()
+  private var keepTemplate = false
+  init(withRing: Bool = false, measureTexture: Bool = false) {
+    self.withRing = withRing
+    self.measureTexture = measureTexture
+  }
+
+  // Conservar la identidad y los bloqueos al pasar de ambiente a luz continua.
+  func startLitPhase() throws {
+    guard !sealed, withRing, measureTexture, !keepTemplate, template != nil,
+          source.count >= 24, source.count == ringSource.count else { throw CaptureLab.Failure.incomplete }
+    keepTemplate = true
+    source.removeAll()
+    ringSource.removeAll()
+    texture570.removeAll()
+  }
 
   struct Camera: Sendable {
     let seconds, iso, red, green, blue, lens: Double
@@ -277,6 +293,24 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     return clipped * 20 < 729 ? RGB(Double(red), Double(green), Double(blue)) / 729 : nil
   }
 
+  // Variación del verde dentro de la misma celda de 27 por 27. La media
+  // sola no distingue un sumando uniforme de una multiplicación local.
+  private static func variation(_ p: UnsafePointer<UInt8>, _ stride: Int, _ center: Shift) -> Double? {
+    var sum = 0, squares = 0
+    for y in -13...13 {
+      var q = p.advanced(by: (960 + center.y + y) * stride + 4 * (540 + center.x - 13))
+      for _ in 0..<27 {
+        let v = Int(q[1])
+        sum += v
+        squares += v * v
+        q += 4
+      }
+    }
+    let mean = Double(sum)/729
+    let sd = sqrt(max(0, Double(squares)/729 - mean*mean))
+    return mean > 1 && sd >= 1 ? 22*log(sd/mean) : nil
+  }
+
   func record(_ image: CVPixelBuffer, at time: Double, decoded: Bool) throws {
     guard decoded == sealed, time.isFinite, time >= 0, time < 40.005 else {
       throw CaptureLab.Failure.timing
@@ -320,7 +354,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
         quality = Quality(unconfirmed: true)
       }
       let grid = Texture.grid(p, stride)
-      if source.isEmpty {
+      if source.isEmpty && !keepTemplate {
         template = Texture(grid)
         localTemplates = Self.locations.map { LocalPatch(LocalPatch.grid(p, stride, $0)) }
       }
@@ -340,7 +374,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     }
     let frame = Observation(us: us, shift: shift, quality: quality, values: values, local: local)
     if withRing && !decoded {
-      if source.isEmpty {
+      if source.isEmpty && !keepTemplate {
         ringTemplates = Self.ring568.map { LocalPatch(LocalPatch.grid(p, stride, $0)) }
       }
       var matches = [Match]()
@@ -356,6 +390,15 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
             colors.append(nil)
           }
         }
+      }
+      if measureTexture {
+        let all = local + matches
+        let offsets = Self.locations + Self.ring568
+        let samples: [Double?] = offsets.indices.map { k in
+          guard let shift, all.indices.contains(k), case .found(let residual) = all[k] else { return nil }
+          return Self.variation(p, stride, offsets[k] &+ shift &+ residual)
+        }
+        texture570.append(samples)
       }
       ringSource.append(
         Observation(us: us, shift: shift, quality: quality, values: colors, local: matches))
