@@ -81,3 +81,31 @@ Cada archivo contiene 421 cuadros a 30 Hz. La toma comienza con 2 s de reposo. L
 | `0.json` | Imagen constante durante toda la toma | Sin oclusión ni retirada |
 
 La fracción de retorno programada es `1 − 10^(−t/D)`. Se reduce la media del canal verde hasta 8 niveles en las 13 zonas, con una resolución de 1/729 de nivel. Se mantienen constantes rojo y azul. El instante nominal de la ley puede diferir del cruce en una señal logarítmica, por cuantización y por la transformación de color. La referencia de la prueba es la ley programada. Los archivos comparten una sola textura y una sola iluminación. Carecen de variación biológica, desplazamiento y deformación del tejido. Estas seis condiciones aíslan el transporte de cambios de color muy pequeños y no aportan seis sujetos independientes.
+
+### Reto separado de 32 pares
+
+Se fijaron otras 32 condiciones en [StressSignal564.swift](Tests/StressSignal564.swift). Para reproducirlas en macOS con el mismo montaje de 421 cuadros y retirada a los 4 s, usa una carpeta nueva.
+
+```bash
+base="$(mktemp -d)"
+CAPILAR_564_RETO="$base/reto" bash iPhone/directa328.sh --reto564
+```
+
+El programa escribe `reto-manifiesto.json` antes de codificar los pares. Las series quedan en `reto/`. Cada entrada de `cases` identifica archivo, perfil, amplitud, desfase espacial, variación de luz, tipo de caso, retirada y condición de control o pendiente. El campo `t90` solo aparece en recuperaciones con cruce programado. Las etiquetas deben permanecer fuera de las entradas del lector.
+
+| Perfil | Amplitud en niveles de verde | Fase por zona | Onda luminosa |
+|---|---:|---|---|
+| a | 2,5 | No | No |
+| b | 5 | Sí | No |
+| c | 8 | No | Sí |
+| d | 12 | Sí | Sí |
+
+Cada perfil incluye 4 cruces a los 6, 6,8, 7,5 y 7,9 s, un cruce pendiente a los 8,5 s y tres controles. El primero tiene D de 7,5 s y un tope global de 89,5 %. El segundo conserva el color de reposo sin blanqueamiento. El tercero añade un cambio de iluminación local que desaparece sin cambio del tejido. Todos comparten la oclusión entre los segundos 2 y 4. La misma textura aparece en los 32 pares.
+
+Las coordenadas normalizadas `u` y `v` corresponden al desplazamiento horizontal y vertical respecto del centro, dividido por 108 píxeles. Se aplica una perturbación constante dentro de cuadrados disjuntos de 49 × 49 centrados en las zonas de captura de 27 × 27 píxeles.
+
+- La fracción local con variación espacial es `p + 0,35 (u+v) p (1−p)`. La media aritmética de las 13 fracciones conserva `p` antes de añadir luz y cuantizar. En una detención global algunas zonas individuales pueden superar el 90 %.
+- La onda suma `(0,85, 1,20, 0,95) × sen(2πt/2,7 + 1,4u − 0,8v)` en niveles RGB tras la retirada. En los perfiles c y d actúa también en los controles.
+- El control de reflejo simulado suma `(0,35, 1, 0,40) × A × [1 − 0,45 (u²+v²)] × 10^(−t/6,8)` en niveles RGB. A es la amplitud del perfil. El cambio es mayor en el centro.
+
+Son desafíos instrumentales. El reflejo se construye con una perturbación aditiva en niveles digitales. El cambio de color del tejido se limita al canal verde. Las diferencias entre perfiles mezclan amplitud e iluminación o fase. Se debe interpretar cada fallo en el contexto del montaje y evitar usar estas mismas condiciones para elegir umbrales y luego cuantificar su rendimiento.
