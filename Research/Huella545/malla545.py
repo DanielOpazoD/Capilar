@@ -66,6 +66,11 @@ def extract(native, frames, t, manual=None):
             )
             extras.append(extra)
         delta, stats = mesh(ref, new, points, np.vstack([weights, extras[0]]), r)
+        # El caso sin puntos fiables de 535 devuelve únicamente los 33 ceros originales.
+        if len(delta) == len(weights):
+            assert not np.any(delta) and stats[0] == 0
+            disps.append(np.zeros_like(UV))
+            return delta, stats
         disps.append(delta[len(weights) :])
         return delta[: len(weights)], stats
 

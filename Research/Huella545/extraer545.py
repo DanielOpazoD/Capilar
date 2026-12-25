@@ -3,7 +3,7 @@ from pathlib import Path
 import os, sys, json
 from hashlib import sha256
 import numpy as np
-from grupos544 import WORK as PRIOR, root, GROUPS, TRAIN, DEV
+from grupos544 import root, GROUPS, TRAIN, DEV
 from sensor534 import read
 
 HERE = Path(__file__).resolve().parent
