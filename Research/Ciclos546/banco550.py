@@ -28,13 +28,21 @@ if os.environ.get("PREPARE_RENDER") == "1":
 else:
     import extraer545
 
+    if sys.argv[1] == "predict":
+        import comparador550
+
     extraer545.WORK = WORK
     extraer545.SEEDS["test"] = list(SEEDS)
     extraer545.NEW = SEEDS
 
 if __name__ == "__main__":
     if sys.argv[1] == "render":
-        banco545.bank.main()
+        import fcntl
+
+        WORK.mkdir(parents=True, exist_ok=True)
+        with (WORK / "render.lock").open("a") as lock:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+            banco545.bank.main()
     elif sys.argv[1] == "masks":
         (WORK / "masks").mkdir(exist_ok=True)
         with ProcessPoolExecutor(5, initializer=banco545.bank.renderer) as pool:
@@ -46,9 +54,9 @@ if __name__ == "__main__":
             for s in pool.map(extraer545.run, SEEDS):
                 print(s, flush=True)
     elif sys.argv[1] == "predict":
-        import runpy
+        import numpy as np
 
-        runpy.run_module("congelado545", run_name="__main__")
+        np.save(WORK / "original.npy", comparador550.run(GROUP))
         import proyeccion545
 
         proyeccion545.evaluate()
