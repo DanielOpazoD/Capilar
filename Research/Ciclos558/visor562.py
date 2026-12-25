@@ -207,12 +207,33 @@ def matched():
     return out
 
 
+def compression():
+    comparisons = json.loads((HERE / "Separacion562.json").read_text())
+    pixels = json.loads((HERE / "Pares562.json").read_text())["porCorte"]
+    rows = []
+    for key, title, label in [
+        ("0", "RGB", "Sin pérdida"),
+        ("18", "CRF 18", "Compresión moderada"),
+        ("28", "CRF 28", "Compresión fuerte"),
+    ]:
+        a = comparisons[key]["local"]
+        b = pixels[key + "-8"]["lentosIdenticos"]["pares"]
+        pos, eq, neg = a["mayor"], a["empate"], a["menor"]
+        assert pos + eq + neg == a["pares"] == 100 and b <= eq
+        rows.append(f"""<div class="code"><div><strong>{title}</strong><small>{label}</small></div>
+        <div class="detail"><div aria-hidden="true" class="bar"><i style="width:{pos}%;background:var(--green)"></i><i style="width:{eq}%;background:#b9c8cb"></i><i style="width:{neg}%;background:var(--rust)"></i></div>
+        <div class="hint"><span class="key">{pos} correctos</span> · <span class="equal">{eq} empates</span> · <span class="inverted">{neg} invertidos</span></div></div>
+        <div class="identical"><strong>{b} / 100</strong><small>Pares idénticos</small></div></div>""")
+    return "".join(rows)
+
+
 if __name__ == "__main__":
     data = get_data()
     data["pair"] = matched()
     html = (
         (HERE / "visor.html.in")
         .read_text()
+        .replace("@@COMPRESION@@", compression())
         .replace(
             "/*DATOS*/",
             json.dumps(
