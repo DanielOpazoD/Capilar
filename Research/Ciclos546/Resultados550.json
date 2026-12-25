@@ -1,0 +1,728 @@
+{
+  "examen": {
+    "n": 864,
+    "hands": 96,
+    "visible": 201,
+    "control": 576,
+    "stopped": 288,
+    "null": 288,
+    "neighborNull": 132,
+    "censored": 87,
+    "onsetOff": 9,
+    "diagnostics": {
+      "n": 198,
+      "pairs": 198,
+      "hands": 66,
+      "promedio": {
+        "mae": 0.2233695488586169,
+        "ranking": 0.8914141654968262,
+        "within": 0.9494949494949495,
+        "bias": -0.0862331383156054
+      },
+      "mezcla": {
+        "mae": 0.25834024817453893,
+        "ranking": 0.8762626051902771,
+        "within": 0.9191919191919192,
+        "bias": -0.10943662957711654
+      },
+      "mapa": {
+        "mae": 0.23653717604951824,
+        "ranking": 0.8661616444587708,
+        "within": 0.9393939393939394,
+        "bias": -0.09320811087434942
+      },
+      "dinamica": {
+        "mae": 0.22521871432712184,
+        "ranking": 0.9065656661987305,
+        "within": 0.9696969696969697,
+        "bias": -0.03135239162830391
+      },
+      "differenceError": {
+        "delta": -0.033121533847417096,
+        "ci95": [
+          -0.06146455717432981,
+          -0.005254731235391244
+        ]
+      },
+      "differenceRank": {
+        "delta": 0.030303030303030304,
+        "ci95": [
+          -0.01092896174863388,
+          0.07222222222222222
+        ]
+      }
+    },
+    "results": {
+      "544": {
+        "reported": 8,
+        "visibleReported": 8,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 8,
+        "hands": 7,
+        "mae": 0.08406159558991592,
+        "coverage": 0.03980099502487562,
+        "pointCoverage": 0.03980099502487562,
+        "gained": 0,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 0,
+        "addedMAE": null,
+        "handsWon": 0,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sharedMAE": 0.08406159558991592,
+        "bias": 0.019155894075830834,
+        "errorMax": 0.23479984985987334,
+        "subgroups": {
+          "glove": [
+            5,
+            108
+          ],
+          "bare": [
+            3,
+            93
+          ],
+          "several": [
+            8,
+            201
+          ],
+          "neighbor": [
+            3,
+            96
+          ],
+          "fast": [
+            2,
+            72
+          ],
+          "middle": [
+            6,
+            87
+          ],
+          "late": [
+            0,
+            42
+          ]
+        }
+      },
+      "545": {
+        "reported": 8,
+        "visibleReported": 8,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 8,
+        "hands": 7,
+        "mae": 0.13076551139354703,
+        "coverage": 0.03980099502487562,
+        "pointCoverage": 0.03980099502487562,
+        "gained": 1,
+        "lost": 1,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 1,
+        "addedMAE": 0.39480893572171527,
+        "handsWon": 1,
+        "handsLost": 1,
+        "ci95": [
+          -3.0,
+          3.0
+        ],
+        "sharedMAE": 0.09304502220380872,
+        "bias": -0.03627065225044883,
+        "errorMax": 0.39480893572171527,
+        "subgroups": {
+          "glove": [
+            5,
+            108
+          ],
+          "bare": [
+            3,
+            93
+          ],
+          "several": [
+            8,
+            201
+          ],
+          "neighbor": [
+            3,
+            96
+          ],
+          "fast": [
+            1,
+            72
+          ],
+          "middle": [
+            7,
+            87
+          ],
+          "late": [
+            0,
+            42
+          ]
+        }
+      },
+      "550": {
+        "reported": 11,
+        "visibleReported": 11,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 11,
+        "hands": 8,
+        "mae": 0.11871050262089931,
+        "coverage": 0.05472636815920398,
+        "pointCoverage": 0.05472636815920398,
+        "gained": 3,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 3,
+        "addedMAE": 0.211107588036855,
+        "handsWon": 2,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          8.0
+        ],
+        "sharedMAE": 0.08406159558991592,
+        "bias": -0.043643237409447116,
+        "errorMax": 0.23479984985987334,
+        "subgroups": {
+          "glove": [
+            7,
+            108
+          ],
+          "bare": [
+            4,
+            93
+          ],
+          "several": [
+            11,
+            201
+          ],
+          "neighbor": [
+            3,
+            96
+          ],
+          "fast": [
+            2,
+            72
+          ],
+          "middle": [
+            9,
+            87
+          ],
+          "late": [
+            0,
+            42
+          ]
+        }
+      }
+    }
+  },
+  "replica": {
+    "n": 576,
+    "hands": 64,
+    "visible": 132,
+    "control": 384,
+    "stopped": 192,
+    "null": 192,
+    "neighborNull": 66,
+    "censored": 60,
+    "onsetOff": 9,
+    "diagnostics": {
+      "n": 132,
+      "pairs": 132,
+      "hands": 44,
+      "promedio": {
+        "mae": 0.2014414048857159,
+        "ranking": 0.8901515007019043,
+        "within": 0.9393939393939394,
+        "bias": -0.08984199428197108
+      },
+      "mezcla": {
+        "mae": 0.22995241856334184,
+        "ranking": 0.9204545617103577,
+        "within": 0.8787878787878788,
+        "bias": -0.1274514256101666
+      },
+      "mapa": {
+        "mae": 0.20701874648079727,
+        "ranking": 0.9053030014038086,
+        "within": 0.9393939393939394,
+        "bias": -0.08664587853532849
+      },
+      "dinamica": {
+        "mae": 0.20867809270969542,
+        "ranking": 0.9280303120613098,
+        "within": 0.946969696969697,
+        "bias": -0.036485561728477486
+      },
+      "differenceError": {
+        "delta": -0.021274325853646397,
+        "ci95": [
+          -0.059742429998547,
+          0.016755806558789964
+        ]
+      },
+      "differenceRank": {
+        "delta": 0.007575757575757576,
+        "ci95": [
+          -0.039227357609710536,
+          0.05925925925925926
+        ]
+      }
+    },
+    "results": {
+      "544": {
+        "reported": 6,
+        "visibleReported": 6,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 6,
+        "hands": 4,
+        "mae": 0.13999072575304236,
+        "coverage": 0.045454545454545456,
+        "pointCoverage": 0.045454545454545456,
+        "gained": 0,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 0,
+        "addedMAE": null,
+        "handsWon": 0,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sharedMAE": 0.13999072575304236,
+        "bias": 0.053685059836175754,
+        "errorMax": 0.26833378883997605,
+        "subgroups": {
+          "glove": [
+            3,
+            63
+          ],
+          "bare": [
+            3,
+            69
+          ],
+          "several": [
+            6,
+            132
+          ],
+          "neighbor": [
+            2,
+            33
+          ],
+          "fast": [
+            4,
+            48
+          ],
+          "middle": [
+            2,
+            63
+          ],
+          "late": [
+            0,
+            21
+          ]
+        }
+      },
+      "545": {
+        "reported": 12,
+        "visibleReported": 12,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 12,
+        "hands": 6,
+        "mae": 0.1467182289057308,
+        "coverage": 0.09090909090909091,
+        "pointCoverage": 0.09090909090909091,
+        "gained": 6,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 6,
+        "addedMAE": 0.15623684670660234,
+        "handsWon": 4,
+        "handsLost": 0,
+        "ci95": [
+          1.0,
+          13.0
+        ],
+        "sharedMAE": 0.1371996111048592,
+        "bias": 0.10622935700019205,
+        "errorMax": 0.28065391990343735,
+        "subgroups": {
+          "glove": [
+            3,
+            63
+          ],
+          "bare": [
+            9,
+            69
+          ],
+          "several": [
+            12,
+            132
+          ],
+          "neighbor": [
+            3,
+            33
+          ],
+          "fast": [
+            10,
+            48
+          ],
+          "middle": [
+            2,
+            63
+          ],
+          "late": [
+            0,
+            21
+          ]
+        }
+      },
+      "550": {
+        "reported": 10,
+        "visibleReported": 10,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 10,
+        "hands": 6,
+        "mae": 0.10586394459803898,
+        "coverage": 0.07575757575757576,
+        "pointCoverage": 0.07575757575757576,
+        "gained": 4,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 4,
+        "addedMAE": 0.05467377286553393,
+        "handsWon": 3,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          9.0
+        ],
+        "sharedMAE": 0.13999072575304236,
+        "bias": 0.054080545047919024,
+        "errorMax": 0.26833378883997605,
+        "subgroups": {
+          "glove": [
+            3,
+            63
+          ],
+          "bare": [
+            7,
+            69
+          ],
+          "several": [
+            10,
+            132
+          ],
+          "neighbor": [
+            3,
+            33
+          ],
+          "fast": [
+            8,
+            48
+          ],
+          "middle": [
+            2,
+            63
+          ],
+          "late": [
+            0,
+            21
+          ]
+        }
+      }
+    }
+  },
+  "ondas": {
+    "n": 288,
+    "hands": 32,
+    "visible": 66,
+    "control": 192,
+    "stopped": 96,
+    "null": 96,
+    "neighborNull": 45,
+    "censored": 30,
+    "onsetOff": 9,
+    "diagnostics": {
+      "n": 60,
+      "pairs": 60,
+      "hands": 20,
+      "promedio": {
+        "mae": 0.19273557994100785,
+        "ranking": 0.800000011920929,
+        "within": 0.95,
+        "bias": -0.11144130150477088
+      },
+      "mezcla": {
+        "mae": 0.28200895335939197,
+        "ranking": 0.699999988079071,
+        "within": 0.7666666666666667,
+        "bias": -0.10622498512268064
+      },
+      "mapa": {
+        "mae": 0.2092632128132714,
+        "ranking": 0.8166666626930237,
+        "within": 0.8833333333333333,
+        "bias": -0.107176905075709
+      },
+      "dinamica": {
+        "mae": 0.19148389922247994,
+        "ranking": 0.800000011920929,
+        "within": 0.95,
+        "bias": -0.05157255649566649
+      },
+      "differenceError": {
+        "delta": -0.09052505413691202,
+        "ci95": [
+          -0.13556669046849376,
+          -0.04472203748309667
+        ]
+      },
+      "differenceRank": {
+        "delta": 0.1,
+        "ci95": [
+          0.0,
+          0.20838815789473605
+        ]
+      }
+    },
+    "results": {
+      "544": {
+        "reported": 0,
+        "visibleReported": 0,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 0,
+        "hands": 0,
+        "mae": null,
+        "coverage": 0.0,
+        "pointCoverage": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 0,
+        "addedMAE": null,
+        "handsWon": 0,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sharedMAE": null,
+        "bias": null,
+        "errorMax": null,
+        "subgroups": {
+          "glove": [
+            0,
+            30
+          ],
+          "bare": [
+            0,
+            36
+          ],
+          "several": [
+            0,
+            66
+          ],
+          "neighbor": [
+            0,
+            30
+          ],
+          "fast": [
+            0,
+            24
+          ],
+          "middle": [
+            0,
+            24
+          ],
+          "late": [
+            0,
+            18
+          ]
+        }
+      },
+      "545": {
+        "reported": 0,
+        "visibleReported": 0,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 0,
+        "hands": 0,
+        "mae": null,
+        "coverage": 0.0,
+        "pointCoverage": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 0,
+        "addedMAE": null,
+        "handsWon": 0,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sharedMAE": null,
+        "bias": null,
+        "errorMax": null,
+        "subgroups": {
+          "glove": [
+            0,
+            30
+          ],
+          "bare": [
+            0,
+            36
+          ],
+          "several": [
+            0,
+            66
+          ],
+          "neighbor": [
+            0,
+            30
+          ],
+          "fast": [
+            0,
+            24
+          ],
+          "middle": [
+            0,
+            24
+          ],
+          "late": [
+            0,
+            18
+          ]
+        }
+      },
+      "550": {
+        "reported": 0,
+        "visibleReported": 0,
+        "wrongTissue": 0,
+        "fp": 0,
+        "early": 0,
+        "correct": 0,
+        "hands": 0,
+        "mae": null,
+        "coverage": 0.0,
+        "pointCoverage": 0.0,
+        "gained": 0,
+        "lost": 0,
+        "newErrors": 0,
+        "newFP": 0,
+        "falseHands": 0,
+        "wrongTime": 0,
+        "neighborNullFP": 0,
+        "stoppedFP": 0,
+        "nullFP": 0,
+        "added": 0,
+        "addedMAE": null,
+        "handsWon": 0,
+        "handsLost": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "sharedMAE": null,
+        "bias": null,
+        "errorMax": null,
+        "subgroups": {
+          "glove": [
+            0,
+            30
+          ],
+          "bare": [
+            0,
+            36
+          ],
+          "several": [
+            0,
+            66
+          ],
+          "neighbor": [
+            0,
+            30
+          ],
+          "fast": [
+            0,
+            24
+          ],
+          "middle": [
+            0,
+            24
+          ],
+          "late": [
+            0,
+            18
+          ]
+        }
+      }
+    }
+  }
+}
