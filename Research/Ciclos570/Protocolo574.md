@@ -1,0 +1,9 @@
+# Segundo cierre · 574
+
+La primera regla falló en cuadros Swift. Conservo su resultado. En 573 dos lecturas de ese banco fueron falsas y ambas llegadas aceptadas estuvieron fuera de tolerancia. La rotación corregida empeoraba el error en reposo en el falso que persistió con luz curva. Una sombra local dio dos tiempos plausibles pero las zonas intermedias se recuperaban con mucha dispersión.
+
+Pruebo una regla de corroboración con las mismas redes. Exijo una reducción del error de al menos el 35 % en la parte de reposo apartada del ajuste, concordancia espacial en el tramo del 15 % al 85 %, concordancia entre el verde y la relación rojo/verde corregidos y proximidad temporal de los dos cruces al reloj neuronal. Los límites se definieron tras inspeccionar los fallos anteriores. Dejan de ser evaluación independiente los bloques ensayo, cambio y swift para esta regla.
+
+Examinar una sola vez otras 512 familias por distribución, con seis controles, una llegada y una pendiente en cada familia. Examinar otros doce perfiles Swift de 1080p con luz apagada o encendida, el mismo número de controles y llegadas por perfil que en el primer banco Swift. En estos últimos cambian la paleta, el movimiento, la fase, la luz, la cinética y el desfase del giroscopio. Se conserva deliberadamente la equivalencia óptica de la copia pasiva. Se contabilizan todos los perfiles aun si se pierde el seguimiento. Los casos con los sensores idénticos no pueden distinguirse. El banco de ecuaciones solo los incluye cuando se pierde el giro. No extrapolar su seguridad a las personas.
+
+Aplicar el plan de promoción de 570 por separado a cada examen nuevo. El acuerdo entre canales de la misma imagen no es evidencia independiente. El resultado principal de 574 es su réplica frente a 568 en los tres bancos nuevos.
