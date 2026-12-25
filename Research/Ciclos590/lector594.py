@@ -56,12 +56,14 @@ def analyze(doc, release_us, flexible=False):
         base582_s=number(base),
         expansionExperimental_s=number(out["expansion"]),
     )
-    # Revisión restringida. Solo puede emitir cuando 582 emitió.
-    result["T90_s"] = number(out["revision"])
+    result["revision_s"] = number(out["revision"])
+    result["T90_s"] = number(out["union"])
+    result["uso"] = "Investigación sin validación clínica"
+
     if result["T90_s"] is not None:
         result["estado"] = "estimación experimental"
     else:
-        result["motivo"] = "Falta confirmación en el lector restringido"
+        result["motivo"] = "Falta confirmación óptica y temporal"
     return result
 
 
