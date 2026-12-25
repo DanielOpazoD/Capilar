@@ -3,16 +3,19 @@
 import argparse
 import json
 from pathlib import Path
+from zipfile import BadZipFile
 
 import numpy as np
 
 from decision588 import hybrid
 from fotometria587 import gauges
 from inferir585 import predict
+from referencia588b import veto
 
 
-def read(times, light, brightness):
+def read(times, light, brightness, version="588B"):
     result = {
+        "version": version,
         "candidatoT90": None,
         "estado": "entrada incompleta",
         "uso": "Investigación. Puede confundir luz y tejido. Sin validación clínica.",
@@ -49,27 +52,34 @@ def read(times, light, brightness):
         p[:, i] = predict(x, i)
     values = hybrid(q, p)
     result["estado"] = str(values["motivo"][0])
+    if version not in ("588", "588B"):
+        raise ValueError("Versión desconocida")
     if np.isfinite(values["c588"][0]):
+        if version == "588B" and veto(x, brightness.astype(np.float32)[None])[0][0]:
+            result["estado"] = "posible contaminación común de los testigos"
+            return result
         result["candidatoT90"] = round(float(values["c588"][0]), 5)
         result["observacionHasta"] = 10
         result["dispersionOrientativaS"] = round(float(q["sigma"][0]), 4)
     return result
 
 
-def file(path):
+def file(path, version="588B"):
     try:
         with np.load(path, allow_pickle=False) as f:
-            return read(f["tiempo"], f["luz"], f["brillo"])
-    except (OSError, ValueError, KeyError, TypeError, EOFError):
-        return read(None, None, None)
+            return read(f["tiempo"], f["luz"], f["brillo"], version)
+    except (OSError, ValueError, KeyError, TypeError, EOFError, BadZipFile):
+        return read(None, None, None, version)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archivo", type=Path)
+    parser.add_argument("--version", choices=("588", "588B"), default="588B")
+    args = parser.parse_args()
     print(
         json.dumps(
-            file(parser.parse_args().archivo),
+            file(args.archivo, args.version),
             indent=2,
             ensure_ascii=False,
             allow_nan=False,

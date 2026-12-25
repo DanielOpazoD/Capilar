@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 588 · Luz y recuperación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#132f35;font:16px/1.48 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:20px 24px 45px}.row,header,.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header,.row{justify-content:space-between}header{border-bottom:1px solid #ccd9d6;padding-bottom:16px;font-weight:700;font-size:21px;letter-spacing:-.6px}header b{color:#08705e}header small{font-size:12px;color:#934718;background:#fce8d6;border-radius:8px;padding:6px 10px;letter-spacing:0}
+h1,h2{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(30px,4.5vw,48px);max-width:870px;margin:27px 0 12px}h2{font-size:25px;margin:5px 0 10px}p{color:#455d63;margin:9px 0 14px;max-width:890px}article{background:#fff;padding:22px 25px;margin:20px 0;border-radius:17px;border:1px solid #d8e3e0}
+small,footer{display:block;font-size:13px;color:#4c6468}.label{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#19705e}
+select{border:1px solid #a0b9b2;color:#12343b;border-radius:9px;background:white;padding:10px 9px;font-size:16px;max-width:100%}svg{display:block;width:100%;overflow:visible}.legend{font-size:13px}i{display:inline-block;width:15px;vertical-align:middle;border-top:3px solid;margin-right:5px}.legend button{border:none;padding:6px 9px;background:#f2f6f5;color:#2a454d;border-radius:6px;font:inherit;cursor:pointer}.legend button[aria-pressed=false]{opacity:.46;text-decoration:line-through}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:10px 0 15px}.box{border-radius:10px;background:#eaf6f0;padding:13px 15px}.box:last-child{background:#fff1e4}.box strong{display:block;font-size:16px}.box b{display:block;font-size:24px;margin:4px 0;letter-spacing:-.6px}#caption,#verdict{background:#f2f6f7;border-left:3px solid #167d68;padding:11px 15px;margin:13px 0;color:#28474c;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;margin:16px 0}th,td{border-bottom:1px solid #e3ecea;padding:12px 6px}th{font-size:13px;font-weight:600;color:#48656a}tr>*:first-child{text-align:left}tbody tr:last-child{background:#edf7f4;font-weight:650}tbody td:nth-last-child(-n+2){color:#994120}#clock{width:100%;accent-color:#0b715d;cursor:pointer}.slider{display:grid;grid-template-columns:1fr 65px;gap:10px;align-items:center;text-align:right}.line{font-size:14px;color:#355763}.axis{margin:8px 0;color:#556b70;font-size:13px}
+@media(max-width:650px){main{padding:14px 10px}article{padding:15px 11px}.grid{gap:7px}.box{padding:9px}.box b{font-size:20px}.box strong{font-size:14px}.legend{gap:5px}.legend button{font-size:12px}select{width:100%}h2{font-size:23px}th,td{font-size:11px;padding:10px 2px}table{table-layout:fixed}table th:first-child{width:13%}header{gap:4px}header small{font-size:11px}small{font-size:12px}}
+</style>
+<main>
+<header><span>Capilar <b>/</b> 584–588B</span><small>Simulación · Sin validación clínica</small></header>
+<h1>¿Cambió el tejido o cambió la luz?</h1>
+<p>El color que registra la cámara puede ser idéntico en dos situaciones. En este experimento probamos dos iluminadores virtuales, A y B, y comparamos su respuesta en el pulpejo y en las zonas de referencia cercanas.</p>
+<article>
+<div class="row"><div><div class="label">Pares de prueba</div><h2>El mismo color en cámara</h2></div><select id="pair" aria-label="Ejemplo"><option value="0">01 · Sombra lateral</option><option value="1">02 · Referencias contaminadas</option><option value="2">03 · Reflejo engañoso</option><option value="3">04 · Copia indistinguible</option></select></div>
+<div id="caption"></div>
+<div class="legend"><span>Mostrar</span><button aria-pressed="true"><i style="color:#384d67"></i>Cámara</button><button aria-pressed="true"><i style="color:#007863"></i>Luz A</button><button aria-pressed="true"><i style="color:#b45116"></i>Luz B</button><button aria-pressed="false"><i style="color:#9451a4"></i>Testigos</button></div>
+<p class="axis">Cambio respecto al reposo en unidades logarítmicas. Ambas gráficas usan la misma escala. El eje horizontal cuenta segundos desde la retirada.</p>
+<div class="grid">
+<div class="box"><strong>Tejido en recuperación</strong><svg id="left" role="img" aria-label="Señales de una recuperación real simulada"></svg><small id="leftT"></small><b id="answerL"></b><small id="valuesL"></small></div>
+<div class="box"><strong id="case"></strong><svg id="right" role="img" aria-label="Señales ópticas del control"></svg><small>Control sin cruce de T90</small><b id="answerR"></b><small id="valuesR"></small></div>
+</div>
+<div class="slider"><input type="range" min="0" max="100" id="clock" value="30" aria-label="Tiempo desde la retirada"><b id="instant"></b></div>
+<p class="line" id="notes"></p>
+<small>Las estimaciones finales de 588B usan 10 s de observación. El cursor permite examinar cada muestra. La línea de los testigos muestra el cambio medio de intensidad. Las demás miden color relativo. Ejemplos seleccionados por cercanía a 6,5 s entre pares que ilustran el resultado descrito.</small>
+</article>
+<article><div class="row"><div><div class="label">Evaluación por banco</div><h2>Aciertos y errores</h2></div>
+<select id="bank" aria-label="Banco"><option value="nuevo">Series habituales</option><option value="adverso">Iluminación difícil</option><option value="cuadros">Cuadros de 1080p</option><option value="reto">Sombras y reflejos</option><option value="solape">Brillo solapado</option><option value="retoB" selected>Réplica B · Sombras y reflejos</option><option value="solapeB">Réplica B · Brillo solapado</option></select></div>
+<table><thead><tr><th>Motor</th><th>Aciertos</th><th>De 6 a 8 s</th><th>Error medio</th><th>Falsos positivos</th><th>Falsos nuevos</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="verdict"></div>
+<small>Un acierto exige menos de 0,5 s de error. El error absoluto medio solo se calcula donde hubo cifra en una llegada. Los falsos nuevos son controles antes rechazados por 582. Se incluyen las copias imposibles. La réplica B usa semillas nuevas. Las otras filas de 588B son retrospectivas.</small>
+</article>
+<footer>Estudio de sensores hipotéticos. El lector 582 usa la señal pasiva. Los modelos 588 y 588B disponen además de dos respuestas activas simuladas. Los casos emparejados se construyeron para poner a prueba la ambigüedad óptica. Las frecuencias de errores no representan una población de pacientes.</footer>
+</main>
+<script>
+const pairs=__PARES__,db=__DATOS__,get=id=>document.getElementById(id),fmt=(x,n=2)=>x.toFixed(n).replace('.',','),result=x=>x==null?'Sin cifra':fmt(x)+' s',toggles=[...document.querySelectorAll('button')];
+const names=['Sombra lateral','Referencias contaminadas','Reflejo engañoso','Copia indistinguible'],notes=[
+'La cámara registra la misma curva azul en las dos tomas. En el control la luz B apenas cambia. La discrepancia impide emitir una cifra.',
+'Los testigos se oscurecen juntos. Tras restarlos, el centro parece recuperar color. 588B examina también el brillo original del centro y detecta el engaño.',
+'El reflejo se parece a una recuperación incluso bajo las dos luces. La cifra de la derecha es un falso positivo que persiste en 588B.',
+'Las dos tomas comparten cada una de las mediciones disponibles. El lector necesariamente repite su respuesta. La cifra de la derecha es falsa.'];
+function render(){
+ const n=+get('pair').value,v=pairs[n],k=+get('clock').value;
+ get('caption').textContent=notes[n];get('case').textContent=names[n];
+ get('leftT').textContent='T90 programado · '+fmt(v.t)+' s';get('instant').textContent=fmt(k/10,1)+' s';
+ const vectors=v.a.obs.concat(v.b.obs).filter((_,i)=>toggles[i%4].getAttribute('aria-pressed')=='true').flat();
+ const lo=Math.min(-.005,...vectors),hi=Math.max(.005,...vectors);
+ function draw(el,obj,letter){
+ const div=get(el),w=div.clientWidth,h=175,X=i=>7+(w-18)*i/100,Y=y=>12+133*(hi-y)/(hi-lo);
+ div.setAttribute('viewBox','0 0 '+w+' '+h);
+ let s='<rect x="'+X(80)+'" y="6" width="'+(X(100)-X(80))+'" height="142" fill="#122e3510"/>';
+ for(let j of [0,50,100])s+='<text font-size="10" fill="#53676b" text-anchor="middle" x="'+X(j)+'" y="164">'+j/10+'</text>';
+ s+='<path d="M7 '+Y(0)+' H'+X(100)+' M'+X(k)+' 6 V148" stroke="#829397" stroke-dasharray="3 2"/>';
+ obj.obs.forEach((series,i)=>{
+ if(toggles[i].getAttribute('aria-pressed')=='false')return;
+ const color=['#384d67','#007863','#b45116','#9451a4'][i];
+ s+='<polyline fill="none" stroke="'+color+'" stroke-width="1.65" points="'+series.map((z,t)=>X(t)+','+Y(z)).join(' ')+'"/><circle cx="'+X(k)+'" cy="'+Y(series[k])+'" r="3" fill="'+color+'" stroke="white"/>';
+ });div.innerHTML=s;get('answer'+letter).textContent=result(obj.final);
+ get('values'+letter).textContent=obj.obs.map((series,i)=>toggles[i].getAttribute('aria-pressed')=='true'?['RGB','A','B','Testigos'][i]+' '+fmt(series[k],3):'').filter(Boolean).join(' · ');
+ }
+ draw('left',v.a,'L');draw('right',v.b,'R');
+ get('notes').textContent='Familia '+v.grupo+' · En el control, 588 indicó «'+result(v.b.original)+'» y 588B indicó «'+result(v.b.final)+'».';
+}
+function pick(){toggles[3].setAttribute('aria-pressed',get('pair').value=='1');render()}
+toggles.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')=='false');render()});
+get('clock').oninput=render;get('pair').onchange=pick;window.onresize=render;
+function table(){
+ const id=get('bank').value,d=db[id];
+ get('rows').innerHTML=['c582','c588','c588b'].map((m,i)=>'<tr><td>'+m.slice(1).toUpperCase()+'</td><td>'+d[m].ok+'/'+d.pos+'</td><td>'+d[m].late+'/'+d.slow+'</td><td>'+fmt(d[m].mae,3)+' s</td><td>'+d[m].fp+'/'+d.ctrl+'</td><td>'+(i?d[m].new:'—')+'</td></tr>').join('');
+ get('verdict').textContent=({nuevo:'Cada llegada aceptada por 582 comparte la misma entrada RGB con cinco controles. La tasa de falsos depende de esta construcción.',adverso:'Con más ruido se pierden numerosas llegadas. Las dos luces mejoran la cobertura, pero la mayoría aún queda sin cifra.',cuadros:'Los ocho errores de 588 corresponden a copias idénticas. El código Swift procesa la vía pasiva y las dos luces son simuladas.',reto:'Este banco motivó el filtro de 588B. Los resultados corregidos son retrospectivos.',solape:'Cuando las sombras y el tejido comparten parte del patrón de brillo se pierden recuperaciones reales.',retoB:'La corrección retiró 84 falsas alarmas y conservó 134 aciertos. Quedan 35 reflejos y 30 copias indistinguibles.',solapeB:'La corrección no redujo las 24 falsas alarmas. Trece se debieron a la geometría de las sombras y once a copias.'})[id];
+}
+get('bank').onchange=table;table();pick();
+</script></html>
