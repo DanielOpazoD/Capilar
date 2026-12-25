@@ -2,7 +2,8 @@
 
 import json
 import numpy as np
-from extraer545 import PRIOR, WORK, SEEDS, NEW
+from grupos544 import WORK as PRIOR
+from extraer545 import WORK, SEEDS, NEW
 from malla545 import UV, C25, A25, C81, A169
 from sensor534 import W, H
 
