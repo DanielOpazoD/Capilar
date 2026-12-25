@@ -5,8 +5,10 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 from pathlib import Path
+
 import numpy as np
 from observacion576 import features
+
 from optica590 import observe
 
 HERE = Path(__file__).resolve().parent
@@ -49,12 +51,12 @@ def pack(task):
         else:
             yy.append(features(z, q, pos))
             rows.append(
-                dict(
-                    id=f"{seed}.{i}",
-                    grupo=seed,
-                    caso=kind,
-                    verdad=float(d) if i == 0 else None,
-                )
+                {
+                    "id": f"{seed}.{i}",
+                    "grupo": seed,
+                    "caso": kind,
+                    "verdad": float(d) if i == 0 else None,
+                }
             )
     return np.stack(xx), np.array(yy, dtype="f"), rows
 
@@ -71,13 +73,13 @@ def frames():
         prefix = np.isfinite(z[:101]).all() and np.isfinite(q[:101]).all()
         yy.append(features(z, q, pos) if prefix else np.full((101, 60), np.nan, "f"))
         rows.append(
-            dict(
-                id=str(key),
-                grupo=int(g),
-                caso=kind,
-                verdad=float(d) if kind == "llega" else None,
-                valida=valid,
-            )
+            {
+                "id": str(key),
+                "grupo": int(g),
+                "caso": kind,
+                "verdad": float(d) if kind == "llega" else None,
+                "valida": valid,
+            }
         )
     return [(np.stack(xx), np.stack(yy), rows)]
 

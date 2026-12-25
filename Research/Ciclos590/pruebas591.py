@@ -1,17 +1,19 @@
 import unittest
+
 import numpy as np
 import torch
-from banco590 import pack, BLOCKS
-from train591 import features, train, Model, supervision
-from optica590 import observe
+
+from banco590 import BLOCKS, pack
 from fisica590 import family
+from optica590 import observe
+from train591 import Model, features, supervision, train
 
 torch.set_num_threads(2)
 
 
 class Metodos(unittest.TestCase):
     def test_corte_y_aislamiento(self):
-        x, y, _ = pack((5910004, "entrena"))
+        x, _y, _ = pack((5910004, "entrena"))
         t = torch.tensor(x)
         for arm, n in enumerate((4, 12, 20, 24)):
             v = t.clone()
@@ -45,7 +47,7 @@ class Metodos(unittest.TestCase):
             for k in ("entrena", "verifica")
         }
         for arm in range(4):
-            state, card = train(4 * arm, data, "cpu", 1, 8, 2)
+            _state, card = train(4 * arm, data, "cpu", 1, 8, 2)
             self.assertEqual(card["chosen"], 1)
             self.assertTrue(np.isfinite(card["best"]))
 

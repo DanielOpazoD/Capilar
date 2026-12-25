@@ -2,11 +2,13 @@
 
 import sys
 from functools import lru_cache
+
+import inferir577
 import numpy as np
 import torch
-import inferir577
-from comparar590 import baseline, WORK
 from torch.nn.functional import softplus
+
+from comparar590 import WORK, baseline
 
 
 @lru_cache(None)
