@@ -40,6 +40,10 @@ def reference(s):
     from banco544 import design
 
     design.__globals__["b"].GROUPS = GROUPS
+    if 31081001 <= s < 31087001:
+        from banco538 import design
+
+        bank.GROUPS = GROUPS
     if s < 31081001:
         from banco532 import design
 
@@ -62,9 +66,16 @@ def reference(s):
         with TemporaryDirectory() as folder:
             p = Path(folder) / (row["key"] + ".mp4")
             p.touch()
-            pipe = Recorder({key: p}, h.rest.shape, n, s, pos, tag="examen")
+            pipe = Recorder(
+                {key: p},
+                h.rest.shape,
+                n,
+                s,
+                pos,
+                tag="replica" if first in (31079001, 31082001, 31088001) else "examen",
+            )
             pipe.rates = [18]
-            pipe.indices = set()
+            pipe.indices = {0, 1}
             cam = b.sim.Shade(r, h)
             cam.refine = True
             with patch.object(
