@@ -1,0 +1,90 @@
+{
+  "stress": {
+    "visible": 646,
+    "original": 12.678607940673828,
+    "degraded": 11.391033172607422,
+    "underTen": 255,
+    "decreased": 640
+  },
+  "reasons": {
+    "poca superficie fiable": 27,
+    "cierre óptico incierto": 25,
+    "discordancia de llegada": 8,
+    "sin tejido estable": 31,
+    "frontera incierta": 19,
+    "falta centro o periferia": 17,
+    "retirada discordante": 1,
+    "lado tardío ambiguo": 1,
+    "cinética incompatible": 1
+  },
+  "changes": [
+    {
+      "seed": 31071014,
+      "crf": 0,
+      "T": 8.1,
+      "case": "llega",
+      "output": {
+        "side": 1,
+        "t": null,
+        "at": 17.30000009536743
+      },
+      "error": null
+    },
+    {
+      "seed": 31072020,
+      "crf": 18,
+      "T": 8.433333333333334,
+      "case": "llega",
+      "output": {
+        "side": 1,
+        "t": null,
+        "at": 12.96666660308838
+      },
+      "error": null
+    }
+  ],
+  "byCodec": {
+    "0": {
+      "496": {
+        "answer": 45,
+        "correct": 30,
+        "control": 1,
+        "alarm": 4
+      },
+      "526": {
+        "answer": 46,
+        "correct": 31,
+        "control": 1,
+        "alarm": 4
+      }
+    },
+    "18": {
+      "496": {
+        "answer": 28,
+        "correct": 19,
+        "control": 1,
+        "alarm": 2
+      },
+      "526": {
+        "answer": 29,
+        "correct": 20,
+        "control": 1,
+        "alarm": 2
+      }
+    },
+    "28": {
+      "496": {
+        "answer": 11,
+        "correct": 6,
+        "control": 0,
+        "alarm": 0
+      },
+      "526": {
+        "answer": 11,
+        "correct": 6,
+        "control": 0,
+        "alarm": 0
+      }
+    }
+  }
+}

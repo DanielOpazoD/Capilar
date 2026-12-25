@@ -1,0 +1,13 @@
+# Decisión única para Capilar 526
+
+Se conserva cada respuesta de 496. Las aperturas de 514R y 520 no pasan automáticamente al lector. Se exige seguimiento, visibilidad, recuperación coherente de centro y periferia, descenso y baja dispersión óptica. Eliminar por turnos una de cuatro submallas entrelazadas debe conservar el lado y al menos tres ajustes válidos. Se excluyen mallas con una suma de confianza de celdas ajustables inferior a 10, previa a normalizar los pesos. Esta puntuación se aprende mediante defectos artificiales y no es una probabilidad clínica.
+
+Los relojes neurales quedan fijados con las 16 primeras ventanas. La cabeza de llegada sigue observando tres ventanas posteriores. La regla emite su resultado a 9,9 s de la retirada estimada. Una cifra requiere todos los tiempos anteriores a 7,5 s y amplitud entre relojes menor de 0,70 s. El aviso ≥8 s requiere tiempos regionales desde 8,25 s, estimaciones neuronales desde 8 s, controles de lado, cinética y llegada. Se admite un margen menor de la red únicamente con cuatro corroboraciones regionales y confirmación de la malla completa. La comprobación exponencial de velocidad tiene una excepción por acuerdo fuerte tardío. Detalle en [politica526.py](politica526.py).
+
+Se exploraron umbrales y variantes en cuatro exámenes históricos correspondientes a 208 manos. [Desarrollo](Desarrollo526.json) registra seis aciertos adicionales y ningún error nuevo, cuatro en RGB y dos en CRF18. La búsqueda introduce optimismo. Ninguna variante que mejore en el examen reemplazará al candidato sobre esas mismas manos. El plan se evalúa sobre la totalidad de los archivos.
+
+## Revisión independiente
+
+Se recibieron dos revisiones de Gemini Neon XHigh mediante Antigravity. Se incorporaron comprobaciones de causalidad, confianza absoluta, una prueba sin canales globales, otra sin señal local, rotación, ponderación de centro fija, intercambio de pesos y perturbaciones inéditas. La permutación se hace en la misma red, sin volver a ajustarla. Se trata de pruebas de sensibilidad, no de redes entrenadas sin variables globales. Todos los brazos reciben el mismo tipo de supervisión sintética y usan semillas pareadas por pliegue.
+
+Las 127 manos históricas de selección de estado no son un examen independiente. Se mantiene la separación por mano y se incorporan 72 nuevas para el examen. El lector es retrospectivo. La prueba de no anticipación opera desde las matrices disponibles y no certifica causalidad de la localización previa en el video completo. El estudio de artefactos ópticos reales externos, la confirmación con otro sensor y la validación clínica siguen pendientes.
