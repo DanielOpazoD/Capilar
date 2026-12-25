@@ -8,7 +8,7 @@ import Foundation
 
 extension DirectChecks {
   static func direct564() throws {
-    let take = DirectSignal564.Take()
+    let take = DirectSignal564.Take(withRing: false)
     let count = 390
     var costs = [Double]()
     for i in 0..<count {
@@ -88,6 +88,7 @@ extension DirectChecks {
 
 #if os(iOS)
   final class DirectSignal564Test: XCTestCase {
+    func testRing() throws { try DirectChecks.ring568() }
     func testReference() throws { try DirectChecks.reference564() }
     func testStaticControl() throws { try DirectChecks.flat564() }
     func testPairedReference() throws { try DirectChecks.paired564() }
@@ -186,6 +187,20 @@ extension DirectChecks {
     var damaged = d
     damaged[0] = O(us: 0, shift: .zero, quality: D.Quality(), values: [], local: [])
     try reject { _ = try S.make(damaged, dropped: 0) }
+    let periphery = bad.map {
+      O(
+        us: $0.us, shift: $0.shift, quality: $0.quality,
+        values: Array($0.values.prefix(8)), local: Array($0.local.prefix(8)))
+    }
+    let mixed = try S.make(d, dropped: 0, ring: periphery)
+    try check(
+      mixed.readyCount == 13 && mixed.ringReferences?[2].state == .unstable
+        && mixed.frames[59].ring?[2].camera == nil && mixed.frames[59].zones[2].camera != nil,
+      "Un testigo inestable no altera el centro")
+    try reject { _ = try S.make(d, dropped: 0, ring: d) }
+    try reject { _ = try S.make(d, dropped: 0, ring: Array(periphery.dropLast())) }
+    try reject { _ = try S.make(d, movie: d, dropped: 0, ring: periphery) }
+    try reject { _ = try S.make(d, dropped: 0, ring: Array(periphery.reversed())) }
     print("564 · Medianas, cobertura temporal, precisión, privacidad y cambios débiles verificados")
   }
 
@@ -199,7 +214,9 @@ extension DirectChecks {
         try check(
           signal.readyCount == 13 && signal.path == .paired && signal.frames.count == 75
             && signal.changes.paired > 0 && signal.frames[40].zones[6].movie != nil
-            && signal.frames.allSatisfy { $0.movieUS != nil }, "Comparación nativa BGRA y H.264")
+            && signal.ringReferences == nil && probe.ringSource.isEmpty
+            && signal.frames.allSatisfy { $0.movieUS != nil && $0.ring == nil },
+          "Comparación nativa BGRA y H.264 sin los campos periféricos")
         print(
           "564 · H.264 1080p · cambios débiles comparables", signal.changes.paired,
           "· conservados", signal.changes.preserved, "· casi borrados", signal.changes.erased,
@@ -334,3 +351,130 @@ extension DirectChecks {
     }
   }
 #endif
+
+extension DirectChecks {
+  static func ring568() throws {
+    try ring568(clean: true)
+    try ring568(clean: false)
+  }
+  private static func ring568(clean: Bool) throws {
+    let duration = clean ? 6.8 : 7.0
+    let extended = DirectSignal564.Take()
+    let legacy = DirectSignal564.Take(withRing: false)
+    let plan = D.locations + D.ring568
+    try check(plan.count == 21, "Trece posiciones internas y ocho externas")
+    for (i, a) in plan.enumerated() {
+      for b in plan.prefix(i) {
+        // Dos correcciones locales opuestas de 10 px cada una dejan
+        // separados dos cuadrados de medida de 27 píxeles de ancho.
+        try check(max(abs(a.x - b.x), abs(a.y - b.y)) >= 47, "Muestras disjuntas")
+      }
+    }
+    var costs = [Double]()
+    for i in 0...420 {
+      try autoreleasepool {
+        let dx = i >= 120 ? 8 : 0
+        let dy = i >= 120 ? 4 : 0
+        let sample = try scene(i, dx: dx, dy: dy, flat: (60..<120).contains(i), greenLoss: 0)
+        if i >= 120 {
+          guard let image = CMSampleBufferGetImageBuffer(sample),
+            CVPixelBufferLockBaseAddress(image, []) == kCVReturnSuccess
+          else { throw Failure.fixture }
+          do {
+            defer { CVPixelBufferUnlockBaseAddress(image, []) }
+            guard let p = CVPixelBufferGetBaseAddress(image)?.assumingMemoryBound(to: UInt8.self)
+            else { throw Failure.fixture }
+            let stride = CVPixelBufferGetBytesPerRow(image)
+            let t = Double(i - 120) / 30
+            let common = 2 * sin(2 * .pi * t / 3.2)
+            for (k, offset) in plan.enumerated() {
+              let u = 540 + dx + offset.x
+              let v = 960 + dy + offset.y
+              let tissue = k < D.locations.count ? 7 * pow(10, -t / duration) : 0
+              let units = Int(((common + tissue) * 729).rounded())
+              let lower = Int(floor(Double(units) / 729))
+              for y in v - 29...v + 29 {
+                var q = p.advanced(by: y * stride + (u - 29) * 4)
+                for x in u - 29...u + 29 {
+                  let rank = ((x % 27 + 27 * (y % 27)) * 223) % 729
+                  let delta = lower + (rank < units - lower * 729 ? 1 : 0)
+                  if abs(x - u) <= 24 && abs(y - v) <= 24 {
+                    q[1] = UInt8(Int(q[1]) + delta)
+                    if !clean && k == 15 && (240..<270).contains(i) { q[2] += 4 }
+                  }
+                  if !clean && k == 13 && (300..<315).contains(i) { q[1] = 115 }
+                  q += 4
+                }
+              }
+            }
+          }
+        }
+        let metadata = settings(!clean && i == 330 ? 110 : 100)
+        let start = Date()
+        try check(try extended.push(sample, camera: metadata), "Muestreo con anillo")
+        costs.append(-start.timeIntervalSinceNow * 1000)
+        try check(try legacy.push(sample, camera: metadata), "Muestreo sin anillo")
+      }
+    }
+    let signal = try extended.finish()
+    let old = try legacy.finish()
+    let data = try signal.data()
+    let decoded = try JSONDecoder().decode(DirectSignal564.self, from: data)
+    try check(
+      decoded.ringReferences?.filter { $0.state == .ready }.count == 8
+        && decoded.frames.allSatisfy { $0.ring?.count == 8 && $0.zones.count == 13 },
+      "Cada testigo conserva identidad y referencia")
+    guard let rest = signal.frames[0].ring, let release = signal.frames[120].ring,
+      let common = signal.frames[144].ring, let spot = signal.frames[264].ring,
+      let lost = signal.frames[300].ring, let recovered = signal.frames[315].ring,
+      let exposure = signal.frames[330].ring
+    else { throw Failure.fixture }
+    try check(
+      rest.allSatisfy { $0.camera == [0, 0, 0] } && release.allSatisfy { $0.camera == [0, 0, 0] }
+        && (signal.frames[120].zones[6].camera?.first ?? 0) < -0.5,
+      "El anillo acompaña el desplazamiento sin absorber el cambio central")
+    try check(
+      common.allSatisfy { ($0.camera?[2] ?? 0) > 0.2 && $0.movie == nil },
+      "Cambio común en ocho testigos")
+    if clean {
+      try check(
+        signal.frames[120...].allSatisfy { f in
+          f.issues.isEmpty && f.ring?.allSatisfy { $0.status == .direct } == true
+            && f.zones.allSatisfy { $0.status == .direct }
+        }, "Las 21 zonas recuperan la textura en la serie limpia")
+    } else {
+      try check(
+        (spot[2].camera?[0] ?? 0) > 0.3
+          && spot.enumerated().allSatisfy {
+            $0.offset == 2 || abs($0.element.camera?[0] ?? 10) < 1e-6
+          },
+        "Cambio local en el testigo derecho")
+      try check(
+        lost[0].status == .weakTexture && lost[0].camera == nil
+          && lost.dropFirst().allSatisfy { $0.status == .direct } && recovered[0].status == .direct,
+        "Oclusión local y recuperación del mismo testigo")
+      try check(
+        exposure.allSatisfy { $0.status == .unstable && $0.camera == nil }
+          && signal.frames[60].ring?.allSatisfy { $0.status == .lost } == true,
+        "Bloqueos compartidos y oclusión general")
+    }
+    var object = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+    object.removeValue(forKey: "ringReferences")
+    var frames = object["frames"] as! [[String: Any]]
+    for i in frames.indices { frames[i].removeValue(forKey: "ring") }
+    object["frames"] = frames
+    let stripped = try JSONDecoder().decode(
+      DirectSignal564.self, from: JSONSerialization.data(withJSONObject: object))
+    try check(try stripped.data() == old.data(), "Sin cambios en la serie directa anterior")
+    #if os(macOS)
+      let key = clean ? "CAPILAR_568_LIMPIA" : "CAPILAR_568_SINTETICO"
+      if let destination = ProcessInfo.processInfo.environment[key] {
+        try data.write(to: URL(fileURLWithPath: destination), options: .withoutOverwriting)
+      }
+    #endif
+    print(
+      "568 · T90 programado", duration, "· 421 cuadros de 13 zonas y 8 testigos · p95 ms",
+      costs.sorted()[costs.count * 95 / 100],
+      "· bytes", data.count)
+  }
+}

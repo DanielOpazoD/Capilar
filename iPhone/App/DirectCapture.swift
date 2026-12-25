@@ -10,6 +10,16 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
   static let locations = (-2...2).flatMap { y in
     (-2...2).compactMap { x in x * x + y * y <= 4 ? Shift(54 * x, 54 * y) : nil }
   }
+  // Muestreo periférico opcional de Directa 568. Radio de 162 px, desde
+  // arriba en sentido horario. Los ejes diagonales se redondean al píxel.
+  static let ring568: [Shift] = [
+    Shift(0, -162), Shift(115, -115), Shift(162, 0), Shift(115, 115),
+    Shift(0, 162), Shift(-115, 115), Shift(-162, 0), Shift(-115, -115),
+  ]
+  private let withRing: Bool
+  private var ringTemplates = [LocalPatch?]()
+  private(set) var ringSource = [Observation]()
+  init(withRing: Bool = false) { self.withRing = withRing }
 
   struct Camera: Sendable {
     let seconds, iso, red, green, blue, lens: Double
@@ -71,7 +81,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     let normalized: [Double]
 
     // Verde medio en celdas de 2 × 2. La región más alejada sigue a
-    // más de 340 píxeles del borde con el registro común máximo.
+    // más de 280 píxeles del borde incluso en el anillo externo.
     static func grid(_ p: UnsafePointer<UInt8>, _ stride: Int, _ center: Shift) -> [Double] {
       var values = [Double](repeating: 0, count: side * side)
       let origin = p.advanced(by: (960 + center.y - 29) * stride + 4 * (540 + center.x - 29) + 1)
@@ -329,6 +339,27 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
       return Self.sample(p, stride, Self.locations[k] &+ shift &+ residual)
     }
     let frame = Observation(us: us, shift: shift, quality: quality, values: values, local: local)
+    if withRing && !decoded {
+      if source.isEmpty {
+        ringTemplates = Self.ring568.map { LocalPatch(LocalPatch.grid(p, stride, $0)) }
+      }
+      var matches = [Match]()
+      var colors = [RGB?]()
+      if let shift, quality.stable {
+        for (k, offset) in Self.ring568.enumerated() {
+          let center = offset &+ shift
+          let status = ringTemplates[k]?.match(LocalPatch.grid(p, stride, center)) ?? .weakTexture
+          matches.append(status)
+          if case .found(let residual) = status {
+            colors.append(Self.sample(p, stride, center &+ residual))
+          } else {
+            colors.append(nil)
+          }
+        }
+      }
+      ringSource.append(
+        Observation(us: us, shift: shift, quality: quality, values: colors, local: matches))
+    }
     if decoded { replay.append(frame) } else { source.append(frame) }
   }
 
@@ -337,6 +368,7 @@ final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
     sealed = true
     template = nil
     localTemplates = []
+    ringTemplates = []
     reference = nil
     camera = nil
   }

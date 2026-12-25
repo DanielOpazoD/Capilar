@@ -33,6 +33,7 @@ struct DirectSignal564: Codable, Sendable {
     let gap: Bool
     let issues: [String]
     let zones: [Zone]
+    let ring: [Zone]?
   }
 
   /// Ventanas de 250 ms que empiezan después del primer segundo. El origen
@@ -64,6 +65,7 @@ struct DirectSignal564: Codable, Sendable {
   let dropped, skipped, gaps: Int
   let windowUS: Int64
   let references: [Reference]
+  let ringReferences: [Reference]?
   let frames: [Frame]
   let changes: Weak
 
@@ -156,9 +158,10 @@ struct DirectSignal564: Codable, Sendable {
 
   static func make(
     _ direct: [Observation], movie: [Observation]? = nil,
-    dropped: Int, skipped: Int = 0, interruptions: Set<Int> = []
+    dropped: Int, skipped: Int = 0, interruptions: Set<Int> = [], ring: [Observation]? = nil
   ) throws -> Self {
     guard (2...1200).contains(direct.count), dropped >= 0, skipped >= 0,
+      ring == nil || (movie == nil && ring?.count == direct.count),
       movie == nil ? skipped == 0 : movie?.count == direct.count
     else {
       throw CaptureLab.Failure.incomplete
@@ -171,6 +174,18 @@ struct DirectSignal564: Codable, Sendable {
       if x.stable && x.shift != nil {
         guard x.local.count == n && x.values.count == n else { throw CaptureLab.Failure.dimensions }
       }
+      if let ring {
+        let r = ring[i]
+        guard r.us == x.us, r.shift == x.shift, r.stable == x.stable else {
+          throw CaptureLab.Failure.timing
+        }
+        if r.stable && r.shift != nil {
+          let expected = DirectCapture.ring568.count
+          guard r.local.count == expected && r.values.count == expected else {
+            throw CaptureLab.Failure.dimensions
+          }
+        }
+      }
       if let movie {
         let y = movie[i]
         guard (0..<40_005_000).contains(y.us), abs(y.us - x.us) <= 4_000,
@@ -182,6 +197,9 @@ struct DirectSignal564: Codable, Sendable {
       }
     }
     let anchors = (0..<n).map { anchor(direct, zone: $0) }
+    let witnesses = ring.map { records in
+      DirectCapture.ring568.indices.map { anchor(records, zone: $0) }
+    }
     var frames = [Frame]()
     frames.reserveCapacity(direct.count)
     var changes = Weak()
@@ -207,7 +225,12 @@ struct DirectSignal564: Codable, Sendable {
       if let movie, i > 0, movie[i].us - movie[i - 1].us > 50_000 {
         comparable = [Int](repeating: i, count: n)
       }
-      frames.append(Frame(cameraUS: x.us, movieUS: y?.us, gap: gap, issues: issues, zones: zones))
+      var outer: [Zone]?
+      if let ring, let witnesses {
+        outer = witnesses.indices.map { zone(ring[i], nil, $0, witnesses[$0].1) }
+      }
+      frames.append(
+        Frame(cameraUS: x.us, movieUS: y?.us, gap: gap, issues: issues, zones: zones, ring: outer))
       while j < i && abs(x.us - direct[j + 1].us - 250_000) < abs(x.us - direct[j].us - 250_000) {
         j += 1
       }
@@ -229,7 +252,8 @@ struct DirectSignal564: Codable, Sendable {
     return Self(
       schema: "capilar-direct-564", path: movie == nil ? .camera : .paired,
       dropped: dropped, skipped: skipped, gaps: gaps, windowUS: window,
-      references: anchors.map { $0.0 }, frames: frames, changes: changes)
+      references: anchors.map { $0.0 }, ringReferences: witnesses?.map { $0.0 },
+      frames: frames, changes: changes)
   }
 
   /// Solo se utiliza desde la cola de cámara. El búfer sale de alcance al
@@ -238,7 +262,8 @@ struct DirectSignal564: Codable, Sendable {
     private var start: CMTime?
     private var dropped = 0
     private var interruptions = Set<Int>()
-    private let probe = DirectCapture()
+    private let probe: DirectCapture
+    init(withRing: Bool = true) { probe = DirectCapture(withRing: withRing) }
     var count: Int { probe.source.count }
 
     func noteDrop() {
@@ -262,7 +287,9 @@ struct DirectSignal564: Codable, Sendable {
 
     func finish() throws -> DirectSignal564 {
       try probe.sealSource()
-      return try DirectSignal564.make(probe.source, dropped: dropped, interruptions: interruptions)
+      return try DirectSignal564.make(
+        probe.source, dropped: dropped, interruptions: interruptions,
+        ring: probe.ringSource.isEmpty ? nil : probe.ringSource)
     }
   }
 }

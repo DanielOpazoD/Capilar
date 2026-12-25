@@ -625,13 +625,7 @@ struct RecordingView: View {
               FocusCorners().stroke(Palette.jade,style:StrokeStyle(lineWidth:3,lineCap:.round))
                 .frame(width:width*0.65,height:height*0.52).shadow(radius:3)
               if mode == .direct || mode == .signal564, case .ready = camera.state {
-                ForEach(DirectCapture.locations.indices,id:\.self) { i in
-                  let pos=DirectCapture.locations[i]
-                  Circle().stroke(Color.cyan,lineWidth:1)
-                    .frame(width:width/40,height:width/40)
-                    .offset(x:width*CGFloat(pos.x)/1080,y:width*CGFloat(pos.y)/1080)
-                    .accessibilityHidden(true)
-                }
+                DirectReticle564(width: width, includeRing: mode == .signal564)
               }
               if camera.research && mode == .regional {
                 if beacon {
@@ -813,7 +807,7 @@ struct RecordingView: View {
         }
         if mode == .direct || mode == .signal564 {
           Text(mode == .signal564
-               ? "Centra la yema en los 13 puntos. Déjala descubierta 2 s antes de presionar. Tras soltar, espera al menos 10 s. Solo se miden cambios de color, sin guardar video ni calcular T90. Requiere autorización."
+               ? "Centra la yema en los 13 círculos. Los 8 cuadrados comparan el color periférico. Deja 2 s de reposo y al menos 10 s tras soltar. Sin guardar video ni calcular T90. Requiere autorización."
                : "Centra la yema descubierta en los 13 puntos. Deja 1–2 s antes de presionar y al menos 10 s tras soltar. Se compara el color con el MOV temporal, que se borra al terminar. Solo con autorización.").font(.footnote)
           Label(camera.guidance.message,systemImage:camera.guidance.warning ? "exclamationmark.triangle" : "sun.max")
             .font(.footnote).foregroundStyle(camera.guidance.warning ? Color.yellow : Palette.jade)

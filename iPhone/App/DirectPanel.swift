@@ -236,6 +236,32 @@
 #endif
 
 #if os(iOS)
+  /// Los círculos conservan la guía de Directa 450. Los cuadrados solo
+  /// aparecen cuando el modo de cámara también muestrea la periferia.
+  struct DirectReticle564: View {
+    let width: CGFloat
+    let includeRing: Bool
+
+    @ViewBuilder private func marks<S: Shape>(
+      _ shape: S, _ color: Color, _ positions: [DirectCapture.Shift]
+    ) -> some View {
+      ForEach(positions.indices, id: \.self) { i in
+        let pos = positions[i]
+        shape.stroke(color, lineWidth: 1)
+          .frame(width: width / 40, height: width / 40)
+          .offset(x: width * CGFloat(pos.x) / 1080, y: width * CGFloat(pos.y) / 1080)
+          .accessibilityHidden(true)
+      }
+    }
+
+    var body: some View {
+      ZStack {
+        marks(Circle(), .cyan, DirectCapture.locations)
+        if includeRing { marks(Rectangle(), .orange, DirectCapture.ring568) }
+      }
+    }
+  }
+
   private struct SignalDocument564: FileDocument {
     static var readableContentTypes: [UTType] { [.json] }
     let signal: DirectSignal564
@@ -251,6 +277,7 @@
   private struct DirectCurve564: View {
     let signal: DirectSignal564
     let index: Int
+    let witness: Int?
 
     private func amount(_ x: Double) -> String {
       x.formatted(.number.precision(.fractionLength(2)))
@@ -259,14 +286,20 @@
     var body: some View {
       let frames = signal.frames
       let direct = frames.map { $0.zones[index].camera?.first }
-      let movie = frames.map { $0.zones[index].movie?.first }
-      let range = max(0.01, (direct + movie).compactMap { $0 }.map { abs($0) }.max() ?? 0)
+      let comparison = frames.map { frame -> Double? in
+        if let witness { return frame.ring?[witness].camera?.first }
+        return frame.zones[index].movie?.first
+      }
+      let range = max(0.01, (direct + comparison).compactMap { $0 }.map { abs($0) }.max() ?? 0)
       let end = Double(max(1, frames.last?.cameraUS ?? 0, frames.last?.movieUS ?? 0))
       let paired = signal.path == .paired
       VStack(alignment: .leading, spacing: 6) {
         HStack {
           Label("Cámara", systemImage: "minus").foregroundStyle(.cyan)
           if paired { Label("MOV", systemImage: "minus").foregroundStyle(.orange) }
+          if let witness {
+            Label("T\(witness + 1)", systemImage: "minus").foregroundStyle(.orange)
+          }
           Spacer()
           Text("22 × Δln(R/G)")
         }.bold()
@@ -315,7 +348,7 @@
               context.stroke(path, with: .color(color), lineWidth: decoded ? 1.25 : 1.8)
             }
             draw(direct, .cyan, decoded: false)
-            if paired { draw(movie, .orange, decoded: true) }
+            if paired || witness != nil { draw(comparison, .orange, decoded: paired) }
           }.accessibilityHidden(true)
         }.frame(height: 155)
         HStack {
@@ -334,6 +367,7 @@
   struct DirectSignalPanel: View {
     let signal: DirectSignal564
     @State private var index = 6
+    @State private var witness = -1
     @State private var warning = false
     @State private var exporting = false
     @State private var message = ""
@@ -406,7 +440,30 @@
             }.pickerStyle(.menu).tint(.white)
           }
           if signal.references[index].state == .ready {
-            DirectCurve564(signal: signal, index: index)
+            if let ring = signal.ringReferences {
+              HStack {
+                Text("Testigo exterior")
+                Spacer()
+                Picker("Comparar con testigo", selection: $witness) {
+                  Text("Ninguno").tag(-1)
+                  ForEach(ring.indices, id: \.self) { i in
+                    Text("T\(i + 1)").tag(i)
+                  }
+                }.pickerStyle(.menu).tint(.white)
+              }
+              Text(
+                "T1 está arriba, T3 a la derecha, T5 abajo y T7 a la izquierda. El testigo también puede estar comprimido o quedar fuera del dedo."
+              )
+              if ring.indices.contains(witness) {
+                if ring[witness].state == .ready {
+                  let valid = frames.filter { $0.ring?[witness].camera != nil }.count
+                  LabeledContent("Cuadros del testigo", value: "\(valid) de \(frames.count)")
+                } else {
+                  Text(reference(ring[witness]) + " en el testigo.").foregroundStyle(.yellow)
+                }
+              }
+            }
+            DirectCurve564(signal: signal, index: index, witness: witness >= 0 ? witness : nil)
             LabeledContent("Cuadros utilizables", value: "\(count) de \(frames.count)")
             Text(
               "La línea de cero representa la mediana del primer segundo sombreado. Los huecos indican señal ausente o incierta. El tiempo se cuenta desde el inicio de la captura."
@@ -431,6 +488,9 @@
           }.tint(Palette.jade)
           Divider().overlay(.white)
           Text("Cambios débiles en 250 ms").font(.headline)
+          if signal.ringReferences != nil {
+            Text("Estos recuentos incluyen solo las 13 zonas interiores.")
+          }
           LabeledContent("Ventanas de cámara", value: "\(changes.weak) de \(changes.windows)")
           if paired && changes.paired > 0 {
             LabeledContent("Con MOV utilizable", value: String(changes.paired))

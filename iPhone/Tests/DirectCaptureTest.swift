@@ -602,6 +602,8 @@ enum DirectChecks {
           try DirectChecks.series564()
           return
         }
+        try DirectChecks.ring568()
+        if CommandLine.arguments.contains("--solo568") { return }
         try DirectChecks.reference564()
         try DirectChecks.direct564()
         try DirectChecks.paired564()

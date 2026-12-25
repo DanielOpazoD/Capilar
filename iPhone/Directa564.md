@@ -1,16 +1,28 @@
 # Directa 564 · Señal de cámara sin video
 
-El laboratorio mide cambios de color en 13 zonas del pulpejo y muestra las pérdidas de seguimiento. **No detecta el comienzo de la retirada, no identifica por sí solo el tejido comprimido y no calcula un T90.** Se mantiene separado del lector habitual de Capilar. Es una prueba técnica sin validación clínica.
+El laboratorio mide cambios de color en 13 zonas centrales y, en captura sin video, en 8 testigos periféricos y muestra las pérdidas de seguimiento. **No detecta el comienzo de la retirada, no identifica por sí solo el tejido comprimido y no calcula un T90.** Se mantiene separado del lector habitual de Capilar. Es una prueba técnica sin validación clínica.
 
 ## Captura en el teléfono
 
 1. Con autorización, abre **Prueba de cámara · Laboratorio** y elige **Directa 564 · sin video**. Para comprobar el montaje puedes usar una superficie mate con textura. Evita caras e identificadores.
-2. Mantén el teléfono vertical y quieto. Centra la yema descubierta en los 13 puntos y revisa iluminación y foco. Pulsa **Capturar señal sin video**.
+2. Mantén el teléfono vertical y quieto. Centra la yema descubierta en los 13 círculos celestes. Los 8 cuadrados naranjas indican los testigos periféricos. Revisa iluminación y foco. Pulsa **Capturar señal sin video**.
 3. Al aparecer **Midiendo color**, deja el pulpejo descubierto durante 2 s. Aplica la presión de tu protocolo y retira el dedo evitando arrastrar la yema. Continúa al menos 10 s, o 15 s si el color sigue cambiando a los 5 s. El límite total de 40 s incluye reposo y compresión.
 4. Pulsa **Detener y revisar señal**. La gráfica arranca en el primer fotograma recibido. Selecciona la zona que quieras revisar. La zona 7 está en el centro y las demás se numeran por filas, de arriba abajo y de izquierda a derecha. La línea de cero corresponde a la referencia de la zona. Un hueco indica señal ausente o incierta.
 5. Para guardar el registro autorizado, pulsa **Guardar señal 564…**, confirma y elige **En mi iPhone** si quieres mantenerlo local. Un destino sincronizado podría transferir el archivo. También puedes cerrar el informe sin exportar.
 
 La captura usa BGRA a 1080 × 1920 y una cadencia solicitada de 30 Hz. La salida ya refleja el procesamiento de la cámara. No se crea una película en esta modalidad. Los búferes se descartan tras extraer las muestras y el análisis se realiza en el dispositivo.
+
+## Anillo exterior 568
+
+En la captura sin video, **Testigo exterior** permite superponer la curva naranja de una de las ocho zonas externas a la curva celeste de la zona interior seleccionada. Un cambio simultáneo invita a investigar iluminación compartida. También puede deberse a movimiento, a cambios propios de cada zona o a presión que alcanzó la periferia. Un testigo puede incluir otro dedo o el fondo. La coincidencia de textura y la distancia al centro no demuestran independencia fisiológica. Usar un solo radio tampoco permite deducir cómo varía la luz hacia el centro. Esta versión no resta el anillo de la señal central ni usa los testigos para aceptar mediciones.
+
+Los centros de los testigos se sitúan en un radio nominal de 162 píxeles con intervalos de 45°. Las componentes diagonales se redondean a 115 píxeles. Se numeran desde arriba en sentido horario. T1 está arriba, T3 a la derecha, T5 abajo y T7 a la izquierda. En la captura de 1080 × 1920, el centro de referencia es (540, 960). Los desplazamientos iniciales en píxeles, con el eje vertical hacia abajo, son los siguientes.
+
+| T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 |
+|---|---|---|---|---|---|---|---|
+| (0, −162) | (115, −115) | (162, 0) | (115, 115) | (0, 162) | (−115, 115) | (−162, 0) | (−115, −115) |
+
+Los testigos comparten el desplazamiento general y el control de exposición, foco y balance con el centro. Tienen su propia plantilla de textura, corrección local, referencia del primer segundo y estado por cuadro. Las áreas de muestreo de 27 × 27 píxeles permanecen separadas incluso con las correcciones locales extremas admitidas. Un testigo sin referencia o textura queda marcado y carece de vector de color utilizable. Los recuentos de cambios débiles y la disponibilidad de la exportación dependen solo de las trece zonas centrales.
 
 ## Comparación con el MOV
 
@@ -42,6 +54,8 @@ El archivo es sensible. Solo se ofrece si al menos una zona dispone de referenci
 | `zones[]` de cada cuadro | `status` y, si son utilizables, vectores `camera` y `movie`. A cada componente se le resta la referencia de cámara de su zona y se redondea el resultado a seis decimales |
 | `changes` | Conteos de ventanas útiles `windows`, débiles `weak`, débiles con MOV `paired`, conservadas `preserved`, casi borradas `erased` e invertidas `inverted` |
 
+La extensión 568 añade dos campos opcionales solo cuando `path` es `camera`. `ringReferences[8]` tiene la misma estructura que `references`. Cada `frames[i].ring[8]` tiene la misma estructura que `zones`, con `status` y, si lo hay, `camera`. El índice 0 corresponde a T1. Los desplazamientos no se exportan. Las tomas anteriores y las series pareadas funcionan sin ambos campos.
+
 Los estados con señal de cámara son `direct`, `paired` y `movieClipped`. Solo `paired` incluye valor de MOV. Los estados restantes son `cameraClipped`, `noReference`, `unstable`, `lost`, `weakTexture`, `ambiguous`, `mismatch` y `edge`. El vector de incidencias del cuadro puede incluir `unconfirmed`, `exposure`, `balance`, `focus` y `lost`.
 
 ## Reproducción local con datos sintéticos
@@ -59,6 +73,24 @@ CAPILAR_564_CONTROL_SINTETICO="$out/constante.json" \
 La primera toma incluye oclusión, desplazamiento, una omisión y un cambio de exposición. Las otras dos repiten el mismo montaje a 1080p durante 75 cuadros con una rampa de 0,032 niveles por cuadro desde el primer segundo o con niveles constantes. La prueba no valida el rendimiento de una cámara física ni estima la frecuencia clínica de errores.
 
 En la ejecución de referencia del Mac se comprobaron los 75 cuadros del control constante mediante comparación byte a byte de los píxeles BGRA. Las dos series generaron 481 ventanas solapadas. En el control, la cámara produjo cero cambios y la película introdujo 200 cambios débiles y 89 de al menos 0,5 niveles. En la rampa, 19 de 481 cambios débiles conservaron signo y amplitud dentro del intervalo indicado, 186 casi desaparecieron y 109 se invirtieron. Estos recuentos describen la cadena de codificación y decodificación de ese montaje. No son tasas de falsos positivos del lector de T90.
+
+### Prueba de cámara con anillo exterior
+
+En una carpeta nueva genera dos series a 30 Hz con 421 cuadros de 1080 × 1920.
+
+```bash
+out="$(mktemp -d)"
+CAPILAR_568_LIMPIA="$out/limpia.json" \
+CAPILAR_568_SINTETICO="$out/interferencias.json" \
+  bash iPhone/directa328.sh --solo568
+```
+
+Las dos pruebas usan 2 s de reposo y una oclusión uniforme de 2 a 4 s. Al reaparecer la textura se ha trasladado 8 píxeles a la derecha y 4 hacia abajo. El tiempo `t` de la ley comienza a los 4 s. En las 21 zonas se suman al verde `2 × sin(2πt/3,2)` niveles para ensayar una perturbación común. Solo las 13 interiores reciben además `7 × 10^(−t/D)` niveles de verde. Las dos perturbaciones se cuantizan juntas.
+
+- En la serie limpia D vale 6,8 s y se verifica que las 21 zonas son utilizables en los 301 cuadros desde la retirada.
+- En la otra serie D vale 7 s. T3 recibe 4 niveles adicionales de rojo en los cuadros 240 a 269. T1 pierde textura del 300 al 314. En el cuadro 330 cambia la exposición. Los cuadros se numeran desde cero.
+
+En ambos casos se procesa en paralelo la misma entrada con y sin anillo y se exige igualdad byte a byte del JSON tras retirar los dos campos adicionales. También se comprueban por separado la detección de los cambios comunes y locales, el rechazo de un testigo inestable y la exclusión del anillo en las tomas con MOV. El ensayo no sustituye una medición en un iPhone físico.
 
 ### Rellenos lentos y controles a 1080p
 
