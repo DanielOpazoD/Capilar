@@ -7,11 +7,11 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import paneles558
 
-from lotes564 import TEST, WORK, fork
+from lotes564 import TEST, WORK as ROOT, fork
 
 paneles558.BANK.update(TEST)
-paneles558.WORK = WORK
-from banco558 import SEEDS, b, bank, design, group  # noqa: E402
+paneles558.WORK = ROOT
+from banco558 import SEEDS, WORK, b, bank, design, group  # noqa: E402
 
 
 def scene(s):
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "masks":
         from propiedad555 import reference
 
-        (WORK / group / "masks").mkdir(exist_ok=True)
+        (WORK / "masks").mkdir(exist_ok=True)
         with ProcessPoolExecutor(
             int(os.getenv("MASKS", "3")), initializer=bank.renderer
         ) as pool:
