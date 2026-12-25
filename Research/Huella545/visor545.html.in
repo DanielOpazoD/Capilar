@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Capilar 545 · Mapa del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123542;background:#f2f6f5;font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1080px;padding:22px;margin:auto}
+header,.bar,.wrap,.caption{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.bar,.caption{justify-content:space-between}
+header{border-bottom:1px solid #cedbd9;padding-bottom:16px;font-weight:700;font-size:18px}
+small,.sub{color:#496570;font-size:14px}header small{font-weight:550}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;margin:22px 0 6px;line-height:1.06}
+h2{font-size:19px;letter-spacing:-.02em;margin:0 0 12px}p{margin:8px 0;max-width:87ch}
+.grid{display:grid;grid-template-columns:41% 1fr;gap:16px;margin:20px 0 14px}
+article,aside{background:#fff;border:1px solid #d8e4e0;border-radius:18px;min-width:0;padding:20px}
+article:first-child{padding:16px}
+button,select{font:600 14px/1.3 inherit;font-family:inherit;font-weight:600;font-size:14px;color:#123542;border-radius:8px;padding:9px 11px;border:1px solid #bccfcd;background:white;cursor:pointer}
+button[aria-pressed=true],button.primary{background:#006b61;color:white;border-color:#006b61}
+button:focus-visible,select:focus-visible{outline:3px solid #138cce}
+#photo{width:100%;position:relative;overflow:hidden;background:#18323d;aspect-ratio:432/356;margin:12px 0;border-radius:12px}
+#photo img,#photo svg{width:100%;position:absolute;top:0;left:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#legend{font-size:14px;min-height:26px;color:#254658;display:flex;flex-wrap:wrap;gap:12px}
+#plot{display:block;width:100%;overflow:visible;margin:10px 0}#tabs{display:flex;gap:6px;flex-wrap:wrap}
+.stat{background:#eef6f3;border-radius:11px;padding:11px;flex:1;min-width:130px}strong{letter-spacing:-.035em}
+.stat strong{display:block;font-size:26px;line-height:1.15}.time{font-size:20px;min-width:67px;font-weight:700;font-variant-numeric:tabular-nums}
+input{accent-color:#007b70;flex:1;min-width:76px;width:100%}.notice{color:#7b4916;background:#fff7e8;border-radius:10px;padding:12px 15px;font-size:14px;margin:12px 0 0}
+summary{cursor:pointer;font-weight:650}aside p,details p{font-size:14px;color:#365563}footer{padding:15px 0;font-size:13px;color:#496570}
+@media(max-width:760px){.grid{display:block}article{margin:12px 0;padding:14px}main{padding:15px}header{font-size:16px}h1{margin-top:16px}.wrap{gap:7px}button,select{font-size:13px;padding:8px 9px}.stat strong{font-size:22px}}
+</style></head>
+<body><main>
+<header><span>Capilar &nbsp;·&nbsp; 545</span><small>Revisión privada &nbsp;/&nbsp; Grabación local</small></header>
+<h1>¿Qué parte del pulpejo cambia de color?</h1>
+<p>El centro geométrico permite explorar la grabación. La red automática apuntó al fondo y se abstuvo. El mapa es una hipótesis de contacto y no confirma el T90.</p>
+<div class="grid"><article>
+<div class="bar"><select id="mode" aria-label="Zonas visibles"><option value="ring">Huella por anillos</option><option value="rgb">Canales disponibles</option><option value="old">25 zonas originales</option><option value="wide">169 zonas</option><option value="auto">Dos centros candidatos</option><option value="clear">Sin marcadores</option></select><button id="before" aria-pressed="false">Ver presión</button></div>
+<div id="photo"><img id="frame" alt="Pulpejo de la grabación original"><svg id="overlay" viewBox="0 0 432 356" aria-hidden="true"></svg></div>
+<div id="legend"></div>
+<div class="wrap" style="margin-top:9px"><button class="primary" id="play">Reproducir</button><input id="slider" type="range" min="0" max="39" value="8" step="1" aria-label="Fotograma"><span id="clock" class="time"></span></div>
+<p class="sub">Tiempo desde el primer movimiento de retirada. El análisis del color mostrado comienza a los 0,60 s.</p>
+</article>
+<article><h2>Cambio de color por zona</h2>
+<div id="tabs"><button data-view="bands" aria-pressed="true">Centro y borde</button><button data-view="coverage" aria-pressed="false">Tamaños de malla</button></div>
+<div class="caption" style="margin-top:16px"><small>Índice azul/verde corregido · puntos</small><small id="cursor"></small></div>
+<svg id="plot" viewBox="0 0 520 236" role="img" aria-label="Cambios del índice de color en tres áreas"></svg>
+<div id="lines" class="wrap" style="font-size:14px;margin-bottom:15px"></div>
+<div class="wrap"><div class="stat"><small>Con rojo, verde y azul</small><strong id="rgb"></strong></div><div class="stat"><small>Con verde y azul</small><strong id="gb"></strong></div></div>
+<p id="explain" class="sub"></p>
+<div class="notice"><b>Sin T90 confirmado.</b> Una diferencia entre las curvas puede depender de la presión, la iluminación o el movimiento. Este índice no es un porcentaje de recuperación.</div>
+</article></div>
+<aside><details><summary>Cómo se construyó el mapa</summary><p>El ancla geométrica de la versión anterior se mantuvo como alternativa de análisis. La huella estimada selecciona parches por señales de oclusión, aspecto y posición hasta 0,6 segundos desde la retirada. Se usó el mismo conjunto al seguir el movimiento por textura. Cada marcador representa el centro de un parche y los parches densos se solapan. Las distancias se miden respecto del centro en unidades del radio del pulpejo.</p><p>En cada zona se calcula 100 × ln(azul/verde), se resta la mediana de ocho referencias en la falange y se expresa el cambio respecto de los tres primeros fotogramas de análisis. Cada curva es la mediana de sus zonas. Para considerar disponible un conjunto de canales se exigen valores entre 10 y 249 en al menos 35 % de las muestras de cada parche en todos los fotogramas de la ventana. Esta es una inspección óptica exploratoria.</p></details></aside>
+<footer>Archivo local con imágenes personales. Uso de investigación. No compartir públicamente.</footer>
+</main>
+<script>
+const D=__DATOS__, $=id=>document.getElementById(id), colors=['#006d60','#345bb4','#b94d16'],fmt=(x,k=2)=>Number(x).toFixed(k).replace('.',','),tag=(c,n)=>'<span><i class="dot" style="background:'+c+'"></i>'+n+'</span>';
+let i=8,before=false,playing=false,view='bands',timer;
+$('slider').max=D.times.length-1;
+function draw(){
+ const mode=$('mode').value;
+ $('frame').src='data:image/jpeg;base64,'+(before?D.press:D.frames[i]);$('slider').value=i;
+ $('clock').textContent=before?'Presión':fmt(D.times[i])+' s';
+ $('before').setAttribute('aria-pressed',String(before));$('before').textContent=before?'Volver':'Ver presión';
+ let svg='',legend='',n=0,nRGB=0,nGB=0;
+ for(let j=0;j<169;j++){
+   const keep=mode==='old'?D.c[j]:mode==='wide'?true:D.h[j];if(!keep)continue;
+   n++;nRGB+=Number(D.ok[j]);nGB+=Number(D.gb[j]);
+   let col=mode==='rgb'?(D.ok[j]?colors[0]:'#a93357'):mode==='ring'?colors[D.bands[j]]:colors[0];
+   let [x,y]=D.xy[i][j];if(!['clear','auto'].includes(mode))svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(mode==='old'?4.1:2.85)+'" fill="'+col+'" stroke="white" stroke-width="0.95"/>';
+ }
+ if(mode==='ring')legend=['Núcleo','Intermedia','Borde'].map((n,q)=>tag(colors[q],n)).join('');
+ if(mode==='rgb')legend=tag(colors[0],'Tres canales')+tag('#a93357','Rojo limitado');
+ if(mode==='old'||mode==='wide')legend=tag(colors[0],n+' centros de muestreo');
+ if(mode==='auto'){
+  let points=[D.xy[0][84],[D.auto[0]*432+2,D.auto[1]*768+2]];
+  points.forEach(([x,y],q)=>{svg+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="'+(q?'#a93357':colors[0])+'" stroke="white" stroke-width="3"/>'});
+  legend=tag(colors[0],'Geométrico')+tag('#a93357','Red a los 0,60 s');
+ }
+ $('overlay').innerHTML=before?'':svg;$('legend').innerHTML=before?'Antes de retirar el dedo':legend;
+ $('rgb').textContent=nRGB+' / '+n;$('gb').textContent=nGB+' / '+n;
+ $('explain').textContent='Zonas utilizables durante toda la ventana en '+(mode==='old'?'la malla original.':mode==='wide'?'la malla completa.':'la huella estimada.');
+ const X=k=>34+(D.times[k]-.6)*468/1.3,Y=y=>193-(y+1)*24;
+ let g='';
+ for(let y of [-1,0,2,4,6])g+='<path d="M34 '+Y(y)+'H502" stroke="'+(y===0?'#839b9e':'#dce6e5')+'"/><text x="23" y="'+(Y(y)+5)+'" text-anchor="end" font-size="14" fill="#4f6771">'+y+'</text>';
+ for(let k of [0,9,18,27,39])g+='<text x="'+X(k)+'" y="222" font-size="14" fill="#4f6771" text-anchor="middle">'+fmt(D.times[k],1)+' s</text>';
+ let points='',key=view==='bands'?['núcleo','intermedia','borde']:['C25','A169','huella'],labs=view==='bands'?['Núcleo','Intermedia','Borde']:['Original','Amplia','Huella'];
+ if(!before)g+='<path d="M'+X(i)+' 10V197" stroke="#6f8890" stroke-dasharray="4 3"/>';
+ let legend2='';
+ key.forEach((k,a)=>{let vals=D.series[k].line;g+='<polyline fill="none" stroke="'+colors[a]+'" stroke-linejoin="round" stroke-width="3" points="'+vals.map((v,h)=>X(h)+','+Y(v)).join(' ')+'"/>';if(!before)points+='<circle cx="'+X(i)+'" cy="'+Y(vals[i])+'" r="5" fill="'+colors[a]+'" stroke="white" stroke-width="2"/>';legend2+=tag(colors[a],labs[a]+(before?'':' · '+fmt(vals[i],1)))});
+ $('plot').innerHTML=g+points;$('lines').innerHTML=legend2;$('cursor').textContent=before?'':fmt(D.times[i])+' s';
+}
+function stop(){playing=false;clearInterval(timer);$('play').textContent='Reproducir'}
+$('slider').oninput=e=>{stop();before=false;i=+e.target.value;draw()};
+$('mode').onchange=()=>{stop();before=false;if($('mode').value==='auto')i=0;draw()};
+$('before').onclick=()=>{stop();before=!before;draw()};
+$('play').onclick=()=>{if(playing){stop();return}before=false;playing=true;if(i>=D.times.length-1)i=0;$('play').textContent='Pausar';draw();timer=setInterval(()=>{i++;draw();if(i>=D.times.length-1)stop()},100)};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(z=>z.setAttribute('aria-pressed',String(b===z)));draw()});
+draw();
+</script></body></html>
