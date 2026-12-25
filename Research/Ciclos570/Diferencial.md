@@ -1,0 +1,5 @@
+## Comprobación adicional de la iluminación
+
+El reparto por lámpara del segundo examen sugiere una ventaja. No basta para elegir el protocolo con luz. Se comprobará sin nuevo ajuste en 24 perfiles distintos con iluminación auxiliar, con 3 llegadas, una pendiente y 9 controles por perfil. El noveno negativo compensa la atenuación de la luz exterior para producir exactamente la misma señal que la recuperación. Se contará como falso si recibe cifra. La etiqueta nunca entra en el lector.
+
+También se estudiará en un simulador algebraico **una única subida adicional de intensidad durante la recuperación**, sin usar la cámara. Se compara el contraste observado inmediatamente antes del escalón con el color del incremento de luz reflejada, relativo al incremento en reposo. El piloto mide identificación bajo supuestos explícitos, sin pretender medir T90. Simular por separado una suma local, una sombra que modula ambas fuentes y una iluminación que cambia durante el incremento. El mismo color previo al escalón debe producir respuestas distintas solo cuando la física lo permite. Esta segunda intervención no se ejecuta en el teléfono.
