@@ -53,6 +53,7 @@ def anchor(f, t):
     # Tomar el primer componente continuo que incluye el cuerpo del dedo.
     z = np.arange(H)[:, None]
     body = mask.copy()
+    body[red - g < 12] = 0
     body[:14] = 0
     top = (
         np.max(np.where((body == 0) & (z <= np.clip(y + 8, 40, 90)), z, 0), axis=0) + 1
