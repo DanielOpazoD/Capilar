@@ -16,9 +16,10 @@ from reconstruir610 import restore
 from camara619 import adjust, partial
 from decision617 import MODES as INITIAL
 from decision617 import read
+from decision621 import restrict
 from inferir616 import predict as network
 
-CAMERA = ("619", "619B", "620")
+CAMERA = ("619", "619B", "620", "621", "621S")
 MODES = INITIAL + CAMERA
 
 
@@ -33,13 +34,17 @@ def predict(z, q, pos, mode="618"):
         return None, clean, "Calidad, duración o concordancia insuficientes", None
     n = network(z[None], q[None], pos[None], camera=mode in CAMERA)
     original = read(t, s, v, o, n, "618" if mode in CAMERA else mode)
-    if mode == "620":
-        d = partial(original, n["camera"])[0]
+    baseline = decide(t, s, v, o, "612R")
+    if mode in ("620", "621", "621S"):
+        value = partial(original, n["camera"])
+        if mode != "620":
+            value = restrict(baseline, value, o, n, mode)
+        d = value[0]
     elif mode in CAMERA:
         d = adjust(original, n["camera"], broad=mode == "619B")[0]
     else:
         d = original[0]
-    prior = decide(t, s, v, o, "612R")[0]
+    prior = baseline[0]
     annotation = {
         "decisionAnterior": "con cifra" if np.isfinite(prior) else "sin cifra",
         "dispersionRelojes_s": float(n["dt"][0]),

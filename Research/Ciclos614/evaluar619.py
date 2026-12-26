@@ -10,10 +10,13 @@ import torch
 from evaluar612 import load, paired, verify
 
 import banco619
+import banco621
 import swift619
+import swift621
 from banco618 import WORK
 from camara619 import adjust, fingerprints, partial
 from decision617 import read
+from decision621 import restrict
 from evaluar618 import measures
 
 PLAN = {**banco619.PLAN, **swift619.PLAN}
@@ -24,6 +27,9 @@ WORLDS = {
 
 
 PLAN620 = {**banco619.PLAN620, **swift619.PLAN620}
+
+
+PLAN621 = {**banco621.PLAN, **swift621.PLAN}
 
 
 def read_bank(k, plan=PLAN):
@@ -54,10 +60,13 @@ def read_bank(k, plan=PLAN):
         out[name] = adjust(out["618"], x, broad=name == "619B")
         if np.any(np.isfinite(out[name]) & ~np.isfinite(out["618"])):
             raise ValueError("Corrección indebida de una abstención")
-    if k in PLAN620:
+    if k in PLAN620 or k in PLAN621:
         out["620"] = partial(out["618"], x)
         if np.any(np.isfinite(out["620"]) & ~np.isfinite(out["618"])):
             raise ValueError("Rescate no permitido en 620")
+    if k in PLAN621:
+        for mode in ("621", "621S"):
+            out[mode] = restrict(b, out["620"], old, new, mode)
     for name, d in out.items():
         verify(rows, d)
         if name != "612R":
@@ -66,7 +75,7 @@ def read_bank(k, plan=PLAN):
 
 
 def evaluate(cycle="619"):
-    plan = {"619": PLAN, "620": PLAN620}[cycle]
+    plan = {"619": PLAN, "620": PLAN620, "621": PLAN621}[cycle]
     key_l, key_t = "luz" + cycle, "tono" + cycle
     groups = {k: read_bank(k, plan) for k in plan}
     if [r["id"] for r in groups[key_l][0]] != [r["id"] for r in groups[key_t][0]]:
@@ -118,6 +127,13 @@ def evaluate(cycle="619"):
                     diferencia620=paired(rows, m["620"], m["618"]),
                     contra612R=paired(rows, m["620"], m["612R"]),
                 )
+            if cycle == "621":
+                for mode in ("621", "621S"):
+                    result[name][mode + "vs617S"] = measures(
+                        rows, m[mode], m["617S"], "617S"
+                    )
+                    result[name][mode + "cambio"] = paired(rows, m[mode], m["617S"])
+                    result[name][mode + "vs612R"] = paired(rows, m[mode], m["612R"])
             for key, r in stat.items():
                 a = r["tramos"]["todas"]
                 record = [
@@ -176,5 +192,5 @@ def evaluate(cycle="619"):
 if __name__ == "__main__":
     torch.set_num_threads(3)
     cli = argparse.ArgumentParser()
-    cli.add_argument("--ciclo", choices=("619", "620"), default="619")
+    cli.add_argument("--ciclo", choices=("619", "620", "621"), default="619")
     evaluate(cli.parse_args().ciclo)

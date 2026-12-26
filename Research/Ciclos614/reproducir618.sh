@@ -32,4 +32,8 @@ fi
 "$P" -Bu evaluar619.py --ciclo 620
 "$P" -Bu seleccion620.py "$B/Resultados620.json"
 "$P" -B visor620.py --salida "$B/Capilar620.html"
+"$P" -Bu banco621.py
+"$P" -Bu swift621.py
+"$P" -Bu evaluar619.py --ciclo 621
+"$P" -Bu comparar621.py
 bash reproducir618.sh --pruebas
