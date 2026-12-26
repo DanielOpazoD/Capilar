@@ -104,3 +104,11 @@ def adjust(d, features, broad=False):
     effort = ((p - a) / (b - a)).clip(0, 1)
     value = d + effort * shift.clip(0, 0.55)
     return np.where((value > 0) & (value <= 8), value, np.nan)
+
+
+def partial(d, features):
+    """620 amortigua el adelanto estimado para el reloj espacial al corregir 618."""
+    p, shift = correction(features)
+    effort = ((p - 0.94) / (0.995 - 0.94)).clip(0, 1)
+    value = d + effort * (0.5 * shift).clip(0, 0.30)
+    return np.where((value > 0) & (value <= 8), value, np.nan)

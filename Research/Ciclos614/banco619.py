@@ -1,7 +1,7 @@
 """Confirmación de 618 sin selección ni ajuste. Solo prepara entradas y predicciones.
 
-Usar entorno.sh y ejecutar banco619.py. La serie tono619 repite las familias
-de luz619 y no suma familias independientes al denominador.
+Usar entorno.sh y ejecutar banco619.py (por defecto 619) o banco619.py --ciclo 620.
+En cada ciclo tono repite las familias de luz sin sumar familias independientes.
 """
 
 import argparse
@@ -19,12 +19,19 @@ BANKS = {
     "luz619": (6903000, 768, "otrasLuces"),
 }
 PLAN = {**BANKS, "tono619": BANKS["luz619"]}
+PLAN620 = {
+    "control620": (7200000, 768, "general"),
+    "luz620": (7203000, 768, "otrasLuces"),
+}
+PLAN620["tono620"] = PLAN620["luz620"]
+PLANS = {619: PLAN, 620: PLAN620}
 
 
-def tone(work, workers):
-    start, count, _ = PLAN["tono619"]
-    reference = json.loads((work / "luz619.json").read_bytes())
-    folder = work / "tono619"
+def tone(work, workers, ciclo=619):
+    name, source = f"tono{ciclo}", f"luz{ciclo}"
+    start, count, _ = PLANS[ciclo][name]
+    reference = json.loads((work / f"{source}.json").read_bytes())
+    folder = work / name
     folder.mkdir(parents=True, exist_ok=True)
     rows = []
     with ProcessPoolExecutor(workers) as pool:
@@ -37,7 +44,7 @@ def tone(work, workers):
                 for k in ("z", "q", "pos")
             }
             filename = f"raw{offset:05}.npz"
-            with np.load(work / "luz619" / filename) as orig:
+            with np.load(work / source / filename) as orig:
                 for k in ("q", "pos"):
                     np.testing.assert_array_equal(raw[k], orig[k])
                 z = orig["z"]
@@ -47,15 +54,16 @@ def tone(work, workers):
             np.savez(folder / filename, **raw)
     if rows != reference:
         raise ValueError("La intervención alteró las referencias")
-    (work / "tono619.json").write_text(json.dumps(rows, allow_nan=False))
+    (work / f"{name}.json").write_text(json.dumps(rows, allow_nan=False))
 
 
-def generate(name, work=WORK, workers=3):
-    start, count, kind = PLAN[name]
+def generate(name, work=WORK, workers=3, ciclo=619):
+    start, count, kind = PLANS[ciclo][name]
+    paired = name == f"tono{ciclo}"
     label = work / f"{name}.json"
     if not label.is_file():
-        if name == "tono619":
-            tone(work, workers)
+        if paired:
+            tone(work, workers, ciclo)
         else:
             simular(name, start, count, kind, work=work, workers=workers)
     rows = json.loads(label.read_bytes())
@@ -64,7 +72,7 @@ def generate(name, work=WORK, workers=3):
         for i, row in enumerate(rows)
     ):
         raise ValueError("Faltan familias o se alteró el orden")
-    if name == "tono619" and rows != json.loads((work / "luz619.json").read_bytes()):
+    if paired and rows != json.loads((work / f"luz{ciclo}.json").read_bytes()):
         raise ValueError("Familias sin correspondencia")
     return rows
 
@@ -75,12 +83,14 @@ def main():
         "series", nargs="*", help="Por omisión se procesan las tres series"
     )
     cli.add_argument("--workers", type=int, default=3)
+    cli.add_argument("--ciclo", type=int, choices=PLANS, default=619)
     args = cli.parse_args()
-    names = args.series or PLAN
+    plan = PLANS[args.ciclo]
+    names = args.series or plan
     for name in names:
-        if name not in PLAN:
+        if name not in plan:
             cli.error(f"Serie desconocida {name}")
-        rows = generate(name, workers=args.workers)
+        rows = generate(name, workers=args.workers, ciclo=args.ciclo)
         baseline(name, rows, work=WORK, workers=args.workers)
         from inferir616 import infer
 

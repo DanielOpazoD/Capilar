@@ -1,0 +1,9 @@
+# Última confirmación · corrección parcial
+
+Los resultados de 619 se usan ahora como desarrollo. El corrector se entrenó sobre el desplazamiento del reloj de 615, mientras que 618 ya combina y corrige varios relojes. Por ello estudiamos aplicarle solo una fracción.
+
+Se ensayaron cuatro variantes en 619. Las rampas de activación fueron 0,88 a 0,98, 0,94 a 0,995, 0,97 a 0,995 y 0,90 a 0,99. Las tres primeras corrigen la mitad del desplazamiento con un máximo de 0,30 s y la última aplica 40 % con tope de 0,22 s. Usamos la segunda como compromiso. En desarrollo recuperó 23 aciertos bajo ajuste de cámara con el mismo número de aciertos en los otros tres bancos y un incremento de error inferior a 0,003 s en cada uno de estos. Los umbrales se aplican a una puntuación interna, sin interpretarla como probabilidad de una cámara real. No hay más búsquedas en las familias siguientes.
+
+Se repite la regla de [619](Criterio619.md) comparando 620 frente a 618. Se exigen cero falsas alarmas y anticipaciones nuevas frente a 612R en cada escenario, menor error común de 620 frente a 618 en tono620, aumento de error medio común de hasta 0,005 s en el escenario ordinario y mayor media de U2 entre ambos escenarios. Si 620 falla y 618 cumple el criterio de alarmas se conserva 618. Si ambos fallan ese criterio, el mejor balance entre las alternativas congeladas sin rescates y 612R decide la promoción. Se informan pérdidas de aciertos cerca de los 8 s. La rama 619 sigue en comparación, ya descartada como predeterminada. No se reabre la decisión con el banco inicial.
+
+Semillas del ensayo final desde 7200000 para la serie general y 7203000 para la de dos fuentes, 768 por serie. 48 perfiles Swift desde 75000. Se procesan las mismas 768 familias del segundo grupo con y sin adaptación de color. En cada escenario se incluye solo una de estas versiones.

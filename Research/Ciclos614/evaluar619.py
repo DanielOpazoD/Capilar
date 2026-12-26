@@ -1,5 +1,6 @@
 """Comparación adicional en familias nuevas, manteniendo el emparejamiento de tomas."""
 
+import argparse
 import csv
 import json
 import os
@@ -11,7 +12,7 @@ from evaluar612 import load, paired, verify
 import banco619
 import swift619
 from banco618 import WORK
-from camara619 import adjust, fingerprints
+from camara619 import adjust, fingerprints, partial
 from decision617 import read
 from evaluar618 import measures
 
@@ -22,8 +23,11 @@ WORLDS = {
 }
 
 
-def read_bank(k):
-    rows, b, _ = load(WORK, k, "612R", plan=PLAN)
+PLAN620 = {**banco619.PLAN620, **swift619.PLAN620}
+
+
+def read_bank(k, plan=PLAN):
+    rows, b, _ = load(WORK, k, "612R", plan=plan)
     with np.load(WORK / f"{k}_607.npz") as f:
         t, s, v = f["t"], f["score"], f["valid"]
     with np.load(WORK / f"{k}_indicadores.npz") as f:
@@ -50,6 +54,10 @@ def read_bank(k):
         out[name] = adjust(out["618"], x, broad=name == "619B")
         if np.any(np.isfinite(out[name]) & ~np.isfinite(out["618"])):
             raise ValueError("Corrección indebida de una abstención")
+    if k in PLAN620:
+        out["620"] = partial(out["618"], x)
+        if np.any(np.isfinite(out["620"]) & ~np.isfinite(out["618"])):
+            raise ValueError("Rescate no permitido en 620")
     for name, d in out.items():
         verify(rows, d)
         if name != "612R":
@@ -57,14 +65,15 @@ def read_bank(k):
     return rows, out
 
 
-def evaluate():
-    groups = {k: read_bank(k) for k in PLAN}
-    if [r["id"] for r in groups["luz619"][0]] != [
-        r["id"] for r in groups["tono619"][0]
-    ]:
+def evaluate(cycle="619"):
+    plan = {"619": PLAN, "620": PLAN620}[cycle]
+    key_l, key_t = "luz" + cycle, "tono" + cycle
+    groups = {k: read_bank(k, plan) for k in plan}
+    if [r["id"] for r in groups[key_l][0]] != [r["id"] for r in groups[key_t][0]]:
         raise ValueError("Escenas sin pareja")
-    models = list(groups["luz619"][1])
-    for name, keys in WORLDS.items():
+    models = list(groups[key_l][1])
+    for name, labels in WORLDS.items():
+        keys = [label.replace("619", cycle) for label in labels]
         rows = [row for k in keys for row in groups[k][0]]
         m = {
             label: np.concatenate([groups[k][1][label] for k in keys])
@@ -74,7 +83,7 @@ def evaluate():
             verify(rows, d)
         groups[name] = rows, m
     result = {}
-    with (WORK / "Resumen619.csv").open("w", newline="") as f:
+    with (WORK / f"Resumen{cycle}.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
             [
@@ -103,6 +112,12 @@ def evaluate():
                 "diferencia619": paired(rows, m["619"], m["618"]),
                 "diferencia618": paired(rows, m["618"], m["612R"]),
             }
+            if cycle == "620":
+                result[name].update(
+                    cambio620=measures(rows, m["620"], m["618"], "618"),
+                    diferencia620=paired(rows, m["620"], m["618"]),
+                    contra612R=paired(rows, m["620"], m["612R"]),
+                )
             for key, r in stat.items():
                 a = r["tramos"]["todas"]
                 record = [
@@ -137,10 +152,10 @@ def evaluate():
                     *[round(x, 4) if type(x) is float else x for x in record],
                     flush=True,
                 )
-    with (WORK / "Predicciones619.csv").open("w", newline="") as f:
+    with (WORK / f"Predicciones{cycle}.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["serie", "id", "grupo", "caso", "T90", "tardio", *models])
-        for k in PLAN:
+        for k in plan:
             rows, m = groups[k]
             for i, row in enumerate(rows):
                 w.writerow(
@@ -153,11 +168,13 @@ def evaluate():
                         ],
                     ]
                 )
-    (WORK / "Resultados619.json").write_text(
+    (WORK / f"Resultados{cycle}.json").write_text(
         json.dumps(result, allow_nan=False, indent=2) + "\n"
     )
 
 
 if __name__ == "__main__":
     torch.set_num_threads(3)
-    evaluate()
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--ciclo", choices=("619", "620"), default="619")
+    evaluate(cli.parse_args().ciclo)
