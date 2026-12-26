@@ -176,11 +176,11 @@ def evaluate(name, meta, out, score, d):
     }
 
 
-def write(results):
-    (WORK / "Resultados606.json").write_text(
+def write(results, suffix="606"):
+    (WORK / f"Resultados{suffix}.json").write_text(
         json.dumps(results, indent=2, allow_nan=False) + "\n"
     )
-    with (WORK / "Resumen606.csv").open("w", newline="") as f:
+    with (WORK / f"Resumen{suffix}.csv").open("w", newline="") as f:
         w = None
         for bank, r in results.items():
             for m, a in r["modelos"].items():
