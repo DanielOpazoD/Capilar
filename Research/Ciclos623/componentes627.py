@@ -53,7 +53,7 @@ def study(module, device):
                 ensure_ascii=False,
             )
     else:
-        (WORK / "Luz627.json").write_text(
+        (WORK / "CambioLuz627.json").write_text(
             json.dumps(report, allow_nan=False, indent=2) + "\n"
         )
 

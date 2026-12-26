@@ -177,14 +177,27 @@ class Procedencia(unittest.TestCase):
             "model": frozen["red624.py"],
             "input": frozen["sim624.zip"],
         }
+        self.assertEqual(runs["cycle"], 624)
+        self.assertEqual(runs["networks"], 4)
         self.assertEqual(runs["sources"], expected)
         self.assertTrue(runs["verified"])
+        steps = presentations = 0
         for i in range(4):
             with self.subTest(index=i):
                 file = CLOUD / f"pesos/color{i}.npz"
                 info = json.loads(file.with_suffix(".json").read_bytes())
                 self.assertEqual(info["index"], i)
+                self.assertEqual((info["group"], info["worker"]), divmod(i, 2))
                 self.assertEqual(info["supervised"], bool(i))
+                # 0 y 1 son la ablación pareada. 2 y 3 reciben familias distintas.
+                replica = max(i - 1, 0)
+                self.assertEqual(info["first"], 8000000 + 7000 * replica)
+                self.assertEqual(info["seed"], 91624 + replica)
+                self.assertEqual(info["families"], 6144)
+                self.assertEqual(info["batch"], 128)
+                self.assertEqual(info["steps"], 10600)
+                steps += info["steps"]
+                presentations += info["steps"] * info["batch"]
                 self.assertEqual({k: info[k] for k in expected}, expected)
                 self.assertEqual(
                     info["sha256"], hashlib.sha256(file.read_bytes()).hexdigest()
@@ -192,6 +205,8 @@ class Procedencia(unittest.TestCase):
                 with np.load(file, allow_pickle=False) as f:
                     model = repeat(Joint)
                     model.load_state_dict({k: torch.from_numpy(f[k]) for k in f})
+        self.assertEqual(runs["steps"], steps)
+        self.assertEqual(runs["presentations"], presentations)
 
 
 if __name__ == "__main__":
