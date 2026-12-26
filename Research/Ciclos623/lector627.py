@@ -26,6 +26,16 @@ CURRENT = "629"
 def predict(z, q, pos, mode=CURRENT):
     if mode not in MODES:
         raise ValueError("Lector desconocido")
+    return process(z, q, pos, mode, choose)
+
+
+def choose(a, f, args, parts, mode):
+    rule = decision628 if mode in decision628.MODES else decision626
+    return rule.read(a, f, mode)[0], parts, {}
+
+
+def process(z, q, pos, mode, decide):
+    """Controles y evidencia compartidos por los lectores de una sola toma."""
     if not (np.isfinite(z).all() and np.isfinite(q).all()):
         return None, None, None, "Color o textura incompletos", None
     evidence = evidence607(z, q, pos)
@@ -40,9 +50,9 @@ def predict(z, q, pos, mode=CURRENT):
     previous = spatial(*args, camera=True)
     a = reference(t, s, v, old, previous)
     f, parts = network(*args)
-    rule = decision628 if mode in decision628.MODES else decision626
-    d = rule.read(a, f, mode)[0]
+    d, parts, detail = decide(a, f, args, parts, mode)
     info = {
+        **detail,
         "decision621": "con cifra" if np.isfinite(a["b"][0]) else "sin cifra",
         "dispersionRelojes_s": float(f["dt"][0]),
         "interpretacion": "El desacuerdo entre redes no es un intervalo de confianza.",
@@ -73,6 +83,10 @@ def write_components(path, z, parts):
 def analyze(doc, release_us, mode=CURRENT, csv_file=None, components=None):
     if mode not in MODES:
         raise ValueError("Modo desconocido")
+    return analyze_with(doc, release_us, mode, csv_file, components, predict, "Red 624")
+
+
+def analyze_with(doc, release_us, mode, csv_file, components, predictor, source):
     if not isinstance(doc, dict):
         raise TypeError("Se requiere el JSON de Directa 570")
     paths = [x.resolve() for x in (csv_file, components) if x is not None]
@@ -83,7 +97,7 @@ def analyze(doc, release_us, mode=CURRENT, csv_file=None, components=None):
     z, q, pos, why = signals(doc, release_us)
     t = color = parts = info = None
     if not why:
-        t, color, parts, why, info = predict(z, q, pos, mode)
+        t, color, parts, why, info = predictor(z, q, pos, mode)
     result = {
         "lector": mode,
         "estado": "sin cifra" if t is None else "estimación experimental",
@@ -102,24 +116,24 @@ def analyze(doc, release_us, mode=CURRENT, csv_file=None, components=None):
     if components is not None and parts is not None:
         write_components(components, z, parts)
         result["origenComponentes"] = (
-            "Red 624. Contraste medio de 13 zonas en 22·Δlog(R/G). El entorno incluye iluminación, reflejos, movimiento y ruido."
+            f"{source}. Contraste medio de 13 zonas en 22·Δlog(R/G). El entorno incluye iluminación, reflejos, movimiento y ruido."
         )
         result["muestrasComponentes"] = 101
     return result
 
 
-if __name__ == "__main__":
+def main(default=CURRENT, modes=MODES, analyze_one=analyze):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archivo", type=Path)
     cli.add_argument("--retirada-us", type=int, required=True)
-    cli.add_argument("--modo", default=CURRENT, choices=MODES)
+    cli.add_argument("--modo", default=default, choices=modes)
     cli.add_argument("--guardar-color", type=Path)
     cli.add_argument("--guardar-componentes", type=Path)
     cli.add_argument("--referencia-s", type=float)
     args = cli.parse_args()
     try:
         doc = json.loads(args.archivo.read_bytes())
-        result = analyze(
+        result = analyze_one(
             doc,
             args.retirada_us,
             args.modo,
@@ -136,3 +150,7 @@ if __name__ == "__main__":
         )
     except (OSError, TypeError, ValueError) as exc:
         cli.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
