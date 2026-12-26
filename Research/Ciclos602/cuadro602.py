@@ -1,6 +1,7 @@
 """Nuevas capturas simuladas a través del extractor de la app, en macOS."""
 
 from pathlib import Path
+
 import nativo600
 import replica600
 

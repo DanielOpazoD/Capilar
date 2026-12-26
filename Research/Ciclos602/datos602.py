@@ -2,12 +2,13 @@
 
 import json
 import sys
-from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
 import numpy as np
+from desafio594 import family as alternate
 from dominio596 import family as camera
 from fisica590 import family as optical
-from desafio594 import family as alternate
 
 HERE = Path(__file__).resolve().parent
 WORK = HERE.parents[1] / "build/ciclos602"
@@ -48,15 +49,15 @@ def generate(item):
         assert len(path) == 101 and np.isfinite(path).all()
         assert i in (0, 7) or path.max() < 0.90
         rows.append(
-            dict(
-                id=f"{seed}.{i}",
-                grupo=seed,
-                caso=k,
-                verdad=float(d) if d else None,
-                tardio=float(np.interp(0.90, path, np.arange(101) / 10))
+            {
+                "id": f"{seed}.{i}",
+                "grupo": seed,
+                "caso": k,
+                "verdad": float(d) if d else None,
+                "tardio": float(np.interp(0.90, path, np.arange(101) / 10))
                 if k == "pendiente" and path[-1] >= 0.90
                 else None,
-            )
+            }
         )
     out = {
         k: np.stack([r[j] for r in fam]).astype("f")

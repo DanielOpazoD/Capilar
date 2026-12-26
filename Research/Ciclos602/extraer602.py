@@ -3,8 +3,10 @@
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 from banco596 import spatial
+
 from datos602 import WORK
 from huella602 import huella
 
@@ -47,10 +49,10 @@ def fromswift(name, folder):
 
 
 def original(x):
+    from confianza601 import passive
+    from decision598 import combine, criterion, evidence, measure
     from fisica598 import optics
     from inferir597 import ensembles
-    from decision598 import criterion, measure, evidence, combine
-    from confianza601 import passive
 
     p = combine(ensembles(x), criterion()["grupo"])
     q = optics(x)
@@ -73,15 +75,15 @@ def original(x):
             q["a"],
         ]
     )
-    return dict(
-        f=np.nan_to_num(f).clip(-50, 50).astype("f"),
-        net=e["net"],
-        score=s,
-        base=base,
-        c600=d,
-        valid=valid,
-        err=e["err"],
-    )
+    return {
+        "f": np.nan_to_num(f).clip(-50, 50).astype("f"),
+        "net": e["net"],
+        "score": s,
+        "base": base,
+        "c600": d,
+        "valid": valid,
+        "err": e["err"],
+    }
 
 
 def frozen(path):
