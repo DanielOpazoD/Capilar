@@ -13,8 +13,13 @@ from medicion601 import NEAR
 from nativo594 import read as signals
 from reconstruir610 import restore
 
-from decision617 import MODES, read
+from camara619 import adjust, partial
+from decision617 import MODES as INITIAL
+from decision617 import read
 from inferir616 import predict as network
+
+CAMERA = ("619", "619B", "620")
+MODES = INITIAL + CAMERA
 
 
 def predict(z, q, pos, mode="618"):
@@ -26,14 +31,22 @@ def predict(z, q, pos, mode="618"):
     clean = curves["red"][0]
     if not v[0]:
         return None, clean, "Calidad, duración o concordancia insuficientes", None
-    n = network(z[None], q[None], pos[None])
-    d = read(t, s, v, o, n, mode)[0]
+    n = network(z[None], q[None], pos[None], camera=mode in CAMERA)
+    original = read(t, s, v, o, n, "618" if mode in CAMERA else mode)
+    if mode == "620":
+        d = partial(original, n["camera"])[0]
+    elif mode in CAMERA:
+        d = adjust(original, n["camera"], broad=mode == "619B")[0]
+    else:
+        d = original[0]
     prior = decide(t, s, v, o, "612R")[0]
     annotation = {
         "decisionAnterior": "con cifra" if np.isfinite(prior) else "sin cifra",
         "dispersionRelojes_s": float(n["dt"][0]),
         "interpretacion": "La dispersión entre tres redes no es un intervalo de confianza.",
     }
+    if mode in CAMERA and np.isfinite(d):
+        annotation["ajusteCamara_s"] = float(d - original[0])
     if not np.isfinite(d):
         return (
             None,

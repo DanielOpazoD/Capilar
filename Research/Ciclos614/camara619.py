@@ -17,6 +17,11 @@ def fingerprints(z, q, pos, device="cpu"):
         *[torch.as_tensor(a, dtype=torch.float32, device=device) for a in (z, q, pos)]
     )
     out = [network(i, device)(x) for i in (1, 2, 3)]
+    return compact_signal(x, out).cpu().numpy()
+
+
+@torch.no_grad()
+def compact_signal(x, out):
     t = torch.stack([o[2] for o in out], 1)
     prob = torch.stack([o[1].softmax(1) for o in out], 1).mean(1)
     avg = t.mean(1)
@@ -48,13 +53,13 @@ def fingerprints(z, q, pos, device="cpu"):
         2,
     ).clamp(-3, 3)
     # Diez ventanas temporales, complementadas con un promedio junto al cruce.
-    bins = optical[:, 1:].reshape(len(z), 10, 10, -1).mean(2)
+    bins = optical[:, 1:].reshape(len(x), 10, 10, -1).mean(2)
     near = (prob[:, :, None] * optical).sum(1)
     compact = torch.stack(
         (avg, t.std(1, unbiased=False), start[:, 0], prob.max(1).values), 1
     )
     x = torch.cat((compact, near, bins.flatten(1)), 1)
-    return x.cpu().numpy()
+    return x
 
 
 class Adaptation(nn.Module):

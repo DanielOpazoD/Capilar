@@ -45,7 +45,7 @@ def network(index, device):
 
 
 @torch.no_grad()
-def predict(z, q, pos, device="cpu", ablation=False):
+def predict(z, q, pos, device="cpu", ablation=False, camera=False):
     a = describe(
         *[
             torch.from_numpy(np.ascontiguousarray(v, dtype=np.float32)).to(device)
@@ -88,6 +88,10 @@ def predict(z, q, pos, device="cpu", ablation=False):
         "angle": a[:, :, 80:84].abs().mean((1, 2)),
         "drift": (a[:, 90:, :3].mean(1) - a[:, 70:80, :3].mean(1)).norm(dim=1),
     }
+    if camera:
+        from camara619 import compact_signal
+
+        features["camera"] = compact_signal(a, values)
     if ablation:
         base = network(0, device)(a)
         features.update(

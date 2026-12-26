@@ -14,6 +14,7 @@ from camara619 import adjust, fingerprints
 from decision617 import read
 from evaluar618 import PLAN
 from evaluar619 import PLAN as RETEST
+from evaluar619 import PLAN620
 from inferir616 import CHECK, HERE, WORK
 from lector618 import analyze, predict
 from visor618 import _validate
@@ -31,14 +32,14 @@ class Regression(unittest.TestCase):
 
     def test_partitions(self):
         used = set()
-        for k in list(PLAN) + list(RETEST):
+        for k in list(PLAN) + list(RETEST) + list(PLAN620):
             with self.assertRaises(ValueError):
                 ajustar616.read(k)
             with self.assertRaises(ValueError):
                 list(aprender619.data(k))
             if k.startswith("tono"):
                 continue
-            start, count, _ = (PLAN | RETEST)[k]
+            start, count, _ = (PLAN | RETEST | PLAN620)[k]
             ids = set(range(start, start + count))
             self.assertFalse(used & ids)
             used |= ids
@@ -102,6 +103,31 @@ class Regression(unittest.TestCase):
         ):
             r = adjust(d, None)
         np.testing.assert_allclose(r, [np.nan, np.nan, 6.0, 3.65], equal_nan=True)
+
+    def test_partial_correction(self):
+        from camara619 import partial
+
+        t = np.array([np.nan, 7.91, 7.0, 3.0, 4.0])
+        mock = (
+            np.array([1.0, 1.0, 0.94, 1.0, 1.0]),
+            np.array([0.4, 0.4, 0.5, 0.9, 0.14]),
+        )
+        with patch("camara619.correction", return_value=mock):
+            result = partial(t, None)
+        np.testing.assert_allclose(
+            result, [np.nan, np.nan, 7.0, 3.3, 4.07], equal_nan=True
+        )
+
+    def test_cached_inference(self):
+        from nativo594 import read as signals
+
+        from inferir616 import predict as features
+
+        z, q, pos, reason = signals(json.loads(CAMERA.read_bytes()), 4_000_000)
+        self.assertFalse(reason)
+        args = z[None], q[None], pos[None]
+        n = features(*args, camera=True)
+        np.testing.assert_allclose(n["camera"], fingerprints(*args), atol=0.00001)
 
     def test_viewer(self):
         _validate(
