@@ -7,6 +7,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -98,6 +99,28 @@ class Supervision(unittest.TestCase):
             torch.testing.assert_close(a[0], a[3], atol=2e-5, rtol=2e-5)
             torch.testing.assert_close(a[0], b[6], atol=2e-5, rtol=2e-5)
 
+    def test_lote_con_entradas_incompletas(self):
+        import inferir625
+
+        # Pesos locales aleatorios para ejercitar el lector sin usar la reserva.
+        with torch.random.fork_rng(devices=[]):
+            torch.manual_seed(625)
+            nets = [Joint().eval() for _ in range(4)]
+        z, q, pos = [v.numpy().copy() for v in self.obs]
+        z[2, -1] = np.nan
+        q[4] = np.nan
+        with patch.object(inferir625, "network", side_effect=lambda i, dev: nets[i]):
+            a, u = inferir625.predict(z[:1], q[:1], pos[:1], ablation=True)
+            b, v = inferir625.predict(z, q, pos, ablation=True)
+        self.assertTrue(a["ok"][0])
+        np.testing.assert_array_equal(np.flatnonzero(~b["ok"]), [2, 4])
+        for k in a:
+            with self.subTest(predictor=k):
+                np.testing.assert_allclose(a[k][0], b[k][0], atol=3e-5, rtol=3e-5)
+                np.testing.assert_allclose(b[k][0], b[k][3], atol=3e-5, rtol=3e-5)
+        np.testing.assert_allclose(u[0], v[0], atol=3e-5, rtol=3e-5)
+        np.testing.assert_allclose(v[0], v[3], atol=3e-5, rtol=3e-5)
+
     def test_entrenamiento_cpu(self):
         from nube.entrenar624 import train
 
@@ -122,6 +145,23 @@ class Supervision(unittest.TestCase):
 
 
 class Procedencia(unittest.TestCase):
+    def test_reserva_fuera_del_ajuste(self):
+        import ajustar625
+        from referencia625 import CHECK, FIT, TEST
+
+        self.assertTrue(set(FIT).isdisjoint(CHECK + TEST))
+        self.assertTrue(set(CHECK).isdisjoint(TEST))
+        # Incluso ante un error de programación impedir abrir las etiquetas.
+        with patch.object(
+            Path, "read_bytes", side_effect=AssertionError("Acceso indebido")
+        ):
+            for bank in CHECK + TEST:
+                with self.assertRaises(ValueError):
+                    ajustar625.load(bank)
+            for bank in TEST:
+                with self.assertRaises(ValueError):
+                    ajustar625.read(bank)
+
     def test_fuentes(self):
         with tempfile.TemporaryDirectory() as d:
             actual = pack(Path(d))
