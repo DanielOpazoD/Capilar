@@ -100,9 +100,9 @@ def main():
     try:
         doc = json.loads(a.archivo.read_bytes())
         if not isinstance(doc, dict):
-            raise ValueError("Se requiere Directa 570 en formato JSON")
+            raise TypeError("Se requiere Directa 570 en formato JSON")
         result = audit(analyze(doc, a.retirada_us, a.modo), a.referencia_s)
-    except (OSError, ValueError) as e:
+    except (OSError, TypeError, ValueError) as e:
         cli.error(str(e))
     print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
 

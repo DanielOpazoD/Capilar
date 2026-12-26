@@ -49,4 +49,4 @@ bash preparar602.sh "${first[@]}" "${second[@]}"
 "$P" -Bu pares607.py "${first[@]}" "${second[@]}"
 "$P" -Bu evaluar606.py
 "$P" -Bu evaluar607.py
-"$P" -B -m unittest pruebas607 pruebas_huella602 pruebas_transferencia602
+"$P" -B -m unittest pruebas607 pruebas_huella602 pruebas_transferencia602 pruebas_selector607

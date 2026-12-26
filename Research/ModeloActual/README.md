@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**588B** es el modelo actual por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**607** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -33,11 +33,18 @@ Se mantiene 588B como referencia global. En las [cuatro series emparejadas](../C
 
 En siete bancos históricos, 588B conserva más aciertos y evita miles de falsas alarmas frente a 600. Son pruebas deliberadas de ambigüedad con muchas señales pasivas duplicadas. En la serie Swift de 48 perfiles, 600 y el modo estricto sí consiguieron cifras donde 594 se abstenía. Los resultados se repiten en otros 32 perfiles. El modo estricto reduce mucho la cobertura y persisten falsos positivos al cambiar de simulador. Se conservan los [lectores experimentales](../Ciclos596/lector600.py) para evaluar exportaciones del iPhone. El selector general continúa apuntando a 588B.
 
+## Decisión tras 602–607
+
+Para la cámara del iPhone sin accesorios se elige **607**. En [cuatro pruebas sintéticas nuevas](../Ciclos602/README.md), frente a 600, la cobertura pasó de 34,5 % a 39,0 %. En los casos que ambos midieron el error absoluto medio bajó de 0,114 a 0,099 s. Se evitaron 211 falsas alarmas y aparecieron 47 nuevas. Bajo iluminación cambiante hubo cuatro alarmas más. Frente al candidato 606 se sacrificaron 68 aciertos a cambio de 52 alarmas menos. No se ha comprobado esta mejora en pacientes.
+
+El selector usa 607 para el JSON de Directa 570 y 588B para el NPZ de dos luces. En los siete bancos históricos 588B mantiene una ventaja de 70 aciertos y evita 4.071 falsas alarmas netas frente a 607. [Comparación interactiva](../Ciclos602/Capilar607.html).
+
 ## Ejecución
 
-Desde la raíz de Capilar, la primera instrucción consulta la referencia. El ejemplo requiere NumPy y PyTorch.
+Desde la raíz de Capilar, la primera instrucción consulta la referencia. Los ejemplos requieren NumPy y PyTorch. En el último comando, 4000000 corresponde al instante de retirada en microsegundos del ejemplo. En otra grabación hay que usar su propia marca cameraUS.
 
 ```bash
 python3 Research/ModeloActual/actual.py
 python3 Research/ModeloActual/actual.py Research/Ciclos584/ejemplos/llega.npz
+python3 -B Research/ModeloActual/actual.py Research/Ciclos590/ejemplos/par-identico.json --retirada-us 4000000
 ```

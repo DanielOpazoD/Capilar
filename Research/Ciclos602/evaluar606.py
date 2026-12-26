@@ -107,7 +107,7 @@ def paired(meta, d, b):
                 100 * f / nf,
                 100 * l / nl,
                 100 * ((2 * h - m) / n - 2 * (f / nf + l / nl)),
-                s / np.maximum(1, j),
+                np.divide(s, j, out=np.full_like(s, np.nan), where=j > 0),
             ]
         )
 
@@ -116,7 +116,13 @@ def paired(meta, d, b):
     for _ in range(20):
         ids = rng.integers(len(cluster), size=(100, len(cluster)))
         trials.append(metric(cluster[ids].sum(1)))
-    ci = np.quantile(np.concatenate(trials), [0.025, 0.975], axis=0)
+    # Si no hay suficientes familias con cifra común, omitir el intervalo de
+    # error emparejado. Un remuestreo sin casos compartidos carece de MAE.
+    supported = np.unique(inv[common]).size >= 20
+    draws = np.concatenate(trials)
+    if not supported:
+        draws[:, -1] = 0
+    ci = np.nanquantile(draws, [0.025, 0.975], axis=0)
     return {
         k: v.tolist()
         for k, v in zip(
@@ -124,7 +130,7 @@ def paired(meta, d, b):
             np.vstack([metric(cluster.sum(0)[None]), ci]).T,
             strict=True,
         )
-        if k != "maeComun" or common.any()
+        if k != "maeComun" or supported
     }
 
 

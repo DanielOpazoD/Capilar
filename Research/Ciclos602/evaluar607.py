@@ -63,6 +63,7 @@ def summarize(key, meta, out, clock, score):
 
 def main():
     results = {}
+    pool = []
     cols = [
         "600",
         "600estricto",
@@ -89,6 +90,8 @@ def main():
             meta, out, clock, score = collect(key)
             assert len({r["id"] for r in meta}) == len(clock) == len(meta)
             results[key] = summarize(key, meta, out, clock, score)
+            if key in NEW:
+                pool.append((meta, out, clock, score))
             for i, r in enumerate(meta):
                 w.writerow(
                     [
@@ -105,6 +108,19 @@ def main():
                         ],
                     ]
                 )
+    if len(pool) == len(NEW):
+        shared = [k for k in cols if all(k in x[1] for x in pool)]
+        meta = [r for piece in pool for r in piece[0]]
+        assert len({r["grupo"] for r in meta}) == 3072
+        out = {k: np.concatenate([x[1][k] for x in pool]) for k in shared}
+        results["total"] = summarize(
+            "total",
+            meta,
+            out,
+            np.concatenate([x[2] for x in pool]),
+            np.concatenate([x[3] for x in pool]),
+        )
+        results["total"].update(independiente=True, agregado=True)
     write(results, "607")
 
 

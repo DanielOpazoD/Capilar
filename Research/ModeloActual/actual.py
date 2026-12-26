@@ -15,34 +15,66 @@ ACTUAL = {
     "compatibleConDirecta570": False,
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
+    "directa570": {
+        "modelo": "607",
+        "lector": "Ciclos602/lector607.py",
+        "entrada": "Exportación JSON de Directa 570 con --retirada-us",
+        "comparacion": "../Ciclos602/Resumen607.csv",
+    },
 }
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("archivo", nargs="?", type=Path, help=ACTUAL["entrada"])
+    cli.add_argument(
+        "archivo",
+        nargs="?",
+        type=Path,
+        help="Señal NPZ de dos luces o JSON de Directa 570",
+    )
+    cli.add_argument(
+        "--retirada-us",
+        type=int,
+        help="Instante del primer movimiento de retirada en el reloj de la cámara",
+    )
     args = cli.parse_args()
     if args.archivo is None:
+        if args.retirada_us is not None:
+            cli.error("Falta el archivo de Directa 570")
         print(json.dumps(ACTUAL, ensure_ascii=False, indent=2))
         return
-    if not args.archivo.is_file() or args.archivo.suffix.lower() != ".npz":
-        cli.error("Se requiere un " + ACTUAL["entrada"])
+    if not args.archivo.is_file():
+        cli.error("No se encontró el archivo")
+    extension = args.archivo.suffix.lower()
+    if extension == ".json":
+        if args.retirada_us is None:
+            cli.error("Directa 570 requiere --retirada-us")
+        spec = ACTUAL["directa570"]
+        deps = (602, 601, 596, 590, 584, 576, 570, 564)
+        flags = ["--retirada-us", str(args.retirada_us), "--modo", spec["modelo"]]
+    elif extension == ".npz":
+        if args.retirada_us is not None:
+            cli.error("El formato NPZ ya comienza en la retirada")
+        spec = ACTUAL
+        deps = (584, 576, 570, 564)
+        flags = ["--version", spec["modelo"]]
+    else:
+        cli.error("Se requiere un archivo NPZ de dos luces o JSON de Directa 570")
     env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join(
-        str(ROOT / f"Ciclos{i}") for i in (584, 576, 570, 564)
-    )
-    subprocess.run(
+    env["PYTHONPATH"] = os.pathsep.join(str(ROOT / f"Ciclos{i}") for i in deps)
+    process = subprocess.run(
         [
             sys.executable,
             "-B",
-            str(ROOT / ACTUAL["lector"]),
+            str(ROOT / spec["lector"]),
             str(args.archivo.resolve()),
-            "--version",
-            ACTUAL["modelo"],
+            *flags,
         ],
         env=env,
-        check=True,
+        check=False,
     )
+    if process.returncode:
+        raise SystemExit(process.returncode)
 
 
 if __name__ == "__main__":

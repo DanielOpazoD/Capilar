@@ -4,6 +4,8 @@ Aplicación experimental para macOS 14 o posterior con Apple Silicon. Funciona l
 
 ## Modelo actual de investigación
 
+**Capilar 607** es el lector de laboratorio elegido para las exportaciones de Directa 570 del iPhone sin accesorios. Requiere la marca de retirada anotada. En [cuatro series nuevas simuladas](Research/Ciclos602/README.md) consiguió 1.281 aciertos frente a 1.119 de 600 sobre 3.328 recuperaciones. Las falsas alarmas bajaron de 417 a 253 en 18.720 controles, aunque 47 fueron nuevas. [Explorar los resultados por duración, iluminación y tipo de captura](Research/Ciclos602/Capilar607.html).
+
 **Capilar 588B** es la [referencia global del laboratorio](Research/ModeloActual/README.md). Se actualiza cuando otro candidato ofrece una mejora global clara, aunque tenga pérdidas pequeñas en algunas áreas. El [selector del modelo actual](Research/ModeloActual/actual.py) permite consultar y ejecutar la referencia. 588B requiere dos luces moduladas simuladas. El [estudio 596–600](Research/Ciclos596/README.md) continuó el entrenamiento de [594](Research/Ciclos590/README.md) para la captura sin accesorios. [Comparar los lectores por tipo de señal y duración](Research/Ciclos596/Capilar600.html). El ensayo no cambia el motor del teléfono.
 
 La [evaluación de Capilar 601](Research/Ciclos601/README.md) compara el margen de 0,50 s con una tolerancia proporcional, separa las falsas detecciones del error de tiempo y estima la confianza en cada evento simulado. [Explorar los resultados y probar otros tiempos](Research/Ciclos601/Capilar601.html).
