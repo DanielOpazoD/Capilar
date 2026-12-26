@@ -2,8 +2,9 @@
 
 import json
 
-from ajustar616 import CHECK, FIT, HERE, read
 from decision611 import decide
+
+from ajustar616 import CHECK, FIT, HERE, read
 from decision617 import MODES
 from decision617 import read as candidate
 from evaluar618 import measures

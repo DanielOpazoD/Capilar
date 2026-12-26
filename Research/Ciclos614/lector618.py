@@ -6,7 +6,6 @@ from pathlib import Path
 
 import numpy as np
 from decision611 import decide
-from decision617 import MODES, read
 from lector601 import audit
 from lector607 import evidence607
 from lector612 import NOTICE, export
@@ -14,6 +13,7 @@ from medicion601 import NEAR
 from nativo594 import read as signals
 from reconstruir610 import restore
 
+from decision617 import MODES, read
 from inferir616 import predict as network
 
 
