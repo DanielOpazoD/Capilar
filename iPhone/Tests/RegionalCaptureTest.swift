@@ -31,7 +31,9 @@ enum RegionalTests {
       guard let base = CVPixelBufferGetBaseAddress(pixel) else { throw ErrorCase.check("Píxeles") }
       let row = CVPixelBufferGetBytesPerRow(pixel)
       let rise = Double(i%60)
-      let change = Int((Double(levels)*max(0,1-abs(rise-30)/22)).rounded())
+      let distance = abs(rise - 30.0)
+      let fraction = max(0.0, 1.0 - distance / 22.0)
+      let change = Int((Double(levels) * fraction).rounded())
       // El cuarto ensayo usa el mismo ruido y un estímulo fraccional.
       // El cuantizador de 8 bits recibe un tramado uniforme reproducible.
       let residual = max(floor ?? 0, exp(-log(10)*Double(i)/(30*7.64)))
