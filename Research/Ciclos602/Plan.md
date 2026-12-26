@@ -1,0 +1,17 @@
+# 602–606 · Plan antes de consultar las pruebas
+
+**Hipótesis.** El cambio de orientación de la señal cromática respecto de su huella inicial, su relación con la textura y la dinámica espacial de los 13 centros pueden separar algunos cambios de luz de la recuperación. Una curva de color media puede ocultar estas diferencias.
+
+1. 602. Reconstruir la huella de 13 centros frente a 8 testigos, el desplazamiento de la sombra, la curvatura, la textura y las desviaciones cromáticas. Reservar una óptica de transferencia con detención suave, además de cuadros Swift nuevos.
+2. 603. Aprender la estructura del cambio de color y del gradiente, incluidos los residuos de un modelo espacial cuadrático. Comparar una red con las señales previas, otra con la huella y otra que use las desviaciones del modelo.
+3. 604. Aprender a separar llegada, recuperación detenida, mixta, óptica y tardía. Entrenar una corrección del reloj y estimar la probabilidad de error de más de medio segundo. Nunca ofrecer como entrada la posición de la escena, la familia, el tiempo verdadero, el estado latente ni las dos luces auxiliares.
+4. 605. Seleccionar variantes, combinaciones, correcciones y puntos de operación usando solo aprende, valida, ajusta y los 16 perfiles piloto de 600. Puede haber varias iteraciones de desarrollo. Congelar la regla antes del examen. Buscar una variante general con un mejor balance de cifras acertadas y falsas alarmas, y un modo más específico. Comparar con 600 con cobertura o FP equivalentes.
+5. 606. Examinar una vez las familias nuevas, las intervenciones de transferencia y los controles anteriores. Conservar los pesos ante resultados adversos y no ajustar con sus desenlaces.
+
+## Diseño
+
+Las semillas de cada serie figuran en datos602.py. Las tres particiones de desarrollo incluyen un 10 % esperado de familias del simulador alternativo, con una copia de cada llegada exactamente igual a un control óptico. Dos observaciones idénticas deben producir decisiones idénticas. El entrenamiento no usará una pérdida que ordene de forma contradictoria esos pares. Ningún ajuste con la reserva 2.1.5.
+
+Exámenes congelados independientes de las 5.120 familias de entrenamiento, 768 de validación y 1.024 de elección de regla. Principal de 2.048 familias, difícil de 1.024, réplica de 1.024, 512 alternativas con ambigüedad exacta, 768 del nuevo simulador de transferencia y 64 perfiles de cuadros Swift por el extractor de la app en Mac. Se conservan las tomas perdidas en los denominadores. Cada familia tiene una llegada, seis controles y un cruce tardío, salvo los perfiles Swift con tres llegadas y otros tipos de control. Los siete bancos anteriores de 588 son una prueba retrospectiva de ambigüedad. Se usará 588B solo cuando se disponga de sus entradas.
+
+Informar aciertos estrictos (error inferior a 0,50 s), flexibles (máximo de 0,50 s y 10 % del tiempo verdadero), crédito gradual de 601, cobertura, error medio de las cifras y en casos comunes, anticipaciones y falsas alarmas nuevas y evitadas. Comparar por familia con remuestreo emparejado. Como en 600, el balance de recuentos es aciertos menos errores en cifras menos dos veces la suma de falsos y anticipaciones. Examinar también las tasas por clase y la sensibilidad al coste. La promoción considera el balance en las distintas fuentes y la política de ModeloActual. Evitar llamar validación clínica o mejora de la app a resultados de simulación.
