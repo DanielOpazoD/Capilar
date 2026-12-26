@@ -19,7 +19,8 @@ MODES = ("606", "606S", "607", "607S")
 NOTICE = "Investigación en simulación. Las probabilidades de 601 pueden fallar con otra iluminación. Sin validación clínica."
 
 
-def predict_signal(z, q, pos, mode):
+def evidence607(z, q, pos, mode="607"):
+    """Señal previa al umbral, compartida por los lectores retrospectivos."""
     from experto604 import features
     from experto604 import predict as expert
     from pares607 import predict as compare
@@ -31,7 +32,7 @@ def predict_signal(z, q, pos, mode):
     r = original(a[:, :, :32])
     c = trace(z)[None]
     if not r["valid"][0]:
-        return None, None, None
+        return None
     p = expert(features(a, c, r))
     votes = np.zeros((1, 4, 3, 9), "f")
     # No se ejecutan las ramas de ablación ni los grupos con peso cero.
@@ -44,6 +45,14 @@ def predict_signal(z, q, pos, mode):
     else:
         t, sc, v, _ = signals(r, votes, p, rule)
         cut = rule["cut"]
+    return t, sc, v, cut, r
+
+
+def predict_signal(z, q, pos, mode):
+    raw = evidence607(z, q, pos, mode)
+    if raw is None:
+        return None, None, None
+    t, sc, v, cut, r = raw
     info = calibrated("600", r["f"][:, :18], r["valid"])[0]
     prob = {"tejido": float(1 - info[3]), "cruce": float(info[0])}
     if not v[0]:
