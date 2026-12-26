@@ -67,7 +67,7 @@ def correction(t, s, f, w=None):
 
 def decide(t, s, valid, f, mode="612"):
     """t y s proceden de 607 antes de abstenerse. No se permite cambiar el soporte."""
-    if mode not in {"612", "611B", "611S", "611T"}:
+    if mode not in {"612", "612R", "611B", "611S", "611T"}:
         raise ValueError("Lector desconocido")
     tc, rank = correction(t, s, f)
     # Se mantiene el umbral de 607. 611T solo revisa el reloj.
@@ -87,5 +87,11 @@ def decide(t, s, valid, f, mode="612"):
             & (f["time"] < 7.8)
             & (f["amplitude"] > 0.18)
         )
+        if mode == "612R":
+            # Confirmación retrospectiva de rescates nuevos. El reloj sigue en T90.
+            # Ambas salidas comparten red. No equivalen a dos sensores independientes.
+            consistent &= (np.abs(1 - f["late"]) < 0.02) & (
+                np.abs(1 - f["residual"]) < 0.02
+            )
         keep |= ~previous & consistent & (rank > minimum) & (f["score"] > threshold)
     return np.where(keep & support, tc, np.nan)

@@ -190,9 +190,9 @@ def verify(rows, d):
             raise ValueError("Predicciones distintas sobre observaciones idénticas")
 
 
-def load(work, bank, model):
+def load(work, bank, model, plan=BANKS):
     rows = json.loads((work / (bank + ".json")).read_bytes())
-    start, count, kind = BANKS[bank]
+    start, count, kind = plan[bank]
     groups = Counter(r["grupo"] for r in rows)
     size = count * 12 + count // 4 if kind == "swift" else count * 8
     if len(rows) != size or set(groups) != set(range(start, start + count)):
@@ -233,8 +233,8 @@ def compare(rows, d, b, model):
     }
 
 
-def write(work, model, banks):
-    series = {bank: load(work, bank, model) for bank in banks}
+def write(work, model, banks, plan=BANKS):
+    series = {bank: load(work, bank, model, plan) for bank in banks}
     rows = [r for part in series.values() for r in part[0]]
     d, b = (np.concatenate([p[j] for p in series.values()]) for j in (1, 2))
     verify(rows, b)
@@ -242,7 +242,7 @@ def write(work, model, banks):
     results = {k: compare(*v, model) for k, v in series.items()}
     results["total"] = compare(rows, d, b, model)
     results["total"]["series"] = list(banks)
-    results["total"]["completa"] = set(banks) == set(BANKS)
+    results["total"]["completa"] = set(banks) == set(plan)
     (work / f"Resultados{model}.json").write_text(
         json.dumps(results, allow_nan=False, indent=2) + "\n"
     )

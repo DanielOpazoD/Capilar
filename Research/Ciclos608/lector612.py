@@ -85,7 +85,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archivo", type=Path)
     cli.add_argument("--retirada-us", type=int, required=True)
-    cli.add_argument("--modo", default="612", choices=("612", "611S", "611B", "611T"))
+    cli.add_argument(
+        "--modo", default="612", choices=("612", "612R", "611S", "611B", "611T")
+    )
     cli.add_argument(
         "--guardar-color",
         type=Path,
