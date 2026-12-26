@@ -54,6 +54,9 @@ def _validate(examples, metrics):
 def render(work=WORK, dest=DEST):
     data = json.loads((Path(work) / "Optica627.json").read_bytes())
     examples, metrics = data["ejemplos"], data["metricas"]
+    extra = Path(work) / "Ejemplo628.json"
+    if extra.is_file():
+        examples.insert(0, json.loads(extra.read_bytes()))
     _validate(examples, metrics)
     source = (HERE / "panelOptico627.html.in").read_text()
     marker = "/*DATOS627*/"

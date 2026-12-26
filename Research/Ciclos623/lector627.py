@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from decision626 import MODES, read
 from inferir616 import predict as spatial
 from lector601 import audit
 from lector607 import evidence607
@@ -15,11 +14,16 @@ from medicion601 import NEAR
 from nativo594 import read as signals
 from reconstruir610 import restore
 
+import decision626
+import decision628
 from inferir625 import predict as network
 from referencia625 import reference
 
+MODES = tuple(dict.fromkeys(decision628.MODES + decision626.MODES))
+CURRENT = "629"
 
-def predict(z, q, pos, mode="627"):
+
+def predict(z, q, pos, mode=CURRENT):
     if mode not in MODES:
         raise ValueError("Lector desconocido")
     if not (np.isfinite(z).all() and np.isfinite(q).all()):
@@ -36,7 +40,8 @@ def predict(z, q, pos, mode="627"):
     previous = spatial(*args, camera=True)
     a = reference(t, s, v, old, previous)
     f, parts = network(*args)
-    d = read(a, f, mode)[0]
+    rule = decision628 if mode in decision628.MODES else decision626
+    d = rule.read(a, f, mode)[0]
     info = {
         "decision621": "con cifra" if np.isfinite(a["b"][0]) else "sin cifra",
         "dispersionRelojes_s": float(f["dt"][0]),
@@ -65,7 +70,7 @@ def write_components(path, z, parts):
             w.writerow([i / 10, x, *s, x - s.sum()])
 
 
-def analyze(doc, release_us, mode="627", csv_file=None, components=None):
+def analyze(doc, release_us, mode=CURRENT, csv_file=None, components=None):
     if mode not in MODES:
         raise ValueError("Modo desconocido")
     if not isinstance(doc, dict):
@@ -107,7 +112,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archivo", type=Path)
     cli.add_argument("--retirada-us", type=int, required=True)
-    cli.add_argument("--modo", default="627", choices=MODES)
+    cli.add_argument("--modo", default=CURRENT, choices=MODES)
     cli.add_argument("--guardar-color", type=Path)
     cli.add_argument("--guardar-componentes", type=Path)
     cli.add_argument("--referencia-s", type=float)

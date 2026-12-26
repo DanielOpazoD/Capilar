@@ -108,7 +108,7 @@ td,th{padding:8px 2px;font-size:clamp(11px,3.15vw,13px)}
 </head>
 <body>
 <main>
-<header><span class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 29 29"><rect width="29" height="29" rx="8" fill="#006d61"/><path d="M5 19c10 0 5-10 15-10h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 627</span><small>Laboratorio · Simulación</small></header>
+<header><span class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 29 29"><rect width="29" height="29" rx="8" fill="#006d61"/><path d="M5 19c10 0 5-10 15-10h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 627–628</span><small>Laboratorio · Simulación</small></header>
 <h1>¿Qué parte del color viene del tejido?</h1>
 <p class="intro">El mismo pulpejo puede verse distinto si la cámara ajusta el color de cada zona. Compara lo que programó el simulador con lo que la red logró separar a partir de una sola versión.</p>
 <section>
@@ -118,7 +118,7 @@ td,th{padding:8px 2px;font-size:clamp(11px,3.15vw,13px)}
 <figure>
 <div class="row"><figcaption>Contraste medio en 13 zonas</figcaption><div class="legend"><span class="tag">Ordinaria</span><span class="tag adapt dash">Con ajuste</span></div></div>
 <svg id="observado" class="plot" role="img" aria-label="Contraste observado en ambas versiones a lo largo de diez segundos"></svg>
-<div class="scrub"><label for="tiempo">Tras la retirada</label><input type="range" min="0" max="100" value="35" step="1" id="tiempo"><output id="reloj" for="tiempo"></output></div>
+<div class="scrub"><label for="tiempo">Tras la retirada</label><input type="range" min="0" max="100" value="50" step="1" id="tiempo"><output id="reloj" for="tiempo"></output></div>
 </figure>
 <div class="snapshot">
 <h3>Versión que analiza la red</h3>
@@ -213,7 +213,10 @@ function trace(id,series,range,t,colors){
 function refresh(){
  const {s,cam,t}=state(),reading=s[cam],actual=reading.objetivo[t],estimate=reading.modelo[t];
  const time=fmt(t/10,1)+" s";
- put("contexto","Toma "+s.id+" · "+(cases[s.caso]?.[1]||"Ejemplo del simulador."));
+ const note=s.seleccion
+  ? "Capilar 627 indicó "+fmt(reading.tiempo627,2)+" s. La recuperación simulada llegó como máximo al "+fmt(100*Math.max(...s.curva),1)+" %. La regla 629 se abstuvo. "+s.seleccion
+  : (cases[s.caso]?.[1]||"Ejemplo del simulador.");
+ put("contexto","Toma "+s.id+" · "+note+" A los "+time+" la recuperación programada es "+fmt(100*s.curva[t],1)+" %.");
  put("title","Tres componentes · "+(cam==="normal"?"Ordinaria":"Con ajuste"));
  put("reloj",time);by("tiempo").setAttribute("aria-valuetext",time);
  document.querySelectorAll(".stamp").forEach(el=>el.textContent=time);

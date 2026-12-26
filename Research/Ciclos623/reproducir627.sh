@@ -21,9 +21,11 @@ series=(general627 luz627 par627 swift627 tono627)
 "$P" -Bu inferir625.py "${series[@]}"
 "$P" -Bu evaluar627.py
 "$P" -Bu seleccion627.py
+"$P" -Bu estabilidad629.py 627
 "$P" -Bu visor627.py --salida "$B/Capilar627.html"
 "$P" -Bu optica627.py
 "$P" -Bu luz627.py
 "$P" -Bu componentes627.py
+"$P" -Bu ejemplo628.py
 "$P" -Bu visorOptico627.py --salida "$B/Capilar627-Optica.html"
 bash reproducir627.sh --pruebas

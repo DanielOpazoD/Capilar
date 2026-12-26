@@ -16,10 +16,10 @@ ACTUAL = {
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
     "directa570": {
-        "modelo": "621",
-        "lector": "Ciclos614/lector618.py",
+        "modelo": "629",
+        "lector": "Ciclos623/lector627.py",
         "entrada": "Exportación JSON de Directa 570 con --retirada-us",
-        "comparacion": "../Ciclos614/Resumen621.csv",
+        "comparacion": "../Ciclos623/Resumen629.csv",
     },
 }
 
@@ -42,8 +42,13 @@ def main():
         type=Path,
         help="Archivo CSV nuevo para el color relativo bajo luz fija en Directa 570",
     )
+    cli.add_argument(
+        "--guardar-componentes",
+        type=Path,
+        help="CSV nuevo con el contraste estimado de tejido, entorno y procesado de cámara",
+    )
     args = cli.parse_args()
-    if args.guardar_color is not None and (
+    if (args.guardar_color is not None or args.guardar_componentes is not None) and (
         args.archivo is None or args.archivo.suffix.lower() != ".json"
     ):
         cli.error("La exportación de color requiere Directa 570")
@@ -59,10 +64,12 @@ def main():
         if args.retirada_us is None:
             cli.error("Directa 570 requiere --retirada-us")
         spec = ACTUAL["directa570"]
-        deps = (614, 608, 602, 601, 596, 590, 584, 576, 570, 564)
+        deps = (623, 614, 608, 602, 601, 596, 590, 584, 576, 570, 564)
         flags = ["--retirada-us", str(args.retirada_us), "--modo", spec["modelo"]]
         if args.guardar_color is not None:
             flags += ["--guardar-color", str(args.guardar_color.resolve())]
+        if args.guardar_componentes is not None:
+            flags += ["--guardar-componentes", str(args.guardar_componentes.resolve())]
     elif extension == ".npz":
         if args.retirada_us is not None:
             cli.error("El formato NPZ ya comienza en la retirada")

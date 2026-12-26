@@ -12,12 +12,7 @@ def read(a, f, mode="627"):
         raise ValueError("Regla desconocida")
     d, r = estimate(a, f)
     valid = (
-        a["v"]
-        & f["ok"]
-        & np.isfinite(a["clock"])
-        & np.isfinite(r)
-        & (d > 0)
-        & (d <= 8)
+        a["v"] & f["ok"] & np.isfinite(a["clock"]) & np.isfinite(r) & (d > 0) & (d <= 8)
     )
     original = np.isfinite(a["b"])
     keep = original if mode == "626T" else original & (r >= -0.5)

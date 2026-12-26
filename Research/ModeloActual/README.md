@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**621** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**629** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -47,6 +47,10 @@ Se promueve [612R para Directa 570](../Ciclos608/README.md) tras la [confirmaci�
 
 Se elige [621 para Directa 570](../Ciclos614/README.md). En esta ronda la petición de evitar nuevas falsas alarmas se incorporó a las reglas de selección. Una recuperación parcial compensada por la luz dejó fuera a 618 y 620 en la tercera evaluación, pese a sus buenos resultados globales. La última revisión exige también concordancia con el reposo observado para rescatar una toma. En la [confirmación final](../Ciclos614/Capilar621.html), con familias nuevas, 621 ganó 18 aciertos sobre 612R en condiciones ordinarias y 66 con ajuste local, sin nuevas alarmas ni anticipaciones en ninguno de los dos escenarios. Sobre 617S se acepta perder 0,0014 s en el error común ordinario a cambio de una mejora global. La cobertura en el tramo lento sigue limitada. El lector no está validado clínicamente.
 
+## Decisión tras 623–629
+
+Se elige [629 para Directa 570](../Ciclos623/README.md). Tras el falso positivo de 627 en una recuperación parcial disimulada por la luz se exigió concordancia entre la dirección del cambio observado y la del tejido reconstruido para recuperar abstenciones. En la [segunda evaluación](../Ciclos623/Capilar629.html) las cifras aumentaron en 32 y seis según el procesado. Los aciertos por debajo de 0,5 s aumentaron en 33 y 19. Se evitaron 11 y 16 falsas alarmas, sin nuevas alarmas ni anticipaciones. El error común ordinario subió 0,00045 s y con ajuste mejoró 0,01203 s. Las ganancias de cobertura se concentran en la simulación de dos luces ambientales. En el extractor Swift se acepta perder una lectura a cambio de dos falsas alarmas menos. La prueba es experimental y no acredita rendimiento en grabaciones clínicas.
+
 ## Ejecución
 
 Desde la raíz de Capilar, la primera instrucción consulta la referencia. Los ejemplos requieren NumPy y PyTorch. En el último comando, 4000000 corresponde al instante de retirada en microsegundos del ejemplo. En otra grabación hay que usar su propia marca cameraUS.
@@ -56,3 +60,5 @@ python3 Research/ModeloActual/actual.py
 python3 Research/ModeloActual/actual.py Research/Ciclos584/ejemplos/llega.npz
 python3 -B Research/ModeloActual/actual.py Research/Ciclos590/ejemplos/par-identico.json --retirada-us 4000000
 ```
+
+Con una exportación JSON se puede añadir `--guardar-componentes componentes.csv` para exportar la descomposición del contraste y `--guardar-color zonas.csv` para obtener la reconstrucción por zona. Usar archivos nuevos.
