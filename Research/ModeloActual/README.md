@@ -1,10 +1,10 @@
 # Capilar · Modelo actual de investigación
 
-**629** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**636** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
-En cada ronda se compara al candidato con el modelo actual en las mismas tomas. **Se promueve el candidato si la mejora global compensa claramente las pérdidas**, incluso cuando una métrica o un subgrupo empeoran un poco. Una falsa alarma nueva se investiga y se incluye en el balance. Por sí sola no veta una promoción de investigación.
+En cada ronda se compara al candidato con el modelo actual en las mismas tomas. **Se promueve el candidato si la mejora global compensa claramente las pérdidas**, incluso cuando una métrica o un subgrupo empeoran un poco. Una falsa alarma nueva se investiga y se incluye en el balance. Cuando una ronda exige cero alarmas nuevas, la comparación por identidad es un requisito de promoción.
 
 - Comparar aciertos con error absoluto menor de 0,5 s sobre todas las recuperaciones, cobertura de cifras, error en los casos medidos por ambos, falsos positivos totales y nuevos, anticipaciones y falsas prolongaciones cuando se estimen.
 - Mostrar las diferencias por banco, duración y tipo de captura, con atención a los 6–8 s. Valorar magnitud, incertidumbre y repetición en otras familias. Un banco numeroso con tomas duplicadas puede dominar el promedio.
@@ -50,6 +50,10 @@ Se elige [621 para Directa 570](../Ciclos614/README.md). En esta ronda la petici
 ## Decisión tras 623–629
 
 Se elige [629 para Directa 570](../Ciclos623/README.md). Tras el falso positivo de 627 en una recuperación parcial disimulada por la luz se exigió concordancia entre la dirección del cambio observado y la del tejido reconstruido para recuperar abstenciones. En la [segunda evaluación](../Ciclos623/Capilar629.html) las cifras aumentaron en 32 y seis según el procesado. Los aciertos por debajo de 0,5 s aumentaron en 33 y 19. Se evitaron 11 y 16 falsas alarmas, sin nuevas alarmas ni anticipaciones. El error común ordinario subió 0,00045 s y con ajuste mejoró 0,01203 s. Las ganancias de cobertura se concentran en la simulación de dos luces ambientales. En el extractor Swift se acepta perder una lectura a cambio de dos falsas alarmas menos. La prueba es experimental y no acredita rendimiento en grabaciones clínicas.
+
+## Decisión tras 630–636
+
+Tras [descartar 633A en confirmación](../Ciclos630/Notas635.md), se evaluó una regla de corroboración fijada en un nuevo ciclo. **636** obtuvo el mejor balance en [dos réplicas nuevas](../Ciclos630/README.md) y no incorporó falsos positivos ni anticipaciones en ninguna de las seis comparaciones. Frente a 629, hubo 53, 44 y 23 aciertos netos más en las tres exposiciones de las mismas 4.096 familias. Con deriva cromática el error común bajó de 0,1412 a 0,1181 s. El beneficio de cobertura se concentró en escenas con mezcla de luces. En el tramo de 7,5 a 8 s con ajuste de cámara se perdieron cinco aciertos. No se probó una cámara física nueva. El lector de dos luces moduladas sigue siendo 588B.
 
 ## Ejecución
 
