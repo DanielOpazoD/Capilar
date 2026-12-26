@@ -17,7 +17,6 @@ from reconstruir610 import restore
 from inferir616 import predict as network
 
 
-
 def predict(z, q, pos, mode="618"):
     base = evidence607(z, q, pos)
     if base is None:

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 618 · Procesamiento local del color</title>
+<style>
+:root{--ink:#132e40;--dim:#506775;--teal:#006e61;--heat:#a24714;--rule:#d6e2e4;--mint:#e6f4f0;--bg:#eff5f4;--sand:#fff4e9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1160px;padding:0 24px 30px;margin:auto}
+header,.row,.controls,.selectors,.brand,.swatch,.scrub,.legend{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--rule);color:var(--teal);font-size:19px;font-weight:720}
+.brand{gap:9px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:25px 0 9px;font-size:clamp(30px,4vw,44px)}
+h2{font-size:23px}h3{font-size:18px}
+p,small,label,footer,figcaption,.legend{color:var(--dim)}
+small,figcaption,.legend{font-size:13px}
+.intro{max-width:900px;text-wrap:pretty}
+section{padding:22px;background:white;border-radius:18px;border:1px solid var(--rule);margin:22px 0}
+label,small{font-weight:590}
+label{font-size:14px;display:flex;gap:9px;align-items:center;max-width:100%}
+button,input,select,summary{cursor:pointer}
+button,select{font:inherit;font-size:14px;font-weight:600;background:white;color:var(--ink);border:1px solid #b9cccf;border-radius:8px;padding:9px 12px;max-width:100%;min-width:0}
+:focus-visible{outline:3px solid #2688ad;outline-offset:3px}
+#sample{width:368px;text-overflow:ellipsis}
+#scene{font-size:15px;margin:13px 0 20px;line-height:1.43}
+#scene b{color:var(--ink)}
+.cols,.duo{display:grid;gap:22px;align-items:start;grid-template-columns:minmax(0,1.28fr) minmax(330px,1fr)}
+.cols>*,.duo>*{min-width:0}
+.plotbox{position:relative}
+#plot{display:block;width:100%;height:239px;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.axis{fill:var(--dim);font-size:12px}
+.swatch{font-weight:620;color:var(--ink);gap:5px;font-size:13px;justify-content:center}
+.swatch:before{content:"";width:14px;display:block;border-top:3px solid var(--mark)}
+.adaptada{--mark:var(--heat)}.normal{--mark:var(--teal)}.ideal{--mark:#364d79}
+.adaptada:before{border-top-style:dotted}.ideal:before{border-top-style:dashed}
+.snapshot{border:1px solid #d9e7e7;border-radius:13px;padding:13px 12px;background:#f8fbfb}
+.snapshot .row{gap:4px}
+#moment{font-size:18px;color:var(--teal);font-weight:720}
+.maps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;aspect-ratio:1;margin:10px 0}
+.cell{background:#e5eded;border:1px solid rgba(0,30,55,.11);padding:0;min-width:0;border-radius:50%;width:100%;height:100%}
+.cell[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
+.cell:hover{box-shadow:inset 0 0 0 2px #20374e}
+.cell:focus-visible{outline:3px solid #2688ad;outline-offset:1px}
+.readout{text-align:center;font-weight:710;font-size:20px;line-height:1.2}
+.legend{gap:8px;margin-top:12px}
+#scale{flex:1;height:8px;border-radius:5px;border:1px solid rgba(0,30,55,.08)}
+#zone{max-width:100%;padding:6px 8px}
+.scrub{padding:10px 0 3px}
+.scrub input{accent-color:var(--teal);flex:1;min-width:0;margin:0;height:30px}
+#cursor{color:var(--teal);font-size:17px;min-width:52px;font-weight:690;text-align:right}
+.hint{font-size:13px;margin-top:7px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:8px 9px;border-bottom:1px solid var(--rule);text-align:right;line-height:1.32}
+th{font-size:14px;font-weight:590;color:var(--dim)}
+thead th{font-weight:680;color:var(--ink)}
+th:first-child{text-align:left;width:47%}
+tbody td:last-child{font-weight:675;color:#005f55;background:#edf7f4}
+#pair th:first-child{width:38%}#pair th:not(:first-child){width:31%}
+#pair tbody td:last-child{background:transparent;color:var(--ink)}
+#pair tr:first-child td{font-weight:600}
+#pair em{display:block;color:var(--heat);font-size:12px;font-style:normal;font-weight:600}
+#pair{margin-top:15px}
+.note{font-size:14px;padding:12px 14px;margin-top:15px;color:#005d54;background:var(--mint);border-radius:9px}
+.warn{color:var(--heat);background:var(--sand)}
+details{font-size:14px;margin-top:14px}summary{font-weight:640;color:var(--teal)}details p{margin-top:9px}
+.selectors{flex-wrap:wrap}
+.duo{grid-template-columns:1fr 1fr}
+.duo small{display:block;margin:5px 0 6px;font-weight:480}
+#scope{margin:12px 0 19px;font-size:15px}
+footer{font-size:14px}
+@media(max-width:970px){
+.cols{grid-template-columns:minmax(0,1fr) minmax(304px,.9fr);gap:14px}
+.maps{gap:5px}.swatch{font-size:12px}.swatch:before{width:10px}
+.duo{grid-template-columns:1fr}
+}
+@media(max-width:790px){
+main{padding:0 14px 24px}
+header{font-size:17px;padding:15px 0}header small{font-size:12px}
+section{padding:16px 13px;border-radius:14px;margin:16px 0}
+h1{margin-top:20px}h2{font-size:21px}.intro{font-size:15px}
+.cols{display:block}.snapshot{padding:10px 12px;margin-top:12px}
+.maps{max-width:455px;margin:6px auto 0;gap:14px}.map{max-width:127px;margin:7px auto}
+#plot{height:200px}.scrub{padding:5px 0}
+label:has(#sample),#sample{width:100%}
+.selectors{display:grid;grid-template-columns:1fr 1fr;width:100%;align-items:end;gap:8px}
+.selectors label{display:grid;gap:4px;min-width:0}.selectors select{width:100%;padding:9px 6px}
+#scene{margin:10px 0 12px;font-size:14px}
+.scrub label,.hint,.legend{font-size:12px}
+td,th{font-size:13px;padding:8px 5px}
+.readout{font-size:17px}
+.map{gap:2.5px}
+}
+@media(max-width:440px){
+header small{max-width:98px;text-align:right;font-size:11px}
+.maps{gap:6px}.snapshot{padding:9px}
+.swatch{font-size:11px;gap:3px}.swatch:before{width:8px}
+.readout{font-size:16px}.scrub{gap:6px}
+select{padding:9px 6px;font-size:13px}
+#pair th:first-child{width:33%}
+#pair td,#pair th{padding:8px 3px}
+#zone{padding:5px;font-size:12px}
+#moment{font-size:15px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 29 29"><rect width="29" height="29" rx="8" fill="#006d61"/><path d="M5 19c10 0 5-10 15-10h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 618</span><small>Laboratorio · Simulación</small></header>
+<h1>¿Cuánto cambia el color por la cámara?</h1>
+<p class="intro">El mismo pulpejo se procesa de dos maneras. En una versión, la cámara simulada ajusta el color de cada zona por separado. El tejido y su recuperación son idénticos en ambas versiones.</p>
+<section>
+<div class="row"><h2>Una toma, dos versiones</h2><label>Ejemplo <select id="sample"></select></label></div>
+<p id="scene"><b id="cause"></b> <span id="why"></span></p>
+<div class="cols">
+<figure>
+<div class="row"><figcaption>Contraste respecto al reposo</figcaption><select id="zone" aria-label="Zona del gráfico"><option value="-1">Media de 13 zonas</option></select></div>
+<svg id="plot" role="img" aria-label="Evolución del contraste en diez segundos"></svg>
+<div class="scrub"><label for="time">Tras la retirada</label><input type="range" id="time" min="0" max="100" step="1" value="50"><output id="cursor" for="time"></output></div>
+</figure>
+<div class="snapshot">
+<div class="row"><h3>Mapa del pulpejo</h3><span id="moment"></span></div>
+<div class="maps" id="maps"></div>
+<div class="legend"><span id="lo"></span><div id="scale"></div><span id="hi"></span></div>
+<p class="hint">Pulsa una zona para seguirla en los tres mapas. Pulsa de nuevo para volver a la media. La escala va de azul a naranja y se mantiene fija en toda la toma.</p>
+</div>
+</div>
+<table id="pair"><thead><tr><th>Tiempo al 90&nbsp;%</th><th>Sin ajuste local</th><th>Con ajuste local</th></tr></thead><tbody id="readings"></tbody></table>
+<p class="note" id="verdict"></p>
+<details><summary>Cómo leer esta simulación</summary>
+<p>La referencia ideal muestra el contraste que tendría el tejido con luz fija. La línea discontinua y el tercer mapa corresponden a esa referencia. Los otros dos mapas muestran las señales del simulador antes y después del ajuste local de la cámara.</p>
+<p>El contraste es −22 × Δlog(R/G) respecto al reposo. Los puntos representan las 13 zonas de medición. El azul indica contraste negativo, el naranja positivo y el crema valores próximos a cero. El cero corresponde al valor de reposo. La recuperación programada del tejido se calcula por separado.</p>
+<p>La línea vertical del T90 marca el primer cruce del 90 % del tejido dentro de los 8 s. La franja gris permite verificar los dos segundos posteriores. Cambiar de zona o mover el deslizador solo cambia la visualización. Los lectores evalúan la señal completa.</p>
+<p>Ejemplo ilustrativo <span id="sample-id"></span>. Esta adaptación simula una posible respuesta de cámara. Su presencia y magnitud en un iPhone real siguen sin comprobarse.</p>
+</details>
+</section>
+<section>
+<div class="row"><h2>Resultados por serie</h2><div class="selectors"><label>Serie <select id="serie"></select></label>
+<label>Duración <select id="range"><option value="todas">Hasta 8 s</option><option value="rapidas">Menos de 3 s</option><option value="medias">3 a menos de 6 s</option><option value="lentas">6 a 8 s</option><option value="limite">7,5 a 8 s</option></select></label></div></div>
+<p id="scope"></p>
+<div class="duo">
+<div><h3>Recuperaciones con T90</h3><small id="eligible"></small><table id="timing"></table></div>
+<div><h3>Controles y cruces tardíos</h3><small>Serie completa, independientemente de la duración elegida.</small><table id="alarms"></table></div></div>
+<p id="change" class="note"></p>
+<details><summary>Criterios de la comparación</summary>
+<p>La cobertura es la proporción de recuperaciones con cifra. El acierto exige un error absoluto inferior a 0,50 s. El error en casos comunes compara únicamente recuperaciones medidas por ambos lectores. El sesgo es el promedio del tiempo estimado menos el de referencia. Si es negativo, el lector se adelanta en promedio.</p>
+<p>Una falsa alarma es una cifra en un control sin T90 del tejido. Una anticipación fecha una recuperación antes del límite de 8 s cuando el cruce real ocurre después. El reto de ajuste local reutiliza las mismas 1.536 familias de la serie de dos luces. Queda fuera del total para no contarlas dos veces.</p></details>
+</section>
+<footer>Estudio con secuencias simuladas. La posición del tejido y el inicio de la retirada ya están definidos. Las tomas seleccionadas ilustran mecanismos y no estiman su frecuencia. Sin validación clínica.</footer>
+</main>
+<script>
+"use strict";
+const {examples,results}=/*DATOS618*/;
+const by=id=>document.getElementById(id);
+const put=(id,v)=>{by(id).textContent=v};
+const fmt=(v,n=0)=>Number.isFinite(v)?v.toLocaleString("es-CL",{minimumFractionDigits:n,maximumFractionDigits:n}):"—";
+const sec=(v,n=2)=>Number.isFinite(v)?fmt(v,n)+" s":"—";
+const pct=(v,n,p=1)=>n?fmt(100*v/n,p)+" %":"—";
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const current=String(results.lector||"618").replace(/^Capilar\s+/i,"");
+const traces=[["normal","Sin ajuste","#006e61"],["adaptada","Con ajuste","#a24714"],["ideal","Ideal","#364d79"]];
+const banks={total:"Total principal",central618:"Principal",luz618:"Dos luces",par618:"Copias ópticas",swift618:"Captura Swift",tono618:"Ajuste local"};
+const causes={
+ llega:["Recuperación completa.","El tejido alcanza el 90 % dentro de los ocho segundos."],
+ mixta:["Recuperación parcial.","Un cambio de iluminación disimula parte del contraste que aún queda en el tejido."],
+ sombra:["Sombra.","La iluminación cambia aunque el tejido no se recupere."],
+ pendiente:["Cruce tardío.","El tejido aún no alcanza el 90 % a los ocho segundos."]
+};
+examples.forEach((x,i)=>by("sample").add(new Option(x.nombre,i)));
+Object.entries(banks).forEach(([k,v])=>by("serie").add(new Option(v,k)));
+const coords=[];
+for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)if(x*x+y*y<=4){
+ coords.push([x+3,y+3]);
+ by("zone").add(new Option("Zona "+coords.length,coords.length-1));
+}
+const make=(tag,base,value)=>{const el=document.createElement(tag);if(value!=null)el.textContent=value;base.append(el);return el};
+for(const [key,label] of traces){
+ const wrap=make("div",by("maps"));
+ make("div",wrap,label).className="swatch "+key;
+ const map=make("div",wrap);map.id="map"+key;map.className="map";
+ coords.forEach(([x,y],i)=>{
+  const b=make("button",map);b.className="cell";b.style.gridColumn=x;b.style.gridRow=y;
+  b.onclick=()=>{by("zone").value=Number(by("zone").value)===i?-1:i;prepare()};
+ });
+ const number=make("div",wrap);number.className="readout";number.id="num"+key;
+}
+const sample=()=>examples[Number(by("sample").value)];
+const series=key=>key==="ideal"?sample().ideal:sample()[key].z;
+let low,high,lines,frame;
+const paint=v=>{
+ const t=clamp(Math.abs(v)/(v<0?-low:high),0,1);
+ const target=v<0?[30,99,150]:[168,65,6];
+ return "rgb("+[252,247,233].map((a,k)=>Math.round(a+(target[k]-a)*t)).join(",")+")";
+};
+function prepare(){
+ const i=Number(by("zone").value);
+ const row=r=>i<0?r.reduce((s,a)=>s+a,0)/13:r[i];
+ lines=traces.map(([k])=>series(k).map(row));
+ const values=traces.flatMap(([k])=>series(k).flat());
+ low=Math.min(-.005,...values);high=Math.max(.005,...values);
+ put("lo",fmt(low,2));put("hi",fmt(high,2));
+ by("scale").style.background="linear-gradient(90deg,"+paint(low)+","+paint(0)+" "+(-low/(high-low)*100)+"%,"+paint(high)+")";
+ draw();
+}
+const plot=by("plot");
+function draw(){
+ const w=plot.clientWidth,h=plot.clientHeight;
+ if(w<80)return;
+ const t=Number(by("time").value), z=Number(by("zone").value);
+ const l=43,r=w-15,a=26,b=h-30;
+ const x=i=>l+(r-l)*i/100;
+ const min=Math.min(...lines.flat(),0),max=Math.max(...lines.flat(),.001);
+ const est=(max-min)/4, s=10**Math.floor(Math.log10(est));
+ const step=([1,2,2.5,5,10].find(i=>i*s>=est)||10)*s;
+ const y0=Math.floor(min/step)*step, y1=Math.ceil(max/step)*step;
+ const y=v=>b-(b-a)*(v-y0)/(y1-y0);
+ const label=(xx,yy,value,align="middle")=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+align+'" class="axis">'+value+'</text>';
+ const segment=(x1,y1,x2,y2,c,d="")=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>';
+ let svg='<rect x="'+x(80)+'" y="'+a+'" width="'+(r-x(80))+'" height="'+(b-a)+'" fill="#eff3f5"/>';
+ for(let k=0;k<=Math.round((y1-y0)/step);k++){
+  const v=y0+k*step;
+  svg+=label(l-7,y(v)+4,fmt(Math.abs(v)<1e-9?0:v,step<.01?4:step<.1?3:2),"end")+segment(l,y(v),r,y(v),Math.abs(v)<1e-9?"#98afb7":"#dce7e8");
+ }
+ for(let i=0;i<=100;i+=(w<480?20:10))svg+=label(x(i),b+20,i/10+" s",i===100?"end":"middle");
+ const entry=sample();
+ if(entry.caso==="llega"&&Number.isFinite(entry.verdad)&&entry.verdad<=8){
+  const ix=x(10*entry.verdad);
+  svg+=segment(ix,a,ix,b,"#445b74","4 4")+label(clamp(ix,51,w-52),a-9,"T90 · "+sec(entry.verdad));
+ }
+ for(const [j,line] of lines.entries()){
+  const pts=line.map((v,k)=>x(k).toFixed(2)+","+y(v).toFixed(2)).join(" ");
+  const dash=j===2?"7 4":j===1?"2 3":"";
+  svg+='<polyline fill="none" stroke="'+traces[j][2]+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" points="'+pts+'" stroke-dasharray="'+dash+'"/>';
+ }
+ svg+=segment(x(t),a,x(t),b,"#183b48");
+ for(const [j,[k,name,c]] of traces.entries()){
+  const v=lines[j][t];
+  svg+='<circle r="4" cx="'+x(t)+'" cy="'+y(v)+'" stroke="white" stroke-width="1.5" fill="'+c+'"/>';
+  const row=series(k)[t],cells=by("map"+k).children;
+  row.forEach((value,i)=>{
+   const cell=cells[i];cell.style.backgroundColor=paint(value);
+   cell.title=name+" · Zona "+(i+1)+" · "+fmt(value,3);
+   cell.setAttribute("aria-label",cell.title);
+   cell.setAttribute("aria-pressed",String(i===z));
+  });
+  put("num"+k,fmt(v,3));
+ }
+ plot.innerHTML=svg;
+ put("cursor",sec(t/10,1));put("moment",sec(t/10,1));
+ by("time").setAttribute("aria-valuetext",sec(t/10,1));
+}
+const scrub=e=>{
+ const rect=plot.getBoundingClientRect();
+ by("time").value=clamp(Math.round(100*(e.clientX-rect.left-43)/(rect.width-58)),0,100);
+ draw();
+};
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);scrub(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))scrub(e)};
+by("time").oninput=draw;
+by("zone").onchange=prepare;
+new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}).observe(plot);
+function pair(){
+ const e=sample(), positive=e.caso==="llega", late=e.caso==="pendiente";
+ const [title,why]=causes[e.caso]||["Escena simulada.",""];
+ put("cause",title);put("why",why);put("sample-id",String(e.id));
+ const truth=positive?sec(e.verdad):late?"Más de 8 s":"Sin cruce";
+ const body=by("readings");body.replaceChildren();
+ for(const [id,label] of [["truth","Simulador"],["base","Capilar 612R"],["actual","Capilar "+current]]){
+  const tr=make("tr",body);
+  make("th",tr,label).scope="row";
+  for(const k of ["normal","adaptada"]){
+   const cell=make("td",tr);
+   if(id==="truth"){cell.textContent=truth;continue}
+   const num=e[k][id];cell.textContent=Number.isFinite(num)?sec(num):"Sin cifra";
+   if(Number.isFinite(num)){
+    if(!positive)make("em",cell,late?"Anticipación":"Falsa alarma");
+    else if(Math.abs(num-e.verdad)>=.5)make("em",cell,"Error ≥ 0,50 s");
+   }
+  }
+ }
+ const n=e.normal.actual,d=e.adaptada.actual;
+ let result="";
+ if(!Number.isFinite(d)&&!Number.isFinite(n))result="se abstiene en ambas versiones.";
+ else if(!Number.isFinite(d))result="solo entrega una cifra sin el ajuste local.";
+ else if(!Number.isFinite(n))result="solo entrega una cifra con el ajuste local.";
+ else if(Math.abs(d-n)<.005)result="entrega tiempos que difieren en menos de 0,005 s.";
+ else result="fecha el cruce "+sec(Math.abs(d-n))+(d>n?" más tarde":" antes")+" con el ajuste local.";
+ const error=!positive&&(Number.isFinite(n)||Number.isFinite(d));
+ const timingError=positive&&[n,d].some(t=>Number.isFinite(t)&&Math.abs(t-e.verdad)>=.5);
+ put("verdict","Capilar "+current+" "+result+(error?(late?" Toda cifra de hasta 8 s en esta toma anticipa el cruce.":" Toda cifra en esta toma es una falsa alarma."):""));
+ by("verdict").classList.toggle("warn",error||timingError);
+ by("zone").value="-1";prepare();
+}
+function compare(){
+ const key=by("serie").value,selected=by("range").value;
+ const models=results[key].modelos,base=models["612R"],m=models["618"];
+ const r=m.tramos[selected],old=base.tramos[selected];
+ let total=fmt(m.secuencias??(m.tramos.todas.n+m.controles+m.tardios))+" secuencias simuladas";
+ total+=Number.isFinite(m.familias)?" en "+fmt(m.familias)+" familias.":".";
+ if(key==="total")total+=" Excluye el reto de ajuste local.";
+ if(key==="tono618")total+=" Reto separado del total. Se compara el ajuste local en las mismas 1.536 familias de la serie de dos luces.";
+ put("scope",total);put("eligible",fmt(r.n)+" recuperaciones en el tramo seleccionado.");
+ function table(id,data){
+  const target=by(id);target.replaceChildren();
+  const heading=make("tr",make("thead",target));
+  for(const v of ["Indicador","612R",current])make("th",heading,v).scope="col";
+  const body=make("tbody",target);
+  for(const [label,v,w] of data){
+   const row=make("tr",body);make("th",row,label).scope="row";
+   make("td",row,v);make("td",row,w);
+  }
+ }
+ const timing=[
+  ["Cifras emitidas",fmt(old.cifras),fmt(r.cifras)],
+  ["Cobertura",pct(old.cifras,old.n),pct(r.cifras,r.n)],
+  ["Aciertos a menos de 0,50 s",fmt(old.estricto),fmt(r.estricto)],
+  ["Error absoluto medio",sec(old.mae,3),sec(r.mae,3)]
+ ];
+ const commonOld=r.maeComun612R;
+ if(r.comun>0&&Number.isFinite(commonOld)&&Number.isFinite(r.maeComun))timing.push(["Error en "+fmt(r.comun)+" casos comunes",sec(commonOld,3),sec(r.maeComun,3)]);
+ if(r.comun>0&&Number.isFinite(r.sesgoComun612R)&&Number.isFinite(r.sesgoComun))timing.push(["Sesgo en casos comunes",sec(r.sesgoComun612R,3),sec(r.sesgoComun,3)]);
+ table("timing",timing);
+ table("alarms",[
+  ["Controles sin T90",fmt(base.controles),fmt(m.controles)],
+  ["Falsas alarmas",fmt(base.fp),fmt(m.fp)],
+  ["Tasa en controles",pct(base.fp,base.controles,2),pct(m.fp,m.controles,2)],
+  ["Cruces tras 8 s",fmt(base.tardios),fmt(m.tardios)],
+  ["Anticipaciones",fmt(base.anticipa),fmt(m.anticipa)]
+ ]);
+ const plural=(n,unit,units)=>fmt(n)+" "+(n===1?unit:units);
+ let change="Frente a 612R, Capilar "+current+" evitó "+plural(m.fpEvitado,"falsa alarma","falsas alarmas")+" y registró "+plural(m.fpNuevo,"nueva","nuevas")+".";
+ if(Number.isFinite(m.anticipaNueva))change+=" Hubo "+plural(m.anticipaNueva,"anticipación nueva","anticipaciones nuevas")+".";
+ put("change",change);by("change").classList.toggle("warn",Boolean(m.fpNuevo||m.anticipaNueva));
+}
+by("sample").onchange=pair;
+by("range").onchange=by("serie").onchange=compare;
+pair();compare();
+</script>
+</body>
+</html>
