@@ -107,8 +107,10 @@ def paths(name):
 if __name__ == "__main__":
     mode = sys.argv[1]
     for name in sys.argv[2:]:
-        if mode == "signals" and name in ("swift", "piloto"):
-            fromswift(name, WORK if name == "swift" else WORK.parent / "ciclos596")
+        if mode == "signals" and name in ("swift", "swiftB", "piloto"):
+            fromswift(
+                name, WORK if name in ("swift", "swiftB") else WORK.parent / "ciclos596"
+            )
         files = paths(name)
         assert files
         if mode == "signals":

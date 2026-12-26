@@ -29,11 +29,11 @@ def family(name, s):
     rng = np.random.default_rng([602, s])
     c = rng.random() < 0.56
     shift = rng.random() < 0.33 or name == "dificil"
-    if name == "transferencia":
+    if name in ("transferencia", "otrasLuces"):
         from transferencia602 import family as independent
 
         return independent(s)
-    if name == "alterno" or (
+    if name in ("alterno", "copias") or (
         name in ("aprende", "valida", "ajusta") and rng.random() < 0.1
     ):
         return alternate(s)
@@ -63,7 +63,7 @@ def generate(item):
         k: np.stack([r[j] for r in fam]).astype("f")
         for j, k in enumerate(["z", "q", "pos"], 3)
     }
-    if name in PAIRED:
+    if name in PAIRED or name == "nueva":
         from profesor596 import active
 
         out["light"], out["bright"] = active(seed, fam)
