@@ -6,13 +6,12 @@ from pathlib import Path
 
 import numpy as np
 from confianza601 import calibrated
-from lector601 import audit
-from medicion601 import NEAR
-from nativo594 import read
-
 from decision605 import rules, signals
 from decision607 import CUTS, score607
 from extraer602 import capture, original
+from lector601 import audit
+from medicion601 import NEAR
+from nativo594 import read
 from trayectoria603 import trace
 
 MODES = ("606", "606S", "607", "607S")

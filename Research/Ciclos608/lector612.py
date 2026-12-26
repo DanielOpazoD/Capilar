@@ -17,7 +17,7 @@ from reconstruir610 import optics, restore
 NOTICE = "Investigación en simulación. Se estima el cambio relativo de color bajo luz fija. Sin validación clínica."
 
 
-def predict(z, q, pos, mode="612"):
+def predict(z, q, pos, mode="612R"):
     base = evidence607(z, q, pos)
     if base is None:
         return None, None, "La señal no supera los controles de entrada"
@@ -58,7 +58,7 @@ def export(path, z, clean):
                 )
 
 
-def analyze(doc, release_us, mode="612", csv_file=None):
+def analyze(doc, release_us, mode="612R", csv_file=None):
     if not isinstance(doc, dict):
         raise TypeError("Se requiere una exportación JSON de Directa 570")
     z, q, pos, why = read(doc, release_us)
@@ -86,7 +86,7 @@ if __name__ == "__main__":
     cli.add_argument("archivo", type=Path)
     cli.add_argument("--retirada-us", type=int, required=True)
     cli.add_argument(
-        "--modo", default="612", choices=("612", "612R", "611S", "611B", "611T")
+        "--modo", default="612R", choices=("612", "612R", "611S", "611B", "611T")
     )
     cli.add_argument(
         "--guardar-color",

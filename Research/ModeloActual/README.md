@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**607** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**612R** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -38,6 +38,10 @@ En siete bancos históricos, 588B conserva más aciertos y evita miles de falsas
 Para la cámara del iPhone sin accesorios se elige **607**. En [cuatro pruebas sintéticas nuevas](../Ciclos602/README.md), frente a 600, la cobertura pasó de 34,5 % a 39,0 %. En los casos que ambos midieron el error absoluto medio bajó de 0,114 a 0,099 s. Se evitaron 211 falsas alarmas y aparecieron 47 nuevas. Bajo iluminación cambiante hubo cuatro alarmas más. Frente al candidato 606 se sacrificaron 68 aciertos a cambio de 52 alarmas menos. No se ha comprobado esta mejora en pacientes.
 
 El selector usa 607 para el JSON de Directa 570 y 588B para el NPZ de dos luces. En los siete bancos históricos 588B mantiene una ventaja de 70 aciertos y evita 4.071 falsas alarmas netas frente a 607. [Comparación interactiva](../Ciclos602/Capilar607.html).
+
+## Decisión tras 608–612
+
+Se promueve [612R para Directa 570](../Ciclos608/README.md) tras la [confirmación independiente](../Ciclos608/Capilar612R.html). La versión 612 cometió una falsa alarma nueva bajo un cambio de iluminación en la prueba adicional. La revisión requiere retorno próximo al reposo en la cola para rescatar una abstención. En las nuevas familias se evitaron 26 alarmas de 607 y se añadieron cero. Los aciertos aumentaron de 1.446 a 1.482 en 4.160 llegadas y el error en casos comunes disminuyó de 0,115 a 0,087 s. La cobertura empeoró ligeramente en el extractor Swift y en el banco principal. Las pruebas son simuladas. El lector 588B sigue en uso para los registros de dos iluminadores modulados.
 
 ## Ejecución
 
