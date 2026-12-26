@@ -56,23 +56,30 @@ def _measure(rgb, base_tex, roughness, veil, quantum, persistence):
     return _center(logs[..., [0, 2, 1]]), _center(q)
 
 
-def family(seed):
+def family(seed, *, on_tissue=None):
     """Ocho escenas pareadas, incluida una réplica observacional exacta de origen distinto."""
     seed = int(seed)
     rng = np.random.default_rng(seed)
     for _ in range(64):
-        rows = _render(seed, rng)
+        if on_tissue is None:
+            rows = _render(seed, rng)
+        else:
+            pending = []
+            rows = _render(seed, rng, on_tissue=pending.append)
         # Tras muestrear a 10 Hz comprobamos la estabilidad del reposo común.
         # Se vuelve a simular la familia entera, nunca un único gemelo.
         anchor = rows[0][3][:10]
         mad = np.median(np.abs(anchor), axis=0)
         drift = np.abs(np.median(anchor[:5], axis=0) - np.median(anchor[5:], axis=0))
         if np.all(mad <= [0.20, 0.35, 0.35]) and np.all(drift <= [0.33, 0.55, 0.55]):
+            if on_tissue is not None:
+                # Nunca publicar las etiquetas de una referencia rechazada.
+                on_tissue(pending[0])
             return rows
     raise RuntimeError("No se pudo simular una referencia estable")
 
 
-def _render(seed, rng):
+def _render(seed, rng, *, on_tissue=None):
     U, N = rng.uniform, rng.normal
     low, compression = profile(seed)
     d = U(*DUR[seed % 8 : seed % 8 + 2])
@@ -141,6 +148,8 @@ def _render(seed, rng):
     )
     bio = np.stack([local(y) for y in levels])
     bio[[2, 3, 4, 5]] = 0
+    if on_tissue is not None:
+        on_tissue(bio[:, 20:, :13, None] * tissue)
     light = np.zeros_like(bio)
     front = np.sin(T * U(0.46, 1.46) + phase)[:, None] * (XY @ U(-0.52, 0.52, 2))
     envelope = (POST * (1 - arrival))[:, None]

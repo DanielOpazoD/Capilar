@@ -42,7 +42,7 @@ def camera(diffuse, additive, noise, movement, sd):
     return z, q
 
 
-def family(seed, shift=False):
+def family(seed, shift=False, *, on_tissue=None):
     """Ocho observaciones, ruido pareado y nivel medio del mismo tejido."""
     rng = np.random.default_rng([596, seed, 570])
     un = rng.uniform
@@ -157,6 +157,13 @@ def family(seed, shift=False):
         pos[:] = np.nan
     zero = np.zeros_like(p)
     levels = (p, stop, zero, zero, zero, zero, cut, late)
+    if on_tissue is not None:
+        # Solo la fuente tisular. La rotación y la compensación son ópticas.
+        tissue = np.zeros_like(drive)
+        tissue[[0, 1, 6, 7]] = np.stack(
+            [full, missing(stop), missing(cut), missing(late)]
+        ) * lightbase
+        on_tissue(tissue[:, 20:, :13, None] * hue)
     return [
         (name, dur if i == 0 else 0.0, levels[i][20:, 0].copy(), z[i], q[i], pos[i])
         for i, name in enumerate(CASES)

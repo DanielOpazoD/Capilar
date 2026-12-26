@@ -51,11 +51,13 @@ def _footprint(rng):
     return w, lag
 
 
-def _capture(diffuse, spec, strain, rng):
+def _capture(diffuse, spec, strain, rng, *, on_response=None):
     # Respuesta de cámara con hombro. La transmisión de la textura depende
     # del gradiente local de la curva tonal y de la proporción difusa.
     u = rng.uniform
     gamma, shoulder, floor = u(0.50, 0.77), u(0.15, 0.82), u(0.001, 0.005)
+    if on_response is not None:
+        on_response(gamma, shoulder, floor)
     radiance = diffuse + spec + floor
     shaped = radiance / (1 + shoulder * radiance)
     code = 255 * shaped**gamma
@@ -74,7 +76,7 @@ def _capture(diffuse, spec, strain, rng):
     )
 
 
-def family(seed):
+def family(seed, *, on_tissue=None):
     """Una llegada, seis controles y un cruce tardío. Cada fila contiene caso, d, curva, z, q, pos."""
     seed = int(seed)
     rng = np.random.default_rng([602, 570, seed])
@@ -145,7 +147,20 @@ def family(seed):
     spec = gloss[..., None] * warm * u(0.001, 0.027)
     secondary = (unit(view[3] + source_b[3]) @ n.T).clip(min=0) ** u(6, 33)
     spec[3] += (secondary * envelope)[..., None] * cool * u(0.009, 0.062)
-    z, q = _capture(diffuse, spec, strain, rng)
+    if on_tissue is None:
+        z, q = _capture(diffuse, spec, strain, rng)
+    else:
+        def reference(gamma, shoulder, floor):
+            # Irradiancia blanca unitaria, postura fija y misma curva tonal.
+            def log_code(value):
+                a = value + floor
+                return gamma * np.log(a / (1 + shoulder * a))
+
+            baseline = skin[:13]
+            changed = baseline * np.exp(deficit[:, 20:, :13, None] * pigment)
+            on_tissue(log_code(changed) - log_code(baseline))
+
+        z, q = _capture(diffuse, spec, strain, rng, on_response=reference)
     return [
         (
             name,

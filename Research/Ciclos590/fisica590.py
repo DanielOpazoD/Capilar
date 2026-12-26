@@ -64,7 +64,7 @@ def sensor(diffuse, spec, gamma, noise, texture):
     return color(full), q, color(diffuse_log)
 
 
-def family(seed, shift=False):
+def family(seed, shift=False, *, on_tissue=None):
     """8 escenas con una sola piel, movimiento de fondo, cámara y ruido.
 
     T90 define la fracción latente media ponderada por amplitud en las 13
@@ -191,6 +191,8 @@ def family(seed, shift=False):
     texture = rng.normal(0, u(0.05, 0.18) if shift else u(0.014, 0.129), (121, 21))
     texture += 0.02 * np.sin(phase) + 0.013 * pose[:, 0:1]
     z, q, cross = sensor(diffuse, spec, gamma, noise, texture)
+    if on_tissue is not None:
+        on_tissue(deficit[:, 20:, :13, None] * chroma * gamma)
     if seed % 23 == 0:
         q.fill(0)
     return [
