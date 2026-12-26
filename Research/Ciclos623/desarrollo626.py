@@ -3,11 +3,11 @@
 import json
 
 import numpy as np
-from decision626 import MODES
-from decision626 import read as decision
 from evaluar618 import measures
 
 from ajustar625 import CHECK, FIT, read
+from decision626 import MODES
+from decision626 import read as decision
 from referencia625 import HERE
 
 

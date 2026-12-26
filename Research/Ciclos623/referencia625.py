@@ -32,8 +32,11 @@ CHECK = tuple(
 TEST = ("general627", "luz627", "par627", "swift627", "tono627")
 
 
+FOLLOWUP = tuple(k.replace("627", "629") for k in TEST)
+
+
 def blocks(bank):
-    if bank not in FIT + CHECK + TEST:
+    if bank not in FIT + CHECK + TEST + FOLLOWUP:
         raise ValueError("Serie desconocida")
     root = OLD if bank in FIT + CHECK else WORK
     parts = sorted((root / bank).glob("raw*.npz"))

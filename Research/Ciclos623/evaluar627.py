@@ -8,6 +8,7 @@ from evaluar612 import load, paired, verify
 from evaluar618 import measures
 
 import banco627
+import decision626
 import swift627
 from referencia625 import TEST, WORK
 
@@ -26,37 +27,36 @@ def data(bank):
     return a, obs
 
 
-def stage():
-    from decision626 import MODES, read
+def stage(test=TEST, rule=decision626):
 
-    for bank in TEST:
+    for bank in test:
         a, f = data(bank)
         np.save(WORK / f"{bank}_621.npy", a["b"])
-        for mode in MODES:
-            d = read(a, f, mode)
+        for mode in rule.MODES:
+            d = rule.read(a, f, mode)
             if np.any(np.isfinite(d) & (~a["v"] | ~f["ok"])):
                 raise ValueError("Fallo de soporte")
             np.save(WORK / f"{bank}_{mode}.npy", d)
 
 
-def groups():
-    from decision626 import MODES
+def groups(test=TEST, rule=decision626, plan=PLAN, worlds=WORLDS):
 
     cases = {}
-    for bank in TEST:
-        rows, b, _ = load(WORK, bank, "621", plan=PLAN)
+    for bank in test:
+        rows, b, _ = load(WORK, bank, "621", plan=plan)
         models = {"621": b}
-        for m in MODES:
+        for m in rule.MODES:
             d = np.load(WORK / f"{bank}_{m}.npy")
             if m in ("626T", "626S") and np.any(np.isfinite(d) & ~np.isfinite(b)):
                 raise ValueError("Rescate fuera del brazo de ampliación")
             verify(rows, d)
             models[m] = d
         cases[bank] = rows, models
-    for r, s in zip(cases["luz627"][0], cases["tono627"][0], strict=True):
+    raw, adapted = (worlds[k][1] for k in ("normal", "adaptada"))
+    for r, s in zip(cases[raw][0], cases[adapted][0], strict=True):
         if any(r[k] != s[k] for k in ("id", "grupo", "caso", "verdad", "tardio")):
             raise ValueError("Falló el pareado de cámara")
-    for name, keys in WORLDS.items():
+    for name, keys in worlds.items():
         rows = [r for k in keys for r in cases[k][0]]
         models = {m: np.concatenate([cases[k][1][m] for k in keys]) for m in models}
         for d in models.values():
@@ -87,9 +87,9 @@ def ablation(bank, rows):
     return result
 
 
-def run(cases):
+def run(cases, cycle=627, test=TEST):
     results = {}
-    with (WORK / "Resumen627.csv").open("w", newline="") as file:
+    with (WORK / f"Resumen{cycle}.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         fields = (
             "n",
@@ -155,7 +155,7 @@ def run(cases):
                     round(v["u2"], 3),
                     flush=True,
                 )
-    with (WORK / "Predicciones627.csv").open("w", newline="") as file:
+    with (WORK / f"Predicciones{cycle}.csv").open("w", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(
             [
@@ -169,7 +169,7 @@ def run(cases):
                 *cases["normal"][1],
             ]
         )
-        for k in TEST:
+        for k in test:
             rows, models = cases[k]
             for i, r in enumerate(rows):
                 writer.writerow(
@@ -187,7 +187,7 @@ def run(cases):
                         ],
                     ]
                 )
-    (WORK / "Resultados627.json").write_text(
+    (WORK / f"Resultados{cycle}.json").write_text(
         json.dumps(results, indent=2, allow_nan=False) + "\n"
     )
     return results
