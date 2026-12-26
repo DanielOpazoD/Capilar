@@ -1,0 +1,6 @@
+# Cargar desde Research/Ciclos630.
+export P="${CAPILAR_PYTHON:-python3}"
+export B="$PWD/../../build/ciclos630"
+export PYTHONPATH="$PWD:$PWD/../Ciclos623:$PWD/../Ciclos614:$PWD/../Ciclos608:$PWD/../Ciclos602:$PWD/../Ciclos601:$PWD/../Ciclos596:$PWD/../Ciclos590:$PWD/../Ciclos584:$PWD/../Ciclos576:$PWD/../Ciclos570:$PWD/../Ciclos564:${PYTHONPATH:-}"
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+mkdir -p "$B"
