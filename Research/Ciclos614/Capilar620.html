@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 620 · Corrección del tiempo y cámara simulada</title>
+<style>
+:root{--ink:#132e40;--dim:#506775;--teal:#006e61;--heat:#a24714;--rule:#d6e2e4;--mint:#e6f4f0;--bg:#eff5f4;--sand:#fff4e9}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:0 24px 30px;margin:auto}
+header,.row,.brand,.legend,.swatch{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--rule);color:var(--teal);font-size:19px;font-weight:720}
+.brand{gap:9px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:25px 0 9px;font-size:clamp(30px,4vw,44px)}
+h2{font-size:23px}h3{font-size:17px}
+p,small,footer,figcaption,.legend{color:var(--dim)}
+small,figcaption,.legend{font-size:13px}
+.intro{max-width:890px;text-wrap:pretty}
+section{padding:22px;background:white;border-radius:18px;border:1px solid var(--rule);margin:22px 0}
+small{font-weight:590}
+input,summary,button{cursor:pointer}
+:focus-visible{outline:3px solid #2688ad;outline-offset:3px}
+button{font:inherit;font-size:13px;font-weight:600;background:white;color:var(--teal);padding:7px 11px;border:1px solid #c6d9d7;border-radius:8px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.buttons{display:flex;gap:5px}
+#weight{display:block;accent-color:var(--teal);width:100%;margin:0;height:30px}
+#pct{font-weight:725;color:var(--teal);font-size:24px}
+.settings{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 20px;margin:16px 0}
+.settings label{font-weight:630;font-size:15px}
+.settings p{font-size:14px;grid-column:1/-1}
+.cols{display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1.27fr) minmax(320px,1fr)}
+.cols>*{min-width:0}
+#plot{display:block;width:100%;height:214px;overflow:visible}
+.axis{fill:var(--dim);font-size:12px}
+.swatch{font-weight:620;color:var(--ink);gap:5px;font-size:13px}
+.swatch:before{content:"";width:18px;display:block;border-top:3px solid var(--mark)}
+.legend{gap:16px;flex-wrap:wrap;margin:9px 0 0}
+.selected{--mark:#56468d}.base{--mark:#687d8a}.full{--mark:var(--heat)}.part{--mark:var(--teal)}
+.full:before,.selected:before{border-top-style:dashed}.base:before{border-top-style:dotted}
+.snapshot{border:1px solid #d9e7e7;border-radius:13px;padding:15px;background:#f8fbfb}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin-top:15px}
+.metrics span{display:block;color:var(--dim);font-size:13px;line-height:1.3}
+.metrics strong{font-size:24px;line-height:1.35;white-space:nowrap}
+.good{color:var(--teal)}.bad{color:var(--heat)}
+.hint{font-size:13px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:8px 9px;border-bottom:1px solid var(--rule);text-align:right;line-height:1.32}
+th{font-size:14px;font-weight:590;color:var(--dim)}
+thead th{font-weight:680;color:var(--ink)}
+th:first-child{text-align:left;width:33%}
+thead th:not(:first-child){width:13.4%}
+tbody td{white-space:nowrap}
+tbody td:nth-child(3),thead th:nth-child(3){font-weight:660;background:#eff5f4;color:#005d54}
+tbody tr:hover{background:#f7faf9}
+tbody th.group{background:#f5f8f9;font-size:14px;color:var(--ink);font-weight:660}
+.note{font-size:14px;padding:12px 14px;margin:14px 0 4px;color:var(--ink);background:var(--mint);border-radius:9px}
+.details{font-size:14px;margin:10px 0}
+details{font-size:14px;margin-top:14px}summary{font-weight:640;color:var(--teal)}details p{margin-top:9px}
+footer{font-size:14px}
+@media(max-width:790px){
+main{padding:0 14px 24px}
+header{font-size:17px;padding:15px 0}header small{font-size:12px}
+section{padding:16px 13px;border-radius:14px;margin:16px 0}
+h1{margin-top:20px}h2{font-size:21px}.intro{font-size:15px}
+.cols{display:block}.snapshot{padding:13px;margin-top:16px}
+#plot{height:176px}.legend{gap:10px}
+td,th{font-size:13px;padding:8px 4px}
+.settings{gap:6px 9px}.metrics{gap:9px}.metrics strong{font-size:22px}
+}
+@media(max-width:530px){
+.settings{grid-template-columns:auto 1fr;gap:5px}
+.settings input{grid-column:1/-1}.buttons{grid-column:1/-1}
+#pct{text-align:right;font-size:21px}.settings label{font-size:14px}
+table{table-layout:fixed;min-width:307px}.scroll{overflow-x:auto}
+thead th:not(:first-child){width:15.4%}th:first-child{width:23%}
+th,td{font-size:clamp(10px,2.97vw,13px);padding:8px 1px}
+th:first-child{overflow-wrap:anywhere}tbody td,thead th:not(:first-child){text-align:center}
+tbody th.group{font-size:13px}
+header small{max-width:98px;text-align:right;font-size:11px}
+.swatch{font-size:12px}
+.metrics strong{font-size:clamp(17px,5.3vw,22px)}
+.metrics span{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 29 29"><rect width="29" height="29" rx="8" fill="#006d61"/><path d="M5 19c10 0 5-10 15-10h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 620</span><small>Laboratorio · Simulación</small></header>
+<h1>¿Cuándo ayuda corregir el reloj?</h1>
+<p class="intro">Si la cámara ajusta el color de cada zona, el pulpejo puede parecer recuperado antes de tiempo. Capilar 619 intenta compensar el adelanto. Capilar 620 limita esa corrección para proteger las tomas ordinarias.</p>
+<div class="note" id="decision" hidden><b>Base experimental elegida · Capilar 617S</b><p id="reason"></p></div>
+<section>
+<h2>Dos versiones de las mismas escenas</h2>
+<div class="settings">
+<label for="weight">Peso del escenario con ajuste local</label><output id="pct" for="weight"></output>
+<input type="range" id="weight" min="0" max="100" step="1" value="50">
+<div class="buttons"><button data-p="0">0 %</button><button data-p="50">50 %</button><button data-p="100">100 %</button></div>
+<p id="mixture"></p>
+</div>
+<div class="cols">
+<figure>
+<figcaption>Cambio en la puntuación U2 frente a 618 · Más alto es mejor</figcaption>
+<svg id="plot" role="img"></svg>
+<div class="legend"><span class="swatch selected">617S</span><span class="swatch base">618</span><span class="swatch full">619</span><span class="swatch part">620</span></div>
+</figure>
+<div class="snapshot" aria-live="polite">
+<h3>Cambios de 620 frente a 618</h3>
+<div class="metrics" id="summary"></div>
+<p class="hint" id="change"></p>
+</div>
+</div>
+<p class="details" id="sensitivity"></p>
+<details><summary>Qué significa el peso y cómo se calcula U2</summary>
+<p>Cada escenario conserva las series de control y Swift. En la serie de iluminación, el 0 % usa solo la versión ordinaria y el 100 % usa solo la versión con ajuste local. El deslizador representa una hipótesis sobre la mezcla. Desconocemos la frecuencia de este efecto en un iPhone real.</p>
+<p>Cada pareja suma una toma. Entre los extremos aparecen cantidades esperadas que pueden incluir decimales. Para calcular promedios y tasas se ponderan las sumas y los recuentos antes de dividir. El escenario con ajuste local solo modifica una parte del conjunto.</p>
+<p>U2 suma un punto por acierto, resta uno por tiempo erróneo y asigna cero a la abstención. Se divide por todas las recuperaciones hasta 8 s y se resta el doble de cada tasa de falsa alarma y anticipación. El resultado se multiplica por 100. Las ponderaciones son una decisión experimental.</p>
+</details>
+</section>
+<section>
+<h2>Cinco lectores en el mismo conjunto</h2>
+<p id="scope" class="details"></p>
+<div class="scroll"><table id="main" aria-label="Comparación ponderada de los cinco lectores"></table></div>
+<details><summary>Cómo leer los indicadores</summary>
+<p>La columna verde indica el lector seleccionado como base experimental. El T90 es el primer cruce del 90 % de recuperación del tejido desde la retirada. La cobertura indica en qué proporción de las recuperaciones hasta 8 s se emitió una cifra. Un acierto tiene error absoluto inferior a 0,50 s. El sesgo es el promedio de la estimación menos la referencia. Un valor negativo indica adelanto.</p>
+<p>El error común compara las mismas tomas medidas por los cinco lectores. Para el cambio frente a 618 se usa la intersección de lecturas de cada par. Un descenso del error puede coincidir con más abstenciones. Las pérdidas cerca del límite incluyen aciertos de 618 que pasan a ser erróneos o dejan de recibir una cifra.</p>
+<p>Una falsa alarma es una cifra en un control sin recuperación al 90 %. Una anticipación es una cifra cuando el tejido cruza después de 8 s o sigue pendiente en ese límite. Las nuevas se cuentan individualmente frente a 612R, aunque desaparezcan otras.</p>
+</details>
+</section>
+<section>
+<h2>Qué ocurre cuando la cámara sí ajusta el color</h2>
+<p class="details" id="explain"></p>
+<div class="scroll"><table id="tone" aria-label="Reto de ajuste local de color"></table></div>
+<p class="note" id="effect"></p>
+</section>
+<footer>Experimento con señales simuladas. El procesamiento local es hipotético. La anatomía y el inicio de la retirada están definidos de antemano. Sin validación clínica.</footer>
+</main>
+<script>
+"use strict";
+const {series,models,families,pairs,alarm}={"alarm":{"id":"7203091.6","luz620":6.262437361315169,"tono620":6.325214535858779},"series":{"control620":{"612R":{"n":768,"won":1,"lost":0,"neg":4608,"late":768,"issued":436,"hit":432,"abs":33.00297762255968,"bias":1.3352773487028755,"common":435,"commonAbs":32.97580269271798,"paired":435,"delta":1.5278350529326383,"fp":91,"boundary":192,"boundaryHit":56,"boundaryLost":0,"withdrawn":0,"early":2},"617S":{"n":768,"won":0,"lost":0,"neg":4608,"late":768,"issued":435,"hit":431,"abs":31.447967639785308,"bias":1.095994957913503,"common":435,"commonAbs":31.447967639785308,"paired":435,"delta":0.0,"fp":83,"boundary":192,"boundaryHit":56,"boundaryLost":0,"withdrawn":0,"early":2},"618":{"n":768,"won":0,"lost":0,"neg":4608,"late":768,"issued":435,"hit":431,"abs":31.447967639785308,"bias":1.095994957913503,"common":435,"commonAbs":31.447967639785308,"paired":435,"delta":0.0,"fp":83,"boundary":192,"boundaryHit":56,"boundaryLost":0,"withdrawn":0,"early":2},"619":{"n":768,"won":0,"lost":4,"neg":4608,"late":768,"issued":435,"hit":427,"abs":36.91798727634139,"bias":9.898635953855553,"common":435,"commonAbs":36.91798727634139,"paired":435,"delta":5.470019636556108,"fp":83,"boundary":192,"boundaryHit":56,"boundaryLost":0,"withdrawn":0,"early":2},"620":{"n":768,"won":0,"lost":1,"neg":4608,"late":768,"issued":435,"hit":430,"abs":32.382655701027744,"bias":3.4807680716783267,"common":435,"commonAbs":32.382655701027744,"paired":435,"delta":0.9346880612424222,"fp":83,"boundary":192,"boundaryHit":56,"boundaryLost":0,"withdrawn":0,"early":2}},"swift620":{"612R":{"late":48,"neg":396,"n":144,"won":0,"lost":0,"issued":68,"hit":68,"abs":3.860853649350002,"bias":0.9972902566020492,"common":67,"commonAbs":3.8141360024651725,"paired":68,"delta":0.4131598406806958,"fp":12,"boundary":36,"boundaryHit":10,"boundaryLost":0,"withdrawn":0},"617S":{"late":48,"neg":396,"n":144,"won":0,"lost":0,"issued":68,"hit":68,"abs":3.447693808669306,"bias":1.2552042406989798,"common":67,"commonAbs":3.4375664021899324,"paired":68,"delta":0.0,"fp":11,"boundary":36,"boundaryHit":10,"boundaryLost":0,"withdrawn":0},"618":{"late":48,"neg":396,"n":144,"won":0,"lost":0,"issued":68,"hit":68,"abs":3.447693808669306,"bias":1.2552042406989798,"common":67,"commonAbs":3.4375664021899324,"paired":68,"delta":0.0,"fp":11,"boundary":36,"boundaryHit":10,"boundaryLost":0,"withdrawn":0},"619":{"late":48,"neg":396,"n":144,"won":0,"lost":1,"issued":67,"hit":67,"abs":3.749966167666517,"bias":1.5777314126549378,"common":67,"commonAbs":3.749966167666517,"paired":67,"delta":0.31239976547658443,"fp":9,"boundary":36,"boundaryHit":9,"boundaryLost":1,"withdrawn":1},"620":{"late":48,"neg":396,"n":144,"won":0,"lost":0,"issued":68,"hit":68,"abs":3.5346113731181097,"bias":1.3623766181065307,"common":67,"commonAbs":3.4375664021899324,"paired":68,"delta":0.08691756444880383,"fp":11,"boundary":36,"boundaryHit":10,"boundaryLost":0,"withdrawn":0}},"luz620":{"612R":{"n":768,"won":0,"lost":27,"issued":175,"hit":173,"abs":16.25349973119576,"bias":-10.35535321134265,"common":175,"commonAbs":16.25349973119576,"paired":175,"delta":7.178252772539265,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":0,"withdrawn":0,"fp":20,"early":3},"617S":{"n":768,"won":0,"lost":25,"issued":175,"hit":175,"abs":9.075246958656507,"bias":-2.9097997066694665,"common":175,"commonAbs":9.075246958656507,"paired":175,"delta":0.0,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":0,"withdrawn":0,"fp":17,"early":2},"618":{"n":768,"won":0,"lost":0,"issued":200,"hit":200,"abs":9.779980385193344,"bias":-3.280841504110617,"common":175,"commonAbs":9.075246958656507,"paired":200,"delta":0.0,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":0,"withdrawn":0,"fp":18,"newFp":1,"early":2},"619":{"n":768,"won":0,"lost":2,"issued":200,"hit":198,"abs":11.955823087701031,"bias":-0.6760490842895925,"common":175,"commonAbs":11.251089661164187,"paired":200,"delta":2.1758427025076816,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":0,"withdrawn":0,"fp":18,"newFp":1,"early":2},"620":{"n":768,"won":0,"lost":0,"issued":200,"hit":200,"abs":10.263492242774475,"bias":-2.6164786637561743,"common":175,"commonAbs":9.558758816237638,"paired":200,"delta":0.4835118575811297,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":0,"withdrawn":0,"fp":18,"newFp":1,"early":2}},"tono620":{"612R":{"n":768,"won":1,"lost":31,"issued":208,"hit":168,"abs":72.03205466169396,"bias":-71.64938817565212,"common":201,"commonAbs":69.5113941532982,"paired":208,"delta":8.519173411533938,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":1,"withdrawn":0,"early":19,"fp":17},"617S":{"n":768,"won":0,"lost":24,"issued":208,"hit":174,"abs":63.51288125016001,"bias":-63.35684404532803,"common":201,"commonAbs":61.34632586978759,"paired":208,"delta":0.0,"neg":4608,"late":768,"boundary":192,"boundaryHit":30,"boundaryLost":0,"withdrawn":0,"early":19,"fp":16},"618":{"n":768,"won":0,"lost":0,"issued":236,"hit":198,"abs":70.74783241995064,"bias":-70.59179521511865,"common":201,"commonAbs":61.34632586978759,"paired":236,"delta":0.0,"neg":4608,"late":768,"boundary":192,"boundaryHit":30,"boundaryLost":0,"withdrawn":0,"early":19,"fp":17,"newFp":1},"619":{"n":768,"won":29,"lost":10,"issued":229,"hit":217,"abs":52.23529848144858,"bias":1.4182524231282259,"common":201,"commonAbs":46.16154990382472,"paired":229,"delta":-16.345978558129623,"neg":4608,"late":768,"boundary":192,"boundaryHit":29,"boundaryLost":7,"withdrawn":7,"early":12,"fp":17,"newFp":1},"620":{"n":768,"won":17,"lost":0,"issued":236,"hit":215,"abs":47.02014701858617,"bias":-37.79846888870554,"common":201,"commonAbs":40.98272543503549,"paired":236,"delta":-23.727685401364425,"neg":4608,"late":768,"boundary":192,"boundaryHit":36,"boundaryLost":0,"withdrawn":0,"early":17,"fp":17,"newFp":1}}},"models":["612R","617S","618","619","620"],"families":1584,"pairs":768};
+const by=id=>document.getElementById(id);
+const put=(id,v)=>{by(id).textContent=v};
+const fmt=(v,n=0)=>Number.isFinite(v)?v.toLocaleString("es-CL",{minimumFractionDigits:n,maximumFractionDigits:n}):"—";
+const sign=(v,n=0)=>!Number.isFinite(v)?"—":(Math.abs(v)<.5*10**(-n)?fmt(0,n):(v>0?"+":"−")+fmt(Math.abs(v),n));
+const count=v=>fmt(v,Math.abs(v-Math.round(v))<1e-7?0:2).replace(/(,\d)0$/,"$1");
+const change=v=>sign(v,Math.abs(v-Math.round(v))<1e-7?0:2).replace(/(,\d)0$/,"$1");
+const ratio=(x,n)=>n?x/n:NaN;
+const pct=(x,n)=>n?fmt(100*x/n,1)+" %":"—";
+const u=s=>100*(ratio(2*s.hit-s.issued,s.n)-2*(ratio(s.fp,s.neg)+ratio(s.early,s.late)));
+const fields="n issued hit abs bias lost won boundary boundaryHit boundaryLost withdrawn common commonAbs paired delta neg fp newFp late early newEarly".split(" ");
+function mix(p,focus=false){
+ const weights=focus?{tono620:1}:{control620:1,swift620:1,luz620:1-p,tono620:p};
+ const totals={};
+ for(const m of models){
+  const s=totals[m]={};
+  for(const k of fields)s[k]=Object.entries(weights).reduce((sum,[bank,w])=>sum+w*(series[bank][m][k]||0),0);
+ }
+ return totals;
+}
+function table(id,all,focus=false){
+ const ref=all["618"];
+ let html="<thead><tr><th scope='col'>Indicador</th>"+models.map(m=>"<th scope='col'>"+m+"</th>").join("")+"</tr></thead><tbody>";
+ const band=title=>{html+="<tr><th class='group' colspan='6'>"+title+"</th></tr>"};
+ const row=(label,value)=>{html+="<tr><th scope='row'>"+label+"</th>"+models.map(m=>"<td>"+value(all[m],m)+"</td>").join("")+"</tr>"};
+ const metric=(label,key)=>row(label,s=>count(s[key]));
+ const relative=(label,key)=>row(label,(s,m)=>m==="618"?"—":count(s[key]));
+ if(!focus)row("Puntuación U2",s=>fmt(u(s),2));
+ band("Recuperaciones hasta 8 s · "+count(ref.n)+" tomas");
+ metric("Cifras","issued");
+ row("Cobertura",s=>pct(s.issued,s.n));
+ metric("Aciertos","hit");
+ row("Error medio absoluto (s)",s=>fmt(ratio(s.abs,s.issued),3));
+ row("Sesgo (s)",s=>sign(ratio(s.bias,s.issued),3));
+ row("Error en "+count(ref.common)+" comunes (s)",s=>fmt(ratio(s.commonAbs,s.common),3));
+ band("Cambios frente a 618");
+ relative("Cifras en común","paired");
+ row("Cambio de error común (s)",(s,m)=>m==="618"?"—":sign(ratio(s.delta,s.paired),4));
+ relative("Aciertos ganados","won");
+ relative("Aciertos perdidos","lost");
+ band("Entre 7,5 y 8 s · "+count(ref.boundary)+" tomas");
+ metric("Aciertos","boundaryHit");
+ relative("Pérdidas frente a 618","boundaryLost");
+ relative("De ellas, retiradas","withdrawn");
+ band("Sin T90 a tiempo · "+count(ref.neg)+" controles y "+count(ref.late)+" pendientes");
+ metric("Falsas alarmas","fp");
+ metric("Nuevas frente a 612R","newFp");
+ metric("Anticipa&shy;ciones","early");
+ metric("Nuevas frente a 612R","newEarly");
+ by(id).innerHTML=html+"</tbody>";
+}
+const deltas=p=>{const all=mix(p);return ["619","620","617S"].map(m=>u(all[m])-u(all["618"]))};
+const left=deltas(0),right=deltas(1);
+if(left[1]<0&&right[1]>0){
+ const threshold=100*(-left[1])/(right[1]-left[1]);
+ put("sensitivity","En esta simulación, la puntuación de 620 supera la de 618 cuando el escenario con ajuste pesa más de aproximadamente un "+fmt(threshold,1)+" %. La frecuencia real de este efecto en el iPhone sigue sin conocerse.");
+}
+function draw(p){
+ const plot=by("plot"),width=plot.clientWidth,height=plot.clientHeight;
+ const a=42,b=width-18,c=16,d=height-28,x=t=>a+t*(b-a);
+ const values=[...left,...right];
+ if(!values.every(Number.isFinite)){plot.innerHTML="";return}
+ const step=Math.max(.1,Math.ceil((Math.max(...values,0)-Math.min(...values,0))*2.5)/10);
+ const lo=Math.min(-1,Math.floor(Math.min(...values)/step));
+ const hi=Math.max(1,Math.ceil(Math.max(...values)/step));
+ const y=v=>d-(v/step-lo)/(hi-lo)*(d-c);
+ const label=(x,y,t,anchor="middle")=>'<text x="'+x+'" y="'+y+'" class="axis" text-anchor="'+anchor+'">'+t+'</text>';
+ const line=(x,y,x2,y2,color,w=1,dash="")=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ let svg="";
+ for(let i=lo;i<=hi;i++){
+  svg+=line(a,y(i*step),b,y(i*step),i?"#d6e2e4":"#687d8a",i?1:1.8,i?"":"2 3");
+  svg+=label(a-7,y(i*step)+4,sign(i*step,1),"end");
+ }
+ for(const i of [0,.25,.5,.75,1])svg+=label(x(i),height-5,100*i+" %",i===0?"start":i===1?"end":"middle");
+ svg+=line(x(p),c,x(p),d,"#405c71",1);
+ const selected=deltas(p);
+ ["#a24714","#006e61","#56468d"].forEach((color,i)=>{
+  svg+=line(a,y(left[i]),b,y(right[i]),color,2.6,["7 4","","3 3"][i]);
+  svg+='<circle cx="'+x(p)+'" cy="'+y(selected[i])+'" r="'+(i?4:5.5)+'" fill="'+color+'" stroke="white" stroke-width="1.5"/>';
+ });
+ plot.setAttribute("aria-label","Frente a 618, cambio en U2 al "+fmt(p*100)+" %. Capilar 619, "+sign(selected[0],2)+". Capilar 620, "+sign(selected[1],2)+". Capilar 617S, "+sign(selected[2],2)+".");
+ plot.innerHTML=svg;
+}
+function refresh(){
+ const w=Number(by("weight").value),p=w/100;
+ const all=mix(p),ref=all["618"],s=all["620"];
+ put("pct",w+" %");
+ document.querySelectorAll("button[data-p]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.p)===w));
+ put("mixture",(100-w)+" % del escenario ordinario y "+w+" % del escenario con ajuste. Las "+count(pairs)+" familias de iluminación aparecen una sola vez.");
+ const item=(name,value,formatted)=>'<div><span>'+name+'</span><strong class="'+(value>1e-10?"good":value< -1e-10?"bad":"")+'">'+formatted+'</strong></div>';
+ const error=ratio(s.delta,s.paired);
+ by("summary").innerHTML=[
+ item("Puntuación U2",u(s)-u(ref),sign(u(s)-u(ref),2)),
+ item("Aciertos",s.hit-ref.hit,change(s.hit-ref.hit)),
+ item("Error común", -error, sign(error,4)+" s"),
+ item("Variación de alarmas",ref.fp-s.fp,change(s.fp-ref.fp))
+ ].join("");
+ put("change","Se comparan "+count(s.paired)+" lecturas compartidas. Las anticipaciones pasan de "+count(ref.early)+" a "+count(s.early)+".");
+ put("scope",count(ref.n+ref.neg+ref.late)+" tomas en "+count(families)+" familias. Peso del ajuste local del "+w+" % en la serie de iluminación."+(w>0&&w<100?" Los recuentos fraccionarios son valores esperados.":""));
+ draw(p);table("main",all);
+}
+if(alarm){
+ by("decision").hidden=false;
+ put("reason","El tejido de la toma "+alarm.id+" queda por debajo del 90 %. La luz imita la recuperación. Capilar 620 informa "+fmt(alarm.luz620,2)+" s sin ajuste y "+fmt(alarm.tono620,2)+" s con ajuste. Es una misma falsa alarma que ya emitía 618. Los lectores 612R y 617S se abstienen. La regla previa excluía cualquier alarma nueva frente a 612R.");
+}
+const tone=mix(1,true),test=tone["620"],base=tone["618"];
+put("explain","Solo las "+count(test.n+test.neg+test.late)+" tomas de la serie con ajuste local. Esta comparación permanece fija al mover el deslizador.");
+table("tone",tone,true);
+put("effect","Frente a 618, Capilar 620 cambia el error absoluto medio en "+sign(ratio(test.delta,test.paired),4)+" s en "+count(test.paired)+" lecturas comunes. Gana "+count(test.won)+" aciertos y pierde "+count(test.lost)+". El número de anticipaciones pasa de "+count(base.early)+" a "+count(test.early)+".");
+document.querySelectorAll("button[data-p]").forEach(b=>b.addEventListener("click",()=>{by("weight").value=b.dataset.p;refresh()}));
+by("weight").addEventListener("input",refresh);
+window.addEventListener("resize",()=>draw(Number(by("weight").value)/100));
+refresh();
+</script>
+</body>
+</html>
