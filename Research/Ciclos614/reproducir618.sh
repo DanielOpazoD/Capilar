@@ -6,12 +6,18 @@ source entorno.sh
 set -u
 export CAPILAR_PYTHON="$P"
 if [[ "${1:-}" = "--pruebas" ]]; then
+    # Algunas regresiones históricas necesitan bancos de 596 ajenos al paquete.
+    extra=()
+    if [[ -f ../../build/ciclos596/verifica.npz && -f ../../build/ciclos596/swift.json && -f ../../build/ciclos596/historico.json ]]; then
+        extra=(pruebas597 pruebas599 pruebas600h pruebas600)
+    else
+        echo "Sin los bancos históricos locales de 596. Se omiten sus cuatro módulos de regresión dependientes." >&2
+    fi
     "$P" -B -m unittest pruebas618 pruebas615 pruebas_geometria614 \
         pruebas_adversario618 pruebas_banco618 pruebas612r pruebas612 \
         pruebas_reconstruir610 pruebas_red609 pruebas_evaluar612 \
         pruebas_objetivo608 pruebas_selector607 pruebas607 pruebas_huella602 \
-        pruebas_transferencia602 pruebas601 pruebas596p pruebas596d pruebas597 \
-        pruebas599 pruebas600h pruebas600
+        pruebas_transferencia602 pruebas601 pruebas596p pruebas596d ${extra[@]+"${extra[@]}"}
     exit
 fi
 if [[ -n "${1:-}" ]]; then

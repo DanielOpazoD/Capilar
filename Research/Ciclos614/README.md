@@ -132,3 +132,5 @@ CAPILAR_610=mps CAPILAR_616=mps bash reproducir618.sh
 ```
 
 Las salidas completas y los CSV por toma se guardan en build/ciclos614. La hoja Resumen621.csv contiene ambos escenarios y sus partes. No se deben sumar las filas. Para repetir el ajuste de 616 y 619 se necesitan las seis series de 612 y las cuatro confirmaciones previas, sus señales y predicciones, SciPy y scikit-learn. Los pasos se encuentran en inferir616.py, ajustar616.py y aprender619.py. Las fuentes para volver a entrenar 615 y sus huellas de integridad se encuentran en nube/. Las últimas cifras pueden variar entre dispositivos. El paquete de investigación no instala una aplicación en el teléfono.
+
+En una copia limpia se omiten las pruebas que requieren señales locales aún no generadas. Cuatro módulos históricos de regresión solo se activan si están presentes también los bancos de 596. No se necesitan para ejecutar el lector ni para repetir 618–621.
