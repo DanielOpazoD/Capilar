@@ -169,9 +169,9 @@ class Confirmation(unittest.TestCase):
     def test_output(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "curvas.csv"
-            p = call(CAMERA, "--retirada-us", 4000000, "--guardar-componentes", out)
-            self.assertEqual(p.returncode, 0, p.stderr)
-            info = json.loads(p.stdout)
+            # Verificar el 629 archivado aunque cambie el selector global.
+            info = analyze(load(CAMERA), 4000000, components=out)
+            self.assertAlmostEqual(info["T90_s"], 7.56644, delta=0.001)
             self.assertEqual(info["lector"], CURRENT)
             self.assertEqual(info["muestrasComponentes"], 101)
             with out.open() as fp:

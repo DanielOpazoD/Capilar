@@ -52,10 +52,10 @@ section,.global{background:#fff;border:1px solid var(--line);border-radius:16px;
 .options b:after{content:"";display:block;flex-shrink:0;width:12px;height:12px;border-radius:50%;border:1px solid #91aaac}
 .options [aria-pressed=true] b:after{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px white}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 67px;gap:6px;align-items:center;margin-top:8px;color:var(--muted);font-size:14px;text-align:right}
-.bar:last-child{font-weight:700;color:var(--teal)}
+.bar + .bar{font-weight:700;color:var(--teal)}
 .track{height:8px;border-radius:4px;overflow:hidden;background:#dfe8eb}
 .fill{height:100%;display:block;background:var(--blue)}
-.bar:last-child .fill{background:var(--teal)}
+.bar + .bar .fill{background:var(--teal)}
 #reads{border-top:1px solid var(--line);padding-top:19px;margin:20px 0 6px}
 .layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:start;gap:24px}
 h3{font-size:15px;margin-top:8px}
@@ -202,7 +202,7 @@ let active="base", D, V, stage;
 function overview(){
  if(!confirmed){
   txt("headline",candidate==="629"?"Se conserva Capilar 629":"El ensayo elige Capilar "+candidate);
-  txt("intro","Comparación de {{CICLO}} con 629 bajo tres exposiciones. Los filtros cambian el detalle y mantienen fija la decisión global.");
+  txt("intro","Se comparó cada escena con tres condiciones de cámara y luz. Los filtros cambian el detalle y mantienen fija la decisión global.");
   return;
  }
  const final=confirmed.decision.lector;
@@ -214,7 +214,7 @@ function overview(){
   const affected=rows.filter(m=>m.fpNuevo>0).length;
   const fewer=rows.every(m=>m.fpEvitado>m.fpNuevo);
   txt("headline",candidate+" falló en la confirmación. Se conserva "+final);
-  txt("intro","En la prueba independiente, "+candidate+" produjo "+fmt(changes)+" falsos positivos nuevos en "+fmt(affected)+" de las tres exposiciones. "+(fewer?"El total de falsos positivos bajó en las tres. ":"")+"La regla exige conservar cada control que 629 clasificó correctamente.");
+  txt("intro","En la prueba independiente, "+candidate+" produjo "+fmt(changes)+" falsos positivos nuevos en "+fmt(affected)+" de las tres exposiciones. "+(fewer?"El total de falsos positivos bajó en las tres. ":"")+"Se conservó 629 en esta etapa porque la regla exige mantener cada control que clasificó correctamente.");
  }else{
   txt("headline","La confirmación elige Capilar "+final);
   txt("intro","El candidato de la selección fue "+candidate+". La decisión final se tomó con familias independientes.");

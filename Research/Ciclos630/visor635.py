@@ -17,8 +17,15 @@ BASE = "629"
 SCENES = ("base", "tono", "deriva")
 BINS = ("todas", "rapidas", "medias", "lentas", "limite")
 COUNTS = (
-    "familias", "controles", "fp", "fpNuevo", "fpEvitado",
-    "tardios", "anticipa", "anticipaNueva", "anticipaEvitada",
+    "familias",
+    "controles",
+    "fp",
+    "fpNuevo",
+    "fpEvitado",
+    "tardios",
+    "anticipa",
+    "anticipaNueva",
+    "anticipaEvitada",
 )
 
 
@@ -28,14 +35,16 @@ def combine(cells):
     out["tramos"] = {}
     for segment in BINS:
         rows = [c["tramos"][segment] for c in cells]
-        t = {k: sum(r[k] for r in rows) for k in (
-            "n", "cifras", "estricto", "comun", "ganadas", "perdidas"
-        )}
+        t = {
+            k: sum(r[k] for r in rows)
+            for k in ("n", "cifras", "estricto", "comun", "ganadas", "perdidas")
+        }
         for k in ("mae", "maeComun", "maeComun629"):
             count = "cifras" if k == "mae" else "comun"
             t[k] = (
                 sum(r[k] * r[count] for r in rows if r[count]) / t[count]
-                if t[count] else None
+                if t[count]
+                else None
             )
         out["tramos"][segment] = t
     return out
@@ -68,8 +77,11 @@ def prepare(report):
     names = set(decision["balance"])
     winner = decision["lector"]
     if (
-        not replicas or BASE not in names or winner not in names
-        or set(decision["elegibles"]) != names or not decision["elegibles"][winner]
+        not replicas
+        or BASE not in names
+        or winner not in names
+        or set(decision["elegibles"]) != names
+        or not decision["elegibles"][winner]
     ):
         raise ValueError("La decisión no corresponde a los lectores del ensayo")
     origins = sorted(next(iter(replicas.values()))["base"]["origen"])
@@ -114,7 +126,9 @@ def read_stages(root, cycle):
     stages = {"seleccion": prepare(selection)}
     if cycle == 635:
         # Nunca presentar la selección preliminar como la decisión de 635.
-        confirmation = json.loads((root / "ResultadosConfirmacion635.json").read_bytes())
+        confirmation = json.loads(
+            (root / "ResultadosConfirmacion635.json").read_bytes()
+        )
         stages["confirmacion"] = prepare(confirmation)
         selected = selection["decision"]["lector"]
         if set(confirmation["decision"]["balance"]) != {BASE, selected}:
@@ -137,7 +151,9 @@ def render(work=WORK, dest=None, cycle=635):
     if page.count("/*DATOS*/") != 1:
         raise ValueError("Marcador de datos inválido")
     result.write_text(
-        page.replace("{{CICLO}}", str(cycle)).replace("/*DATOS*/", payload.replace("<", r"\u003c")),
+        page.replace("{{CICLO}}", str(cycle)).replace(
+            "/*DATOS*/", payload.replace("<", r"\u003c")
+        ),
         encoding="utf-8",
     )
     return result

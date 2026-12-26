@@ -1,9 +1,9 @@
 """Lectura retrospectiva del JSON de Directa 570 con cámara única."""
-import numpy as np
+
+import lector627
 
 import decision633
 import inferir631
-import lector627
 
 CURRENT = "633A"
 MODES = (CURRENT, lector627.CURRENT)
