@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**612R** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**621** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -42,6 +42,10 @@ El selector usa 607 para el JSON de Directa 570 y 588B para el NPZ de dos luces.
 ## Decisión tras 608–612
 
 Se promueve [612R para Directa 570](../Ciclos608/README.md) tras la [confirmación independiente](../Ciclos608/Capilar612R.html). La versión 612 cometió una falsa alarma nueva bajo un cambio de iluminación en la prueba adicional. La revisión requiere retorno próximo al reposo en la cola para rescatar una abstención. En las nuevas familias se evitaron 26 alarmas de 607 y se añadieron cero. Los aciertos aumentaron de 1.446 a 1.482 en 4.160 llegadas y el error en casos comunes disminuyó de 0,115 a 0,087 s. La cobertura empeoró ligeramente en el extractor Swift y en el banco principal. Las pruebas son simuladas. El lector 588B sigue en uso para los registros de dos iluminadores modulados.
+
+## Decisión tras 614–621
+
+Se elige [621 para Directa 570](../Ciclos614/README.md). En esta ronda la petición de evitar nuevas falsas alarmas se incorporó a las reglas de selección. Una recuperación parcial compensada por la luz dejó fuera a 618 y 620 en la tercera evaluación, pese a sus buenos resultados globales. La última revisión exige también concordancia con el reposo observado para rescatar una toma. En la [confirmación final](../Ciclos614/Capilar621.html), con familias nuevas, 621 ganó 18 aciertos sobre 612R en condiciones ordinarias y 66 con ajuste local, sin nuevas alarmas ni anticipaciones en ninguno de los dos escenarios. Sobre 617S se acepta perder 0,0014 s en el error común ordinario a cambio de una mejora global. La cobertura en el tramo lento sigue limitada. El lector no está validado clínicamente.
 
 ## Ejecución
 

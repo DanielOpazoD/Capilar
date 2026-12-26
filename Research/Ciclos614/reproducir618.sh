@@ -36,4 +36,5 @@ fi
 "$P" -Bu swift621.py
 "$P" -Bu evaluar619.py --ciclo 621
 "$P" -Bu comparar621.py
+"$P" -B visor621.py --salida "$B/Capilar621.html"
 bash reproducir618.sh --pruebas

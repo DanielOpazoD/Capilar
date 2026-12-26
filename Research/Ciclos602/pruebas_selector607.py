@@ -32,7 +32,7 @@ class Selector(unittest.TestCase):
     def test_predeterminados(self):
         c = json.loads(call().stdout)
         self.assertEqual(c["modelo"], "588B")
-        self.assertEqual(c["directa570"]["modelo"], "617S")
+        self.assertEqual(c["directa570"]["modelo"], "621")
         for m in (c, c["directa570"]):
             self.assertTrue((ROOT / m["lector"]).is_file())
             self.assertTrue((ENTRY.parent / m["comparacion"]).is_file())
@@ -48,7 +48,7 @@ class Selector(unittest.TestCase):
         p = call(CAMERA, "--retirada-us", 4_000_000)
         self.assertEqual(p.returncode, 0, p.stderr)
         val = json.loads(p.stdout)
-        self.assertEqual(val["lector"], "617S")
+        self.assertEqual(val["lector"], "621")
         self.assertIsNone(val["evaluacionTemporal"])
         self.assertTrue(val["cercaDe8"])
         self.assertAlmostEqual(val["T90_s"], 7.55678, delta=0.001)

@@ -16,10 +16,10 @@ ACTUAL = {
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
     "directa570": {
-        "modelo": "617S",
+        "modelo": "621",
         "lector": "Ciclos614/lector618.py",
         "entrada": "Exportación JSON de Directa 570 con --retirada-us",
-        "comparacion": "../Ciclos614/Resumen620.csv",
+        "comparacion": "../Ciclos614/Resumen621.csv",
     },
 }
 

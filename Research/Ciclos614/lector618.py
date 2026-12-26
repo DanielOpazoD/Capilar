@@ -23,7 +23,7 @@ CAMERA = ("619", "619B", "620", "621", "621S")
 MODES = INITIAL + CAMERA
 
 
-def predict(z, q, pos, mode="618"):
+def predict(z, q, pos, mode="621"):
     base = evidence607(z, q, pos)
     if base is None:
         return None, None, "La señal no supera los controles de entrada", None
@@ -62,7 +62,7 @@ def predict(z, q, pos, mode="618"):
     return float(d), clean, None, annotation
 
 
-def analyze(doc, release_us, mode="618", csv_file=None):
+def analyze(doc, release_us, mode="621", csv_file=None):
     if mode not in MODES:
         raise ValueError("Modo desconocido")
     if not isinstance(doc, dict):
@@ -93,7 +93,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archivo", type=Path)
     cli.add_argument("--retirada-us", type=int, required=True)
-    cli.add_argument("--modo", default="618", choices=MODES)
+    cli.add_argument("--modo", default="621", choices=MODES)
     cli.add_argument("--guardar-color", type=Path)
     cli.add_argument("--referencia-s", type=float)
     args = cli.parse_args()

@@ -14,7 +14,7 @@ from camara619 import adjust, fingerprints
 from decision617 import read
 from evaluar618 import PLAN
 from evaluar619 import PLAN as RETEST
-from evaluar619 import PLAN620
+from evaluar619 import PLAN620, PLAN621
 from inferir616 import CHECK, HERE, WORK
 from lector618 import analyze, predict
 from visor618 import _validate
@@ -32,14 +32,14 @@ class Regression(unittest.TestCase):
 
     def test_partitions(self):
         used = set()
-        for k in list(PLAN) + list(RETEST) + list(PLAN620):
+        for k in list(PLAN) + list(RETEST) + list(PLAN620) + list(PLAN621):
             with self.assertRaises(ValueError):
                 ajustar616.read(k)
             with self.assertRaises(ValueError):
                 list(aprender619.data(k))
             if k.startswith("tono"):
                 continue
-            start, count, _ = (PLAN | RETEST | PLAN620)[k]
+            start, count, _ = (PLAN | RETEST | PLAN620 | PLAN621)[k]
             ids = set(range(start, start + count))
             self.assertFalse(used & ids)
             used |= ids
@@ -129,6 +129,66 @@ class Regression(unittest.TestCase):
         n = features(*args, camera=True)
         np.testing.assert_allclose(n["camera"], fingerprints(*args), atol=0.00001)
 
+    def test_reject_optical_compensation(self):
+        from transferencia602 import family
+
+        from adversario618 import family as adjusted
+
+        for simulator in (family, adjusted):
+            row = simulator(7203091)[6]
+            self.assertLess(row[2].max(), 0.78)
+            self.assertIsNotNone(predict(*row[3:6], "620")[0])
+            self.assertIsNone(predict(*row[3:6], "621")[0])
+
+    def test_selection(self):
+        from comparar621 import choose
+        from seleccion620 import choose as first
+
+        a = json.loads((HERE / "Resultados620.json").read_text())
+        self.assertEqual(first(a)["lector"], "617S")
+        b = json.loads((HERE / "Resultados621.json").read_text())
+        verdict = json.loads((HERE / "Decision621.json").read_text())
+        summary = verdict["retrospectiva"]
+        self.assertEqual(choose(b, summary), verdict["decision"])
+        self.assertEqual(verdict["decision"]["lector"], "621")
+        self.assertEqual(set(summary), set(PLAN) | set(RETEST) | set(PLAN620))
+        b["normal"]["modelos"]["621"]["fpNuevo"] = 1
+        self.assertNotEqual(choose(b, summary)["lector"], "621")
+
+    @unittest.skipUnless(
+        (WORK / "tono621_621.npy").is_file(), "Requiere bancos nuevos de 621"
+    )
+    def test_621_single(self):
+        from transferencia602 import family
+
+        from adversario618 import family as adapted
+
+        for k, source in (("tono621", adapted), ("luz621", family), ("swift621", None)):
+            d = np.load(WORK / f"{k}_621.npy")
+            prev = np.load(WORK / f"{k}_612R.npy")
+            before = np.load(WORK / f"{k}_618.npy")
+            rows = json.loads((WORK / f"{k}.json").read_text())
+            for sel in (
+                np.isfinite(d),
+                np.isfinite(d) & np.isnan(prev),
+                abs(d - before) > 0.015,
+                np.isfinite(prev) & np.isnan(d),
+            ):
+                for i in np.flatnonzero(sel)[:3]:
+                    r = rows[i]
+                    if source is None:
+                        doc = json.loads(
+                            (WORK / k / "camara600" / r["id"]).read_bytes()
+                        )
+                        v = analyze(doc, 4_000_000)["T90_s"]
+                    else:
+                        orig = source(r["grupo"])[int(r["id"].split(".")[1])]
+                        v = predict(*orig[3:6])[0]
+                    if np.isfinite(d[i]):
+                        self.assertAlmostEqual(v, d[i], delta=0.002)
+                    else:
+                        self.assertIsNone(v)
+
     def test_viewer(self):
         _validate(
             json.loads((HERE / "Ejemplos618.json").read_text()),
@@ -165,7 +225,7 @@ class Regression(unittest.TestCase):
                 doc = json.loads(
                     (WORK / "swift618/camara600" / rows[i]["id"]).read_bytes()
                 )
-                actual = analyze(doc, 4_000_000)["T90_s"]
+                actual = analyze(doc, 4_000_000, "618")["T90_s"]
                 if np.isfinite(d[i]):
                     self.assertAlmostEqual(actual, d[i], delta=0.002)
                 else:
