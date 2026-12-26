@@ -3,6 +3,7 @@
 Desde Ciclos630 y con el entorno cargado, ejecutar banco630.py d630 para
 desarrollo. Las réplicas e630 y f630 se guardan sin evaluar resultados.
 """
+
 import argparse
 import json
 import os
@@ -91,8 +92,8 @@ def derive(z, seed):
 
 
 def _simulate(job):
-    from datos602 import generate
     from adversario618 import adapt
+    from datos602 import generate
 
     start, seed = job
     source = origin(start, seed)
@@ -117,17 +118,21 @@ def generate(split, work=WORK, workers=4):
             block = list(pool.map(_simulate, jobs, chunksize=4))
             rows.extend(row for batch in block for row in batch[0])
             params.extend(
-                dict(grupo=s, **item[1]) for (_, s), item in zip(jobs, block, strict=True)
+                dict(grupo=s, **item[1])
+                for (_, s), item in zip(jobs, block, strict=True)
             )
             base = {k: np.concatenate([batch[2][k] for batch in block]) for k in FIELDS}
             for j, camera in enumerate(CAMERAS):
                 z = (
-                    base["z"] if j == 0
+                    base["z"]
+                    if j == 0
                     else np.concatenate([batch[2 + j] for batch in block])
                 )
                 np.savez(
                     work / (split + camera) / f"raw{i:05}.npz",
-                    z=z, q=base["q"], pos=base["pos"],
+                    z=z,
+                    q=base["q"],
+                    pos=base["pos"],
                 )
             print(split, i + len(jobs), "familias", flush=True)
     for k in CAMERAS:
@@ -199,9 +204,14 @@ def verify(split, work=WORK):
             source = origin(start, seed)
             trials = rows[8 * index : 8 * index + 8]
             cases = [
-                "llega", "detenida", "sombra",
+                "llega",
+                "detenida",
+                "sombra",
                 "copia" if source == "copias" else "reflejo",
-                "extendida", "giro", "mixta", "pendiente",
+                "extendida",
+                "giro",
+                "mixta",
+                "pendiente",
             ]
             if [r["caso"] for r in trials] != cases:
                 raise ValueError("Casos fuera de orden o control incompatible")
@@ -212,7 +222,9 @@ def verify(split, work=WORK):
                 time = row["verdad"]
                 if (time is not None) != (k == 0) or (k == 0 and not 0 < time <= 8):
                     raise ValueError("Referencia incompatible con la ventana")
-                if row["tardio"] is not None and not (k == 7 and 8 < row["tardio"] <= 10):
+                if row["tardio"] is not None and not (
+                    k == 7 and 8 < row["tardio"] <= 10
+                ):
                     raise ValueError("Fecha tardía fuera del seguimiento")
             if source == "copias":
                 for version in (base, tone, drift):
@@ -228,9 +240,9 @@ def verify(split, work=WORK):
 
 def reference(bank, work=WORK):
     """Reproduce 629 sin evaluar la precisión ni seleccionar otros modelos."""
-    import torch
     import inferir616
     import inferir625
+    import torch
     from banco618 import baseline
     from decision628 import read
     from evaluar612 import verify as check
@@ -275,7 +287,9 @@ def _one(bank):
     with (WORK / (bank + ".log")).open("w") as log:
         subprocess.run(
             [sys.executable, "-Bu", __file__, "--referencia", bank],
-            check=True, stdout=log, stderr=subprocess.STDOUT,
+            check=True,
+            stdout=log,
+            stderr=subprocess.STDOUT,
         )
 
 
@@ -283,7 +297,9 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("series", choices=list(SPLITS), nargs="*")
     cli.add_argument("--referencia", choices=list(PLAN))
-    cli.add_argument("--fase", choices=("todo", "datos", "cache", "check"), default="todo")
+    cli.add_argument(
+        "--fase", choices=("todo", "datos", "cache", "check"), default="todo"
+    )
     args = cli.parse_args()
     if args.referencia:
         reference(args.referencia)

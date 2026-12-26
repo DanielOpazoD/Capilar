@@ -1,5 +1,7 @@
 """La autorización para corregir un reloj es distinta de la de emitir un reloj nuevo."""
+
 import numpy as np
+
 import decision633
 
 MODES = ("629", "636T", "636")

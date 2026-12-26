@@ -1,8 +1,10 @@
 """Decisiones por toma a partir de relojes temporales y evidencia cromática."""
-import numpy as np
+
 import decision628
-import selector630
+import numpy as np
 from fusion625 import estimate
+
+import selector630
 from fusion632 import compute
 
 MODES = ("629", "630T", "630S", "632T", "633R", "633C", "633A", "633B")
@@ -32,13 +34,24 @@ def candidates(a, f, g):
     # Para recuperar una abstención deben concordar el anillo, el tejido
     # reconstruido por la red previa y las tres nuevas réplicas.
     stable = (
-        ~old & np.isnan(a["b"]) & in_range & (answer < 7.85)
-        & (d > 0) & (d <= 8) & (t > 0) & (t < 7.8) & (g["t"] < 7.85)
-        & (a["prior"] > 0) & (a["prior"] < 0.1)
-        & (f["remain"] > 0) & (f["remain"] < 0.1)
-        & (g["maxDef"] < 0.1) & (g["maxRest"] < 0.1)
+        ~old
+        & np.isnan(a["b"])
+        & in_range
+        & (answer < 7.85)
+        & (d > 0)
+        & (d <= 8)
+        & (t > 0)
+        & (t < 7.8)
+        & (g["t"] < 7.85)
+        & (a["prior"] > 0)
+        & (a["prior"] < 0.1)
+        & (f["remain"] > 0)
+        & (f["remain"] < 0.1)
+        & (g["maxDef"] < 0.1)
+        & (g["maxRest"] < 0.1)
         & (abs(t - g["t"]) < 0.18)
-        & (f["worst"] > 1) & (g["worst"] > 1)
+        & (f["worst"] > 1)
+        & (g["worst"] > 1)
     )
     corroborated = stable & (score > 1.6) & (u > 2.0) & (confidence > 4.2)
     spectral = stable & (g["worst"] > 2.8) & (u > 1) & (confidence > 3.8)

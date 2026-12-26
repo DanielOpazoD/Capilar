@@ -1,7 +1,9 @@
 """Confirmación adicional, solo 629 y el ganador de las dos réplicas."""
+
 import argparse
 import json
 from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 
 import banco630 as bank
@@ -14,7 +16,7 @@ WINNER = "633A"
 
 def register():
     for b, (first, n) in bank.SPLITS.items():
-        if b != SPLIT and max(FIRST, first) < min(FIRST+COUNT, first+n):
+        if b != SPLIT and max(FIRST, first) < min(FIRST + COUNT, first + n):
             raise ValueError("Solapamiento con un banco previo")
     bank.SPLITS[SPLIT] = FIRST, COUNT
     for light in bank.CAMERAS:
@@ -27,10 +29,12 @@ def run_reference(light):
 
 
 def run(check_only=False):
-    from evaluar630 import evaluate, save
-    from inferir631 import infer, cached
-    import decision633
     import torch
+
+    import decision633
+    from evaluar630 import evaluate, save
+    from inferir631 import cached, infer
+
     torch.set_num_threads(3)
     register()
     if not check_only:

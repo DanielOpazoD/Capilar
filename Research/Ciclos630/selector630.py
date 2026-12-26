@@ -4,22 +4,68 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np
-
 import decision628
+import numpy as np
 from fusion625 import estimate, predictors
 
 MODES = ("630T", "630S")
 WEIGHTS = Path(__file__).with_name("PesosSelector630.json")
 # En 621, b = NaN representa una abstención y no una medición incompleta.
-A = tuple(
-    "b clock before rank t s v score mixed amp oldTime sd est minSupport support "
-    "oldResidual predResidual prior spread shift motion scale oldMixed".split()
+A = (
+    "b",
+    "clock",
+    "before",
+    "rank",
+    "t",
+    "s",
+    "v",
+    "score",
+    "mixed",
+    "amp",
+    "oldTime",
+    "sd",
+    "est",
+    "minSupport",
+    "support",
+    "oldResidual",
+    "predResidual",
+    "prior",
+    "spread",
+    "shift",
+    "motion",
+    "scale",
+    "oldMixed",
 )
-F = tuple(
-    "ok t dt scale score worst spread tissue mixed late adaptive rest phaseDev first "
-    "end remain strength tissueU envU camU mismatch closure envPower envNear camPower "
-    "camNear camDrift peak mode".split()
+F = (
+    "ok",
+    "t",
+    "dt",
+    "scale",
+    "score",
+    "worst",
+    "spread",
+    "tissue",
+    "mixed",
+    "late",
+    "adaptive",
+    "rest",
+    "phaseDev",
+    "first",
+    "end",
+    "remain",
+    "strength",
+    "tissueU",
+    "envU",
+    "camU",
+    "mismatch",
+    "closure",
+    "envPower",
+    "envNear",
+    "camPower",
+    "camNear",
+    "camDrift",
+    "peak",
+    "mode",
 )
 
 

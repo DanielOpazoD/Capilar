@@ -8,9 +8,9 @@ import argparse
 import json
 
 import numpy as np
+from evaluar612 import RANGES
 
 from banco630 import CAMERAS, SPLITS, WORK
-from evaluar612 import RANGES
 
 NETWORKS = ("control", "trained", "624", "631")
 
@@ -51,10 +51,11 @@ def separation(scores, cases):
         neg = scores[ix]
         a = np.searchsorted(arrivals, neg, side="left")
         b = np.searchsorted(arrivals, neg, side="right")
-        out[name] = dict(
-            n=len(neg), auc=float(1 - (a + b).mean() / (2 * len(arrivals))),
-            pareada=float(((same[ix] > neg) + 0.5 * (same[ix] == neg)).mean()),
-        )
+        out[name] = {
+            "n": len(neg),
+            "auc": float(1 - (a + b).mean() / (2 * len(arrivals))),
+            "pareada": float(((same[ix] > neg) + 0.5 * (same[ix] == neg)).mean()),
+        }
     return out
 
 
@@ -63,16 +64,23 @@ def summarize(*splits):
     cases = np.array([r["caso"] for r in rows])
     y = np.array([r["verdad"] or 0 for r in rows], float)
     ids = np.arange(len(rows)) % 8
-    if (not len(rows) or len(rows) % 8 or not np.array_equal(ids == 0, cases == "llega")
-            or not np.array_equal(ids == 7, cases == "pendiente")
-            or not np.array_equal(ids == 0, y > 0) or not np.all((0 <= y) & (y <= 8))):
+    if (
+        not len(rows)
+        or len(rows) % 8
+        or not np.array_equal(ids == 0, cases == "llega")
+        or not np.array_equal(ids == 7, cases == "pendiente")
+        or not np.array_equal(ids == 0, y > 0)
+        or not np.all((0 <= y) & (y <= 8))
+    ):
         raise ValueError("Familias incompletas o referencias incompatibles")
     answer = {k: {} for k in CAMERAS}
     for net in NETWORKS:
         for camera in CAMERAS:
             pairs = [np.asarray(banks[camera][net], float) for _, banks in splits]
-            if any(p.shape != (2, len(labels)) or not np.isfinite(p).all()
-                   for p, (labels, _) in zip(pairs, splits, strict=True)):
+            if any(
+                p.shape != (2, len(labels)) or not np.isfinite(p).all()
+                for p, (labels, _) in zip(pairs, splits, strict=True)
+            ):
                 raise ValueError("No se permite descartar observaciones")
             t, score = np.concatenate(pairs, axis=1)
             if camera == "base":
@@ -82,12 +90,22 @@ def summarize(*splits):
                 ix = (y > 0) & (y >= low) & (y < high)
                 error = t[ix] - y[ix]
                 shift = abs(t[ix] - base[ix])
-                result[key] = dict(
-                    n=len(error), estricto=int((abs(error) < 0.5).sum()),
-                    mae=float(abs(error).mean()), sesgo=float(error.mean()),
-                    cambioMedio=float(shift.mean()), cambioP95=float(np.quantile(shift, 0.95)),
-                ) if len(error) else {"n": 0}
-            answer[camera][net] = dict(tramos=result, separacion=separation(score, cases))
+                result[key] = (
+                    {
+                        "n": len(error),
+                        "estricto": int((abs(error) < 0.5).sum()),
+                        "mae": float(abs(error).mean()),
+                        "sesgo": float(error.mean()),
+                        "cambioMedio": float(shift.mean()),
+                        "cambioP95": float(np.quantile(shift, 0.95)),
+                    }
+                    if len(error)
+                    else {"n": 0}
+                )
+            answer[camera][net] = {
+                "tramos": result,
+                "separacion": separation(score, cases),
+            }
     return answer
 
 

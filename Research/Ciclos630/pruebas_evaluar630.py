@@ -15,16 +15,25 @@ def example(n=24, start=10):
     rows = []
     for g in range(start, start + n):
         labels = (
-            "llega", "sombra", "reflejo", "detenida", "giro", "mixta",
-            "extendida", "pendiente",
+            "llega",
+            "sombra",
+            "reflejo",
+            "detenida",
+            "giro",
+            "mixta",
+            "extendida",
+            "pendiente",
         )
         for i, label in enumerate(labels):
             rows.append(
-                dict(
-                    id=f"{g}.{i}", grupo=g, verdad=7.5 if not i else None,
-                    caso=label, tardio=8.2 if i == 7 else None,
-                    origen=("general", "otrasLuces")[g % 2],
-                )
+                {
+                    "id": f"{g}.{i}",
+                    "grupo": g,
+                    "verdad": 7.5 if not i else None,
+                    "caso": label,
+                    "tardio": 8.2 if i == 7 else None,
+                    "origen": ("general", "otrasLuces")[g % 2],
+                }
             )
     return {
         c: (
@@ -140,8 +149,15 @@ class PairedTests(unittest.TestCase):
 
     def test_malformed_inputs(self):
         for bad in (
-            "orden", "verdad", "lector", "serie", "id", "pendiente", "copia",
-            "infinito", "fallo",
+            "orden",
+            "verdad",
+            "lector",
+            "serie",
+            "id",
+            "pendiente",
+            "copia",
+            "infinito",
+            "fallo",
         ):
             with self.subTest(bad=bad):
                 banks = example()

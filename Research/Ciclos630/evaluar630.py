@@ -207,10 +207,13 @@ def save(cases, report, work, cycle=630):
                             k: x for k, x in a.items() if not isinstance(x, dict)
                         }
                         for segment, t in a["tramos"].items():
-                            row = dict(
-                                replica=rep, condicion=cond, origen=origin,
-                                lector=m, tramo=segment,
-                            )
+                            row = {
+                                "replica": rep,
+                                "condicion": cond,
+                                "origen": origin,
+                                "lector": m,
+                                "tramo": segment,
+                            }
                             if segment == "todas":
                                 row.update(overall)
                             row.update(t)
@@ -227,8 +230,15 @@ def save(cases, report, work, cycle=630):
         pred, changes = [csv.writer(f, lineterminator="\n") for f in (a, b)]
         names = list(report["decision"]["balance"])
         labels = [
-            "replica", "condicion", "origen", "id", "grupo", "caso",
-            "T90", "tardio", "fallo",
+            "replica",
+            "condicion",
+            "origen",
+            "id",
+            "grupo",
+            "caso",
+            "T90",
+            "tardio",
+            "fallo",
         ]
         pred.writerow(labels + names)
         changes.writerow(labels + ["lector", "cambio", BASE, "candidato"])
@@ -236,8 +246,14 @@ def save(cases, report, work, cycle=630):
             for cond, (rows, models) in banks.items():
                 for i, r in enumerate(rows):
                     tag = [
-                        rep, cond, r.get("origen", r.get("serie", "")), r["id"],
-                        r["grupo"], r["caso"], r["verdad"], r.get("tardio"),
+                        rep,
+                        cond,
+                        r.get("origen", r.get("serie", "")),
+                        r["id"],
+                        r["grupo"],
+                        r["caso"],
+                        r["verdad"],
+                        r.get("tardio"),
                         r.get("fallo"),
                     ]
                     vals = [

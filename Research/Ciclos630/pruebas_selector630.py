@@ -4,9 +4,9 @@ import json
 import unittest
 from unittest.mock import patch
 
+import decision628
 import numpy as np
 
-import decision628
 import selector630 as sel
 
 # Cuatro casos sintéticos del desarrollo 629. Características redondeadas de
@@ -138,8 +138,11 @@ class SelectorTest(unittest.TestCase):
     def test_no_rescue_with_disagreement(self):
         a, f = sample([1])
         for source, key, value in [
-            (0, "prior", -0.01), (1, "remain", 0.1), (1, "worst", 1.9),
-            (0, "oldResidual", 0.12), (0, "predResidual", 0.12),
+            (0, "prior", -0.01),
+            (1, "remain", 0.1),
+            (1, "worst", 1.9),
+            (0, "oldResidual", 0.12),
+            (0, "predResidual", 0.12),
         ]:
             with self.subTest(key=key):
                 a, f = sample([1])
@@ -153,7 +156,9 @@ class SelectorTest(unittest.TestCase):
         self.assertEqual(len(meta["lectura"]["root"]), 140)
         self.assertEqual(len(meta["sesgo"]["root"]), 140)
         self.assertEqual(meta["ejemplos"], 25709)
-        self.assertTrue(all(k.endswith(("618", "619", "620", "621")) for k in meta["series"]))
+        self.assertTrue(
+            all(k.endswith(("618", "619", "620", "621")) for k in meta["series"])
+        )
 
 
 if __name__ == "__main__":

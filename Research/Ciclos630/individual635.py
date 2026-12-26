@@ -38,9 +38,11 @@ def check(b, rows, model=CURRENT, reader=predict):
         start += n
     if start != len(rows) or delta > 0.0002:
         raise ValueError(f"Diferencia de reloj en {b} {start} {len(rows)} {delta}")
-    return dict(
-        total=int(select.sum()), cambios=int(change.sum()), diferenciaMax_s=delta
-    )
+    return {
+        "total": int(select.sum()),
+        "cambios": int(change.sum()),
+        "diferenciaMax_s": delta,
+    }
 
 
 def run():
@@ -50,7 +52,7 @@ def run():
     for key in ("", "Confirmacion"):
         with (WORK / f"Predicciones{key}635.csv").open() as file:
             rows = list(csv.DictReader(file))
-        for split in sorted(set(r["replica"] for r in rows)):
+        for split in sorted({r["replica"] for r in rows}):
             for light in CAMERAS:
                 bank = split + light
                 result = check(

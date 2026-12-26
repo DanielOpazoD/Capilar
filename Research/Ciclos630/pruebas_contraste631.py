@@ -13,8 +13,19 @@ from contraste631 import CAMERAS, NETWORKS, summarize
 
 
 def replica(truth):
-    cases = "llega detenida sombra copia extendida giro mixta pendiente".split()
-    rows = [dict(caso=k, verdad=truth if i == 0 else None) for i, k in enumerate(cases)]
+    cases = [
+        "llega",
+        "detenida",
+        "sombra",
+        "copia",
+        "extendida",
+        "giro",
+        "mixta",
+        "pendiente",
+    ]
+    rows = [
+        {"caso": k, "verdad": truth if i == 0 else None} for i, k in enumerate(cases)
+    ]
     cameras = {}
     for c, k in enumerate(CAMERAS):
         t = np.full(8, truth + 0.25 * c)
@@ -29,20 +40,33 @@ class Analysis(unittest.TestCase):
         for i, r in enumerate(rows):
             r["id"] = f"0.{i}"
         x = np.arange(8, dtype=float)
-        f = dict(t=x, score=x)
-        g = dict(t=x + 1, score=x, cleanScore=x, trainedScore=x, control=x + 2, trained=x + 3)
-        with TemporaryDirectory() as d, patch.object(contraste631, "WORK", Path(d)), \
-                patch.dict(contraste631.SPLITS, {"d630": (0, 1)}), \
-                patch("inferir631.cached", return_value=({}, f, g)) as cached:
+        f = {"t": x, "score": x}
+        g = {
+            "t": x + 1,
+            "score": x,
+            "cleanScore": x,
+            "trainedScore": x,
+            "control": x + 2,
+            "trained": x + 3,
+        }
+        with (
+            TemporaryDirectory() as d,
+            patch.object(contraste631, "WORK", Path(d)),
+            patch.dict(contraste631.SPLITS, {"d630": (0, 1)}),
+            patch("inferir631.cached", return_value=({}, f, g)) as cached,
+        ):
             for camera in CAMERAS:
                 (Path(d) / f"d630{camera}.json").write_text(json.dumps(rows))
             contraste631.main(False)
-            self.assertEqual([a.args[0] for a in cached.call_args_list],
-                             ["d630" + k for k in CAMERAS])
+            self.assertEqual(
+                [a.args[0] for a in cached.call_args_list],
+                ["d630" + k for k in CAMERAS],
+            )
             result = json.loads((Path(d) / "contraste631_desarrollo.json").read_text())
             base = result["d630"]["base"]
-            self.assertEqual([base[k]["tramos"]["todas"]["sesgo"] for k in NETWORKS],
-                             [0, 1, -2, -1])
+            self.assertEqual(
+                [base[k]["tramos"]["todas"]["sesgo"] for k in NETWORKS], [0, 1, -2, -1]
+            )
 
     def test_exact_half_second_is_an_error_and_no_time_clipping(self):
         out = summarize(replica(2), replica(7.75))

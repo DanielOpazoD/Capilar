@@ -1,4 +1,5 @@
 """Contratos de las observaciones sintéticas. No se requieren los exámenes."""
+
 import json
 import unittest
 from collections import Counter
@@ -36,11 +37,14 @@ class Design(unittest.TestCase):
                 counts = Counter(
                     bank.origin(first, s) for s in range(first + j, first + n, 8)
                 )
-                self.assertEqual(counts, {
-                    "general": 3 * n // 64,
-                    "otrasLuces": 4 * n // 64,
-                    "copias": n // 64,
-                })
+                self.assertEqual(
+                    counts,
+                    {
+                        "general": 3 * n // 64,
+                        "otrasLuces": 4 * n // 64,
+                        "copias": n // 64,
+                    },
+                )
 
     def test_field_varies_independently_of_scene(self):
         rng = np.random.default_rng(55)
@@ -57,8 +61,10 @@ class Design(unittest.TestCase):
         for i in range(8):
             np.testing.assert_allclose(out[i, 20:] - z[i, 20:], gain, atol=5e-7, rtol=0)
         probes = [bank.field(i)[1] for i in range(8850600, 8850730)]
-        self.assertEqual({m["perfil"] for m in probes},
-                         {"centro", "periferia", "lateral", "uniforme"})
+        self.assertEqual(
+            {m["perfil"] for m in probes},
+            {"centro", "periferia", "lateral", "uniforme"},
+        )
         self.assertEqual({m["transitoria"] for m in probes}, {False, True})
         directions = np.asarray([m["direccion"] for m in probes])
         self.assertTrue(np.any(directions[:, 0] * directions[:, 1] > 0))
@@ -68,7 +74,9 @@ class Design(unittest.TestCase):
 
     def test_three_cameras_one_family(self):
         first = 8850400
-        s = next(i for i in range(first, first + 64) if bank.origin(first, i) == "copias")
+        s = next(
+            i for i in range(first, first + 64) if bank.origin(first, i) == "copias"
+        )
         rows, meta, data, tone, drift = bank._simulate((first, s))
         self.assertEqual(rows[3]["caso"], "copia")
         np.testing.assert_array_equal(tone, adapt(data["z"], s).astype("f"))
@@ -85,9 +93,9 @@ class BankFiles(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
-        self.context = patch.dict(bank.PLAN, {
-            "test" + name: (8850400, 2, "mixto") for name in bank.CAMERAS
-        })
+        self.context = patch.dict(
+            bank.PLAN, {"test" + name: (8850400, 2, "mixto") for name in bank.CAMERAS}
+        )
         self.context.start()
         self.addCleanup(self.context.stop)
         split = patch.dict(bank.SPLITS, {"test": (8850400, 2)})
@@ -130,7 +138,9 @@ class BankFiles(unittest.TestCase):
             list(bank.blocks("testbase", work=self.work))
         x["pos"][0] = np.nan
         np.savez(p, **x)
-        self.assertTrue(np.isnan(next(bank.blocks("testbase", work=self.work))[2][0]).all())
+        self.assertTrue(
+            np.isnan(next(bank.blocks("testbase", work=self.work))[2][0]).all()
+        )
         x["pos"][0, 0, 0] = 1
         np.savez(p, **x)
         with self.assertRaises(ValueError):

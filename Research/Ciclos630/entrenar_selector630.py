@@ -6,15 +6,15 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from ajustar625 import read
+from referencia625 import CHECK, FIT
 from sklearn.ensemble import (
     HistGradientBoostingClassifier,
     HistGradientBoostingRegressor,
 )
 from torch import nn
 
-from ajustar625 import read
-from referencia625 import FIT, CHECK
-from selector630 import design, _inputs, _residual, _walk
+from selector630 import _inputs, _residual, _walk, design
 
 
 def load():
@@ -33,11 +33,15 @@ def load():
 
 
 def ensemble(x, y, w):
-    opts = dict(
-        max_iter=140, learning_rate=0.08, max_leaf_nodes=15,
-        min_samples_leaf=45, l2_regularization=1,
-        early_stopping=False, random_state=234,
-    )
+    opts = {
+        "max_iter": 140,
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 45,
+        "l2_regularization": 1,
+        "early_stopping": False,
+        "random_state": 234,
+    }
     cls = HistGradientBoostingClassifier(**opts)
     clock = HistGradientBoostingRegressor(**opts, loss="absolute_error")
     has_time = y > 0
@@ -53,7 +57,7 @@ def export(model, x, target):
     root, feat, left, right, cut = [], [], [], [], []
     depth = 0
     for row in model._predictors:
-        tree, = row
+        (tree,) = row
         base = len(feat)
         root.append(base)
         for node in tree.nodes:
@@ -72,8 +76,18 @@ def export(model, x, target):
     copy = (baseline, depth, *map(np.array, (root, feat, left, right, cut)))
     for start in range(0, len(x), 512):
         block = slice(start, start + 512)
-        np.testing.assert_allclose(_walk(x[block], copy), target[block], atol=1e-10, rtol=0)
-    return dict(base=baseline, depth=depth, root=root, feat=feat, l=left, r=right, cut=cut)
+        np.testing.assert_allclose(
+            _walk(x[block], copy), target[block], atol=1e-10, rtol=0
+        )
+    return {
+        "base": baseline,
+        "depth": depth,
+        "root": root,
+        "feat": feat,
+        "l": left,
+        "r": right,
+        "cut": cut,
+    }
 
 
 def train_residual(seed, x, y, w):
@@ -84,8 +98,13 @@ def train_residual(seed, x, y, w):
     delta = torch.as_tensor((y - x[:, 54]).clip(-0.5, 0.5), dtype=torch.float32)
     mass = torch.as_tensor(w, dtype=torch.float32)
     model = nn.Sequential(
-        nn.Linear(x.shape[1], 48), nn.SiLU(), nn.Dropout(0.10),
-        nn.Linear(48, 16), nn.SiLU(), nn.Dropout(0.10), nn.Linear(16, 1),
+        nn.Linear(x.shape[1], 48),
+        nn.SiLU(),
+        nn.Dropout(0.10),
+        nn.Linear(48, 16),
+        nn.SiLU(),
+        nn.Dropout(0.10),
+        nn.Linear(16, 1),
     )
     opt = torch.optim.AdamW(model.parameters(), lr=0.002)
     for _ in range(800):

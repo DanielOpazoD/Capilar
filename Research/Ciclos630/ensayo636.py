@@ -1,12 +1,14 @@
 """Confirmación prospectiva en dos réplicas adicionales. Sin entrenamiento."""
+
 import json
+
 import numpy as np
 
 from banco630 import CAMERAS, WORK
-from banco636 import register, FRESH
+from banco636 import FRESH, register
+from decision636 import candidates
 from evaluar630 import evaluate, save
 from inferir631 import cached
-from decision636 import candidates
 
 
 def run():
@@ -15,7 +17,7 @@ def run():
     for p in FRESH:
         cases[p] = {}
         for k in CAMERAS:
-            name = p+k
+            name = p + k
             rows = json.loads((WORK / f"{name}.json").read_bytes())
             readings = candidates(*cached(name))
             np.testing.assert_allclose(

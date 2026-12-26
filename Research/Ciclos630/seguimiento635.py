@@ -40,15 +40,17 @@ def describe(series, models=MODELS):
                 for i, r in enumerate(rows)
                 if not true[i] and issued[i] and r["caso"] != "pendiente"
             )
-            trials[name][c] = dict(
-                fp=fp,
-                altas=int(gain.sum()),
-                bajas=int(loss.sum()),
-                aciertosRetirados=int((loss & (abs(seen[0][j] - t) < 0.5)).sum()),
-                aciertosNuevas=int((gain & (abs(z - t) < 0.5)).sum()),
-                maeNuevas=float(abs(z[gain] - t[gain]).mean()) if gain.any() else None,
-                altasPorOrigen=Counter(rows[i]["origen"] for i in np.where(gain)[0]),
-            )
+            trials[name][c] = {
+                "fp": fp,
+                "altas": int(gain.sum()),
+                "bajas": int(loss.sum()),
+                "aciertosRetirados": int((loss & (abs(seen[0][j] - t) < 0.5)).sum()),
+                "aciertosNuevas": int((gain & (abs(z - t) < 0.5)).sum()),
+                "maeNuevas": float(abs(z[gain] - t[gain]).mean())
+                if gain.any()
+                else None,
+                "altasPorOrigen": Counter(rows[i]["origen"] for i in np.where(gain)[0]),
+            }
     common = true & np.isfinite(seen).all((0, 1))
     trials["comunesEnLasTres"] = int(common.sum())
     for name, d in zip(models, seen, strict=True):

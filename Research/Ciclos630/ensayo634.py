@@ -1,12 +1,14 @@
 """Comparar reglas cerradas. Cada réplica mantiene las tres exposiciones juntas."""
+
 import argparse
 import json
+
 import numpy as np
 
 from banco630 import CAMERAS, WORK
 from decision633 import candidates
 from evaluar630 import evaluate, save
-from inferir631 import inputs, cached, FOLLOWUP, TEST
+from inferir631 import FOLLOWUP, TEST, cached, inputs
 
 
 def condition(bank):
@@ -37,7 +39,9 @@ def previous():
                 "adicionalesSinCruceHasta8": [rows[i]["id"] for i in negatives],
                 "cifras": int(valid.sum()),
                 "aciertos": int((valid & (abs(t - y) < 0.5)).sum()),
-                "mae": float(np.mean(abs(t[valid] - y[valid]))) if valid.any() else None,
+                "mae": float(np.mean(abs(t[valid] - y[valid])))
+                if valid.any()
+                else None,
             }
     (WORK / "Historicos633.json").write_text(
         json.dumps(audit, indent=2, allow_nan=False) + "\n"
