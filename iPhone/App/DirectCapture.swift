@@ -7,9 +7,16 @@ import Foundation
 final class DirectCapture: CaptureLab.Probe, @unchecked Sendable {
   typealias RGB = CaptureLab.RGB
   typealias Shift = SIMD2<Int>
-  static let locations = (-2...2).flatMap { y in
-    (-2...2).compactMap { x in x * x + y * y <= 4 ? Shift(54 * x, 54 * y) : nil }
-  }
+  // Los índices de zona se guardan por filas, con el centro en el índice 6.
+  static let locations: [Shift] = {
+    var points = [Shift]()
+    for y in -2...2 {
+      for x in -2...2 where x * x + y * y <= 4 {
+        points.append(Shift(54 * x, 54 * y))
+      }
+    }
+    return points
+  }()
   // Muestreo periférico opcional de Directa 568. Radio de 162 px, desde
   // arriba en sentido horario. Los ejes diagonales se redondean al píxel.
   static let ring568: [Shift] = [

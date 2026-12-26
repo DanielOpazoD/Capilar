@@ -24,7 +24,14 @@ enum DirectChecks {
   }
 
   static func temporal() throws {
-    try check(D.locations.count == 13 && D.locations[6] == .zero, "Centro")
+    let expected: [D.Shift] = [
+      .init(0, -108),
+      .init(-54, -54), .init(0, -54), .init(54, -54),
+      .init(-108, 0), .init(-54, 0), .zero, .init(54, 0), .init(108, 0),
+      .init(-54, 54), .init(0, 54), .init(54, 54),
+      .init(0, 108),
+    ]
+    try check(D.locations == expected, "Posición y orden de las 13 zonas")
     try check(settings().changes(from: settings(101)).stable, "ISO estable")
     try check(
       settings(110).changes(from: settings()).exposure && !settings(.nan).valid, "ISO variable")
