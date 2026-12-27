@@ -290,7 +290,10 @@ extension OpticalTarget {
     guard spread <= 0.42 else { return .failure(.disagreement) }
     let raw = median(sorted)
     let fits = scales.sorted()
+    // Conservar el cruce observado cuando las dos estimaciones ya coinciden
+    // dentro del 5 %. Una corrección pequeña empeoró los doce patrones del Mac.
     let compatible = fits.count >= 10 && fits[fits.count-2]-fits[1] <= 0.42
+      && abs(median(fits)-raw) > 0.05*raw
     return .success(Reading(start:start,t90:compatible ? median(fits) : raw,rawT90:raw,amplitude:median(amplitudes),
                             excursion:excursion,spread:spread,zones:sorted.count))
   }

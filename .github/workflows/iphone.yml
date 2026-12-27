@@ -23,6 +23,12 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          sparse-checkout: |
+            Capilar.xcodeproj
+            Sources
+            Resources
+            Tests
+            iPhone
       - name: Compilar para iPhone sin certificado
         run: bash iPhone/probar.sh dispositivo
       - name: Referencia del Mac
@@ -38,6 +44,12 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
+          sparse-checkout: |
+            Capilar.xcodeproj
+            Sources
+            Resources
+            Tests
+            iPhone
       - name: Abrir la app y la simulación en iOS
         run: bash iPhone/probar.sh capturas
       - name: Contrastar RGB, videos y archivos
