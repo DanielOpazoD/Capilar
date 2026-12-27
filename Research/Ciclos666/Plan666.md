@@ -1,0 +1,8 @@
+# Capilar 666 · Prueba de identificabilidad
+
+Este piloto es exploratorio. Se mantiene 663C para Directa 570 y 588B para dos luces moduladas. Ningún resultado cambia la decisión de 665. No se usa la reserva 2.1.5.
+
+1. Medir cuántas recuperaciones lentas ya tienen un reloj interno preciso. Desglosar las pérdidas desde la entrada y contar qué controles recibirían una cifra al retirar las barreras. Emplear las matrices históricas únicamente como diagnóstico.
+2. Cambiar el mecanismo de compensación de la luz en familias nuevas y someter 663C, congelado, a perturbaciones de espectro. Incluir un caso de igualdad exacta entre fenómenos opuestos.
+3. Probar si incorporar información óptica nueva permite separar esos pares. Suponer una sola luz de intensidad variable y una respuesta lineal del sensor. Incluir ruido, movimiento y un caso adverso donde la perturbación afecte a ambas fuentes. Es un experimento matemático, sin suponer que el hardware entregue estos datos.
+4. Para esta tercera prueba generar 1.024 familias con 590 y 1.024 con 596 desde 14.800.000. Cada familia aporta una llegada, una detención compensada y un pendiente ópticamente compensado. Las tres escenas se ven idénticas en luz ambiente. Separar por completo los motores. Comprobar si se puede aplicar a 596 un margen único decidido en 590 para no emitir ninguna cifra en sus controles ni pendientes con luz adicional independiente. Aplicar el mismo margen a todos los escenarios. No reajustar con 596 ni después de ver los resultados de estrés. Informar también el detector sin margen. Ninguna condición es una tasa clínica o una garantía de ausencia de alarmas.
