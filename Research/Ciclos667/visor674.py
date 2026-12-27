@@ -1,4 +1,4 @@
-"""Genera un informe autónomo. Única fuente de cifras, Balance674.csv."""
+"""Genera un informe autónomo. Usa las tres tablas de resultados de 674."""
 
 import csv
 import json
@@ -23,9 +23,9 @@ GROUPS = {
 }
 
 
-def data():
+def read_study(study):
     groups = {key: {"name": value} for key, value in GROUPS.items()}
-    with (HERE / "Balance674.csv").open(encoding="utf-8") as stream:
+    with (HERE / f"{study}674.csv").open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
             key = row.pop("grupo")
             model = row.pop("modelo")
@@ -39,7 +39,28 @@ def data():
         for field in ("familias", "llegadas", "controles", "tardias"):
             if group["663C"][field] != group["674"][field]:
                 raise ValueError("Los modelos requieren los mismos denominadores")
-    return json.dumps(groups, ensure_ascii=False, allow_nan=False).replace(
+    return groups
+
+
+def data():
+    studies = {key: read_study(key) for key in ("Conjunto", "Balance", "Replica")}
+    for key in GROUPS:
+        for model in ("663C", "674"):
+            combined, exam, replica = (s[key][model] for s in studies.values())
+            for field in (
+                "familias",
+                "llegadas",
+                "cifras",
+                "aciertos",
+                "errores",
+                "controles",
+                "fp",
+                "tardias",
+                "anticipadas",
+            ):
+                if combined[field] != exam[field] + replica[field]:
+                    raise ValueError(f"Descuadre del conjunto en {key}, {field}")
+    return json.dumps(studies, ensure_ascii=False, allow_nan=False).replace(
         "<", r"\u003c"
     )
 
@@ -58,6 +79,8 @@ header{border-bottom:1px solid var(--line);padding-bottom:15px}
 header b{display:flex;align-items:center;gap:10px;font-size:19px}
 header span{color:var(--green);font-weight:600;font-size:14px}
 h1,h2,p{margin:0}
+.filters{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:940px){.lead{display:block}.filters{margin-top:12px}.filters label{margin:0;flex:1 0 200px}}
 h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.042em;line-height:1.12;margin-bottom:10px}
 h2{font-size:19px;letter-spacing:-.025em;margin-bottom:10px}
 .lead{margin:28px 0 18px;align-items:end}
@@ -109,16 +132,19 @@ header span{font-size:12px}header b{font-size:16px}
 <body><main>
 <header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#05695e"/><path d="M6 22C16 22 11 10 22 10H26" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>Capilar 674</b><span>Investigación · Simulación</span></header>
 <div class="lead"><div><h1>¿Qué cambió frente a 663C?</h1><p id="sample"></p></div>
-<label>Grupo de comparación<select id="group"></select></label></div>
+<div class="filters">
+<label>Estudio<select id="study"><option value="Conjunto">Conjunto</option><option value="Balance">Examen inicial</option><option value="Replica">Réplica</option></select></label>
+<label>Grupo de comparación<select id="group"></select></label></div></div>
 <noscript>Activa JavaScript para ver los resultados guardados en este archivo.</noscript>
 <div id="result" aria-live="polite" aria-atomic="true"></div>
 <section><h2>¿Dónde mejora y dónde retrocede?</h2>
 <p class="note">Elige un grupo para ver su detalle arriba. Un cambio positivo en el error significa que 674 se alejó del tiempo simulado. Algunos grupos se superponen.</p>
 <table class="compare"><thead><tr><th>Grupo</th><th>Cambio en aciertos</th><th>Cambio en error medio</th></tr></thead><tbody id="groups"></tbody></table></section>
-<footer>Fuente única · Balance674.csv. Las familias reúnen tomas relacionadas. Los resultados describen simulaciones y carecen de validación clínica.</footer>
+<footer>Fuente · <span id="file"></span>. El conjunto reúne el examen inicial y la réplica. Las familias reúnen tomas relacionadas. Los resultados describen simulaciones y carecen de validación clínica.</footer>
 </main>
 <script>
-const data=__DATA__, by=id=>document.getElementById(id), pick=by("group");
+const studies=__DATA__, by=id=>document.getElementById(id), pick=by("group"), study=by("study");
+study.value="Conjunto";
 const num=(n,d=0)=>n.toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d});
 const signed=(v,d=0)=>(v>0?"+":v<0?"−":"")+num(Math.abs(v),d);
 const change=v=>signed(v*1000,2)+" ms";
@@ -129,13 +155,13 @@ const head=(label,value,detail)=>`<div><span>${label}</span><strong>${value}</st
 const row=(label,x,y)=>`<tr><th scope="row">${label}</th><td>${x}</td><td>${y}</td></tr>`;
 const metric=(label,n)=>`<div class="metric"><span>${label}</span><b>${n}</b></div>`;
 function draw(){
- const g=data[pick.value],a=g["663C"],b=g["674"];
+ const g=studies[study.value][pick.value],a=g["663C"],b=g["674"];
  by("sample").textContent=num(b.familias)+" familias · "+num(b.llegadas)+" recuperaciones hasta 8 s";
  const bar=(name,r,style)=>`<div class="row"><b>${name}</b><span>${num(r.mae,5)} s</span></div><div class="track" aria-hidden="true"><i class="fill ${style}" style="width:${100*r.mae/Math.max(a.mae,b.mae)}%"></i></div>`;
  const both=(name,field,den)=>row(name,count(a[field],a[den]),count(b[field],b[den]));
  const delta=b.cambioMAE;
  by("result").innerHTML=`<div class="summary">
- ${head("Aciertos de 674",num(b.aciertos),num(b.ganados)+" ganados · "+num(b.perdidos)+" perdidos")}
+ ${head("Aciertos de 674",num(b.aciertos),num(b.ganados)+(b.ganados===1?" ganado · ":" ganados · ")+num(b.perdidos)+(b.perdidos===1?" perdido":" perdidos"))}
  ${head("Cobertura de 674",pct(b.cobertura),num(b.cifras)+" de "+num(b.llegadas)+" con cifra")}
  ${head("Cambio en error medio",change(delta),delta>0?"Mayor error que 663C":delta<0?"Menor error que 663C":"Sin cambio")}
  </div><div class="cards"><article><h2>Error absoluto medio</h2><p class="note">Solo en recuperaciones con cifra. Una barra más corta indica menor error.</p>
@@ -158,14 +184,19 @@ function draw(){
  </tbody></table><p class="caption">Los aciertos por duración se comparan con todas las recuperaciones del tramo, incluidas las que quedaron sin cifra.</p></section>`;
  for(const r of by("groups").rows)r.setAttribute("aria-current",r.dataset.id===pick.value?"true":"false");
 }
-for(const [id,g] of Object.entries(data)){
- pick.add(new Option(g.name,id));
+for(const [id,g] of Object.entries(studies.Conjunto))pick.add(new Option(g.name,id));
+function switchStudy(){
+ by("file").textContent=study.value+"674.csv";
+ by("groups").replaceChildren();
+ for(const [id,g] of Object.entries(studies[study.value])){
  const r=by("groups").insertRow(),d=g["674"].cambioMAE,n=g["674"].aciertos-g["663C"].aciertos;
  r.dataset.id=id;
  r.innerHTML=`<th scope="row"><button type="button">${g.name}</button></th><td class="${tone(n)}">${signed(n)}</td><td class="${tone(-d)}">${change(d)}</td>`;
  r.querySelector("button").onclick=()=>{pick.value=id;draw();pick.focus({preventScroll:true});window.scrollTo(0,0)};
 }
-pick.onchange=draw;draw();
+ draw();
+}
+pick.onchange=draw;study.onchange=switchStudy;switchStudy();
 </script></body></html>
 """
 

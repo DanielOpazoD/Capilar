@@ -4,7 +4,7 @@
 
 **674 pasa a ser el lector de investigación para Directa 570 del iPhone sin accesorios.** Conserva la decisión de 663C sobre si hay evidencia suficiente. Solo corrige los tiempos que ya se podían medir. 588B sigue siendo la referencia para dos iluminadores. No se instaló software ni se grabaron personas en esta ronda. Los datos son simulaciones de señales o imágenes sintéticas.
 
-## Resultado final
+## Examen inicial
 
 Se reservaron 3.072 familias con 55.296 tomas. Hay varias exposiciones de la misma familia. Las cifras de la tabla describen ese diseño experimental y no estiman la frecuencia de resultados en una población. El reloj empieza en el primer movimiento de retirada, que se proporciona al lector junto con el lugar examinado. Se observan hasta 10 s para confirmar retrospectivamente el cruce del 90 % ocurrido hasta 8 s. Una abstención no clasifica el relleno como prolongado.
 
@@ -25,6 +25,27 @@ La diferencia de error medio fue −0,00529 s. El intervalo percentil del 95 % p
 
 **Comprobación independiente de la ruta por lotes.** Se repitió la inferencia de 437 tomas individuales, incluidas las 13 transiciones y las 233 alarmas y anticipaciones. La diferencia numérica máxima fue 0,0000011 s. En la prueba histórica del extractor Swift con 1.176 secuencias de imágenes sintéticas se mantuvieron 147 aciertos de 288 llegadas y el error de las cifras pasó de 0,0678 a 0,0555 s. Es un banco ya examinado y excluido del entrenamiento del corrector. No acredita rendimiento en pacientes, en teléfonos físicos ni al seleccionar automáticamente el dedo.
 
+## Réplica y balance conjunto
+
+Se evaluaron otras 1.536 familias sin recalibrar el reloj, de acuerdo con el [plan de réplica](Replica674.md). En esas [27.648 tomas](Replica674.csv), el error medio se redujo en 5,19 ms, con intervalo de 2,22 a 8,20 ms de mejora. De 990 mediciones, siete se convirtieron en aciertos y tres dejaron de serlo. En el grupo de 6 a 8 s hubo un acierto neto adicional. Se reprodujo la dirección del beneficio, con menos aciertos netos por cada mil cifras que en el primer examen.
+
+| Las dos pruebas juntas | 663C | 674 |
+|---|---:|---:|
+| Cifras en 11.520 recuperaciones hasta 8 s | 3.069 (26,64 %) | 3.069 (26,64 %) |
+| Aciertos con error menor de 0,5 s | 2.992 | 3.009 |
+| Errores de al menos 0,5 s | 77 | 60 |
+| Error medio absoluto sobre esas 3.069 cifras | 0,10980 s | 0,10455 s |
+| Aciertos en 7.143 recuperaciones de 6 a 8 s | 1.520 | 1.529 |
+| Aciertos en 2.656 recuperaciones de 7,5 a 8 s | 394 | 397 |
+| Falsas alarmas en 59.904 controles | 321 | 321 |
+| Anticipaciones en 11.520 cruces posteriores a 8 s | 39 | 39 |
+
+El [conjunto de 4.608 familias](Conjunto674.csv) suma 82.944 tomas correlacionadas. El error medio disminuye en 5,26 ms (intervalo por familia de 3,56 a 7,02 ms). Mejoran 1.592 cifras y empeoran 1.477. Con el criterio de 0,5 s hay 20 aciertos ganados y 3 perdidos. La detección la sigue decidiendo 663C, lo que explica la cobertura idéntica y la persistencia de las mismas alarmas.
+
+El beneficio depende de la mezcla. De los 17 aciertos netos, 12 corresponden a la luz nueva y 5 al grupo general. En otras luces el error medio aumenta 2,70 ms sin pérdida neta de aciertos. En las condiciones históricas de cámara el error cambia −0,31 ms en base, −0,69 ms con cambio de tono y +0,17 ms con deriva. En las tres, el intervalo de la diferencia incluye cero. El buen resultado global por sí solo no permite anticipar cuánto mejoraría una captura real.
+
+La [auditoría por toma](Cambios674.csv) también revisa el indicador informativo de cercanía a 8 s (desde 7,2 s). Ocho recuperaciones entran en esa franja y seis salen. Dos controles que ya daban una falsa alarma pasan a esa franja. Ninguna anticipación cambia de franja. El lector expone tanto `cercaDe8_663C` como `cercaDe8` para revisar estos casos.
+
 ## Qué se probó
 
 - **667.** Se cruzaron cuatro estados de tejido con dos condiciones de luz. En cada familia se conservan la perturbación, el ruido y la pose al cambiar de recuperación. El control parcial se detiene entre el 80 % y el 90 %. Las cuatro posibilidades incluyen también la ausencia de blanqueamiento y un cruce posterior al horizonte. Se reservó una combinación de borde móvil y memoria de cámara. El [generador](factorial667.py) trabaja en el espacio de contrastes relativos, sin renderizar vídeo. El T90 corresponde a la media de las fracciones de las 13 zonas. El generador histórico 590 las pondera por amplitud.
@@ -44,8 +65,10 @@ source entorno.sh
 "$P" -B ../ModeloActual/actual.py ../Ciclos590/ejemplos/par-identico.json --retirada-us 4000000
 bash reproducir674.sh --pruebas
 bash reproducir674.sh --examen
+"$P" -Bu replica674.py
+"$P" -Bu auditar674.py
 ```
 
-La opción `--todo` requiere además scikit-learn y las predicciones y señales archivadas de 664–665. [El script](reproducir674.sh) detalla las rutas. Se evalúan los pesos publicados aunque se reproduzca el entrenamiento local del corrector. Las diferencias entre plataformas pueden modificar el último decimal. Las tablas se escriben en build/ciclos667. El directorio de evaluación debe estar libre de matrices de intentos anteriores si se modifica el generador.
+Las opciones `--pruebas` y `--todo` requieren scikit-learn. Para `--todo` también se necesitan las predicciones y señales archivadas de 664–665. [El script](reproducir674.sh) detalla las rutas. Se evalúan los pesos publicados aunque se reproduzca el entrenamiento local del corrector. Las diferencias entre plataformas pueden modificar el último decimal. Las tablas se escriben en build/ciclos667. El directorio de evaluación debe estar libre de matrices de intentos anteriores si se modifica el generador.
 
 Para las redes 668 y 669 se usaron cuatro NVIDIA L4 en Google Cloud Run, dos semillas por arquitectura, 12.000 pasos por red y lotes de 128. Las dos arquitecturas compartieron los mismos grupos de entrenamiento por semilla. Las 6.144.000 presentaciones incluyen repeticiones de 49.152 familias simuladas. [El manifiesto](nube/Manifest669.json) identifica el código enviado y los pesos se validan en las pruebas. El [coste de cómputo estimado](nube/Nube.json) fue de unos US$0,31 incluyendo espera, sin conciliación de factura, almacenamiento o impuestos. Se [verificó la retirada](nube/Restauracion.json) de recursos temporales y la restauración de servicios y permisos.

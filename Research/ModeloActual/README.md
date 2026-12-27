@@ -98,4 +98,6 @@ El selector permite exportar la reconstrucción adaptativa de las 13 zonas con `
 
 El [lector 674](../Ciclos667/lector674.py) aplica a 663C una corrección máxima de 0,25 s usando el acuerdo entre las redes 668 y 669. Conserva el tiempo anterior en `T90_663C_s` y la diferencia en `correccion_s`. El modelo no emite una cifra cuando 663C se abstiene. Se mantienen las exportaciones históricas.
 
+La [réplica](../Ciclos667/Replica674.csv) añadió 7 aciertos y perdió 3. El [balance conjunto](../Ciclos667/Conjunto674.csv) favorece a 674 por 17 aciertos y una reducción media de error de 5,26 ms. Los dos lectores conservan las mismas 321 falsas alarmas y 39 anticipaciones. La cobertura sigue en 3.069 de 11.520 llegadas. El [detalle por toma](../Ciclos667/Cambios674.csv) incluye los cambios de la marca informativa de cercanía a 8 s.
+
 En el [examen con familias nuevas](../Ciclos667/Balance674.csv) hubo 13 aciertos adicionales, ocho de ellos de 6 a 8 s, sin retirar ningún acierto ni cambiar las falsas alarmas. La reducción media global fue de 0,00529 s. En otras luces aumentó el error medio en 0,00238 s sin pérdida de aciertos. La mejora se concentró en las condiciones de luz nueva. El [informe](../Ciclos667/README.md) detalla la heterogeneidad de los bancos, los experimentos descartados, las verificaciones y los límites de esta evaluación sintética.
