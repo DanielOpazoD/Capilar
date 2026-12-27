@@ -1,5 +1,6 @@
 """Mediciones individuales y trazabilidad del cambio respecto de 636."""
 
+import argparse
 import csv
 import json
 
@@ -7,7 +8,7 @@ import numpy as np
 import torch
 from seguimiento635 import describe
 
-from banco637 import CAMERAS, EXAM, WORK, blocks
+from banco637 import CAMERAS, CONFIRM, EXAM, WORK, blocks
 from ensayo642 import BASE, read_individual
 
 
@@ -35,7 +36,9 @@ def compare(bank, chunk, model):
                     delta = max(delta, abs(t - ref))
         start += n
     if start != len(chunk) or delta > 0.0002:
-        raise ValueError("Diferencia entre cálculo individual y lote")
+        raise ValueError(
+            f"Relectura distinta en {bank}, {start} de {len(chunk)} filas, error máximo {delta} s"
+        )
     return {
         "n": int(audit.sum()),
         "cambios": int(changed.sum()),
@@ -43,28 +46,44 @@ def compare(bank, chunk, model):
     }
 
 
-def run():
+def run(cycle=642):
     torch.set_num_threads(1)
-    decision = json.loads((WORK / "Decision642.json").read_bytes())
+    stage = "Adopcion643" if cycle == 643 else "Decision642"
+    decision = json.loads((WORK / f"{stage}.json").read_bytes())
     chosen = decision["lector"]
-    with (WORK / "Predicciones642.csv").open() as f:
+    with (WORK / f"Predicciones{cycle}.csv").open() as f:
         data = list(csv.DictReader(f))
     grouped = {c: [v for v in data if v["condicion"] == c] for c in CAMERAS}
     names = (BASE, chosen) if chosen != BASE else (BASE,)
     report = describe(grouped, names)
+    # Conservar las cifras originales del ensayo y sus diferencias numéricas
+    # en Comprobacion*.json. Auditar el resultado individual con otro pase
+    # también individual, manteniendo el límite original de 0,2 ms.
+    assurance = json.loads((WORK / f"Comprobacion{cycle}.json").read_bytes())
+    if not assurance["igualSeleccionYVetos"]:
+        raise ValueError("Selección no reproducida en CPU")
+    with (WORK / "individual" / f"Predicciones{cycle}.csv").open() as f:
+        individual = list(csv.DictReader(f))
+    for a, b in zip(data, individual, strict=True):
+        if any(a[k] != b[k] for k in ("replica", "id", "condicion", "caso")):
+            raise ValueError("Se modificó el orden de las tomas")
+    grouped_cpu = {c: [v for v in individual if v["condicion"] == c] for c in CAMERAS}
+    report["relectura"] = describe(grouped_cpu, names)
     checks = {}
-    for c, chunk in grouped.items():
-        for p in EXAM:
+    for c, chunk in grouped_cpu.items():
+        for p in CONFIRM if cycle == 643 else EXAM:
             bank = p + c
             checks[bank] = compare(
                 bank, [v for v in chunk if v["replica"] == p], chosen
             )
             print(bank, checks[bank], flush=True)
-    report["lecturasCPU"] = checks
-    (WORK / "Seguimiento642.json").write_text(
+    report["repeticionCPU"] = checks
+    (WORK / f"Seguimiento{cycle}.json").write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n"
     )
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ciclo", type=int, choices=(642, 643), default=642)
+    run(parser.parse_args().ciclo)

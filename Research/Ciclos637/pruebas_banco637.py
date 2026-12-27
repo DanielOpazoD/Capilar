@@ -17,7 +17,10 @@ class Design(unittest.TestCase):
             b.EXAM, {"e642": (10_000_000, 2048), "f642": (10_100_000, 2048)}
         )
         self.assertEqual(set(b.DEV), {"j636", "k636", "d630"})
-        self.assertEqual(len(b.PLAN), 15)
+        self.assertEqual(
+            b.CONFIRM, {"g643": (10_200_000, 2048), "h643": (10_300_000, 2048)}
+        )
+        self.assertEqual(len(b.PLAN), 21)
         with patch.dict(b.prior.SPLITS), patch.dict(b.prior.PLAN):
             b.register()
             b.register()
@@ -26,7 +29,7 @@ class Design(unittest.TestCase):
                 self.assertEqual(count % 64, 0)
                 for light in b.CAMERAS:
                     self.assertEqual(b.PLAN[split + light], (start, count, "mixto"))
-            for first in [9_300_000, 9_501_000, 10_001_000]:
+            for first in [9_300_000, 9_501_000, 10_001_000, 10_201_000]:
                 with (
                     patch.dict(b.SPLITS, {"test": (first, 32)}),
                     self.assertRaises(ValueError),

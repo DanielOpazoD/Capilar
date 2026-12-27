@@ -7,12 +7,11 @@ La etiqueta se usa después de predecir, incluso en la comparación por parejas.
 import json
 from pathlib import Path
 
-import numpy as np
-
 import decision633
 import decision636
 import fusion625
 import fusion632
+import numpy as np
 from evaluar612 import verify
 
 ROOT = Path(__file__).resolve().parents[2] / "build/ciclos630"
@@ -56,17 +55,31 @@ def load(splits, light):
     np.testing.assert_allclose(emitted[keep], after[keep], atol=1e-8, rtol=0)
     if (keep & ~valid).any():
         raise ValueError("Una lectura no tiene soporte")
-    return dict(
-        rows=rows, a=a, f=f, g=g, ref=arrays("ref"), before=before, after=after,
-        clock=clock, valid=valid, t=t, h=h, u=u, d=d, score=score,
-    )
+    return {
+        "rows": rows,
+        "a": a,
+        "f": f,
+        "g": g,
+        "ref": arrays("ref"),
+        "before": before,
+        "after": after,
+        "clock": clock,
+        "valid": valid,
+        "t": t,
+        "h": h,
+        "u": u,
+        "d": d,
+        "score": score,
+    }
 
 
 def gates(ref, a, valid):
     # Reconstrucción de las condiciones de 598 desde confianza601.passive
     # y extraer602.original. Si falla la equivalencia se detiene el diagnóstico.
     x = ref["f"]
-    poor = ~ref["valid"] | (x[:, 28] <= 0.18) | (x[:, 14] <= np.log(5)) | (x[:, 26] <= 0)
+    poor = (
+        ~ref["valid"] | (x[:, 28] <= 0.18) | (x[:, 14] <= np.log(5)) | (x[:, 26] <= 0)
+    )
     net = (ref["net"] <= 0) | (ref["net"] > 8)
     margin = x[:, 12] <= 0
     spread = ref["err"] >= 0.45
@@ -83,7 +96,9 @@ def paired_score(x, i, j):
     return f"{100 * ((x[i] > x[j]).mean() + 0.5 * (x[i] == x[j]).mean()):.1f}"
 
 
-def describe(out, light, rows, a, f, g, ref, before, after, clock, valid, t, h, u, d, score):
+def describe(
+    out, light, rows, a, f, g, ref, before, after, clock, valid, t, h, u, d, score
+):
     y = np.array([r["verdad"] or 0.0 for r in rows])
     kind = np.array([r["caso"] for r in rows])
     src = np.array([r["origen"] for r in rows])
@@ -92,15 +107,27 @@ def describe(out, light, rows, a, f, g, ref, before, after, clock, valid, t, h, 
     old, new = finite(before), finite(after)
     good = abs(clock - y) < 0.5
     tests = gates(ref, a, valid)
-    for group, mask in (("total", pos), ("límite", limit), ("general", pos & general),
-                        ("general límite", limit & general)):
+    for group, mask in (
+        ("total", pos),
+        ("límite", limit),
+        ("general", pos & general),
+        ("general límite", limit & general),
+    ):
         miss = mask & ~new
         usable = miss & valid
-        out["cifras"].append((
-            light, group, mask.sum(), (mask & old).sum(), (mask & new).sum(),
-            (mask & ~old & new).sum(), (miss & old).sum(),
-            (mask & (abs(before - y) < 0.5)).sum(), (mask & (abs(after - y) < 0.5)).sum(),
-        ))
+        out["cifras"].append(
+            (
+                light,
+                group,
+                mask.sum(),
+                (mask & old).sum(),
+                (mask & new).sum(),
+                (mask & ~old & new).sum(),
+                (miss & old).sum(),
+                (mask & (abs(before - y) < 0.5)).sum(),
+                (mask & (abs(after - y) < 0.5)).sum(),
+            )
+        )
         if group.startswith("general"):
             q = miss.copy()
             causes = []
@@ -114,30 +141,50 @@ def describe(out, light, rows, a, f, g, ref, before, after, clock, valid, t, h, 
             weak = (f["worst"] <= 1) | (g["worst"] <= 1)
             window = (clock >= 7.85) | (t >= 7.8) | (g["t"] >= 7.85) | (d > 8)
             residual = (
-                (a["prior"] <= 0) | (a["prior"] >= 0.1)
-                | (f["remain"] <= 0) | (f["remain"] >= 0.1)
-                | (g["maxDef"] >= 0.1) | (g["maxRest"] >= 0.1)
+                (a["prior"] <= 0)
+                | (a["prior"] >= 0.1)
+                | (f["remain"] <= 0)
+                | (f["remain"] >= 0.1)
+                | (g["maxDef"] >= 0.1)
+                | (g["maxRest"] >= 0.1)
             )
-            out["rechazos"].append((
-                light, group, usable.sum(), (usable & good).sum(),
-                (usable & good & (clock > 0) & (clock <= 8)).sum(),
-                (miss & (abs(g["t"] - y) < 0.5)).sum(),
-                *((usable & x).sum() for x in (risk, weak, window, residual, abs(t - g["t"]) >= 0.18)),
-            ))
+            out["rechazos"].append(
+                (
+                    light,
+                    group,
+                    usable.sum(),
+                    (usable & good).sum(),
+                    (usable & good & (clock > 0) & (clock <= 8)).sum(),
+                    (miss & (abs(g["t"] - y) < 0.5)).sum(),
+                    *(
+                        (usable & x).sum()
+                        for x in (risk, weak, window, residual, abs(t - g["t"]) >= 0.18)
+                    ),
+                )
+            )
     for i in np.flatnonzero(limit & old & ~new):
-        out["retiros"].append((
-            light, rows[i]["id"], src[i],
-            *(f"{x[i]:.4f}" for x in (y, before, clock, u, h, f["late"])),
-        ))
+        out["retiros"].append(
+            (
+                light,
+                rows[i]["id"],
+                src[i],
+                *(f"{x[i]:.4f}" for x in (y, before, clock, u, h, f["late"])),
+            )
+        )
     changes = (abs(before - y) < 0.5) != (abs(after - y) < 0.5)
     for i in np.flatnonzero(limit & old & new & changes):
-        out["comunes"].append((
-            light, rows[i]["id"], src[i],
-            *(f"{x[i]:.4f}" for x in (y, before, after, g["t"], t)),
-            "pierde" if abs(before[i] - y[i]) < 0.5 else "gana",
-        ))
+        out["comunes"].append(
+            (
+                light,
+                rows[i]["id"],
+                src[i],
+                *(f"{x[i]:.4f}" for x in (y, before, after, g["t"], t)),
+                "pierde" if abs(before[i] - y[i]) < 0.5 else "gana",
+            )
+        )
     for source in ("general", "otrasLuces", "copias"):
-        def indices(label):
+
+        def indices(label, source=source):
             ix = np.flatnonzero((src == source) & (kind == label))
             return ix[np.argsort(family[ix])]
 
@@ -148,27 +195,51 @@ def describe(out, light, rows, a, f, g, ref, before, after, clock, valid, t, h, 
         both = valid[left] & valid[right]
         i, j = left[both], right[both]
         wrong = new[right]
-        out["parejas"].append((
-            light, source, len(left), (new[left] & wrong).sum(), (~new[left] & wrong).sum(),
-            (wrong & (abs(after[right] - y[left]) < 0.5)).sum(),
-            len(i), f"{1000 * np.median(abs(clock[i] - clock[j])):.1f}",
-            *(paired_score(x, i, j) for x in (-abs(g["t"] - f["t"]), -g["rest"], -g["mixed"], h)),
-        ))
+        out["parejas"].append(
+            (
+                light,
+                source,
+                len(left),
+                (new[left] & wrong).sum(),
+                (~new[left] & wrong).sum(),
+                (wrong & (abs(after[right] - y[left]) < 0.5)).sum(),
+                len(i),
+                f"{1000 * np.median(abs(clock[i] - clock[j])):.1f}",
+                *(
+                    paired_score(x, i, j)
+                    for x in (-abs(g["t"] - f["t"]), -g["rest"], -g["mixed"], h)
+                ),
+            )
+        )
     for label in ("llega", "mixta", "pendiente"):
         subset = general & (kind == label)
-        out["soporte"].append((
-            light, label, subset.sum(), (subset & ~ref["valid"]).sum(),
-            (subset & ~ref["base"]).sum(), (subset & ~a["v"]).sum(),
-            (subset & ~valid).sum(),
-        ))
+        out["soporte"].append(
+            (
+                light,
+                label,
+                subset.sum(),
+                (subset & ~ref["valid"]).sum(),
+                (subset & ~ref["base"]).sum(),
+                (subset & ~a["v"]).sum(),
+                (subset & ~valid).sum(),
+            )
+        )
     for group, mask in (
-        ("mixta", kind == "mixta"), ("pendiente", kind == "pendiente"),
+        ("mixta", kind == "mixta"),
+        ("pendiente", kind == "pendiente"),
         ("otros", ~pos & ~np.isin(kind, ("mixta", "pendiente"))),
     ):
-        out["alarmas"].append((
-            light, group, mask.sum(), (mask & old).sum(), (mask & new).sum(),
-            (mask & new & ~old).sum(), (mask & ~new & old).sum(),
-        ))
+        out["alarmas"].append(
+            (
+                light,
+                group,
+                mask.sum(),
+                (mask & old).sum(),
+                (mask & new).sum(),
+                (mask & new & ~old).sum(),
+                (mask & ~new & old).sum(),
+            )
+        )
     return [(r["id"], r["grupo"], r["caso"], r["verdad"], r["origen"]) for r in rows]
 
 

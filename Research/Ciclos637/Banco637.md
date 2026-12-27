@@ -9,10 +9,12 @@ Se conserva el diseño de [Banco630.md](../Ciclos630/Banco630.md). El sitio comp
 | Desarrollo | d630 | 8.600.000 | 1.024 | 24.576 |
 | Examen | e642 | 10.000.000 | 2.048 | 49.152 |
 | Réplica | f642 | 10.100.000 | 2.048 | 49.152 |
+| Confirmación | g643 | 10.200.000 | 2.048 | 49.152 |
+| Confirmación | h643 | 10.300.000 | 2.048 | 49.152 |
 
-Cada familia contiene una llegada, seis controles y una recuperación pendiente a los 8 s. Los mismos casos se observan con cámara de referencia, con ajuste local de tono y con deriva cromática. La unidad para medir incertidumbre es la familia. Las 98.304 observaciones de evaluación proceden de 4.096 familias. Cada réplica incluye 256 parejas por exposición donde una llegada y un control producen señales idénticas. Se comprueba que reciban la misma respuesta.
+Cada familia contiene una llegada, seis controles y una recuperación pendiente a los 8 s. Los mismos casos se observan con cámara de referencia, con ajuste local de tono y con deriva cromática. La unidad para medir incertidumbre es la familia. Cada etapa de evaluación tiene 98.304 observaciones de 4.096 familias. El protocolo [de confirmación](Confirmacion643.md) se añadió antes de abrir los resultados de selección. Cada réplica incluye 256 parejas por exposición donde una llegada y un control producen señales idénticas. Se comprueba que reciban la misma respuesta.
 
-Los casos históricos empleados en desarrollo quedan excluidos de la prueba nueva. Las semillas de los exámenes no se superponen entre sí, con desarrollo, con h635 ni con el entrenamiento 638, que empieza en 10.400.000. Ambas réplicas comparten el simulador. La evaluación describe señales sintéticas y no cuantifica la transferencia a videos reales.
+Los casos históricos empleados en desarrollo quedan excluidos de la prueba nueva. Las semillas de los exámenes no se superponen entre sí, con desarrollo, con h635 ni con el entrenamiento 638, que empieza en 10.400.000. Todas las réplicas comparten el simulador. La evaluación describe señales sintéticas y no cuantifica la transferencia a videos reales.
 
 ## Archivos y comprobaciones
 

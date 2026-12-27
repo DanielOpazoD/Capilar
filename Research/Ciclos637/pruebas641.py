@@ -15,7 +15,7 @@ class Rules(unittest.TestCase):
 
         self.clock = ones(5.0)
         self.previous = np.array([4.7, 7.95, 6.0, 5.0, np.nan, np.nan, np.nan, np.nan])
-        self.g = dict(worst=ones(3.0), t=ones(5.0))
+        self.g = {"worst": ones(3.0), "t": ones(5.0)}
         self.h = dict(
             **self.g,
             score=ones(5.0),
@@ -29,16 +29,16 @@ class Rules(unittest.TestCase):
             peak=ones(0.01),
             tail=ones(0.01),
         )
-        self.d = dict(
-            valid=ones(True),
-            t=ones(5.0),
-            score=ones(5.5),
-            mixed=ones(-5.0),
-            prior=ones(5.0),
-            c=ones(5.0),
-            u=ones(4.0),
-            vote=ones(4.0),
-        )
+        self.d = {
+            "valid": ones(True),
+            "t": ones(5.0),
+            "score": ones(5.5),
+            "mixed": ones(-5.0),
+            "prior": ones(5.0),
+            "c": ones(5.0),
+            "u": ones(4.0),
+            "vote": ones(4.0),
+        }
 
     def read(self):
         values = combine(self.previous, self.clock, self.g, self.g, self.h, self.d)
@@ -101,7 +101,7 @@ class Rules(unittest.TestCase):
             }
         }
         data = {
-            m: dict(fpNuevo=int(m == "A"), anticipaNueva=int(m == "B"))
+            m: {"fpNuevo": int(m == "A"), "anticipaNueva": int(m == "B")}
             for m in ("636", "A", "B", "C")
         }
         apply_swift_veto(report, data)

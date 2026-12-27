@@ -15,7 +15,8 @@ WORK = Path(__file__).resolve().parents[2] / "build/ciclos637"
 CAMERAS = prior.CAMERAS
 DEV = {**FRESH, "d630": prior.SPLITS["d630"]}
 EXAM = {"e642": (10_000_000, 2048), "f642": (10_100_000, 2048)}
-SPLITS = {**DEV, **EXAM}
+CONFIRM = {"g643": (10_200_000, 2048), "h643": (10_300_000, 2048)}
+SPLITS = {**DEV, **EXAM, **CONFIRM}
 PLAN = {
     split + camera: (start, count, "mixto")
     for split, (start, count) in SPLITS.items()
@@ -136,7 +137,7 @@ def prepare(split, stage):
             raise ValueError("Desarrollo solo admite regenerar las entradas")
         restore(split)
         return
-    if split not in EXAM:
+    if split not in EXAM and split not in CONFIRM:
         raise ValueError("Partición desconocida")
     if stage in ("todo", "datos"):
         prior.generate(split, work=WORK, workers=6)
