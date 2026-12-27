@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**648S** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**657P** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -71,10 +71,18 @@ python3 Research/ModeloActual/actual.py Research/Ciclos584/ejemplos/llega.npz
 python3 -B Research/ModeloActual/actual.py Research/Ciclos590/ejemplos/par-identico.json --retirada-us 4000000
 ```
 
-Con una exportación JSON se puede añadir `--guardar-componentes componentes.csv` para exportar la descomposición del contraste y `--guardar-color zonas.csv` para obtener la reconstrucción por zona. Usar archivos nuevos.
+Con una exportación JSON se puede añadir `--guardar-componentes componentes.csv` para exportar la descomposición del contraste y `--guardar-color zonas.csv` para obtener la reconstrucción de 609. La opción `--guardar-luz-constante luz.csv` exporta 1.313 estimaciones de la red 654 con coordenadas de cada zona. Usar archivos nuevos.
 
 ## Ciclos 644–652 · Dos búsquedas para Directa 570
 
 Se adopta [648S](../Ciclos644/README.md). La lectura usa un único JSON. Durante el entrenamiento, las redes compararon recuperaciones completas con escenas de la misma familia que imitaban el cambio de color. 648D ganó la primera selección y confirmación, pero se descartó al producir una anticipación en una segunda búsqueda con familias nuevas. 648S pasó los cuatro bancos de evaluación y los controles del extractor Swift. El criterio global y los vetos se fijaron antes de cada búsqueda.
 
 En las [8.192 familias de la segunda búsqueda](../Ciclos644/Familias652.csv), la cobertura por exposición pasó de 28,00 % a 29,85 %. Hubo 456 aciertos netos adicionales a menos de medio segundo y se mantuvieron 906 falsos positivos y 99 anticipaciones sin identidades nuevas. En el grupo general, 4.027 cifras pasaron a 4.036 sobre 9.216 llegadas. Se ganaron cuatro familias antes sin lectura y el error común bajó de 0,1059 a 0,1042 s. En 7,5–8 s la cobertura no cambió. El error aumentó ligeramente en la cámara sin ajuste y en el extractor Swift. La mayor parte de la ganancia global procede de otras fuentes de luz. El aumento del grupo general es pequeño e incierto. Datos simulados sin validación clínica.
+
+## Ciclos 653–659 · Color bajo luz constante
+
+[657P](../Ciclos653/README.md) fue el único lector que superó los dos exámenes por identidad. La decisión usa una exportación JSON de Directa 570 con el sitio y la retirada identificados. Los resultados son experimentales y proceden de simulaciones. La aplicación del teléfono permanece igual.
+
+En 24.576 exposiciones con T90 simulado hasta 8 s hubo 38 lecturas nuevas y 37 aciertos adicionales, con 944 falsos positivos y 117 anticipaciones, los mismos que con 648S. En el grupo general la cobertura aumentó 0,18 puntos porcentuales y el error absoluto medio sobre lecturas comunes bajó 0,00061 s. Cuatro familias más tuvieron alguna lectura acertada tras carecer de cifra. Cinco aciertos individuales anteriores pasaron a error en ese grupo. Los intervalos descriptivos del cambio de balance general incluyen cero. [Totales](../Ciclos653/Totales659.csv) · [Adopción](../Ciclos653/Adopcion659.json) · [Límites de la reconstrucción](../Ciclos653/Historico659.csv).
+
+Se mantiene 609 para la exportación histórica de color. La reconstrucción de 654 mejoró el color de las llegadas, pero aumentó el error medio de la combinación de todos los escenarios, en especial sombras y reflejos.

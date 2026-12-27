@@ -16,10 +16,10 @@ ACTUAL = {
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
     "directa570": {
-        "modelo": "648S",
-        "lector": "Ciclos644/lector652.py",
+        "modelo": "657P",
+        "lector": "Ciclos653/lector659.py",
         "entrada": "Exportación JSON de Directa 570 con --retirada-us",
-        "comparacion": "../Ciclos644/Balance652.csv",
+        "comparacion": "../Ciclos653/Balance659.csv",
     },
 }
 
@@ -47,10 +47,15 @@ def main():
         type=Path,
         help="CSV nuevo con el contraste estimado de tejido, entorno y procesado de cámara",
     )
+    cli.add_argument(
+        "--guardar-luz-constante",
+        type=Path,
+        help="CSV de cambios de color estimados por la red regional 654 con luz fija",
+    )
     args = cli.parse_args()
-    if (args.guardar_color is not None or args.guardar_componentes is not None) and (
-        args.archivo is None or args.archivo.suffix.lower() != ".json"
-    ):
+    if any(
+        (args.guardar_color, args.guardar_componentes, args.guardar_luz_constante)
+    ) and (args.archivo is None or args.archivo.suffix.lower() != ".json"):
         cli.error("La exportación de color requiere Directa 570")
     if args.archivo is None:
         if args.retirada_us is not None:
@@ -64,12 +69,33 @@ def main():
         if args.retirada_us is None:
             cli.error("Directa 570 requiere --retirada-us")
         spec = ACTUAL["directa570"]
-        deps = (644, 637, 630, 623, 614, 608, 602, 601, 596, 590, 584, 576, 570, 564)
+        deps = (
+            653,
+            644,
+            637,
+            630,
+            623,
+            614,
+            608,
+            602,
+            601,
+            596,
+            590,
+            584,
+            576,
+            570,
+            564,
+        )
         flags = ["--retirada-us", str(args.retirada_us), "--modo", spec["modelo"]]
         if args.guardar_color is not None:
             flags += ["--guardar-color", str(args.guardar_color.resolve())]
         if args.guardar_componentes is not None:
             flags += ["--guardar-componentes", str(args.guardar_componentes.resolve())]
+        if args.guardar_luz_constante is not None:
+            flags += [
+                "--guardar-luz-constante",
+                str(args.guardar_luz_constante.resolve()),
+            ]
     elif extension == ".npz":
         if args.retirada_us is not None:
             cli.error("El formato NPZ ya comienza en la retirada")

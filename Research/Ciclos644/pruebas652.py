@@ -2,16 +2,27 @@
 
 import csv
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
-from pruebas_selector607 import CAMERA, call
-
 import lector652
+import numpy as np
 from ensayo649 import read_individual
 from familias652 import BASE
+from pruebas_selector607 import CAMERA
+
+
+def call(*args):
+    """La regresión histórica se ejecuta con el lector elegido en 652."""
+    return subprocess.run(
+        [sys.executable, "-B", lector652.__file__, *map(str, args)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
 
 
 class Entry(unittest.TestCase):
