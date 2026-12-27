@@ -41,9 +41,13 @@ preparar_665 g665 h665
 "$P" -Bu confirmar665.py
 "$P" -Bu comprobar665.py 665
 "$P" -Bu balance665.py
+"$P" -Bu lecturas665.py
+"$P" -Bu perdidas665.py
+"$P" -Bu contraste664.py
 "$P" -Bu precision665.py
 "$P" -Bu visor664.py
 "$P" -Bu auditar_color660.py --preparar 664 665
 "$P" -Bu auditar_color660.py 664 665
 "$P" -Bu sintesis665.py
+"$P" -Bu luz665.py
 pruebas_665

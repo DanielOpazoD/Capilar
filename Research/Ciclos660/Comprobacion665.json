@@ -1,0 +1,230 @@
+{
+  "igualSeleccionYVetos": true,
+  "igualOrden": true,
+  "igualesMotivos": true,
+  "series": {
+    "g665base": {
+      "n": 1213,
+      "conCifra": 876,
+      "abstencionesMuestreadas": 337,
+      "lectores": {
+        "657P": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.0004701458963065619,
+          "alertasNumericas": 1,
+          "maeDesviacion": 7.228430329551116e-07
+        },
+        "663C": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.0004830339803048034,
+          "alertasNumericas": 1,
+          "maeDesviacion": 8.965685197995802e-07
+        }
+      }
+    },
+    "g665tono": {
+      "n": 1303,
+      "conCifra": 976,
+      "abstencionesMuestreadas": 327,
+      "lectores": {
+        "657P": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.00797284045579083,
+          "alertasNumericas": 1,
+          "maeDesviacion": 8.349171210615288e-06
+        },
+        "663C": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.008192103454379485,
+          "alertasNumericas": 1,
+          "maeDesviacion": 8.563104094858099e-06
+        }
+      }
+    },
+    "g665deriva": {
+      "n": 704,
+      "conCifra": 263,
+      "abstencionesMuestreadas": 441,
+      "lectores": {
+        "657P": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 8.26174700208071e-07,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.5946596206310348e-07
+        },
+        "663C": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 9.051902312151583e-07,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.6326327566679706e-07
+        }
+      }
+    },
+    "h665base": {
+      "n": 1259,
+      "conCifra": 918,
+      "abstencionesMuestreadas": 341,
+      "lectores": {
+        "657P": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 1.6830529281364193e-05,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.9012730896672595e-07
+        },
+        "663C": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 1.9193138315998226e-05,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.9002990937297833e-07
+        }
+      }
+    },
+    "h665tono": {
+      "n": 1350,
+      "conCifra": 1012,
+      "abstencionesMuestreadas": 338,
+      "lectores": {
+        "657P": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.0030070425293979852,
+          "alertasNumericas": 1,
+          "maeDesviacion": 3.165837741467592e-06
+        },
+        "663C": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.0034335389091868507,
+          "alertasNumericas": 1,
+          "maeDesviacion": 3.5758627155369718e-06
+        }
+      }
+    },
+    "h665deriva": {
+      "n": 728,
+      "conCifra": 287,
+      "abstencionesMuestreadas": 441,
+      "lectores": {
+        "657P": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.00017675079741419353,
+          "alertasNumericas": 0,
+          "maeDesviacion": 7.828455242280465e-07
+        },
+        "663C": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.00017327100711295174,
+          "alertasNumericas": 0,
+          "maeDesviacion": 7.694133730976175e-07
+        }
+      }
+    }
+  },
+  "decisionCPU": {
+    "lector": "663C",
+    "elegibles": {
+      "657P": true,
+      "663C": true
+    },
+    "balance": {
+      "657P": 28.2470703125,
+      "663C": 28.336588541666668
+    },
+    "cambioErrorComun": {
+      "657P": 0.0,
+      "663C": -0.001124169796471175
+    },
+    "vetos": {
+      "657P": [],
+      "663C": []
+    },
+    "deltaU2IC95": {
+      "657P": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "663C": [
+        0.08951822916666785,
+        0.0,
+        0.17903645833333334
+      ]
+    },
+    "balanceGeneral": {
+      "657P": 40.726273148148145,
+      "663C": 40.94328703703704
+    },
+    "deltaCifrasGeneral": {
+      "657P": 0,
+      "663C": 6
+    },
+    "deltaAciertosGeneral": {
+      "657P": 0,
+      "663C": 8
+    },
+    "deltaU2GeneralIC95": {
+      "657P": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "663C": [
+        0.21701388888889284,
+        0.021701388888888888,
+        0.4340277777777778
+      ]
+    },
+    "familiasGeneral": {
+      "657P": {
+        "n": 1536,
+        "tomasConCifra": 2088,
+        "tomasConAcierto": 2056,
+        "conCifra": 976,
+        "conAcierto": 963,
+        "cifraEnDosOMas": 843,
+        "aciertoEnDosOMas": 828,
+        "cifraEnTres": 269,
+        "aciertoEnTres": 265,
+        "sinCifraAntes": 560,
+        "gananCifra": 0,
+        "pierdenCifra": 0,
+        "gananAcierto": 0,
+        "pierdenAcierto": 0,
+        "recuperadasConAcierto": 0,
+        "recuperadasConErrorTambien": 0,
+        "recuperadasConTresAciertos": 0,
+        "nuevasSinAcierto": 0
+      },
+      "663C": {
+        "n": 1536,
+        "tomasConCifra": 2094,
+        "tomasConAcierto": 2064,
+        "conCifra": 979,
+        "conAcierto": 966,
+        "cifraEnDosOMas": 845,
+        "aciertoEnDosOMas": 832,
+        "cifraEnTres": 270,
+        "aciertoEnTres": 266,
+        "sinCifraAntes": 560,
+        "gananCifra": 3,
+        "pierdenCifra": 0,
+        "gananAcierto": 4,
+        "pierdenAcierto": 1,
+        "recuperadasConAcierto": 3,
+        "recuperadasConErrorTambien": 0,
+        "recuperadasConTresAciertos": 0,
+        "nuevasSinAcierto": 0
+      }
+    }
+  }
+}

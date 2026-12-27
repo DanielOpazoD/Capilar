@@ -78,7 +78,12 @@ def analyze(
             raise ValueError(
                 "Los mapas nuevos se exportan desde 657P o el lector actual"
             )
-        return read(z, q, pos, name, fields.append)[0]
+        result = read(z, q, pos, name, fields.append)[0]
+        if name == "657P":
+            # Una petición de mapas no debe cambiar ni la cifra histórica
+            # ni su comparador, que era 648S en la versión original.
+            return lector659.predict(z, q, pos, name)
+        return result
 
     result = lector627.analyze_with(
         doc, release_us, mode, csv_file, components, reader, "Redes 654"
