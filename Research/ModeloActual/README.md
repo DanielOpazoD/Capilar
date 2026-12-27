@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**657P** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**663C** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -86,3 +86,9 @@ En las [8.192 familias de la segunda búsqueda](../Ciclos644/Familias652.csv), l
 En 24.576 exposiciones con T90 simulado hasta 8 s hubo 38 lecturas nuevas y 37 aciertos adicionales, con 944 falsos positivos y 117 anticipaciones, los mismos que con 648S. En el grupo general la cobertura aumentó 0,18 puntos porcentuales y el error absoluto medio sobre lecturas comunes bajó 0,00061 s. Cuatro familias más tuvieron alguna lectura acertada tras carecer de cifra. Cinco aciertos individuales anteriores pasaron a error en ese grupo. Los intervalos descriptivos del cambio de balance general incluyen cero. [Totales](../Ciclos653/Totales659.csv) · [Adopción](../Ciclos653/Adopcion659.json) · [Límites de la reconstrucción](../Ciclos653/Historico659.csv).
 
 Se mantiene 609 para la exportación histórica de color. La reconstrucción de 654 mejoró el color de las llegadas, pero aumentó el error medio de la combinación de todos los escenarios, en especial sombras y reflejos.
+
+## Ciclos 660–665 · Color residual y trayectorias alternativas
+
+[663C](../Ciclos660/README.md) superó a 657P en selección y confirmación por identidad. Se mantiene la entrada Directa 570 con sitio y retirada identificados. En 9.216 llegadas generales simuladas sumó 16 lecturas correctas y 15 aciertos netos. El error común pasó de 0,10241 s a 0,10130 s. Persistieron 739 alarmas sobre 55.296 controles y 40 anticipaciones. Entre 6 y 8 s mejoró ligeramente el error y se mantuvo la cobertura. El avance total es pequeño. Queda pendiente la evaluación en grabaciones humanas independientes.
+
+El selector permite exportar la reconstrucción adaptativa de las 13 zonas con `--guardar-fusion` y dos trayectorias hipotéticas con `--guardar-hipotesis`. [Balance por cámara](../Ciclos660/Balance665.csv) · [Control de errores por identidad](../Ciclos660/Capilar665.html) · [Análisis del residuo final](../Ciclos660/Residuo665.csv).

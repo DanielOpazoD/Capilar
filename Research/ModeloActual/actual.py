@@ -16,10 +16,10 @@ ACTUAL = {
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
     "directa570": {
-        "modelo": "657P",
-        "lector": "Ciclos653/lector659.py",
+        "modelo": "663C",
+        "lector": "Ciclos660/lector665.py",
         "entrada": "Exportación JSON de Directa 570 con --retirada-us",
-        "comparacion": "../Ciclos653/Balance659.csv",
+        "comparacion": "../Ciclos660/Balance665.csv",
     },
 }
 
@@ -52,9 +52,25 @@ def main():
         type=Path,
         help="CSV de cambios de color estimados por la red regional 654 con luz fija",
     )
+    cli.add_argument(
+        "--guardar-fusion",
+        type=Path,
+        help="CSV de las 13 zonas con la corrección adaptativa de luz de 660",
+    )
+    cli.add_argument(
+        "--guardar-hipotesis",
+        type=Path,
+        help="CSV de trayectorias de recuperación continua y limitada de 661",
+    )
     args = cli.parse_args()
     if any(
-        (args.guardar_color, args.guardar_componentes, args.guardar_luz_constante)
+        (
+            args.guardar_color,
+            args.guardar_componentes,
+            args.guardar_luz_constante,
+            args.guardar_fusion,
+            args.guardar_hipotesis,
+        )
     ) and (args.archivo is None or args.archivo.suffix.lower() != ".json"):
         cli.error("La exportación de color requiere Directa 570")
     if args.archivo is None:
@@ -70,6 +86,7 @@ def main():
             cli.error("Directa 570 requiere --retirada-us")
         spec = ACTUAL["directa570"]
         deps = (
+            660,
             653,
             644,
             637,
@@ -96,6 +113,10 @@ def main():
                 "--guardar-luz-constante",
                 str(args.guardar_luz_constante.resolve()),
             ]
+        if args.guardar_fusion is not None:
+            flags += ["--guardar-fusion", str(args.guardar_fusion.resolve())]
+        if args.guardar_hipotesis is not None:
+            flags += ["--guardar-hipotesis", str(args.guardar_hipotesis.resolve())]
     elif extension == ".npz":
         if args.retirada_us is not None:
             cli.error("El formato NPZ ya comienza en la retirada")
