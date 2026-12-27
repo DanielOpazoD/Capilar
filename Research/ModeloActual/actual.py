@@ -16,10 +16,10 @@ ACTUAL = {
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
     "directa570": {
-        "modelo": "641S",
-        "lector": "Ciclos637/lector643.py",
+        "modelo": "648S",
+        "lector": "Ciclos644/lector652.py",
         "entrada": "Exportación JSON de Directa 570 con --retirada-us",
-        "comparacion": "../Ciclos637/Balance643.csv",
+        "comparacion": "../Ciclos644/Balance652.csv",
     },
 }
 
@@ -64,7 +64,7 @@ def main():
         if args.retirada_us is None:
             cli.error("Directa 570 requiere --retirada-us")
         spec = ACTUAL["directa570"]
-        deps = (637, 630, 623, 614, 608, 602, 601, 596, 590, 584, 576, 570, 564)
+        deps = (644, 637, 630, 623, 614, 608, 602, 601, 596, 590, 584, 576, 570, 564)
         flags = ["--retirada-us", str(args.retirada_us), "--modo", spec["modelo"]]
         if args.guardar_color is not None:
             flags += ["--guardar-color", str(args.guardar_color.resolve())]

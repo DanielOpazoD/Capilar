@@ -2,16 +2,17 @@
 
 import csv
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
-from pruebas_selector607 import CAMERA, call
-
 import lector643
+import numpy as np
 from caso643 import paired
 from confirmar643 import preferred, replicate
+from pruebas_selector607 import CAMERA
 
 
 def fixture(scores, selected, blocked=()):
@@ -57,13 +58,27 @@ class Confirmation(unittest.TestCase):
 
 
 class Reader(unittest.TestCase):
-    def test_selector_actual(self):
+    def test_selector_archivado(self):
         d = Path(__file__).resolve().parent
         selected = json.loads((d / "Adopcion643.json").read_text())
         self.assertEqual(selected["lector"], lector643.CURRENT)
         with tempfile.TemporaryDirectory() as dest:
             comp = Path(dest) / "componentes.csv"
-            proc = call(CAMERA, "--retirada-us", 4000000, "--guardar-componentes", comp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    lector643.__file__,
+                    str(CAMERA),
+                    "--retirada-us",
+                    "4000000",
+                    "--guardar-componentes",
+                    str(comp),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             response = json.loads(proc.stdout)
             self.assertEqual(response["lector"], selected["lector"])
