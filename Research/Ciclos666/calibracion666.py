@@ -15,7 +15,7 @@ from adversario618 import adapt
 from banco630 import derive
 from objetivo608 import family
 
-DEST = Path(__file__).with_name("Calibracion666.csv")
+DEST = Path(__file__).resolve().parents[2] / "build/ciclos666/Calibracion666.csv"
 CAMERAS = ("base", "tono", "deriva")
 
 
@@ -169,6 +169,7 @@ def main():
     rows = list(stats(data))
     if rows[0]["tomas"] != 73728:
         raise ValueError("Banco incompleto")
+    DEST.parent.mkdir(parents=True, exist_ok=True)
     with DEST.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
