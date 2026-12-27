@@ -34,7 +34,7 @@ def choose(a, f, args, parts, mode):
     return rule.read(a, f, mode)[0], parts, {}
 
 
-def process(z, q, pos, mode, decide):
+def process(z, q, pos, mode, decide, *, include_color=False):
     """Controles y evidencia compartidos por los lectores de una sola toma."""
     if not (np.isfinite(z).all() and np.isfinite(q).all()):
         return None, None, None, "Color o textura incompletos", None
@@ -49,8 +49,12 @@ def process(z, q, pos, mode, decide):
         return None, color, None, "Calidad, duración o concordancia insuficientes", None
     previous = spatial(*args, camera=True)
     a = reference(t, s, v, old, previous)
-    f, parts = network(*args)
-    d, parts, detail = decide(a, f, args, parts, mode)
+    f, parts = network(*args, ablation=True) if include_color else network(*args)
+    # Los nuevos lectores pueden consumir el mapa 609 ya calculado.
+    if include_color:
+        d, parts, detail = decide(a, f, args, parts, mode, curves["red"])
+    else:
+        d, parts, detail = decide(a, f, args, parts, mode)
     info = {
         **detail,
         "decision621": "con cifra" if np.isfinite(a["b"][0]) else "sin cifra",
