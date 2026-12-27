@@ -107,9 +107,10 @@ def stability(arr):
     return out
 
 
-def write(work=WORK):
+def write(work=WORK, stage=649):
+    end = stage + 1
     work = Path(work)
-    winner = json.loads((work / "Adopcion650.json").read_bytes())["lector"]
+    winner = json.loads((work / f"Adopcion{end}.json").read_bytes())["lector"]
     dtype = [
         ("camera", "U10"),
         ("source", "U12"),
@@ -120,7 +121,7 @@ def write(work=WORK):
         ("pred", "f8"),
     ]
     groups = {
-        str(k): np.array(list(read(work, k, winner)), dtype=dtype) for k in (649, 650)
+        str(k): np.array(list(read(work, k, winner)), dtype=dtype) for k in (stage, end)
     }
     if np.intersect1d(*[g["id"] for g in groups.values()]).size:
         raise ValueError("Se repitieron familias entre las dos etapas")
@@ -129,7 +130,7 @@ def write(work=WORK):
     per_family["general"] = stability(
         groups["conjunto"][groups["conjunto"]["source"] == "general"]
     )
-    (work / "Estabilidad650.json").write_text(
+    (work / f"Estabilidad{end}.json").write_text(
         json.dumps(per_family, indent=2, allow_nan=False) + "\n"
     )
     lines = []
@@ -152,7 +153,7 @@ def write(work=WORK):
                         lines.append(
                             {"ensayo": stage, "exposicion": c, "origen": source, **row}
                         )
-    with (work / "Balance650.csv").open("w", newline="") as dst:
+    with (work / f"Balance{end}.csv").open("w", newline="") as dst:
         writer = csv.DictWriter(dst, fieldnames=list(lines[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(lines)

@@ -1,6 +1,8 @@
-"""Panel local de 649, con confirmación 650 si existe. Solo usa los informes.
+"""Panel local de dos etapas consecutivas. Solo usa los informes del ciclo elegido.
 
-Desde Research/Ciclos644, ejecutar python3 -B visor649.py
+Desde Research/Ciclos644, ejecutar una de estas órdenes
+    python3 -B visor649.py                (649 y 650)
+    python3 -B visor649.py --inicio 651   (651 y 652)
 Admite --directorio CARPETA y --salida ARCHIVO.html. Funciona sin NumPy.
 """
 
@@ -66,10 +68,12 @@ def prepare(report):
     return data
 
 
-def read_stages(work):
-    first = json.loads((work / "Resultados649.json").read_bytes())
+def read_stages(work, inicio=649):
+    if inicio not in (649, 651):
+        raise ValueError("El inicio debe ser 649 o 651")
+    first = json.loads((work / f"Resultados{inicio}.json").read_bytes())
     data = prepare(first)
-    path = work / "Resultados650.json"
+    path = work / f"Resultados{inicio + 1}.json"
     if path.exists():
         second = json.loads(path.read_bytes())
         if set(first["replicas"]) & set(second["replicas"]):
@@ -79,7 +83,14 @@ def read_stages(work):
         data["confirmation"] = prepare(second)
         data["adopted"] = second.get("adopcion")
         if data["adopted"] is not None:
-            name = data["adopted"]["lector"]
+            adopted = data["adopted"]
+            if (
+                adopted.get(f"orden{inicio}", data["orden"]) != data["orden"]
+                or adopted.get(f"elegido{inicio}", data["decision"]["lector"])
+                != data["decision"]["lector"]
+            ):
+                raise ValueError("La confirmación no coincide con la selección")
+            name = adopted["lector"]
             if name != BASE and (
                 name not in data["orden"] or name not in data["confirmation"]["orden"]
             ):
@@ -87,10 +98,11 @@ def read_stages(work):
     return data
 
 
-def render(work=WORK, dest=None):
+def render(work=WORK, dest=None, inicio=649):
     root = Path(work)
-    data = read_stages(root)
-    filename = "Capilar650.html" if "confirmation" in data else "Capilar649.html"
+    data = read_stages(root, inicio)
+    last = inicio + 1 if "confirmation" in data else inicio
+    filename = f"Capilar{last}.html"
     result = Path(dest) if dest is not None else root / filename
     if result.suffix.lower() != ".html" or result.is_symlink():
         raise ValueError("Elegir una salida HTML")
@@ -98,6 +110,10 @@ def render(work=WORK, dest=None):
     page = (HERE / "panel649.html.in").read_text(encoding="utf-8")
     if page.count("/*DATOS*/") != 1:
         raise ValueError("Marcador de datos inválido")
+    page = page.replace("{{INICIO}}", str(inicio)).replace("{{FIN}}", str(inicio + 1))
+    page = page.replace(
+        "{{VETO_PREVIO}}", 'vetoPrevio:"veto de una etapa anterior",' if inicio == 651 else ""
+    )
     result.write_text(
         page.replace("/*DATOS*/", payload.replace("<", r"\u003c")), encoding="utf-8"
     )
@@ -106,7 +122,8 @@ def render(work=WORK, dest=None):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--inicio", type=int, choices=(649, 651), default=649)
     cli.add_argument("--directorio", type=Path, default=WORK)
     cli.add_argument("--salida", type=Path)
     args = cli.parse_args()
-    print(render(args.directorio, args.salida))
+    print(render(args.directorio, args.salida, args.inicio))

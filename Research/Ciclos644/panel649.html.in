@@ -160,8 +160,8 @@ section + section{margin-top:16px}
 <h1 id="headline"></h1>
 <p id="intro"></p>
 <div id="stage" role="group" aria-label="Elegir etapa" hidden>
- <button type="button" id="initial">Selección · 649</button>
- <button type="button" id="replication">Confirmación · 650</button>
+ <button type="button" id="initial">Selección · {{INICIO}}</button>
+ <button type="button" id="replication">Confirmación · {{FIN}}</button>
 </div>
 <div class="global">
  <label>Comparar con 641S<select id="model"></select></label>
@@ -256,9 +256,9 @@ function start(second=false){
  const reps=Object.keys(V), group=reps.includes("total")?"total":reps[0];
  aggregate=V[group];active="base";
  for(const k of ["model","origin","rep"])id(k).replaceChildren();
- txt("version",confirm?"Capilar 649–650":"Capilar 649");
+ txt("version",confirm?"Capilar {{INICIO}}–{{FIN}}":"Capilar {{INICIO}}");
  id("stage").hidden=!confirm;
- txt("replication",!initial.orden.length||!adopted?"Análisis descriptivo · 650":"Confirmación · 650");
+ txt("replication",!initial.orden.length||!adopted?"Análisis descriptivo · {{FIN}}":"Confirmación · {{FIN}}");
  id("initial").setAttribute("aria-pressed",!second);
  id("replication").setAttribute("aria-pressed",second);
  const retained=adopted===base||!initial.orden.length;
@@ -336,7 +336,7 @@ function decision(m){
  const reasons=D.vetos[m]||[], rejected=!D.elegibles[m];
  id("status").className="status"+(rejected?" bad":"");
  txt("status",m===base?"Referencia":rejected?"Descartado":m===adopted?"Adoptado":page.orden.includes(m)?"Supera la base":"Sin mejora global");
- const why={fpNuevo:"FP nuevos",anticipaNueva:"anticipaciones nuevas",maeComun:"aumento del error común",sinComunes:"pérdida de cifras o error en cifras nuevas",maeComunGeneral:"más de 5 ms de deterioro en el grupo general",u2General:"sin aumento de U2 general",aciertosGeneral:"sin aumento de aciertos en el grupo general",cifrasGeneral:"menos cifras en el grupo general"};
+ const why={{{VETO_PREVIO}}fpNuevo:"FP nuevos",anticipaNueva:"anticipaciones nuevas",maeComun:"aumento del error común",sinComunes:"pérdida de cifras o error en cifras nuevas",maeComunGeneral:"más de 5 ms de deterioro en el grupo general",u2General:"sin aumento de U2 general",aciertosGeneral:"sin aumento de aciertos en el grupo general",cifrasGeneral:"menos cifras en el grupo general"};
  const causes=new Set(reasons.flatMap(x=>x.motivos.map(k=>label(k,why)+(x.condicion==="swift"?" en Swift":""))));
  txt("reason",m===base?"Esta etapa solo incluye a 641S.":rejected?"Motivos · "+[...causes].join(", ")+".":"U2 global de "+fmt(D.balance[m],3)+" frente a "+fmt(D.balance[base],3)+" de 641S.");
  const all=Object.values(aggregate.total).map(c=>c[m]);

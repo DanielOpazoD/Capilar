@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from banco644 import CAMERAS, CONFIRM, EXAM, WORK, blocks
-from ensayo649 import apply_swift_veto, read_individual, read_signals
+from ensayo649 import apply_swift_veto, read_individual, read_signals, stage_for
 from evaluar649 import evaluate, save
 
 
@@ -26,6 +26,7 @@ def selection(batch):
 def repeat(arg):
     bank, names = arg
     dest = WORK / f"{bank}_cpu.npz"
+    stage = stage_for(bank)
     obs, pred = read_signals(bank)
     batch = np.column_stack([pred[k] for k in names])
     use = selection(batch)
@@ -38,7 +39,7 @@ def repeat(arg):
             # Algunos módulos históricos cambian el número de hilos al importarse.
             if torch.get_num_threads() != 1:
                 torch.set_num_threads(1)
-            values = read_individual(*(v[j] for v in args))
+            values = read_individual(*(v[j] for v in args), stage=stage)
             new[start + j] = [values[k] for k in names]
         start = end
     if start != len(obs):
@@ -81,6 +82,10 @@ def review(bank, names):
 
 def run(cycle, reuse=False):
     series = EXAM if cycle == 649 else CONFIRM
+    if cycle in (651, 652):
+        import banco651
+
+        series = banco651.EXAM if cycle == 651 else banco651.CONFIRM
     original = json.loads((WORK / f"Decision{cycle}.json").read_bytes())
     names = tuple(original["balance"])
     if not reuse:
@@ -93,8 +98,12 @@ def run(cycle, reuse=False):
         for c in CAMERAS:
             cases[p][c], stats[p + c] = review(p + c, names)
     second = evaluate(cases)
-    if cycle == 649:
-        apply_swift_veto(second, json.loads((WORK / "Swift649.json").read_bytes()))
+    if cycle in (649, 651):
+        apply_swift_veto(second, json.loads((WORK / f"Swift{cycle}.json").read_bytes()))
+    if cycle == 651:
+        from validar651 import veto
+
+        veto(second)
     decision = second["decision"]
     same = (
         decision["lector"] == original["lector"]
@@ -116,7 +125,7 @@ def run(cycle, reuse=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("ciclo", type=int, choices=[649, 650])
+    cli.add_argument("ciclo", type=int, choices=[649, 650, 651, 652])
     cli.add_argument("--revisar", action="store_true")
     args = cli.parse_args()
     run(args.ciclo, args.revisar)
