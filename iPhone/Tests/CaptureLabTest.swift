@@ -105,8 +105,15 @@ enum LabChecks {
 
   @discardableResult
   static func roundTrip(_ bitrate: Int, live: Bool = false) throws -> CaptureLab.Report {
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mov")
-    defer { try? FileManager.default.removeItem(at:url) }
+    // Mantener el archivo hasta comprobar su tamaño y terminar la lectura.
+    // El sistema puede purgar tmp mientras el simulador está bajo presión.
+    let fm = FileManager.default
+    let parent = try fm.url(for:.applicationSupportDirectory, in:.userDomainMask,
+                            appropriateFor:nil, create:true)
+    let folder = parent.appendingPathComponent("Codec-" + UUID().uuidString, isDirectory:true)
+    try fm.createDirectory(at:folder, withIntermediateDirectories:false)
+    defer { try? fm.removeItem(at:folder) }
+    let url = folder.appendingPathComponent("Patron.mov")
     let take = try CaptureLab.Take(url:url, width:1920, height:1080, bitrate:bitrate, live:live)
     defer { take.cancel() }
     for i in 0..<90 {
@@ -132,6 +139,7 @@ enum LabChecks {
     guard r.matched == 89, r.gaps == 1, r.skipped == 0, r.dropped == 1, r.maxOffsetMS <= 4,
           r.meanError < 8, r.chromaChangeError < 8 else { throw Failure.metrics }
     let bytes = try url.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0
+    guard bytes > 0 else { throw Failure.encode }
     print("target=\(bitrate) live=\(live) bytes=\(bytes)", r)
     return r
   }
