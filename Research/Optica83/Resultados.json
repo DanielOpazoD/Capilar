@@ -1,0 +1,153 @@
+{
+ "decision": {
+  "allCoverage": true,
+  "allHits": true,
+  "allMAE": false,
+  "allPrecision": false,
+  "slowCoverage": false,
+  "slowHits": false,
+  "slowMAE": false,
+  "slowPrecision": false,
+  "allPairs": true,
+  "slowPairs": false,
+  "noNewFP": false,
+  "noNewFPChallenge": true
+ },
+ "passed": false,
+ "newFPs": [
+  "4ed7ba8016da162bb0c96849"
+ ],
+ "sharedFPs": [],
+ "challengeNewFPs": [],
+ "onlineNewFPs": [],
+ "metrics": {
+  "all": {
+   "82B": {
+    "total": 960,
+    "crossings": 384,
+    "controls": 576,
+    "valid": 98,
+    "coverage": 0.2552083333333333,
+    "hit": 85,
+    "precision": 0.8673469387755102,
+    "yield_hits": 0.22135416666666666,
+    "fp": 1,
+    "early": 0,
+    "false_control": 1,
+    "mae": 0.25141735026982576,
+    "p90": 0.5368163515480838,
+    "emitted": 99,
+    "hitsPerEmission": 0.8585858585858586,
+    "falseControlRate": 0.001736111111111111,
+    "fpKeys": [
+     "51fa0399d3a323d4e7fde7e8"
+    ],
+    "earlyKeys": []
+   },
+   "83": {
+    "total": 960,
+    "crossings": 384,
+    "controls": 576,
+    "valid": 107,
+    "coverage": 0.2786458333333333,
+    "hit": 90,
+    "precision": 0.8411214953271028,
+    "yield_hits": 0.234375,
+    "fp": 1,
+    "early": 0,
+    "false_control": 1,
+    "mae": 0.2614782077855104,
+    "p90": 0.5671101076126689,
+    "emitted": 108,
+    "hitsPerEmission": 0.8333333333333334,
+    "falseControlRate": 0.001736111111111111,
+    "fpKeys": [
+     "4ed7ba8016da162bb0c96849"
+    ],
+    "earlyKeys": []
+   },
+   "online": {
+    "total": 960,
+    "crossings": 384,
+    "controls": 576,
+    "valid": 0,
+    "coverage": 0.0,
+    "hit": 0,
+    "precision": null,
+    "yield_hits": 0.0,
+    "fp": 0,
+    "early": 0,
+    "false_control": 0,
+    "mae": null,
+    "p90": null,
+    "emitted": 0,
+    "hitsPerEmission": null,
+    "falseControlRate": 0.0,
+    "fpKeys": [],
+    "earlyKeys": []
+   }
+  },
+  "slow": {
+   "82B": {
+    "total": 128,
+    "crossings": 128,
+    "controls": 0,
+    "valid": 11,
+    "coverage": 0.0859375,
+    "hit": 8,
+    "precision": 0.7272727272727273,
+    "yield_hits": 0.0625,
+    "fp": 0,
+    "early": 0,
+    "false_control": 0,
+    "mae": 0.3454608115758099,
+    "p90": 0.6020338045234919,
+    "emitted": 11,
+    "hitsPerEmission": 0.7272727272727273,
+    "falseControlRate": null,
+    "fpKeys": [],
+    "earlyKeys": []
+   },
+   "83": {
+    "total": 128,
+    "crossings": 128,
+    "controls": 0,
+    "valid": 11,
+    "coverage": 0.0859375,
+    "hit": 7,
+    "precision": 0.6363636363636364,
+    "yield_hits": 0.0546875,
+    "fp": 0,
+    "early": 0,
+    "false_control": 0,
+    "mae": 0.3557537287098907,
+    "p90": 0.5793307733104207,
+    "emitted": 11,
+    "hitsPerEmission": 0.6363636363636364,
+    "falseControlRate": null,
+    "fpKeys": [],
+    "earlyKeys": []
+   },
+   "online": {
+    "total": 128,
+    "crossings": 128,
+    "controls": 0,
+    "valid": 0,
+    "coverage": 0.0,
+    "hit": 0,
+    "precision": null,
+    "yield_hits": 0.0,
+    "fp": 0,
+    "early": 0,
+    "false_control": 0,
+    "mae": null,
+    "p90": null,
+    "emitted": 0,
+    "hitsPerEmission": null,
+    "falseControlRate": null,
+    "fpKeys": [],
+    "earlyKeys": []
+   }
+  }
+ }
+}

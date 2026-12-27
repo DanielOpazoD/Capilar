@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 469 · Relojes por zona</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f5;color:#173441;font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:920px;margin:auto;padding:24px 20px 40px}header{display:flex;justify-content:space-between;color:#066962;font-weight:650;font-size:14px;border-bottom:1px solid #c9dbd9;padding-bottom:14px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:22px 0 8px;letter-spacing:-1px}p{margin:10px 0 14px;color:#3f606e}small,footer{display:block;color:#476572;font-size:14px}
+h2{font-size:17px;margin:0 0 7px}section{background:white;border:1px solid #d5e2df;border-radius:16px;padding:18px;margin:16px 0}
+.filters{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}label{display:block;font-size:14px;font-weight:600;color:#365462}
+select{width:100%;color:inherit;font:500 15px system-ui;padding:9px;border:1px solid #99b6b4;border-radius:8px;background:white;margin-top:4px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.numbers div{background:#edf4f3;padding:11px 14px;border-radius:10px}.numbers b{display:block;font-size:21px;line-height:1.25;margin-top:3px;font-variant-numeric:tabular-nums}
+#status{font-size:15px;padding-left:12px;border-left:3px solid #b57b25;margin:14px 0}#status.ok{border-color:#007269}
+.panels{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}.map{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.map button{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:0;min-width:0;padding:0;border-radius:6px;color:#163b41;background:#e4efed;font:bold 14px system-ui;cursor:pointer}
+.map button:disabled{background:#f4f6f6;cursor:auto}
+.map button[data-t="1"]{background:#a2ddd5}.map button[data-t="2"]{background:#6cb8b2}.map button[data-t="3"]{background:#116f6c;color:white}
+.map button[aria-pressed="true"]{outline:3px solid #ce7900;outline-offset:-3px}.map button:focus-visible{box-shadow:0 0 0 2px #163b41}
+canvas{display:block;border-radius:10px;width:100%;background:#233d4a}
+.notes{margin-top:9px}#chart{display:block;width:100%;background:#fff;height:245px}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#42616b}
+.key span:before{content:'';width:15px;height:3px;background:#08766f;display:inline-block;vertical-align:middle;margin-right:6px}
+.key span:nth-child(2):before{background:#a6bcbf}.key span:nth-child(3):before{background:#c9721d}
+#selected{font-size:16px;margin:16px 0 8px;font-weight:650}footer{padding:0 2px}
+@media(max-width:675px){main{padding:16px 12px 24px}section{padding:13px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.panels{grid-template-columns:1fr;gap:15px}.map button{font-size:13px}.numbers{gap:5px}.numbers div{padding:8px}.numbers b{font-size:17px}small{font-size:13px}.key{gap:8px;font-size:12px}.panels canvas{max-height:250px;object-fit:contain}.panels #anatomy{max-width:300px;margin:auto}.map{max-width:400px;margin:auto}.numbers small{min-height:38px}#chart{height:230px}}
+</style></head><body><main>
+<header><span>Capilar · 469</span><span>Laboratorio simulado</span></header>
+<h1>¿Todas las zonas vuelven a la vez?</h1>
+<p>Compara la misma mano con una recuperación completa y otra que se detiene antes del 90 %. Cambia la compresión para ver cómo se alteran los tiempos.</p>
+<section>
+<div class="filters">
+<label>Mano y escenario<select id="hand"><option value="31024006">01 · Recuperación lenta</option><option value="31023008">02 · Posible falso final</option><option value="31025012">03 · Acuerdo con error</option></select></label>
+<label>Recuperación<select id="case"><option value="llega">Completa</option><option value="detenida">Detenida al 89,5 %</option></select></label>
+<label>Imagen<select id="codec"><option value="0">RGB conservado</option><option value="18">H.264 · CRF 18</option><option value="28">H.264 · CRF 28</option></select></label>
+</div>
+<div class="numbers"><div><small>T90 simulado</small><b id="target"></b></div><div><small>Reloj regional</small><b id="estimate"></b></div><div><small>Zonas con cruce</small><b id="votes"></b></div></div>
+<p id="status" aria-live="polite"></p>
+<div class="panels">
+<div><h2>Relojes locales · segundos</h2><div class="map" id="map" aria-label="Zonas de la huella"></div>
+<small class="notes">Selecciona una celda para ver su señal. El tono más oscuro indica un tiempo mayor. Un guion indica que la zona no confirmó el cruce. Las celdas vacías están fuera de la huella estimada.</small></div>
+<div><h2>Pulpejo en reposo</h2><canvas id="anatomy" width="500" height="500" aria-label="Centros de las zonas sobre el pulpejo simulado"></canvas><small class="notes">La marca naranja identifica la celda seleccionada. La cuadrícula se orienta con el dedo.</small></div></div>
+<div id="selected"></div><div class="key"><span>Zona elegida</span><span>Otras zonas</span><span>Déficit del 10 %</span></div>
+<canvas id="chart" aria-label="Déficit cromático por zona durante los 9,5 segundos posteriores a la retirada"></canvas>
+<small id="band"></small>
+</section>
+<footer>Reloj óptico auxiliar de investigación. La señal se normaliza con el primer valor visible a los 0,5 s. El tiempo se estima desde la retirada, con una corrección acotada. La banda de sensibilidad explora variaciones del umbral y entre regiones. Estos 18 videos se seleccionaron del banco histórico 466 para ilustrar aciertos y límites. Sin validación clínica.</footer>
+</main>
+<script>
+const data=/*REGISTROS*/;
+const id=k=>document.getElementById(k),num=(v,n=2)=>v.toFixed(n).replace('.',','),sec=t=>t==null?'Sin cruce':num(t)+' s';
+let frame,photo,active=null,version=0;
+const buttons=Array.from({length:49},(_,i)=>{const b=document.createElement('button');b.onclick=()=>{active=i;render()};id('map').append(b);return b});
+function change(){
+ const key=['hand','case','codec'].map(k=>id(k).value).join('_');
+ frame=data[key];const ticket=++version;delete document.body.dataset.ready;
+ id('target').textContent=sec(frame.T);id('estimate').textContent=frame.time==null?'Sin cifra':sec(frame.time);id('votes').textContent=frame.crossed+' / '+frame.valid;
+ const status=id('status');status.className=frame.stable?'ok':'';
+ const unstable=frame.time==null?'El reloj regional se abstiene.':'La concordancia regional es insuficiente para considerar estable este tiempo.';
+ let message=!frame.valid?'Falta señal para evaluar la superficie.':frame.stable?'Las zonas concuerdan.':unstable;
+ if(frame.time!=null && frame.T==null)message+=' Aquí el color aparenta haberse recuperado antes de alcanzar el umbral programado.';
+ if(frame.time!=null && frame.T!=null)message+=' La diferencia absoluta con el simulador es de '+sec(Math.abs(frame.time-frame.T))+'.';
+ status.textContent=message;
+ id('band').textContent=frame.low==null?'Sin banda de sensibilidad regional.':('Sensibilidad del tiempo regional de '+sec(frame.low)+' a '+(frame.high==null?'un límite superior sin determinar':sec(frame.high))+'.');
+ if(!frame.area[active])active=frame.area[24]?24:Number(Object.keys(frame.area)[0]);
+ photo=new Image();photo.onload=()=>{if(ticket!==version)return;render();document.body.dataset.ready=key};photo.src='data:image/png;base64,'+frame.image
+}
+function render(){
+ const z=frame.area[active];
+ buttons.forEach((b,i)=>{
+ const c=frame.area[i];b.disabled=!c;b.textContent=!c?'':c.time==null?'–':num(c.time,1);
+ b.setAttribute('aria-label','Zona '+(i+1)+' '+(!c?'sin datos':sec(c.time)));b.setAttribute('aria-pressed',String(i===active));b.dataset.t=!c||c.time==null?0:c.time<4?1:c.time<7?2:3;
+ });
+ id('selected').textContent=z?'Zona '+(active+1)+' · '+(z.time==null?z.reason:sec(z.time)):'Sin celdas disponibles';
+ const ctx=id('anatomy').getContext('2d'),points=Object.values(frame.area),center=frame.area[24]?.xy||points[0]?.xy||[72,100];
+ const ox=250-6*(center[0]+.5),oy=250-6*(center[1]+.5);ctx.fillStyle='#233d4a';ctx.fillRect(0,0,500,500);ctx.drawImage(photo,ox,oy,864,1536);
+ for(const p of [...points,...(z?[z]:[])]){ctx.beginPath();ctx.arc(ox+6*(p.xy[0]+.5),oy+6*(p.xy[1]+.5),z===p?13:6,0,2*Math.PI);ctx.fillStyle=z===p?'#ff9900':p.time==null?'#243d49':'#68f6df';ctx.strokeStyle='white';ctx.lineWidth=z===p?4:2;ctx.fill();ctx.stroke()}
+ plot()
+}
+function plot(){
+ const c=id('chart'),width=c.clientWidth,height=c.clientHeight;
+ c.width=width*2;c.height=height*2;const g=c.getContext('2d');g.scale(2,2);
+ const points=Object.values(frame.area),chosen=frame.area[active];
+ const flat=points.flatMap(r=>r.curve.filter(v=>v!=null)),base=Math.min(-.1,...flat),top=Math.max(1.04,...flat);
+ const x=t=>43+t*(width-58)/10,y=v=>12+(top-v)*(height-41)/(top-base);
+ g.font='12px system-ui';g.fillStyle='#49636d';g.textAlign='right';
+ for(const q of [0,.5,1]){g.fillText(q*100+' %',x(0)-5,y(q)+4);g.strokeStyle='#dde7e7';g.beginPath();g.moveTo(x(0),y(q));g.lineTo(x(10),y(q));g.stroke()}
+ g.textAlign='center';for(let t=0;t<=10;t+=2)g.fillText(t+' s',x(t),height-8);
+ function path(p,color,w){g.beginPath();let gap=true;p.curve.forEach((v,i)=>{if(v==null){gap=true;return}g[gap?'moveTo':'lineTo'](x((i+1)/2),y(v));gap=false});g.strokeStyle=color;g.lineWidth=w;g.stroke()}
+ for(const p of points)path(p,'rgba(112,145,150,.35)',1);
+ g.beginPath();g.moveTo(x(0),y(.1));g.lineTo(x(10),y(.1));g.strokeStyle='#bb631f';g.setLineDash([6,3]);g.lineWidth=2;g.stroke();g.setLineDash([]);
+ if(chosen){path(chosen,'#08766f',3);g.fillStyle='#08766f';chosen.curve.forEach((v,i)=>{if(v!=null){g.beginPath();g.arc(x((i+1)/2),y(v),2.6,0,Math.PI*2);g.fill()}})}
+}
+for(const k of ['hand','case','codec'])id(k).onchange=change;
+window.addEventListener('resize',()=>{if(frame)plot()});change();
+</script></body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 34 · El mismo pulpejo</title>
+<style>
+*{box-sizing:border-box}
+body{background:#edf3f1;color:#142f40;font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0}
+main{margin:0 auto;max-width:1000px;padding:30px 26px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-1px;margin:6px 0}
+b{font-weight:650}
+small{color:#007061;letter-spacing:1.5px;font-size:12px;font-weight:700}
+button{border:1px solid #c1d0d1;border-radius:12px;cursor:pointer;font:inherit;font-weight:600;background:white;padding:9px 17px;color:inherit}
+button[aria-pressed=true],#play{background:#103044;color:white;border-color:#103044}
+section{background:white;border-radius:20px;display:grid;grid-template-columns:260px 1fr;gap:28px;padding:22px;margin-top:16px}
+#scene{aspect-ratio:9/16;position:relative;width:100%;border-radius:12px;overflow:hidden;background:#243948;align-self:center}
+#scene img,#scene svg{width:100%;height:100%;position:absolute;inset:0}
+#label{position:absolute;left:10px;bottom:10px;background:#102d3eea;color:white;border-radius:8px;padding:6px 12px;font-size:14px}
+#middle{display:flex;flex-direction:column;justify-content:center;gap:19px}
+#values{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;border-bottom:1px solid #dfe7e4;padding-bottom:17px;font-size:15px}
+strong{display:block;font-size:clamp(21px,3vw,30px);font-variant-numeric:tabular-nums;letter-spacing:-.4px;line-height:1.34}
+#weights{width:180px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;flex-shrink:0}
+#weights div{font-size:12px;line-height:1;display:grid;place-items:center;aspect-ratio:1;border-radius:4px;font-variant-numeric:tabular-nums}
+#map{display:flex;gap:22px;align-items:center}
+p{margin:6px 0;color:#415866}
+#map p,footer p{font-size:14px}
+#time{display:flex;gap:14px;align-items:center;padding:15px 0 0}
+input{width:100%;accent-color:#00776c;cursor:pointer}
+output{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;min-width:72px}
+#timeline{margin:23px 0 20px;height:12px;position:relative;border-radius:6px;background:#e5edee}
+#timeline i{position:absolute;top:-8px;bottom:-8px;width:3px;background:currentColor}
+#timeline i:last-child{top:-1px;bottom:-1px;width:6px;border-radius:3px;background:#172d41}
+#legend{display:flex;justify-content:space-between;font-size:13px}
+#play{min-width:130px}
+footer{margin-top:20px}
+@media(max-width:740px){main{padding:15px}section{display:block;padding:16px}#scene{max-width:185px;margin:0 auto 18px}#weights{width:132px}#map{gap:12px}#values{font-size:13px}#play{min-width:84px;font-size:13px;padding:8px}#map p{font-size:13px}#time{gap:7px}}
+</style>
+<main>
+<header><div><small>CAPILAR 34  ·  SIMULACIÓN</small><h1>El mismo pulpejo, dos tiempos</h1></div>
+<div><button id="fast">Rápido</button> <button id="slow">Lento</button></div></header>
+<p>Tres dedos, un guante y luz en movimiento. El anillo sigue el centro estimado en los cuadros visibles.</p>
+<section>
+<div id="scene"><img alt="Fotograma de una mano simulada con tres dedos"><svg viewBox="0 0 90 160" aria-hidden="true"><g id="marker"><circle r="8" fill="none" stroke="#102d3e" stroke-width="1.3"/><circle r="8" fill="none" stroke="#60fff2" stroke-width=".8"/><circle r=".95" fill="#60fff2"/></g></svg><span id="label"></span></div>
+<div id="middle">
+<div id="values"><div>T90 simulado<strong id="truth" style="color:#007363"></strong></div><div>Capilar 34<strong id="estimate" style="color:#a34b22"></strong></div><div>Error absoluto<strong id="error"></strong></div></div>
+<div id="map"><div id="weights" aria-label="Pesos espaciales en porcentaje"></div><div><b>¿Qué zonas pesan más?</b><p>La cuadrícula muestra el peso medio de cada zona en la red dinámica. El verde más oscuro indica más peso. Los números son porcentajes redondeados.</p><p id="progress"></p></div></div>
+<div><b>Tiempo desde la retirada</b><div id="timeline"><i style="color:#007363"></i><i style="color:#a34b22"></i><i></i></div>
+<div id="legend"><span>0 s</span><span style="color:#007363">Simulado</span><span style="color:#a34b22">Capilar 34</span><span>14 s</span></div>
+<div id="time"><button id="play">Reproducir</button><input type="range" aria-label="Cuadro" min="0" id="range"><output id="seconds"></output></div></div>
+</div>
+</section>
+<footer><b id="note"></b><p>Dos ejemplos elegidos del banco de desarrollo para mostrar un acierto y un error. La secuencia se muestra por muestras. El T90 se cuenta desde el primer movimiento de retirada hasta el 90 % de recuperación. La curva del simulador sirve para evaluar. Capilar recibe únicamente el video.</p>
+<p>Los pesos ilustran una parte de la red. El resultado combina varios relojes. Investigación local sin validación clínica.</p></footer></main>
+<script>
+const data=/*DATOS*/;
+const el=id=>document.getElementById(id), buttons=[el('fast'),el('slow')], slider=el('range');
+const secs=v=>v.toFixed(2).replace('.',',')+' s';
+let idx=0,handle=null,preview=true;
+const markers=document.querySelectorAll('#timeline i');
+function draw(){
+ const d=data[idx],frame=d.frames[Number(slider.value)];
+ document.querySelector('#scene img').src='data:image/jpeg;base64,'+frame.image;
+ el('seconds').textContent=secs(frame.t);
+ el('marker').style.display=frame.xy?'':'none';
+ if(frame.xy)el('marker').setAttribute('transform','translate('+frame.xy.join(' ')+') scale('+(d.radius*.62/8)+')');
+ el('label').textContent=frame.t< -1.8?'Reposo':frame.t<0?'Compresión':frame.t<.35?'Retirada':frame.xy?'Pulpejo visible':'Sin seguimiento';
+ el('weights').replaceChildren();
+ for(let j=0;j<25;j++){
+  const cell=document.createElement('div'),v=frame.w?frame.w[j]:0;
+  cell.style.background='hsl(170,55%,'+(96-74*Math.min(1,Math.sqrt(v/.20)))+'%)';
+  cell.style.color=v>.068?'white':'#14384a';cell.textContent=frame.w?Math.round(100*v):'–';
+  el('weights').appendChild(cell);
+ }
+ el('progress').textContent=frame.t<0?'El reloj aún no empieza.':'Recuperación simulada del '+(100*frame.color).toFixed(1).replace('.',',')+' %.';
+ [d.T,d.estimate,Math.max(0,frame.t)].forEach((t,i)=>markers[i].style.left=100*t/14+'%');
+}
+function stop(){clearInterval(handle);handle=null;el('play').textContent='Reproducir'}
+function select(i){
+ stop();preview=true;idx=i;const d=data[i];
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===idx?'true':'false'));
+ el('truth').textContent=secs(d.T);el('estimate').textContent=secs(d.estimate);
+ el('error').textContent=secs(Math.abs(d.T-d.estimate));
+ el('note').textContent='Capilar se adelantó '+secs(d.T-d.estimate)+(i?' en la recuperación lenta.':' en la recuperación rápida.');
+ slider.max=d.frames.length-1;slider.value=d.frames.reduce((a,f,j)=>Math.abs(f.t-d.estimate)<Math.abs(d.frames[a].t-d.estimate)?j:a,0);draw();
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+slider.oninput=()=>{preview=false;stop();draw()};
+el('play').onclick=()=>{
+ if(handle){stop();return}
+ if(preview||Number(slider.value)>=Number(slider.max)){slider.value=0;preview=false;draw()}
+ el('play').textContent='Pausar';handle=setInterval(()=>{slider.stepUp();draw();if(slider.value===slider.max)stop()},185)
+};
+select(1);
+</script></html>

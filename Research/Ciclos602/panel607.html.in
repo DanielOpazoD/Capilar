@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar · Comparar 600, 606 y 607</title>
+<style>
+:root{--teal:#00685d;--muted:#465f70;--line:#d7e2e4}*{box-sizing:border-box}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0f5f4;color:#183345;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:0 24px 38px}
+header,.group,.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{color:var(--teal);padding:20px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:19px}
+header small,.chip{font-size:13px;background:#e2edee;color:var(--muted);padding:6px 9px;border-radius:6px;font-weight:600}
+h1{letter-spacing:-1.25px;font-size:clamp(32px,4vw,44px);line-height:1.12;margin:26px 0 9px}h2{font-size:21px;letter-spacing:-.5px;margin:0}p,small{color:var(--muted)}p{margin:6px 0 0}small{font-size:14px}
+.group{margin:20px 0;align-items:flex-end;justify-content:flex-start}label{font-size:14px;font-weight:600;color:var(--muted)}
+select{color:#183345;padding:11px;display:block;margin-top:5px;background:white;border:1px solid #b4cacc;border-radius:8px;font:inherit;max-width:100%}
+section{border-radius:16px;background:#fff;border:1px solid var(--line);padding:22px;margin:16px 0}
+.metrics,.half{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.half{grid-template-columns:1fr 1fr;gap:24px}
+.box{background:#edf6f3;border-radius:10px;padding:14px;color:var(--teal);font-size:14px;font-weight:600}
+.box strong{display:block;font-size:clamp(24px,3vw,32px);line-height:1.25;margin:4px 0}
+.box small{font-weight:400}
+.amber{background:#fff1e2;color:#873b11}
+.bar{display:grid;grid-template-columns:52px 1fr 110px;align-items:center;gap:10px;margin-top:12px;font-size:14px}
+.progress{height:14px;background:#e8eeee;border-radius:4px;position:relative;display:flex;overflow:hidden}
+.progress i{display:block;height:100%;background:#00766a}.bar:first-child i{background:#618094}.progress i:nth-child(2){background:#df8c32}
+.bar b:last-child{text-align:right}
+.note{background:#f1f5f7;padding:12px 14px;border-left:3px solid #376d8a;border-radius:4px 10px 10px 4px;font-size:15px;margin-top:14px}
+.wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin-top:14px}
+th,td{padding:10px 7px;border-bottom:1px solid #e3ebec;white-space:nowrap}
+th{color:var(--muted);font-size:13px}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:white;font-weight:650}
+.sel td{background:#e4f4ee;color:#006357;font-weight:700}details{margin-top:15px}summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:710px){main{padding:0 13px 20px}section{padding:16px 12px}.metrics{grid-template-columns:1fr 1fr;gap:9px}.box{padding:10px}.half{grid-template-columns:1fr;gap:17px}.group label,select{width:100%}.bar{grid-template-columns:47px 1fr 92px;gap:6px;font-size:13px}header{font-size:17px}header small{font-size:11px}h2{font-size:19px}}
+</style>
+</head>
+<body><main>
+<header><span>Capilar 607</span><small>Laboratorio · Simulación</small></header>
+<h1>¿Qué ganó la cámara sin accesorios?</h1>
+<p>Compara cada lector con Capilar 600 en las mismas tomas. El inicio de la retirada y el lugar de medición ya están definidos. Todos los resultados proceden de simulaciones.</p>
+<div class="group">
+<label>Serie<select id="serie"></select></label>
+<label>Comparar con 600<select id="modelo"><option>607</option><option>607S</option><option>606</option><option>606S</option><option>588B</option></select></label>
+<label>Tiempo de referencia<select id="tramo"><option value="todas">Hasta 8 s</option><option value="rapidas">Menos de 3 s</option><option value="medias">De 3 a menos de 6 s</option><option value="lentas">De 6 a 8 s</option><option value="limite">De 7,5 a 8 s</option></select></label>
+</div>
+<section aria-live="polite">
+<div class="top"><h2 id="title"></h2><span class="chip" id="tipo"></span></div>
+<p id="intro"></p><div class="metrics" id="stats"></div>
+<div class="half">
+<div><b>Aciertos entre todas las llegadas</b><div id="bars"></div><p><small>El segmento naranja añade las cifras que solo cumplen el margen flexible.</small></p></div>
+<div><b>Falsas alarmas de toda la serie</b><div id="fps"></div><p id="fpdesc"></p></div>
+</div>
+<div class="note" id="cambios"></div>
+<div id="comun"></div>
+</section>
+<section>
+<h2>Resultados por lector</h2>
+<p>El tramo elegido se aplica a las recuperaciones. Las falsas alarmas y las anticipaciones incluyen toda la serie.</p>
+<div class="wrap"><table><thead><tr><th>Lector</th><th>Cifras</th><th>Cobertura</th><th>&lt; 0,50 s</th><th>Flexible</th><th>Error medio</th><th>Crédito¹</th><th>Falsas alarmas</th><th>Anticipaciones</th></tr></thead><tbody id="tabla"></tbody></table></div>
+<p><small>¹ Crédito gradual sobre 100 por todas las llegadas del tramo. Las abstenciones reciben cero puntos. El error absoluto medio considera únicamente las llegadas medidas.</small></p>
+<details><summary>Cómo interpretar los resultados</summary>
+<p>Un acierto estricto requiere un error menor de 0,50 s. El flexible admite el mayor margen entre 0,50 s y el 10 % del T90 de referencia. La cobertura incluye toda cifra emitida cuando sí hubo cruce antes de 8 s o justo en ese instante.</p>
+<p>Una falsa alarma aparece cuando el programa fecha un cruce que nunca ocurrió en el tejido. Una anticipación aparece si el cruce llegó después de 8 s. Cada una tiene su propio denominador. No se deduce una prolongación de una abstención.</p>
+<p>606 usa redes temporales y las desviaciones del color en 13 zonas frente a ocho testigos. 607 añade una red que contrasta el patrón de recuperación con el de una iluminación que la imita. La letra S indica el modo selectivo. 588B dispone de dos luces simuladas adicionales.</p>
+</details></section>
+<footer>Estudio de ingeniería · La frecuencia de cada escenario es artificial. El desempeño en personas y grabaciones reales del iPhone sigue pendiente.</footer></main>
+<script>
+"use strict";
+const db=/*RESULTADOS*/;
+const $=id=>document.getElementById(id),n=(v,d=0)=>v==null?"—":v.toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d}),pct=v=>n(100*v,1)+" %",seconds=v=>v==null?"—":n(v,3)+" s",diff=v=>(v>0?"+":"")+n(v);
+const labels={total:"Cuatro pruebas de 607",swiftB:"Swift · 128 perfiles",nueva:"Principal · Segunda ronda",otrasLuces:"Iluminación nueva · Segunda ronda",copias:"Copias idénticas · Segunda ronda",principal:"Principal · Primera ronda",dificil:"Condiciones difíciles",replica:"Réplica · Primera ronda",transferencia:"Iluminación nueva · Primera ronda",swift:"Swift · 64 perfiles",alterno:"Copias idénticas · Primera ronda",historico:"Siete series históricas"};
+for(const k of Object.keys(labels))if(db[k])$("serie").add(new Option(labels[k],k));
+function box(a,b,c,worse=false){return '<div class="box '+(worse?"amber":"")+'">'+a+'<strong>'+b+'</strong><small>'+c+'</small></div>'}
+function bar(m,val,part,s){return '<div class="bar"><b>'+m+'</b><div class="progress"><i style="width:'+100*val+'%"></i><i style="width:'+100*part+'%"></i></div><b>'+s+'</b></div>'}
+function render(){
+ const k=$("serie").value,r=db[k],ms=r.modelos,t=$("tramo").value;
+ $("modelo").options[4].disabled=!ms["588B"];
+ if(!ms[$("modelo").value])$("modelo").value="607";
+ const m=$("modelo").value,b=ms["600"],a=ms[m],u=a.tramos[t],v=b.tramos[t];
+ $("title").textContent=labels[k];$("tipo").textContent=r.independiente?"Prueba independiente de 607":"Retrospectiva para 607";
+ $("intro").textContent=k==="total"?"25.120 secuencias en cuatro series. Incluye los 128 perfiles Swift, las dos ópticas y los pares visualmente idénticos.":k.startsWith("swift")?"Cuadros sintéticos de 1080p procesados con el extractor del iPhone en un Mac.":k==="copias"||k==="alterno"?"Cada recuperación tiene una copia visual idéntica en un control sin recuperación.":k==="historico"?"Incluye señales reutilizadas para distintas causas. La cámara puede recibir imágenes idénticas.":k==="otrasLuces"||k==="transferencia"?"El color de dos fuentes cambia con el ángulo. La recuperación parcial se detiene suavemente.":"Ocho escenas por familia con la misma piel, cámara y ruido de fondo.";
+ $("stats").innerHTML=box("Aciertos de "+m,n(u.estricto),diff(u.estricto-v.estricto)+" frente a 600",u.estricto<v.estricto)+box("Cobertura",pct(u.cifras/u.n),n(u.cifras)+" de "+n(u.n),u.cifras<v.cifras)+box("Error absoluto",seconds(u.mae),"600 · "+seconds(v.mae),u.mae!=null&&v.mae!=null&&u.mae>v.mae)+box("Falsas alarmas",n(a.fp),diff(a.fp-b.fp)+" en toda la serie",a.fp>b.fp);
+ $("bars").innerHTML=["600",m].map(h=>{const z=ms[h].tramos[t];return bar(h,z.estricto/z.n,(z.flexible-z.estricto)/z.n,n(z.estricto)+" / "+n(z.n))}).join("");
+ $("fps").innerHTML=["600",m].map(h=>bar(h,ms[h].fp/Math.max(1,b.fp,a.fp),0,n(ms[h].fp)+" / "+n(a.controles))).join("");
+ $("fpdesc").textContent="En "+m+" se evitaron "+n(a.fpEvitado)+" alarmas de 600 y aparecieron "+n(a.fpNuevo)+" nuevas.";
+ $("cambios").textContent="En toda la serie, "+m+" anticipó "+n(a.anticipa)+" de "+n(a.tardios)+" cruces posteriores a 8 s. Capilar 600 anticipó "+n(b.anticipa)+".";
+ $("comun").innerHTML=a.comun?"<p>En las "+n(a.comun)+" recuperaciones medidas por ambos en toda la serie, el error medio de 600 fue "+seconds(a.maeComun600)+" y el de "+m+" fue "+seconds(a.maeComun)+".</p>":"";
+ $("tabla").innerHTML=["600","606","606S","607","607S","588B"].filter(h=>ms[h]).map(h=>{const a=ms[h],z=a.tramos[t];return '<tr class="'+(m===h?'sel':'')+'">'+[h,n(z.cifras),pct(z.cifras/z.n),n(z.estricto),n(z.flexible),seconds(z.mae),n(z.creditoTotal,1),n(a.fp),n(a.anticipa)].map(i=>'<td>'+i+'</td>').join("")+'</tr>'}).join("");
+}
+for(const id of ["serie","modelo","tramo"])$(id).addEventListener("change",render);
+render()
+</script></body></html>

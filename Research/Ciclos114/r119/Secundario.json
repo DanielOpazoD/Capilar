@@ -1,0 +1,560 @@
+{
+ "119": {
+  "changes": {
+   "kept": {
+    "n": 84,
+    "hitsBefore": 68,
+    "hitsAfter": 69,
+    "falseBefore": 2,
+    "falseAfter": 2
+   },
+   "silent": {
+    "n": 869,
+    "hitsBefore": 0,
+    "hitsAfter": 0,
+    "falseBefore": 0,
+    "falseAfter": 0
+   },
+   "added": {
+    "n": 6,
+    "hitsBefore": 0,
+    "hitsAfter": 5,
+    "falseBefore": 0,
+    "falseAfter": 0
+   },
+   "removed": {
+    "n": 1,
+    "hitsBefore": 1,
+    "hitsAfter": 0,
+    "falseBefore": 0,
+    "falseAfter": 0
+   }
+  },
+  "risk": {
+   "all": {
+    "n": 380,
+    "shared": 129,
+    "directMiss": 194,
+    "rawMiss": 176,
+    "adjustedMiss": 188,
+    "maeRaw": 0.6962287181715292,
+    "maeAdjusted": 0.6821780854766005
+   },
+   "slow": {
+    "n": 126,
+    "shared": 52,
+    "directMiss": 62,
+    "rawMiss": 73,
+    "adjustedMiss": 81,
+    "maeRaw": 0.7801086476488349,
+    "maeAdjusted": 0.8635376515613384
+   },
+   "agreed": {
+    "n": 112,
+    "shared": 38,
+    "directMiss": 40,
+    "rawMiss": 39,
+    "adjustedMiss": 44,
+    "maeRaw": 0.4889310300386747,
+    "maeAdjusted": 0.4819892766240295
+   },
+   "learned": {
+    "n": 187,
+    "shared": 49,
+    "directMiss": 84,
+    "rawMiss": 68,
+    "adjustedMiss": 76,
+    "maeRaw": 0.49121814072749564,
+    "maeAdjusted": 0.5098252510962434
+   },
+   "agreement": {
+    "n": 187,
+    "shared": 65,
+    "directMiss": 73,
+    "rawMiss": 75,
+    "adjustedMiss": 81,
+    "maeRaw": 0.566714082246909,
+    "maeAdjusted": 0.5656796444169476
+   },
+   "quality": {
+    "n": 187,
+    "shared": 63,
+    "directMiss": 91,
+    "rawMiss": 81,
+    "adjustedMiss": 80,
+    "maeRaw": 0.5708925486424422,
+    "maeAdjusted": 0.5629531787533423
+   },
+   "permuted": [
+    53,
+    63,
+    73
+   ],
+   "brier": 0.18297863166273606
+  },
+  "strata": {
+   "Sin guante": {
+    "base": {
+     "positive": 216,
+     "controls": 324,
+     "valid": 52,
+     "hit": 42,
+     "fp": 2,
+     "early": 0,
+     "mae": 0.3236018966713645,
+     "fpKeys": [
+      "cd105f6076c0d2a68b955107",
+      "da8cf5080e46ca9cfc12bfea"
+     ]
+    },
+    "event": {
+     "positive": 216,
+     "controls": 324,
+     "valid": 56,
+     "hit": 47,
+     "fp": 2,
+     "early": 0,
+     "mae": 0.27752686401637006,
+     "fpKeys": [
+      "cd105f6076c0d2a68b955107",
+      "da8cf5080e46ca9cfc12bfea"
+     ]
+    }
+   },
+   "Con guante": {
+    "base": {
+     "positive": 168,
+     "controls": 252,
+     "valid": 31,
+     "hit": 27,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.28173177093671886,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 168,
+     "controls": 252,
+     "valid": 32,
+     "hit": 27,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.2588256940085359,
+     "fpKeys": []
+    }
+   },
+   "C\u00e1mara examen": {
+    "base": {
+     "positive": 192,
+     "controls": 288,
+     "valid": 41,
+     "hit": 36,
+     "fp": 2,
+     "early": 0,
+     "mae": 0.27717499326796724,
+     "fpKeys": [
+      "cd105f6076c0d2a68b955107",
+      "da8cf5080e46ca9cfc12bfea"
+     ]
+    },
+    "event": {
+     "positive": 192,
+     "controls": 288,
+     "valid": 45,
+     "hit": 38,
+     "fp": 2,
+     "early": 0,
+     "mae": 0.2846444953421804,
+     "fpKeys": [
+      "cd105f6076c0d2a68b955107",
+      "da8cf5080e46ca9cfc12bfea"
+     ]
+    }
+   },
+   "C\u00e1mara replica": {
+    "base": {
+     "positive": 192,
+     "controls": 288,
+     "valid": 42,
+     "hit": 33,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.3380192571895853,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 192,
+     "controls": 288,
+     "valid": 43,
+     "hit": 36,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.2561610302974826,
+     "fpKeys": []
+    }
+   }
+  }
+ },
+ "deriva": {
+  "changes": {
+   "silent": {
+    "n": 179,
+    "hitsBefore": 0,
+    "hitsAfter": 0,
+    "falseBefore": 0,
+    "falseAfter": 0
+   },
+   "kept": {
+    "n": 13,
+    "hitsBefore": 9,
+    "hitsAfter": 9,
+    "falseBefore": 1,
+    "falseAfter": 1
+   }
+  },
+  "risk": {
+   "all": {
+    "n": 94,
+    "shared": 46,
+    "directMiss": 61,
+    "rawMiss": 57,
+    "adjustedMiss": 50,
+    "maeRaw": 1.0370387365970501,
+    "maeAdjusted": 1.0191471902664375
+   },
+   "slow": {
+    "n": 64,
+    "shared": 32,
+    "directMiss": 39,
+    "rawMiss": 38,
+    "adjustedMiss": 32,
+    "maeRaw": 1.0367927096057397,
+    "maeAdjusted": 1.0780391905418494
+   },
+   "agreed": {
+    "n": 18,
+    "shared": 6,
+    "directMiss": 7,
+    "rawMiss": 9,
+    "adjustedMiss": 7,
+    "maeRaw": 0.811462120794475,
+    "maeAdjusted": 0.8136955637518736
+   },
+   "learned": {
+    "n": 44,
+    "shared": 14,
+    "directMiss": 24,
+    "rawMiss": 19,
+    "adjustedMiss": 15,
+    "maeRaw": 0.7328141098842674,
+    "maeAdjusted": 0.6514648409345832
+   },
+   "agreement": {
+    "n": 44,
+    "shared": 22,
+    "directMiss": 24,
+    "rawMiss": 26,
+    "adjustedMiss": 21,
+    "maeRaw": 1.0851228423791515,
+    "maeAdjusted": 1.0614535789637907
+   },
+   "quality": {
+    "n": 44,
+    "shared": 15,
+    "directMiss": 23,
+    "rawMiss": 21,
+    "adjustedMiss": 15,
+    "maeRaw": 0.8488828918658933,
+    "maeAdjusted": 0.7681868929970619
+   },
+   "permuted": [
+    17,
+    22,
+    27
+   ],
+   "brier": 0.1813856296866357
+  },
+  "strata": {
+   "Sin guante": {
+    "base": {
+     "positive": 52,
+     "controls": 52,
+     "valid": 7,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.11509639669971568,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 52,
+     "controls": 52,
+     "valid": 7,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.10299259776605789,
+     "fpKeys": []
+    }
+   },
+   "Con guante": {
+    "base": {
+     "positive": 44,
+     "controls": 44,
+     "valid": 5,
+     "hit": 2,
+     "fp": 1,
+     "early": 0,
+     "mae": 0.6657546460239704,
+     "fpKeys": [
+      "7b208ac2220cbfe81c8e6681"
+     ]
+    },
+    "event": {
+     "positive": 44,
+     "controls": 44,
+     "valid": 5,
+     "hit": 2,
+     "fp": 1,
+     "early": 0,
+     "mae": 0.5370787462639571,
+     "fpKeys": [
+      "7b208ac2220cbfe81c8e6681"
+     ]
+    }
+   },
+   "C\u00e1mara examen": {
+    "base": {
+     "positive": 48,
+     "controls": 48,
+     "valid": 5,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.4684142236565577,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 48,
+     "controls": 48,
+     "valid": 5,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.37225401542575726,
+     "fpKeys": []
+    }
+   },
+   "C\u00e1mara replica": {
+    "base": {
+     "positive": 48,
+     "controls": 48,
+     "valid": 7,
+     "hit": 5,
+     "fp": 1,
+     "early": 0,
+     "mae": 0.25605384124786756,
+     "fpKeys": [
+      "7b208ac2220cbfe81c8e6681"
+     ]
+    },
+    "event": {
+     "positive": 48,
+     "controls": 48,
+     "valid": 7,
+     "hit": 5,
+     "fp": 1,
+     "early": 0,
+     "mae": 0.2207245483647721,
+     "fpKeys": [
+      "7b208ac2220cbfe81c8e6681"
+     ]
+    }
+   }
+  }
+ },
+ "estres": {
+  "changes": {
+   "silent": {
+    "n": 682,
+    "hitsBefore": 0,
+    "hitsAfter": 0,
+    "falseBefore": 0,
+    "falseAfter": 0
+   },
+   "kept": {
+    "n": 83,
+    "hitsBefore": 71,
+    "hitsAfter": 75,
+    "falseBefore": 0,
+    "falseAfter": 0
+   },
+   "added": {
+    "n": 2,
+    "hitsBefore": 0,
+    "hitsAfter": 0,
+    "falseBefore": 0,
+    "falseAfter": 0
+   },
+   "removed": {
+    "n": 1,
+    "hitsBefore": 1,
+    "hitsAfter": 0,
+    "falseBefore": 0,
+    "falseAfter": 0
+   }
+  },
+  "risk": {
+   "all": {
+    "n": 384,
+    "shared": 145,
+    "directMiss": 209,
+    "rawMiss": 197,
+    "adjustedMiss": 188,
+    "maeRaw": 0.7616864247240103,
+    "maeAdjusted": 0.7146345629679485
+   },
+   "slow": {
+    "n": 192,
+    "shared": 79,
+    "directMiss": 111,
+    "rawMiss": 105,
+    "adjustedMiss": 111,
+    "maeRaw": 0.7511689769863638,
+    "maeAdjusted": 0.7839728522878415
+   },
+   "agreed": {
+    "n": 111,
+    "shared": 29,
+    "directMiss": 31,
+    "rawMiss": 35,
+    "adjustedMiss": 36,
+    "maeRaw": 0.5184833738054359,
+    "maeAdjusted": 0.5143366349990557
+   },
+   "learned": {
+    "n": 190,
+    "shared": 51,
+    "directMiss": 81,
+    "rawMiss": 80,
+    "adjustedMiss": 73,
+    "maeRaw": 0.5674150083969456,
+    "maeAdjusted": 0.5256870780904076
+   },
+   "agreement": {
+    "n": 190,
+    "shared": 64,
+    "directMiss": 80,
+    "rawMiss": 82,
+    "adjustedMiss": 83,
+    "maeRaw": 0.6331939391962859,
+    "maeAdjusted": 0.6009282266555365
+   },
+   "quality": {
+    "n": 190,
+    "shared": 54,
+    "directMiss": 85,
+    "rawMiss": 85,
+    "adjustedMiss": 80,
+    "maeRaw": 0.5970691657136183,
+    "maeAdjusted": 0.5686832210902687
+   },
+   "permuted": [
+    63,
+    71,
+    81
+   ],
+   "brier": 0.18279261450308404
+  },
+  "strata": {
+   "Sin guante": {
+    "base": {
+     "positive": 200,
+     "controls": 200,
+     "valid": 34,
+     "hit": 31,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.2524148873445892,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 200,
+     "controls": 200,
+     "valid": 34,
+     "hit": 32,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.22098696989497155,
+     "fpKeys": []
+    }
+   },
+   "Con guante": {
+    "base": {
+     "positive": 184,
+     "controls": 184,
+     "valid": 50,
+     "hit": 41,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.26435650589698584,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 184,
+     "controls": 184,
+     "valid": 51,
+     "hit": 43,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.26464071996829575,
+     "fpKeys": []
+    }
+   },
+   "C\u00e1mara examen": {
+    "base": {
+     "positive": 192,
+     "controls": 192,
+     "valid": 32,
+     "hit": 27,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.33305687717297117,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 192,
+     "controls": 192,
+     "valid": 34,
+     "hit": 27,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.3325659775374577,
+     "fpKeys": []
+    }
+   },
+   "C\u00e1mara replica": {
+    "base": {
+     "positive": 192,
+     "controls": 192,
+     "valid": 52,
+     "hit": 45,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.2142713729813509,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 192,
+     "controls": 192,
+     "valid": 51,
+     "hit": 48,
+     "fp": 0,
+     "early": 0,
+     "mae": 0.190254714873305,
+     "fpKeys": []
+    }
+   }
+  }
+ }
+}

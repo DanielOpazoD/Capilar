@@ -8,6 +8,27 @@ import SwiftUI
     let clip=try Reader.read(path)
     let engine=try Decision.engine()
     precondition(PadNet.shared != nil)
+    // Comparación de píxeles y PTS, no solo del tiempo resultante.
+    for name in ["Resources/Pulpejo.mp4", "build/Pulpejo-90.mp4", "build/Pulpejo-180.mp4",
+                 "build/Pulpejo-270.mp4","build/Pulpejo-negro.mp4"] {
+      let url = URL(fileURLWithPath: name)
+      let legacy = try Reader.read(url)
+      let video = try Reader.read(url, preparingPulp: true)
+      precondition(legacy.time == video.time && legacy.step == video.step && legacy.offset == video.offset)
+      precondition(video.traces.isEmpty && video.fine.isEmpty && video.sensor == nil)
+      let old = try Footage.decode(url,legacy,from:0,seconds:legacy.time.last!+0.02,palmar:true)
+      guard let cached = video.palm else { throw Problem("No se prepararon los fotogramas.") }
+      precondition(cached.frames.count == legacy.time.count && old.frames.count == cached.frames.count)
+      for (a,b) in zip(old.frames,cached.frames) {
+        precondition(a.width == b.width && a.height == b.height && a.bytes == b.bytes)
+      }
+      if name.hasSuffix("negro.mp4") { precondition(video.offset > 0.1) }
+    }
+    let large = URL(fileURLWithPath:"build/Pulpejo-largo.mp4")
+    let scaled = try Reader.read(large, preparingPulp: true)
+    precondition(scaled.palm == nil && scaled.time.count > 420)
+    let fallback = try Footage.decode(large,scaled,from:0,seconds:scaled.time.last!+0.02,palmar:true)
+    precondition(fallback.frames.count == scaled.time.count && fallback.w < 320)
     for (fixture,flag,expected) in [("centro","apertura_segmentada",1.10695),("piel","apertura_segmentada",1.71021),("pares","mitades_segmentadas",0.94566),("luz","mitades_segmentadas",1.22324)] {
       let file=URL(fileURLWithPath:"Tests/Fixtures/segmenta-"+fixture+".mp4")
       let input=try Reader.read(file)
@@ -28,11 +49,30 @@ import SwiftUI
     precondition(m.seconds<=m.clockDuration && m.end>m.release)
     precondition(m.box(at:0)==nil && m.box(at:m.end) != nil && m.nail==nil)
     let lines=m.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
-    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==36})
+    precondition(lines.count==clip.time.count+1 && lines.allSatisfy{$0.count==136})
+    guard let quality=m.quality else {throw Problem("Falta el control de meseta.")}
+    precondition(Array(lines[0].dropFirst(36)).map(String.init)==RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames+PointSupport.csvNames)
+    precondition(abs(quality.crossing.value-m.clockDuration)<1e-6)
     for j in clip.time.indices {
       let row=lines[j+1]
-      precondition(row[0]=="2.1.5")
+      precondition(row[0]=="2.1.16")
       precondition(abs(Double(row[8])!-(m.end-m.clockStart))<0.00001)
+      precondition(row.dropLast(2).suffix(4).map(String.init)==ColorRisk.fields(m.colorEstimate))
+      precondition(row.suffix(2).map(String.init)==PointSupport.fields(m.pointSupport,point:quality.reportPoint))
+      precondition(row[67]==m.motorReview!.context.rawValue && row[68]==m.motorReview!.engine.rawValue)
+      precondition(row[69].isEmpty == (m.motorReview?.value == nil))
+      precondition(row[90]==quality.limitations.map(\.rawValue).joined(separator:"|"))
+      precondition(quality.reportPoint == quality.limitations.isEmpty)
+      precondition(row[91]==String(quality.identity!.neighbors))
+      precondition(row[104]==(quality.glareVotes.map{String($0)} ?? ""))
+      precondition(row[97]==(quality.identity!.reliable ? "1":"0"))
+      precondition(row[89]=="investigacion_sin_validacion_clinica")
+      precondition(row[81]==details.spatial.state.rawValue && row[85]==m.motorReview!.follow.state.rawValue)
+      precondition(row[74].isEmpty == (m.motorReview?.anchor == nil))
+      precondition(row[36]==quality.state.rawValue && row[37].isEmpty==(quality.stableFrom==nil))
+      precondition(Double(row[40])!<=m.clockDuration && Double(row[41])!>=m.clockDuration)
+      precondition(Double(row[58])!<Double(row[61])! && Double(row[61])!<Double(row[64])!)
+      precondition(Double(row[64])!<=m.clockDuration)
       precondition(row[10].isEmpty == !span.contains(j))
       precondition(row[15].isEmpty == !span.contains(j))
       for col in 29...32 {precondition(row[col].isEmpty == (j<m.c.start))}
@@ -66,6 +106,7 @@ import SwiftUI
     precondition(details.worst>=0 && details.worst<0.14)
     let review=Review(visible:m.clockStart,returned:m.end,point:.zero,reason:"medible")
     let text=review.row(key:"prueba",simulation:true,model:m,hint:nil,lightCheck:"pulpejo")
+    precondition(text.split(separator:"\n").allSatisfy{$0.split(separator:",",omittingEmptySubsequences:false).count==121})
     precondition(text.contains("t90_desde_retirada_s") && text.contains("retirada_lector_s"))
     precondition(text.split(separator:"\n")[1].split(separator:",",omittingEmptySubsequences:false)[14]=="0.000000")
     do {_ = try Decision.run(clip,url:path,engine:engine,point:.zero,level:.pulp);preconditionFailure()}
@@ -125,7 +166,7 @@ import SwiftUI
       let rows=a.export14().split(separator:"\n").dropFirst()
       for line in rows {
         let r=line.split(separator:",",omittingEmptySubsequences:false)
-        precondition(r.count==36 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
+        precondition(r.count==136 && r[34]==(a.pulp!.chromatic ? "cociente_local":"proyeccion_rgb"))
         precondition(abs(Double(r[7])!-a.end)<0.000001)
       }
     }
@@ -211,6 +252,186 @@ import SwiftUI
     let render=ImageRenderer(content:side)
     guard let cg=render.cgImage else {throw Problem("Falta el panel de Pulpejo.")}
     try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/panel21.png"))
+    let detailsView=Content(s:s).comparisonDetails(quality)
+    if let cg=ImageRenderer(content:detailsView).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/calculo216.png"))
+    }
+    var variable=m
+    let relativeTimes=m.t[m.c.start...].map{$0-m.clockStart}
+    let changes=relativeTimes.map{10*$0}
+    variable.motorReview=MotorReview.evaluate(relativeTimes,details.quadrants.map{Array($0.suffix(relativeTimes.count))},
+        quality:quality,control:changes,amplitude:10,worst:0.02,gap:0.02)
+    precondition(variable.motorReview?.context == .exposure)
+    s.result=variable
+    let caution=Content(s:s).comparisonDetails(quality)
+    if let cg=ImageRenderer(content:caution).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/variable217.png"))
+    }
+    let times=(0...180).map{Double($0)/30}
+    let zones=Array(repeating:times.map{pow(10,-$0/m.clockDuration)},count:4)
+    var sample=m
+    sample.quality=Stability.evaluate(times,zones,startFrame:1/30.0)
+    precondition(sample.quality?.reportPoint==true)
+    sample.motorReview=MotorReview.evaluate(times,zones,quality:sample.quality!,
+        control:Array(repeating:-21,count:times.count),amplitude:10,worst:0.02,gap:0.03)
+    precondition(sample.motorReview?.engine == .crossing)
+    s.result=sample
+    let stableDetails=Content(s:s).comparisonDetails(sample.quality!)
+    if let cg=ImageRenderer(content:stableDetails).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/motores217.png"))
+    }
+    let confirmed=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
+    if let cg=ImageRenderer(content:confirmed).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/estable216.png"))
+    }
+
+    var reflection=sample
+    reflection.quality?.glareVotes=3
+    s.result=reflection
+    let amber=Content(s:s).info(clip).frame(width:307,height:423).preferredColorScheme(.light)
+    guard let warning=ImageRenderer(content:amber).cgImage else {throw Problem("Falta aviso RGB.")}
+    try NSBitmapImageRep(cgImage:warning).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/aviso2111.png"))
+    let warningDetail=Content(s:s).comparisonDetails(reflection.quality!)
+    if let cg=ImageRenderer(content:warningDetail).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/avisoDetalle2111.png"))
+    }
+    // Un tiempo bien repetible en la curva puede proceder de cuadros
+    // sin información de color nueva. El panel debe distinguir ambos casos.
+    let repeated=SpatialReview(state:.regular,repeated:0.72,longest:0.57,sparse:true)
+    var frozen=sample
+    frozen.motorReview=MotorReview.evaluate(times,zones,quality:sample.quality!,
+        control:Array(repeating:-21,count:times.count),amplitude:10,worst:0.02,gap:0.03,spatial:repeated)
+    precondition(frozen.motorReview?.context == .limited && frozen.motorReview!.limitsPoint)
+    precondition(frozen.motorReview?.value == nil)
+    frozen.quality?.reportPoint=false
+    s.result=frozen
+    let frozenDetail=Content(s:s).comparisonDetails(frozen.quality!)
+    if let cg=ImageRenderer(content:frozenDetail).cgImage {
+      try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:"build/repetidos218.png"))
+    }
+    // Un cambio de amplitud puro mantiene la dirección de color. Un componente
+    // adicional solo en rojo durante el retorno rompe esa proporcionalidad.
+    let ticks=(0...150).map {Double($0)/30}
+    let rgb=ticks.map { t -> RGB in
+      let k=max(0,1-t/2)
+      return RGB(r:160+5*k,g:124+24*k,b:93+12*k)
+    }
+    let pure=Array(repeating:rgb,count:4)
+    let direct=ColorRisk.spectral(ticks,pure,crossing:2)!
+    precondition(direct.count==12 && direct[8]<1e-8)
+    var blend=pure
+    for j in 0..<4 {
+      for k in 18...40 {blend[j][k].r+=7}
+    }
+    let mixed=ColorRisk.spectral(ticks,blend,crossing:2)!
+    precondition(mixed[5]>0.15 && mixed[8]>0.15)
+    var invalid=blend
+    invalid[2][50].g = .infinity
+    precondition(ColorRisk.spectral(ticks,invalid,crossing:2)==nil)
+    precondition(ColorRisk.spectral(ticks,[rgb],crossing:2)==nil)
+    precondition(ColorRisk.spectral([0,0],pure,crossing:2)==nil)
+    if let folder=ProcessInfo.processInfo.environment["CAPILAR_CIFRAS_FIXTURES"] {
+      let base=URL(fileURLWithPath:folder)
+      for (name,file) in [("ajuste","prueba/0281.mp4"),("repetido","largas/0013.mp4"),("control","cierre/0554.mp4")] {
+        let url=base.appendingPathComponent(file)
+        let result=try Decision.run(Reader.read(url,preparingPulp:true),url:url,engine:engine,level:.pulp)
+        guard let q=result.quality else {throw Problem("Faltan datos de la lectura.")}
+        precondition(q.reportPoint==q.limitations.isEmpty && abs(q.crossing.value-result.clockDuration)<1e-7)
+        if name=="control" {
+          precondition(q.glareWarning && result.colorEstimate?.light==true && result.pointSupport==nil)
+        }
+        let csv=result.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+        let fields=PointSupport.fields(result.pointSupport,point:q.reportPoint)
+        precondition(csv[0].suffix(2).map(String.init)==PointSupport.csvNames)
+        precondition(csv.dropFirst().allSatisfy{$0.suffix(2).map(String.init)==fields})
+        if let support=result.pointSupport {
+          precondition(support.proposed && q.state == .stable && q.identity?.reliable==true)
+          precondition(support.reason==(name=="ajuste" ? "cruce_y_ajuste" : "color_repetido"))
+          precondition(!q.glareWarning && result.colorEstimate?.light==false)
+          precondition(q.reportPoint==(PointSupport.Policy.bundled?.mode=="principal"))
+          if !q.reportPoint {precondition(q.limitations.map(\.rawValue)==[support.reason])}
+        }
+        s.result=result
+        let preview=ImageRenderer(content:Content(s:s).comparisonDetails(q))
+        guard let cg=preview.cgImage else {throw Problem("Falta el panel de la comprobación.")}
+        try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(
+          to:URL(fileURLWithPath:"build/cifras-"+name+".png"))
+      }
+    }
+    if let folder=ProcessInfo.processInfo.environment["CAPILAR_COLOR_FIXTURES"] {
+      for id in ["0039","0252","0533"] {
+        let url=URL(fileURLWithPath:folder).appendingPathComponent("luces/"+id+".mp4")
+        let value=try Decision.run(Reader.read(url,preparingPulp:true),url:url,engine:engine,level:.pulp)
+        guard let q=value.quality,let estimate=value.colorEstimate else {throw Problem("Falta la revisión del color.")}
+        precondition(q.reportPoint && abs(q.crossing.value-value.clockDuration)<1e-6)
+        if let lo=estimate.lo,let hi=estimate.hi {
+          precondition(lo<q.crossing.value && hi>q.crossing.value)
+          if estimate.light {precondition(lo<=q.crossing.lower && hi>=q.crossing.upper)}
+        }
+        let csv=value.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+        precondition(csv[0].dropLast(2).suffix(4).map(String.init)==ColorRisk.csvNames)
+        precondition(csv.dropFirst().allSatisfy{$0.dropLast(2).suffix(4).map(String.init)==ColorRisk.fields(estimate)})
+        s.result=value
+        let renderer=ImageRenderer(content:Content(s:s).comparisonDetails(q))
+        guard let cg=renderer.cgImage else {throw Problem("No se pudo dibujar el rango.")}
+        try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(
+            to:URL(fileURLWithPath:"build/color-"+id+".png"))
+      }
+    }
+    if let folder=ProcessInfo.processInfo.environment["CAPILAR_CURVE_FIXTURES"] {
+      for (path,alert) in [("prueba/0238.mp4",false), ("formas/0149.mp4",true)] {
+        let u=URL(fileURLWithPath:folder).appendingPathComponent(path)
+        let result=try Decision.run(Reader.read(u,preparingPulp:true),url:u,engine:engine,level:.pulp)
+        guard let q=result.quality,let d=result.motorReview else {throw Problem("Falta revisión.")}
+        let exported=result.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+        precondition(exported[0][122]=="curva_familia" && exported[0][129]=="alerta_luz_tardia")
+        precondition(d.lightConflict==alert)
+        for row in exported.dropFirst() {
+          precondition(row.count==136 && abs(Double(row[8])!-q.crossing.value)<1e-6)
+          if alert {
+            precondition(row[129]=="1" && row[122...128].allSatisfy{$0.isEmpty})
+          } else {
+            precondition(row[123]=="apoyo_experimental" && !q.reportPoint)
+            precondition(row[122]=="Potencia" && row[129].isEmpty)
+            precondition(abs(Double(row[124])!-d.curve!.seconds)<1e-6)
+          }
+        }
+        s.result=result
+        let image=ImageRenderer(content:Content(s:s).comparisonDetails(q))
+        guard let cg=image.cgImage else {throw Problem("Falta la revisión de curvas.")}
+        try NSBitmapImageRep(cgImage:cg).representation(using:.png,properties:[:])?.write(
+          to:URL(fileURLWithPath:alert ? "build/luz2114.png" : "build/curvas2114.png"))
+      }
+    }
+    // El guion de Sesgo13 proporciona un archivo sintético de desarrollo.
+    if let filename=ProcessInfo.processInfo.environment["CAPILAR_REFRESH_FIXTURE"] {
+      let url=URL(fileURLWithPath:filename)
+      let input=try Reader.read(url,preparingPulp:true)
+      let tested=try Decision.run(input,url:url,engine:engine,level:.pulp)
+      guard let q=tested.quality,q.reportPoint,let update=tested.motorReview?.refresh else {
+        throw Problem("Falta la estimación por cambios en la escena de desarrollo.")
+      }
+      let csv=tested.export14().split(separator:"\n").map{$0.split(separator:",",omittingEmptySubsequences:false)}
+      precondition(csv[0][117]=="t90_entre_cambios_s")
+      for row in csv.dropFirst() {
+        precondition(row.count==136 && abs(Double(row[8])!-q.crossing.value)<1e-6)
+        precondition(abs(Double(row[117])!-update.value)<1e-6)
+        precondition(abs(Double(row[118])!-(update.value-q.crossing.value))<1e-6)
+        precondition(Int(row[119])==update.zones && Int(row[120])==update.runs)
+        precondition(abs(Double(row[121])!-update.longest)<1e-6)
+      }
+      var limited=q
+      limited.reportPoint=false
+      precondition(MotorReview.fields(tested.motorReview,quality:limited).dropLast(8).suffix(5).allSatisfy{$0.isEmpty})
+      limited=q
+      limited.glareVotes=3
+      precondition(MotorReview.fields(tested.motorReview,quality:limited).dropLast(8).suffix(5).allSatisfy{$0.isEmpty})
+      s.result=tested
+      let preview=ImageRenderer(content:Content(s:s).comparisonDetails(q))
+      guard let image=preview.cgImage else {throw Problem("Falta la comparación entre cruces.")}
+      try NSBitmapImageRep(cgImage:image).representation(using:.png,properties:[:])?.write(
+        to:URL(fileURLWithPath:"build/entreCambios2113.png"))
+    }
     print("Pulpejo, referencia, exclusión de cuadros, exportación, lectura ciega y controles correctos.")
   }
 }

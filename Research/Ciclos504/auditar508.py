@@ -1,0 +1,274 @@
+"""Identidad, diseño y visibilidad del desenlace en el banco 508. Sin datos del lector."""
+
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from hashlib import sha256
+from pathlib import Path
+import json
+import os
+
+import numpy as np
+
+import banco508 as b
+from auditar502 import distribution
+from huellaBanco502 import orientation, persistent
+
+HERE = Path(__file__).resolve().parent
+TAGS = ("examen", "replica", "extra")
+CLOCK = (210, 225, 240, 255, 270, 285, 297, 300)
+PARTS = {
+    "todas": (60, 285),
+    "antes7": (60, 209),
+    "7a8": (210, 239),
+    "8a8.5": (240, 255),
+    "despues8.5": (256, 285),
+}
+
+
+def classify(frame):
+    return next(k for k, (a, z) in PARTS.items() if k != "todas" and a <= frame <= z)
+
+
+def metadata(seed):
+    cfg = b.design(seed)
+    rows = b.validate(seed)
+    active, stopped, empty = rows[::3]
+    for key in (
+        "seed",
+        "start",
+        "frames",
+        "target",
+        "other",
+        "fingers",
+        "neighbor_T",
+        "glove",
+        "light",
+        "contrast",
+        "motion",
+    ):
+        assert len({r[key] for r in rows}) == 1
+    assert active["frames"] == round(active["start"] * 30) + 301
+    assert empty["recovery"] is None
+    assert np.array_equal(
+        np.minimum(active["recovery"], stopped["limit"]), stopped["recovery"]
+    )
+    return rows, dict(
+        seed=seed,
+        tag=cfg["tag"],
+        cell=cfg["cell"],
+        T=active["T"],
+        group=classify(round(active["T"] * 30)),
+        limit=stopped["limit"],
+        arm=cfg["arm"],
+        **{
+            k: active[k]
+            for k in (
+                "family",
+                "light",
+                "motion",
+                "neighbor",
+                "contrast",
+                "glove",
+                "fingers",
+                "target",
+            )
+        },
+    )
+
+
+def design():
+    b.verify_identity()
+    groups = {}
+    references = []
+    proof = sha256()
+    for tag, ids in b.GROUPS.items():
+        groups[tag] = []
+        for seed in ids:
+            rows, ref = metadata(seed)
+            groups[tag].extend(rows)
+            references.append(ref)
+            proof.update((b.ROOT / f"meta/{seed}.json").read_bytes())
+    groups["reserved"] = [r for tag in TAGS for r in groups[tag]]
+    report = {tag: distribution(rows) for tag, rows in groups.items()}
+    report["references"] = references
+    report["proof"] = proof.hexdigest()
+    for tag in groups:
+        entries = [
+            r
+            for r in references
+            if r["tag"] == tag or (tag == "reserved" and r["tag"] in TAGS)
+        ]
+        report[tag]["bands508"] = dict(Counter(r["group"] for r in entries))
+        report[tag]["armMotion"] = dict(
+            Counter(f"{r['arm']}/{r['motion']}" for r in entries)
+        )
+        assert (
+            list(sorted(report[tag]["armMotion"].values())) == [len(entries) // 4] * 4
+        )
+    assert report["reserved"]["bands508"] == {
+        "antes7": 6,
+        "7a8": 18,
+        "8a8.5": 18,
+        "despues8.5": 6,
+    }
+    return report
+
+
+def decode(x, y, frames):
+    """Comparar todos los cuadros y retener el verde solo en ventanas predefinidas."""
+    import cv2 as cv
+
+    cv.setNumThreads(1)
+    assert (x["case"], y["case"]) == ("llega", "detenida")
+    assert x["feed"] != y["feed"]
+    opening = round(x["start"] * 30)
+    caps = []
+    first = None
+    maps = {}
+    try:
+        for row in (x, y):
+            path = b.ROOT / "clips" / (row["key"] + ".mp4")
+            assert sha256(path.read_bytes()).hexdigest() == row["sha"]
+            stream = cv.VideoCapture(
+                str(path), cv.CAP_FFMPEG, [cv.CAP_PROP_N_THREADS, 1]
+            )
+            caps.append(stream)
+            assert stream.isOpened() and abs(stream.get(cv.CAP_PROP_FPS) - 30) < 1e-5
+        for f in range(-opening, 301):
+            ok, p = caps[0].read()
+            ready, q = caps[1].read()
+            assert ok and ready and p.shape == q.shape
+            if first is None and not np.array_equal(p, q):
+                first = f
+            if f in frames:
+                maps[f] = p[:, :, 1].astype(np.int16) - q[:, :, 1].astype(np.int16)
+        assert not any(stream.grab() for stream in caps)
+    finally:
+        for stream in caps:
+            stream.release()
+    assert set(maps) == frames
+    assert x["sha"] != y["sha"] or first is None
+    return first, maps
+
+
+def inspect(seed):
+    rows, ref = metadata(seed)
+    active, stopped = rows[0], rows[3]
+    split = next(
+        j
+        for j, (x, y) in enumerate(
+            zip(active["recovery"], stopped["recovery"], strict=True)
+        )
+        if x != y
+    )
+    t = round(active["T"] * 30)
+    marks = {str(k): k for k in CLOCK} | {"T90": t, "T90+0.5": t + 15}
+    frames = {k + j for k in marks.values() for j in range(-4, 1)}
+    assert max(frames) <= 300
+    pairs = []
+    for crf in b.CRFS:
+        x, y = [r for r in rows if r["crf"] == crf and r["case"] != "nula"]
+        first, maps = decode(x, y, frames)
+        flags = None
+        if crf == 0:
+            raw = maps
+        else:
+            signature = {}
+            for k in frames:
+                v = orientation(raw[k], maps[k])
+                signature[k] = [
+                    v[q]
+                    for q in ("reference", "same", "opposite", "outside", "shiftedSum")
+                ]
+            flags = {
+                name: all(persistent([signature[k + j] for j in range(-4, 1)]))
+                for name, k in marks.items()
+            }
+        pairs.append(
+            dict(
+                seed=seed,
+                group=ref["group"],
+                arm=ref["arm"],
+                motion=ref["motion"],
+                key=x["key"],
+                control=y["key"],
+                crf=crf,
+                T=t,
+                split=split,
+                first=first,
+                sameFile=x["sha"] == y["sha"],
+                persistent=flags,
+            )
+        )
+    return pairs
+
+
+def summarize(rows):
+    result = {
+        "n": len(rows),
+        "sameFile": sum(r["sameFile"] for r in rows),
+        "beforeSplit": sum(
+            r["first"] is not None and r["first"] < r["split"] for r in rows
+        ),
+    }
+    for k in tuple(map(str, CLOCK)) + ("T90", "T90+0.5"):
+
+        def identical(r):
+            f = r["T"] if k == "T90" else r["T"] + 15 if k == "T90+0.5" else int(k)
+            return r["first"] is None or r["first"] > f
+
+        result[k] = {"identical": sum(identical(r) for r in rows)}
+        if rows and rows[0]["persistent"] is not None:
+            result[k]["persistent"] = sum(r["persistent"][k] for r in rows)
+            assert result[k]["identical"] + result[k]["persistent"] <= len(rows)
+    return result
+
+
+def assemble(rows):
+    results = {}
+    for name, (lo, hi) in PARTS.items():
+        results[name] = {}
+        for crf in b.CRFS:
+            g = [r for r in rows if r["crf"] == crf and lo <= r["T"] <= hi]
+            by_motion = {
+                f"{a}/{m}": summarize(
+                    [r for r in g if r["arm"] == a and r["motion"] == m]
+                )
+                for a in (0, 2)
+                for m in (0, 1)
+            }
+            results[name][str(crf)] = summarize(g) | {"armMotion": by_motion}
+    return results
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Se requieren las aserciones")
+    record = design()
+    (HERE / "Auditoria508.json").write_text(
+        json.dumps(record, indent=2, allow_nan=False) + "\n"
+    )
+    print(record["reserved"]["bands508"], record["reserved"]["files"], flush=True)
+    seeds = [s for tag in TAGS for s in b.GROUPS[tag]]
+    rows = []
+    with ProcessPoolExecutor(int(os.getenv("CAP_AUDIT", "2"))) as workers:
+        for n, triple in enumerate(workers.map(inspect, seeds), 1):
+            rows.extend(triple)
+            if n % 4 == 0:
+                print(n, flush=True)
+    assert len(rows) == 144
+    assert (
+        len(set(r["key"] for r in rows))
+        == len(set(r["control"] for r in rows))
+        == len(rows)
+    )
+    out = dict(
+        proof=record["proof"], fps=30, frames=CLOCK, pairs=rows, groups=assemble(rows)
+    )
+    (HERE / "Colisiones508.json").write_text(
+        json.dumps(out, separators=(",", ":"), allow_nan=False) + "\n"
+    )
+
+
+if __name__ == "__main__":
+    main()

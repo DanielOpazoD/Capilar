@@ -1,0 +1,1895 @@
+{
+  "slow": {
+    "n": 1136,
+    "won": 82,
+    "lost": 108,
+    "lostEarly": 103,
+    "lostLate": 5,
+    "early": 614,
+    "late": 79,
+    "earlier": 868,
+    "pairedShift": -0.22775,
+    "cleaningShift": 0.0046,
+    "releaseBias": 0.04149,
+    "releaseMAE": 0.04149,
+    "releaseP90": 0.05,
+    "trackingMinimum": 14.85,
+    "totalShiftOnLoss": -0.6017,
+    "releaseOnLoss": 0.04012,
+    "methods": {
+      "combined": {
+        "mae": 0.85911,
+        "bias": -0.51817,
+        "hits": 469,
+        "median": -0.42349,
+        "p90": 1.95106
+      },
+      "plain": {
+        "mae": 0.94886,
+        "bias": -0.6681,
+        "hits": 436,
+        "median": -0.51669,
+        "p90": 2.06691
+      },
+      "pulp": {
+        "mae": 1.01929,
+        "bias": -0.87294,
+        "hits": 405,
+        "median": -0.73217,
+        "p90": 2.18056
+      },
+      "x": {
+        "mae": 0.92929,
+        "bias": -0.51158,
+        "hits": 447,
+        "median": -0.39114,
+        "p90": 2.11809
+      },
+      "joint": {
+        "mae": 1.06956,
+        "bias": -0.93869,
+        "hits": 381,
+        "median": -0.75836,
+        "p90": 2.36358
+      },
+      "prior": {
+        "mae": 0.85997,
+        "bias": -0.39763,
+        "hits": 481,
+        "median": -0.30105,
+        "p90": 1.98032
+      },
+      "pOnly": {
+        "mae": 1.02505,
+        "bias": -0.88465,
+        "hits": 384,
+        "median": -0.72886,
+        "p90": 2.21186
+      },
+      "sOnly": {
+        "mae": 0.95021,
+        "bias": -0.77395,
+        "hits": 415,
+        "median": -0.63827,
+        "p90": 2.05579
+      },
+      "fixed": {
+        "mae": 0.95162,
+        "bias": -0.80157,
+        "hits": 408,
+        "median": -0.67103,
+        "p90": 2.10287
+      },
+      "adapted": {
+        "mae": 0.964,
+        "bias": -0.81952,
+        "hits": 400,
+        "median": -0.66718,
+        "p90": 2.06765
+      },
+      "context": {
+        "mae": 0.92927,
+        "bias": -0.76171,
+        "hits": 428,
+        "median": -0.61465,
+        "p90": 1.99521
+      },
+      "transient": {
+        "mae": 0.92782,
+        "bias": -0.75052,
+        "hits": 432,
+        "median": -0.61228,
+        "p90": 2.00249
+      },
+      "clean": {
+        "mae": 0.91566,
+        "bias": -0.74592,
+        "hits": 443,
+        "median": -0.59108,
+        "p90": 2.01539
+      }
+    }
+  },
+  "duration": {
+    "short": {
+      "n": 1243,
+      "won": 68,
+      "lost": 39,
+      "lostEarly": 3,
+      "lostLate": 36,
+      "early": 25,
+      "late": 569,
+      "earlier": 773,
+      "pairedShift": -0.18723,
+      "cleaningShift": -0.00073,
+      "releaseBias": 0.0403,
+      "releaseMAE": 0.0403,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": 0.35671,
+      "releaseOnLoss": 0.0406,
+      "methods": {
+        "combined": {
+          "mae": 1.18848,
+          "bias": 1.08764,
+          "hits": 620,
+          "median": 0.43675,
+          "p90": 3.44346
+        },
+        "plain": {
+          "mae": 1.11284,
+          "bias": 1.00432,
+          "hits": 614,
+          "median": 0.41974,
+          "p90": 3.17837
+        },
+        "pulp": {
+          "mae": 0.98884,
+          "bias": 0.8832,
+          "hits": 636,
+          "median": 0.4151,
+          "p90": 2.80543
+        },
+        "x": {
+          "mae": 1.24821,
+          "bias": 1.12125,
+          "hits": 615,
+          "median": 0.43028,
+          "p90": 3.68285
+        },
+        "joint": {
+          "mae": 0.99548,
+          "bias": 0.87573,
+          "hits": 625,
+          "median": 0.42984,
+          "p90": 2.7514
+        },
+        "prior": {
+          "mae": 1.277,
+          "bias": 1.16396,
+          "hits": 575,
+          "median": 0.51478,
+          "p90": 3.65345
+        },
+        "pOnly": {
+          "mae": 0.97886,
+          "bias": 0.84535,
+          "hits": 663,
+          "median": 0.35319,
+          "p90": 2.80542
+        },
+        "sOnly": {
+          "mae": 1.0519,
+          "bias": 0.92288,
+          "hits": 646,
+          "median": 0.37956,
+          "p90": 2.9543
+        },
+        "fixed": {
+          "mae": 1.01005,
+          "bias": 0.89161,
+          "hits": 650,
+          "median": 0.37632,
+          "p90": 2.80619
+        },
+        "adapted": {
+          "mae": 0.97755,
+          "bias": 0.86138,
+          "hits": 662,
+          "median": 0.36586,
+          "p90": 2.80853
+        },
+        "context": {
+          "mae": 1.00408,
+          "bias": 0.89769,
+          "hits": 649,
+          "median": 0.38401,
+          "p90": 2.79829
+        },
+        "transient": {
+          "mae": 1.00724,
+          "bias": 0.90113,
+          "hits": 654,
+          "median": 0.38639,
+          "p90": 2.86338
+        },
+        "clean": {
+          "mae": 1.00095,
+          "bias": 0.90041,
+          "hits": 649,
+          "median": 0.38324,
+          "p90": 2.81263
+        }
+      }
+    },
+    "medium": {
+      "n": 2083,
+      "won": 197,
+      "lost": 114,
+      "lostEarly": 76,
+      "lostLate": 38,
+      "early": 358,
+      "late": 702,
+      "earlier": 1440,
+      "pairedShift": -0.17554,
+      "cleaningShift": 0.0058,
+      "releaseBias": 0.04229,
+      "releaseMAE": 0.04229,
+      "releaseP90": 0.05,
+      "trackingMinimum": 13.75,
+      "totalShiftOnLoss": -0.14949,
+      "releaseOnLoss": 0.04159,
+      "methods": {
+        "combined": {
+          "mae": 0.82718,
+          "bias": 0.42564,
+          "hits": 940,
+          "median": 0.28209,
+          "p90": 1.9297
+        },
+        "plain": {
+          "mae": 0.84822,
+          "bias": 0.36328,
+          "hits": 876,
+          "median": 0.26845,
+          "p90": 1.92649
+        },
+        "pulp": {
+          "mae": 0.73423,
+          "bias": 0.17916,
+          "hits": 961,
+          "median": 0.15769,
+          "p90": 1.623
+        },
+        "x": {
+          "mae": 0.89681,
+          "bias": 0.39824,
+          "hits": 880,
+          "median": 0.27138,
+          "p90": 2.08558
+        },
+        "joint": {
+          "mae": 0.72299,
+          "bias": 0.1037,
+          "hits": 995,
+          "median": 0.08457,
+          "p90": 1.629
+        },
+        "prior": {
+          "mae": 0.94024,
+          "bias": 0.54247,
+          "hits": 823,
+          "median": 0.39942,
+          "p90": 2.12603
+        },
+        "pOnly": {
+          "mae": 0.72863,
+          "bias": 0.16098,
+          "hits": 985,
+          "median": 0.12113,
+          "p90": 1.6402
+        },
+        "sOnly": {
+          "mae": 0.72724,
+          "bias": 0.22087,
+          "hits": 1005,
+          "median": 0.14607,
+          "p90": 1.62977
+        },
+        "fixed": {
+          "mae": 0.69859,
+          "bias": 0.20594,
+          "hits": 1020,
+          "median": 0.12691,
+          "p90": 1.5718
+        },
+        "adapted": {
+          "mae": 0.69392,
+          "bias": 0.19535,
+          "hits": 1022,
+          "median": 0.12966,
+          "p90": 1.56377
+        },
+        "context": {
+          "mae": 0.70688,
+          "bias": 0.23743,
+          "hits": 1022,
+          "median": 0.162,
+          "p90": 1.58254
+        },
+        "transient": {
+          "mae": 0.71086,
+          "bias": 0.2443,
+          "hits": 1031,
+          "median": 0.16728,
+          "p90": 1.61491
+        },
+        "clean": {
+          "mae": 0.7083,
+          "bias": 0.25011,
+          "hits": 1023,
+          "median": 0.17808,
+          "p90": 1.59365
+        }
+      }
+    },
+    "six": {
+      "n": 371,
+      "won": 34,
+      "lost": 27,
+      "lostEarly": 25,
+      "lostLate": 2,
+      "early": 170,
+      "late": 38,
+      "earlier": 260,
+      "pairedShift": -0.21655,
+      "cleaningShift": 0.01488,
+      "releaseBias": 0.04108,
+      "releaseMAE": 0.04108,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.57069,
+      "releaseOnLoss": 0.03951,
+      "methods": {
+        "combined": {
+          "mae": 0.76955,
+          "bias": -0.31284,
+          "hits": 156,
+          "median": -0.26671,
+          "p90": 1.61065
+        },
+        "plain": {
+          "mae": 0.80474,
+          "bias": -0.46769,
+          "hits": 162,
+          "median": -0.39596,
+          "p90": 1.76677
+        },
+        "pulp": {
+          "mae": 0.88138,
+          "bias": -0.66057,
+          "hits": 151,
+          "median": -0.53986,
+          "p90": 1.90953
+        },
+        "x": {
+          "mae": 0.85563,
+          "bias": -0.29646,
+          "hits": 153,
+          "median": -0.21841,
+          "p90": 1.92008
+        },
+        "joint": {
+          "mae": 0.93148,
+          "bias": -0.71506,
+          "hits": 137,
+          "median": -0.61155,
+          "p90": 2.00645
+        },
+        "prior": {
+          "mae": 0.79351,
+          "bias": -0.19829,
+          "hits": 151,
+          "median": -0.12771,
+          "p90": 1.71534
+        },
+        "pOnly": {
+          "mae": 0.87074,
+          "bias": -0.67601,
+          "hits": 146,
+          "median": -0.56784,
+          "p90": 1.88377
+        },
+        "sOnly": {
+          "mae": 0.8204,
+          "bias": -0.56161,
+          "hits": 151,
+          "median": -0.48517,
+          "p90": 1.72167
+        },
+        "fixed": {
+          "mae": 0.80506,
+          "bias": -0.59199,
+          "hits": 158,
+          "median": -0.49116,
+          "p90": 1.68747
+        },
+        "adapted": {
+          "mae": 0.81559,
+          "bias": -0.60654,
+          "hits": 147,
+          "median": -0.52138,
+          "p90": 1.72142
+        },
+        "context": {
+          "mae": 0.79724,
+          "bias": -0.55786,
+          "hits": 156,
+          "median": -0.46798,
+          "p90": 1.70518
+        },
+        "transient": {
+          "mae": 0.79842,
+          "bias": -0.54427,
+          "hits": 158,
+          "median": -0.44565,
+          "p90": 1.68845
+        },
+        "clean": {
+          "mae": 0.7754,
+          "bias": -0.5294,
+          "hits": 163,
+          "median": -0.41597,
+          "p90": 1.66227
+        }
+      }
+    },
+    "sixHalf": {
+      "n": 341,
+      "won": 28,
+      "lost": 35,
+      "lostEarly": 33,
+      "lostLate": 2,
+      "early": 168,
+      "late": 24,
+      "earlier": 273,
+      "pairedShift": -0.23491,
+      "cleaningShift": -0.00011,
+      "releaseBias": 0.04157,
+      "releaseMAE": 0.04157,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.55366,
+      "releaseOnLoss": 0.04,
+      "methods": {
+        "combined": {
+          "mae": 0.78091,
+          "bias": -0.40517,
+          "hits": 156,
+          "median": -0.34157,
+          "p90": 1.74447
+        },
+        "plain": {
+          "mae": 0.874,
+          "bias": -0.52944,
+          "hits": 142,
+          "median": -0.4307,
+          "p90": 1.92369
+        },
+        "pulp": {
+          "mae": 0.89608,
+          "bias": -0.72909,
+          "hits": 136,
+          "median": -0.54632,
+          "p90": 2.05734
+        },
+        "x": {
+          "mae": 0.8543,
+          "bias": -0.40274,
+          "hits": 141,
+          "median": -0.32177,
+          "p90": 1.9617
+        },
+        "joint": {
+          "mae": 0.96169,
+          "bias": -0.83345,
+          "hits": 123,
+          "median": -0.66908,
+          "p90": 2.08048
+        },
+        "prior": {
+          "mae": 0.79385,
+          "bias": -0.29003,
+          "hits": 161,
+          "median": -0.20642,
+          "p90": 1.83726
+        },
+        "pOnly": {
+          "mae": 0.90705,
+          "bias": -0.74242,
+          "hits": 135,
+          "median": -0.56749,
+          "p90": 2.0486
+        },
+        "sOnly": {
+          "mae": 0.84997,
+          "bias": -0.66761,
+          "hits": 141,
+          "median": -0.54119,
+          "p90": 1.81987
+        },
+        "fixed": {
+          "mae": 0.84219,
+          "bias": -0.67899,
+          "hits": 136,
+          "median": -0.56359,
+          "p90": 1.82426
+        },
+        "adapted": {
+          "mae": 0.85382,
+          "bias": -0.69822,
+          "hits": 138,
+          "median": -0.57291,
+          "p90": 1.87127
+        },
+        "context": {
+          "mae": 0.82925,
+          "bias": -0.64903,
+          "hits": 143,
+          "median": -0.51728,
+          "p90": 1.86407
+        },
+        "transient": {
+          "mae": 0.83263,
+          "bias": -0.63996,
+          "hits": 145,
+          "median": -0.51016,
+          "p90": 1.85162
+        },
+        "clean": {
+          "mae": 0.82365,
+          "bias": -0.64008,
+          "hits": 149,
+          "median": -0.48137,
+          "p90": 1.89404
+        }
+      }
+    },
+    "seven": {
+      "n": 424,
+      "won": 20,
+      "lost": 46,
+      "lostEarly": 45,
+      "lostLate": 1,
+      "early": 276,
+      "late": 17,
+      "earlier": 335,
+      "pairedShift": -0.23178,
+      "cleaningShift": -0.00061,
+      "releaseBias": 0.04178,
+      "releaseMAE": 0.04178,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.65645,
+      "releaseOnLoss": 0.04058,
+      "methods": {
+        "combined": {
+          "mae": 1.00037,
+          "bias": -0.78871,
+          "hits": 157,
+          "median": -0.60078,
+          "p90": 2.26125
+        },
+        "plain": {
+          "mae": 1.13518,
+          "bias": -0.95496,
+          "hits": 132,
+          "median": -0.75194,
+          "p90": 2.44551
+        },
+        "pulp": {
+          "mae": 1.23904,
+          "bias": -1.17447,
+          "hits": 118,
+          "median": -0.9494,
+          "p90": 2.66963
+        },
+        "x": {
+          "mae": 1.05406,
+          "bias": -0.78734,
+          "hits": 153,
+          "median": -0.62683,
+          "p90": 2.30718
+        },
+        "joint": {
+          "mae": 1.27714,
+          "bias": -1.21901,
+          "hits": 121,
+          "median": -0.9974,
+          "p90": 2.73222
+        },
+        "prior": {
+          "mae": 0.9713,
+          "bias": -0.6586,
+          "hits": 169,
+          "median": -0.47861,
+          "p90": 2.20063
+        },
+        "pOnly": {
+          "mae": 1.25498,
+          "bias": -1.18159,
+          "hits": 103,
+          "median": -0.98575,
+          "p90": 2.63849
+        },
+        "sOnly": {
+          "mae": 1.14441,
+          "bias": -1.04526,
+          "hits": 123,
+          "median": -0.86414,
+          "p90": 2.4189
+        },
+        "fixed": {
+          "mae": 1.16789,
+          "bias": -1.08353,
+          "hits": 114,
+          "median": -0.83815,
+          "p90": 2.43072
+        },
+        "adapted": {
+          "mae": 1.18248,
+          "bias": -1.10344,
+          "hits": 115,
+          "median": -0.89799,
+          "p90": 2.39469
+        },
+        "context": {
+          "mae": 1.12523,
+          "bias": -1.0307,
+          "hits": 129,
+          "median": -0.8879,
+          "p90": 2.34772
+        },
+        "transient": {
+          "mae": 1.11761,
+          "bias": -1.01989,
+          "hits": 129,
+          "median": -0.85312,
+          "p90": 2.36016
+        },
+        "clean": {
+          "mae": 1.11238,
+          "bias": -1.0205,
+          "hits": 131,
+          "median": -0.84864,
+          "p90": 2.35973
+        }
+      }
+    }
+  },
+  "source": {
+    "ciego": {
+      "n": 268,
+      "won": 19,
+      "lost": 29,
+      "lostEarly": 29,
+      "lostLate": 0,
+      "early": 165,
+      "late": 7,
+      "earlier": 201,
+      "pairedShift": -0.18574,
+      "cleaningShift": -0.00184,
+      "releaseBias": 0.04098,
+      "releaseMAE": 0.04098,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.55468,
+      "releaseOnLoss": 0.03851,
+      "methods": {
+        "combined": {
+          "mae": 0.84693,
+          "bias": -0.66618,
+          "hits": 106,
+          "median": -0.52425,
+          "p90": 1.79462
+        },
+        "plain": {
+          "mae": 0.84387,
+          "bias": -0.71337,
+          "hits": 105,
+          "median": -0.59856,
+          "p90": 1.76762
+        },
+        "pulp": {
+          "mae": 0.96522,
+          "bias": -0.88992,
+          "hits": 95,
+          "median": -0.77347,
+          "p90": 2.00629
+        },
+        "x": {
+          "mae": 0.94789,
+          "bias": -0.68231,
+          "hits": 111,
+          "median": -0.47221,
+          "p90": 2.04105
+        },
+        "joint": {
+          "mae": 1.01857,
+          "bias": -0.94314,
+          "hits": 86,
+          "median": -0.75705,
+          "p90": 2.09095
+        },
+        "prior": {
+          "mae": 0.81561,
+          "bias": -0.5628,
+          "hits": 116,
+          "median": -0.41732,
+          "p90": 1.762
+        },
+        "pOnly": {
+          "mae": 0.97324,
+          "bias": -0.91046,
+          "hits": 88,
+          "median": -0.787,
+          "p90": 2.06821
+        },
+        "sOnly": {
+          "mae": 0.93588,
+          "bias": -0.85315,
+          "hits": 96,
+          "median": -0.68269,
+          "p90": 2.0496
+        },
+        "fixed": {
+          "mae": 0.94174,
+          "bias": -0.87266,
+          "hits": 89,
+          "median": -0.7147,
+          "p90": 2.01304
+        },
+        "adapted": {
+          "mae": 0.93857,
+          "bias": -0.87075,
+          "hits": 87,
+          "median": -0.68941,
+          "p90": 1.94457
+        },
+        "context": {
+          "mae": 0.92635,
+          "bias": -0.85299,
+          "hits": 94,
+          "median": -0.71137,
+          "p90": 1.9186
+        },
+        "transient": {
+          "mae": 0.9249,
+          "bias": -0.85008,
+          "hits": 96,
+          "median": -0.71277,
+          "p90": 1.91545
+        },
+        "clean": {
+          "mae": 0.92728,
+          "bias": -0.85192,
+          "hits": 96,
+          "median": -0.71432,
+          "p90": 1.86947
+        }
+      }
+    },
+    "cambio": {
+      "n": 128,
+      "won": 2,
+      "lost": 13,
+      "lostEarly": 13,
+      "lostLate": 0,
+      "early": 88,
+      "late": 6,
+      "earlier": 100,
+      "pairedShift": -0.27415,
+      "cleaningShift": -0.00148,
+      "releaseBias": 0.04043,
+      "releaseMAE": 0.04043,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.80812,
+      "releaseOnLoss": 0.0391,
+      "methods": {
+        "combined": {
+          "mae": 1.02007,
+          "bias": -0.80021,
+          "hits": 45,
+          "median": -0.76794,
+          "p90": 2.24952
+        },
+        "plain": {
+          "mae": 1.13204,
+          "bias": -0.94316,
+          "hits": 35,
+          "median": -0.86742,
+          "p90": 2.16694
+        },
+        "pulp": {
+          "mae": 1.27482,
+          "bias": -1.12036,
+          "hits": 33,
+          "median": -1.02625,
+          "p90": 2.69762
+        },
+        "x": {
+          "mae": 1.09553,
+          "bias": -0.79048,
+          "hits": 41,
+          "median": -0.6677,
+          "p90": 2.47495
+        },
+        "joint": {
+          "mae": 1.34485,
+          "bias": -1.2171,
+          "hits": 27,
+          "median": -1.04593,
+          "p90": 2.70837
+        },
+        "prior": {
+          "mae": 0.97886,
+          "bias": -0.68452,
+          "hits": 46,
+          "median": -0.58641,
+          "p90": 2.16206
+        },
+        "pOnly": {
+          "mae": 1.27817,
+          "bias": -1.1407,
+          "hits": 31,
+          "median": -1.00216,
+          "p90": 2.63516
+        },
+        "sOnly": {
+          "mae": 1.18167,
+          "bias": -1.0563,
+          "hits": 38,
+          "median": -0.95224,
+          "p90": 2.58554
+        },
+        "fixed": {
+          "mae": 1.18389,
+          "bias": -1.07002,
+          "hits": 38,
+          "median": -1.01942,
+          "p90": 2.39989
+        },
+        "adapted": {
+          "mae": 1.22631,
+          "bias": -1.10978,
+          "hits": 35,
+          "median": -1.04122,
+          "p90": 2.5208
+        },
+        "context": {
+          "mae": 1.19808,
+          "bias": -1.07169,
+          "hits": 34,
+          "median": -1.00054,
+          "p90": 2.53647
+        },
+        "transient": {
+          "mae": 1.19781,
+          "bias": -1.07289,
+          "hits": 34,
+          "median": -0.9802,
+          "p90": 2.53328
+        },
+        "clean": {
+          "mae": 1.19856,
+          "bias": -1.07436,
+          "hits": 34,
+          "median": -0.98765,
+          "p90": 2.52059
+        }
+      }
+    },
+    "general": {
+      "n": 128,
+      "won": 3,
+      "lost": 2,
+      "lostEarly": 2,
+      "lostLate": 0,
+      "early": 49,
+      "late": 5,
+      "earlier": 92,
+      "pairedShift": -0.0279,
+      "cleaningShift": 0.00555,
+      "releaseBias": 0.04271,
+      "releaseMAE": 0.04271,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.26018,
+      "releaseOnLoss": 0.04583,
+      "methods": {
+        "combined": {
+          "mae": 0.53425,
+          "bias": -0.38107,
+          "hits": 73,
+          "median": -0.3433,
+          "p90": 1.26585
+        },
+        "plain": {
+          "mae": 0.67044,
+          "bias": -0.50131,
+          "hits": 67,
+          "median": -0.43662,
+          "p90": 1.57397
+        },
+        "pulp": {
+          "mae": 0.62248,
+          "bias": -0.50742,
+          "hits": 70,
+          "median": -0.36325,
+          "p90": 1.41592
+        },
+        "x": {
+          "mae": 0.58521,
+          "bias": -0.34527,
+          "hits": 71,
+          "median": -0.20065,
+          "p90": 1.26791
+        },
+        "joint": {
+          "mae": 0.63816,
+          "bias": -0.47025,
+          "hits": 67,
+          "median": -0.37355,
+          "p90": 1.43516
+        },
+        "prior": {
+          "mae": 0.52786,
+          "bias": -0.29298,
+          "hits": 73,
+          "median": -0.25449,
+          "p90": 1.18147
+        },
+        "pOnly": {
+          "mae": 0.67505,
+          "bias": -0.5812,
+          "hits": 62,
+          "median": -0.47323,
+          "p90": 1.42512
+        },
+        "sOnly": {
+          "mae": 0.58316,
+          "bias": -0.47472,
+          "hits": 68,
+          "median": -0.42898,
+          "p90": 1.377
+        },
+        "fixed": {
+          "mae": 0.59495,
+          "bias": -0.5157,
+          "hits": 65,
+          "median": -0.43346,
+          "p90": 1.29675
+        },
+        "adapted": {
+          "mae": 0.59811,
+          "bias": -0.51208,
+          "hits": 67,
+          "median": -0.43472,
+          "p90": 1.41595
+        },
+        "context": {
+          "mae": 0.53902,
+          "bias": -0.41577,
+          "hits": 73,
+          "median": -0.33019,
+          "p90": 1.26236
+        },
+        "transient": {
+          "mae": 0.53883,
+          "bias": -0.41452,
+          "hits": 73,
+          "median": -0.33142,
+          "p90": 1.26286
+        },
+        "clean": {
+          "mae": 0.53607,
+          "bias": -0.40897,
+          "hits": 74,
+          "median": -0.33077,
+          "p90": 1.26236
+        }
+      }
+    },
+    "contraste28": {
+      "n": 245,
+      "won": 15,
+      "lost": 35,
+      "lostEarly": 34,
+      "lostLate": 1,
+      "early": 154,
+      "late": 5,
+      "earlier": 192,
+      "pairedShift": -0.25189,
+      "cleaningShift": 0.00481,
+      "releaseBias": 0.04167,
+      "releaseMAE": 0.04167,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.49053,
+      "releaseOnLoss": 0.04095,
+      "methods": {
+        "combined": {
+          "mae": 0.91792,
+          "bias": -0.73533,
+          "hits": 106,
+          "median": -0.4888,
+          "p90": 1.95819
+        },
+        "plain": {
+          "mae": 1.05827,
+          "bias": -0.92711,
+          "hits": 103,
+          "median": -0.57897,
+          "p90": 2.44818
+        },
+        "pulp": {
+          "mae": 1.1573,
+          "bias": -1.08821,
+          "hits": 75,
+          "median": -0.89453,
+          "p90": 2.5084
+        },
+        "x": {
+          "mae": 0.96703,
+          "bias": -0.73308,
+          "hits": 93,
+          "median": -0.59623,
+          "p90": 2.17803
+        },
+        "joint": {
+          "mae": 1.19501,
+          "bias": -1.15577,
+          "hits": 71,
+          "median": -0.95832,
+          "p90": 2.6037
+        },
+        "prior": {
+          "mae": 0.87546,
+          "bias": -0.59743,
+          "hits": 106,
+          "median": -0.35397,
+          "p90": 1.92887
+        },
+        "pOnly": {
+          "mae": 1.17191,
+          "bias": -1.11358,
+          "hits": 72,
+          "median": -0.92614,
+          "p90": 2.51019
+        },
+        "sOnly": {
+          "mae": 1.042,
+          "bias": -0.98299,
+          "hits": 87,
+          "median": -0.81746,
+          "p90": 2.32595
+        },
+        "fixed": {
+          "mae": 1.06605,
+          "bias": -1.01128,
+          "hits": 81,
+          "median": -0.78155,
+          "p90": 2.30187
+        },
+        "adapted": {
+          "mae": 1.0854,
+          "bias": -1.0347,
+          "hits": 80,
+          "median": -0.84683,
+          "p90": 2.31249
+        },
+        "context": {
+          "mae": 1.04942,
+          "bias": -0.99634,
+          "hits": 85,
+          "median": -0.80081,
+          "p90": 2.30596
+        },
+        "transient": {
+          "mae": 1.0445,
+          "bias": -0.99204,
+          "hits": 86,
+          "median": -0.79921,
+          "p90": 2.30268
+        },
+        "clean": {
+          "mae": 1.04128,
+          "bias": -0.98723,
+          "hits": 86,
+          "median": -0.7846,
+          "p90": 2.30271
+        }
+      }
+    },
+    "habitual": {
+      "n": 91,
+      "won": 1,
+      "lost": 1,
+      "lostEarly": 1,
+      "lostLate": 0,
+      "early": 45,
+      "late": 4,
+      "earlier": 66,
+      "pairedShift": -0.03598,
+      "cleaningShift": 0.00171,
+      "releaseBias": 0.04332,
+      "releaseMAE": 0.04332,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.06257,
+      "releaseOnLoss": 0.05,
+      "methods": {
+        "combined": {
+          "mae": 0.83645,
+          "bias": -0.67881,
+          "hits": 42,
+          "median": -0.47308,
+          "p90": 1.84557
+        },
+        "plain": {
+          "mae": 0.92238,
+          "bias": -0.82738,
+          "hits": 41,
+          "median": -0.66075,
+          "p90": 2.08083
+        },
+        "pulp": {
+          "mae": 0.90719,
+          "bias": -0.77365,
+          "hits": 40,
+          "median": -0.54884,
+          "p90": 2.13268
+        },
+        "x": {
+          "mae": 0.90114,
+          "bias": -0.66491,
+          "hits": 35,
+          "median": -0.56369,
+          "p90": 2.06581
+        },
+        "joint": {
+          "mae": 0.96098,
+          "bias": -0.82759,
+          "hits": 36,
+          "median": -0.62256,
+          "p90": 2.27033
+        },
+        "prior": {
+          "mae": 0.81609,
+          "bias": -0.56442,
+          "hits": 48,
+          "median": -0.28056,
+          "p90": 1.89166
+        },
+        "pOnly": {
+          "mae": 0.95783,
+          "bias": -0.86613,
+          "hits": 38,
+          "median": -0.62498,
+          "p90": 2.20641
+        },
+        "sOnly": {
+          "mae": 0.90764,
+          "bias": -0.7921,
+          "hits": 42,
+          "median": -0.54922,
+          "p90": 2.07605
+        },
+        "fixed": {
+          "mae": 0.8729,
+          "bias": -0.80149,
+          "hits": 43,
+          "median": -0.53176,
+          "p90": 2.11482
+        },
+        "adapted": {
+          "mae": 0.89543,
+          "bias": -0.82631,
+          "hits": 40,
+          "median": -0.61991,
+          "p90": 2.04831
+        },
+        "context": {
+          "mae": 0.85133,
+          "bias": -0.71509,
+          "hits": 44,
+          "median": -0.47741,
+          "p90": 1.8955
+        },
+        "transient": {
+          "mae": 0.85485,
+          "bias": -0.71651,
+          "hits": 42,
+          "median": -0.48067,
+          "p90": 1.91062
+        },
+        "clean": {
+          "mae": 0.85147,
+          "bias": -0.71479,
+          "hits": 42,
+          "median": -0.47742,
+          "p90": 1.90434
+        }
+      }
+    },
+    "repuntes": {
+      "n": 102,
+      "won": 19,
+      "lost": 6,
+      "lostEarly": 5,
+      "lostLate": 1,
+      "early": 25,
+      "late": 36,
+      "earlier": 79,
+      "pairedShift": -0.39235,
+      "cleaningShift": 0.02309,
+      "releaseBias": 0.03995,
+      "releaseMAE": 0.03995,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.79449,
+      "releaseOnLoss": 0.03611,
+      "methods": {
+        "combined": {
+          "mae": 1.02417,
+          "bias": 0.38988,
+          "hits": 28,
+          "median": 0.49708,
+          "p90": 2.04543
+        },
+        "plain": {
+          "mae": 0.93281,
+          "bias": 0.29818,
+          "hits": 33,
+          "median": 0.32872,
+          "p90": 2.03633
+        },
+        "pulp": {
+          "mae": 0.86405,
+          "bias": -0.35361,
+          "hits": 38,
+          "median": -0.29714,
+          "p90": 2.01647
+        },
+        "x": {
+          "mae": 1.04614,
+          "bias": 0.25744,
+          "hits": 28,
+          "median": 0.24187,
+          "p90": 2.19642
+        },
+        "joint": {
+          "mae": 0.99043,
+          "bias": -0.61312,
+          "hits": 42,
+          "median": -0.40494,
+          "p90": 2.20275
+        },
+        "prior": {
+          "mae": 1.21469,
+          "bias": 0.59812,
+          "hits": 20,
+          "median": 0.70772,
+          "p90": 2.31093
+        },
+        "pOnly": {
+          "mae": 0.80529,
+          "bias": -0.22569,
+          "hits": 39,
+          "median": -0.04951,
+          "p90": 1.78568
+        },
+        "sOnly": {
+          "mae": 0.93523,
+          "bias": -0.13666,
+          "hits": 26,
+          "median": 0.07018,
+          "p90": 1.77883
+        },
+        "fixed": {
+          "mae": 0.86154,
+          "bias": -0.13788,
+          "hits": 33,
+          "median": -0.07358,
+          "p90": 1.57728
+        },
+        "adapted": {
+          "mae": 0.86405,
+          "bias": -0.18836,
+          "hits": 31,
+          "median": -0.13146,
+          "p90": 1.67214
+        },
+        "context": {
+          "mae": 0.84186,
+          "bias": -0.08421,
+          "hits": 35,
+          "median": -0.01282,
+          "p90": 1.6464
+        },
+        "transient": {
+          "mae": 0.83497,
+          "bias": -0.02555,
+          "hits": 35,
+          "median": 0.14282,
+          "p90": 1.69681
+        },
+        "clean": {
+          "mae": 0.74429,
+          "bias": -0.00246,
+          "hits": 41,
+          "median": 0.14721,
+          "p90": 1.40823
+        }
+      }
+    },
+    "limpieza": {
+      "n": 174,
+      "won": 23,
+      "lost": 22,
+      "lostEarly": 19,
+      "lostLate": 3,
+      "early": 88,
+      "late": 16,
+      "earlier": 138,
+      "pairedShift": -0.37512,
+      "cleaningShift": 0.00866,
+      "releaseBias": 0.04186,
+      "releaseMAE": 0.04186,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.72154,
+      "releaseOnLoss": 0.04167,
+      "methods": {
+        "combined": {
+          "mae": 0.83076,
+          "bias": -0.32609,
+          "hits": 69,
+          "median": -0.33893,
+          "p90": 1.94721
+        },
+        "plain": {
+          "mae": 1.04986,
+          "bias": -0.63715,
+          "hits": 52,
+          "median": -0.60981,
+          "p90": 2.34424
+        },
+        "pulp": {
+          "mae": 1.1618,
+          "bias": -0.98695,
+          "hits": 54,
+          "median": -0.90604,
+          "p90": 2.44702
+        },
+        "x": {
+          "mae": 0.92458,
+          "bias": -0.22452,
+          "hits": 68,
+          "median": -0.23575,
+          "p90": 2.2153
+        },
+        "joint": {
+          "mae": 1.18949,
+          "bias": -1.01494,
+          "hits": 52,
+          "median": -0.81108,
+          "p90": 2.69308
+        },
+        "prior": {
+          "mae": 0.87832,
+          "bias": -0.22437,
+          "hits": 72,
+          "median": -0.1713,
+          "p90": 2.02532
+        },
+        "pOnly": {
+          "mae": 1.13333,
+          "bias": -0.95337,
+          "hits": 54,
+          "median": -0.86652,
+          "p90": 2.51927
+        },
+        "sOnly": {
+          "mae": 0.97384,
+          "bias": -0.73414,
+          "hits": 58,
+          "median": -0.66925,
+          "p90": 2.06972
+        },
+        "fixed": {
+          "mae": 0.99123,
+          "bias": -0.79872,
+          "hits": 59,
+          "median": -0.70284,
+          "p90": 2.19827
+        },
+        "adapted": {
+          "mae": 1.00292,
+          "bias": -0.81671,
+          "hits": 60,
+          "median": -0.69149,
+          "p90": 2.1121
+        },
+        "context": {
+          "mae": 0.9459,
+          "bias": -0.73874,
+          "hits": 63,
+          "median": -0.60731,
+          "p90": 2.00793
+        },
+        "transient": {
+          "mae": 0.94818,
+          "bias": -0.70987,
+          "hits": 66,
+          "median": -0.59667,
+          "p90": 2.05488
+        },
+        "clean": {
+          "mae": 0.92603,
+          "bias": -0.70121,
+          "hits": 70,
+          "median": -0.52923,
+          "p90": 2.10998
+        }
+      }
+    }
+  },
+  "shape": {
+    "0.0": {
+      "n": 294,
+      "won": 11,
+      "lost": 30,
+      "lostEarly": 30,
+      "lostLate": 0,
+      "early": 246,
+      "late": 12,
+      "earlier": 227,
+      "pairedShift": -0.29409,
+      "cleaningShift": 0.00779,
+      "releaseBias": 0.04039,
+      "releaseMAE": 0.04039,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.90792,
+      "releaseOnLoss": 0.0375,
+      "methods": {
+        "combined": {
+          "mae": 1.38266,
+          "bias": -1.19873,
+          "hits": 55,
+          "median": -1.20167,
+          "p90": 2.60729
+        },
+        "plain": {
+          "mae": 1.57892,
+          "bias": -1.43848,
+          "hits": 57,
+          "median": -1.31619,
+          "p90": 3.10655
+        },
+        "pulp": {
+          "mae": 1.76731,
+          "bias": -1.71661,
+          "hits": 35,
+          "median": -1.5358,
+          "p90": 3.47869
+        },
+        "x": {
+          "mae": 1.42184,
+          "bias": -1.1972,
+          "hits": 51,
+          "median": -1.15451,
+          "p90": 2.6397
+        },
+        "joint": {
+          "mae": 1.85884,
+          "bias": -1.78577,
+          "hits": 20,
+          "median": -1.67328,
+          "p90": 3.3775
+        },
+        "prior": {
+          "mae": 1.3485,
+          "bias": -1.04424,
+          "hits": 69,
+          "median": -1.01787,
+          "p90": 2.73041
+        },
+        "pOnly": {
+          "mae": 1.76369,
+          "bias": -1.70542,
+          "hits": 31,
+          "median": -1.51317,
+          "p90": 3.35818
+        },
+        "sOnly": {
+          "mae": 1.62809,
+          "bias": -1.52778,
+          "hits": 30,
+          "median": -1.51889,
+          "p90": 2.88083
+        },
+        "fixed": {
+          "mae": 1.64234,
+          "bias": -1.57073,
+          "hits": 26,
+          "median": -1.47246,
+          "p90": 2.91047
+        },
+        "adapted": {
+          "mae": 1.68177,
+          "bias": -1.60765,
+          "hits": 24,
+          "median": -1.52781,
+          "p90": 3.03045
+        },
+        "context": {
+          "mae": 1.60277,
+          "bias": -1.51546,
+          "hits": 31,
+          "median": -1.47849,
+          "p90": 2.84942
+        },
+        "transient": {
+          "mae": 1.59653,
+          "bias": -1.50062,
+          "hits": 33,
+          "median": -1.47326,
+          "p90": 2.79992
+        },
+        "clean": {
+          "mae": 1.58243,
+          "bias": -1.49282,
+          "hits": 36,
+          "median": -1.4706,
+          "p90": 2.80275
+        }
+      }
+    },
+    "0.85": {
+      "n": 252,
+      "won": 14,
+      "lost": 33,
+      "lostEarly": 29,
+      "lostLate": 4,
+      "early": 153,
+      "late": 21,
+      "earlier": 188,
+      "pairedShift": -0.24454,
+      "cleaningShift": 0.00668,
+      "releaseBias": 0.04028,
+      "releaseMAE": 0.04028,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.46705,
+      "releaseOnLoss": 0.04091,
+      "methods": {
+        "combined": {
+          "mae": 0.84504,
+          "bias": -0.47446,
+          "hits": 97,
+          "median": -0.46271,
+          "p90": 1.73386
+        },
+        "plain": {
+          "mae": 0.91931,
+          "bias": -0.59075,
+          "hits": 80,
+          "median": -0.61539,
+          "p90": 1.91693
+        },
+        "pulp": {
+          "mae": 1.01406,
+          "bias": -0.84007,
+          "hits": 69,
+          "median": -0.85118,
+          "p90": 1.93001
+        },
+        "x": {
+          "mae": 0.91348,
+          "bias": -0.38572,
+          "hits": 92,
+          "median": -0.40309,
+          "p90": 1.98487
+        },
+        "joint": {
+          "mae": 0.96616,
+          "bias": -0.80632,
+          "hits": 84,
+          "median": -0.75774,
+          "p90": 2.10145
+        },
+        "prior": {
+          "mae": 0.88027,
+          "bias": -0.4285,
+          "hits": 90,
+          "median": -0.38563,
+          "p90": 1.9026
+        },
+        "pOnly": {
+          "mae": 1.00515,
+          "bias": -0.83788,
+          "hits": 69,
+          "median": -0.85748,
+          "p90": 1.93145
+        },
+        "sOnly": {
+          "mae": 0.90694,
+          "bias": -0.7175,
+          "hits": 84,
+          "median": -0.70025,
+          "p90": 1.80959
+        },
+        "fixed": {
+          "mae": 0.92888,
+          "bias": -0.77382,
+          "hits": 74,
+          "median": -0.77233,
+          "p90": 1.76147
+        },
+        "adapted": {
+          "mae": 0.9259,
+          "bias": -0.77098,
+          "hits": 74,
+          "median": -0.79534,
+          "p90": 1.80874
+        },
+        "context": {
+          "mae": 0.91023,
+          "bias": -0.74082,
+          "hits": 74,
+          "median": -0.76148,
+          "p90": 1.73795
+        },
+        "transient": {
+          "mae": 0.90943,
+          "bias": -0.72568,
+          "hits": 76,
+          "median": -0.76087,
+          "p90": 1.74811
+        },
+        "clean": {
+          "mae": 0.90769,
+          "bias": -0.719,
+          "hits": 78,
+          "median": -0.76746,
+          "p90": 1.80593
+        }
+      }
+    },
+    "1.0": {
+      "n": 229,
+      "won": 27,
+      "lost": 26,
+      "lostEarly": 25,
+      "lostLate": 1,
+      "early": 114,
+      "late": 18,
+      "earlier": 181,
+      "pairedShift": -0.26144,
+      "cleaningShift": -0.00308,
+      "releaseBias": 0.04163,
+      "releaseMAE": 0.04163,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.63678,
+      "releaseOnLoss": 0.03974,
+      "methods": {
+        "combined": {
+          "mae": 0.76658,
+          "bias": -0.31838,
+          "hits": 96,
+          "median": -0.34388,
+          "p90": 1.70798
+        },
+        "plain": {
+          "mae": 0.79787,
+          "bias": -0.41954,
+          "hits": 85,
+          "median": -0.45559,
+          "p90": 1.69734
+        },
+        "pulp": {
+          "mae": 0.88016,
+          "bias": -0.70779,
+          "hits": 77,
+          "median": -0.6728,
+          "p90": 1.88124
+        },
+        "x": {
+          "mae": 0.84472,
+          "bias": -0.39196,
+          "hits": 101,
+          "median": -0.27866,
+          "p90": 1.9691
+        },
+        "joint": {
+          "mae": 0.95224,
+          "bias": -0.81619,
+          "hits": 79,
+          "median": -0.72057,
+          "p90": 1.89393
+        },
+        "prior": {
+          "mae": 0.78432,
+          "bias": -0.15246,
+          "hits": 91,
+          "median": -0.26246,
+          "p90": 1.69042
+        },
+        "pOnly": {
+          "mae": 0.87515,
+          "bias": -0.69344,
+          "hits": 70,
+          "median": -0.68675,
+          "p90": 1.80649
+        },
+        "sOnly": {
+          "mae": 0.82526,
+          "bias": -0.59439,
+          "hits": 89,
+          "median": -0.55333,
+          "p90": 1.75494
+        },
+        "fixed": {
+          "mae": 0.82468,
+          "bias": -0.61412,
+          "hits": 83,
+          "median": -0.59784,
+          "p90": 1.68726
+        },
+        "adapted": {
+          "mae": 0.82318,
+          "bias": -0.62396,
+          "hits": 82,
+          "median": -0.57707,
+          "p90": 1.65713
+        },
+        "context": {
+          "mae": 0.80161,
+          "bias": -0.59082,
+          "hits": 92,
+          "median": -0.53984,
+          "p90": 1.69526
+        },
+        "transient": {
+          "mae": 0.80294,
+          "bias": -0.57674,
+          "hits": 92,
+          "median": -0.53341,
+          "p90": 1.71419
+        },
+        "clean": {
+          "mae": 0.78644,
+          "bias": -0.57982,
+          "hits": 97,
+          "median": -0.49214,
+          "p90": 1.71744
+        }
+      }
+    },
+    "1.65": {
+      "n": 188,
+      "won": 26,
+      "lost": 16,
+      "lostEarly": 16,
+      "lostLate": 0,
+      "early": 44,
+      "late": 22,
+      "earlier": 145,
+      "pairedShift": -0.2438,
+      "cleaningShift": 0.00559,
+      "releaseBias": 0.04353,
+      "releaseMAE": 0.04353,
+      "releaseP90": 0.05,
+      "trackingMinimum": 14.85,
+      "totalShiftOnLoss": -0.32462,
+      "releaseOnLoss": 0.04271,
+      "methods": {
+        "combined": {
+          "mae": 0.52884,
+          "bias": 0.05961,
+          "hits": 112,
+          "median": -0.03356,
+          "p90": 1.15222
+        },
+        "plain": {
+          "mae": 0.51301,
+          "bias": -0.06424,
+          "hits": 116,
+          "median": -0.13568,
+          "p90": 1.08163
+        },
+        "pulp": {
+          "mae": 0.47329,
+          "bias": -0.22735,
+          "hits": 119,
+          "median": -0.17921,
+          "p90": 1.15055
+        },
+        "x": {
+          "mae": 0.62475,
+          "bias": 0.04758,
+          "hits": 104,
+          "median": -0.08105,
+          "p90": 1.32952
+        },
+        "joint": {
+          "mae": 0.57433,
+          "bias": -0.4156,
+          "hits": 98,
+          "median": -0.43874,
+          "p90": 1.16505
+        },
+        "prior": {
+          "mae": 0.54744,
+          "bias": 0.18586,
+          "hits": 116,
+          "median": 0.07845,
+          "p90": 1.30791
+        },
+        "pOnly": {
+          "mae": 0.4821,
+          "bias": -0.25209,
+          "hits": 118,
+          "median": -0.23366,
+          "p90": 1.06916
+        },
+        "sOnly": {
+          "mae": 0.5069,
+          "bias": -0.22276,
+          "hits": 107,
+          "median": -0.26673,
+          "p90": 0.98971
+        },
+        "fixed": {
+          "mae": 0.46784,
+          "bias": -0.20329,
+          "hits": 122,
+          "median": -0.25907,
+          "p90": 0.99126
+        },
+        "adapted": {
+          "mae": 0.47669,
+          "bias": -0.23661,
+          "hits": 117,
+          "median": -0.30569,
+          "p90": 0.98759
+        },
+        "context": {
+          "mae": 0.47215,
+          "bias": -0.19641,
+          "hits": 120,
+          "median": -0.27019,
+          "p90": 1.02348
+        },
+        "transient": {
+          "mae": 0.47158,
+          "bias": -0.18978,
+          "hits": 122,
+          "median": -0.25315,
+          "p90": 0.99182
+        },
+        "clean": {
+          "mae": 0.44643,
+          "bias": -0.18419,
+          "hits": 122,
+          "median": -0.24285,
+          "p90": 0.909
+        }
+      }
+    }
+  }
+}

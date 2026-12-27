@@ -1,0 +1,1525 @@
+{
+ "choices": {
+  "estrecha": {
+   "rule": {
+    "policy": "doble",
+    "light": 1.5,
+    "conf": 0.7,
+    "cross": 0.94,
+    "clock": 6,
+    "uncertainty": 0.52,
+    "span": 1.0,
+    "ceiling": 0.09,
+    "margin": -0.6
+   },
+   "total": {
+    "n": 564,
+    "fp": 0,
+    "hit": 527,
+    "mae": 0.19327160903510582,
+    "large": 0
+   },
+   "slow": {
+    "n": 257,
+    "fp": 0,
+    "hit": 240,
+    "mae": 0.20883884050376397,
+    "large": 0
+   },
+   "extra": {
+    "n": 1,
+    "fp": 0,
+    "hit": 1,
+    "mae": 0.008927073619202197,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 1,
+    "fp": 0,
+    "hit": 1,
+    "mae": 0.008927073619202197,
+    "large": 0
+   },
+   "hands": 1,
+   "byClock": [
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.29779339872238975,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.21012660554603269,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.0552992657214082,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.0552992657214082,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.17654633222189897,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.0552992657214082,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.13271293563372044,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    },
+    "155": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "161": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "respaldo regional insuficiente": {
+     "n": 278,
+     "fp": 6,
+     "hit": 185,
+     "mae": 0.4249055549868248,
+     "large": 17
+    },
+    "incertidumbre de tiempo": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    }
+   }
+  },
+  "anterior": {
+   "rule": {
+    "policy": "256",
+    "light": 1.5,
+    "conf": 0.7,
+    "cross": 0.94,
+    "clock": 6,
+    "uncertainty": 0.52,
+    "span": 1.0,
+    "ceiling": 0.09,
+    "margin": -0.6
+   },
+   "total": {
+    "n": 565,
+    "fp": 0,
+    "hit": 528,
+    "mae": 0.1932051423641726,
+    "large": 0
+   },
+   "slow": {
+    "n": 258,
+    "fp": 0,
+    "hit": 241,
+    "mae": 0.20863294554040776,
+    "large": 0
+   },
+   "extra": {
+    "n": 2,
+    "fp": 0,
+    "hit": 2,
+    "mae": 0.08232250678853026,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 2,
+    "fp": 0,
+    "hit": 2,
+    "mae": 0.08232250678853026,
+    "large": 0
+   },
+   "hands": 2,
+   "byClock": [
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.18674807529806792,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.1396685591879856,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.1748150434884006,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.10376092093936551,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.1452544981187165,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.14354734353270882,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.12171474006367555,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.15571793995785832,
+     "large": 0
+    },
+    "155": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.008927073619202197,
+     "large": 0
+    },
+    "161": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "respaldo regional insuficiente": {
+     "n": 278,
+     "fp": 6,
+     "hit": 185,
+     "mae": 0.4249055549868248,
+     "large": 17
+    },
+    "incertidumbre de tiempo": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 2,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.08232250678853026,
+     "large": 0
+    }
+   }
+  },
+  "mixta": {
+   "rule": {
+    "policy": "mixta",
+    "light": 1.5,
+    "conf": 0.7,
+    "cross": 0.94,
+    "clock": 6,
+    "uncertainty": 0.52,
+    "span": 1.0,
+    "ceiling": 0.09,
+    "margin": -0.6
+   },
+   "total": {
+    "n": 568,
+    "fp": 0,
+    "hit": 531,
+    "mae": 0.19308992752715456,
+    "large": 0
+   },
+   "slow": {
+    "n": 261,
+    "fp": 0,
+    "hit": 244,
+    "mae": 0.2082048787321512,
+    "large": 0
+   },
+   "extra": {
+    "n": 5,
+    "fp": 0,
+    "hit": 5,
+    "mae": 0.13576368264866384,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 5,
+    "fp": 0,
+    "hit": 5,
+    "mae": 0.13576368264866384,
+    "large": 0
+   },
+   "hands": 4,
+   "byClock": [
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.1987028262058491,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.17799174876141635,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.19222947900374887,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.17306862225222072,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.18369385600144278,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.18331508307233335,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.17553018550681826,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.15571793995785832,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "161": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.039876428235961825,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 8,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.46378087021093417,
+     "large": 2
+    },
+    "respaldo regional insuficiente": {
+     "n": 278,
+     "fp": 6,
+     "hit": 185,
+     "mae": 0.4249055549868248,
+     "large": 17
+    },
+    "incertidumbre de tiempo": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.12660578850269166,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    }
+   }
+  },
+  "confirmada": {
+   "rule": {
+    "policy": "mixta",
+    "light": 1.5,
+    "conf": 0.85,
+    "cross": 0.94,
+    "clock": 6,
+    "uncertainty": 0.52,
+    "span": 1.0,
+    "ceiling": 0.08,
+    "margin": 0.0
+   },
+   "total": {
+    "n": 567,
+    "fp": 0,
+    "hit": 530,
+    "mae": 0.19315583932180938,
+    "large": 0
+   },
+   "slow": {
+    "n": 260,
+    "fp": 0,
+    "hit": 243,
+    "mae": 0.2084067515735908,
+    "large": 0
+   },
+   "extra": {
+    "n": 4,
+    "fp": 0,
+    "hit": 4,
+    "mae": 0.13077511832136524,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 4,
+    "fp": 0,
+    "hit": 4,
+    "mae": 0.13077511832136524,
+    "large": 0
+   },
+   "hands": 3,
+   "byClock": [
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.22945284478887484,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.2051870577442858,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.16670414344083784,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.1782801337759452,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.20112665399791996,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.17119499850441433,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.19173359576011517,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "161": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.039876428235961825,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 6,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.49481952694857395,
+     "large": 2
+    },
+    "respaldo regional insuficiente": {
+     "n": 219,
+     "fp": 5,
+     "hit": 142,
+     "mae": 0.4428233307415782,
+     "large": 15
+    },
+    "incertidumbre de tiempo": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.12660578850269166,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.13077511832136524,
+     "large": 0
+    }
+   }
+  },
+  "ambos": {
+   "rule": {
+    "policy": "regional",
+    "light": 1.5,
+    "conf": 0.7,
+    "cross": 0.94,
+    "clock": 6,
+    "uncertainty": 0.52,
+    "span": 1.0,
+    "ceiling": 0.09,
+    "margin": -0.6
+   },
+   "total": {
+    "n": 566,
+    "fp": 0,
+    "hit": 529,
+    "mae": 0.19342665100217307,
+    "large": 0
+   },
+   "slow": {
+    "n": 259,
+    "fp": 0,
+    "hit": 242,
+    "mae": 0.2090574478026936,
+    "large": 0
+   },
+   "extra": {
+    "n": 3,
+    "fp": 0,
+    "hit": 3,
+    "mae": 0.16107468168316638,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 3,
+    "fp": 0,
+    "hit": 3,
+    "mae": 0.16107468168316638,
+    "large": 0
+   },
+   "hands": 2,
+   "byClock": [
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.23047973301957173,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.1921253502934531,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.1705604190890758,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.1705604190890758,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.19686696234167034,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16495869839397,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.18134288469126414,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "161": {
+     "n": 0,
+     "fp": 0,
+     "hit": 0,
+     "mae": null,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 6,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.5857754322489422,
+     "large": 2
+    },
+    "respaldo regional insuficiente": {
+     "n": 278,
+     "fp": 6,
+     "hit": 185,
+     "mae": 0.4249055549868248,
+     "large": 17
+    },
+    "incertidumbre de tiempo": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 4,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.14101009070558246,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    }
+   }
+  },
+  "ampliada": {
+   "rule": {
+    "policy": "mixta",
+    "light": 1.0,
+    "conf": 0.7,
+    "cross": 0.94,
+    "clock": 6,
+    "uncertainty": 0.52,
+    "span": 1.0,
+    "ceiling": 0.09,
+    "margin": -0.6
+   },
+   "total": {
+    "n": 574,
+    "fp": 0,
+    "hit": 535,
+    "mae": 0.19577206240132566,
+    "large": 0
+   },
+   "slow": {
+    "n": 266,
+    "fp": 0,
+    "hit": 248,
+    "mae": 0.21080012249829935,
+    "large": 0
+   },
+   "extra": {
+    "n": 11,
+    "fp": 0,
+    "hit": 9,
+    "mae": 0.30699121783458766,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 10,
+    "fp": 0,
+    "hit": 9,
+    "mae": 0.241017764869948,
+    "large": 0
+   },
+   "hands": 10,
+   "byClock": [
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.309906897577556,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.3024390729241333,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.35000167799304494,
+     "large": 1
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.34189936626491285,
+     "large": 1
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.314511300312455,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.35038238758238377,
+     "large": 1
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    {
+     "n": 11,
+     "fp": 0,
+     "hit": 8,
+     "mae": 0.3134100553619217,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 5,
+     "fp": 0,
+     "hit": 4,
+     "mae": 0.360865526329383,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "161": {
+     "n": 3,
+     "fp": 0,
+     "hit": 2,
+     "mae": 0.36311723982801664,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 14,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.45773799604461557,
+     "large": 2
+    },
+    "respaldo regional insuficiente": {
+     "n": 278,
+     "fp": 6,
+     "hit": 185,
+     "mae": 0.4249055549868248,
+     "large": 17
+    },
+    "incertidumbre de tiempo": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 13,
+     "fp": 0,
+     "hit": 11,
+     "mae": 0.29116769447358976,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 11,
+     "fp": 0,
+     "hit": 9,
+     "mae": 0.30699121783458766,
+     "large": 0
+    }
+   }
+  },
+  "conservadora": {
+   "rule": {
+    "policy": "mixta",
+    "light": 1.5,
+    "conf": 0.8,
+    "cross": 0.97,
+    "clock": 6,
+    "uncertainty": 0.48,
+    "span": 0.85,
+    "ceiling": 0.09,
+    "margin": -0.25
+   },
+   "total": {
+    "n": 568,
+    "fp": 0,
+    "hit": 531,
+    "mae": 0.19308992752715456,
+    "large": 0
+   },
+   "slow": {
+    "n": 261,
+    "fp": 0,
+    "hit": 244,
+    "mae": 0.2082048787321512,
+    "large": 0
+   },
+   "extra": {
+    "n": 5,
+    "fp": 0,
+    "hit": 5,
+    "mae": 0.13576368264866384,
+    "large": 0
+   },
+   "extraSlow": {
+    "n": 5,
+    "fp": 0,
+    "hit": 5,
+    "mae": 0.13576368264866384,
+    "large": 0
+   },
+   "hands": 4,
+   "byClock": [
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.1987028262058491,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.17799174876141635,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.19222947900374887,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.17306862225222072,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.18369385600144278,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.18331508307233335,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.17553018550681826,
+     "large": 0
+    }
+   ],
+   "byCampaign": {
+    "149": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.15571793995785832,
+     "large": 0
+    },
+    "155": {
+     "n": 3,
+     "fp": 0,
+     "hit": 3,
+     "mae": 0.16107468168316638,
+     "large": 0
+    },
+    "161": {
+     "n": 1,
+     "fp": 0,
+     "hit": 1,
+     "mae": 0.039876428235961825,
+     "large": 0
+    }
+   },
+   "omit": {
+    "veto anterior": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "seguimiento insuficiente": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "fuera del especialista lento": {
+     "n": 7,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.37593010556103096,
+     "large": 1
+    },
+    "respaldo regional insuficiente": {
+     "n": 220,
+     "fp": 5,
+     "hit": 148,
+     "mae": 0.419320675351201,
+     "large": 12
+    },
+    "incertidumbre de tiempo": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "cruce inestable": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "color final incierto": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "cambio sin confirmar al corregir nivel": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "persistencia insuficiente": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    },
+    "detención o continuación tardía": {
+     "n": 6,
+     "fp": 0,
+     "hit": 6,
+     "mae": 0.12660578850269166,
+     "large": 0
+    },
+    "respaldo neuronal insuficiente": {
+     "n": 5,
+     "fp": 0,
+     "hit": 5,
+     "mae": 0.13576368264866384,
+     "large": 0
+    }
+   }
+  }
+ },
+ "common": [
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 239,
+   "mae": 0.20961974584315682,
+   "large": 0
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 239,
+   "mae": 0.20978749366886906,
+   "large": 0
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 235,
+   "mae": 0.22795957567719174,
+   "large": 1
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 235,
+   "mae": 0.22589217266143433,
+   "large": 1
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 237,
+   "mae": 0.2162147801083347,
+   "large": 1
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 236,
+   "mae": 0.22274336770998276,
+   "large": 1
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 237,
+   "mae": 0.22388595466108652,
+   "large": 1
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 237,
+   "mae": 0.2166776512672386,
+   "large": 1
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 236,
+   "mae": 0.21590445470387568,
+   "large": 0
+  },
+  {
+   "n": 256,
+   "fp": 0,
+   "hit": 231,
+   "mae": 0.2151141301898495,
+   "large": 1
+  }
+ ],
+ "quality": {
+  "slow": {
+   "n": 1425,
+   "fused": {
+    "tail": 0.029940296197582005,
+    "mae": 0.02781188847963392
+   },
+   "corrected": {
+    "tail": 0.030086687851343157,
+    "mae": 0.02728678411967299
+   }
+  },
+  "prior": {
+   "n": 256,
+   "fused": {
+    "tail": 0.013123558077487538,
+    "mae": 0.0167222036429167
+   },
+   "corrected": {
+    "tail": 0.01247872882970515,
+    "mae": 0.015104224861891816
+   }
+  },
+  "controls": {
+   "n": 1992,
+   "fused": {
+    "tail": 0.033063313431470044,
+    "mae": 0.03542156326499621
+   },
+   "corrected": {
+    "tail": 0.03188327534481786,
+    "mae": 0.03416346427011404
+   }
+  }
+ }
+}

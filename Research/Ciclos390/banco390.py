@@ -1,0 +1,283 @@
+"""Banco independiente de 390–394 con intervenciones factoriales dentro de cada mano."""
+
+import json
+import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from hashlib import sha256
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2] / "build" / "ciclos390" / "banco"
+GROUPS = {
+    "examen": range(30501001, 30501013),
+    "replica": range(30502001, 30502013),
+}
+
+
+def cache(tag):
+    if tag not in GROUPS:
+        raise ValueError(tag)
+    return ROOT / "prueba"
+
+
+def inputs(tag):
+    """Tres escenarios de luz, con las mismas posiciones que read(tag)."""
+    import numpy as np
+
+    with np.load(cache(tag) / f"inputs_{tag}.npz", allow_pickle=False) as f:
+        return {k: (f[k + "_x"], f[k + "_v"]) for k in ("std", "minus", "plus")}
+
+
+def profiles(tag):
+    """Observaciones previas a las redes, cotejadas sin usar desenlaces."""
+    import numpy as np
+
+    rows = json.loads((cache(tag) / f"tabla_{tag}.json").read_text())
+    digest = sha256("".join(r["key"] + r["sha"] for r in rows).encode()).hexdigest()
+    with np.load(ROOT / f"perfil_{tag}.npz", allow_pickle=False) as f:
+        assert f["proof"].item() == digest
+        return {k: f[k] for k in f if k != "proof"}
+
+
+def read(*tags):
+    """Lectura para evaluación tras fijar el nuevo modelo. Incluye etiquetas."""
+    result = []
+    for tag in tags or GROUPS:
+        cache(tag)
+        rr = json.loads((ROOT / "prueba" / f"salida_{tag}.json").read_text())
+        reference = json.loads((cache(tag) / f"tabla_{tag}.json").read_text())
+        for r, w in zip(rr, reference, strict=True):
+            assert r["tag"] == tag and r["key"] == w["key"] and r["sha"] == w["sha"]
+        result.extend(rr)
+    return result
+
+
+def verify_identity():
+    """Excluye solapamientos con las 7.784 observaciones de 370 a 388."""
+    import csv
+
+    fields = ("key", "seed", "sha")
+    new = {name: set() for name in fields}
+    for seeds in GROUPS.values():
+        for seed in seeds:
+            rr = json.loads((ROOT / f"meta/{seed}.json").read_text())
+            assert len(rr) == 40
+            for r in rr:
+                assert int(r["seed"]) == seed
+                for name in fields:
+                    new[name].add(str(r[name]))
+    assert len(new["key"]) == 960 and len(new["seed"]) == 24
+    prior = Path(__file__).resolve().parent.parent
+    for filename, n in (
+        ("Ciclos366/Evaluacion370.csv", 4744),
+        ("Ciclos366/Confirmacion370R.csv", 520),
+        ("Ciclos372/Evaluacion376.csv", 840),
+        ("Ciclos378/Evaluacion382.csv", 840),
+        ("Ciclos384/Evaluacion388.csv", 840),
+    ):
+        with (prior / filename).open() as f:
+            for i, old in enumerate(csv.DictReader(f), 1):
+                assert all(old[k] not in new[k] for k in fields)
+            assert i == n
+
+
+def design(seed):
+    """Cuatro estratos cinéticos alrededor de ocho segundos y dos más lentos."""
+    tag = next(k for k, v in GROUPS.items() if seed in v)
+    j = seed - GROUPS[tag].start
+    phase = 2 * int(tag == "replica") + j // 6
+    cell = j % 6
+    low, high = (180, 195, 210, 225, 240, 261, 282)[cell : cell + 2]
+    goal = (low + (high - low) * ((phase + cell) % 4) // 4) / 30
+    limit = (0.12, 0.11, 0.105, 0.101)[(cell + 3 * phase) % 4]
+    amp = (1.1, 2.65)[(phase + cell // 2) % 2]
+    arm = (cell + 2 * phase + phase // 2) % 4
+    return tag, goal, limit, amp, arm
+
+
+def make(seed):
+    import subprocess
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    import banco69
+    import numpy as np
+    from banco323 import g
+    from banco354 import curve
+    from factorial362 import FACTORS, Branch
+
+    dst = ROOT / f"meta/{seed}.json"
+    if dst.exists():
+        return seed
+    tag, goal, limit, amp, arm = design(seed)
+    first = GROUPS[tag].start
+    g.SEEDS = range(first, first + 96)
+    g.setup()
+    b = g.base
+    cfg, h, _, _ = next(b.series(b.NAME, seed))
+    h.baseMaps = {}
+    cfg.update(hand=seed, arm90=arm, exposure81=1.0, crf=18)
+    pos = b.sim.material(h, cfg)[0][0]
+    n = round(cfg["start"] * 30)
+    assert cfg["wave"] and cfg["fps"] == 30
+    t = np.arange(-n, 301) / 30
+    rows = []
+    for family, case in [
+        ("hill", "llega"),
+        ("hill", "detenida"),
+        ("doble", "llega"),
+        ("doble", "detenida"),
+        ("nula", "nula"),
+    ]:
+        stop = case == "detenida"
+        r = dict(
+            cfg,
+            goal=goal if case == "llega" else None,
+            virtual=goal,
+            tissue81=amp,
+            family=family,
+            case="parada" if stop else "lento",
+            mode="brusca" if stop else "completa",
+            soft=0.0,
+            ceiling=limit if stop else 0,
+        )
+        if case == "nula":
+            r.update(case="nulo", mode="nulo", law61="nulo", arm90=arm | 1)
+        _, _, _, d, _ = curve(h, r, t)
+        if stop:
+            assert abs(d.min() - limit) < 1e-6 and d.min() > 0.1
+        elif case == "nula":
+            assert np.max(abs(d)) < 1e-6
+        else:
+            assert np.flatnonzero(d[n:] <= 0.1 + 1e-8)[0] == round(goal * 30)
+        paths = {}
+        for k in FACTORS:
+            name = sha256(f"390.{seed}.{family}.{case}.{k}".encode()).hexdigest()[:24]
+            paths[k] = ROOT / "clips" / (name + ".mp4")
+        r["key"] = paths[FACTORS[0]].stem
+        pipe = Branch(paths, h.rest.shape, n, seed, pos, tag="examen")
+        pipe.rates = sorted({k[-1] for k in FACTORS})
+        cam = b.sim.Shade(r, h)
+        cam.refine = True
+        with patch.object(
+            banco69,
+            "subprocess",
+            SimpleNamespace(PIPE=subprocess.PIPE, Popen=pipe.spawn),
+        ):
+            obs = b.paint(h, r, ROOT / "clips", cam, curve)
+        for k, path in paths.items():
+            light, motion, crf = k
+            rows.append(
+                {
+                    "key": path.stem,
+                    "seed": seed,
+                    "slot": int(stop),
+                    "match": 0,
+                    "band": 2 + int(goal >= 7.5) + int(goal >= 8),
+                    "family": family,
+                    "light": light,
+                    "motion": motion,
+                    "crf": crf,
+                    "contrast": amp,
+                    "glove": bool(obs["glove"]),
+                    "start": n / 30,
+                    "T": r["goal"],
+                    "limit": 1 - limit if stop else None,
+                    "case": case,
+                    "raw": pipe.raw.hexdigest(),
+                    "feed": pipe.feed[k].hexdigest(),
+                    "sha": sha256(path.read_bytes()).hexdigest(),
+                    "latent": np.interp(0.5 + 0.25 * np.arange(38), t, d)
+                    .round(7)
+                    .tolist(),
+                }
+            )
+    tmp = dst.with_suffix(".tmp")
+    tmp.write_text(json.dumps(rows, allow_nan=False))
+    tmp.replace(dst)
+    return seed
+
+
+def renderer():
+    import escenas366 as s
+
+    s.SETS = GROUPS
+    s.B = ROOT
+    s.init()
+
+
+def extract():
+    import capturar354
+
+    capturar354.B = ROOT
+    capturar354.init()
+
+
+def activate():
+    import banco366
+
+    banco366.B = ROOT
+    banco366.SETS = GROUPS
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise ValueError("Se requieren las comprobaciones de identidad")
+    for folder in ("clips", "meta", "base", "fotos"):
+        (ROOT / folder).mkdir(exist_ok=True, parents=True)
+    mode = sys.argv[1]
+    if mode == "render":
+        with ProcessPoolExecutor(8, initializer=renderer) as pool:
+            for tag, seeds in GROUPS.items():
+                for k in pool.map(make, seeds):
+                    print(k, flush=True)
+    elif mode == "capture":
+        import capturar354
+        import serie342
+
+        from cuadros390 import capture
+
+        # Se permite capturar en paralelo al renderizado. Cada mano se escribe
+        # de forma atómica y cada proceso verifica el archivo antes de leerlo.
+        serie342.B = ROOT
+        serie342.SETS = GROUPS
+        # El análisis de color usa una sesión de Metal. Mantenerla en un
+        # único proceso y dedicar el resto a la lectura histórica por CPU.
+        with (
+            ProcessPoolExecutor(1, initializer=extract) as color,
+            ProcessPoolExecutor(2, initializer=extract) as readers,
+        ):
+            for tag in GROUPS:
+                jobs = []
+                for job in serie342.jobs(tag):
+                    jobs.append(color.submit(capturar354.process, ("fotos", job)))
+                    jobs.append(readers.submit(capture, job))
+                for i, f in enumerate(as_completed(jobs)):
+                    f.result()
+                    if i % 60 == 0:
+                        print(tag, i, flush=True)
+        verify_identity()
+    elif mode == "profiles":
+        activate()
+        import banco360
+        import observabilidad360 as o
+        import torch
+        from explorar368 import render
+        from intermedio368 import process
+        from revision370 import verify
+
+        verify()
+        verify_identity()
+        torch.set_num_threads(1)
+        banco360.SETS = GROUPS
+        o.B = ROOT
+        with ProcessPoolExecutor(2, initializer=o.init) as pool:
+            for tag in GROUPS:
+                q = dict(pool.map(o.extract, o.jobs(tag)))
+                (ROOT / f"calidad_{tag}.json").write_text(
+                    json.dumps(q, allow_nan=False)
+                )
+                process(tag)
+                render(tag)
+                print(tag, "ok", flush=True)
+    else:
+        raise ValueError(mode)

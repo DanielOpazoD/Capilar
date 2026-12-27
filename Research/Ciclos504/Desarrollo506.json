@@ -1,0 +1,575 @@
+{
+  "source": {
+    "historico.json": "408ebf642591f441af51ae7e45b89ecda60c82f7f5c2d78b2fc4b226ca05bac9",
+    "Evaluacion502.jsonl": "733a02bc261ccf09475431f6afdd7142c22d7dc7a12b2f8f94599cea6dd0c521",
+    "freno506.py": "b95664e3dc6170378a6a7b0ec4f70183d9ce53ba4f4a37a715e29f53652823f1",
+    "politica502.py": "46e3c5f533a60144851b94f1e273a08c3627b843c060006ee2bf7dba1b01301b"
+  },
+  "rows": {
+    "n": 2592,
+    "hands": 288,
+    "control": 1728,
+    "premature": 0,
+    "short": 141,
+    "before": 279,
+    "target": 282,
+    "later": 162
+  },
+  "existing": 269,
+  "abstained": {
+    "n": 2323,
+    "hands": 288,
+    "control": 1717,
+    "premature": 0,
+    "short": 62,
+    "before": 193,
+    "target": 223,
+    "later": 128
+  },
+  "tracked": {
+    "n": 1222,
+    "hands": 256,
+    "control": 722,
+    "premature": 0,
+    "short": 55,
+    "before": 156,
+    "target": 189,
+    "later": 100
+  },
+  "proposals": {
+    "n": 14,
+    "hands": 12,
+    "control": 0,
+    "premature": 0,
+    "short": 0,
+    "before": 4,
+    "target": 10,
+    "later": 0
+  },
+  "accepted": {
+    "n": 12,
+    "hands": 10,
+    "control": 0,
+    "premature": 0,
+    "short": 0,
+    "before": 0,
+    "target": 12,
+    "later": 0
+  },
+  "bySource": {
+    "490": {
+      "original": {
+        "n": 7,
+        "hands": 5,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 3,
+        "target": 4,
+        "later": 0
+      },
+      "accepted": {
+        "n": 4,
+        "hands": 2,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 4,
+        "later": 0
+      }
+    },
+    "496": {
+      "original": {
+        "n": 4,
+        "hands": 4,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 4,
+        "later": 0
+      },
+      "accepted": {
+        "n": 4,
+        "hands": 4,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 4,
+        "later": 0
+      }
+    },
+    "502": {
+      "original": {
+        "n": 3,
+        "hands": 3,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 1,
+        "target": 2,
+        "later": 0
+      },
+      "accepted": {
+        "n": 4,
+        "hands": 4,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 4,
+        "later": 0
+      }
+    }
+  },
+  "removed": {
+    "n": 4,
+    "hands": 4,
+    "control": 0,
+    "premature": 0,
+    "short": 0,
+    "before": 4,
+    "target": 0,
+    "later": 0
+  },
+  "added": {
+    "n": 2,
+    "hands": 2,
+    "control": 0,
+    "premature": 0,
+    "short": 0,
+    "before": 0,
+    "target": 2,
+    "later": 0
+  },
+  "ablation": {
+    "neither": {
+      "n": 15,
+      "hands": 13,
+      "control": 0,
+      "premature": 0,
+      "short": 0,
+      "before": 3,
+      "target": 12,
+      "later": 0
+    },
+    "onlySD": {
+      "n": 14,
+      "hands": 12,
+      "control": 0,
+      "premature": 0,
+      "short": 0,
+      "before": 2,
+      "target": 12,
+      "later": 0
+    },
+    "onlyConflict": {
+      "n": 13,
+      "hands": 11,
+      "control": 0,
+      "premature": 0,
+      "short": 0,
+      "before": 1,
+      "target": 12,
+      "later": 0
+    },
+    "both": {
+      "n": 12,
+      "hands": 10,
+      "control": 0,
+      "premature": 0,
+      "short": 0,
+      "before": 0,
+      "target": 12,
+      "later": 0
+    }
+  },
+  "sensitivity": {
+    "arrival": {
+      "0.75": {
+        "n": 12,
+        "hands": 10,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 12,
+        "later": 0
+      },
+      "0.8": {
+        "n": 12,
+        "hands": 10,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 12,
+        "later": 0
+      },
+      "0.85": {
+        "n": 10,
+        "hands": 8,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 10,
+        "later": 0
+      },
+      "0.9": {
+        "n": 7,
+        "hands": 6,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 7,
+        "later": 0
+      }
+    },
+    "dispersion": {
+      "0.1": {
+        "n": 4,
+        "hands": 3,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 4,
+        "later": 0
+      },
+      "0.15": {
+        "n": 10,
+        "hands": 9,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 10,
+        "later": 0
+      },
+      "0.2": {
+        "n": 12,
+        "hands": 10,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 12,
+        "later": 0
+      },
+      "0.25": {
+        "n": 12,
+        "hands": 10,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 12,
+        "later": 0
+      },
+      "0.3": {
+        "n": 13,
+        "hands": 11,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 1,
+        "target": 12,
+        "later": 0
+      }
+    },
+    "margin": {
+      "0.25": {
+        "n": 11,
+        "hands": 10,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 11,
+        "later": 0
+      },
+      "0.5": {
+        "n": 12,
+        "hands": 10,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 0,
+        "target": 12,
+        "later": 0
+      },
+      "0.75": {
+        "n": 14,
+        "hands": 12,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 2,
+        "target": 12,
+        "later": 0
+      },
+      "1.0": {
+        "n": 14,
+        "hands": 12,
+        "control": 0,
+        "premature": 0,
+        "short": 0,
+        "before": 2,
+        "target": 12,
+        "later": 0
+      }
+    }
+  },
+  "outside": {
+    "candidates": {
+      "n": 130,
+      "hands": 92,
+      "control": 0,
+      "premature": 0,
+      "short": 0,
+      "before": 39,
+      "target": 91,
+      "later": 0
+    },
+    "vetoedByConflictAlone": {
+      "n": 25,
+      "hands": 23,
+      "control": 0,
+      "premature": 0,
+      "short": 0,
+      "before": 10,
+      "target": 15,
+      "later": 0
+    }
+  },
+  "details": [
+    {
+      "collection": "490",
+      "key": "91e177e5a96ccae07cded323",
+      "seed": 31043001,
+      "crf": 18,
+      "T": 7.966666666666667,
+      "original": true,
+      "veto": true,
+      "score": 0.0,
+      "reason": "la velocidad permite un cruce más temprano",
+      "estimate": 8.387086618994667,
+      "rate": 0.2985595901342638,
+      "sd": 0.09328347327359672
+    },
+    {
+      "collection": "490",
+      "key": "9fce08c583e3e72400f9e5ee",
+      "seed": 31043032,
+      "crf": 0,
+      "T": 8.233333333333333,
+      "original": true,
+      "veto": false,
+      "score": 0.5455798454955649,
+      "reason": "prolongación corroborada",
+      "estimate": 8.229368672141119,
+      "rate": 0.2913298380776596,
+      "sd": 0.09679115406197111
+    },
+    {
+      "collection": "490",
+      "key": "f6c1c63fdb90910bda60fc7c",
+      "seed": 31043032,
+      "crf": 18,
+      "T": 8.233333333333333,
+      "original": true,
+      "veto": false,
+      "score": 0.628643728854978,
+      "reason": "prolongación corroborada",
+      "estimate": 8.481866238088392,
+      "rate": 0.27908131144510595,
+      "sd": 0.08633261129355838
+    },
+    {
+      "collection": "490",
+      "key": "b25bc15a822b350bf92c5134",
+      "seed": 31044006,
+      "crf": 0,
+      "T": 8.2,
+      "original": true,
+      "veto": false,
+      "score": 0.48740458503991974,
+      "reason": "prolongación corroborada",
+      "estimate": 7.933998571304486,
+      "rate": 0.26673014584006133,
+      "sd": 0.15814854658824332
+    },
+    {
+      "collection": "490",
+      "key": "6d420a3a4caae8883ff451e9",
+      "seed": 31044006,
+      "crf": 18,
+      "T": 8.2,
+      "original": true,
+      "veto": false,
+      "score": 0.5095383353798675,
+      "reason": "prolongación corroborada",
+      "estimate": 7.950839487895333,
+      "rate": 0.24949822591797927,
+      "sd": 0.1776027925710976
+    },
+    {
+      "collection": "490",
+      "key": "c7e22d18f104a01253db7990",
+      "seed": 31044012,
+      "crf": 0,
+      "T": 7.533333333333333,
+      "original": true,
+      "veto": true,
+      "score": 0.0,
+      "reason": "relojes neuronales dispersos",
+      "estimate": 7.967965301807036,
+      "rate": 0.18957933196333607,
+      "sd": 0.2607621015548178
+    },
+    {
+      "collection": "490",
+      "key": "76d780fe430012d2495a681a",
+      "seed": 31044031,
+      "crf": 18,
+      "T": 7.866666666666666,
+      "original": true,
+      "veto": true,
+      "score": 0.0,
+      "reason": "la velocidad permite un cruce más temprano",
+      "estimate": 8.08591857662095,
+      "rate": 0.3133848689679329,
+      "sd": 0.11070079246234817
+    },
+    {
+      "collection": "496",
+      "key": "e7ddeeefe5d63f174499ffbd",
+      "seed": 31045012,
+      "crf": 0,
+      "T": 8.366666666666667,
+      "original": true,
+      "veto": false,
+      "score": 0.5292929815301829,
+      "reason": "prolongación corroborada",
+      "estimate": 7.8305391468653225,
+      "rate": 0.19844652766998114,
+      "sd": 0.13595900496124777
+    },
+    {
+      "collection": "496",
+      "key": "bbab4adffea5e427313bf568",
+      "seed": 31046017,
+      "crf": 0,
+      "T": 8.466666666666667,
+      "original": true,
+      "veto": false,
+      "score": 0.7095114469979105,
+      "reason": "prolongación corroborada",
+      "estimate": 8.434812663270764,
+      "rate": 0.28506427036918974,
+      "sd": 0.10098052269793635
+    },
+    {
+      "collection": "496",
+      "key": "29a9593a1ba1329b5e2648c5",
+      "seed": 31046031,
+      "crf": 0,
+      "T": 8.033333333333333,
+      "original": true,
+      "veto": false,
+      "score": 0.5081024016866358,
+      "reason": "prolongación corroborada",
+      "estimate": 8.2124835410905,
+      "rate": 0.28057054788048985,
+      "sd": 0.05982084403452159
+    },
+    {
+      "collection": "496",
+      "key": "1f6dc06e699f232f636b88ce",
+      "seed": 31047007,
+      "crf": 0,
+      "T": 8.433333333333334,
+      "original": true,
+      "veto": false,
+      "score": 0.6161616178647041,
+      "reason": "prolongación corroborada",
+      "estimate": 8.28154124701548,
+      "rate": 0.1666,
+      "sd": 0.12096606720823644
+    },
+    {
+      "collection": "502",
+      "key": "362265f3365dd4af4771ea58",
+      "seed": 31050019,
+      "crf": 0,
+      "T": 8.5,
+      "original": false,
+      "veto": false,
+      "score": 0.7623842399508682,
+      "reason": "prolongación corroborada",
+      "estimate": 8.513685887629103,
+      "rate": 0.27027546467378866,
+      "sd": 0.09185842361344873
+    },
+    {
+      "collection": "502",
+      "key": "7f8f45b3fd4a2161621874ef",
+      "seed": 31050024,
+      "crf": 0,
+      "T": 8.166666666666666,
+      "original": false,
+      "veto": false,
+      "score": 0.6688500436104488,
+      "reason": "prolongación corroborada",
+      "estimate": 8.051799080354549,
+      "rate": 0.2842474734824999,
+      "sd": 0.11331805496602715
+    },
+    {
+      "collection": "502",
+      "key": "3e3e52496232193ade11968d",
+      "seed": 31051007,
+      "crf": 0,
+      "T": 8.466666666666667,
+      "original": true,
+      "veto": false,
+      "score": 0.6285366744805854,
+      "reason": "prolongación corroborada",
+      "estimate": 8.030355587300306,
+      "rate": 0.20243991777932094,
+      "sd": 0.10586148955353616
+    },
+    {
+      "collection": "502",
+      "key": "648024ca21af6aec1388d174",
+      "seed": 31051008,
+      "crf": 18,
+      "T": 7.133333333333334,
+      "original": true,
+      "veto": true,
+      "score": 0.0,
+      "reason": "la red no corrobora el lado tardío",
+      "estimate": 8.117217542547474,
+      "rate": 0.27440244252457563,
+      "sd": 0.2208666226974613
+    },
+    {
+      "collection": "502",
+      "key": "e5ecadcfd8ad74e87ca0e75c",
+      "seed": 31051017,
+      "crf": 0,
+      "T": 8.266666666666667,
+      "original": true,
+      "veto": false,
+      "score": 0.5947174150983643,
+      "reason": "prolongación corroborada",
+      "estimate": 8.17677499436434,
+      "rate": 0.19758458881712013,
+      "sd": 0.12931943931670847
+    }
+  ]
+}

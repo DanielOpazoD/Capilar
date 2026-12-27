@@ -1,0 +1,27 @@
+# Capilar 37 · Final de los rellenos lentos
+
+## Antes de evaluar
+
+Conservar el blanco, el inicio y la magnitud de 36. T90 es el tiempo desde que empieza a retirarse el operador hasta la recuperación del 90 % del tejido del pulpejo presionado. T99 es una aproximación simulada al reposo, sin equivalencia demostrada con el fin percibido. No modificar las apps, abrir la reserva 2.1.5 ni usar archivos personales.
+
+- Comparar 36 y 37 en los mismos MP4. El lector recibe el prefijo visible. El simulador decide dónde cortar y solo el evaluador conoce los tiempos verdaderos. Rehacer seguimiento y registro sin cuadros posteriores. Conservar los fallos de identidad en el denominador. Si el corte no cabe en 40 s, informar su ausencia.
+- Formación en las nueve fuentes de formación de 36. Usar solo desarrollo para elegir ventanas, umbrales y estrategias. Se permite reutilizar el desarrollo de 36. Separar pesos, política y código con huellas antes de puntuar el nuevo examen. La generación de archivos y extracción de observaciones pueden adelantarse.
+- Desarrollo con 120 familias desde 920001. Examen con 240 desde 930001. En cada mano generar un T90 entre 6 y 12 s, equilibrado en tramos de 2 s. Una de cada cuatro añade un T90 de 1 a 6 s. Cada positivo tiene un control sin recuperación local con la misma duración, luz, cámara, operador y dedos vecinos. En examen incluir curvas mixtas no usadas al aprender. Los controles pueden tener cambios en un dedo vecino.
+- Comparación primaria en lentos con 1, 3 y 4,5 s adicionales desde T99. Medir también el escenario exigente con iguales márgenes desde T90. Registrar por separado el resultado a 12 s desde la retirada y en un instante aleatorio de 4 a 18 s independiente del tiempo verdadero. Cortar además 0,5 s antes de cada T90. Redondear hacia abajo al último cuadro disponible.
+- Tensión independiente con 96 familias desde 940001. Reflejos fuertes y otro dedo activo. En cada mano un control, un T90 de 12,2 a 19 s y una recuperación parcial cuyo déficit se estabiliza por encima del 10 %. Ninguna debería recibir cifra a los 6, 9 ni 12 s.
+- Objetivo de más aciertos absolutos con error estrictamente menor de 0,50 s en los lentos y sin nuevas falsas alarmas. Distinguir controles sin recuperación, videos cortados antes de T90 y recuperaciones incompletas. Verificar también si se pierde precisión, aumenta el error entre cifras o se dañan tiempos cortos. Contar cada fallo nuevo aunque desaparezca otro. Comparar con aceptar más casos por simple relajación del límite de dispersión. Mostrar cobertura, aciertos, error absoluto y abstenciones. Reagrupar por mano al estimar incertidumbre. Varias ventanas de un mismo video no son personas distintas.
+- La prueba evalúa lectura de archivos ya cortados. No autoriza una indicación de detener la grabación. Una ganancia sintética no valida uso clínico.
+
+## Ampliación previa a puntuar el examen
+
+En la revisión técnica solicitada a Gemini Neon (gemini-4-neon-xhigh, esfuerzo xhigh) se propuso probar una recuperación que parezca haber acabado durante varios segundos sin que el tejido cruce T90. Se añaden 48 manos de desarrollo desde 950001 y 96 de examen desde 960001. En cada una una recuperación parcial se detiene con déficit de 14 a 30 %, con un control óptico pareado de igual duración. Se prueba a los 12, 16 y 20 s. El color anterior a la presión podrá vetar una nueva lectura si hay discrepancia con el color final. Nunca fija el nivel del 90 % ni el instante de cruce.
+
+Se evalúan un lector de cruce local a varias velocidades y un lector sin acceso al futuro de la serie registrada. Este último aprende el tiempo desde el cruce sin una cota fija de 12,8 s. Se distingue el cruce del 90 % de la estabilización al 99 %. No se considerará segura una ampliación que añada alarmas a 36 en los controles, las recuperaciones parciales o los cortes previos a T90.
+
+## Política cerrada antes de abrir los resultados
+
+Capilar 37 conserva las cifras de 36 sin cambiarlas. Una cifra adicional necesita la misma localización y la misma evidencia de recuperación local, que el cruce haya pasado en las dos redes antiguas y en las dos nuevas, al menos 1,5 s observados después del T90 estimado y concordancia con el color inicial. El reloj candidato debe dar al menos 5,50 s. El origen temporal es siempre el movimiento de retirada. La lectura nueva combina 35 % de la predicción de 36 y 65 % del nuevo lector local (pico nativo, multiescala y cruce de fase). El reloj causal sirve de confirmación. Se exigen concordancia con él cuando hay poco reflejo o evidencia de estabilidad temporal y entre inicializaciones. Umbrales completos en [politica37.py](politica37.py).
+
+- Principal con discrepancia de color de hasta 15 % de la excursión observada. Secundario estricto con hasta 11 %. La banda descriptiva se ajusta con el peor error relativo por mano en desarrollo. No es una calibración independiente.
+- Comparadores diagnósticos sin comprobación inicial y con el simple cambio de dispersión de 0,60 a 0,85 en 36. En desarrollo, relajar la dispersión agregó tres alarmas y omitir el reposo agregó una. El grupo principal agregó 31 cifras y 19 aciertos. El estricto agregó 22 y 15. Ninguno agregó alarmas. Se excluyen los comparadores diagnósticos de la decisión.
+- Comparar incrementos frente a 36. Si algún brazo causa una sola salida indebida nueva, no promoverlo. Informar también cualquier alarma heredada de 36, incluso si ya existía. No reajustar con el examen.

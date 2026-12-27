@@ -16,22 +16,6 @@ struct Forest: Decodable {
     return total / Double(trees.count)
   }
 }
-struct Problem: LocalizedError {
-  let message: String
-  init(_ message: String) { self.message = message }
-  var errorDescription: String? { message }
-}
-struct RGB {
-  var r = 0.0, g = 0.0, b = 0.0
-  static func + (a: Self, b: Self) -> Self { RGB(r: a.r + b.r, g: a.g + b.g, b: a.b + b.b) }
-  static func / (a: Self, k: Double) -> Self { RGB(r: a.r / k, g: a.g / k, b: a.b / k) }
-  func delta(_ other: Self) -> Double { max(abs(r - other.r), abs(g - other.g), abs(b - other.b)) }
-}
-func med(_ v: [Double]) -> Double {
-  if v.isEmpty { return 0 }
-  let s = v.sorted()
-  return (s[s.count / 2] + s[(s.count - 1) / 2]) * 0.5
-}
 struct Trace {
   let rect: CGRect
   let rgb: [RGB]
@@ -41,10 +25,23 @@ struct Clip {
   let traces: [Trace]
   let aspect: Double
   let offset: Double
-  var fine: [Trace] = []
-  var sensor: SensorGrid? = nil
+  var fine: [Trace]
+  var sensor: SensorGrid?
+  let palm: PalmFrames?
+  let step: Double
   var fps: Double { Double(time.count - 1) / time.last! }
-  var step: Double { med(zip(time.dropFirst(), time).map(-)) }
+
+  init(time: [Double], traces: [Trace], aspect: Double, offset: Double,
+       fine: [Trace] = [], sensor: SensorGrid? = nil, palm: PalmFrames? = nil) {
+    self.time = time
+    self.traces = traces
+    self.aspect = aspect
+    self.offset = offset
+    self.fine = fine
+    self.sensor = sensor
+    self.palm = palm
+    step = med(zip(time.dropFirst(), time).map(-))
+  }
 }
 struct Candidate {
   let trace: Int, start: Int, end: Int, onset: Int
@@ -70,16 +67,31 @@ struct NailRoute {
 }
 
 struct PulpTrace {
-  let legacy:[Double],quadrants:[[Double]],worst:Double,gains:[Double]?
+  let sites:[Pulp.Site]
+  let sectorRGB:[[RGB]]
+  var identity: FingerReview?
+  let spatial:SpatialReview
+  let optical:T90.Curve
+  var legacy:[Double] {optical.values}
+  let quadrants:[[Double]],worst:Double,gains:[Double]?
   let control: [CGRect]
   let color: [Double]
   let clipped: [Double]
   let crease: Double
   let hasRest: Bool
+  let restDifference: Double?
   let flags: String
   let earlyConflict:Bool, possibleFlash:Bool, flashSpectrum:Bool, chromatic:Bool, ambiguousLight:Bool, unbalancedMask:Bool, competingTip:Bool, maskSpectrum:Bool
 }
 struct Measurement {
+  // Comparación voluntaria. No altera el cruce, el intervalo ni el CSV.
+  var halfSecondCandidate: Bool? = nil
+  var localConsensus = false
+  var crossingEvidence: CrossingEvidence? = nil
+  var pointSupport: PointSupport.Result? = nil
+  var colorEstimate: ColorEnvelope.Output? = nil
+  var motorReview: MotorReview? = nil
+  var quality: RecoveryQuality? = nil
   var pulp: PulpTrace? = nil
   var nail: NailRoute? = nil
   var recoveredNail = false
@@ -106,8 +118,7 @@ struct Measurement {
     let j=c.end
     guard pulp != nil, j>c.start else {return t[j]}
     let left=percent(j-1),right=percent(j)
-    guard left<90, right>=90, right>left else {return t[j]}
-    return t[j-1]+(t[j]-t[j-1])*(90-left)/(right-left)
+    return T90.interpolate(t[j-1], t[j], left: left, right: right)
   }
   var seconds: Double { end - release }
   func percent(_ i: Int) -> Double { (c.peak - c.smoothed[i]) * 100 / c.amplitude }

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 56 · Luz y tejido</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#142f3e;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#00716a;--amber:#c55821;--muted:#516977;--line:#d2dfe1}
+main,header>div{width:min(1150px,94vw);margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}header>div,.row,.controls,.hero,.section,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{height:66px}.brand{font-size:19px;font-weight:700}.brand svg{height:32px;width:32px;border-radius:9px;background:var(--green)}small,.fine,.label,.note{color:var(--muted);font-size:13px}.tag{border-radius:6px;background:#e5f3ef;padding:6px 11px;color:#09675d;font-size:12px;font-weight:650}.hero{margin:24px 0 18px}.hero h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.3px;line-height:1.15;margin:0 0 7px}p{margin:0;color:var(--muted)}select,button{font:inherit;border-radius:9px;border:1px solid #c9d7da;background:white;color:#183e4a;font-size:14px;font-weight:600;cursor:pointer;min-height:39px;padding:7px 12px}button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #21a4a0;outline-offset:2px}button[aria-pressed=true],#play{background:var(--green);color:white;border-color:var(--green)}
+.box{padding:20px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 6px #183e4a03}.subhead{font-weight:650;letter-spacing:.085em;text-transform:uppercase;font-size:11px;color:#526d78}.modes{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.modes button{min-height:35px;padding:6px 11px;font-size:13px}.modes .subhead{margin-right:6px}
+.workspace{display:grid;grid-template-columns:minmax(300px,38%) 1fr;gap:24px;margin-top:17px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.movie{display:block;background:#112b37;width:100%;max-height:339px;aspect-ratio:9/16;object-fit:contain;border-radius:10px}.title{margin:1px 0 8px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:660}.letter{display:inline-grid;place-items:center;width:23px;height:23px;color:white;background:var(--green);border-radius:6px;font-size:12px;font-weight:bold}.b,.bar.b{background:var(--amber)}.chartbox{min-width:0;display:flex;flex-direction:column;justify-content:space-between}.chartbox h2,.section h2{font-size:18px;letter-spacing:-.4px;margin:0}label{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted);cursor:pointer}input{accent-color:var(--green)}.tools{margin-top:12px;flex-wrap:wrap;gap:6px}.tools #hand{font-size:12px;color:var(--muted)}.legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0 5px}.legend span{display:flex;align-items:center;gap:5px}.bar{width:21px;height:3px;border-radius:1px;display:inline-block;background:var(--green)}.bar.dash{background:none;border:0;border-bottom:2px dashed #233d52}#plot{display:block;cursor:crosshair;width:100%;height:245px;touch-action:pan-y}.explain{min-height:64px;background:#eff5f5;border-radius:10px;padding:12px 14px;font-size:13px;color:#2d5360}.controls{border-top:1px solid #e2eaeb;margin-top:17px;padding-top:16px}#seek{flex:1;min-width:50px}#play{width:120px}output{font-weight:670;font-variant-numeric:tabular-nums;min-width:52px}.section{margin:19px 0 10px;flex-wrap:wrap}.table{padding:0 17px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left;font-size:14px}th{font-size:12px;font-weight:550;color:var(--muted)}th,td{padding:12px 10px}td{border-top:1px solid #e2eaeb}td:first-child,td:nth-child(4){font-weight:650}.ok{color:#006f61}.bad{color:#af4519}.fine{margin:12px 1px 30px}.fine summary{font-weight:650;cursor:pointer}.fine p{margin:9px 0}#hint{font-weight:500;font-size:12px}.foot{font-size:12px;color:var(--muted);padding-bottom:24px}.flag{font-weight:650}
+@media(max-width:850px){.workspace{grid-template-columns:1fr;gap:16px}.pair,.tools{max-width:440px;margin-inline:auto}.movie{max-height:315px}.chartbox h2{font-size:16px}.hero{flex-wrap:wrap}.hero select{width:100%}.tools{margin-top:8px}.section{gap:2px}.explain{min-height:0}#plot{height:220px}.controls{flex-wrap:wrap;gap:8px}#play{width:auto}.modes .subhead{width:100%}.box{padding:13px}.hero p{font-size:14px}header>div{height:56px}}
+@media(max-width:535px){.brand{font-size:16px;gap:7px}.tag{font-size:11px}.controls button{font-size:12px;padding:6px 9px}#seek{order:-1;flex-basis:100%}.legend{gap:8px}.title,.legend{font-size:12px}.hero{margin:18px 0 12px}.chartbox>.row{flex-wrap:wrap;gap:2px}#hint{font-size:11px}.table{padding:0 7px}.subhead{font-size:10px}.movie{max-height:250px}header small{display:none}}
+@media(max-width:650px){
+ .table{overflow-x:visible;padding:8px 13px}table,tbody{display:block;width:100%}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:4px 0 10px}
+ tr+tr{border-top:1px solid var(--line);padding-top:11px}
+ td{display:block;border:0;padding:0;font-size:14px}
+ td::before{display:block;font-size:11px;font-weight:500;color:var(--muted);content:attr(data-name)}
+ td:first-child{grid-column:span 2;font-size:16px}td:last-child{grid-column:span 2}
+}
+</style>
+<header><div><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23 C14 23 12 10 22 10 L27 10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar 56 <small>Laboratorio de óptica</small></div><span class="tag">Simulación · 0 a 10 s</span></div></header>
+<main>
+<div class="hero"><div><h1>¿Qué cambia cuando pasa la luz?</h1><p>Compara dos videos del mismo dedo desde el inicio de la retirada.</p></div><select id="case" aria-label="Caso simulado"></select></div>
+<section class="box">
+<div class="modes" id="modes"><span class="subhead">Comparar</span></div>
+<div class="workspace">
+<div><div class="pair"><div><div class="title"><span class="letter">A</span><span id="nameA"></span></div><canvas class="movie" id="camA" width="360" height="640" aria-label="Video de referencia"></canvas></div>
+<div><div class="title"><span class="letter b">B</span><span id="nameB"></span></div><canvas class="movie" id="camB" width="360" height="640" aria-label="Video de contraste"></canvas></div></div>
+<div class="row tools"><label><input type="checkbox" id="spots" checked>25 puntos seguidos</label><span id="hand"></span></div></div>
+<div class="chartbox"><div class="row"><h2>Color pendiente de recuperar</h2><label><input id="truth" type="checkbox" checked>Mostrar referencia</label></div>
+<div class="legend"><span><i class="bar"></i>Toma A</span><span><i class="bar b"></i>Toma B</span><span><i class="bar dash"></i>Simulador B</span></div>
+<canvas id="plot" aria-label="Fracción de color pendiente estimada al analizar la toma. Usa el control temporal para explorar."></canvas>
+<div class="explain" id="explain"></div></div>
+</div>
+<div class="controls"><button id="play">Reproducir</button><output id="stamp" for="seek">0,00 s</output><input id="seek" type="range" min="0" max="10" step="0.01" value="3" aria-label="Segundos desde el comienzo de la retirada"><button id="peak">Pico de luz</button><button id="end">Ver final</button></div>
+</section>
+<div class="section"><h2>Lectura final del video</h2><span id="hint">El T90 mide el cruce. La emisión indica cuándo se confirmó.</span></div>
+<div class="box table"><table><thead><tr><th>Toma</th><th>T90 simulado</th><th>Capilar 55</th><th>Capilar 56</th><th>Error de 56</th><th>Emisión de 56</th></tr></thead><tbody id="body"></tbody></table></div>
+<details class="fine"><summary>Cómo leer las curvas y las abstenciones</summary>
+<p>La línea muestra una estimación retrospectiva de cuánto del cambio de color queda pendiente. Al bajar al 10 % se habría recuperado el 90 %. El sombreado naranja indica cuándo el modelo detecta más luz en B. Las curvas usan el prefijo de 9,8 s y ayudan a investigar la señal. El lector combina varios relojes y puede abstenerse aunque la línea baje del 10 %.</p>
+<p>El cursor mueve dos grabaciones sincronizadas con la retirada programada. El modelo estima ese inicio por su cuenta. Los puntos marcan la malla principal cuando está disponible y el seguimiento puede equivocarse. Los cambios de cámara se mantienen al modificar la luz. Un guion indica que no hay un tiempo o error calculable. La tabla siempre muestra la decisión final.</p>
+<p>Seleccionamos manos que ilustran aciertos, discrepancias, abstenciones y un falso positivo. La selección es ilustrativa. Consulta el informe para conocer las tasas del examen completo.</p></details>
+<div class="foot">Capilar 56 · Experimento con videos sintéticos. Sin validación clínica.</div>
+</main>
+<script>
+const cases=/*ESCENAS*/;
+const $=id=>document.getElementById(id), sec=t=>t===null?'—':t.toFixed(2).replace('.',',')+' s';
+const modes=[['Luz de ida',0,1],['Luz de vuelta',0,2],['Sentidos opuestos',1,2],['Luz fija',0,3],['Sin relleno',1,4],['Incompleto',1,6],['Dos destellos',4,5]];
+const names=['Sin destello','Luz de ida','Luz de vuelta','Luz fija','Destello de ida','Destello de vuelta','Incompleto','Incompleto'];
+const movies=[document.createElement('video'),document.createElement('video')];
+let pair=[],mode=2,playing=false,begin=0,lim=0;
+const cursor=()=>Number($('seek').value), clip=x=>Math.max(0,Math.min(10,x));
+cases.forEach((c,i)=>$('case').add(new Option('0'+(i+1)+' · '+c.title,i)));
+modes.forEach((m,i)=>{let e=document.createElement('button');e.textContent=m[0];e.onclick=()=>{mode=i;loadCase(false)};$('modes').appendChild(e)});
+function frame(i){
+ let v=movies[i],p=pair[i];if(!p||v.readyState<2||v.seeking)return;
+ let c=$(i?'camB':'camA'),g=c.getContext('2d');g.drawImage(v,0,0,360,640);
+ let age=v.currentTime-p.start;
+ if(!$('spots').checked||!p.motion.length||age<p.motion[0][0]-.02)return;
+ let row=p.motion.reduce((a,b)=>Math.abs(b[0]-age)<Math.abs(a[0]-age)?b:a);
+ if(Math.abs(row[0]-age)>.20)return;
+ g.fillStyle='#fcffef';g.strokeStyle='rgba(0,33,46,.82)';g.lineWidth=1.8;
+ p.grid.forEach(pt=>{g.beginPath();g.arc(4*(pt[0]+row[1]),4*(pt[1]+row[2]),3.2,0,2*Math.PI);g.fill();g.stroke()})
+}
+function sync(i){
+ let v=movies[i],p=pair[i];if(!p||v.readyState<1||v.seeking)return;
+ let t=Math.min(v.duration-0.005,p.start+cursor());if(Math.abs(v.currentTime-t)>.003)v.currentTime=t;else frame(i)
+}
+movies.forEach((v,i)=>{v.preload='auto';v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>sync(i);v.onseeked=()=>{frame(i);sync(i)};v.onloadeddata=()=>sync(i);v.onerror=()=>{$('stamp').textContent='MP4 no disponible'}});
+function plot(){
+ if(!pair.length)return;
+ let c=$('plot'),g=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight,D=window.devicePixelRatio||1;
+ c.width=Math.round(W*D);c.height=Math.round(H*D);g.scale(D,D);
+ let L=40,R=W-15,B=H-30,T=12,xx=v=>L+(R-L)*v/10,yy=v=>B-v*(B-T);
+ function line(x1,y1,x2,y2,color,dash=[]){g.beginPath();g.setLineDash(dash);g.moveTo(x1,y1);g.lineTo(x2,y2);g.lineWidth=1;g.strokeStyle=color;g.stroke();g.setLineDash([])}
+ let [a,b]=pair;
+ let glow=g.createLinearGradient(0,0,W,0);b.t.forEach((t,i)=>glow.addColorStop(Math.min(1,Math.max(0,xx(t)/W)),'rgba(240,153,73,'+(.30*b.shine[i])+')'));
+ g.fillStyle=glow;g.fillRect(L,T,R-L,B-T);g.font='11px -apple-system,Arial';g.textAlign='right';g.fillStyle='#536e79';
+ for(let v of [1,.75,.50,.25,.10,0]){g.fillText(Math.round(v*100)+' %',L-6,yy(v)+4);line(L,yy(v),R,yy(v),v==.1?'#839ca7':'#dfe9e9',v==.1?[3,4]:[])}
+ g.textAlign='center';for(let t=0;t<11;t+=2)g.fillText(t+' s',xx(t),B+18);
+ function curve(s,k,color,dash=[]){
+  g.beginPath();g.strokeStyle=color;g.lineWidth=dash.length?1.6:2.5;g.lineJoin='round';g.setLineDash(dash);
+  s[k].forEach((v,i)=>{if(!i)g.moveTo(xx(s.t[i]),yy(v));else g.lineTo(xx(s.t[i]),yy(v))});g.stroke();g.setLineDash([])
+ }
+ curve(a,'debt','#00716a');curve(b,'debt','#c55821');if($('truth').checked)curve(b,'ref','#263e54',[5,4]);
+ let t=cursor();line(xx(t),T,xx(t),B,'#203844');
+ pair.forEach((s,index)=>{let k=s.t.findIndex(time=>time>=t);if(k<=0)return;
+ let u=(t-s.t[k-1])/(s.t[k]-s.t[k-1]),v=s.debt[k]*u+s.debt[k-1]*(1-u);
+ g.beginPath();g.arc(xx(t),yy(v),4.5,0,Math.PI*2);g.fillStyle=index?'#c55821':'#00716a';g.fill();g.strokeStyle='white';g.lineWidth=1.5;g.stroke()})
+}
+function update(t){$('seek').value=clip(t);$('stamp').textContent=sec(cursor());sync(0);sync(1);plot()}
+function pause(){playing=false;cancelAnimationFrame(lim);$('play').textContent='Reproducir'}
+function loadCase(reset=true){
+ pause();let scene=cases[+$('case').value],prev=cursor();
+ pair=modes[mode].slice(1).map(x=>scene.items[x]);
+ let [a,b]=pair;
+ $('nameA').textContent=names[a.slot];$('nameB').textContent=names[b.slot];
+ document.querySelectorAll('#modes button').forEach((el,j)=>el.setAttribute('aria-pressed',j===mode));
+ $('hand').textContent='Mano '+a.seed+' · '+a.fps+' fps';
+ $('body').innerHTML=pair.map((s,j)=>'<tr><td>'+(j?'B':'A')+' · '+names[s.slot]+'</td><td>'+(s.t90?sec(s.t90):'Sin cruce')+'</td><td>'+(s.prev?sec(s.prev):'Sin cifra')+'</td><td>'+(s.next?sec(s.next):'Sin cifra')+'</td><td class="'+(s.fp||s.err>=.5?'bad':'ok')+'">'+(s.fp?'Falso positivo':sec(s.err))+'</td><td>'+sec(s.at)+'</td></tr>').join('');
+ document.querySelectorAll('#body tr').forEach(tr=>[...tr.cells].forEach((td,i)=>{if(i)td.dataset.name=document.querySelectorAll('thead th')[i].textContent}));
+ let note=mode===6?'En ambas tomas el tejido se mantiene sin cambio. Solo se invierte el destello.':mode===4?'En B el tejido no cambia. El destello recorre el mismo camino que en A.':mode===5?'En B la recuperación queda por debajo del '+(100*(1-b.level)).toFixed(1).replace('.',',')+' %. La luz sigue el mismo recorrido.':mode===2?'La recuperación es idéntica. Solo se invierte el recorrido del destello.':'La recuperación es idéntica. En B se añade un destello '+(mode===3?'fijo.':'móvil.');
+ let detail=(b.slot<4&&a.next&&b.next)?' La diferencia entre las cifras de 56 es de '+sec(Math.abs(a.next-b.next))+'.':'';
+ if(a.fp||b.fp)detail=' El lector heredó una cifra incorrecta pese a la inestabilidad de la huella.';
+ $('explain').textContent=note+detail+' La franja naranja marca la luz estimada en B.';
+ movies.forEach((v,i)=>{v.src=pair[i].file;v.load()});
+ update(reset?b.peak:prev)
+}
+function tick(now){if(!playing)return;let t=(now-begin)/1000;update(t);if(t>=10)pause();else lim=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing){pause();return}if(cursor()>=9.99)update(0);playing=true;begin=performance.now()-1000*cursor();$('play').textContent='Pausar';lim=requestAnimationFrame(tick)};
+$('case').onchange=()=>{mode=[2,2,0,4][+$('case').value];loadCase()};$('seek').oninput=()=>{pause();update(cursor())};
+$('peak').onclick=()=>{pause();update(pair[1].peak)};$('end').onclick=()=>{pause();update(10)};
+$('spots').onchange=()=>{frame(0);frame(1)};$('truth').onchange=plot;
+$('plot').onclick=e=>{let r=$('plot').getBoundingClientRect();pause();update(10*(e.clientX-r.left-40)/(r.width-55))};
+window.addEventListener('resize',plot);loadCase();
+</script>
+</html>

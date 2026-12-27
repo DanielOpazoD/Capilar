@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propagación en el pulpejo · Capilar 55</title>
+<style>
+:root{--ink:#162e3b;--text:#4d6573;--green:#006e61;--line:#d9e3e4;--paper:white;--amber:#a54c16;--mint:#e0f4eb;--blue:#425aa4}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1050px;margin:auto;padding:0 26px}header,.row,.toolbar,.heading,.key,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:66px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;font-weight:750;letter-spacing:-.5px;font-size:19px;gap:10px}.logo svg{width:31px}header>span,.tag{color:var(--green);font-size:12px;font-weight:650;background:var(--mint);border-radius:6px;padding:6px 10px}
+.heading{padding:23px 0 20px}h1,h2,p{margin:0}h1{letter-spacing:-1.4px;font-size:clamp(26px,4vw,34px);line-height:1.15}h2{font-size:17px;font-weight:690;letter-spacing:-.35px}p,.sub{color:var(--text);font-size:14px}.heading p{margin-top:6px}
+button,select{font:inherit;font-weight:590;color:var(--ink);background:white;border:1px solid #bfd0d1;border-radius:8px;padding:9px 14px;cursor:pointer}button:hover,select:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df964d;outline-offset:2px}select{min-width:298px;max-width:100%;text-overflow:ellipsis}button:disabled{opacity:.5;cursor:default}
+.card{border:1px solid var(--line);border-radius:17px;background:white;padding:20px}.stage{display:grid;grid-template-columns:202px 1fr;gap:24px;align-items:start}
+.film{width:100%;height:254px;border-radius:11px;overflow:hidden;background:#1b323b;position:relative;display:flex;justify-content:center}.film canvas{height:100%;max-width:100%}.film output{position:absolute;bottom:8px;left:9px;font-size:13px;background:#0a2331da;color:white;padding:3px 8px;border-radius:5px}
+label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:13px;color:var(--text)}input{accent-color:var(--green);margin:0}aside label{margin-top:11px;color:var(--ink);font-weight:580}aside p{margin-top:5px;font-size:12px}.toolbar{margin:0 0 10px}.tabs{background:#edf3f3;display:flex;border-radius:10px;padding:4px;gap:3px}.tabs button{padding:7px 11px;font-size:13px;border:0;background:transparent}.tabs button[aria-pressed=true],#play{background:var(--green);color:white}
+.key{justify-content:start;flex-wrap:wrap;gap:5px 18px}.key span{font-size:13px;color:var(--text)}.key i{display:inline-block;width:17px;border-top:3px solid var(--green);vertical-align:middle;margin-right:6px}i.ref{border-color:#c26b30}.chart{width:100%;height:186px;display:block;margin:6px 0}.actions{gap:10px}.actions input{min-width:20px;flex:1}.actions button{padding:8px 13px;font-size:14px}.actions output{font-size:14px;width:54px;font-weight:650}
+.chartbox{min-width:0}.note{margin-top:16px;background:#eef6f5;padding:15px 17px;border-radius:10px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.note strong{font-size:16px;white-space:nowrap;color:var(--green)}.note p{color:#314e56}
+.result{margin-top:15px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.tiles div{padding:13px 16px;background:#f2f5f6;border-radius:10px}.tiles div:nth-child(2){background:#e3f4ee;color:#09594e}.tiles small,.clock small{display:block;color:var(--text);font-size:13px}.tiles b{display:block;font-size:25px;letter-spacing:-.6px}.tiles em{display:block;font-size:13px;font-style:normal}#score.bad{background:#fff0e2;color:#973904}.clocks{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:13px 0}.clock{border-left:2px solid #b2cfca;padding:0 9px}.clock b{font-size:17px}.clock small{font-weight:540}details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:610;font-size:14px}footer{padding:17px 0 25px;color:var(--text);font-size:12px}footer a{color:var(--green)}
+@media(max-width:810px){.heading{align-items:stretch;flex-direction:column}.stage{grid-template-columns:155px 1fr;gap:16px}main,header{padding:0 18px}.toolbar{align-items:start;flex-direction:column;gap:6px}.chart{height:165px}.tiles div{padding:11px}.card{padding:16px}.tiles b{font-size:22px}.key{gap:5px 10px}.tag{max-width:60%}}
+@media(max-width:635px){.stage{display:block}.film{height:166px;width:119px;grid-row:span 3}aside{display:grid;grid-template-columns:119px 1fr;gap:6px 14px;margin-bottom:14px;align-items:end}aside label{align-self:end;margin:0}aside p{align-self:start}header{height:54px}.logo{font-size:16px;gap:6px}.logo svg{width:24px}header>span{font-size:10px}.heading{padding:15px 0}.toolbar{align-items:stretch}.tabs button{flex:1}.note{grid-template-columns:1fr;gap:3px}.tiles{grid-template-columns:1fr;gap:7px}.tiles div{display:grid;grid-template-columns:1fr 1fr;align-items:center}.tiles b{text-align:right;font-size:20px}.tiles em{grid-column:span 2}.clocks{grid-template-columns:1fr 1fr}.actions{gap:7px}.actions button{font-size:13px;padding:8px}.chart{height:151px}.actions output{width:46px;font-size:13px}h2{font-size:16px}main,header{padding:0 12px}select{min-width:0;width:100%}.card{padding:12px}.key span{font-size:12px}.tabs button{padding:7px 3px}.row{gap:6px}.heading p{font-size:13px}}
+
+#visits{flex-wrap:wrap;max-width:100%}.tabs button{font-variant-numeric:tabular-nums;white-space:nowrap}
+#evidence{margin:12px 0 0;color:var(--text);font-size:13px}
+.chartbox .toolbar{flex-wrap:wrap;gap:8px}.clocks{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 19px}
+.clock{border:0;padding:0}.clock small{font-size:12px}.clock b{font-size:16px}.clock span{float:right;font-size:12px;margin-top:2px;color:var(--text)}
+.bar{display:block;overflow:hidden;background:#e9efef;border-radius:3px;height:5px;margin:5px 0 3px}.bar i{height:100%;border-radius:3px;background:#7d9fab;display:block}.best .bar i{background:var(--green)}
+.best b,.best small{color:var(--green);font-weight:700}.tiles div{min-width:0}.heading h1{font-size:clamp(24px,3.3vw,32px)}
+#detail{color:var(--text);font-size:13px;line-height:1.48}.tabs button{padding-inline:9px}.note{padding:12px 16px}.note strong{white-space:normal}
+@media (max-width:820px){.clocks{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles b{font-size:20px}}
+@media (max-width:580px){.clocks{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding-inline:6px}aside p{overflow-wrap:anywhere}.row{flex-wrap:wrap}.actions button{font-size:12px;padding:8px 7px}.heading{gap:10px}.note strong{font-size:15px}}
+
+.trial{margin:15px 0 12px;border:1px solid #d4e2e2;border-radius:12px;padding:15px 17px;background:#fff}
+.trial h2{font-size:16px}.trial .row{margin-bottom:11px}.trial .buttons{display:flex;gap:7px}.trial button{font-size:12px;padding:7px 9px}
+.sides{display:grid;grid-template-columns:minmax(100px,1fr) minmax(80px,2fr) minmax(100px,1fr);gap:15px;align-items:center}
+.sides input{min-width:0;width:100%;margin:0}.sides b{display:block;font-size:16px;font-variant-numeric:tabular-nums}.sides small{font-size:12px;color:var(--text)}
+.sides div:last-child{text-align:right}.sides div:first-child b{color:#365b88}.sides div:last-child b{color:var(--green)}
+.trial p{font-size:13px;line-height:1.55;margin:8px 0 0}#hyp{color:var(--ink);font-size:14px;font-weight:620}
+.trial input[type=range]{height:6px;appearance:none;border-radius:8px;cursor:pointer}.trial input[type=range]::-webkit-slider-thumb{appearance:none;background:white;border:2px solid #114c51;width:17px;height:17px;border-radius:50%}
+#evidence{font-size:12px}.tiles em{line-height:1.35}summary{line-height:1.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3176bd;outline-offset:3px}
+@media(max-width:570px){.trial{padding:13px}.trial .row{gap:9px}.sides{grid-template-columns:1fr 1fr;gap:7px}.sides input{grid-area:2/1/3/3;margin:9px 0}.sides b{font-size:14px}.trial p{font-size:12px}}
+
+.ratebox{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:19px;align-items:center;padding:16px 0 0;margin-top:14px;border-top:1px solid #deeaeb}
+.ratebox p{font-size:13px;line-height:1.5;margin-top:6px}.ratebox b,.ratebox output{font-size:13px;display:block;margin:5px 0}
+.ratebox label{display:block;margin:4px 0;color:var(--text)}.ratebox input{width:100%;margin:8px 0}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.map button{min-width:0;border:1px solid transparent;font-size:12px;font-variant-numeric:tabular-nums;border-radius:5px;text-align:center;padding:7px 0}
+.map .active{border:1px solid #073743;box-shadow:0 0 0 1px #073743}.ratebox [hidden]{display:none}
+#patch{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:810px){.ratebox{grid-template-columns:1fr 1fr;gap:12px}.ratebox>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.map button{font-size:10px;padding:6px 0}.map{gap:2px}.ratebox{gap:9px}.ratebox b{font-size:11px}.ratebox p{font-size:12px}}
+@media(max-width:365px){.ratebox{grid-template-columns:1fr}.map button{font-size:12px}}
+.corr{margin:16px 0 14px;background:#eef5f7;padding:15px 18px;border-radius:12px}
+.corr p,#delayText{font-size:13px;color:var(--text);margin-top:5px;line-height:1.5}
+.corr #delta{margin-top:6px;font-weight:650;color:#075e56}
+#extra{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:19px;align-items:center;border-top:1px solid #deeaeb;margin-top:15px;padding-top:14px}
+#extra[hidden]{display:none}#extra p{font-size:13px;margin-top:6px}#extra .map button{font-size:12px;padding:6px 0}#extra b{font-size:13px;display:block;margin:4px 0}
+#extra small{font-size:12px;color:var(--text)}#extra h2{margin-bottom:5px}
+@media(max-width:810px){#extra{grid-template-columns:1fr 1fr;gap:12px}#extra>div:first-child{grid-column:1/-1}}
+@media(max-width:580px){#extra .map button{font-size:10px}#extra{grid-template-columns:1fr}#extra b{font-size:13px}}
+@media(min-width:570px){.heading select{max-width:34%}}
+#challenge{margin:18px 0 12px}#challenge p{font-size:14px;line-height:1.5;max-width:72ch;margin:8px 0}
+#shadePair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 10px}
+#shadePair article{border-radius:12px;background:#f3f7f7;padding:14px;display:grid;grid-template-columns:minmax(86px,122px) 1fr;gap:12px;align-items:center}
+#shadePair video{width:100%;display:block;border-radius:7px;max-height:220px;object-fit:contain;background:#1b323b}
+#shadePair b{font-size:14px;display:block}#shadePair span{display:grid;grid-template-columns:32px 1fr;align-items:center;font-size:13px;margin-top:8px;gap:5px}
+#shadePair i{font:24px/29px -apple-system,system-ui;display:block;text-align:center;color:var(--green)}
+#shadePair span:nth-of-type(2) i{color:var(--amber)}#shadePair span:last-child i{color:#425aa4}
+#challenge output{display:block;font-variant-numeric:tabular-nums}#challenge input{flex:1;min-width:0}
+@media(max-width:720px){#shadePair article{display:block;padding:9px}#shadePair{gap:8px}#shadePair b{margin-top:7px}#shadePair span{font-size:12px;grid-template-columns:24px 1fr}#shadePair i{font-size:22px}#challenge .row{flex-wrap:nowrap}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#006e61"/><path d="M7 22C15 22 13 11 20 11H25" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 55</div><span>Investigación · Simulación</span></header>
+<main><div class="heading"><div><h1>¿Cómo se propaga el cambio de color?</h1><p>Sigue 25 zonas del mismo dedo y compara la señal de color con la luz.</p></div><select aria-label="Video simulado" id="which"></select></div>
+<section class="card"><div class="stage"><aside>
+<div class="film"><canvas id="image" width="360" height="640" aria-label="Fotograma del pulpejo con su centro óptico"></canvas><output id="stamp"></output></div>
+<label><input type="checkbox" id="spot" checked> Centro óptico</label><label><input type="checkbox" id="cell" checked> Parche elegido</label><p id="features"></p></aside>
+<div class="chartbox">
+<div class="toolbar"><h2>Color del pulpejo</h2><div class="tabs" role="group" aria-label="Decisiones desde la retirada" id="visits"></div></div>
+<div class="key"><span><i></i>Cambio de color</span><span><i class="ref"></i>Canal rojo</span><label><input type="checkbox" id="truth" checked> T90 simulado</label><span style="color:#006e61">┊ T90 estimado</span></div>
+<canvas id="plot" class="chart" aria-label="Variación del contraste desde la primera muestra. Eje de tiempo de cero a diez segundos."></canvas>
+<div class="actions"><button id="play">Reproducir</button><input id="seek" type="range" min="0" max="10" step=".001" aria-label="Segundos desde el inicio estimado de la retirada"><output id="clock"></output><button id="end">Ir al corte</button></div>
+</div></div>
+<section class="ratebox" aria-label="Velocidades locales del color">
+<div><h2>¿Dónde cambia el color?</h2>
+<p>Explora los 25 parches del pulpejo. Mueve el tiempo o elige un parche. El cuadrado amarillo lo localiza en el video.</p>
+<label for="rateSeek">Tiempo del video desde la retirada</label>
+<input type="range" id="rateSeek" min="0" max="10" step=".001" aria-label="Tiempo para comparar las zonas">
+<output id="patch"></output><p id="rateRead"></p></div>
+<div><b>Contraste cromático</b><div class="map" id="chroma"></div></div>
+<div><b>Canal rojo relativo</b><div class="map" id="redmap"></div></div>
+</section>
+<section id="extra" hidden>
+<div><h2>¿Qué zona cambia antes?</h2><button id="partner" style="font-size:13px;padding:6px 10px">Cambiar de ejemplo</button><p>Estimación a los 9,8 s, para explorar la toma completa. En azul, zonas adelantadas respecto de la curva común. En naranja, zonas retrasadas. Elige una celda para localizarla.</p>
+<p id="delayText"></p><small>Los desfases corresponden a todo el corte. El brillo y el movimiento pueden desplazar la estimación.</small></div>
+<div><b>Desfase estimado en segundos</b><div id="delays" class="map"></div></div>
+<div><b>Variación del rojo en la toma</b><div id="light" class="map"></div></div>
+</section>
+<div class="note" aria-live="polite"><strong id="action"></strong><p id="explain"></p></div></section>
+<section class="card result"><div class="row"><h2>Lectura a los <span id="at"></span></h2><span class="tag" id="score"></span></div>
+<div class="tiles"><div><small>Capilar 54</small><b id="prev"></b><em id="oldAt"></em></div><div><small>Capilar 55</small><b id="current"></b><em id="mix"></em></div><div><small>T90 del simulador</small><b id="real"></b><em id="comparison"></em></div></div>
+<section class="corr"><h2>Corrección temporal de 55</h2>
+<div id="delta"></div><p id="duo"></p>
+</section>
+<details><summary>Explorar la estimación anterior</summary><section class="trial" aria-label="Comparación de relojes">
+<div class="row"><h2>Cómo se obtuvo la referencia de 54</h2><div class="buttons"><button id="fixed">Probar 45 %</button><button id="reset">Restablecer</button></div></div>
+<div class="sides"><div><small>Mezcla de 53</small><b id="left"></b></div>
+<input type="range" id="ratio" min="0" max="100" step=".01" aria-label="Peso de la malla anatómica en porcentaje">
+<div><small>Malla anatómica</small><b id="right"></b></div></div>
+<p id="hyp" aria-live="polite"></p><p id="why"></p>
+</section>
+</details><p id="evidence"></p>
+<details id="details"><summary>Los diez relojes que alimentan la mezcla de 53</summary><div class="clocks" id="models"></div>
+<p id="detail">Las barras representan el consenso inicial de 53. Su estimación combina ese consenso con la fase y la referencia de 52. La malla de 54 añade una lectura del centro y el borde respecto de zonas de la falange. Los pesos que puedes modificar solo explican la versión anterior. El modelo decide por separado si hay pruebas suficientes para emitirlo. Los índices de apoyo son experimentales.</p>
+</details><details><summary>Cómo leer los mapas de velocidad</summary>
+<p>Experimento auxiliar. La primera malla muestra la caída por segundo del contraste de color de cada parche. La segunda muestra la caída del canal rojo respecto de la falange. El verde indica una caída y el naranja un aumento. Los números usan unidades de contraste logarítmico por segundo. Ambos mapas usan la misma escala de color, limitada a ±5.</p>
+<p>Las celdas siguen la orientación estimada del dedo. El anillo del video corresponde al centro óptico de 53. El centro de esta cuadrícula puede ser distinto. La derivada se suaviza con muestras vecinas del corte seleccionado. Una zona verde puede obedecer al tejido o a cambios de iluminación. Este experimento no autoriza mediciones ni identifica flujo sanguíneo.</p></details>
+<details><summary>Cómo leer el gráfico</summary>
+<p>Los relojes proponen tiempos para el 90 % de recuperación del color. Pueden equivocarse juntos. El verde representa la variación del contraste cromático y el naranja la del canal rojo respecto al inicio visible, en unidades logarítmicas. El rojo puede reflejar cambios de luz. Ninguna línea es un porcentaje de perfusión.</p>
+<p style="margin-top:8px">La barra mueve el fotograma dentro del tramo elegido. La cifra corresponde al corte seleccionado. El eje parte de la retirada estimada por el programa. La línea verde discontinua indica la cifra emitida. La marca violeta del simulador se sitúa según el inicio verdadero y puede diferir ligeramente por el error al detectar la retirada. La cruz localiza el centro estimado en los fotogramas registrados.</p></details>
+</section>
+<section class="card" id="challenge"><h2>¿La dirección estimada sigue al tejido o al reflejo?</h2>
+<p>En los dos videos, el tejido recupera el color en la misma dirección. Solo se invierte el recorrido de la luz. Mueve la barra para comparar el mismo instante de ambos videos.</p>
+<div id="shadePair"></div>
+<div class="row"><input id="shadeTime" aria-label="Tiempo para los dos reflejos" type="range" min="0" max="10" step=".05" value="2.10"><output id="shadeStamp"></output></div>
+<p id="pairedHand"></p>
+<p>La flecha azul resume la secuencia entre vecinos en el corte de 9,8 s. En 34 de 36 manos con seguimiento comparable, este indicador cambió de sentido junto con el reflejo. No es una medición de la dirección de la sangre.</p>
+</section>
+<footer>Ejemplos seleccionados de aciertos y fallos. Su frecuencia aquí no representa el rendimiento global. Uso exclusivo de investigación, sin validación clínica. <span id="identity"></span></footer></main>
+<script>
+const clocks=["Referencia 52","Continuo","Reanudación","Red temporal","Red espacial","Local","Bosque","Ajuste de curva","Dos tramos","Fase"];
+const data=/*DATOS*/;
+const $=id=>document.getElementById(id),v=document.createElement('video'),fmt=x=>x==null?'Sin cifra':x.toFixed(2).replace('.',',')+' s';
+let scene=0,idx=0,playing=false,raf=0,lastTime=0,dt=0;
+const item=()=>data[scene],state=()=>item().states[idx],cursor=()=>+$('seek').value;
+function draw(){
+ const c=$('plot'),r=c.getBoundingClientRect(),w=r.width,h=r.height,d=window.devicePixelRatio||1;
+ if(w<10)return;c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);
+ const a=state(),ex=item(),l=40,t=15,b=h-28,m=w-17,x=z=>l+z/10*(m-l);
+ const vals=a.line.flatMap(p=>p.slice(1)),lo=Math.floor(Math.min(...vals,0)/5)*5,hi=Math.max(5,Math.ceil(Math.max(...vals)/5)*5),y=z=>b-(z-lo)/(hi-lo)*(b-t);
+ function line(pts,col,width=1,dash=[]){g.beginPath();g.lineJoin='round';g.setLineDash(dash);g.strokeStyle=col;g.lineWidth=width;pts.forEach(([u,z],j)=>j?g.lineTo(u,z):g.moveTo(u,z));g.stroke();g.setLineDash([])}
+ g.font='11px -apple-system,system-ui';g.fillStyle='#516979';g.textAlign='right';
+ for(let i=0;i<=4;i++){let n=lo+i/4*(hi-lo);line([[l,y(n)],[m,y(n)]],'#e3ebec');g.fillText(String(+n.toFixed(1)).replace('.',','),l-6,y(n)+4)}
+ g.textAlign='center';for(let i=0;i<=10;i+=2)g.fillText(i+' s',x(i),b+18);
+ if(a.at<10){g.fillStyle='#f0f4f5b8';g.fillRect(x(a.at),t,m-x(a.at),b-t)}
+ for(let [i,col] of [[2,'#bf6a2a'],[1,'#007668']])line(a.line.map(p=>[x(p[0]),y(p[i])]),col,i===1?2.35:1.6);
+ if($('truth').checked&&ex.T&&ex.T+ex.start-ex.onset<=a.at){const pos=x(ex.T+ex.start-ex.onset);line([[pos,t],[pos,b]],'#485ca8',1.6,[4,3]);g.fillStyle='#485ca8';g.fillText('T90',Math.min(pos,m-3),t-4)}
+ if(a.t90){const pt=x(a.t90);line([[pt,t+4],[pt,b]],'#007668',1.4,[2,4]);g.fillStyle='#007668';g.beginPath();g.arc(pt,b-3,3.8,0,2*Math.PI);g.fill()}
+ const u=x(cursor());line([[u,t],[u,b]],'#213c48',1.1);
+ let s=a.line.findLast(p=>p[0]<=cursor());if(s&&cursor()-s[0]<.37){g.beginPath();g.fillStyle='#007668';g.arc(u,y(s[1]),4,0,Math.PI*2);g.fill()}
+}
+function frame(){
+ if(v.readyState<2)return;const c=$('image'),g=c.getContext('2d');g.drawImage(v,0,0,360,640);
+ const t=v.currentTime-item().onset,xy=state().xy.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
+ if($('spot').checked&&Math.abs(t-xy[0])<.36){
+  const [,x,y,r]=xy;g.save();g.translate((x+.5)*4,(y+.5)*4);
+  g.shadowColor='#0d3438';g.shadowBlur=5;g.strokeStyle='#a5ffdb';g.lineWidth=3.6;g.beginPath();g.arc(0,0,r*4,0,Math.PI*2);g.moveTo(-8,0);g.lineTo(8,0);g.moveTo(0,-8);g.lineTo(0,8);g.stroke();g.restore()
+ }
+ const p=state().patch;
+ if($('cell').checked&&p.pos.length&&t>=.58){
+   const [stamp,x,y]=p.pos.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b);
+   if(Math.abs(stamp-t)<.20){
+    const u=(zone%5-2)*.255,vv=(Math.floor(zone/5)-2)*.24;
+    g.save();g.translate((x+.5)*4,(y+.5)*4);g.rotate(p.angle);
+    g.translate(u*p.r*4,vv*p.r*4);
+    g.fillStyle='#ffd35355';g.fillRect(-.4*p.r,-.4*p.r,.8*p.r,.8*p.r);
+    for(const [col,width] of [['#332411',5],['#ffce54',3]]){
+      g.lineWidth=width;g.strokeStyle=col;g.strokeRect(-.4*p.r,-.4*p.r,.8*p.r,.8*p.r)
+    }
+    g.restore()
+   }
+ }
+}
+let zone=12;
+function delays(){
+ const d=item().lag, box=$('extra');
+ box.hidden=!d||state().at<9.79999;
+ if(box.hidden)return;
+ $('partner').textContent=scene===0?'Comparar con el cambio simultáneo':'Volver a la onda';
+ const f=n=>n.toFixed(2).replace('.',',');
+ $('delayText').textContent='Zona elegida · '+f(d.demora[zone])+' s de desfase y '+f(d.brillo[zone])+' de variación del rojo en escala logarítmica.';
+ for(const [k,id] of ['delays','light'].entries()){
+  const area=$(id);
+  if(!area.children.length){
+   for(let i=0;i<25;i++){const b=document.createElement('button');b.onclick=()=>{zone=i;updateGrid();frame()};area.append(b)}
+  }
+  Array.from(area.children).forEach((b,i)=>{
+   const value=(k?d.brillo:d.demora)[i],t=Math.min(1,Math.abs(value)/(k?12:.5));
+   const rgb=(k?[158,55,38]:value>0?[181,75,24]:[47,95,157]).map((x,j)=>Math.round((1-t)*[242,246,248][j]+t*x));
+   b.style.background='rgb('+rgb.join(',')+')';b.style.color=t>.64?'white':'#132d3e';
+   b.textContent=k?value.toFixed(1).replace('.',','):f(value);b.className=zone===i?'active':'';
+   b.setAttribute('aria-pressed',String(zone===i));b.setAttribute('aria-label',(k?'Luz':'Desfase')+', fila '+(1+Math.floor(i/5))+', columna '+(1+i%5)+', '+b.textContent);
+  });
+ }
+}
+function updateGrid(){
+ delays();
+ const a=state();$('rateSeek').max=a.at;$('rateSeek').value=cursor();
+ const samples=a.field;
+ const pos=cursor();
+ const point=samples.length?samples.reduce((p,q)=>Math.abs(p[0]-pos)<Math.abs(q[0]-pos)?p:q):null;
+ const ok=point&&pos>=.6&&Math.abs(point[0]-pos)<.25;
+ const num=z=>(Math.abs(z)<.05?0:z).toFixed(1).replace('.',',');
+ for(const [j,id] of ['chroma','redmap'].entries()){
+  const area=$(id);
+  if(!area.children.length){
+   for(let i=0;i<25;i++){
+    const b=document.createElement('button');b.onclick=()=>{zone=i;updateGrid();frame()};area.append(b)
+   }
+  }
+  Array.from(area.children).forEach((button,i)=>{
+   const value=ok?point[1+j*25+i]:0;
+   const tint=Math.min(1,Math.abs(value)/5);
+   const rgb=(value>0?[0,107,94]:[175,74,17]).map((x,k)=>Math.round((1-tint)*[239,245,246][k]+tint*x));
+   button.style.background='rgb('+rgb.join(',')+')';button.style.color=tint>.65?'white':'#102f40';
+   button.textContent=ok?num(value):'–';button.className=zone===i?'active':'';
+   button.setAttribute('aria-pressed',String(zone===i));
+   button.setAttribute('aria-label',(j?'Rojo':'Contraste')+', fila '+(1+Math.floor(i/5))+', columna '+(1+i%5)+', '+button.textContent);
+  })
+ }
+ $('patch').textContent=(ok?'Muestra '+fmt(point[0]):fmt(pos))+' · Fila '+(1+Math.floor(zone/5))+' · Columna '+(1+zone%5);
+ $('rateRead').textContent=ok?'Color '+num(point[1+zone])+' · Rojo '+num(point[26+zone])+' por segundo. Verde indica caída y naranja aumento.':samples.length?'El registro empieza a los 0,60 s.':'Seguimiento insuficiente para calcular los gradientes.';
+}
+$('rateSeek').oninput=()=>{stop();seek(+$('rateSeek').value)};
+function seek(z){
+ $('seek').value=Math.max(0,Math.min(state().at,z));const s=fmt(cursor());
+ $('stamp').textContent=s;$('clock').textContent=s;draw();updateGrid();
+ if(v.readyState>=1)v.currentTime=cursor()+item().onset;
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Reproducir'}
+function tick(time){
+ if(!playing)return;if(!lastTime)lastTime=time;
+ const step=(time-lastTime)/1000;
+ if(step>.032&&!v.seeking){lastTime=time;dt+=step;seek(dt)}
+ if(dt>=state().at){stop();return}raf=requestAnimationFrame(tick)
+}
+let trial=false;
+function mixture(reset=false){
+ const a=state(),ex=item(),[b,c]=a.mixTimes;
+ if(reset){trial=false;$('ratio').value=a.space*100}
+ const w=trial?+$('ratio').value/100:a.space;
+ const k=Math.round(w*100),z=(1-w)*b+w*c;
+ $('ratio').style.background='linear-gradient(90deg,#365b88 '+(100*w)+'%,#d4e2e2 '+(100*w)+'%)';
+ $('ratio').setAttribute('aria-valuetext',k+' % para la malla anatómica');
+ $('left').textContent=fmt(b)+' · '+(100-k)+' %';$('right').textContent=fmt(c)+' · '+k+' %';
+ let title=trial?'Ensayo manual':a.t90?'Base de 54':'Propuesta sin emitir';
+ const trueNow=ex.T&&ex.start+ex.T<=ex.onset+a.at+.00001;
+ const error=$('truth').checked&&trueNow?' · Error de '+fmt(Math.abs(z-ex.T)):'';
+ $('hyp').textContent=title+' · '+fmt(z)+error;
+ const support='Apoyo de la malla '+a.visible.toFixed(3).replace('.',',')+'. ';
+ $('why').textContent=trial?'Este ensayo solo cambia el reparto. La cifra de 55 se mantiene arriba.':support+(a.visible<.75?'Por debajo de 0,75 se mantiene la referencia de 53.':'La elección de 54 precede a la corrección de 55.')+(!a.t90?' La propuesta no autoriza una cifra.':'');
+}
+$('ratio').oninput=()=>{trial=true;mixture()};
+$('fixed').onclick=()=>{trial=true;$('ratio').value=45;mixture()};
+$('reset').onclick=()=>mixture(true);
+function text(){
+ const ex=item(),a=state(),waiting=a.action==='esperar',shown=$('truth').checked;
+ const score=x=>x.toFixed(2).replace('.',',');
+ $('at').textContent=fmt(a.at);$('action').textContent=waiting?'Seguir observando':a.t90?'T90 estimado':'Sin confirmación';
+ $('explain').textContent=waiting?'Motivo de la espera — '+a.why+'. Elige el siguiente corte para ver qué cambia.':shown?ex.note:'Forma estimada — '+a.phase+'. Decisión — '+a.why+'.';
+ $('mix').textContent=waiting?'Pendiente de otra lectura':a.mix||a.why;
+ const early=ex.prevAt!=null&&ex.prevAt>a.at+.0001;
+ $('prev').textContent=early?'Pendiente':fmt(ex.prev);
+ $('oldAt').textContent=early?'Sin cifra en este corte':ex.prevAt!=null?'A los '+fmt(ex.prevAt):'Sin confirmación';
+ const diff=a.t90-a.previous;
+ $('delta').textContent=a.t90?'Referencia de 54 · '+fmt(a.previous)+'   →   Ajuste '+(diff>0?'+':'')+fmt(diff)+'   →   Resultado · '+fmt(a.t90):'Sin corrección emitida en este corte';
+ $('duo').textContent='El reloj de propagación propuso '+fmt(a.wave[0])+' y el de fase '+fmt(a.wave[1])+'. El modelo estima cuánto corregir la referencia según el posible sesgo y la evidencia de una pausa. Una propuesta interna no confirma el cruce.';
+ $('current').textContent=waiting?'Pendiente':fmt(a.t90);
+ mixture(!trial);$('real').textContent=shown?(waiting&&(!ex.T||ex.start+ex.T>ex.onset+a.at)?'Aún sin cruce':ex.T?fmt(ex.T):'Sin cruce'):'Oculto';
+ $('comparison').textContent=shown&&a.t90&&ex.error!=null?'Error absoluto de '+fmt(ex.error):'Referencia del simulador';
+ $('score').textContent=waiting?'En espera':!shown?'Lectura simulada':ex.fp?'Falso positivo':!a.t90?'Abstención':ex.hit?'Error menor de 0,50 s':'Error de 0,50 s o más';
+ $('score').className='tag'+(shown&&!waiting&&a.t90&&!ex.hit?' bad':'');
+ $('evidence').textContent='Apoyo al cierre '+score(a.power)+(a.at<9.8?'  ·  Confianza actual '+score(a.conf)+'  ·  Ganancia esperada al esperar '+score(a.change):'  ·  Último control')+(a.sectors!=null?'  ·  Desde la primera visita, avance en '+a.sectors+' de 4 sectores':'');
+ $('models').replaceChildren();clocks.forEach((s,i)=>{
+  const v=document.createElement('div');v.className='clock'+(a.expert===i?' best':'');
+  const percent=a.weights[i]*100;
+  v.innerHTML='<small>'+s+'</small><b>'+fmt(a.clocks[i])+'</b><span>'+Math.round(percent)+' %</span><div class="bar"><i style="width:'+percent+'%"></i></div>';$('models').append(v)});
+ $('features').textContent=ex.fingers+' dedos · '+(ex.glove?'con guante':'sin guante')+(ex.reflection?' · reflejo':'')+'. Forma estimada — '+a.phase+'.';
+ $('identity').textContent='Mano '+ex.hand+' · '+ex.fps+' fps · '+ex.id+'.';draw()
+}
+function pick(i){
+ stop();idx=i;trial=false;const visits=$('visits');visits.replaceChildren();
+ item().states.forEach((s,j)=>{const b=document.createElement('button');b.textContent=fmt(s.at);b.setAttribute('aria-pressed',j===idx?'true':'false');b.setAttribute('aria-label','Decisión '+(j+1)+' a los '+fmt(s.at));b.onclick=()=>pick(j);visits.append(b)});
+ $('seek').max=state().at;text();seek(state().at)
+}
+let target=null;
+function load(keep=false){stop();target=keep===true?cursor():null;if(keep!==true)zone=12;scene=+$('which').value;idx=item().states.length-1;v.src=item().file;v.load();pick(idx)}
+$('partner').onclick=()=>{$('which').value=String(scene===0?1:0);load(true)};
+data.forEach((x,i)=>$('which').add(new Option(String(i+1).padStart(2,'0')+' · '+x.title,i)));
+v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>{seek(target??state().at);target=null};v.onseeked=frame;v.onloadeddata=frame;v.onerror=()=>{$('features').textContent='El navegador no pudo abrir el video MP4.'};
+$('which').onchange=load;$('seek').oninput=()=>{stop();seek(cursor())};
+$('end').onclick=()=>{stop();seek(state().at)};$('truth').onchange=text;$('spot').onchange=frame;$('cell').onchange=frame;
+$('play').onclick=()=>{if(playing){stop();return}dt=cursor()>state().at-.02?0:cursor();seek(dt);lastTime=0;playing=true;$('play').textContent='Pausar';raf=requestAnimationFrame(tick)};
+const lightTest=/*LUZ*/;
+for(const [j,a] of lightTest.pair.entries()){
+ const panel=document.createElement('article'), film=document.createElement('video'), info=document.createElement('div');
+ film.muted=true;film.playsInline=true;film.preload='auto';film.src=a.file;
+ film.setAttribute('aria-label',j?'Reflejo opuesto':'Reflejo paralelo');
+ film.onloadedmetadata=()=>film.currentTime=a.t0+(+$('shadeTime').value);
+ const arrow=(t,label)=>'<span><i aria-hidden="true" style="transform:rotate('+t+'rad)">→</i>'+label+'</span>';
+ info.innerHTML='<b>'+(j?'Luz en contra':'Luz a favor')+'</b>'+arrow(lightTest.orientation,'Onda simulada')+arrow(lightTest.orientation+j*Math.PI,'Reflejo')+arrow(a.angle,'Indicador óptico');
+ panel.append(film,info);$('shadePair').append(panel);
+}
+$('pairedHand').textContent='Mano '+lightTest.hand+' · T90 programado de '+fmt(lightTest.T)+' en ambas tomas. El sentido estimado se invierte al cambiar la luz.';
+$('shadeTime').oninput=()=>{
+ const t=+$('shadeTime').value;$('shadeStamp').textContent=fmt(t);
+ document.querySelectorAll('#shadePair video').forEach((film,i)=>{if(film.readyState>=1)film.currentTime=lightTest.pair[i].t0+t});
+};
+$('shadeTime').oninput();
+window.onresize=draw;load();
+</script></body></html>

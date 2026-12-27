@@ -1,0 +1,11 @@
+# Condiciones de promoción para 642
+
+Se mantienen el origen en la retirada del operador y el 90 % del tejido. La hora posterior a 8 s nunca es un resultado permitido. La red extendida aprende de estos cruces durante el entrenamiento. Un control sin cruce y una llegada posterior a 8 s se contabilizan por separado.
+
+El ajuste de los árboles y el contraste de pares usa j636. La elección de reglas en desarrollo puede consultar k636 y d630, además de j636. Los perfiles de Swift de 627 y 629 son históricos. La fuente personal, h635 y la reserva 2.1.5 quedan al margen. No se examina el rendimiento de e642, f642 o swift642 hasta haber fijado candidatos y pesos.
+
+Para cada uno de los seis bancos completos de 2.048 familias, una cifra nueva en un control, una anticipación nueva o más de 5 ms de incremento del error absoluto medio en las tomas comunes excluyen al candidato. Se conserva el [criterio de 633](../Ciclos630/Criterio633.md), incluida la comparación por identidad. La exposición de base, los cambios de procesado y la deriva cromática tienen el mismo peso en cada réplica. Los remuestreos de familias para U2 mantienen juntas sus tres exposiciones. Es un intervalo descriptivo, sin corrección por selección de candidatos ni incertidumbre por la diferencia entre el simulador y la realidad.
+
+Como comprobación adicional se generan 96 perfiles sintéticos nuevos desde el número 98.000. Pasan por el código Swift de captura, se conservan en el denominador los fallos de entrada y se comparan con 636 al leer las mismas señales. Las alarmas y anticipaciones nuevas de esta serie vetan una promoción. Para conservar el balance histórico, sus demás métricas se informan por separado y no se mezclan con las seis celdas del simulador. Entre quienes superen todos los vetos se elige el mayor U2 medio que supere a 636, desempata el menor aumento del error común. Si nadie mejora se mantiene el lector de partida.
+
+Se informarán por separado los 6–8 s, 7,5–8 s, la procedencia de las cifras adicionales, los falsos positivos que persisten, los cambios de reloj y los cambios de admisión. Las curvas programadas son verdades del simulador. Las similitudes entre controles y llegadas no justifican reinterpretar los controles como llegadas.

@@ -1,0 +1,7 @@
+# Capilar 486 · Contraste con cobertura fija
+
+El ajuste elegido después de ver las pruebas 484 se aplica sin cambios a las manos nuevas. El lector 478R aporta el conjunto de decisiones y el instante de emisión. El módulo `fijo484.fixed` de la ronda anterior puede mover como máximo 0,30 s una cifra. Conserva cada abstención, cada lado de 8 s, cada control con resultado y cada emisión prematura. El comparador primario es 478R y también se publica 484R.
+
+Los 16 casos de desarrollo quedan fuera del análisis de confirmación. Se reserva el examen de 32 manos, una réplica de otras 32 y una última confirmación de 32 manos. En las tres series se contarán aciertos de cifra con error estrictamente menor de 0,5 s sobre las 108 ocasiones con 7,5 ≤ T90 < 8. Se informarán el error absoluto medio sobre las mismas cifras, la diferencia de aciertos y los casos que empeoran. Se exige como evidencia favorable menor error agregado y más aciertos sin cambios de cobertura. Se publicarán también el rendimiento por serie y lo ocurrido fuera de banda.
+
+La evaluación conjunta incluye además las 108 recuperaciones con 8 ≤ T90 ≤ 8,5. Una categoría prolongada correcta es útil, pero no recibe un tiempo inventado. La confianza se describirá remuestreando manos dentro de las tres series, preservando las copias de cada mano. Esta prueba usa datos simulados retrospectivos y no aporta validación clínica. Una política de ampliación se fijará por separado utilizando solo las manos de desarrollo y los bancos históricos.

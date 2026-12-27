@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 496 · Medición retrospectiva</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#143344;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1120px,94%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid #ccd9d9}header strong{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.6px}
+header svg{width:32px}.badge{padding:5px 10px;background:#e4eded;color:#365266;border-radius:6px;font-weight:600;font-size:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(31px,4.4vw,46px);line-height:1.1;letter-spacing:-1.9px;margin:10px 0 12px}h2{font-size:22px;letter-spacing:-.7px;margin-bottom:5px}.intro{display:grid;gap:20px;grid-template-columns:1fr auto;align-items:end;margin:32px 0 22px}
+p,small{color:#476277}small{font-size:13px}label,.cap{display:block;font-size:12px;color:#466278;font-weight:650;letter-spacing:.15px}.cap{text-transform:uppercase;color:#007562;letter-spacing:1.4px}
+.filters{display:flex;gap:12px}select,button{background:white;color:#16364a;font:inherit;font-size:14px;border:1px solid #bfd0d6;border-radius:8px;padding:10px 9px;cursor:pointer;max-width:100%}select{width:100%;display:block;margin-top:5px;font-weight:550}button:hover{background:#e2f3ef}button:focus-visible,select:focus-visible{outline:3px solid #2793aa}
+article{background:white;border:1px solid #dce5e7;border-radius:17px;padding:24px;margin:16px 0}.flex{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:13px;color:#436077;margin:21px 0 12px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.h{background:#007463}.l{background:#66c4ae}.m{background:#f0bd68}.w{background:#d66548}.f{background:#8e3e73}.a{background:#e6edef}
+.bar{display:grid;align-items:center;grid-template-columns:154px 1fr 120px;gap:14px;margin:14px 0}.bar b{font-size:14px}.bar strong{text-align:right;font-size:15px}.track{display:flex;height:23px;overflow:hidden;border-radius:5px}.bar.emph{color:#006654}.bar:last-child{border-top:1px dashed #ccd8dd;padding-top:13px}
+.insight{background:#eef6f5;padding:14px 16px;color:#204b50;border-radius:9px;font-size:14px}
+.wrap{overflow-x:auto;margin:16px 0 10px}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px;border-bottom:1px solid #dfebed}th{color:#516779;font-size:13px;font-weight:550}th:first-child,td:first-child{padding-left:6px;text-align:left;font-weight:650}tr.best{background:#eef8f5;color:#006558;font-weight:650}
+.twocol{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}.caseNav{display:flex;align-items:end;gap:7px;margin-top:18px}.caseNav label{min-width:0;flex:1}.caseNav button{width:44px;font-size:18px;padding:7px}
+#chart{width:100%;display:block;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}#summary{font-size:14px}.note{margin-top:14px}details{font-size:14px;color:#415970}summary{cursor:pointer;font-weight:650;color:#17394b}details p{margin:10px 0}
+footer{margin:20px 0 42px;font-size:13px;color:#476277}.empty{padding:26px 0}.compare{border-left:3px solid #007463;padding-left:13px;margin-bottom:18px}.compare:last-child{border-color:#b55732}.compare b,.compare small{display:block;margin-bottom:3px}
+@media(max-width:930px){.intro,.twocol{grid-template-columns:1fr}.filters label{flex:1;min-width:0}.intro{margin-top:22px}}
+@media(max-width:610px){article{padding:15px;border-radius:13px}.bar{grid-template-columns:1fr auto;gap:5px;margin:13px 0}.track{grid-row:2;grid-column:1/-1;height:18px}.bar strong,.bar b{font-size:14px}.legend{font-size:12px;gap:6px 12px}select{font-size:13px}h2{font-size:20px}header strong{font-size:17px}.badge{font-size:11px}p{font-size:14px}.intro{gap:14px}.filters{gap:8px}header{padding:15px 0}.twocol{gap:10px}.caseNav button{width:37px}}
+.flex{margin-bottom:8px}.guide{display:none} @media(max-width:900px){.guide{display:block;font-size:12px;margin-top:10px;color:#477383}.wrap{margin-top:4px} th:first-child,td:first-child{position:sticky;left:0;background:white;box-shadow:2px 0 #e8eeee} tr.best td:first-child{background:#eef8f5}}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin-top:20px}
+.stat{padding:14px 16px;border-radius:12px;background:#eff5f5;border-top:3px solid #007463}
+.stat small{display:block;line-height:1.35}.stat b{font-size:27px;display:block;letter-spacing:-1px}
+.stat:last-child{border-color:#536f82}
+.switch{display:flex;gap:5px;background:#eff4f5;border-radius:10px;padding:4px}
+.switch button{border:0;background:transparent;font-weight:650;font-size:13px;padding:8px 12px}
+.switch button[aria-pressed="true"]{color:#fff;background:#006d5d}
+.tip{font-size:13px;color:#476277;margin-top:12px;line-height:1.5}
+ol{padding-left:22px}li{margin:5px 0}#probe{margin-top:17px}
+.callout{background:#133549;color:white;padding:21px;border-radius:13px}
+.callout h3{font-size:17px;line-height:1.3;margin:0 0 8px}.callout p{color:#dcebed;font-size:14px}
+.callout strong{color:#94e3ca}.callout .small{border-top:1px solid #476678;margin-top:15px;padding-top:12px;font-size:13px}
+#decision{font-weight:550;max-width:660px}
+#panelTitle{margin-bottom:16px}
+.chartLegend{display:flex;gap:16px;color:#405e70;font-size:12px;flex-wrap:wrap}
+.chartLegend span::before{content:"";display:inline-block;width:14px;height:3px;margin:0 4px 3px 0;background:var(--accent)}
+#lens{padding-top:10px}
+@media(max-width:660px){.trio{grid-template-columns:1fr;gap:6px}.stat{padding:10px 13px;border-left:3px solid #007463;border-top:none}.stat b{display:inline;font-size:22px;margin-right:12px}.stat small{display:inline;font-size:12px}.switch{width:100%}.switch button{flex:1;padding:9px 3px}.intro{margin-bottom:12px}.filters label{font-size:12px}.callout{padding:15px}.caseNav button{padding:7px 4px}.hero{padding:0}}
+#recall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 12px}
+.timebox{background:#f0f5f5;padding:15px;border-radius:10px;font-size:13px;color:#425f70}
+.timebox b{display:block;font-size:24px;line-height:1.2;color:#133549;margin:7px 0}
+.timebox small{display:block;font-size:12px}
+.loss{margin:10px 0;background:#d8e4e5;border-radius:8px;height:7px;overflow:hidden}
+.loss i{display:block;background:#467a90;height:100%}
+@media(max-width:660px){#recall{grid-template-columns:1fr 1fr;gap:7px}.timebox{padding:11px}}
+#audit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+#audit label{display:block;margin-bottom:14px;min-width:0}
+#audit>div{min-width:0}#diagnosis{margin:0}
+#diagnosis p{margin-top:6px;font-size:14px}
+@media(max-width:720px){#audit{grid-template-columns:1fr;gap:3px}}
+</style>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006e61"/><path d="M6 21 C16 21 12 10 23 10 H26" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg>Capilar 496</strong><span class="badge">Simulación · Investigación</span></header>
+<main>
+<div class="intro"><div class="hero"><div class="cap">Laboratorio de recuperación del color</div><h1>Medir ahora, confirmar después</h1><p id="sample"></p></div>
+<div class="filters"><label>Distribución de tiempos<select id="group"><option value="">Las tres series</option><option value="examen">Concentrada</option><option value="replica">Amplia</option><option value="extra">Cerca del límite</option></select></label><label>Condición<select id="filter"></select></label></div></div>
+<article>
+<div class="flex" id="panelTitle"><h2>Resultados por método</h2><div class="switch" id="range" role="group" aria-label="Tiempos del simulador"><button data-key="all" aria-pressed="true">Todos</button><button data-key="band" aria-pressed="false">7,5–8,5 s</button><button data-key="out" aria-pressed="false">Fuera de la banda</button></div></div>
+<p id="counts"></p>
+<div class="trio"><div class="stat"><label>Cobertura útil de 496</label><b id="utility"></b><small id="gain"></small></div><div class="stat"><label>Error absoluto medio</label><b id="error"></b><small id="pairs"></small></div><div class="stat"><label>Falsos positivos en controles</label><b id="fp"></b><small id="new"></small></div></div>
+<p class="tip" id="allTime"></p>
+<div class="legend" id="legend"></div><div id="bars"></div>
+<p class="insight" id="contrast"></p>
+<p class="tip">Una cifra es útil si el cruce real ocurre antes de 8 s y el error es menor de 0,5 s. A partir de 8 s cuenta como acierto el aviso «≥8 s». Las barras incluyen todas las recuperaciones de la selección.</p>
+</article>
+<article>
+<div class="flex"><h2>El cruce y su confirmación</h2><span class="badge">Muestras cada 0,5 s</span></div>
+<p>Explora qué ocurre en el pulpejo después de un posible cruce del 90 %. Cada paso muestra cuánta evidencia aporta observar un poco más.</p>
+<div class="caseNav"><label>Posibles cruces ópticos y controles de las mismas manos<select id="case"></select></label><button id="prev" aria-label="Toma anterior">‹</button><button id="next" aria-label="Toma siguiente">›</button></div>
+<div id="lens">
+<div class="twocol">
+<div><div class="switch" id="probe" role="group" aria-label="Tiempo adicional"><button data-step="0" aria-pressed="false">Al cruzar</button><button data-step="1" aria-pressed="false">+0,5 s</button><button data-step="2" aria-pressed="false">+1 s</button><button data-step="3" aria-pressed="true">+1,5 s</button></div><svg id="chart" role="img" aria-label="Déficit óptico estimado del pulpejo frente a la referencia del 10 %"></svg>
+<div class="chartLegend"><span style="--accent:#007463">Déficit óptico</span><span style="--accent:#b96232">Cruce propuesto</span><span style="--accent:#547b94">Último cuadro de la ventana</span></div></div>
+<div id="review" class="callout"></div>
+</div>
+<div id="summary" class="insight note"></div>
+<p class="tip">El gráfico parte de la retirada estimada y presenta las muestras disponibles, con huecos donde falta señal. Para interpolar un plazo se usa el primer cuadro que lo cubre. Los botones explican el análisis retrospectivo. La toma completa interviene en el registro y la decisión final.</p>
+</div><p class="tip" id="empty"></p>
+</article>
+<article>
+<div class="flex"><h2>Mirar atrás al segundo ocho</h2><span class="badge">Red de detección · Análisis de probabilidad</span></div>
+<p>Con las mismas recuperaciones, la red estima si el color ya había cruzado el 90 % a los 8 s. Cambia cuánto puede observar después. El error de Brier mide la diferencia cuadrática media entre esa probabilidad y lo ocurrido. Cero indica una predicción perfecta.</p>
+<div id="recall"></div>
+<p id="direction" class="insight"></p>
+<p class="tip">Se cuentan aquí las recuperaciones con retirada detectada, incluidas las que quedaron sin lectura final. Se considera alcanzado un T90 de exactamente 8 s. Para informar el resultado, esa misma duración se clasifica como ≥8 s. Las etapas de registro pueden utilizar toda la toma.</p>
+</article>
+<article>
+<h2>Precisión y cobertura</h2><p id="denom"></p>
+<span class="guide">Desliza la tabla para ver todas las columnas →</span><div class="wrap"><table><thead><tr><th>Lector</th><th>Respuestas</th><th>Aciertos / cifras &lt;8 s reales</th><th>Error solo &lt;8 s</th><th>≥8 s acertados</th><th>Lado erróneo</th><th>Sin lectura</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="tip">En esta tabla se calcula el error de las cifras emitidas cuando el T90 real era inferior a 8 s. La tarjeta superior incluye también las cifras emitidas por error en recuperaciones prolongadas. Una abstención o una clasificación equivocada no recibe un tiempo ficticio.</p>
+</article>
+<article>
+<h2>Falsos positivos y errores de lado</h2><p id="safe"></p>
+<span class="guide">Desliza la tabla para ver todas las columnas →</span><div class="wrap"><table><thead><tr><th>Lector</th><th>Detención</th><th>Sin blanqueo</th><th>Prematuros</th><th>FP nuevos</th><th>Lados erróneos nuevos</th></tr></thead><tbody id="faults"></tbody></table></div>
+<p class="tip">Las columnas de errores nuevos comparan cada video con 489T. Un falso positivo es una respuesta en un control o una emisión prematura. Los controles se emparejan por mano y codificación con la recuperación seleccionada.</p>
+</article>
+<article>
+<h2>Revisar las decisiones</h2>
+<p>Busca, entre las tomas seleccionadas, los casos que explican los cambios de rendimiento.</p>
+<div id="audit"><div>
+<label>Tipo de decisión<select id="issue">
+<option value="f">Falso positivo de 496</option>
+<option value="gain">Acierto útil ganado frente a 489T</option>
+<option value="loss">Acierto útil perdido frente a 489T</option>
+<option value="w">Lado equivocado de 8 s</option>
+<option value="m">Error de al menos 0,5 s</option>
+<option value="a">Recuperación sin lectura</option>
+<option value="flag">Alerta óptica exploratoria</option>
+</select></label>
+<label id="inspectLabel"><span id="amount"></span><select id="record"></select></label>
+</div>
+<div id="diagnosis" class="insight" aria-live="polite"></div></div>
+<p class="tip">El déficit es la fracción de color que queda por recuperar. Un valor del 10 % corresponde al T90. Las alertas ópticas se investigaron después de evaluar las dos primeras series. No modifican el resultado del lector.</p>
+</article>
+<article><details><summary>Qué se está probando</summary>
+<p>478R es la referencia, 484R aporta un filtro alternativo y 489T corrige el tiempo de las emisiones de 478R. La versión 490 también revisa las abstenciones. 496T aísla la corrección puntual sobre las decisiones de 489T. 496 incorpora la confirmación tras el cruce, la estimación de incertidumbre y la persistencia de la misma zona del tejido.</p>
+<p>El control «Hacia 7,75 s» toma las cifras de 478R de 6,5 s en adelante y las desplaza como máximo 0,30 s hacia ese punto. Ayuda a detectar mejoras debidas a una concentración de los tiempos de prueba.</p>
+<p>Se probaron 96 manos nuevas. Cada una proporciona tres desenlaces y tres versiones del mismo video. Cada serie contiene 32 manos. En la primera, 24 pertenecen a la banda, en la segunda 8 y en la última 16. Las condiciones de luz, anatomía y movimiento también varían.</p>
+</details></article><footer id="decision"></footer></main>
+<script>
+const {rows,adopt}=__DATA__
+const $=id=>document.getElementById(id)
+const names=['478R','484R','489T · Referencia','490','496T · Tiempo','496 · Completo','Hacia 7,75 s']
+const labels={h:'Cifra acertada',l:'≥8 s acertado',m:'Error ≥0,5 s',w:'Lado erróneo',f:'Falso positivo',a:'Sin lectura'}
+const filters=[['Todas',()=>true],['RGB conservado',r=>!r.crf],['CRF 18',r=>r.crf===18],['CRF 28',r=>r.crf===28],['Con guante',r=>r.glove],['Sin guante',r=>!r.glove],['Otro dedo cambia',r=>r.neighbor],['Con movimiento',r=>r.motion],['Contraste bajo',r=>r.contrast===1.1]]
+const fmt=(n,d=2)=>n==null?'—':n.toFixed(d).replace('.',',')
+const sec=v=>v==null?'—':fmt(v)+' s'
+const share=(k,n)=>n?fmt(100*k/n,1)+' %':'—'
+const count=(k,n)=>k+' / '+n
+const crf=r=>r.crf?'CRF '+r.crf:'RGB'
+const timed=r=>r.T?sec(r.T):r.case==='detenida'?'Detención al '+fmt(r.limit*100,1)+' %':'Sin blanqueo'
+const main=r=>r.codes[5]==='a'?'Sin lectura':r.values[5]==null?'≥8 s':sec(r.values[5])
+const change=n=>n>0?'+'+n:String(n)
+let cases=[],selected=[],issues=[],scope='all',step=3
+filters.forEach(([name],i)=>$('filter').add(new Option(name,i)))
+$('legend').innerHTML=Object.entries(labels).map(([k,v])=>'<span><i class="'+k+'"></i>'+v+'</span>').join('')
+function draw(){
+ const tag=$('group').value
+ const batch=rows.filter(r=>(!tag||r.tag===tag)&&filters[+$('filter').value][1](r))
+ const rr=batch.filter(r=>r.T&&(scope==='all'||r.band===(scope==='band')))
+ const trials=rr.filter(r=>r.at8)
+ const loss=[0,1,2,3].map(j=>trials.length?trials.reduce((s,r)=>s+(r.at8[j]-Number(r.T<=8+1e-7))**2,0)/trials.length:null)
+ $('recall').innerHTML=loss.map((v,i)=>'<div class="timebox">Hasta '+fmt(8+i*.5,1)+' s<b>'+fmt(v,3)+'</b><div class="loss"><i style="width:'+(100*v)+'%"></i></div><small>'+(i?'+'+fmt(i*.5,1)+' s de contexto':'Sin tiempo adicional')+'</small></div>').join('')
+ const delta=loss[3]-loss[0]
+ $('direction').textContent=trials.length?'En '+trials.length+' recuperaciones, al añadir 1,5 s de contexto el error '+(Math.abs(delta)<.0005?'apenas cambió':(delta<0?'bajó':'subió')+' en '+fmt(Math.abs(delta),3))+'. El instante evaluado sigue siendo el mismo.':'No hay casos para calcular el error.'
+ const ids=new Set(rr.map(r=>r.seed))
+ const pool=batch.filter(r=>ids.has(r.seed))
+ selected=pool;listIssues()
+ const stops=pool.filter(r=>r.case==='detenida'),blank=pool.filter(r=>r.case==='nula')
+ const under=rr.filter(r=>r.T<8).length
+ $('sample').textContent='T90 desde la retirada del operador · Prueba con '+new Set(rows.map(r=>r.seed)).size+' manos simuladas'
+ $('counts').textContent=ids.size+' manos seleccionadas · '+rr.length+' recuperaciones · '+(pool.length-rr.length)+' controles'
+ $('denom').textContent=under+' recuperaciones antes de 8 s y '+(rr.length-under)+' desde los 8 s.'
+ $('safe').textContent='El lector evaluó '+stops.length+' detenciones y '+blank.length+' casos sin blanqueamiento en esta selección.'
+ let bars=[],tab=[],faults=[],good=[],maes=[]
+ for(const [i,name] of names.entries()){
+  const n=(list,code)=>list.filter(r=>code.includes(r.codes[i])).length
+  const newErrors=code=>pool.filter(r=>r.codes[i]===code&&r.codes[2]!==code).length
+  const score=n(rr,'hl'),points=n(rr,'hm'),skip=n(rr,'a')
+  const mae=points?rr.reduce((s,r)=>s+('hm'.includes(r.codes[i])?Math.abs(r.values[i]-r.T):0),0)/points:null
+  good.push(score);maes.push(mae)
+  const row=values=>'<tr class="'+(i===5?'best':'')+'">'+[name,...values].map(s=>'<td>'+s+'</td>').join('')+'</tr>'
+  const sizes=Object.keys(labels).map(k=>[k,n(rr,k)])
+  const track=sizes.map(([k,v])=>'<span class="'+k+'" style="width:'+(rr.length?100*v/rr.length:0)+'%" title="'+labels[k]+' · '+v+'"></span>').join('')
+  bars.push('<div class="bar '+(i===5?'emph':'')+'"><b>'+name+'</b><div class="track" role="img" aria-label="'+sizes.map(([k,v])=>labels[k]+' '+v).join(', ')+'">'+track+'</div><strong>'+score+'/'+rr.length+' · '+share(score,rr.length)+'</strong></div>')
+  tab.push(row([count(rr.length-skip,rr.length),count(n(rr,'h'),points),mae==null?'—':fmt(mae,3)+' s',count(n(rr,'l'),rr.length-under),n(rr,'w'),skip]))
+  faults.push(row([count(n(stops,'f'),stops.length),count(n(blank,'f'),blank.length),n(rr,'f'),newErrors('f'),newErrors('w')]))
+  if(i===5){
+   $('utility').textContent=share(score,rr.length)
+   $('gain').textContent=change(score-good[2])+' aciertos frente a 489T'
+   const numeric=rr.filter(r=>r.values[i]!=null)
+   const allMAE=numeric.length?numeric.reduce((s,r)=>s+Math.abs(r.values[i]-r.T),0)/numeric.length:null
+   const mistaken=numeric.filter(r=>r.T>=8).length
+   $('error').textContent=allMAE==null?'—':fmt(allMAE,3)+' s'
+   $('pairs').textContent=numeric.length+' cifras en recuperaciones'
+   $('allTime').textContent=numeric.length?'De las '+numeric.length+' cifras en recuperaciones, '+mistaken+' correspondían a un T90 de 8 s o más y debieron ser avisos de prolongación. El error incluye esas cifras. Los controles no tienen un T90 para comparar.':'No se emitieron cifras en las recuperaciones de esta selección.'
+   $('fp').textContent=count(n(stops,'f')+n(blank,'f'),stops.length+blank.length)
+   $('new').textContent=newErrors('f')+' FP nuevos frente a 489T'
+  }
+ }
+ $('bars').innerHTML=bars.join('')
+ $('table').innerHTML=tab.join('')
+ $('faults').innerHTML=faults.join('')
+ $('contrast').textContent=!rr.length?'No hay datos en esta selección.':'De '+rr.length+' recuperaciones, 489T acertó en '+good[2]+', 496 en '+good[5]+' y la regla de 7,75 s en '+good[6]+'. Cambia la distribución de tiempos para revisar si se mantiene la diferencia.'
+ cases=pool.filter(r=>r.points).sort((a,b)=>Number(!!b.confirmed)-Number(!!a.confirmed)||Number(b.codes[2]!==b.codes[5])-Number(a.codes[2]!==a.codes[5])||a.seed-b.seed||a.crf-b.crf)
+ $('case').replaceChildren(...cases.map((r,i)=>new Option(r.seed+' · '+crf(r)+' · '+timed(r),i)))
+ for(const el of ['prev','next','case'])$(el).disabled=!cases.length
+ $('lens').hidden=!cases.length
+ $('empty').textContent=cases.length?'':'Ninguna curva óptica propuso un cruce en esta selección. Puedes ampliar los filtros.'
+ $('decision').textContent=(adopt?'El candidato cumplió las condiciones experimentales.':'Se conserva la referencia de investigación. El lector 496 no cumplió todos los criterios de promoción.')+' Evaluación retrospectiva con videos simulados. Sin validación clínica.'
+ preview()
+}
+function listIssues(){
+ const issue=$('issue').value,ok=c=>'hl'.includes(c)
+ issues=selected.filter(r=>{
+   const v=r.codes[5],previous=r.codes[2]
+   if(issue==='gain')return ok(v)&&!ok(previous)
+   if(issue==='loss')return ok(previous)&&!ok(v)
+   if(issue==='flag')return !!r.flag
+   return issue===v&&(issue!=='a'||!!r.T)
+ })
+ $('amount').textContent='Toma · '+issues.length+' en la selección'
+ $('record').replaceChildren(...issues.map((r,i)=>new Option(r.seed+' · '+crf(r)+' · '+timed(r),i)))
+ $('record').disabled=!issues.length
+ $('inspectLabel').hidden=!issues.length
+ inspect()
+}
+function inspect(){
+ const r=issues[+$('record').value]
+ if(!r){$('diagnosis').textContent='No hay tomas de este tipo en la selección.';return}
+ const view=k=>r.codes[k]==='a'?'Sin lectura':r.values[k]==null?'≥8 s':sec(r.values[k])
+ const gap=v=>v==null?'sin dato':fmt(100*v,1)+' %'
+ $('diagnosis').innerHTML='<b>Simulador · '+timed(r)+'</b><p>489T · '+view(2)+' &nbsp; 496 · '+view(5)+'</p><p>Déficit final por zonas · '+gap(r.residual[0])+'<br>Con luz corregida · '+gap(r.residual[1])+'</p><p>Ventana · '+r.whyWindow+'<br>Tejido · '+r.why+'<br>Decisión · '+r.action+'</p>'+(r.flag?'<p><b>Alerta · </b>'+r.flag+'</p>':'')
+}
+$('issue').onchange=listIssues
+$('record').onchange=inspect
+function preview(){
+ const r=cases[+$('case').value]
+ if(!r)return
+ const p=r.candidate, check=step?r.checkpoints[step-1]:null
+ const limit=step&&check.through?check.through:Math.min(9.5,Math.ceil(2*(p+.5*step)-1e-7)/2)
+ const a=Math.max(.5,Math.floor(p-2)),b=Math.min(10,Math.ceil(p+2))
+ const points=r.points.map((y,i)=>[(i+1)/2,y]).filter(([x])=>x>=a&&x<=b)
+ const values=points.filter(d=>d[1]!=null).map(d=>d[1])
+ const hi=Math.max(15,...values.map(v=>Math.ceil(v/5)*5)),lo=Math.min(5,...values.map(v=>Math.floor(v/5)*5))
+ const width=Math.max(294,Math.round($('chart').getBoundingClientRect().width)),height=236
+ const X=t=>42+(width-67)*(t-a)/(b-a),Y=y=>height-34-(height-63)*(y-lo)/(hi-lo)
+ let svg='<text x="3" y="16" fill="#496573">Déficit estimado del color (%)</text>'
+ for(const y of [lo,10,hi])svg+='<line x1="42" x2="'+(width-21)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="'+(y===10?'#779397':'#d6e4e8')+'"/><text x="33" y="'+(Y(y)+4)+'" text-anchor="end" fill="#496573">'+fmt(y,0)+'</text>'
+ for(let x=Math.ceil(a);x<=b;x++)svg+='<text x="'+X(x)+'" y="'+(height-10)+'" text-anchor="middle" fill="#496573">'+x+' s</text>'
+ for(const [x,color] of [[limit,'#547b94'],[p,'#b96232']])svg+='<line x1="'+X(x)+'" x2="'+X(x)+'" y1="24" y2="'+(height-33)+'" stroke="'+color+'" stroke-width="1.6" stroke-dasharray="4 3"/>'
+ let last=null
+ for(const [x,y] of points){
+   if(y==null||x>limit+1e-6){last=null;continue}
+   if(last)svg+='<line x1="'+last[0]+'" y1="'+last[1]+'" x2="'+X(x)+'" y2="'+Y(y)+'" stroke="#007463" stroke-width="2.8"/>'
+   svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.6" fill="#007463"><title>'+sec(x)+' · '+fmt(y,1)+' %</title></circle>'
+   last=[X(x),Y(y)]
+ }
+ svg+='<circle cx="'+X(p)+'" cy="'+Y(10)+'" r="4.5" fill="#b96232"/>'
+ $('chart').setAttribute('viewBox','0 0 '+width+' '+height)
+ $('chart').innerHTML=svg
+ const status=check?(check.ok?'Hay avance concordante.':check.reason+'.'):'Aún falta comprobar la persistencia.'
+ const reached=r.confirmed!=null&&r.confirmed<=p+.5*step+1e-6
+ const evidence=reached?'La primera ventana válida termina a los '+sec(r.confirmed)+'. El cruce óptico se mantiene en '+sec(p)+'.':'La confirmación también exige revisar el final de la toma.'
+ const flags=r.risk.options.map(x=>({sin_cruce:'sin cruce',antes:'antes de 8 s',prolongado:'≥8 s'})[x]).join(' / ')||'sin opción concluyente'
+ $('review').innerHTML='<h3>Cruce propuesto · <strong>'+sec(p)+'</strong></h3><p>'+status+' '+evidence+'</p><p class="small">Opciones tras la calibración de la toma completa<br><strong>'+flags+'</strong></p>'
+ $('summary').innerHTML='<b>Resultado final de 496 · '+main(r)+'</b><br>'+r.outcome[0].toUpperCase()+r.outcome.slice(1)+'. El simulador indica '+timed(r).toLowerCase()+'. '+(r.duplicate?'Existe otra película idéntica con distinto desenlace.':'')+' Diferencia entre el origen estimado y el programado de '+sec(r.offset)+'.'
+}
+for(const b of document.querySelectorAll('#range button'))b.onclick=()=>{scope=b.dataset.key;for(const v of b.parentNode.children)v.setAttribute('aria-pressed',v===b);draw()}
+for(const b of document.querySelectorAll('#probe button'))b.onclick=()=>{step=+b.dataset.step;for(const v of b.parentNode.children)v.setAttribute('aria-pressed',v===b);preview()}
+$('group').onchange=$('filter').onchange=draw
+$('case').onchange=preview
+for(const [id,dir] of [['prev',-1],['next',1]])$(id).onclick=()=>{if(!cases.length)return;$('case').selectedIndex=($('case').selectedIndex+dir+cases.length)%cases.length;preview()}
+window.addEventListener('resize',preview)
+draw()
+</script>
+</body></html>

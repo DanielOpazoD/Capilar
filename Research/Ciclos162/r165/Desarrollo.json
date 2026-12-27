@@ -1,0 +1,2442 @@
+{
+ "gate": "independent/both/conflict",
+ "clock": "raw/free/0.45",
+ "baseline": {
+  "all": {
+   "total": 8384,
+   "valid": 1731,
+   "fp": 0,
+   "new": 0
+  },
+  "slow": {
+   "total": 2542,
+   "valid": 282,
+   "fp": 0,
+   "new": 0
+  },
+  "recent": {
+   "total": 4290,
+   "valid": 775,
+   "fp": 0,
+   "new": 0
+  },
+  "recentSlow": {
+   "total": 1816,
+   "valid": 211,
+   "fp": 0,
+   "new": 0
+  }
+ },
+ "chosen": {
+  "pooled": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0
+   }
+  },
+  "held": {
+   "all": {
+    "total": 8384,
+    "valid": 1766,
+    "fp": 0,
+    "new": 0
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 289,
+    "fp": 0,
+    "new": 0
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 803,
+    "fp": 0,
+    "new": 0
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 219,
+    "fp": 0,
+    "new": 0
+   }
+  },
+  "cut": 6.388773196715274,
+  "vetoed": 14
+ },
+ "tests": {
+  "independent/late/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1720,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 774,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1730,
+     "fp": 2,
+     "new": 1
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 283,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 779,
+     "fp": 2,
+     "new": 1
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 213,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 2.687328748324968,
+   "vetoed": 14
+  },
+  "independent/late/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1716,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 773,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1726,
+     "fp": 2,
+     "new": 1
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 282,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 778,
+     "fp": 2,
+     "new": 1
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 2.687328748324968,
+   "vetoed": 18
+  },
+  "independent/joint/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1772,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 299,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 811,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 227,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1784,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 298,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 816,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 226,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 5.0644124986365595,
+   "vetoed": 14
+  },
+  "independent/joint/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1768,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 298,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 810,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 226,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1780,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 297,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 815,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 225,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 5.0644124986365595,
+   "vetoed": 18
+  },
+  "independent/both/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1759,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 288,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 801,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 218,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1766,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 289,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 803,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 219,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.388773196715274,
+   "vetoed": 14
+  },
+  "independent/both/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1755,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 287,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 800,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 217,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1762,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 288,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 802,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 218,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.388773196715274,
+   "vetoed": 18
+  },
+  "independent/prior/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1757,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 290,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 801,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 220,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1757,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 289,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 802,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 219,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.397548446791468,
+   "vetoed": 14
+  },
+  "independent/prior/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1753,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 289,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 800,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 219,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1753,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 288,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 801,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 218,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.397548446791468,
+   "vetoed": 18
+  },
+  "independent/clean/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1724,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 777,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1731,
+     "fp": 2,
+     "new": 2
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 282,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 2,
+     "new": 2
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 1.1905292267161567,
+   "vetoed": 14
+  },
+  "independent/clean/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1720,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 776,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1727,
+     "fp": 2,
+     "new": 2
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 780,
+     "fp": 2,
+     "new": 2
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 1.1905292267161567,
+   "vetoed": 18
+  },
+  "corroborated/late/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1728,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 778,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1730,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 779,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 2.20967478969666,
+   "vetoed": 14
+  },
+  "corroborated/late/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1724,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 777,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1726,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 778,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 2.20967478969666,
+   "vetoed": 18
+  },
+  "corroborated/joint/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1735,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 284,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 213,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1749,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 285,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 786,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 213,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 5.013059368872901,
+   "vetoed": 14
+  },
+  "corroborated/joint/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1731,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 283,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 780,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1745,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 284,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 785,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 5.013059368872901,
+   "vetoed": 18
+  },
+  "corroborated/both/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1736,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 782,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1740,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 282,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 784,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.311179686407237,
+   "vetoed": 14
+  },
+  "corroborated/both/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1732,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1736,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 783,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.311179686407237,
+   "vetoed": 18
+  },
+  "corroborated/prior/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1729,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 779,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1732,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 780,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.299922443210723,
+   "vetoed": 14
+  },
+  "corroborated/prior/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1725,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 778,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1728,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 779,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.299922443210723,
+   "vetoed": 18
+  },
+  "corroborated/clean/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1739,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 782,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1740,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 782,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 0.4923816860992767,
+   "vetoed": 14
+  },
+  "corroborated/clean/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1735,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1736,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 0.4923816860992767,
+   "vetoed": 18
+  },
+  "strict/late/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1728,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 778,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1730,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 779,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 2.1969608024331757,
+   "vetoed": 14
+  },
+  "strict/late/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1724,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 777,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1726,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 778,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 2.1969608024331757,
+   "vetoed": 18
+  },
+  "strict/joint/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1735,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 284,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 213,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1749,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 285,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 786,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 213,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 5.008744903475439,
+   "vetoed": 14
+  },
+  "strict/joint/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1731,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 283,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 780,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1745,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 284,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 785,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 5.008744903475439,
+   "vetoed": 18
+  },
+  "strict/both/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1737,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 282,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 783,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1742,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 282,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 785,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 212,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.298456189417461,
+   "vetoed": 14
+  },
+  "strict/both/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1733,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 782,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1738,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 784,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.298456189417461,
+   "vetoed": 18
+  },
+  "strict/prior/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1730,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 780,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1733,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.287904124053189,
+   "vetoed": 14
+  },
+  "strict/prior/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1726,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 779,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1729,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 780,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 6.287904124053189,
+   "vetoed": 18
+  },
+  "strict/clean/conflict": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1739,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 782,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1740,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 281,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 782,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 211,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 0.4798692144035835,
+   "vetoed": 14
+  },
+  "strict/clean/doubt": {
+   "pooled": {
+    "all": {
+     "total": 8384,
+     "valid": 1735,
+     "fp": 0,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 0,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "held": {
+    "all": {
+     "total": 8384,
+     "valid": 1736,
+     "fp": 1,
+     "new": 0
+    },
+    "slow": {
+     "total": 2542,
+     "valid": 280,
+     "fp": 0,
+     "new": 0
+    },
+    "recent": {
+     "total": 4290,
+     "valid": 781,
+     "fp": 1,
+     "new": 0
+    },
+    "recentSlow": {
+     "total": 1816,
+     "valid": 210,
+     "fp": 0,
+     "new": 0
+    }
+   },
+   "cut": 0.4798692144035835,
+   "vetoed": 18
+  }
+ },
+ "clocks": {
+  "frozen": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1528,
+    "large": 46,
+    "mae": 0.2566451599820227,
+    "bias": 0.0692126811235352
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 253,
+    "large": 8,
+    "mae": 0.25108918999318747,
+    "bias": -0.015805239950733508
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 695,
+    "large": 22,
+    "mae": 0.2677599847927718,
+    "bias": 0.07290673276768184
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 192,
+    "large": 5,
+    "mae": 0.2475198217391331,
+    "bias": -0.03712050472704109
+   }
+  },
+  "instant": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1046,
+    "large": 237,
+    "mae": 0.526509515018705,
+    "bias": 0.47370645642357745
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 206,
+    "large": 18,
+    "mae": 0.4001050293636037,
+    "bias": 0.29903473855115753
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 472,
+    "large": 116,
+    "mae": 0.5290596069722044,
+    "bias": 0.4710647430501786
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 158,
+    "large": 13,
+    "mae": 0.3906635031277867,
+    "bias": 0.29337409255223046
+   }
+  },
+  "delayed": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1179,
+    "large": 192,
+    "mae": 0.4515025223907986,
+    "bias": 0.34876261667570363
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 223,
+    "large": 12,
+    "mae": 0.3305952213128683,
+    "bias": 0.16666734861353225
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 541,
+    "large": 96,
+    "mae": 0.45917089622315027,
+    "bias": 0.3489449924088426
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 169,
+    "large": 10,
+    "mae": 0.3318292823378481,
+    "bias": 0.16787608047866326
+   }
+  },
+  "restored": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1115,
+    "large": 254,
+    "mae": 0.5147068949475544,
+    "bias": 0.418586315560764
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 218,
+    "large": 15,
+    "mae": 0.35792975282368966,
+    "bias": 0.20826871610269343
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 513,
+    "large": 121,
+    "mae": 0.5176704350410838,
+    "bias": 0.4120843701093053
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 167,
+    "large": 12,
+    "mae": 0.3630178792160689,
+    "bias": 0.20542784325109834
+   }
+  },
+  "raw/free/0.45": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1534,
+    "large": 44,
+    "mae": 0.253414338612175,
+    "bias": 0.04009946535831219
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 7,
+    "mae": 0.2530087926100823,
+    "bias": -0.04542936890381082
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 694,
+    "large": 20,
+    "mae": 0.265627828938685,
+    "bias": 0.04371703287488378
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 4,
+    "mae": 0.2511773255364576,
+    "bias": -0.06680679846004764
+   }
+  },
+  "raw/guard/0.45": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1531,
+    "large": 47,
+    "mae": 0.2542730698403637,
+    "bias": 0.04927158338874569
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 8,
+    "mae": 0.2517384869925731,
+    "bias": -0.017272421109990502
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 694,
+    "large": 23,
+    "mae": 0.2661566340686806,
+    "bias": 0.05540421103150933
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 5,
+    "mae": 0.24819793093470152,
+    "bias": -0.038699132814196575
+   }
+  },
+  "raw/free/0.8": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1533,
+    "large": 46,
+    "mae": 0.25290545469398357,
+    "bias": 0.01745585309647212
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 249,
+    "large": 8,
+    "mae": 0.25706860163635326,
+    "bias": -0.06847035808953762
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 689,
+    "large": 21,
+    "mae": 0.2658939669895571,
+    "bias": 0.02101393295826309
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 188,
+    "large": 5,
+    "mae": 0.25654126035203934,
+    "bias": -0.0898961380301638
+   }
+  },
+  "raw/guard/0.8": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1531,
+    "large": 48,
+    "mae": 0.2537943239817926,
+    "bias": 0.033761840706131654
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 8,
+    "mae": 0.25224349576987304,
+    "bias": -0.018413562011634837
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 692,
+    "large": 23,
+    "mae": 0.2658537497207932,
+    "bias": 0.041791138570041825
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 5,
+    "mae": 0.24872534919792139,
+    "bias": -0.03992695465976195
+   }
+  },
+  "raw/free/1.0": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1533,
+    "large": 47,
+    "mae": 0.2532693138303895,
+    "bias": 0.004516646089706348
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 249,
+    "large": 8,
+    "mae": 0.2598791126442487,
+    "bias": -0.08163663762423862
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 689,
+    "large": 21,
+    "mae": 0.2665724904784839,
+    "bias": 0.008040733005908393
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 188,
+    "large": 5,
+    "mae": 0.2601801664565229,
+    "bias": -0.10309004635594449
+   }
+  },
+  "raw/guard/1.0": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1531,
+    "large": 48,
+    "mae": 0.25399282362204045,
+    "bias": 0.024899130601780773
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 8,
+    "mae": 0.25253207221404445,
+    "bias": -0.01906564252686016
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 692,
+    "large": 23,
+    "mae": 0.2659935214708604,
+    "bias": 0.03401224002063182
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 5,
+    "mae": 0.24902673106261847,
+    "bias": -0.04062856714294216
+   }
+  },
+  "adaptive/free/0.45": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1533,
+    "large": 46,
+    "mae": 0.2534923246082412,
+    "bias": 0.039849492882325116
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 7,
+    "mae": 0.2524223106720116,
+    "bias": -0.045993275251922684
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 690,
+    "large": 21,
+    "mae": 0.2656542081619679,
+    "bias": 0.043567450538716336
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 4,
+    "mae": 0.2500545922993899,
+    "bias": -0.06714965195772298
+   }
+  },
+  "adaptive/guard/0.45": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1529,
+    "large": 49,
+    "mae": 0.2544421169882328,
+    "bias": 0.049193486306752826
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 8,
+    "mae": 0.2515980085248761,
+    "bias": -0.01702185288390368
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 690,
+    "large": 24,
+    "mae": 0.2665038598259376,
+    "bias": 0.0552851030850186
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 5,
+    "mae": 0.24788148099302862,
+    "bias": -0.038285444996298545
+   }
+  },
+  "adaptive/free/0.8": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1535,
+    "large": 47,
+    "mae": 0.2531430563189702,
+    "bias": 0.01701145758360616
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 249,
+    "large": 8,
+    "mae": 0.2562717649065286,
+    "bias": -0.06947285826395871
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 690,
+    "large": 22,
+    "mae": 0.2660445037201377,
+    "bias": 0.020748008805076483
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 188,
+    "large": 5,
+    "mae": 0.25488300955865845,
+    "bias": -0.09050565535936446
+   }
+  },
+  "adaptive/guard/0.8": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1532,
+    "large": 49,
+    "mae": 0.2541368819515532,
+    "bias": 0.03362300144925542
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 8,
+    "mae": 0.25199375627174514,
+    "bias": -0.01796810738748048
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 693,
+    "large": 24,
+    "mae": 0.2665363526013008,
+    "bias": 0.041579391109613846
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 5,
+    "mae": 0.24816277152383628,
+    "bias": -0.039191509650165456
+   }
+  },
+  "adaptive/free/1.0": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1533,
+    "large": 48,
+    "mae": 0.25385601463221413,
+    "bias": 0.003961151698623894
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 248,
+    "large": 8,
+    "mae": 0.25903780501215456,
+    "bias": -0.08288976284226503
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 689,
+    "large": 21,
+    "mae": 0.26679416135332784,
+    "bias": 0.007708327814425136
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 188,
+    "large": 5,
+    "mae": 0.2583117778487133,
+    "bias": -0.1038519430174453
+   }
+  },
+  "adaptive/guard/1.0": {
+   "all": {
+    "total": 8384,
+    "valid": 1759,
+    "fp": 0,
+    "new": 0,
+    "hit": 1532,
+    "large": 49,
+    "mae": 0.2546402087655255,
+    "bias": 0.024725581530685475
+   },
+   "slow": {
+    "total": 2542,
+    "valid": 288,
+    "fp": 0,
+    "new": 0,
+    "hit": 252,
+    "large": 8,
+    "mae": 0.25239233056411475,
+    "bias": -0.01850882424666722
+   },
+   "recent": {
+    "total": 4290,
+    "valid": 801,
+    "fp": 0,
+    "new": 0,
+    "hit": 693,
+    "large": 23,
+    "mae": 0.2668654897583119,
+    "bias": 0.03374755569509684
+   },
+   "recentSlow": {
+    "total": 1816,
+    "valid": 218,
+    "fp": 0,
+    "new": 0,
+    "hit": 191,
+    "large": 5,
+    "mae": 0.24855130999820607,
+    "bias": -0.039709260880946534
+   }
+  }
+ }
+}

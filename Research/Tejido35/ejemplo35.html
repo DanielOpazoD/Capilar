@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 35 · Laboratorio de luz y tiempo</title>
+<style>
+:root{--ink:#132e43;--muted:#476073;--a:#076d64;--b:#ae4520;--line:#d5e3e3}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f2;color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 30px}
+h1{font-size:clamp(28px,3.2vw,39px);letter-spacing:-1.3px;margin:5px 0}
+h2{font-size:19px;letter-spacing:-.35px;margin:0}
+small{font-weight:700;letter-spacing:1.5px;font-size:12px;color:var(--a)}
+p{margin:5px 0;color:var(--muted)}
+nav{display:flex;gap:6px;margin:18px 0;flex-wrap:wrap}
+button{font:inherit;font-weight:600;background:white;color:var(--ink);border:1px solid #c9d8d9;border-radius:10px;padding:9px 21px;cursor:pointer}
+button[aria-pressed=true],#play{background:var(--ink);border-color:var(--ink);color:white}
+article{background:white;border-radius:20px;padding:22px 26px}
+#head{display:flex;align-items:center;justify-content:space-between;gap:15px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#legend{display:flex;gap:20px;font-weight:650;white-space:nowrap}
+.a{color:var(--a)}.b{color:var(--b)}
+#board{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
+#frames{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.frame{min-width:0}
+img{width:100%;border-radius:10px;background:#142536;aspect-ratio:9/16;object-fit:contain;display:block;margin:7px 0}
+.number{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700}
+.caption{font-size:14px;line-height:1.4}
+#plots p{font-size:14px;margin:0}
+svg{width:100%;height:auto;display:block}
+#scrub{display:flex;gap:18px;align-items:center;margin:16px 0}
+#play{min-width:133px}
+input{accent-color:#106e68;width:100%;min-width:0}
+output{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:70px}
+#conclusion{border-radius:12px;background:#ecf5f3;padding:13px 17px}
+details{margin:17px 0;font-size:14px}summary{font-weight:650;cursor:pointer}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:790px){main{padding:14px}article{padding:15px}#board{display:block}#frames{max-width:310px;margin:auto auto 22px}button{font-size:14px;padding:8px 12px}#head{display:block}#legend{margin-top:8px}#play{min-width:95px}#scrub{gap:10px}#plots svg{margin:7px 0}h2{font-size:17px}.number{font-size:20px}}
+</style>
+<main><small>CAPILAR 35 &nbsp; / &nbsp; LABORATORIO LOCAL</small>
+<h1>¿Qué hace cambiar el reloj?</h1>
+<p>Explora dos grabaciones simuladas de la misma mano. Mueve el control para recorrer los primeros 21 segundos desde la retirada.</p>
+<nav><button>Reflejo móvil</button><button>Final lento</button><button>Ruido de cámara</button></nav>
+<article>
+<div id="head"><div><h2 id="title"></h2><p id="caption"></p></div><div id="legend"><span class="a"></span><span class="b"></span></div></div>
+<div id="board">
+<div id="frames">
+<div class="frame"><b class="a" id="nameA"></b><img alt="Fotograma de la primera simulación"><div class="caption">T90 de Capilar 35</div><div class="number a" id="first"></div><div class="caption" id="refA"></div></div>
+<div class="frame"><b class="b" id="nameB"></b><img alt="Fotograma de la segunda simulación"><div class="caption">T90 de Capilar 35</div><div class="number b" id="second"></div><div class="caption" id="refB"></div></div>
+</div>
+<div id="plots">
+<h2 id="label1"></h2><p id="desc1"></p>
+<svg viewBox="0 0 580 154" role="img" aria-label="Primera comparación entre las grabaciones"></svg>
+<h2 id="label2"></h2><p id="desc2"></p>
+<svg viewBox="0 0 580 154" role="img" aria-label="Segunda comparación entre las grabaciones"></svg>
+</div></div>
+<div id="scrub"><button id="play">Reproducir</button><input id="range" aria-label="Segundos desde la retirada" type="range" min="0" max="52" step="1" value="5"><output id="instant"></output></div>
+<div id="conclusion" aria-live="polite"></div>
+</article>
+<details><summary>Cómo interpretar las curvas y cómo se eligió el ejemplo</summary>
+<p id="example"></p><p>El cambio de color es el contraste logarítmico verde y rojo corregido por referencias de cámara. La estimación del tejido usa además una separación aproximada de la luz aditiva. Ambas señales están suavizadas y se expresan en unidades relativas a la amplitud inicial típica de formación. Pueden tomar valores negativos. El T90 usa todas las señales disponibles y varios relojes. La línea punteada marca el tiempo que informa Capilar en la gráfica inferior.</p>
+<p>Los cuadros se muestran por muestras. Las señales del lector se alinean por la retirada detectada y la referencia del simulador por la retirada real. Se omiten muestras sin soporte. Los números de la simulación se usan para la comparación después de medir.</p></details>
+<footer>Ejemplo del banco de desarrollo. Los videos son sintéticos. Esta prueba no establece rendimiento clínico.</footer>
+</main>
+<script>
+const d=/*DATOS*/;
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('nav button')];
+const fmt=v=>v.toFixed(2).replace('.',',')+' s';
+const modes=[
+ ['sinFoco','b','Sin foco','Con foco','Misma recuperación, otra luz','Se añade un reflejo móvil al pulpejo. El tejido y el ruido se conservan.'],
+ ['a','c','Final A','Final B','Mismo inicio, otra duración','El tejido cambia de velocidad después de '+fmt(d.knot)+'. El reflejo se conserva.'],
+ ['b','ruido','Toma A','Toma B','Misma recuperación, otro ruido','Solo cambia la realización del ruido antes de comprimir el video.']
+];
+const images=[...document.querySelectorAll('img')], plots=[...document.querySelectorAll('svg')];
+const inks=['#076d64','#ae4520'];
+let mode=0, active=[],timer=null,initial=true;
+const px=t=>(47+t/21.3*514).toFixed(1);
+function curve(name,chart){
+ const real=name==='deficit';
+ const vals=active.flatMap(v=>v[name]);
+ const bot=real?0:Math.min(-.2,Math.floor(Math.min(...vals)*5)/5);
+ const top=real?1:Math.max(1,Math.ceil(Math.max(...vals)*5)/5);
+ const py=y=>(119-104*(y-bot)/(top-bot)).toFixed(2);
+ let s='<g font-family="system-ui,sans-serif" font-size="14" fill="#4c6677">';
+ for(const t of [0,5,10,15,20]){
+  s+='<path d="M'+px(t)+' 13V119" stroke="#e0e8e9"/><text x="'+px(t)+'" y="140" text-anchor="middle">'+t+' s</text>';
+ }
+ for(const y of real?[0,.1,.5,1]:[0,top/2,top]){
+  s+='<path d="M47 '+py(y)+'H561" stroke="'+(y===.1?'#667786':'#d8e4e5')+'"/>';
+  if(!real||y!==0)s+='<text x="40" y="'+(+py(y)+5)+'" text-anchor="end">'+(real?Math.round(y*100)+'%':y.toFixed(1).replace('.',','))+'</text>';
+ }
+ active.forEach((v,i)=>{
+  let line='',join=false;
+  d.axis.forEach((t,j)=>{
+   if(!real&&!v.seen[j]){join=false;return}
+   line+=(join?'L':'M')+px(t+(real?0:v.origin))+' '+py(v[name][j]);join=true;
+  });
+  s+='<path d="'+line+'" stroke="'+inks[i]+'" fill="none" stroke-width="2.6" '+(i?'stroke-dasharray="6 3"':'')+'/>';
+  if(chart===1)s+='<path d="M'+px(v.time+v.origin)+' 10V119" stroke="'+inks[i]+'" stroke-width="1.7" stroke-dasharray="2 3"/>';
+ });
+ plots[chart].innerHTML=s+'<line class="cursor" y1="7" y2="121" stroke="#1c354a" stroke-width="1.5"/></g>';
+}
+function draw(){
+ const j=+$('range').value,t=d.axis[2*j];
+ $('instant').textContent=fmt(t);
+ images.forEach((im,i)=>im.src='data:image/jpeg;base64,'+active[i].images[j]);
+ document.querySelectorAll('.cursor').forEach(line=>{line.setAttribute('x1',px(t));line.setAttribute('x2',px(t))});
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function choose(i){
+ mode=i;pause();initial=true;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j?'true':'false'));
+ const [a,b,A,B,title,caption]=modes[i];active=[d.examples[a],d.examples[b]];
+ $('title').textContent=title;$('caption').textContent=caption;
+ document.querySelector('#legend .a').textContent='━ '+A;document.querySelector('#legend .b').textContent='┅ '+B;
+ $('nameA').textContent=A;$('nameB').textContent=B;
+ $('first').textContent=fmt(active[0].time);$('second').textContent=fmt(active[1].time);
+ $('refA').textContent='Simulado '+fmt(active[0].T);$('refB').textContent='Simulado '+fmt(active[1].T);
+ $('label1').textContent=i===1?'Déficit de color del simulador':'Cambio de color observado';
+ $('desc1').textContent=i===1?'El 10 % restante marca el T90 de referencia.':'Contraste de color del pulpejo en unidades relativas.';
+ $('label2').textContent='Señal atribuida al tejido';
+ $('desc2').textContent='La línea vertical punteada indica el T90 estimado en cada toma.';
+ curve(i===1?'deficit':'raw',0);curve('tissue',1);
+ const diff=active[1].time-active[0].time;
+ $('conclusion').textContent=i===1?'La diferencia real fue de '+fmt(active[1].T-active[0].T)+'. Capilar estimó una diferencia de '+fmt(diff)+'.':
+ 'El tiempo simulado se mantuvo en '+fmt(active[0].T)+'. Entre las dos tomas la cifra de Capilar cambió '+fmt(Math.abs(diff))+'.';
+ $('range').value=i===1?22:6;draw();
+}
+buttons.forEach((b,j)=>b.onclick=()=>choose(j));
+$('range').oninput=()=>{pause();initial=false;draw()};
+$('play').onclick=()=>{
+ if(timer){pause();return}
+ if(initial||+$('range').value>=52){$('range').value=0;draw();initial=false}
+ $('play').textContent='Pausar';timer=setInterval(()=>{$('range').stepUp();draw();if(+$('range').value===52)pause()},310)
+};
+$('example').textContent='Familia '+d.group+' con '+d.n+' dedos y operador '+(d.glove?'con guante.':'sin guante.')+' Hubo '+d.complete+' escenas con las cinco lecturas. Entre las '+d.selectedFrom+' de mayor intensidad del foco se eligió el caso central por error absoluto de la toma B con foco.';
+choose(0);
+</script></html>

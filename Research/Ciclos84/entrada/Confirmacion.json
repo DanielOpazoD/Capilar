@@ -1,0 +1,5228 @@
+{
+ "version": {
+  "diagnostico.py": "bbfe78ae3ba1b2ebbbb2b02b32f867c0cdeccb9344311b058f4f684da906f25d",
+  "recortes82.py": "6429831ae5f0e375c372fdcd3d9d3731c352239ac2a27371b29188d708a7f0f3"
+ },
+ "manosProcesadas": 120,
+ "semillasOmitidas": [
+  3690010,
+  3690019,
+  3690023,
+  3690047
+ ],
+ "porCorte": {
+  "breve360": {
+   "confirmacion": {
+    "n": 116,
+    "motivos": {
+     "sin retirada": 101,
+     "observación corta": 15
+    },
+    "anterior78": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 116,
+     "abstenciones": 0,
+     "manosConCandidato": 116,
+     "dentro100ms": 116,
+     "dentro200ms": 116,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.014942528735632234,
+     "sesgoS": -0.014942528735632234,
+     "manosTodasDentro100ms": 116,
+     "ic95TasaDentro100ms": [
+      0.967945493500363,
+      0.9999999999999999
+     ]
+    },
+    "flujo": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 94,
+     "abstenciones": 22,
+     "manosConCandidato": 94,
+     "dentro100ms": 94,
+     "dentro200ms": 94,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.012411347517730547,
+     "sesgoS": -0.012411347517730547,
+     "manosTodasDentro100ms": 94,
+     "ic95TasaDentro100ms": [
+      0.7295075732944697,
+      0.8712861812919624
+     ]
+    },
+    "visibilidad": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 116,
+     "abstenciones": 0,
+     "manosConCandidato": 116,
+     "dentro100ms": 116,
+     "dentro200ms": 116,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.013505747126436837,
+     "sesgoS": -0.013505747126436837,
+     "manosTodasDentro100ms": 116,
+     "ic95TasaDentro100ms": [
+      0.967945493500363,
+      0.9999999999999999
+     ]
+    },
+    "conjunto": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 116,
+     "abstenciones": 0,
+     "manosConCandidato": 116,
+     "dentro100ms": 116,
+     "dentro200ms": 116,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.013505747126436837,
+     "sesgoS": -0.013505747126436837,
+     "manosTodasDentro100ms": 116,
+     "ic95TasaDentro100ms": [
+      0.967945493500363,
+      0.9999999999999999
+     ]
+    },
+    "primerPasoConjunto": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 116,
+     "abstenciones": 0,
+     "manosConCandidato": 116,
+     "dentro100ms": 111,
+     "dentro200ms": 115,
+     "antes100ms": 0,
+     "despues100ms": 5,
+     "maeS": 0.019252873563218434,
+     "sesgoS": -0.0002873563218391522,
+     "manosTodasDentro100ms": 111,
+     "ic95TasaDentro100ms": [
+      0.9030514828405749,
+      0.9814504336338947
+     ]
+    },
+    "conjuntoVsanterior78": {
+     "ganadas": 0,
+     "perdidas": 0,
+     "delta": 0.0
+    },
+    "conjuntoVsvisibilidad": {
+     "ganadas": 0,
+     "perdidas": 0,
+     "delta": 0.0
+    },
+    "conjuntoVsflujo": {
+     "ganadas": 22,
+     "perdidas": 0,
+     "delta": 0.1896551724137931
+    }
+   },
+   "omitidas": 4,
+   "arm": {
+    "prueba": {
+     "n": 56,
+     "motivos": {
+      "sin retirada": 47,
+      "observación corta": 9
+     },
+     "anterior78": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 56,
+      "abstenciones": 0,
+      "manosConCandidato": 56,
+      "dentro100ms": 56,
+      "dentro200ms": 56,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013095238095238129,
+      "sesgoS": -0.013095238095238129,
+      "manosTodasDentro100ms": 56,
+      "ic95TasaDentro100ms": [
+       0.93580606328124,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 46,
+      "abstenciones": 10,
+      "manosConCandidato": 46,
+      "dentro100ms": 46,
+      "dentro200ms": 46,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.009420289855072516,
+      "sesgoS": -0.009420289855072516,
+      "manosTodasDentro100ms": 46,
+      "ic95TasaDentro100ms": [
+       0.7015881796334931,
+       0.9000014324758754
+      ]
+     },
+     "visibilidad": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 56,
+      "abstenciones": 0,
+      "manosConCandidato": 56,
+      "dentro100ms": 56,
+      "dentro200ms": 56,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01130952380952385,
+      "sesgoS": -0.01130952380952385,
+      "manosTodasDentro100ms": 56,
+      "ic95TasaDentro100ms": [
+       0.93580606328124,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 56,
+      "abstenciones": 0,
+      "manosConCandidato": 56,
+      "dentro100ms": 56,
+      "dentro200ms": 56,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01130952380952385,
+      "sesgoS": -0.01130952380952385,
+      "manosTodasDentro100ms": 56,
+      "ic95TasaDentro100ms": [
+       0.93580606328124,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 56,
+      "abstenciones": 0,
+      "manosConCandidato": 56,
+      "dentro100ms": 54,
+      "dentro200ms": 56,
+      "antes100ms": 0,
+      "despues100ms": 2,
+      "maeS": 0.016071428571428594,
+      "sesgoS": -0.0005952380952381565,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.8788121981951024,
+       0.9901505748517633
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 10,
+      "perdidas": 0,
+      "delta": 0.17857142857142858
+     }
+    },
+    "testigo": {
+     "n": 60,
+     "motivos": {
+      "sin retirada": 54,
+      "observación corta": 6
+     },
+     "anterior78": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 60,
+      "abstenciones": 0,
+      "manosConCandidato": 60,
+      "dentro100ms": 60,
+      "dentro200ms": 60,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.016666666666666732,
+      "sesgoS": -0.016666666666666732,
+      "manosTodasDentro100ms": 60,
+      "ic95TasaDentro100ms": [
+       0.9398281478579132,
+       0.9999999999999999
+      ]
+     },
+     "flujo": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 48,
+      "abstenciones": 12,
+      "manosConCandidato": 48,
+      "dentro100ms": 48,
+      "dentro200ms": 48,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015277777777777826,
+      "sesgoS": -0.015277777777777826,
+      "manosTodasDentro100ms": 48,
+      "ic95TasaDentro100ms": [
+       0.6821819419437246,
+       0.8817149467710234
+      ]
+     },
+     "visibilidad": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 60,
+      "abstenciones": 0,
+      "manosConCandidato": 60,
+      "dentro100ms": 60,
+      "dentro200ms": 60,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015555555555555626,
+      "sesgoS": -0.015555555555555626,
+      "manosTodasDentro100ms": 60,
+      "ic95TasaDentro100ms": [
+       0.9398281478579132,
+       0.9999999999999999
+      ]
+     },
+     "conjunto": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 60,
+      "abstenciones": 0,
+      "manosConCandidato": 60,
+      "dentro100ms": 60,
+      "dentro200ms": 60,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015555555555555626,
+      "sesgoS": -0.015555555555555626,
+      "manosTodasDentro100ms": 60,
+      "ic95TasaDentro100ms": [
+       0.9398281478579132,
+       0.9999999999999999
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 60,
+      "abstenciones": 0,
+      "manosConCandidato": 60,
+      "dentro100ms": 57,
+      "dentro200ms": 59,
+      "antes100ms": 0,
+      "despues100ms": 3,
+      "maeS": 0.022222222222222286,
+      "sesgoS": -8.141635513917814e-17,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.862994835236518,
+       0.9828504978356039
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 0.2
+     }
+    }
+   },
+   "glove": {
+    "false": {
+     "n": 55,
+     "motivos": {
+      "sin retirada": 41,
+      "observación corta": 14
+     },
+     "anterior78": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015151515151515202,
+      "sesgoS": -0.015151515151515202,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.9347150988829169,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 42,
+      "abstenciones": 13,
+      "manosConCandidato": 42,
+      "dentro100ms": 42,
+      "dentro200ms": 42,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.012698412698412749,
+      "sesgoS": -0.012698412698412749,
+      "manosTodasDentro100ms": 42,
+      "ic95TasaDentro100ms": [
+       0.6365163381083265,
+       0.8563334413026662
+      ]
+     },
+     "visibilidad": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013333333333333391,
+      "sesgoS": -0.013333333333333391,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.9347150988829169,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013333333333333391,
+      "sesgoS": -0.013333333333333391,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.9347150988829169,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "dentro100ms": 53,
+      "dentro200ms": 54,
+      "antes100ms": 0,
+      "despues100ms": 2,
+      "maeS": 0.020606060606060645,
+      "sesgoS": -8.074349270001139e-17,
+      "manosTodasDentro100ms": 53,
+      "ic95TasaDentro100ms": [
+       0.8767653602534933,
+       0.9899704587106661
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 13,
+      "perdidas": 0,
+      "delta": 0.23636363636363636
+     }
+    },
+    "true": {
+     "n": 61,
+     "motivos": {
+      "sin retirada": 60,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 61,
+      "abstenciones": 0,
+      "manosConCandidato": 61,
+      "dentro100ms": 61,
+      "dentro200ms": 61,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014754098360655787,
+      "sesgoS": -0.014754098360655787,
+      "manosTodasDentro100ms": 61,
+      "ic95TasaDentro100ms": [
+       0.9407561321018902,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 52,
+      "abstenciones": 9,
+      "manosConCandidato": 52,
+      "dentro100ms": 52,
+      "dentro200ms": 52,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01217948717948723,
+      "sesgoS": -0.01217948717948723,
+      "manosTodasDentro100ms": 52,
+      "ic95TasaDentro100ms": [
+       0.7427676470527925,
+       0.9203883149206712
+      ]
+     },
+     "visibilidad": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 61,
+      "abstenciones": 0,
+      "manosConCandidato": 61,
+      "dentro100ms": 61,
+      "dentro200ms": 61,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013661202185792403,
+      "sesgoS": -0.013661202185792403,
+      "manosTodasDentro100ms": 61,
+      "ic95TasaDentro100ms": [
+       0.9407561321018902,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 61,
+      "abstenciones": 0,
+      "manosConCandidato": 61,
+      "dentro100ms": 61,
+      "dentro200ms": 61,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013661202185792403,
+      "sesgoS": -0.013661202185792403,
+      "manosTodasDentro100ms": 61,
+      "ic95TasaDentro100ms": [
+       0.9407561321018902,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 61,
+      "abstenciones": 0,
+      "manosConCandidato": 61,
+      "dentro100ms": 58,
+      "dentro200ms": 61,
+      "antes100ms": 0,
+      "despues100ms": 3,
+      "maeS": 0.018032786885245948,
+      "sesgoS": -0.0005464480874317575,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.8650887247278441,
+       0.9831340173312372
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 9,
+      "perdidas": 0,
+      "delta": 0.14754098360655737
+     }
+    }
+   },
+   "camera": {
+    "examen": {
+     "n": 57,
+     "motivos": {
+      "sin retirada": 52,
+      "observación corta": 5
+     },
+     "anterior78": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 57,
+      "abstenciones": 0,
+      "manosConCandidato": 57,
+      "dentro100ms": 57,
+      "dentro200ms": 57,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014035087719298327,
+      "sesgoS": -0.014035087719298327,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.9368611651470242,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 49,
+      "abstenciones": 8,
+      "manosConCandidato": 49,
+      "dentro100ms": 49,
+      "dentro200ms": 49,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01156462585034023,
+      "sesgoS": -0.01156462585034023,
+      "manosTodasDentro100ms": 49,
+      "ic95TasaDentro100ms": [
+       0.7467553539065627,
+       0.9271272385676127
+      ]
+     },
+     "visibilidad": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 57,
+      "abstenciones": 0,
+      "manosConCandidato": 57,
+      "dentro100ms": 57,
+      "dentro200ms": 57,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01169590643274863,
+      "sesgoS": -0.01169590643274863,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.9368611651470242,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 57,
+      "abstenciones": 0,
+      "manosConCandidato": 57,
+      "dentro100ms": 57,
+      "dentro200ms": 57,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01169590643274863,
+      "sesgoS": -0.01169590643274863,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.9368611651470242,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 57,
+      "abstenciones": 0,
+      "manosConCandidato": 57,
+      "dentro100ms": 54,
+      "dentro200ms": 57,
+      "antes100ms": 0,
+      "despues100ms": 3,
+      "maeS": 0.01754385964912287,
+      "sesgoS": 0.0023391812865496057,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.8563044960283681,
+       0.9819397043663378
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 8,
+      "perdidas": 0,
+      "delta": 0.14035087719298245
+     }
+    },
+    "replica": {
+     "n": 59,
+     "motivos": {
+      "sin retirada": 49,
+      "observación corta": 10
+     },
+     "anterior78": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 59,
+      "abstenciones": 0,
+      "manosConCandidato": 59,
+      "dentro100ms": 59,
+      "dentro200ms": 59,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015819209039548043,
+      "sesgoS": -0.015819209039548043,
+      "manosTodasDentro100ms": 59,
+      "ic95TasaDentro100ms": [
+       0.9388706294732148,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 45,
+      "abstenciones": 14,
+      "manosConCandidato": 45,
+      "dentro100ms": 45,
+      "dentro200ms": 45,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013333333333333336,
+      "sesgoS": -0.013333333333333336,
+      "manosTodasDentro100ms": 45,
+      "ic95TasaDentro100ms": [
+       0.6402510929359762,
+       0.8530538140753738
+      ]
+     },
+     "visibilidad": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 59,
+      "abstenciones": 0,
+      "manosConCandidato": 59,
+      "dentro100ms": 59,
+      "dentro200ms": 59,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015254237288135615,
+      "sesgoS": -0.015254237288135615,
+      "manosTodasDentro100ms": 59,
+      "ic95TasaDentro100ms": [
+       0.9388706294732148,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 59,
+      "abstenciones": 0,
+      "manosConCandidato": 59,
+      "dentro100ms": 59,
+      "dentro200ms": 59,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015254237288135615,
+      "sesgoS": -0.015254237288135615,
+      "manosTodasDentro100ms": 59,
+      "ic95TasaDentro100ms": [
+       0.9388706294732148,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 59,
+      "abstenciones": 0,
+      "manosConCandidato": 59,
+      "dentro100ms": 57,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 2,
+      "maeS": 0.02090395480225991,
+      "sesgoS": -0.0028248587570621894,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.8845642924988957,
+       0.9906540909083383
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 14,
+      "perdidas": 0,
+      "delta": 0.23728813559322035
+     }
+    }
+   },
+   "slot": {
+    "0": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 9,
+      "observación corta": 3
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888889025,
+      "sesgoS": -0.013888888888889025,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 10,
+      "abstenciones": 2,
+      "manosConCandidato": 10,
+      "dentro100ms": 10,
+      "dentro200ms": 10,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013333333333333508,
+      "sesgoS": -0.013333333333333508,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.5519691377470349,
+       0.9530348578161448
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888889025,
+      "sesgoS": -0.013888888888889025,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888889025,
+      "sesgoS": -0.013888888888889025,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.019444444444444525,
+      "sesgoS": 0.00277777777777762,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 2,
+      "perdidas": 0,
+      "delta": 0.16666666666666666
+     }
+    },
+    "1": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 2
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.005555555555555573,
+      "sesgoS": -0.005555555555555573,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00370370370370374,
+      "sesgoS": -0.00370370370370374,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0027777777777778048,
+      "sesgoS": -0.0027777777777778048,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0027777777777778048,
+      "sesgoS": -0.0027777777777778048,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 1,
+      "maeS": 0.019444444444444486,
+      "sesgoS": 0.013888888888888876,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "2": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 8,
+      "observación corta": 3
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.02424242424242432,
+      "sesgoS": -0.02424242424242432,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 6,
+      "abstenciones": 5,
+      "manosConCandidato": 6,
+      "dentro100ms": 6,
+      "dentro200ms": 6,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666668,
+      "sesgoS": -0.01666666666666668,
+      "manosTodasDentro100ms": 6,
+      "ic95TasaDentro100ms": [
+       0.28009153740932763,
+       0.7872872837753977
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.018181818181818278,
+      "sesgoS": -0.018181818181818278,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.018181818181818278,
+      "sesgoS": -0.018181818181818278,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.018181818181818278,
+      "sesgoS": -0.01212121212121224,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.45454545454545453
+     }
+    },
+    "3": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 11,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.008333333333333378,
+      "sesgoS": -0.008333333333333378,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00740740740740748,
+      "sesgoS": -0.00740740740740748,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.008333333333333378,
+      "sesgoS": -0.008333333333333378,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.008333333333333378,
+      "sesgoS": -0.008333333333333378,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.008333333333333378,
+      "sesgoS": -0.002777777777777842,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "4": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 2
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014814814814814762,
+      "sesgoS": -0.014814814814814762,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "5": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 2
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.022222222222222365,
+      "sesgoS": -0.022222222222222365,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.018181818181818358,
+      "sesgoS": -0.018181818181818358,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.019444444444444597,
+      "sesgoS": -0.019444444444444597,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.019444444444444597,
+      "sesgoS": -0.019444444444444597,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.019444444444444597,
+      "sesgoS": -0.013888888888889062,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 1,
+      "perdidas": 0,
+      "delta": 0.08333333333333333
+     }
+    },
+    "6": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01515151515151522,
+      "sesgoS": -0.01515151515151522,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 10,
+      "abstenciones": 1,
+      "manosConCandidato": 10,
+      "dentro100ms": 10,
+      "dentro200ms": 10,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01333333333333342,
+      "sesgoS": -0.01333333333333342,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01515151515151522,
+      "sesgoS": -0.01515151515151522,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01515151515151522,
+      "sesgoS": -0.01515151515151522,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 10,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 1,
+      "maeS": 0.03333333333333333,
+      "sesgoS": 0.0030303030303028985,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 1,
+      "perdidas": 0,
+      "delta": 0.09090909090909091
+     }
+    },
+    "7": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666668,
+      "sesgoS": -0.01666666666666668,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015151515151515178,
+      "sesgoS": -0.015151515151515178,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666668,
+      "sesgoS": -0.01666666666666668,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666668,
+      "sesgoS": -0.01666666666666668,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 10,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 2,
+      "maeS": 0.03333333333333329,
+      "sesgoS": 0.011111111111111146,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.5519691377470349,
+       0.9530348578161448
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 1,
+      "perdidas": 0,
+      "delta": 0.08333333333333333
+     }
+    },
+    "8": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0181818181818182,
+      "sesgoS": -0.0181818181818182,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 8,
+      "abstenciones": 3,
+      "manosConCandidato": 8,
+      "dentro100ms": 8,
+      "dentro200ms": 8,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.012499999999999956,
+      "sesgoS": -0.012499999999999956,
+      "manosTodasDentro100ms": 8,
+      "ic95TasaDentro100ms": [
+       0.43435469882387834,
+       0.9025394070997484
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0181818181818182,
+      "sesgoS": -0.0181818181818182,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0181818181818182,
+      "sesgoS": -0.0181818181818182,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01212121212121216,
+      "sesgoS": 0.006060606060605958,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.2727272727272727
+     }
+    },
+    "9": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 11
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.012121212121212078,
+      "sesgoS": -0.012121212121212078,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00909090909090906,
+      "sesgoS": -0.00909090909090906,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00909090909090906,
+      "sesgoS": -0.00909090909090906,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00909090909090906,
+      "sesgoS": -0.00909090909090906,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 10,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 1,
+      "maeS": 0.015151515151515138,
+      "sesgoS": 0.00303030303030306,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    }
+   }
+  },
+  "soloEntrada": {
+   "confirmacion": {
+    "n": 116,
+    "motivos": {
+     "sin retirada": 116
+    },
+    "anterior78": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 116,
+     "abstenciones": 0,
+     "manosConCandidato": 116,
+     "falsosDeMovimiento": 116,
+     "ic95TasaFalsos": [
+      0.967945493500363,
+      0.9999999999999999
+     ]
+    },
+    "flujo": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 0,
+     "abstenciones": 116,
+     "manosConCandidato": 0,
+     "falsosDeMovimiento": 0,
+     "ic95TasaFalsos": [
+      0.0,
+      0.032054506499637
+     ]
+    },
+    "visibilidad": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 0,
+     "abstenciones": 116,
+     "manosConCandidato": 0,
+     "falsosDeMovimiento": 0,
+     "ic95TasaFalsos": [
+      0.0,
+      0.032054506499637
+     ]
+    },
+    "conjunto": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 0,
+     "abstenciones": 116,
+     "manosConCandidato": 0,
+     "falsosDeMovimiento": 0,
+     "ic95TasaFalsos": [
+      0.0,
+      0.032054506499637
+     ]
+    },
+    "primerPasoConjunto": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 0,
+     "abstenciones": 116,
+     "manosConCandidato": 0,
+     "falsosDeMovimiento": 0,
+     "ic95TasaFalsos": [
+      0.0,
+      0.032054506499637
+     ]
+    },
+    "conjuntoVsanterior78": {
+     "ganadas": 116,
+     "perdidas": 0,
+     "delta": 1.0
+    },
+    "conjuntoVsvisibilidad": {
+     "ganadas": 0,
+     "perdidas": 0,
+     "delta": 0.0
+    },
+    "conjuntoVsflujo": {
+     "ganadas": 0,
+     "perdidas": 0,
+     "delta": 0.0
+    }
+   },
+   "omitidas": 4,
+   "arm": {
+    "prueba": {
+     "n": 56,
+     "motivos": {
+      "sin retirada": 56
+     },
+     "anterior78": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 56,
+      "abstenciones": 0,
+      "manosConCandidato": 56,
+      "falsosDeMovimiento": 56,
+      "ic95TasaFalsos": [
+       0.93580606328124,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 0,
+      "abstenciones": 56,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.0641939367187601
+      ]
+     },
+     "visibilidad": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 0,
+      "abstenciones": 56,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.0641939367187601
+      ]
+     },
+     "conjunto": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 0,
+      "abstenciones": 56,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.0641939367187601
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 0,
+      "abstenciones": 56,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.0641939367187601
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 56,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "testigo": {
+     "n": 60,
+     "motivos": {
+      "sin retirada": 60
+     },
+     "anterior78": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 60,
+      "abstenciones": 0,
+      "manosConCandidato": 60,
+      "falsosDeMovimiento": 60,
+      "ic95TasaFalsos": [
+       0.9398281478579132,
+       0.9999999999999999
+      ]
+     },
+     "flujo": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 0,
+      "abstenciones": 60,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06017185214208674
+      ]
+     },
+     "visibilidad": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 0,
+      "abstenciones": 60,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06017185214208674
+      ]
+     },
+     "conjunto": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 0,
+      "abstenciones": 60,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06017185214208674
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 0,
+      "abstenciones": 60,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06017185214208674
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 60,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    }
+   },
+   "glove": {
+    "false": {
+     "n": 55,
+     "motivos": {
+      "sin retirada": 55
+     },
+     "anterior78": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "falsosDeMovimiento": 55,
+      "ic95TasaFalsos": [
+       0.9347150988829169,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 0,
+      "abstenciones": 55,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06528490111708299
+      ]
+     },
+     "visibilidad": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 0,
+      "abstenciones": 55,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06528490111708299
+      ]
+     },
+     "conjunto": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 0,
+      "abstenciones": 55,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06528490111708299
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 0,
+      "abstenciones": 55,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06528490111708299
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 55,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "true": {
+     "n": 61,
+     "motivos": {
+      "sin retirada": 61
+     },
+     "anterior78": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 61,
+      "abstenciones": 0,
+      "manosConCandidato": 61,
+      "falsosDeMovimiento": 61,
+      "ic95TasaFalsos": [
+       0.9407561321018902,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 0,
+      "abstenciones": 61,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.05924386789810976
+      ]
+     },
+     "visibilidad": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 0,
+      "abstenciones": 61,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.05924386789810976
+      ]
+     },
+     "conjunto": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 0,
+      "abstenciones": 61,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.05924386789810976
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 0,
+      "abstenciones": 61,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.05924386789810976
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 61,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    }
+   },
+   "camera": {
+    "examen": {
+     "n": 57,
+     "motivos": {
+      "sin retirada": 57
+     },
+     "anterior78": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 57,
+      "abstenciones": 0,
+      "manosConCandidato": 57,
+      "falsosDeMovimiento": 57,
+      "ic95TasaFalsos": [
+       0.9368611651470242,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 0,
+      "abstenciones": 57,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06313883485297568
+      ]
+     },
+     "visibilidad": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 0,
+      "abstenciones": 57,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06313883485297568
+      ]
+     },
+     "conjunto": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 0,
+      "abstenciones": 57,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06313883485297568
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 0,
+      "abstenciones": 57,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06313883485297568
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 57,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "replica": {
+     "n": 59,
+     "motivos": {
+      "sin retirada": 59
+     },
+     "anterior78": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 59,
+      "abstenciones": 0,
+      "manosConCandidato": 59,
+      "falsosDeMovimiento": 59,
+      "ic95TasaFalsos": [
+       0.9388706294732148,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 0,
+      "abstenciones": 59,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06112937052678522
+      ]
+     },
+     "visibilidad": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 0,
+      "abstenciones": 59,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06112937052678522
+      ]
+     },
+     "conjunto": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 0,
+      "abstenciones": 59,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06112937052678522
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 0,
+      "abstenciones": 59,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.06112937052678522
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 59,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    }
+   },
+   "slot": {
+    "0": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "falsosDeMovimiento": 12,
+      "ic95TasaFalsos": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "1": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "falsosDeMovimiento": 12,
+      "ic95TasaFalsos": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "2": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 11
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "falsosDeMovimiento": 11,
+      "ic95TasaFalsos": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 11,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "3": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "falsosDeMovimiento": 12,
+      "ic95TasaFalsos": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "4": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "falsosDeMovimiento": 12,
+      "ic95TasaFalsos": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "5": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "falsosDeMovimiento": 12,
+      "ic95TasaFalsos": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "6": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 11
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "falsosDeMovimiento": 11,
+      "ic95TasaFalsos": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 11,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "7": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "falsosDeMovimiento": 12,
+      "ic95TasaFalsos": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 0,
+      "abstenciones": 12,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.24249400665523077
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 12,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "8": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 11
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "falsosDeMovimiento": 11,
+      "ic95TasaFalsos": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 11,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "9": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 11
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "falsosDeMovimiento": 11,
+      "ic95TasaFalsos": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 0,
+      "abstenciones": 11,
+      "manosConCandidato": 0,
+      "falsosDeMovimiento": 0,
+      "ic95TasaFalsos": [
+       0.0,
+       0.25883296696802116
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 11,
+      "perdidas": 0,
+      "delta": 1.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    }
+   }
+  },
+  "conEntradaHasta045": {
+   "confirmacion": {
+    "n": 116,
+    "motivos": {
+     "sin retirada": 105,
+     "observación corta": 11
+    },
+    "anterior78": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 116,
+     "abstenciones": 0,
+     "manosConCandidato": 116,
+     "dentro100ms": 70,
+     "dentro200ms": 70,
+     "antes100ms": 46,
+     "despues100ms": 0,
+     "maeS": 1.8272988505747128,
+     "sesgoS": -1.8272988505747128,
+     "manosTodasDentro100ms": 70,
+     "ic95TasaDentro100ms": [
+      0.5124876143136867,
+      0.6877769705484573
+     ]
+    },
+    "flujo": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 87,
+     "abstenciones": 29,
+     "manosConCandidato": 87,
+     "dentro100ms": 87,
+     "dentro200ms": 87,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.013793103448275916,
+     "sesgoS": -0.013793103448275916,
+     "manosTodasDentro100ms": 87,
+     "ic95TasaDentro100ms": [
+      0.6640476911924583,
+      0.8199250555577232
+     ]
+    },
+    "visibilidad": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 113,
+     "abstenciones": 3,
+     "manosConCandidato": 113,
+     "dentro100ms": 113,
+     "dentro200ms": 113,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.015044247787610671,
+     "sesgoS": -0.015044247787610671,
+     "manosTodasDentro100ms": 113,
+     "ic95TasaDentro100ms": [
+      0.9267132351569156,
+      0.9911661121279114
+     ]
+    },
+    "conjunto": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 112,
+     "abstenciones": 4,
+     "manosConCandidato": 112,
+     "dentro100ms": 112,
+     "dentro200ms": 112,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.015178571428571482,
+     "sesgoS": -0.015178571428571482,
+     "manosTodasDentro100ms": 112,
+     "ic95TasaDentro100ms": [
+      0.9146804594445871,
+      0.9865101724350612
+     ]
+    },
+    "primerPasoConjunto": {
+     "clips": 116,
+     "manos": 116,
+     "candidatos": 112,
+     "abstenciones": 4,
+     "manosConCandidato": 112,
+     "dentro100ms": 112,
+     "dentro200ms": 112,
+     "antes100ms": 0,
+     "despues100ms": 0,
+     "maeS": 0.011309523809523865,
+     "sesgoS": -0.011309523809523865,
+     "manosTodasDentro100ms": 112,
+     "ic95TasaDentro100ms": [
+      0.9146804594445871,
+      0.9865101724350612
+     ]
+    },
+    "conjuntoVsanterior78": {
+     "ganadas": 44,
+     "perdidas": 2,
+     "delta": 0.3620689655172414
+    },
+    "conjuntoVsvisibilidad": {
+     "ganadas": 0,
+     "perdidas": 1,
+     "delta": -0.008620689655172414
+    },
+    "conjuntoVsflujo": {
+     "ganadas": 25,
+     "perdidas": 0,
+     "delta": 0.21551724137931033
+    }
+   },
+   "omitidas": 4,
+   "arm": {
+    "prueba": {
+     "n": 56,
+     "motivos": {
+      "sin retirada": 53,
+      "observación corta": 3
+     },
+     "anterior78": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 56,
+      "abstenciones": 0,
+      "manosConCandidato": 56,
+      "dentro100ms": 35,
+      "dentro200ms": 35,
+      "antes100ms": 21,
+      "despues100ms": 0,
+      "maeS": 1.8922619047619047,
+      "sesgoS": -1.8922619047619047,
+      "manosTodasDentro100ms": 35,
+      "ic95TasaDentro100ms": [
+       0.4940536590850217,
+       0.7398978567352883
+      ]
+     },
+     "flujo": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 43,
+      "abstenciones": 13,
+      "manosConCandidato": 43,
+      "dentro100ms": 43,
+      "dentro200ms": 43,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.011627906976744238,
+      "sesgoS": -0.011627906976744238,
+      "manosTodasDentro100ms": 43,
+      "ic95TasaDentro100ms": [
+       0.6423184678498953,
+       0.8590062089079119
+      ]
+     },
+     "visibilidad": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 54,
+      "abstenciones": 2,
+      "manosConCandidato": 54,
+      "dentro100ms": 54,
+      "dentro200ms": 54,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013580246913580282,
+      "sesgoS": -0.013580246913580282,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.8788121981951024,
+       0.9901505748517633
+      ]
+     },
+     "conjunto": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 54,
+      "abstenciones": 2,
+      "manosConCandidato": 54,
+      "dentro100ms": 54,
+      "dentro200ms": 54,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013580246913580282,
+      "sesgoS": -0.013580246913580282,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.8788121981951024,
+       0.9901505748517633
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 56,
+      "manos": 56,
+      "candidatos": 54,
+      "abstenciones": 2,
+      "manosConCandidato": 54,
+      "dentro100ms": 54,
+      "dentro200ms": 54,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.009876543209876583,
+      "sesgoS": -0.009876543209876583,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.8788121981951024,
+       0.9901505748517633
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 21,
+      "perdidas": 2,
+      "delta": 0.3392857142857143
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 11,
+      "perdidas": 0,
+      "delta": 0.19642857142857142
+     }
+    },
+    "testigo": {
+     "n": 60,
+     "motivos": {
+      "sin retirada": 52,
+      "observación corta": 8
+     },
+     "anterior78": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 60,
+      "abstenciones": 0,
+      "manosConCandidato": 60,
+      "dentro100ms": 35,
+      "dentro200ms": 35,
+      "antes100ms": 25,
+      "despues100ms": 0,
+      "maeS": 1.766666666666667,
+      "sesgoS": -1.766666666666667,
+      "manosTodasDentro100ms": 35,
+      "ic95TasaDentro100ms": [
+       0.45728081022640465,
+       0.699357214416581
+      ]
+     },
+     "flujo": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 44,
+      "abstenciones": 16,
+      "manosConCandidato": 44,
+      "dentro100ms": 44,
+      "dentro200ms": 44,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015909090909090963,
+      "sesgoS": -0.015909090909090963,
+      "manosTodasDentro100ms": 44,
+      "ic95TasaDentro100ms": [
+       0.6099128690331671,
+       0.8286735999671923
+      ]
+     },
+     "visibilidad": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 59,
+      "abstenciones": 1,
+      "manosConCandidato": 59,
+      "dentro100ms": 59,
+      "dentro200ms": 59,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01638418079096052,
+      "sesgoS": -0.01638418079096052,
+      "manosTodasDentro100ms": 59,
+      "ic95TasaDentro100ms": [
+       0.9114487027241024,
+       0.9970518402052136
+      ]
+     },
+     "conjunto": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 58,
+      "abstenciones": 2,
+      "manosConCandidato": 58,
+      "dentro100ms": 58,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666674,
+      "sesgoS": -0.01666666666666674,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.8863622572569172,
+       0.9908106807438017
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 60,
+      "manos": 60,
+      "candidatos": 58,
+      "abstenciones": 2,
+      "manosConCandidato": 58,
+      "dentro100ms": 58,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01264367816091961,
+      "sesgoS": -0.01264367816091961,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.8863622572569172,
+       0.9908106807438017
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 23,
+      "perdidas": 0,
+      "delta": 0.38333333333333336
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 1,
+      "delta": -0.016666666666666666
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 14,
+      "perdidas": 0,
+      "delta": 0.23333333333333334
+     }
+    }
+   },
+   "glove": {
+    "false": {
+     "n": 55,
+     "motivos": {
+      "sin retirada": 49,
+      "observación corta": 6
+     },
+     "anterior78": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "dentro100ms": 37,
+      "dentro200ms": 37,
+      "antes100ms": 18,
+      "despues100ms": 0,
+      "maeS": 1.4806060606060607,
+      "sesgoS": -1.4806060606060607,
+      "manosTodasDentro100ms": 37,
+      "ic95TasaDentro100ms": [
+       0.5410322355657905,
+       0.7818693440483081
+      ]
+     },
+     "flujo": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 39,
+      "abstenciones": 16,
+      "manosConCandidato": 39,
+      "dentro100ms": 39,
+      "dentro200ms": 39,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01452991452991458,
+      "sesgoS": -0.01452991452991458,
+      "manosTodasDentro100ms": 39,
+      "ic95TasaDentro100ms": [
+       0.5785927950724539,
+       0.8122880644604022
+      ]
+     },
+     "visibilidad": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 55,
+      "abstenciones": 0,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015151515151515202,
+      "sesgoS": -0.015151515151515202,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.9347150988829169,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 54,
+      "abstenciones": 1,
+      "manosConCandidato": 54,
+      "dentro100ms": 54,
+      "dentro200ms": 54,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015432098765432152,
+      "sesgoS": -0.015432098765432152,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.9039422393783793,
+       0.9967832195451586
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 55,
+      "manos": 55,
+      "candidatos": 54,
+      "abstenciones": 1,
+      "manosConCandidato": 54,
+      "dentro100ms": 54,
+      "dentro200ms": 54,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01111111111111117,
+      "sesgoS": -0.01111111111111117,
+      "manosTodasDentro100ms": 54,
+      "ic95TasaDentro100ms": [
+       0.9039422393783793,
+       0.9967832195451586
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 17,
+      "perdidas": 0,
+      "delta": 0.3090909090909091
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 1,
+      "delta": -0.01818181818181818
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 15,
+      "perdidas": 0,
+      "delta": 0.2727272727272727
+     }
+    },
+    "true": {
+     "n": 61,
+     "motivos": {
+      "sin retirada": 56,
+      "observación corta": 5
+     },
+     "anterior78": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 61,
+      "abstenciones": 0,
+      "manosConCandidato": 61,
+      "dentro100ms": 33,
+      "dentro200ms": 33,
+      "antes100ms": 28,
+      "despues100ms": 0,
+      "maeS": 2.1398907103825136,
+      "sesgoS": -2.1398907103825136,
+      "manosTodasDentro100ms": 33,
+      "ic95TasaDentro100ms": [
+       0.41724048130756813,
+       0.6598706770614394
+      ]
+     },
+     "flujo": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 48,
+      "abstenciones": 13,
+      "manosConCandidato": 48,
+      "dentro100ms": 48,
+      "dentro200ms": 48,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0131944444444445,
+      "sesgoS": -0.0131944444444445,
+      "manosTodasDentro100ms": 48,
+      "ic95TasaDentro100ms": [
+       0.6687758459836279,
+       0.8710022625994238
+      ]
+     },
+     "visibilidad": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 58,
+      "abstenciones": 3,
+      "manosConCandidato": 58,
+      "dentro100ms": 58,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014942528735632237,
+      "sesgoS": -0.014942528735632237,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.8650887247278441,
+       0.9831340173312372
+      ]
+     },
+     "conjunto": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 58,
+      "abstenciones": 3,
+      "manosConCandidato": 58,
+      "dentro100ms": 58,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014942528735632237,
+      "sesgoS": -0.014942528735632237,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.8650887247278441,
+       0.9831340173312372
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 61,
+      "manos": 61,
+      "candidatos": 58,
+      "abstenciones": 3,
+      "manosConCandidato": 58,
+      "dentro100ms": 58,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01149425287356327,
+      "sesgoS": -0.01149425287356327,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.8650887247278441,
+       0.9831340173312372
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 27,
+      "perdidas": 2,
+      "delta": 0.4098360655737705
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 10,
+      "perdidas": 0,
+      "delta": 0.16393442622950818
+     }
+    }
+   },
+   "camera": {
+    "examen": {
+     "n": 57,
+     "motivos": {
+      "sin retirada": 51,
+      "observación corta": 6
+     },
+     "anterior78": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 57,
+      "abstenciones": 0,
+      "manosConCandidato": 57,
+      "dentro100ms": 36,
+      "dentro200ms": 36,
+      "antes100ms": 21,
+      "despues100ms": 0,
+      "maeS": 1.6181286549707605,
+      "sesgoS": -1.6181286549707605,
+      "manosTodasDentro100ms": 36,
+      "ic95TasaDentro100ms": [
+       0.5017779822249556,
+       0.7447644296558401
+      ]
+     },
+     "flujo": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 44,
+      "abstenciones": 13,
+      "manosConCandidato": 44,
+      "dentro100ms": 44,
+      "dentro200ms": 44,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014393939393939494,
+      "sesgoS": -0.014393939393939494,
+      "manosTodasDentro100ms": 44,
+      "ic95TasaDentro100ms": [
+       0.6479398895432688,
+       0.861581095010376
+      ]
+     },
+     "visibilidad": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 55,
+      "abstenciones": 2,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01454545454545463,
+      "sesgoS": -0.01454545454545463,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.8807921863237453,
+       0.9903243356550668
+      ]
+     },
+     "conjunto": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 55,
+      "abstenciones": 2,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01454545454545463,
+      "sesgoS": -0.01454545454545463,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.8807921863237453,
+       0.9903243356550668
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 57,
+      "manos": 57,
+      "candidatos": 55,
+      "abstenciones": 2,
+      "manosConCandidato": 55,
+      "dentro100ms": 55,
+      "dentro200ms": 55,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.009090909090909172,
+      "sesgoS": -0.009090909090909172,
+      "manosTodasDentro100ms": 55,
+      "ic95TasaDentro100ms": [
+       0.8807921863237453,
+       0.9903243356550668
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 21,
+      "perdidas": 2,
+      "delta": 0.3333333333333333
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 11,
+      "perdidas": 0,
+      "delta": 0.19298245614035087
+     }
+    },
+    "replica": {
+     "n": 59,
+     "motivos": {
+      "sin retirada": 54,
+      "observación corta": 5
+     },
+     "anterior78": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 59,
+      "abstenciones": 0,
+      "manosConCandidato": 59,
+      "dentro100ms": 34,
+      "dentro200ms": 34,
+      "antes100ms": 25,
+      "despues100ms": 0,
+      "maeS": 2.0293785310734465,
+      "sesgoS": -2.0293785310734465,
+      "manosTodasDentro100ms": 34,
+      "ic95TasaDentro100ms": [
+       0.44934482800034636,
+       0.6938727256481102
+      ]
+     },
+     "flujo": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 43,
+      "abstenciones": 16,
+      "manosConCandidato": 43,
+      "dentro100ms": 43,
+      "dentro200ms": 43,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013178294573643416,
+      "sesgoS": -0.013178294573643416,
+      "manosTodasDentro100ms": 43,
+      "ic95TasaDentro100ms": [
+       0.6040223703245522,
+       0.8256302906208173
+      ]
+     },
+     "visibilidad": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 58,
+      "abstenciones": 1,
+      "manosConCandidato": 58,
+      "dentro100ms": 58,
+      "dentro200ms": 58,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015517241379310365,
+      "sesgoS": -0.015517241379310365,
+      "manosTodasDentro100ms": 58,
+      "ic95TasaDentro100ms": [
+       0.9100427403585803,
+       0.9970017660816443
+      ]
+     },
+     "conjunto": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 57,
+      "abstenciones": 2,
+      "manosConCandidato": 57,
+      "dentro100ms": 57,
+      "dentro200ms": 57,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.015789473684210548,
+      "sesgoS": -0.015789473684210548,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.8845642924988957,
+       0.9906540909083383
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 59,
+      "manos": 59,
+      "candidatos": 57,
+      "abstenciones": 2,
+      "manosConCandidato": 57,
+      "dentro100ms": 57,
+      "dentro200ms": 57,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01345029239766085,
+      "sesgoS": -0.01345029239766085,
+      "manosTodasDentro100ms": 57,
+      "ic95TasaDentro100ms": [
+       0.8845642924988957,
+       0.9906540909083383
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 23,
+      "perdidas": 0,
+      "delta": 0.3898305084745763
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 1,
+      "delta": -0.01694915254237288
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 14,
+      "perdidas": 0,
+      "delta": 0.23728813559322035
+     }
+    }
+   },
+   "slot": {
+    "0": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 11,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 7,
+      "dentro200ms": 7,
+      "antes100ms": 5,
+      "despues100ms": 0,
+      "maeS": 1.6250000000000002,
+      "sesgoS": -1.6250000000000002,
+      "manosTodasDentro100ms": 7,
+      "ic95TasaDentro100ms": [
+       0.3195113125495559,
+       0.8067396863412393
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01481481481481501,
+      "sesgoS": -0.01481481481481501,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888889025,
+      "sesgoS": -0.013888888888889025,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888889025,
+      "sesgoS": -0.013888888888889025,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.008333333333333451,
+      "sesgoS": -0.008333333333333451,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.4166666666666667
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "1": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 6,
+      "dentro200ms": 6,
+      "antes100ms": 6,
+      "despues100ms": 0,
+      "maeS": 2.4805555555555556,
+      "sesgoS": -2.4805555555555556,
+      "manosTodasDentro100ms": 6,
+      "ic95TasaDentro100ms": [
+       0.2537815976337112,
+       0.7462184023662888
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 8,
+      "abstenciones": 4,
+      "manosConCandidato": 8,
+      "dentro100ms": 8,
+      "dentro200ms": 8,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.004166666666666707,
+      "sesgoS": -0.004166666666666707,
+      "manosTodasDentro100ms": 8,
+      "ic95TasaDentro100ms": [
+       0.39062208887280625,
+       0.8618799089087836
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.005555555555555573,
+      "sesgoS": -0.005555555555555573,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00606060606060608,
+      "sesgoS": -0.00606060606060608,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00303030303030306,
+      "sesgoS": -0.00303030303030306,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.4166666666666667
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 1,
+      "delta": -0.08333333333333333
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "2": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 8,
+      "observación corta": 3
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 7,
+      "dentro200ms": 7,
+      "antes100ms": 4,
+      "despues100ms": 0,
+      "maeS": 1.6030303030303032,
+      "sesgoS": -1.6030303030303032,
+      "manosTodasDentro100ms": 7,
+      "ic95TasaDentro100ms": [
+       0.3538011745078556,
+       0.8483352890463207
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 6,
+      "abstenciones": 5,
+      "manosConCandidato": 6,
+      "dentro100ms": 6,
+      "dentro200ms": 6,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.022222222222222216,
+      "sesgoS": -0.022222222222222216,
+      "manosTodasDentro100ms": 6,
+      "ic95TasaDentro100ms": [
+       0.28009153740932763,
+       0.7872872837753977
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.02424242424242432,
+      "sesgoS": -0.02424242424242432,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.02424242424242432,
+      "sesgoS": -0.02424242424242432,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.018181818181818278,
+      "sesgoS": -0.018181818181818278,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 4,
+      "perdidas": 0,
+      "delta": 0.36363636363636365
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.45454545454545453
+     }
+    },
+    "3": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 11,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 1,
+      "despues100ms": 0,
+      "maeS": 0.29444444444444445,
+      "sesgoS": -0.29444444444444445,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00740740740740748,
+      "sesgoS": -0.00740740740740748,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.009090909090909139,
+      "sesgoS": -0.009090909090909139,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.009090909090909139,
+      "sesgoS": -0.009090909090909139,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00606060606060612,
+      "sesgoS": -0.00606060606060612,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 1,
+      "perdidas": 1,
+      "delta": 0.0
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 2,
+      "perdidas": 0,
+      "delta": 0.16666666666666666
+     }
+    },
+    "4": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 12
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 7,
+      "dentro200ms": 7,
+      "antes100ms": 5,
+      "despues100ms": 0,
+      "maeS": 2.319444444444445,
+      "sesgoS": -2.319444444444445,
+      "manosTodasDentro100ms": 7,
+      "ic95TasaDentro100ms": [
+       0.3195113125495559,
+       0.8067396863412393
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.014814814814814762,
+      "sesgoS": -0.014814814814814762,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.013888888888888914,
+      "sesgoS": -0.013888888888888914,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.4166666666666667
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "5": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 2
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 8,
+      "dentro200ms": 8,
+      "antes100ms": 4,
+      "despues100ms": 0,
+      "maeS": 1.9249999999999996,
+      "sesgoS": -1.9249999999999996,
+      "manosTodasDentro100ms": 8,
+      "ic95TasaDentro100ms": [
+       0.39062208887280625,
+       0.8618799089087836
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.02121212121212138,
+      "sesgoS": -0.02121212121212138,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.02121212121212138,
+      "sesgoS": -0.02121212121212138,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.02121212121212138,
+      "sesgoS": -0.02121212121212138,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 11,
+      "abstenciones": 1,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.018181818181818358,
+      "sesgoS": -0.018181818181818358,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.646120088858892,
+       0.9851349055950824
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     }
+    },
+    "6": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 9,
+      "observación corta": 2
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 7,
+      "dentro200ms": 7,
+      "antes100ms": 4,
+      "despues100ms": 0,
+      "maeS": 1.603030303030303,
+      "sesgoS": -1.603030303030303,
+      "manosTodasDentro100ms": 7,
+      "ic95TasaDentro100ms": [
+       0.3538011745078556,
+       0.8483352890463207
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 8,
+      "abstenciones": 3,
+      "manosConCandidato": 8,
+      "dentro100ms": 8,
+      "dentro200ms": 8,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.016666666666666774,
+      "sesgoS": -0.016666666666666774,
+      "manosTodasDentro100ms": 8,
+      "ic95TasaDentro100ms": [
+       0.43435469882387834,
+       0.9025394070997484
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 10,
+      "abstenciones": 1,
+      "manosConCandidato": 10,
+      "dentro100ms": 10,
+      "dentro200ms": 10,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666674,
+      "sesgoS": -0.01666666666666674,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 10,
+      "abstenciones": 1,
+      "manosConCandidato": 10,
+      "dentro100ms": 10,
+      "dentro200ms": 10,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666674,
+      "sesgoS": -0.01666666666666674,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 10,
+      "abstenciones": 1,
+      "manosConCandidato": 10,
+      "dentro100ms": 10,
+      "dentro200ms": 10,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666674,
+      "sesgoS": -0.01666666666666674,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 4,
+      "perdidas": 1,
+      "delta": 0.2727272727272727
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 2,
+      "perdidas": 0,
+      "delta": 0.18181818181818182
+     }
+    },
+    "7": {
+     "n": 12,
+     "motivos": {
+      "sin retirada": 11,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 5,
+      "dentro200ms": 5,
+      "antes100ms": 7,
+      "despues100ms": 0,
+      "maeS": 2.238888888888889,
+      "sesgoS": -2.238888888888889,
+      "manosTodasDentro100ms": 5,
+      "ic95TasaDentro100ms": [
+       0.19326031365876087,
+       0.6804886874504443
+      ]
+     },
+     "flujo": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 9,
+      "abstenciones": 3,
+      "manosConCandidato": 9,
+      "dentro100ms": 9,
+      "dentro200ms": 9,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01481481481481486,
+      "sesgoS": -0.01481481481481486,
+      "manosTodasDentro100ms": 9,
+      "ic95TasaDentro100ms": [
+       0.46769466506644186,
+       0.9110583316059427
+      ]
+     },
+     "visibilidad": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666668,
+      "sesgoS": -0.01666666666666668,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01666666666666668,
+      "sesgoS": -0.01666666666666668,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 12,
+      "manos": 12,
+      "candidatos": 12,
+      "abstenciones": 0,
+      "manosConCandidato": 12,
+      "dentro100ms": 12,
+      "dentro200ms": 12,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.01388888888888884,
+      "sesgoS": -0.01388888888888884,
+      "manosTodasDentro100ms": 12,
+      "ic95TasaDentro100ms": [
+       0.7575059933447693,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 7,
+      "perdidas": 0,
+      "delta": 0.5833333333333334
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.25
+     }
+    },
+    "8": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 10,
+      "observación corta": 1
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 6,
+      "dentro200ms": 6,
+      "antes100ms": 5,
+      "despues100ms": 0,
+      "maeS": 1.781818181818182,
+      "sesgoS": -1.781818181818182,
+      "manosTodasDentro100ms": 6,
+      "ic95TasaDentro100ms": [
+       0.28009153740932763,
+       0.7872872837753977
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 8,
+      "abstenciones": 3,
+      "manosConCandidato": 8,
+      "dentro100ms": 8,
+      "dentro200ms": 8,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.012499999999999956,
+      "sesgoS": -0.012499999999999956,
+      "manosTodasDentro100ms": 8,
+      "ic95TasaDentro100ms": [
+       0.43435469882387834,
+       0.9025394070997484
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0181818181818182,
+      "sesgoS": -0.0181818181818182,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.0181818181818182,
+      "sesgoS": -0.0181818181818182,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00606060606060612,
+      "sesgoS": -0.00606060606060612,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.45454545454545453
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 3,
+      "perdidas": 0,
+      "delta": 0.2727272727272727
+     }
+    },
+    "9": {
+     "n": 11,
+     "motivos": {
+      "sin retirada": 11
+     },
+     "anterior78": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 6,
+      "dentro200ms": 6,
+      "antes100ms": 5,
+      "despues100ms": 0,
+      "maeS": 2.4090909090909096,
+      "sesgoS": -2.4090909090909096,
+      "manosTodasDentro100ms": 6,
+      "ic95TasaDentro100ms": [
+       0.28009153740932763,
+       0.7872872837753977
+      ]
+     },
+     "flujo": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 10,
+      "abstenciones": 1,
+      "manosConCandidato": 10,
+      "dentro100ms": 10,
+      "dentro200ms": 10,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.009999999999999964,
+      "sesgoS": -0.009999999999999964,
+      "manosTodasDentro100ms": 10,
+      "ic95TasaDentro100ms": [
+       0.6226415635484137,
+       0.9837678271141146
+      ]
+     },
+     "visibilidad": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.012121212121212078,
+      "sesgoS": -0.012121212121212078,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.012121212121212078,
+      "sesgoS": -0.012121212121212078,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "primerPasoConjunto": {
+      "clips": 11,
+      "manos": 11,
+      "candidatos": 11,
+      "abstenciones": 0,
+      "manosConCandidato": 11,
+      "dentro100ms": 11,
+      "dentro200ms": 11,
+      "antes100ms": 0,
+      "despues100ms": 0,
+      "maeS": 0.00909090909090906,
+      "sesgoS": -0.00909090909090906,
+      "manosTodasDentro100ms": 11,
+      "ic95TasaDentro100ms": [
+       0.7411670330319788,
+       1.0
+      ]
+     },
+     "conjuntoVsanterior78": {
+      "ganadas": 5,
+      "perdidas": 0,
+      "delta": 0.45454545454545453
+     },
+     "conjuntoVsvisibilidad": {
+      "ganadas": 0,
+      "perdidas": 0,
+      "delta": 0.0
+     },
+     "conjuntoVsflujo": {
+      "ganadas": 1,
+      "perdidas": 0,
+      "delta": 0.09090909090909091
+     }
+    }
+   }
+  }
+ }
+}

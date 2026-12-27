@@ -1,0 +1,9 @@
+# Decisión previa al examen
+
+Se conserva cada admisión del lector autónomo 80C. Para añadir una cifra se requiere que A gane en el promedio de las diferencias robustas normalizadas por horizonte, además de señal temporal concentrada y suficiente acuerdo entre estimadores. Para revisar una fecha de 80C se exige ventaja positiva de A, coherencia de inicio dentro de 0,10 s y concordancia de fecha dentro de 0,65 s, además de los mínimos de concentración definidos en politica81.py.
+
+En desarrollo comparamos seis puntuaciones, seis relojes y tres mezclas de revisión. El ensayo inicial de margen 0,25 superaba el peor control elegible de calibración, pero aún admitía una detención del ajuste del selector. Se decidió incluir todos los controles elegibles de desarrollo, incluso los usados para ajustar los árboles y los de estrés de cámara, y situarse 0,50 unidades de puntuación por encima del máximo. Con esta exigencia la regla de mayor utilidad agregada no aportaba aciertos lentos. Se priorizaron reglas con al menos uno adicional de seis segundos o más en calibración, dado el objetivo del estudio. Esta selección es exploratoria, con riesgo de optimismo. Ninguna decisión usó métricas de las cohortes de prueba, testigo o inversión.
+
+La política elegida usa la puntuación 0, con ventaja de pronóstico y margen óptico, y el reloj 1, media de la distribución temporal de las seis redes en competencia más la corrección aprendida. El corte es 5,291217311348564. Se usa una mezcla de 65 % del reloj nuevo al revisar una cifra anterior. Hubo 138 controles elegibles de desarrollo. En calibración se añadieron 16 cifras, 14 de ellas acertadas, incluido solo un acierto lento. Estos resultados no se suman a los del examen.
+
+La comparación principal exige superar 80C en las condiciones del plan. Se evaluarán todas las fechas, incluso las que revisemos de 80C. No se cambiará el corte tras abrir el examen.

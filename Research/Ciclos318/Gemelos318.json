@@ -1,0 +1,82 @@
+{
+  "description": "96 manos simuladas. Cada mano conserva cámara, trayectoria, luz, ruido, ley de recuperación, CRF y exposición en cuatro películas. Solo varían la velocidad y la presencia de una detención.",
+  "order": [
+    "T corto",
+    "T largo",
+    "detención del largo",
+    "detención del corto"
+  ],
+  "arms": [
+    "limpio",
+    "luz",
+    "movimiento",
+    "ambos"
+  ],
+  "split": "Semillas 27000001 a 27000072 para entrenamiento, 27000073 a 27000096 para selección. Una mano sin los cuatro perfiles queda fuera por completo.",
+  "training": {
+    "n": 72,
+    "arms": [
+      18,
+      18,
+      18,
+      18
+    ]
+  },
+  "validation": {
+    "n": 24,
+    "arms": [
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "missing": [],
+  "movies": 384,
+  "identicalBytes": [],
+  "identicalFrames": [
+    27000053
+  ],
+  "firstVisibleAfterT90": 23,
+  "visualAudit": "En los 192 pares de recuperación y detención se mide la primera diferencia de cualquier píxel decodificado respecto al T90 continuo. Las parejas idénticas se contabilizan aparte. En el par de velocidades y los dos pares de desenlace se exige igualdad hasta la retirada incluida.",
+  "crf": [
+    14,
+    17,
+    18,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "stopRange": [
+    0.88,
+    0.8995
+  ],
+  "shapes": {
+    "x": [
+      96,
+      4,
+      38,
+      92
+    ],
+    "t": [
+      96,
+      2
+    ],
+    "seed": [
+      96
+    ],
+    "arm": [
+      96
+    ],
+    "crf": [
+      96
+    ]
+  },
+  "path": "build/ciclos318/gemelos/reloj.npz",
+  "sha256": "76757e8d31935e53964b28f69feeb017d56d081d1548e45889b056744a2b0352",
+  "manifestSHA256": "8edbc6c82f4ea807d0e39c9835e010eefb7d9c831ad391d3935272492714ad1a",
+  "sourceSHA256": "2f196fb5f5599a6e8bdfb462fac4e6c16f23d9465f7e5e82cfc3663863bca9a8"
+}

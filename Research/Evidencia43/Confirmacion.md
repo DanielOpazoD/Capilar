@@ -1,0 +1,7 @@
+# Última comparación de la ronda
+
+La primera mitad del banco de réplica ya se examinó. Hubo tres falsos cierres compartidos en una pausa al 85 % y dos al 88 %. Frente a 41C, 43 perdió seis cifras y añadió una. Cuatro de las seis pérdidas correspondían a recuperaciones continuas de 1,2 a 2,3 s. 43+ recuperó parte de la cobertura a costa de mayor error. Este análisis motiva un solo intento adicional.
+
+La candidata 43A mantiene una propuesta rápida ya admitida por 41C si dos relojes de la misma región la corroboran y el déficit es bajo. Exige al resto de las propuestas de 43+ un nivel óptico con evidencia de cruce de al menos 0,80 y cuartil superior del déficit reciente menor del 10 %. Es un valor de red, sin calibración clínica. El reposo nunca se utiliza para calcular un tiempo. Ninguna regla usa como entrada el grupo de simulación ni el T90 verdadero.
+
+Quedan 90 manos distintas de las dos etapas anteriores y de la formación, 300 MP4 y 165 cruces. Son el complemento del sorteo estratificado de la réplica. Son manos nuevas del mismo simulador, sin garantía de independencia de las distribuciones de duración por estrato. Se informan las cuatro reglas y se verifican en video la referencia 41C y la última candidata. Se mantiene la decisión de conservar 41C si se pierde cobertura, precisión o seguridad frente a 41C, incluso si mejora un subgrupo. No se seleccionarán más variantes en esta ronda.

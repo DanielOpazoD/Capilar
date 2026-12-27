@@ -1,0 +1,5 @@
+# Segundo lote independiente
+
+El primer ensayo (semilla 3931000041) recuperó seis originales sin errores nuevos y ninguna copia. No pasó el criterio de ganancia en copias. Antes de mirar otros videos se mantiene la regla y se formula una hipótesis de transporte. La compresión de solo 162 × 288 píxeles deja pocos cambios por cuadrante. ¿Se conserva la evidencia cuando el archivo de destino tiene más píxeles por región o recibe menos compresión?
+
+Semilla 3941000041. Las mismas 800 maniobras en cuanto al diseño, todas con semillas nuevas. Conservar el estrato de compresión intensa a la resolución original sin cambiarlo. En los otros 200 videos por códec codificar a 324 × 576 con interpolación bicúbica antes de la compresión. HEVC CRF 16 y H.264 CRF 12. Es una prueba de la cadena de codificación, sin crear información anatómica nueva. El usuario no necesita escalar su toma. Mantener los criterios del plan. Lotes separados, sin agrupar resultados para aprobar. No modificar umbrales. Una cifra de la revisión previa no corroborada por las tres zonas se marcará como discrepante en la documentación, sin quitarla del conteo.

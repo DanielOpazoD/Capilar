@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 196 · Sesgo temporal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#112f40;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:18px 28px 40px;margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #cedcde;padding:2px 0 16px;margin-bottom:24px}nav b{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.6px}.tag{font-size:13px;font-weight:600;background:#e3edf0;color:#38576a;border-radius:6px;padding:6px 12px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.16;letter-spacing:-1.35px;margin:0 0 7px}h2{font-size:20px;letter-spacing:-.55px;margin:0}h3{font-size:16px;margin:0}p,small{color:#476577;margin:6px 0 12px}small{display:block;font-size:13px}section{background:white;border:1px solid #d9e3e5;border-radius:16px;padding:22px;margin:16px 0}
+select,button{font:inherit;font-weight:600;border:1px solid #c3d3d9;background:white;color:#193f50;padding:9px 12px;border-radius:8px;max-width:100%;cursor:pointer}button:hover,button:focus{background:#e9f5f1}button[aria-pressed=true]{color:white;background:#006c61;border-color:#006c61}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.cards div{padding:15px;background:#f1f5f7;border-radius:10px}.cards div:first-child{background:#e5f4ef;color:#00665d}.cards b{font-size:27px;display:block;letter-spacing:-.7px}.cards small{margin:0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #e3eaed}th{color:#476677;font-size:13px}th:first-child,td:first-child{text-align:left}.active{background:#e8f5f1;font-weight:650}.scroll{overflow-x:auto}.note{background:#f1f6f7;padding:10px 14px;margin:13px 0 0;border-radius:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);gap:18px;align-items:center}.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#496475;margin-top:10px}.key span:before{display:inline-block;content:'';width:22px;border-top:3px solid var(--c);vertical-align:middle;margin-right:6px}.key span:last-child:before{border-top-style:dashed}
+#chart{display:block;width:100%;margin-top:10px}.details{background:#f5f8f9;padding:16px;border-radius:10px}.details b{font-size:23px;letter-spacing:-.5px;display:block}.details small{margin:10px 0 0}.details hr{height:1px;background:#d3e1e4;border:0;margin:12px 0}.rail{display:flex;gap:10px;align-items:center;margin:6px 0}input{accent-color:#006c61;min-width:0;flex:1}#pair{font-size:14px;min-width:76px;text-align:center}a{color:#00675e}summary{font-weight:600;cursor:pointer}details{margin-top:12px}footer{color:#536d7b;font-size:13px}
+@media(max-width:750px){main{padding:12px}section{padding:14px}.grid{grid-template-columns:minmax(0,1fr);gap:6px}.cards{grid-template-columns:repeat(2,1fr)}.cards div{padding:11px}.cards b{font-size:22px}nav b{font-size:17px}.tag{font-size:11px}select{width:100%}.rail button{padding:6px 10px}.details b{font-size:20px}.key{gap:8px;font-size:12px}th,td{font-size:12px}}
+#bias{margin:14px 0}.biasrow{display:grid;grid-template-columns:111px 1fr 75px 55px;align-items:center;gap:10px;line-height:1.25;min-height:27px;font-size:14px}.biasrow div{height:22px;position:relative;background:linear-gradient(90deg,#f4f7f8 49.8%,#77909b 49.8%,#77909b 50.2%,#f4f7f8 50.2%)}.biasrow i{display:block;position:absolute;height:12px;top:5px;border-radius:3px}.biasrow span{text-align:right}@media(max-width:600px){.biasrow{grid-template-columns:75px 1fr 51px 28px;font-size:11px;gap:5px}}</style>
+<main>
+<nav><b><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#006c61"/><path d="M7 25C19 25 12 11 23 11H29" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>Capilar 196</b><span class="tag">Examen 197 · Simulación</span></nav>
+<h1>¿Cuándo vuelve el color al pulpejo?</h1>
+<p>Tiempo hasta recuperar el 90 % del color desde que el operador empieza a retirar el dedo.</p>
+<section>
+<header><h2>Resultados por escenario</h2><select id="bank" aria-label="Escenario">
+<option value="total">Examen completo · 240 manos</option><option value="principal">Grupo principal</option><option value="deriva">Deriva de iluminación</option><option value="estres">Reto lento · 6 a menos de 8 s</option><option value="base">Reto lento · Contraste base</option><option value="alto">Reto lento · Contraste aumentado</option><option value="t0">Recuperaciones de menos de 3 s</option><option value="t1">De 3 a menos de 6 s</option><option value="t2">De 6 a menos de 8 s</option><option value="t3">Desde 8 s</option><option value="transferencia">Transferencia · 48 manos nuevas</option><option value="hill">Transferencia · Hill</option><option value="gamma">Transferencia · Gamma</option><option value="regresion">Control histórico · 48 manos</option>
+</select></header>
+<div class="cards" id="cards" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Versión</th><th>Medidas</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio¹</th><th>Error ≥1 s</th><th>Falsos positivos</th></tr></thead><tbody id="table"></tbody></table></div>
+<small>¹ Error absoluto medio. Un acierto exige menos de 0,50 s de error. La cobertura usa todas las recuperaciones y la precisión solo las medidas válidas. Cuenta como falso positivo informar un cruce en un control o anunciarlo antes de que ocurra.</small>
+<div class="note" id="change"></div>
+<small><strong>Decisión del examen completo.</strong> Capilar 196 no superó el protocolo. Midió los mismos casos que 190 y perdió dos aciertos netos. Se mantiene 178 como referencia de investigación.</small>
+<details><summary>Cómo se decide si avanzar</summary><p id="decision"></p><p>Las dos versiones parciales vuelven a ajustar la política de decisión, una sin curvas físicas y otra sin las señales auxiliares de confianza. La prueba histórica y la de transferencia se informan por separado.</p></details>
+</section>
+<section>
+<header><h2>¿El modelo acerca los tiempos a 7 s?</h2>
+<select id="arm" aria-label="Entrenamiento"><option value="estrecho">6–8 s</option><option value="amplio">4–9 s</option><option value="estrechoCoste">6–8 s con penalización</option><option value="amplioCoste">4–9 s con penalización</option><option value="mezcla" selected>Promedio de redes</option></select></header>
+<p>Reto lento antes de decidir si se puede medir. Cada barra muestra el error medio con signo según el T90 real del simulador.</p>
+<div class="biasrow"><strong>T90 (s)</strong><div style="background:none;display:flex;justify-content:space-between"><b style="color:#ab501b">Adelanto</b><b style="color:#00665d">Retraso</b></div><span>Sesgo</span><span>Casos</span></div>
+<div id="bias"></div>
+<div class="scroll"><table><thead><tr><th>Entrenamiento nuevo</th><th>Sesgo inicial</th><th>Sesgo final</th><th>Error absoluto medio</th><th>Aciertos de tiempo</th></tr></thead><tbody id="arms"></tbody></table></div>
+<small>Se incluyen todas las recuperaciones lentas con señal disponible, aun cuando el lector se abstuvo. Se presupone que hubo cruce al estimar la fecha. El sesgo inicial y el final corresponden al primer y último cuarto de segundo del reto.</small>
+</section>
+<section>
+<header><h2>Una mano, dos recuperaciones</h2><div><button id="yes" aria-pressed="true">Con cruce</button> <button id="no" aria-pressed="false">Detenidas</button></div></header>
+<p>Dos formas de recuperar el color que la red nueva no vio en su entrenamiento. Las trazas muestran el déficit óptico reconstruido a partir de cada video.</p>
+<div class="grid">
+<div><div class="key"><span style="--c:#006c61">Hill</span><span style="--c:#bd5718">Gamma</span><span style="--c:#607587">Déficit del 10 %</span></div>
+<svg id="chart" role="img" aria-label="Déficit de color y segundos desde la retirada estimada"></svg>
+<div class="rail"><button id="prev" aria-label="Anterior">−</button><input type="range" min="0" max="47" value="0" aria-label="Mano" id="slider"><span id="pair"></span><button id="next" aria-label="Siguiente">+</button></div></div>
+<div id="info" aria-live="polite" class="details"></div></div>
+<small>El 10 % es una referencia visual. La reconstrucción del déficit puede desviarse del valor físico. La decisión del lector combina el seguimiento, las curvas y las redes. Los tiempos desde 8 s se agrupan en el lector individual.</small>
+</section>
+<section>
+<h2>¿Basta con aumentar la exposición?</h2>
+<p>Ensayo exploratorio independiente. Cada una de las 24 manos se repitió con tres ajustes, con el mismo T90 y un control por ajuste.</p>
+<div class="scroll"><table><thead><tr><th>Qué cambió</th><th>Medidas del 196</th><th>Aciertos</th><th>Falsos / controles</th></tr></thead><tbody id="contrast"></tbody></table></div>
+<small>El multiplicador de tejido es una propiedad del simulador. Aumentarlo cambia la señal de color antes de la cámara. No equivale a editar el contraste del video grabado.</small>
+</section><footer>Investigación con videos simulados · Sin validación clínica · <a href="README.md">Informe</a> · <a href="Tomas.csv" download>Descargar las 1.920 tomas principales</a></footer>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),
+fmt=(n,d=2)=>n==null?'—':n.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),
+pct=n=>n==null?'—':fmt(100*n,1)+' %',signed=n=>n==null?'—':(n>0?'+':'')+fmt(n),
+labels={sinCurvas:'Sin curvas',sinConfianza:'Sin confianza auxiliar'},
+line=(cells,active)=>'<tr class="'+(active?'active':'')+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+function render(){
+const q=data.sets[$('bank').value],x=q['196'],z=q['190'];
+$('cards').innerHTML=[['Cobertura 196',pct(x.coverage)],['Aciertos de '+x.valid,x.hit],['Precisión 196',pct(x.precision)],['Falsos positivos',x.fp]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+$('table').innerHTML=['178','182','190','sinCurvas','sinConfianza','196'].map(k=>{const a=q[k];return line([labels[k]||k,a.valid+' / '+a.positive,pct(a.coverage),a.hit,pct(a.precision),a.mae==null?'—':fmt(a.mae,3)+' s',a.large,a.fp],k==='196')}).join('');
+$('change').textContent=x.hands+' manos · '+x.positive+' recuperaciones · '+x.controls+' controles. Capilar 196 midió al menos una recuperación en '+x.measuredHands+' manos. Frente al 190, la diferencia fue de '+(x.valid-z.valid)+' medidas y '+(x.hit-z.hit)+' aciertos.';
+$('decision').textContent=(data.promote?'Se cumplieron':'No se cumplieron')+' todos los criterios del protocolo. Se exige mejorar frente al 178, mantener las ganancias de 182 y 190, controlar los errores grandes y evitar falsos positivos en las tres pruebas. La meta adicional de cobertura es 30 %.';
+}
+const branches=data.arms,scale=Math.max(.1,...Object.values(branches).flatMap(a=>a.bands.map(b=>Math.abs(b.bias))));
+function bars(){
+const k=$('arm').value;
+$('bias').innerHTML=branches[k].bands.map(({bias:b,n},i)=>{const w=49*Math.abs(b)/scale;return '<div class="biasrow"><strong>'+fmt(6+i*.25)+'–'+fmt(6.25+i*.25)+'</strong><div><i style="left:'+(b<0?50-w:50)+'%;width:'+w+'%;background:'+(b<0?'#bd5718':'#007769')+'"></i></div><span>'+signed(b)+'</span><span>'+n+'</span></div>'}).join('');
+$('arms').innerHTML=Array.from($('arm').options).map(o=>{const b=branches[o.value];return line([o.text,signed(b.bands[0].bias)+' s',signed(b.bands[7].bias)+' s',fmt(b.conditionalMAE,3)+' s',b.hits+' / '+b.positive],o.value===k)}).join('');
+}
+let cross=true;
+function chart(){
+const i=+$('slider').value,arr=data.pairs[i],rows=arr.filter(r=>(r.T!=null)===cross);
+$('pair').textContent=(i+1)+' / '+data.pairs.length;
+$('yes').setAttribute('aria-pressed',cross);$('no').setAttribute('aria-pressed',!cross);
+const svg=$('chart'),w=Math.max(270,svg.clientWidth),h=250,X=x=>38+x*(w-49)/10,
+vals=rows.flatMap(r=>r.y||[]),lo=Math.min(-.1,...vals),hi=Math.max(1,...vals),Y=y=>12+(hi-y)*198/(hi-lo);
+svg.setAttribute('viewBox','0 0 '+w+' '+h);
+let s='<g font-size="11" fill="#486272">';
+for(const y of [0,.1,.25,.5,.75,1])s+='<text x="33" text-anchor="end" y="'+(Y(y)+4)+'">'+Math.round(y*100)+'%</text><path d="M38 '+Y(y)+' H'+(w-10)+'" stroke="'+(y===.1?'#607587':'#dee7e9')+'" stroke-dasharray="'+(y===.1?'5 3':'none')+'"/>';
+for(let x=0;x<=10;x+=2)s+='<text text-anchor="middle" x="'+X(x)+'" y="230">'+x+' s</text>';
+for(const r of rows)if(r.y)s+='<polyline points="'+r.y.map((v,j)=>X(.5+j*.25)+','+Y(v)).join(' ')+'" fill="none" stroke="'+(r.group?'#bd5718':'#006c61')+'" stroke-width="2.5" stroke-linejoin="round"/>';
+svg.innerHTML=s+'</g>';
+$('info').innerHTML='<small>Simulador · Mano '+(i+1)+'</small><b>'+(cross?'T90 de '+fmt(rows[0].T)+' s':'Sin cruce')+'</b><hr>'+rows.map(r=>'<small>Capilar 196 · '+(r.group?'Gamma':'Hill')+'</small><b>'+(r.time==null?(r.y?'Sin cifra':'Sin señal utilizable'):r.time>=8?'≥8 s':fmt(r.time)+' s')+'</b>').join('');
+}
+$('bank').onchange=render;$('arm').onchange=bars;$('slider').oninput=chart;
+$('yes').onclick=()=>{cross=true;chart()};$('no').onclick=()=>{cross=false;chart()};
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('slider').value=(+$('slider').value+delta+48)%48;chart()};
+$('contrast').innerHTML=[['base','Referencia'],['exposicion','Exposición ×1,48'],['tejido','Señal del tejido ×3,25']].map(([k,n])=>{const c=data.contrast[k];return line([n,c.valid+' / '+c.positive,c.hit,c.fp+' / '+c.controls],false)}).join('');
+window.onresize=chart;render();bars();chart();
+</script>
+</html>

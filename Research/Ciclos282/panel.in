@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 282–286 · El momento del cruce</title>
+<style>
+:root{--ink:#132f45;--muted:#4b6677;--light:#dce6e9;--jade:#00766e;--orange:#a75219;--violet:#6951ae}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:0 24px 45px}header,.line,.nav,.filters,.keys,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:19px 0;border-bottom:1px solid #cbdadd;font-size:14px}header strong{font-size:19px}header span{font-size:12px;color:#4c6878;text-transform:uppercase;letter-spacing:.075em}
+h1{font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;line-height:1.1;margin:30px 0 10px}h2{font-size:21px;letter-spacing:-.025em;line-height:1.25;margin:0}p{margin:9px 0 0;color:var(--muted)}section{border-radius:17px;background:white;padding:22px 24px;margin-top:19px;border:1px solid var(--light)}
+a{color:var(--jade)}#decision{padding:15px 18px;border-left:4px solid var(--orange);background:#fff5e6;border-radius:3px 11px 11px 3px;margin-top:18px}
+select,button{background:white;line-height:1.2;font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;min-height:42px;border-radius:9px;border:1px solid #bacdd3;color:var(--ink);padding:8px 12px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.45}button:hover,select:hover{background:#eef7f5}#zoom{color:var(--jade)}
+.wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;margin:11px 0;font-size:15px;white-space:nowrap}th,td{border-bottom:1px solid #e0e8eb;padding:11px 10px}th{color:#496476;font-size:13px}th:first-child,td:first-child{text-align:left}tr.active{background:#e8f6f3;font-weight:650}small,.note{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 10px}.cards div{background:#f1f6f6;border-radius:10px;padding:14px 15px}.cards b{display:block;font-size:clamp(18px,2vw,23px);letter-spacing:-.025em}.filters,.keys{justify-content:flex-start;margin-top:14px}.keys{font-size:13px;font-weight:600}.keys span:before{content:'';display:inline-block;vertical-align:middle;width:15px;height:3px;background:currentColor;margin-right:6px}.nav{gap:9px}.nav button{font-size:18px}.nav b{font-size:14px}
+svg{display:block;width:100%;overflow:visible;margin:10px 0;font-size:13px;fill:#4c6878}.half{display:grid;grid-template-columns:1fr 1fr;gap:18px}.half p{font-size:15px}footer{margin-top:25px;justify-content:flex-start;font-size:14px}
+@media(max-width:680px){main{padding:0 12px 30px}section{padding:16px 13px}.half{display:block}.cards{grid-template-columns:1fr 1fr}.filters select{flex:auto}.cards div{padding:10px}.nav{flex:1}td,th{padding:10px 7px}table{font-size:14px}header{gap:3px}svg{font-size:14px}}
+</style>
+<main>
+<header><strong>Capilar <span style="color:var(--jade);font-size:16px">282–286</span></strong><span>Examen 287 · Simulación</span></header>
+<h1>¿Cuándo volvió el 90 % del color?</h1>
+<p>Compara el tiempo programado en el simulador con el que obtuvo cada lector. El reloj empieza cuando el operador comienza a retirar el dedo.</p>
+<div id="decision"></div>
+<section><div class="line"><h2>Rendimiento por grupo</h2>
+<select id="bank" aria-label="Grupo de evaluación"><option value="combined">Lentos · Ambos bancos</option><option value="t2">Lentos · Examen</option><option value="extra">Lentos · Confirmación</option><option value="total">Examen completo</option><option value="oldSlow">Lentos · Archivo</option><option value="old">Archivo completo</option></select></div>
+<div class="wrap"><table><thead><tr><th>Lector</th><th>Con cifra</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>FP del banco</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">Un acierto exige un error menor de 0,5 s. La cobertura cuenta todas las recuperaciones y la precisión solo las cifras válidas. El error es absoluto. Los falsos positivos (FP) se cuentan en todo el banco aunque se elija el grupo de 6 a menos de 8 s.</p></section>
+<section>
+<div class="line"><h2>El color y la incertidumbre del tiempo</h2>
+<div class="nav"><button id="prev" aria-label="Anterior">←</button><b id="count"></b><button id="next" aria-label="Siguiente">→</button></div></div>
+<div class="filters"><select id="cohort" aria-label="Banco de casos"><option value="all">Ambos bancos</option><option value="0">Examen</option><option value="1">Confirmación</option></select>
+<select id="filter" aria-label="Tipo de caso"><option value="slow">Todos los lentos</option><option value="extra">Cifras adicionales</option><option value="wrong">Errores ≥ 0,5 s</option><option value="outside">Fuera del intervalo</option><option value="missing">Sin cifra en lentos</option><option value="controls">Controles sin cruce</option><option value="fp">Falsos positivos</option></select>
+<select id="layer" aria-label="Curvas para comparar"><option value="combined">Antes y después de corregir</option><option value="sources">Óptica y red neuronal</option></select>
+<button id="zoom">Ver 10 s</button></div>
+<div id="content">
+<div class="cards" id="cards"></div>
+<div class="keys"><span style="color:var(--ink)">Simulador</span><span id="k1" style="color:var(--orange)"></span><span id="k2" style="color:var(--jade)"></span><span style="color:var(--violet)">Intervalo de tiempo</span></div>
+<svg id="curve" role="img" aria-label="Color recuperado según los segundos desde la retirada"></svg>
+<p id="detail"></p><p class="note" id="why"></p>
+</div>
+<p class="note">La franja violeta representa la incertidumbre del tiempo indicado por 286. El trazo vertical marca el instante asignado en el video. Las curvas se alinean por el inicio programado y se muestran con resolución de 0,25 s. Las estimaciones usan la toma completa hasta la decisión a 9,9 s desde la retirada estimada. La aplicación comunica ≥8 s desde ese límite.</p></section>
+<section><div class="line"><h2>Archivo · El falso positivo de la pareja 303</h2><select id="light" aria-label="Condición de la escena del archivo"><option value="4">Movimiento</option><option value="0">Sin perturbación</option><option value="2">Cambio de luz</option><option value="6">Luz y movimiento</option></select></div>
+<p>En dos tomas de la misma mano, el color se recupera en una y se detiene al 89,9886 % en la otra. La línea discontinua indica la trayectoria programada y la continua, la reconstrucción corregida.</p>
+<div class="keys"><span style="color:var(--jade)">Recuperación</span><span style="color:var(--orange)">Detención</span></div>
+<svg id="sentinel" role="img" aria-label="Color programado y reconstruido en la pareja 303 y sus variantes"></svg>
+<div class="wrap"><table><thead><tr><th>Toma</th><th>Referencia</th><th>Color medio final estimado</th><th>Capilar 286</th></tr></thead><tbody id="past"></tbody></table></div>
+<p class="note" id="retrospective"></p></section>
+<div class="half">
+<section><h2>¿Cuántos intervalos acertaron?</h2><p id="coverage"></p><p id="hands"></p></section>
+<section><h2>¿Qué ocurrió al cambiar la luz?</h2><p id="negatives"></p><p><a href="captura/Laboratorio286.html">Explorar la calibración de cámara y el fotodiodo</a></p></section></div>
+<section><h2>Primer motivo de abstención en lentos</h2><div class="wrap"><table><thead><tr><th>Motivo</th><th>Examen</th><th>Confirmación</th><th>Total</th></tr></thead><tbody id="reasons"></tbody></table></div><p class="note">Puede haber más de un motivo en un video. Una abstención no permite deducir cuánto duró la recuperación.</p></section>
+<footer><a href="README.md">Informe</a><a href="Tomas.csv" download>2.304 tomas</a><a href="Adicionales.csv" download>Mediciones añadidas</a><a href="Reproducir.md">Reproducir</a><small>Investigación · Sin validación clínica</small></footer>
+</main>
+<script>
+const d=__DATA__, $=k=>document.getElementById(k),f=(x,k=2)=>x.toFixed(k).replace('.',','),pct=x=>f(x*100)+' %',sec=x=>x==null?'Sin cifra':x>=8?'≥8 s':f(x,3)+' s';
+const v=d.info,all=d.sets.combined,added=all['286'].valid-all['244'].valid;
+$('decision').textContent=(v.passed?'286 supera los criterios de investigación.':'Se conserva 244 como referencia de investigación.')+' En 672 recuperaciones lentas, 286 añade '+added+' cifras. Los aciertos pasan de '+all['244'].hit+' a '+all['286'].hit+'. En el archivo se registra un falso positivo adicional con movimiento.';
+function show(){
+ const k=$('bank').value;
+ $('rows').innerHTML=['244','256','274','280','286'].map(i=>{
+ const r=d.sets[k][i],fp=k==='combined'?d.sets.total[i].fp+d.sets.extra[i].fp:d.sets[k.startsWith('old')?'old':k==='extra'?'extra':'total'][i].fp;
+ return '<tr class="'+(i==='286'?'active':'')+'"><td>'+i+'</td><td>'+r.valid+' / '+r.positive+'</td><td>'+pct(r.coverage)+'</td><td>'+r.hit+' / '+r.valid+'</td><td>'+pct(r.precision)+'</td><td>'+f(r.mae,4)+' s</td><td>'+fp+'</td></tr>'}).join('');
+}
+$('bank').onchange=show;show();
+let pos=0,zoom=true;
+function draw(c){
+ const mobile=innerWidth<620,w=mobile?440:920,h=mobile?290:300,l=54,r=w-22,b=h-30,low=zoom?5:0;
+ const keys=$('layer').value==='combined'?['real','fused','corrected']:['real','optical','absolute'];
+ $('k1').textContent=keys[1]==='fused'?'Fusión inicial':'Óptica';
+ $('k2').textContent=keys[1]==='fused'?'Nivel corregido':'Red de nivel absoluto';
+ const points=keys.map((k,i)=>(c.curves[k]||[]).map((y,j)=>[.5+.25*j+(i?c.offset:0),y/100]).filter(([x])=>x>=low&&x<=10));
+ const vals=points.flat().map(p=>p[1]),min=Math.min(zoom?70:0,Math.floor(Math.min(...vals)/10)*10),max=Math.max(100,Math.ceil(Math.max(...vals)/10)*10);
+ const x=t=>l+(r-l)*(t-low)/(10-low), y=a=>b-(b-16)*(a-min)/(max-min);
+ let s='';
+ for(let j=min;j<=max;j+=max-min>60?20:10)if(j!==90)s+='<path stroke="#dce6e9" d="M'+l+' '+y(j)+'H'+r+'"/><text x="'+(l-7)+'" y="'+(y(j)+4)+'" text-anchor="end">'+j+'%</text>';
+ for(let j=low;j<=10;j+=zoom?1:2)s+='<text x="'+x(j)+'" y="'+(b+22)+'" text-anchor="middle">'+j+' s</text>';
+ if(c.t){
+ const left=Math.max(l,x(c.t.lo+c.offset)),right=Math.min(r,x(c.t.hi+c.offset)),at=x(c.t.t90+c.offset);
+ if(right>left)s+='<rect x="'+left+'" y="12" width="'+(right-left)+'" height="'+(b-12)+'" fill="#8c77cf" opacity=".16"/>';
+ if(at>=l&&at<=r)s+='<path d="M'+at+' 12V'+b+'" stroke="#6951ae" stroke-width="2"/>';}
+ s+='<path d="M'+l+' '+y(90)+'H'+r+'" stroke="#997338" stroke-dasharray="4 4"/><text x="'+(l-7)+'" y="'+(y(90)+4)+'" text-anchor="end">90%</text>';
+ points.forEach((row,i)=>{if(row.length)s+='<polyline fill="none" stroke="'+['#132f45','#b05b23','#00766e'][i]+'" stroke-width="2.8" stroke-dasharray="'+(i===1?'5 4':'none')+'" points="'+row.map(p=>x(p[0])+','+y(p[1])).join(' ')+'"/>'});
+ $('curve').setAttribute('viewBox','0 0 '+w+' '+h);$('curve').innerHTML=s;
+}
+function view(){
+ const mode=$('filter').value,id=$('cohort').value;
+ const selected=d.cases.filter(c=>(id==='all'||+id===c.bank)&&({slow:c.actual!=null,controls:c.actual==null,extra:c.extra,wrong:c.wrong,missing:c.actual!=null&&!c.t,fp:c.fp,outside:c.t&&c.actual!=null&&(c.actual<c.t.lo||c.actual>c.t.hi)})[mode]);
+ const n=selected.length;pos=n?(pos+n)%n:0;
+ $('count').textContent=n?(pos+1)+' de '+n:'Sin casos';$('prev').disabled=$('next').disabled=n<2;
+ $('content').hidden=!n;if(!n)return;
+ const c=selected[pos],t=c.t;
+ const cards=[['Programado',c.actual==null?'Sin cruce':sec(c.actual)],['Capilar 244',sec(c.prior?.t90)],['Capilar 286',sec(t?.t90)],['Error absoluto',t&&c.actual!=null?f(Math.abs(t.t90-c.actual),3)+' s':'—']];
+ $('cards').innerHTML=cards.map(a=>'<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('');
+ $('detail').textContent=(c.bank?'Confirmación':'Examen')+' · Mano '+c.hand+' · Toma '+c.slot+' · '+(c.fp?'Falso positivo':c.extra?'Cifra adicional':t?'Cifra de 244 conservada':c.via);
+ $('why').textContent=t?'Intervalo experimental de '+f(t.lo)+' a '+f(t.hi)+' s. Diferencia en el inicio estimado de '+f(c.offset,3)+' s.':c.curves.fused?'El color estimado por sí solo no permite publicar un tiempo.':'No se logró registrar el pulpejo. Se muestra únicamente la trayectoria programada.';
+ draw(c);
+}
+for(const k of ['filter','cohort'])$(k).onchange=()=>{pos=0;view()};
+$('layer').onchange=view;$('next').onclick=()=>{pos++;view()};$('prev').onclick=()=>{pos--;view()};$('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Ver 10 s':'Últimos 5 s';view()};window.onresize=view;view();
+function sentinel(){
+ const j=+$('light').value, pair=d.history.slice(j,j+2),w=innerWidth<620?440:920;
+ const lines=pair.flatMap((c,i)=>['signal','corrected'].map(k=>({color:i?'#aa5019':'#00766e',dash:k==='signal',data:c[k].slice(18).map((a,b)=>[5+b*.25+(k==='signal'?0:c.origin),a/10000])})));
+ const min=Math.min(70,Math.floor(Math.min(...lines.flatMap(l=>l.data.map(a=>a[1])))/10)*10),max=Math.max(100,Math.ceil(Math.max(...lines.flatMap(l=>l.data.map(a=>a[1])))/10)*10);
+ const x=t=>55+(w-85)*(t-5)/5,y=a=>205-(a-min)/(max-min)*183;
+ let s='';
+ for(let i=min;i<=max;i+=10)s+='<path d="M55 '+y(i)+'H'+(w-30)+'" stroke="'+(i===90?'#bc8942':'#dbe6e9')+'"/><text x="47" y="'+(y(i)+5)+'" text-anchor="end">'+i+'%</text>';
+ for(let i=5;i<=10;i++)s+='<text x="'+x(i)+'" y="230" text-anchor="middle">'+i+' s</text>';
+ for(const l of lines)s+='<polyline fill="none" stroke-width="2.8" stroke="'+l.color+'" stroke-dasharray="'+(l.dash?'5 4':'none')+'" points="'+l.data.map(a=>x(a[0])+','+y(a[1])).join(' ')+'"/>';
+ $('sentinel').setAttribute('viewBox','0 0 '+w+' 245');$('sentinel').innerHTML=s;
+ $('past').innerHTML=pair.map((c,i)=>'<tr><td>'+(i?'Detención':'Recuperación')+'</td><td>'+(i?'Sin cruce':sec(c.actual))+'</td><td>'+f(c.corrected.slice(-6).reduce((u,v)=>u+v)/60000)+' %</td><td>'+sec(c.t?.t90)+'</td></tr>').join('');
+ $('retrospective').textContent='Los primeros píxeles distintos aparecen a los '+f(pair[1].pixel,3)+' s. El promedio final reúne las seis últimas ventanas.'+(j===4?' El lector decidió al final de la toma y asignó al control un cruce inexistente anterior a esa diferencia.':'');
+}
+$('light').onchange=sentinel;sentinel();window.onresize=()=>{view();sentinel()};
+const q=v.combined.intervals,hands=v.combined.byHand;
+$('coverage').textContent='El tiempo programado quedó dentro del intervalo en '+q.inside+' de '+q.n+' cifras lentas ('+pct(q.inside/q.n)+'). La mediana de anchura fue '+f(q.medianWidth)+' s. El objetivo de calibración era 90 %. Se alcanzó un 96,08 % en el examen y un 80 % en la confirmación.';
+$('hands').textContent='En '+q.allInside+' de '+q.hands+' manos con cifra, todos sus intervalos lentos incluyeron el tiempo programado.';
+$('negatives').textContent='En los mismos 48 controles, 286 emitió '+d.negatives.neutral+' veces tras volver a comprimir el video y '+d.negatives.ramp+' con una rampa de color adicional. Las ocho emisiones también ocurrieron con 244. La calibración de cámara es un ensayo instrumental separado.';
+const a=v.main.first,b=v.confirm.first;
+$('reasons').innerHTML=Array.from(new Set([...Object.keys(a),...Object.keys(b)])).map(k=>[k,a[k]||0,b[k]||0,(a[k]||0)+(b[k]||0)]).sort((u,v)=>v[3]-u[3]).map(row=>'<tr>'+row.map(o=>'<td>'+o+'</td>').join('')+'</tr>').join('');
+</script></html>

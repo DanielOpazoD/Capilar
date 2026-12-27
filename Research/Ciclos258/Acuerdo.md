@@ -1,0 +1,7 @@
+# Comprobación secundaria de acuerdo
+
+La revisión de regresiones detectó que 262 añade una identidad de falso positivo en 22.464 tomas de archivo, mientras que 256 conserva el conjunto del 244. Este hecho invalida la promoción principal. A raíz del hallazgo se propone esta comparación **exploratoria**, después del cierre de 262 y del cálculo del archivo y de Qderiva, antes de consultar los resultados de los bancos nuevos. No se modifican los pesos, umbrales, criterios ni resultados primarios.
+
+* Para aislar el cambio de reloj se calcula qué habría sucedido conservando solo las decisiones comunes entre 244 y 262 con la fecha de 262.
+* Como segunda comparación se exige que 256 **y** 262 hayan emitido cifra y se toma el tiempo de 262 sin promediar ni escoger por desenlace. Los motores comparten parte de los datos y del código. La intersección no constituye una verificación independiente. Se comprueba que la hora de decisión sea igual y, por tanto, que no pueda añadir falsos positivos a ninguno de sus dos componentes. Sí podría añadirlos respecto a 244 si ambos coinciden en una nueva equivocación.
+* Comparar por separado archivo, examen y confirmación. Incluir precisión, cobertura, error y cambios de identidad. No se probarán otras políticas de admisión sobre estos bancos. Ninguna lectura de este anexo autoriza la sustitución del 244. Para confirmar el acuerdo hará falta una ronda nueva.

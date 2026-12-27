@@ -1,0 +1,82 @@
+{
+  "training": {
+    "sha256": "d0014ad787a9f2ca1b8d938bf1b4080e8d60f8822989d8cfccc25cacb3eff439",
+    "bytes": 121072073,
+    "parts": {
+      "entrena": {
+        "hands": 1184,
+        "films": 7104,
+        "visible": 7059,
+        "newTriples": 640
+      },
+      "verifica": {
+        "hands": 208,
+        "films": 1248,
+        "visible": 1229,
+        "newTriples": 128
+      }
+    }
+  },
+  "networks": 33,
+  "peak": 9,
+  "peakSeconds": 47.27897238731384,
+  "concurrency": {
+    "1": 64.6242287158966,
+    "2": 15.601128101348877,
+    "3": 147.77682614326477,
+    "4": 3.659904718399048,
+    "5": 2.7504734992980957,
+    "6": 23.45431876182556,
+    "7": 5.66039776802063,
+    "8": 57.81746292114258,
+    "9": 47.27897238731384
+  },
+  "seconds": 368.62371301651,
+  "active": 1635.9481015205383,
+  "presentations": 6985440,
+  "steps": 83160,
+  "build": 392.933492,
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 205.598549,
+      "region": "us-central1",
+      "gpu": "nvidia-rtx-pro-6000",
+      "cpu": 20,
+      "mem": 80,
+      "client": 469.4493715411518
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 269.131952,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 521.5431162919849
+    },
+    {
+      "phase": 2,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 308.468435,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 433.9751987499185
+    }
+  ],
+  "usdPerSecond": {
+    "nvidia-rtx-pro-6000": 0.00088522,
+    "nvidia-l4": 0.0002907
+  },
+  "buildPerMinute": 0.006,
+  "usdByRun": 1.08901848934004,
+  "usdWithWait": 2.119298789775019,
+  "verified": true
+}

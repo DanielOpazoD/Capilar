@@ -1,0 +1,1242 @@
+{
+  "altas_correctas": 1,
+  "bajas_correctas": 0,
+  "errores_base": [
+    {
+      "alerta_luz": false,
+      "alta": false,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "minima_compresion",
+      "baja": false,
+      "canales": true,
+      "escena": "vecino",
+      "familia": "simple",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0380",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "sin_guante",
+      "propuesta": null,
+      "proteccion": true,
+      "referencia": 9.39053045284744,
+      "t90": 9.394107499900938,
+      "tipo": "completo",
+      "valor": 9.99671709569337
+    },
+    {
+      "alerta_luz": false,
+      "alta": false,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "minima_compresion",
+      "baja": false,
+      "canales": true,
+      "escena": "dedo_derecha",
+      "familia": "mixta",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0414",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "sin_guante",
+      "propuesta": null,
+      "proteccion": true,
+      "referencia": 1.009303796142879,
+      "t90": 1.0388495073803525,
+      "tipo": "completo",
+      "valor": 1.1796700811040153
+    }
+  ],
+  "errores_nuevos": 0,
+  "errores_retirados": 0,
+  "fp": [
+    "0150",
+    "0188",
+    "0255"
+  ],
+  "globales": {
+    "ambas": {
+      "cifras": 24,
+      "completas": 480,
+      "controles": 240,
+      "cortes": 80,
+      "cortes_cifra": 0,
+      "eam": 0.14265328094119814,
+      "en_margen": 22,
+      "fp": 3,
+      "fp_cifra": 0,
+      "fuera": 2,
+      "intervalos": 177,
+      "lecturas": 201,
+      "rechazos": 279,
+      "sesgo": 0.11418922880638177
+    },
+    "ampliacion": {
+      "cifras": 24,
+      "completas": 480,
+      "controles": 240,
+      "cortes": 80,
+      "cortes_cifra": 0,
+      "eam": 0.14265328094119814,
+      "en_margen": 22,
+      "fp": 3,
+      "fp_cifra": 0,
+      "fuera": 2,
+      "intervalos": 177,
+      "lecturas": 201,
+      "rechazos": 279,
+      "sesgo": 0.11418922880638177
+    },
+    "antes": {
+      "cifras": 23,
+      "completas": 480,
+      "controles": 240,
+      "cortes": 80,
+      "cortes_cifra": 0,
+      "eam": 0.1471469220134145,
+      "en_margen": 21,
+      "fp": 3,
+      "fp_cifra": 0,
+      "fuera": 2,
+      "intervalos": 178,
+      "lecturas": 201,
+      "rechazos": 279,
+      "sesgo": 0.11744530239447569
+    },
+    "proteccion": {
+      "cifras": 23,
+      "completas": 480,
+      "controles": 240,
+      "cortes": 80,
+      "cortes_cifra": 0,
+      "eam": 0.1471469220134145,
+      "en_margen": 21,
+      "fp": 3,
+      "fp_cifra": 0,
+      "fuera": 2,
+      "intervalos": 178,
+      "lecturas": 201,
+      "rechazos": 279,
+      "sesgo": 0.11744530239447569
+    }
+  },
+  "grupos": {
+    "0,5–<1 s": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.06854703475476653,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 9,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.06854703475476653
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.06854703475476653,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 9,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.06854703475476653
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.06854703475476653,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 9,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.06854703475476653
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.06854703475476653,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 9,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.06854703475476653
+      }
+    },
+    "1–<2 s": {
+      "ambas": {
+        "cifras": 3,
+        "completas": 48,
+        "eam": 0.10239269966642232,
+        "en_margen": 2,
+        "fuera": 1,
+        "intervalos": 8,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.10239269966642232
+      },
+      "ampliacion": {
+        "cifras": 3,
+        "completas": 48,
+        "eam": 0.10239269966642232,
+        "en_margen": 2,
+        "fuera": 1,
+        "intervalos": 8,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.10239269966642232
+      },
+      "antes": {
+        "cifras": 3,
+        "completas": 48,
+        "eam": 0.10239269966642232,
+        "en_margen": 2,
+        "fuera": 1,
+        "intervalos": 8,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.10239269966642232
+      },
+      "proteccion": {
+        "cifras": 3,
+        "completas": 48,
+        "eam": 0.10239269966642232,
+        "en_margen": 2,
+        "fuera": 1,
+        "intervalos": 8,
+        "lecturas": 11,
+        "rechazos": 37,
+        "sesgo": 0.10239269966642232
+      }
+    },
+    "2–<3 s": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.012996118439969617,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.012996118439969617
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.012996118439969617,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.012996118439969617
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.012996118439969617,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.012996118439969617
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.012996118439969617,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.012996118439969617
+      }
+    },
+    "3–<4 s": {
+      "ambas": {
+        "cifras": 3,
+        "completas": 48,
+        "eam": 0.07727752828412271,
+        "en_margen": 3,
+        "fuera": 0,
+        "intervalos": 17,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.07727752828412271
+      },
+      "ampliacion": {
+        "cifras": 3,
+        "completas": 48,
+        "eam": 0.07727752828412271,
+        "en_margen": 3,
+        "fuera": 0,
+        "intervalos": 17,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.07727752828412271
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.09626652428607319,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.09626652428607319
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.09626652428607319,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 20,
+        "rechazos": 28,
+        "sesgo": 0.09626652428607319
+      }
+    },
+    "4–<5 s": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.22134561132694852,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.22134561132694852
+      },
+      "ampliacion": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.22134561132694852,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.22134561132694852
+      },
+      "antes": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.22134561132694852,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.22134561132694852
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.22134561132694852,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.22134561132694852
+      }
+    },
+    "5–<6 s": {
+      "ambas": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.13352725953040978,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 20,
+        "lecturas": 24,
+        "rechazos": 24,
+        "sesgo": -0.03725705327848838
+      },
+      "ampliacion": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.13352725953040978,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 20,
+        "lecturas": 24,
+        "rechazos": 24,
+        "sesgo": -0.03725705327848838
+      },
+      "antes": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.13352725953040978,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 20,
+        "lecturas": 24,
+        "rechazos": 24,
+        "sesgo": -0.03725705327848838
+      },
+      "proteccion": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.13352725953040978,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 20,
+        "lecturas": 24,
+        "rechazos": 24,
+        "sesgo": -0.03725705327848838
+      }
+    },
+    "6–<7 s": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.2397761382395709,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.2397761382395709
+      },
+      "ampliacion": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.2397761382395709,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.2397761382395709
+      },
+      "antes": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.2397761382395709,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.2397761382395709
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 48,
+        "eam": 0.2397761382395709,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 18,
+        "lecturas": 19,
+        "rechazos": 29,
+        "sesgo": 0.2397761382395709
+      }
+    },
+    "7–<8 s": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.07956672517680508,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.07956672517680508
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.07956672517680508,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.07956672517680508
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.07956672517680508,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.07956672517680508
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.07956672517680508,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.07956672517680508
+      }
+    },
+    "8–<9 s": {
+      "ambas": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.22520655744344387,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 27,
+        "rechazos": 21,
+        "sesgo": 0.22520655744344387
+      },
+      "ampliacion": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.22520655744344387,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 27,
+        "rechazos": 21,
+        "sesgo": 0.22520655744344387
+      },
+      "antes": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.22520655744344387,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 27,
+        "rechazos": 21,
+        "sesgo": 0.22520655744344387
+      },
+      "proteccion": {
+        "cifras": 4,
+        "completas": 48,
+        "eam": 0.22520655744344387,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 23,
+        "lecturas": 27,
+        "rechazos": 21,
+        "sesgo": 0.22520655744344387
+      }
+    },
+    "9–<10 s": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.3331956422660518,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.3331956422660518
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.3331956422660518,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.3331956422660518
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.3331956422660518,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.3331956422660518
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 48,
+        "eam": 0.3331956422660518,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 23,
+        "lecturas": 25,
+        "rechazos": 23,
+        "sesgo": 0.3331956422660518
+      }
+    },
+    "alta": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.23435581498384828,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 53,
+        "lecturas": 55,
+        "rechazos": 65,
+        "sesgo": -0.013010203656899755
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.23435581498384828,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 53,
+        "lecturas": 55,
+        "rechazos": 65,
+        "sesgo": -0.013010203656899755
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.23435581498384828,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 53,
+        "lecturas": 55,
+        "rechazos": 65,
+        "sesgo": -0.013010203656899755
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.23435581498384828,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 53,
+        "lecturas": 55,
+        "rechazos": 65,
+        "sesgo": -0.013010203656899755
+      }
+    },
+    "balance": {
+      "ambas": {
+        "cifras": 0,
+        "completas": 120,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 32,
+        "lecturas": 32,
+        "rechazos": 88,
+        "sesgo": null
+      },
+      "ampliacion": {
+        "cifras": 0,
+        "completas": 120,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 32,
+        "lecturas": 32,
+        "rechazos": 88,
+        "sesgo": null
+      },
+      "antes": {
+        "cifras": 0,
+        "completas": 120,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 32,
+        "lecturas": 32,
+        "rechazos": 88,
+        "sesgo": null
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 120,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 32,
+        "lecturas": 32,
+        "rechazos": 88,
+        "sesgo": null
+      }
+    },
+    "exposicion": {
+      "ambas": {
+        "cifras": 4,
+        "completas": 120,
+        "eam": 0.14833490302540348,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 34,
+        "lecturas": 38,
+        "rechazos": 82,
+        "sesgo": 0.02465189370502946
+      },
+      "ampliacion": {
+        "cifras": 4,
+        "completas": 120,
+        "eam": 0.14833490302540348,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 34,
+        "lecturas": 38,
+        "rechazos": 82,
+        "sesgo": 0.02465189370502946
+      },
+      "antes": {
+        "cifras": 4,
+        "completas": 120,
+        "eam": 0.14833490302540348,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 34,
+        "lecturas": 38,
+        "rechazos": 82,
+        "sesgo": 0.02465189370502946
+      },
+      "proteccion": {
+        "cifras": 4,
+        "completas": 120,
+        "eam": 0.14833490302540348,
+        "en_margen": 4,
+        "fuera": 0,
+        "intervalos": 34,
+        "lecturas": 38,
+        "rechazos": 82,
+        "sesgo": 0.02465189370502946
+      }
+    },
+    "fija": {
+      "ambas": {
+        "cifras": 20,
+        "completas": 240,
+        "eam": 0.14151695652435706,
+        "en_margen": 18,
+        "fuera": 2,
+        "intervalos": 111,
+        "lecturas": 131,
+        "rechazos": 109,
+        "sesgo": 0.13209669582665223
+      },
+      "ampliacion": {
+        "cifras": 20,
+        "completas": 240,
+        "eam": 0.14151695652435706,
+        "en_margen": 18,
+        "fuera": 2,
+        "intervalos": 111,
+        "lecturas": 131,
+        "rechazos": 109,
+        "sesgo": 0.13209669582665223
+      },
+      "antes": {
+        "cifras": 19,
+        "completas": 240,
+        "eam": 0.1468968207477326,
+        "en_margen": 17,
+        "fuera": 2,
+        "intervalos": 112,
+        "lecturas": 131,
+        "rechazos": 109,
+        "sesgo": 0.13698075685541172
+      },
+      "proteccion": {
+        "cifras": 19,
+        "completas": 240,
+        "eam": 0.1468968207477326,
+        "en_margen": 17,
+        "fuera": 2,
+        "intervalos": 112,
+        "lecturas": 131,
+        "rechazos": 109,
+        "sesgo": 0.13698075685541172
+      }
+    },
+    "guante": {
+      "ambas": {
+        "cifras": 10,
+        "completas": 240,
+        "eam": 0.10114022302942441,
+        "en_margen": 10,
+        "fuera": 0,
+        "intervalos": 92,
+        "lecturas": 102,
+        "rechazos": 138,
+        "sesgo": 0.10114022302942441
+      },
+      "ampliacion": {
+        "cifras": 10,
+        "completas": 240,
+        "eam": 0.10114022302942441,
+        "en_margen": 10,
+        "fuera": 0,
+        "intervalos": 92,
+        "lecturas": 102,
+        "rechazos": 138,
+        "sesgo": 0.10114022302942441
+      },
+      "antes": {
+        "cifras": 10,
+        "completas": 240,
+        "eam": 0.10114022302942441,
+        "en_margen": 10,
+        "fuera": 0,
+        "intervalos": 92,
+        "lecturas": 102,
+        "rechazos": 138,
+        "sesgo": 0.10114022302942441
+      },
+      "proteccion": {
+        "cifras": 10,
+        "completas": 240,
+        "eam": 0.10114022302942441,
+        "en_margen": 10,
+        "fuera": 0,
+        "intervalos": 92,
+        "lecturas": 102,
+        "rechazos": 138,
+        "sesgo": 0.10114022302942441
+      }
+    },
+    "habitual": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.30360061471030253,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 24,
+        "lecturas": 26,
+        "rechazos": 94,
+        "sesgo": 0.30360061471030253
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.30360061471030253,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 24,
+        "lecturas": 26,
+        "rechazos": 94,
+        "sesgo": 0.30360061471030253
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.30360061471030253,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 24,
+        "lecturas": 26,
+        "rechazos": 94,
+        "sesgo": 0.30360061471030253
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 120,
+        "eam": 0.30360061471030253,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 24,
+        "lecturas": 26,
+        "rechazos": 94,
+        "sesgo": 0.30360061471030253
+      }
+    },
+    "minima_compresion": {
+      "ambas": {
+        "cifras": 20,
+        "completas": 240,
+        "eam": 0.11738829416002268,
+        "en_margen": 18,
+        "fuera": 2,
+        "intervalos": 100,
+        "lecturas": 120,
+        "rechazos": 120,
+        "sesgo": 0.10796803346231784
+      },
+      "ampliacion": {
+        "cifras": 20,
+        "completas": 240,
+        "eam": 0.11738829416002268,
+        "en_margen": 18,
+        "fuera": 2,
+        "intervalos": 100,
+        "lecturas": 120,
+        "rechazos": 120,
+        "sesgo": 0.10796803346231784
+      },
+      "antes": {
+        "cifras": 19,
+        "completas": 240,
+        "eam": 0.12149822878527536,
+        "en_margen": 17,
+        "fuera": 2,
+        "intervalos": 101,
+        "lecturas": 120,
+        "rechazos": 120,
+        "sesgo": 0.11158216489295449
+      },
+      "proteccion": {
+        "cifras": 19,
+        "completas": 240,
+        "eam": 0.12149822878527536,
+        "en_margen": 17,
+        "fuera": 2,
+        "intervalos": 101,
+        "lecturas": 120,
+        "rechazos": 120,
+        "sesgo": 0.11158216489295449
+      }
+    },
+    "mixta": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 160,
+        "eam": 0.17069620385712092,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 52,
+        "lecturas": 53,
+        "rechazos": 107,
+        "sesgo": 0.17069620385712092
+      },
+      "ampliacion": {
+        "cifras": 1,
+        "completas": 160,
+        "eam": 0.17069620385712092,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 52,
+        "lecturas": 53,
+        "rechazos": 107,
+        "sesgo": 0.17069620385712092
+      },
+      "antes": {
+        "cifras": 1,
+        "completas": 160,
+        "eam": 0.17069620385712092,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 52,
+        "lecturas": 53,
+        "rechazos": 107,
+        "sesgo": 0.17069620385712092
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 160,
+        "eam": 0.17069620385712092,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 52,
+        "lecturas": 53,
+        "rechazos": 107,
+        "sesgo": 0.17069620385712092
+      }
+    },
+    "potencia": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 160,
+        "eam": 0.03929953628022176,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 63,
+        "lecturas": 64,
+        "rechazos": 96,
+        "sesgo": 0.03929953628022176
+      },
+      "ampliacion": {
+        "cifras": 1,
+        "completas": 160,
+        "eam": 0.03929953628022176,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 63,
+        "lecturas": 64,
+        "rechazos": 96,
+        "sesgo": 0.03929953628022176
+      },
+      "antes": {
+        "cifras": 0,
+        "completas": 160,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 64,
+        "lecturas": 64,
+        "rechazos": 96,
+        "sesgo": null
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 160,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 64,
+        "lecturas": 64,
+        "rechazos": 96,
+        "sesgo": null
+      }
+    },
+    "simple": {
+      "ambas": {
+        "cifras": 22,
+        "completas": 160,
+        "eam": 0.14607650011142784,
+        "en_margen": 21,
+        "fuera": 1,
+        "intervalos": 62,
+        "lecturas": 84,
+        "rechazos": 76,
+        "sesgo": 0.11502480687344635
+      },
+      "ampliacion": {
+        "cifras": 22,
+        "completas": 160,
+        "eam": 0.14607650011142784,
+        "en_margen": 21,
+        "fuera": 1,
+        "intervalos": 62,
+        "lecturas": 84,
+        "rechazos": 76,
+        "sesgo": 0.11502480687344635
+      },
+      "antes": {
+        "cifras": 22,
+        "completas": 160,
+        "eam": 0.14607650011142784,
+        "en_margen": 21,
+        "fuera": 1,
+        "intervalos": 62,
+        "lecturas": 84,
+        "rechazos": 76,
+        "sesgo": 0.11502480687344635
+      },
+      "proteccion": {
+        "cifras": 22,
+        "completas": 160,
+        "eam": 0.14607650011142784,
+        "en_margen": 21,
+        "fuera": 1,
+        "intervalos": 62,
+        "lecturas": 84,
+        "rechazos": 76,
+        "sesgo": 0.11502480687344635
+      }
+    },
+    "sin_guante": {
+      "ambas": {
+        "cifras": 14,
+        "completas": 240,
+        "eam": 0.17230546516389364,
+        "en_margen": 12,
+        "fuera": 2,
+        "intervalos": 85,
+        "lecturas": 99,
+        "rechazos": 141,
+        "sesgo": 0.12350994721849418
+      },
+      "ampliacion": {
+        "cifras": 14,
+        "completas": 240,
+        "eam": 0.17230546516389364,
+        "en_margen": 12,
+        "fuera": 2,
+        "intervalos": 85,
+        "lecturas": 99,
+        "rechazos": 141,
+        "sesgo": 0.12350994721849418
+      },
+      "antes": {
+        "cifras": 13,
+        "completas": 240,
+        "eam": 0.18253669046263765,
+        "en_margen": 11,
+        "fuera": 2,
+        "intervalos": 86,
+        "lecturas": 99,
+        "rechazos": 141,
+        "sesgo": 0.12998767113682283
+      },
+      "proteccion": {
+        "cifras": 13,
+        "completas": 240,
+        "eam": 0.18253669046263765,
+        "en_margen": 11,
+        "fuera": 2,
+        "intervalos": 86,
+        "lecturas": 99,
+        "rechazos": 141,
+        "sesgo": 0.12998767113682283
+      }
+    },
+    "sin_vecinos": {
+      "ambas": {
+        "cifras": 13,
+        "completas": 240,
+        "eam": 0.13050019404857702,
+        "en_margen": 13,
+        "fuera": 0,
+        "intervalos": 94,
+        "lecturas": 107,
+        "rechazos": 133,
+        "sesgo": 0.11600748528287727
+      },
+      "ampliacion": {
+        "cifras": 13,
+        "completas": 240,
+        "eam": 0.13050019404857702,
+        "en_margen": 13,
+        "fuera": 0,
+        "intervalos": 94,
+        "lecturas": 107,
+        "rechazos": 133,
+        "sesgo": 0.11600748528287727
+      },
+      "antes": {
+        "cifras": 13,
+        "completas": 240,
+        "eam": 0.13050019404857702,
+        "en_margen": 13,
+        "fuera": 0,
+        "intervalos": 94,
+        "lecturas": 107,
+        "rechazos": 133,
+        "sesgo": 0.11600748528287727
+      },
+      "proteccion": {
+        "cifras": 13,
+        "completas": 240,
+        "eam": 0.13050019404857702,
+        "en_margen": 13,
+        "fuera": 0,
+        "intervalos": 94,
+        "lecturas": 107,
+        "rechazos": 133,
+        "sesgo": 0.11600748528287727
+      }
+    },
+    "vecinos": {
+      "ambas": {
+        "cifras": 11,
+        "completas": 240,
+        "eam": 0.157016019996114,
+        "en_margen": 9,
+        "fuera": 2,
+        "intervalos": 83,
+        "lecturas": 94,
+        "rechazos": 146,
+        "sesgo": 0.11204038024325072
+      },
+      "ampliacion": {
+        "cifras": 11,
+        "completas": 240,
+        "eam": 0.157016019996114,
+        "en_margen": 9,
+        "fuera": 2,
+        "intervalos": 83,
+        "lecturas": 94,
+        "rechazos": 146,
+        "sesgo": 0.11204038024325072
+      },
+      "antes": {
+        "cifras": 10,
+        "completas": 240,
+        "eam": 0.16878766836770323,
+        "en_margen": 8,
+        "fuera": 2,
+        "intervalos": 84,
+        "lecturas": 94,
+        "rechazos": 146,
+        "sesgo": 0.11931446463955361
+      },
+      "proteccion": {
+        "cifras": 10,
+        "completas": 240,
+        "eam": 0.16878766836770323,
+        "en_margen": 8,
+        "fuera": 2,
+        "intervalos": 84,
+        "lecturas": 94,
+        "rechazos": 146,
+        "sesgo": 0.11931446463955361
+      }
+    }
+  },
+  "luz_por_registro": {
+    "completas": {
+      "alertas": 0,
+      "con_canales": 33,
+      "total": 480
+    },
+    "controles": {
+      "alertas": 0,
+      "con_canales": 0,
+      "total": 240
+    },
+    "cortes": {
+      "alertas": 0,
+      "con_canales": 0,
+      "total": 80
+    }
+  },
+  "revisadas": {
+    "apoyo_experimental": 1,
+    "control_optico_insuficiente": 8,
+    "tiempo_inestable": 5,
+    "ventaja_insuficiente": 17
+  },
+  "serie": "prueba",
+  "sha256": {
+    "base/prueba.jsonl": "6d41337dafab29ee7523fef159456d00801a5346504f0c706931595060fc3663",
+    "build/prueba.csv": "11cd979ebbcc36fc5212beace72b078faf68c1914d3259e752e612fbea6e6d71",
+    "test/prueba.jsonl": "76e2e89208c7f4ffe01ec6c7e1dcc62fd35f624b89403e153ecc62f86429333e"
+  },
+  "transiciones": [
+    {
+      "alerta_luz": false,
+      "alta": true,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": false,
+      "archivo": "minima_compresion",
+      "baja": false,
+      "canales": false,
+      "escena": "tres_dedos",
+      "familia": "potencia",
+      "familia_ajuste": "Potencia",
+      "fuera": false,
+      "id": "0238",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "sin_guante",
+      "propuesta": "apoyo_experimental",
+      "proteccion": false,
+      "referencia": 3.9507004637197785,
+      "t90": 3.9529861233098877,
+      "tipo": "completo",
+      "valor": 3.9934908460361607
+    }
+  ]
+}

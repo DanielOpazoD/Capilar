@@ -1,0 +1,7 @@
+# Comprobación adicional de 478R
+
+El examen y la réplica conjuntos mostraron un fallo de la versión sellada. El veto óptico retiró dos clasificaciones prolongadas verdaderas, y una curva estimada en 8,3 s sustituyó una cifra válida en una recuperación de 7,43 s. La corrección del tiempo puntual tampoco mejoró el MAE global.
+
+La revisión conserva los tiempos anteriores y necesita apoyo de los dos detectores de duración incluso cuando hay un tiempo óptico. La pérdida regional se usa para limitar ampliaciones. Se protege la categoría anterior excepto con alta compresión, escaso contacto y evidencia débil del evento. Si el contacto es dudoso solo se admite una trayectoria con blanqueamiento local, evidencia terminal reforzada y tres estimaciones de duración coincidentes. Estos cambios se eligieron después de observar 48 manos y mejoran sus resultados retrospectivamente.
+
+Sin volver a ajustar, se contrasta la revisión y el candidato original con las referencias en las 24 manos adicionales de 31035001 a 31035024 (216 archivos). Se publicarán también los resultados negativos. Igual que en la selección principal se requiere aumentar la sensibilidad de prolongados manteniendo o mejorando su precisión, sin nuevos FP o confusiones de lado por archivo, y sin empeorar las cifras, aciertos ni error absoluto medio frente a 460 y 472R. La confirmación constituye una única serie y no sustituye la decisión principal. No se combinan los 72 sujetos para proclamar validez independiente.

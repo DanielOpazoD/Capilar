@@ -1,0 +1,14 @@
+# Capilar 80 · Protocolo previo a la apertura
+
+El objetivo es reproducir una lectura a partir de un solo archivo desconocido. Referencia primaria y única para medir el cambio, Lector79.analizar(path) sin dato previo. La cadena 77C de investigación sigue disponible. No modificar el algoritmo de la aplicación ni consultar la reserva 2.1.5.
+
+1. **Rebote.** Entrenar con y sin consistencia entre variantes de una mano y separación respecto a la detención. En el examen alternar el final conservando la fecha de cruce y comprobando los píxeles hasta el cruce. Medir cambios de admisión y desplazamiento en los admitidos por ambos. Señal de dependencia relevante si se pierden más de 5 puntos de acierto al retirar el rebote o más de 5 % de las fechas comunes se desplazan al menos 0,20 s. Sin casos comunes, no concluir estabilidad.
+2. **Autonomía.** Volver a leer todos los MP4 con sus píxeles. Prohibido inyectar una primera decisión, metadatos del generador, etiquetas o identidad de la pareja. Evaluar un selector nuevo con abstención, contrastarlo también sin la rama de 79. Medición retrospectiva hasta 9,90 s desde la retirada estimada. No prometer causalidad del seguimiento.
+3. **Espacio.** Muestras anidadas de 13, 37, 61 y 127 zonas con vecinos y control de 61 sin intercambio explícito entre vecinos. Dos transformaciones de color. Contrastar error del reloj antes de filtrar y puntuación de Brier del cruce, sin elegir la política con los resultados de examen.
+4. **Cámara.** Parejas con recodificación, textura y exposición normal y extrema. Separar estos resultados de los originales y de la intervención sobre el rebote.
+
+## Separación y criterio
+
+Entrenamiento de redes sobre 320 manos de 74 y selección de paso sobre otras 64. Ajuste posterior exclusivamente en materiales ya abiertos de 78 y 79. Umbral por encima del peor control elegible en calibración. Fijar huellas de fuentes, pesos y política antes de abrir resultados. Las extracciones y lecturas previas pueden procesarse por lotes sin consultar el resultado. Dos cohortes de 50 manos nuevas, semillas 3630001–3630050 y 3631001–3631050. Cada una aporta 50 rápidos, 50 lentos y 200 controles. Incluir los fallos de segmentación. Las transformaciones nunca se cuentan como manos independientes.
+
+Resultado técnico favorable si aumentan cobertura y aciertos globales y lentos (≥6 s) en los originales agrupados, sin reducir la fracción con error absoluto <0,50 s entre válidos ni aumentar su error medio, y sin falsos nuevos por identidad en ningún grupo. Falso significa emitir antes del cruce o sobre un control sin cruce. Informar las dos cohortes, precisión sobre todas las cifras, error en comunes, e incertidumbre de la diferencia por remuestreo de manos. Una mejora exploratoria no autoriza despliegue. Sin ajuste posterior con estos exámenes.

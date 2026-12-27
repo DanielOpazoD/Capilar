@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 62 · Laboratorio de separación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#132f3e;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.015em}
+main,header{max-width:1160px;margin:auto;padding:0 26px}header,.line,.brand,.filters,.ctrl,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;height:74px;border-bottom:1px solid #ccdadd}.brand{font-weight:750;font-size:20px}
+.logo{width:34px;height:34px;border-radius:10px;background:#086e65;display:grid;place-items:center}
+.tag,.small,small,footer,p{color:#506977;font-size:14px}.tag{background:#e1ebee;padding:6px 10px;border-radius:7px;font-size:13px;font-weight:600}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3vw,37px);line-height:1.16;letter-spacing:-.05em;margin-bottom:8px}
+h2{font-size:21px;letter-spacing:-.035em}h3{font-size:15px}section{margin-top:20px;background:#fff;padding:22px;border:1px solid #d6e3e6;border-radius:16px}
+.intro{padding:28px 0 0}.line{justify-content:space-between}.filters{gap:6px}.row{align-items:stretch;gap:10px;margin:18px 0}
+.card{padding:14px;flex:1;min-width:150px;background:#f0f5f5;border-radius:10px}.card strong{font-size:30px;letter-spacing:-.04em;display:block;line-height:1.4}
+.card:first-child{background:#e0f3ef;color:#0c6359}.card span,small{display:block;font-size:13px}.card span{font-weight:600}
+a{color:#006e63;text-underline-offset:3px}select,button{border:1px solid #c3d3d9;color:#143843;background:white;max-width:100%;border-radius:8px;padding:9px 12px;font:600 14px system-ui;cursor:pointer}
+button[aria-pressed=true],#play{background:#076e64;border-color:#076e64;color:#fff}
+select{padding-right:24px}button:hover,select:hover{box-shadow:0 0 0 2px #bfe1db}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{text-align:right;padding:10px;border-bottom:1px solid #e3eaed;font-size:14px}
+th{color:#516876;font-size:12px}td:first-child,th:first-child{text-align:left}tr.focus{background:#eaf7f4;font-weight:650;color:#075f56}
+.scroll{overflow-x:auto;margin:10px 0 14px}.note{border-left:3px solid #087c72;padding-left:12px;margin-top:12px}#filters{margin-top:16px}.sub{margin:6px 0 10px}
+.viewer{display:grid;grid-template-columns:minmax(285px,4fr) minmax(335px,6fr);gap:20px;margin-top:20px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center;min-width:0}.tiles canvas{width:100%;aspect-ratio:1/2;border-radius:8px;display:block;background:#132d39;image-rendering:pixelated}.tiles small{font-weight:600;margin-top:6px}
+#chart{width:100%;height:auto;display:block}#readouts{font-size:14px;display:flex;gap:18px;flex-wrap:wrap}#readouts b{font-size:21px;display:block}
+.legend{display:flex;gap:14px;font-size:13px;flex-wrap:wrap;align-items:center;color:#506977}
+.legend span:before{content:"";display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;background:var(--c)}
+.ctrl{border-top:1px solid #e1e9ea;padding-top:15px;margin-top:15px}#frame{accent-color:#076e64;min-width:110px;flex:1;cursor:pointer}
+#time{font-variant-numeric:tabular-nums;font-weight:600}summary{cursor:pointer;font-weight:650}details{margin-top:12px}
+#cases{max-width:100%}footer{padding:22px 4px 44px}#bank{flex-wrap:nowrap}#bank button{padding:8px 10px}.labels{color:#435e6e;font-size:14px;margin:9px 0}
+@media(max-width:810px){.viewer{grid-template-columns:1fr}section{padding:16px}main,header{padding-left:14px;padding-right:14px}.card{min-width:44%}.card strong{font-size:24px}.tag{font-size:11px}.tiles{max-width:390px;margin:auto;width:100%}header{height:62px}.brand{font-size:16px;gap:7px}#bank button{font-size:12px;padding:7px}.filters{gap:4px}.ctrl{gap:8px}.line select{width:100%}.card{padding:12px}td,th{padding:7px}#readouts{gap:12px}.tag{padding:4px 6px}#bank{flex-wrap:wrap}}
+@media(max-width:640px){
+ .scroll table,.scroll tbody{display:block;white-space:normal}
+ .scroll thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .scroll tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dde7e9;border-radius:10px;padding:10px;gap:8px 5px;margin-bottom:10px}
+ .scroll tbody td{padding:0;border:0;text-align:left;font-size:15px}
+ .scroll tbody td:first-child{grid-column:1/-1;font-size:14px;font-weight:700}
+ .scroll tbody td:not(:first-child):before{display:block;content:attr(data-title);font-size:11px;line-height:1.2;color:#526877;margin-bottom:2px}
+ .scroll tbody tr.focus{border-color:#89bdb4}
+ .scroll table:has(#parts) tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #chart text{font-size:15px}
+}
+</style>
+<header><div class="brand"><div class="logo"><svg width="25" height="25" viewBox="0 0 25 25"><path d="M4 19Q9 19 11 13T20 7" stroke="white" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div>Capilar 62</div><span class="tag">Investigación · Videos simulados</span></header>
+<main>
+<div class="intro"><h1>¿Cuánto tarda en volver el color?</h1><p>Desde el primer movimiento de retirada hasta el 90 % de recuperación del pulpejo. Observamos hasta 10 segundos.</p></div>
+<section>
+<div class="line"><h2>Comparación de lectores</h2><div id="bank" class="filters"></div></div>
+<div class="line sub"><select id="study" aria-label="Estudio"><option value="fresh">Confirmación · 1.536 videos</option><option value="union">Combinación · 1.152 videos</option><option value="retrospective">Retrospectiva · 3.264 videos</option><option value="initial">Estudio inicial · 3.264 videos</option></select></div>
+<p id="warning"></p>
+<div id="filters" class="line"><select id="group" aria-label="Grupo de videos"></select><p id="sample"></p></div>
+<div id="cards" class="row"></div>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Lecturas válidas</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>Falsos</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p id="summary" class="note"></p>
+<p class="sub" id="ctrl"></p>
+<details><summary>Cómo interpretar las cuatro filas</summary>
+<p class="sub">60 es la referencia. 61 y ambas versiones de 62 respetan sus decisiones. La versión corregida añade el veto del reposo. La ruta acumulada del primer estudio conserva también las cifras de 61. La prueba de combinación estudia otra regla y aprovecha solo acuerdos cercanos. La tabla cuenta las mismas escenas en cada fila. Una lectura válida se emitió después de un cruce real. Es un acierto si el error absoluto fue menor de 0,50 s. La precisión se calcula entre lecturas válidas y la cobertura entre todos los cruces reales, incluidos los videos sin seguimiento.</p>
+<p>Un falso positivo es una emisión sin cruce o antes del cruce. Los controles carecen de T90, por eso se evalúan en el grupo completo. Los subgrupos de duración excluyen los controles. Las abstenciones no indican por sí solas una recuperación prolongada. Los ejemplos proceden de un simulador y la frecuencia de casos la fijamos para estudiar el método.</p></details>
+</section>
+<section><div class="line"><h2>Primer estudio · cuadro a cuadro</h2><select id="cases" aria-label="Ejemplo"></select></div>
+<p id="scene" class="labels"></p>
+<div class="viewer">
+<div><div class="tiles" id="tiles"></div><p class="small sub">La imagen tiene 12 × 24 píxeles. Los mapas estiman la intensidad de cada cambio en 18 celdas. La zona inferior corresponde a la falange. Más luz en el mapa indica mayor amplitud.</p></div>
+<div><div id="readouts"></div>
+<svg id="chart" viewBox="0 0 530 194" role="img" aria-label="Recuperación simulada y estimada respecto al 90 por ciento"></svg>
+<div class="legend"><span style="--c:#07776b">Verdad simulada</span><span style="--c:#6553be">Curva estimada</span><span style="--c:#c07322">Umbral del 90 %</span></div>
+</div></div>
+<div class="ctrl"><button id="play">Reproducir</button><span id="time"></span><input id="frame" type="range" min="0" max="63" value="16" aria-label="Momento de la recuperación"><a id="mp4">Abrir MP4</a></div>
+<p class="sub" id="context"></p><p>Los ángulos 3D no se pudieron estimar con fiabilidad. El mapa de tejido muestra el cambio atribuido al blanqueo residual. El mapa de movimiento incluye cambios de sombreado. Son hipótesis de la red 3D revisada. El tiempo se decide con otra salida entrenada para fechar el cruce, por lo que puede diferir del cruce visual de la curva.</p></section>
+<section><h2>¿Qué pasa si quitamos la perturbación?</h2><p class="sub">Las mismas 192 escenas se renderizaron de cuatro maneras. La recuperación programada se mantuvo intacta. Para comparar los errores forzamos una estimación interna sobre las escenas con cruce visibles en las cuatro versiones, aunque el sistema se abstuviera.</p>
+<div class="scroll"><table><thead><tr><th>Versión</th><th>Comparables</th><th>Error forzado</th><th>Aciertos forzados</th><th>Emitidas válidas</th><th>Falsos</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<p>Las dos últimas columnas corresponden al lector tardío inicial aislado, sin los vetos ni las cifras de Capilar 60. El movimiento de cámara, la compresión y la respuesta automática de la cámara permanecen activos.</p>
+<details><summary>Qué aprendió el separador de imágenes</summary><div class="scroll"><table><thead><tr><th>Componente</th><th>Sin estimar</th><th>Primer ajuste</th><th>Revisión</th></tr></thead><tbody id="parts"></tbody></table></div><p>Errores absolutos medios del cambio en niveles de color por canal sobre 576 secuencias de diagnóstico generadas por otra rutina. Una cifra menor es mejor. Esta descomposición depende de supuestos del simulador y de la vista disponible.</p></details></section>
+<footer>Solo investigación, sin validación clínica. <a href="README.md">Método y limitaciones</a> · <a href="Decisiones.csv" download>Primer estudio</a> · <a href="Retrospectiva.csv">Retrospectiva</a> · <a href="Confirmacion.csv">Confirmación</a> · <a href="Controles.csv">Controles</a> · <a href="Combinacion.csv">Combinación</a></footer>
+</main>
+<script>
+const D=__PAYLOAD__
+const $=id=>document.getElementById(id)
+const n=(x,k=2)=>x==null?'—':x.toLocaleString('es-CL',{minimumFractionDigits:k,maximumFractionDigits:k})
+const pct=x=>x==null?'—':n(100*x,1)+' %'
+const sec=x=>x==null?'Sin cifra':n(x)+' s'
+const names={todos:'Todos',examen:'Examen',estres:'Estrés',replica:'Réplica'}
+const groups={total:'Todos los videos',lentos:'Lentos · 6 a 9,5 s',rapidos:'Menos de 6 s','6-7':'6 a menos de 7 s','7-8':'7 a menos de 8 s','8-9':'8 a menos de 9 s','9+':'9 a 9,5 s',guante:'Lentos · con guante',sinGuante:'Lentos · sin guante',reflejo:'Lentos · con brillo añadido',sinReflejo:'Lentos · sin brillo añadido',conGiro:'Lentos · giro local',sinGiro:'Lentos · sin giro local',ambos:'Lentos · giro y brillo',sinAmbos:'Lentos · sin giro ni brillo añadido',simple:'Curva simple',doble:'Curva doble',pausa:'Curva con pausa',detenido:'Control · detenido',parcial:'Control · parcial',activo:'Control · aún activo',nulo:'Control · sin señal'}
+let bank='todos'
+const data=()=>$('study').value==='initial'?D.banks:D.studies[$('study').value]
+$('study').onchange=()=>choose('todos')
+$('ctrl').textContent='Prueba del lector de 62, sin combinación con 61, sobre 600 controles de 200 manos distintas. Emitió '+D.control.first+' falsos antes del veto y '+D.control.final+' después. Esta prueba no entra en la tabla.'
+function row(arr,cls=''){
+ const heads=arr.length===7?['','Lecturas','Cobertura','Aciertos','Precisión','Error medio','Falsos']:arr.length===6?['','Comparables','Error forzado','Aciertos','Válidas','Falsos']:['','Sin estimar','Primer ajuste','Revisión']
+ return '<tr class="'+cls+'">'+arr.map((text,i)=>'<td data-title="'+heads[i]+'">'+text+'</td>').join('')+'</tr>'
+}
+const options=(obj)=>Object.entries(obj).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
+function show(){
+ const b=data()[bank],t=b.values[$('group').value],a=t[0],init=$('study').value==='initial',joint=$('study').value==='union',pos=init?2:3,v=t[pos]
+ $('warning').textContent=joint?'En otras 96 manos se probó sumar una lectura de 61 únicamente cuando la curva respaldaba el cruce y ambos tiempos diferían en menos de 0,50 s. Es una hipótesis complementaria.':init?'El lector inicial añadió dos falsos positivos en la réplica. Para corregirlos se añadió una comprobación de reposo.':$('study').value==='fresh'?'La regla corregida se fijó antes de evaluar estas 128 manos simuladas. '+(D.passed?'Se cumplieron los criterios técnicos por banco.':'No se cumplieron todos los criterios por banco. El modelo sigue en investigación.'):'Los fallos de estas tomas motivaron el veto. Son las mismas manos del primer estudio.'
+ $('sample').textContent=n(v.total,0)+' videos · '+n(v.crossings,0)+' cruces · '+n(v.controls,0)+' controles'
+ $('scores').innerHTML=t.map((e,i)=>row([(joint?['Capilar 60','Candidato 61','Capilar 62 · corregida','62 + 61 · consenso']:init?['Capilar 60','Candidato 61','Capilar 62 · inicial','62 · acumulada']:['Capilar 60','Candidato 61','Capilar 62 · inicial','62 · corregida'])[i],e.valid,pct(e.coverage),e.hit,pct(e.precision),e.mae==null?'—':sec(e.mae),e.fp],i===pos?'focus':'')).join('')
+ const tot=b.values.total
+ const metrics=[['Cobertura de 62',pct(v.coverage),n(v.valid,0)+' de '+n(v.crossings,0)+' cruces'],['Aciertos de 62',v.hit,(v.hit-a.hit)+' adicionales frente a 60'],['Error medio',v.mae==null?'—':sec(v.mae),'Entre las lecturas válidas'],['Falsos en el banco',tot[pos].fp,(tot[pos].fp-tot[0].fp)+' nuevos frente a 60 · '+n(tot[pos].controls,0)+' controles']]
+ $('cards').innerHTML=metrics.map(([title,num,sub])=>'<div class="card"><span>'+title+'</span><strong>'+num+'</strong><small>'+sub+'</small></div>').join('')
+ $('summary').textContent='En '+(bank==='todos'?'los tres bancos':names[bank])+', la fila destacada añadió '+b.gain.valid+' lecturas lentas y '+b.gain.hit+' aciertos lentos frente a 60. Ganancia estimada por cada 100 cruces lentos de '+n(100*b.gain.hit/b.values.lentos[0].crossings)+' (intervalo del 95 % de '+n(b.ci[0]*100)+' a '+n(b.ci[1]*100)+' al remuestrear manos).'
+}
+function choose(k){
+ bank=k;const prev=$('group').value
+ $('group').innerHTML=options(Object.fromEntries(Object.entries(groups).filter(([label])=>data()[k].values[label])))
+ $('group').value=data()[k].values[prev]?prev:'lentos'
+ for(const s of Object.keys(names))$('tab'+s).setAttribute('aria-pressed',s===k?'true':'false')
+ show()
+}
+for(const [k,label] of Object.entries(names)){
+ const b=document.createElement('button');b.textContent=label;b.id='tab'+k;b.onclick=()=>choose(k);$('bank').append(b)
+}
+$('group').onchange=show;choose('todos')
+const canv=['Original','Tejido','Reflejo','Movimiento'].map((s,i)=>{
+ const box=document.createElement('div'),cv=document.createElement('canvas'),label=document.createElement('small')
+ cv.height=240;cv.width=120;cv.setAttribute('aria-label',s);label.textContent=s
+ box.append(cv,label);$('tiles').append(box);return cv.getContext('2d')
+})
+let current,video,maps,timer
+const fmt=t=>n(t)+' s'
+const stop=()=>{clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function scene(){
+ stop()
+ current=D.cases[+$('cases').value]
+ video=atob(current.rgb);maps=atob(current.fields)
+ const c=current
+ $('scene').textContent=[names[c.bank],groups[c.type],c.glove?'Con guante':'Sin guante',c.turn?'Con giro local':'Sin giro local',c.shine?'Brillo añadido':'Sin brillo añadido'].join(' · ')
+ $('context').textContent='Caso '+c.code.slice(0,8)+' · '+c.status+'. '+(c.observed?'La lectura inicial se emitió tras observar '+sec(c.observed)+' desde la retirada.':'La ruta directa se abstuvo. Motivo de la revisión de 62 indicado en el CSV.')+' El selector muestra el primer estudio y es independiente de la tabla.'
+ $('mp4').hidden=!c.file;if(c.file)$('mp4').href=c.file
+ $('readouts').innerHTML=[['T90 real',c.truth==null?'Sin cruce':sec(c.truth)],['62 inicial',sec(c.time)],['62 corregida',sec(c.revised)]].map(a=>'<div><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('')
+ $('frame').value=24;draw()
+}
+function draw(){
+ const i=+$('frame').value,t=.35+.15*i
+ $('time').textContent=fmt(t)
+ canv.forEach((ctx,k)=>{
+  const w=k?3:12,h=w*2,q=120/w
+  for(let j=0;j<w*h;j++){
+    if(k===0){
+      const off=(i*288+j)*3
+      ctx.fillStyle='rgb('+[2,1,0].map(a=>video.charCodeAt(off+a)).join(',')+')'
+    }else{
+      const value=maps.charCodeAt((i*3+k-1)*18+j)/10
+      const a=Math.min(1,value/[1,10,10,3][k])**.67
+      const end=[[0,0,0],[101,229,200],[255,209,127],[182,166,255]][k]
+      ctx.fillStyle='rgb('+[16,42,53].map((v,h)=>Math.round(v+(end[h]-v)*a)).join(',')+')'
+    }
+    ctx.fillRect(j%w*q,Math.floor(j/w)*q,q,q)
+  }
+  ctx.fillStyle='rgba(255,255,255,.65)';ctx.fillRect(0,159,120,1)
+ })
+ const X=x=>44+46*x,Y=y=>165-145*y
+ const line=(x,y,b,v,c,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+b+'" y2="'+v+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>'
+ const text=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="#506977">'+v+'</text>'
+ let svg=''
+ for(const v of [0,.25,.5,.75,.9,1])svg+=line(X(0),Y(v),X(10),Y(v),v===.9?'#c07322':'#dde7e9',v===.9?'5 4':'')+text(19,Y(v)+4,Math.round(v*100)+'%')
+ for(let j=0;j<=10;j+=2)svg+=text(X(j),186,j+' s')
+ for(const [arr,color] of [[current.trueD,'#07776b'],[current.est,'#6553be']]){
+   const pts=arr.map((d,j)=>X(.35+.15*j)+','+Y(1-d)).join(' ')
+   svg+='<polyline points="'+pts+'" stroke="'+color+'" stroke-width="2.4" fill="none"/>'
+   svg+='<circle cx="'+X(t)+'" cy="'+Y(1-arr[i])+'" r="4" fill="'+color+'"/>'
+ }
+ $('chart').innerHTML=svg+line(X(t),13,X(t),165,'#425761','2 3')
+}
+$('cases').innerHTML=D.cases.map((c,i)=>'<option value="'+i+'">'+(i+1)+' · '+c.status+' · '+names[c.bank]+'</option>').join('')
+$('cases').onchange=scene;$('frame').oninput=draw
+$('play').onclick=()=>{if(timer){stop();return}if(+$('frame').value>=63)$('frame').value=0
+ $('play').textContent='Pausar';timer=setInterval(()=>{$('frame').value=+$('frame').value+1;draw();if(+$('frame').value>=63)stop()},150)}
+scene()
+$('pairs').innerHTML=Object.entries(D.pairs).map(([k,v])=>row([{intacto:'Original',sinReflejo:'Sin reflejo añadido',sinGiro:'Sin giro ni deformación',ambosFuera:'Sin ambos efectos'}[k],v.paired,sec(v.forcedMAE),v.forcedHit,v.emitted.valid,v.emitted.fp])).join('')
+$('parts').innerHTML=['Tejido','Reflejo','Movimiento','Iluminación común'].map((s,i)=>row([s,n(D.gpu.revision[3+2*i],3),n(D.gpu.diagnostic[4+2*i],3),n(D.gpu.revision[4+2*i],3)])).join('')
+</script></html>

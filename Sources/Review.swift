@@ -47,8 +47,8 @@ struct Review {
     } else {
       decision = hint == nil ? "rechazo" : "solo_retirada"
     }
-    let columns = [
-      "2.1.5", key, simulation ? "1" : "0", reason, number(visible), number(returned),
+    var columns = [
+      "2.1.16", key, simulation ? "1" : "0", reason, number(visible), number(returned),
       number(duration), number(point.map { Double($0.x) }), number(point.map { Double($0.y) }),
       decision,
       number(rect.map { Double($0.midX) }),
@@ -58,6 +58,13 @@ struct Review {
       number(model?.fromMovement), number(model?.calibrated), number(model?.bare),
       model?.lightCheck ?? hint?.lightCheck ?? lightCheck ?? "", number(model?.curveTime),
     ]
+    if lightCheck == "pulpejo" || model?.pulp != nil {
+      headline += "," + (RecoveryQuality.csvNames+MotorReview.csvNames+ColorRisk.csvNames+PointSupport.csvNames).joined(separator:",")
+      columns += RecoveryQuality.fields(model?.quality,clock:model?.clockStart ?? 0)
+      columns += MotorReview.fields(model?.motorReview,quality:model?.quality)
+      columns += ColorRisk.fields(model?.colorEstimate)
+      columns += PointSupport.fields(model?.pointSupport,point:model?.quality?.reportPoint==true)
+    }
     return headline + "\n" + columns.joined(separator: ",") + "\n"
   }
 }

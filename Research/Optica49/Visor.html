@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 49 · Óptica del pulpejo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e3e;--muted:#4f6774;--paper:#fff;--canvas:#f3f7f7;--line:#d9e4e6;--green:#006d62;--teal:#108877;--rust:#b74b1d;--wash:#ebf5f2;--slate:#465f8b;--hint:#f1f5f8}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;padding:18px 24px 30px;margin:auto}
+header,.top,.inline,.key,.summary,.controls,.legend,.tabs,footer{display:flex;align-items:center;gap:10px}
+header,.top,.legend,footer,.summary{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header strong{font-size:18px;letter-spacing:-.3px}.icon{border-radius:9px;background:#006d62;display:grid;place-items:center;width:32px;height:32px}
+p,h1,h2,figure{margin:0}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px;line-height:1.12}h2{font-size:16px;letter-spacing:-.2px}
+.top{margin:22px 0 16px;flex-wrap:wrap}.top p{margin-top:6px;color:var(--muted);font-size:14px}
+.lab{padding:6px 11px;border-radius:6px;font-size:12px;font-weight:600;background:var(--wash);color:var(--green)}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green)}
+button,select{background:var(--paper);border:1px solid #b4c8cf;padding:9px 14px;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px}
+select{min-width:288px;max-width:100%;height:43px}
+button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2aa89c;outline-offset:3px}
+.card,details{border:1px solid var(--line);background:var(--paper);border-radius:16px}
+.card{padding:18px}
+.grid{display:grid;grid-template-columns:35% minmax(0,1fr);gap:24px}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.film{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:9/16;background:#172c39}
+video,figure svg{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+figure svg{pointer-events:none}
+.tag{position:absolute;top:9px;left:9px;padding:3px 9px;min-width:27px;text-align:center;border-radius:6px;color:white;font-size:13px;font-weight:700;background:#435b83}
+figure+figure .tag{background:#195461}figcaption{font-size:13px;font-weight:600;margin-top:7px;text-align:center}
+label,small,.meta,.key,footer,details p{color:var(--muted);font-size:13px}
+.tabs{border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px}
+.tabs button{padding:6px 10px;border:none;font-size:13px}
+#play,.tabs [aria-pressed=true]{background:var(--green);color:var(--paper);border-color:var(--green)}
+#play{min-width:99px;color:white;background:#006d62}
+.key{flex-wrap:wrap;gap:8px 16px;margin:11px 0}
+.key span:before{display:inline-block;vertical-align:middle;content:"";width:17px;border-top:3px solid currentColor;margin-right:6px}
+.a{color:var(--slate)}.b,.bad{color:var(--rust)}.c,.good{color:var(--green)}
+.key .a:before{border-top-style:dashed}
+#plot{display:block;width:100%;height:204px;touch-action:pan-y;cursor:crosshair}
+#plot text{font-size:12px;fill:var(--muted)}
+#readout{font-size:13px;background:var(--hint);border-radius:7px;padding:8px 10px;color:var(--muted)}
+#readout b{color:var(--ink)}
+.controls{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;gap:14px}
+#time{flex:1;min-width:60px;margin:0}
+#elapsed{white-space:nowrap;font-weight:650;width:57px}label{display:flex;align-items:center;gap:3px;cursor:pointer}
+.meta{margin:12px 2px}
+.report{display:grid;grid-template-columns:55% minmax(0,1fr);gap:28px;align-items:start}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:12px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:none}
+td{font-weight:600}
+.comment{background:var(--wash);padding:15px 17px;border-radius:10px;line-height:1.5}
+.comment h2{color:var(--green);margin-bottom:4px}
+.comment p{font-size:14px}
+details{margin:12px 0;padding:14px 18px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details table{max-width:720px;margin:10px 0}details p{margin:8px 0}
+footer{flex-wrap:wrap;margin-top:15px;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:36% minmax(0,1fr);gap:15px}.legend{flex-wrap:wrap;gap:6px}.films{align-self:center}#plot{height:170px}.report{grid-template-columns:1fr 1fr;gap:14px}.controls{gap:9px}.key{gap:8px}.legend h2{font-size:15px}}
+@media(max-width:740px){main{padding:13px}.card,details{padding:13px}.grid,.report{grid-template-columns:1fr}.films{width:min(100%,325px);margin:auto}.top{margin:16px 0 12px}.top select{width:100%;min-width:0}.legend h2{font-size:15px}.tabs button{font-size:12px;padding:5px 7px}#plot{height:175px}.key{font-size:12px;margin:7px 0;gap:5px 12px}.controls{display:grid;grid-template-columns:auto 1fr auto;gap:8px}#time{width:100%;grid-column:1/-1;grid-row:1}#elapsed{justify-self:center}#toggle{grid-column:1/-1;justify-self:center}.lab{font-size:11px;padding:4px 7px}.report{gap:12px}table{font-size:13px}th,td{padding:7px 2px}footer{gap:4px}.meta{font-size:12px}#readout{font-size:12px}.comment p{font-size:13px}.icon{width:28px;height:28px}}
+@media(prefers-color-scheme:dark){:root{--ink:#e7f2f6;--paper:#122633;--canvas:#0a1c27;--line:#354c59;--muted:#b8cdd7;--green:#70ded0;--teal:#50cebb;--slate:#acbffc;--rust:#ffaf86;--wash:#153a3a;--hint:#1a3546}select,button{border-color:var(--line)}}
+</style>
+</head>
+<body><main>
+<header><strong class="inline"><span class="icon"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 C12 18 8 6 17 6 H21" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg></span>Capilar 49</strong><span class="lab">Laboratorio · Simulación</span></header>
+<div class="top"><div><h1>¿Qué cambia con la luz?</h1><p>Compara dos tomas de la misma mano durante los 10 s desde la retirada.</p></div>
+<select id="which" aria-label="Elegir comparación"></select></div>
+<section class="card">
+<div class="grid">
+<div class="films">
+<figure><div class="film"><video muted playsinline preload="auto" id="video0" aria-label="Toma A"></video><svg id="map0" viewBox="0 0 90 160"></svg><span class="tag">A</span></div><figcaption id="cap0"></figcaption></figure>
+<figure><div class="film"><video muted playsinline preload="auto" id="video1" aria-label="Toma B"></video><svg id="map1" viewBox="0 0 90 160"></svg><span class="tag">B</span></div><figcaption id="cap1"></figcaption></figure>
+</div>
+<div>
+<div class="legend"><h2 id="unit"></h2><div class="tabs"><button id="color" aria-pressed="true">Color</button><button id="truth" aria-pressed="false">Simulación</button></div></div>
+<div class="key" id="key"></div>
+<svg id="plot" role="img" aria-label="Curvas frente al tiempo desde la retirada"></svg>
+<div id="readout"></div>
+</div></div>
+<div class="controls">
+<button id="play">Reproducir</button><output id="elapsed" for="time"></output>
+<input type="range" aria-label="Segundos desde la retirada" id="time" min="0" max="10" step="0.01" value="0">
+<button id="end">Ver final</button>
+<label id="toggle"><input type="checkbox" id="points" checked> Ver 25 puntos</label>
+</div>
+</section>
+<p class="meta" id="meta"></p>
+<section class="card report">
+<div><h2>T90 al terminar el análisis</h2>
+<table><thead><tr><th>Toma</th><th>Simulado</th><th>48T</th><th>49</th><th>Error de 49</th></tr></thead><tbody id="results"></tbody></table>
+<small id="when"></small></div>
+<div class="comment"><h2 id="title"></h2><p id="note"></p></div>
+</section>
+<details><summary>Resultados completos y cómo leer las curvas</summary>
+<table><thead><tr><th>Motor</th><th>Cifras válidas</th><th>Error &lt;0,50 s</th><th>Falsos</th></tr></thead><tbody id="overall"></tbody></table>
+<p>Hubo 3.696 casos en 1.032 manos simuladas. En 2.040 se alcanzó el 90 % antes del límite. Los ocho ejemplos se eligieron para investigar aciertos y fallos. Cada toma se analiza sola.</p>
+<p>El tiempo cero es el inicio de la retirada del operador. Los puntos marcan la posición que estimó el seguimiento. Se ocultan cuando falta apoyo. El tiempo de emisión indica cuándo el motor comunicó la cifra.</p>
+<p>El gráfico de color usa el contraste del pulpejo respecto de la falange. La distancia media entre curvas se expresa en unidades de contraste. Cero no demuestra que el tejido haya recuperado todo su color. El gráfico es retrospectivo y puede incluir cuadros posteriores a una respuesta temprana.</p>
+<p>La simulación muestra la recuperación programada en el tejido. La línea del 90 % define el T90. Una toma sin cruce o una emisión anterior al cruce cuentan como un falso positivo. Una cifra posterior al cruce puede seguir teniendo un error de varios segundos.</p>
+</details>
+<footer><span>Ocho ejemplos seleccionados · Análisis local</span><span>Investigación sin validación clínica</span></footer>
+</main>
+<script>
+const {cases,totals}=/*DATOS*/;
+const $=id=>document.getElementById(id), fmt=(x,n=2)=>x.toFixed(n).replace('.',','),seconds=x=>fmt(x)+' s';
+let current=0,mode='color',timer=0;
+const item=()=>cases[current];
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Reproducir'}
+function seek(i){
+ const v=$('video'+i),clip=item().clips[i],at=clip.start+Number($('time').value);
+ if(v.readyState>=1&&Math.abs(v.currentTime-at)>.002)v.currentTime=at;
+}
+function render(){
+ const t=Number($('time').value);
+ $('elapsed').textContent=seconds(t);
+ item().clips.forEach((v,i)=>{
+  seek(i);
+  const q=v.points.findLast(u=>u[0]<=t+.001);
+  $('map'+i).innerHTML=$('points').checked&&q&&t-q[0]<.15?q[1].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r=".72" fill="#7af2cf" stroke="#0c3738" stroke-width=".3"/>').join(''):'';
+ });
+ const x=39+t*($('plot').clientWidth-59)/10;
+ for(const a of ['x1','x2'])$('cursor').setAttribute(a,x);
+}
+function graph(){
+ const c=item(),[a,b]=c.clips,color=mode==='color',svg=$('plot'),w=svg.clientWidth,h=svg.clientHeight;
+ const series=color?[['a','A observada',a.raw,a.t],['b','B observada',b.raw,b.t],['c','B corregida',b.corrected,b.t]]:
+      [['a','Tejido A',a.curve],['b','Tejido B',b.curve]].filter(d=>d[2]);
+ $('unit').textContent=color?'Contraste del pulpejo':'Recuperación simulada (%)';
+ $('key').innerHTML=series.map(d=>'<span class="'+d[0]+'">'+d[1]+'</span>').join('')+(color?'':'<span class="c">90 %</span>');
+ let all=series.flatMap(d=>d[2]),low=color?Math.floor(Math.min(0,...all)/5)*5:0,high=color?Math.max(5,Math.ceil(Math.max(...all)/5)*5):100;
+ const x=t=>39+(w-59)*t/10,y=v=>h-28-(h-40)*(v-low)/(high-low);
+ let s='';
+ for(let i=0;i<=4;i++){
+  let v=low+(high-low)*i/4;
+  s+='<line x1="39" x2="'+(w-20)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="33" y="'+(y(v)+4)+'" text-anchor="end">'+fmt(v,v%1?1:0)+'</text>';
+ }
+ for(let t=0;t<=10;t+=2)s+='<text x="'+x(t)+'" y="'+(h-7)+'" text-anchor="middle">'+t+' s</text>';
+ if(!color)s+='<line x1="39" x2="'+(w-20)+'" y1="'+y(90)+'" y2="'+y(90)+'" stroke="var(--green)" stroke-dasharray="4 4"/>';
+ for(const [name,label,vals,times] of series.slice().reverse()){
+  const points=vals.map((v,i)=>x(times?times[i]:i/50)+','+y(v)).join(' ');
+  s+='<polyline fill="none" stroke-linejoin="round" stroke="var(--'+({a:'slate',b:'rust',c:'teal'}[name])+')" stroke-width="'+(name==='c'?3:2.1)+'" stroke-dasharray="'+(name==='a'?'6 4':'none')+'" points="'+points+'"/>';
+ }
+ svg.innerHTML=s+'<line id="cursor" y1="5" y2="'+(h-28)+'" stroke="var(--ink)" opacity=".75" stroke-dasharray="2 3"/>';
+ $('readout').innerHTML=color?(c.difference.length?'Distancia media de B a la curva A &nbsp; <b>'+fmt(c.difference[0])+' → '+fmt(c.difference[1])+'</b> tras corregir':'Cada curva se muestra respecto a su propio tramo final.'):
+      (a.T===b.T?'El tejido de A y B sigue exactamente la misma curva.':!b.curve?'B carece de blanqueamiento. No se define una recuperación.':'En B, la recuperación simulada se detiene al 89 %.');
+ render();
+}
+function displayMode(value){
+ mode=value;
+ for(const key of ['truth','color'])$(key).setAttribute('aria-pressed',mode===key);
+ graph();
+}
+function choose(){
+ stop();current=Number($('which').value);const c=item();
+ $('time').value=c.seconds;
+ $('note').textContent=c.note;$('title').textContent=c.title;
+ $('meta').textContent='Mano '+c.seed+' · '+c.n+' dedos · '+(c.glove?'Con':'Sin')+' guante · '+c.fps+' fps · Tiempo desde la retirada';
+ $('results').innerHTML=c.clips.map((v,i)=>{
+   $('cap'+i).textContent=c.labels[i];
+   const video=$('video'+i);video.onloadedmetadata=()=>seek(i);video.src=v.src;
+   const value=k=>v.values[k]?seconds(v.values[k].age):'Sin cifra',z=v.values['49'];
+   return '<tr><td>'+('AB'[i])+'</td><td>'+(v.T?seconds(v.T):'Sin cruce')+'</td><td>'+value('48T')+'</td><td>'+value('49')+'</td><td class="'+(z?z.hit?'good':'bad':'')+'">'+(z?z.fp?'Falso':seconds(z.error):'—')+'</td></tr>';
+ }).join('');
+ $('when').textContent='Emisión de 49 · '+c.clips.map((v,i)=>'AB'[i]+' '+(v.values['49']?seconds(v.values['49'].emission):'sin cifra')).join(' · ');
+ $('color').disabled=!c.clips.every(v=>v.raw);
+ $('color').hidden=$('color').disabled;
+ displayMode(c.difference.length?'color':'truth');
+}
+$('which').innerHTML=cases.map((v,i)=>'<option value="'+i+'">'+String(i+1).padStart(2,'0')+' · '+v.title+'</option>').join('');
+$('overall').innerHTML=['48T','48C','49T','bruto','49'].map(k=>'<tr><td>'+(k==='bruto'?'49 sin red óptica':k)+'</td>'+['ok','hits','fp'].map(a=>'<td>'+totals[k][a]+'</td>').join('')+'</tr>').join('');
+$('time').oninput=()=>{stop();render()};$('which').onchange=choose;$('points').onchange=render;
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(+$('time').value>=10)$('time').value=0;
+ const t0=performance.now(),initial=+$('time').value;
+ $('play').textContent='Pausar';
+ timer=setInterval(()=>{$('time').value=Math.min(10,initial+(performance.now()-t0)/1000);render();if(+$('time').value>=10)stop()},60);
+};
+$('end').onclick=()=>{stop();$('time').value=10;render()};
+$('plot').onclick=e=>{stop();let rect=$('plot').getBoundingClientRect();$('time').value=(e.clientX-rect.left-39)*10/(rect.width-59);render()};
+for(const k of ['truth','color'])$(k).onclick=()=>displayMode(k);
+window.addEventListener('resize',graph);choose();
+</script>
+</body></html>

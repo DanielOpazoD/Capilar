@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 58 · Tres finales del relleno</title>
+<style>
+:root{color-scheme:light;--ink:#142f40;--muted:#506c7c;--teal:#006c63;--edge:#d6e1e4;--sub:#eef4f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f3f6f6;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1100px,95%);margin:auto;padding:20px 5px 34px}header,.flex,.controls,.top,.switch,.head,.foot,.line{display:flex;align-items:center;gap:12px}header,.top,.line,.head,.foot{justify-content:space-between}header{border-bottom:1px solid var(--edge);padding-bottom:16px}.icon{height:28px;width:28px;border-radius:9px;background:var(--teal);display:grid;place-items:center}.brand{font-size:17px;font-weight:700;gap:9px}small,.hint,footer{font-size:13px;color:var(--muted)}header small{font-weight:600;color:#45707c}.top{padding:20px 0 17px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.1vw,33px);line-height:1.15;letter-spacing:-1.2px}p{color:var(--muted);margin-top:6px}select,button{background:white;border:1px solid #c7d6dc;border-radius:9px;color:var(--ink);cursor:pointer;padding:9px 13px;font:600 14px/1.3 inherit;font-family:inherit;font-size:14px;font-weight:600;min-height:38px}select{min-width:220px}button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #f0a143;outline-offset:2px}
+.controls{justify-content:space-between;flex-wrap:wrap;margin:0 0 14px}.switch{border:1px solid var(--edge);background:white;gap:2px;padding:3px;border-radius:10px}.switch button{border:0;padding:6px 11px;font-size:13px;border-radius:7px;min-height:30px}button[aria-pressed=true],#play{color:white;background:var(--teal)}label{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;font-size:13px}input{accent-color:var(--teal)}input[type=checkbox]{height:16px;width:16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}article,section{background:white;border:1px solid var(--edge);border-radius:16px;padding:16px 18px}h2{display:flex;align-items:center;font-size:17px;gap:8px;letter-spacing:-.4px}.dot{background:var(--accent);width:11px;height:11px;border-radius:50%;display:inline-block}.line b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--accent)}.scene{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:16px;margin:12px 0 13px}.movie{width:100%;aspect-ratio:9/16;background:#142935;display:block;border-radius:8px}.mesh{width:100%;max-width:152px;aspect-ratio:1;display:block;margin:auto}.measure{text-align:center;min-width:0}.measure small{display:block;margin-top:5px}.head{flex-wrap:wrap}.stat{display:flex;justify-content:space-between;gap:6px;font-size:14px;font-variant-numeric:tabular-nums;margin-bottom:3px}.stat span{color:var(--muted)}.data{border-top:1px solid var(--edge);padding-top:10px}.note{margin-top:7px;padding:6px 9px;color:#48616e;background:var(--sub);font-weight:600;font-size:12px;border-radius:6px;line-height:1.45}.hit{background:#e5f4ef;color:#006c56}.miss{background:#fff0de;color:#885119}.bad{color:#962d39;background:#fff0f0}
+.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 1px 16px;font-size:13px;color:var(--muted)}.scale{display:inline-flex;align-items:center;gap:7px}.bar{border-radius:8px;display:inline-block;width:124px;height:10px;background:linear-gradient(90deg,#185994,#75bbcc,#f1f1e8,#f0a65b,#a43d35)}section{padding:16px 20px}.head small{font-weight:500}#plot{display:block;width:100%;height:191px;cursor:crosshair;touch-action:none}.scrub{display:flex;align-items:center;gap:16px}#play{min-width:113px;border-color:var(--teal)}#time{flex:1;min-width:0;cursor:pointer}output{font-size:17px;font-weight:700;min-width:65px;text-align:right;font-variant-numeric:tabular-nums}.story{font-size:14px;display:block;border-top:1px solid var(--edge);padding-top:12px;margin-top:14px;color:#385666}.story b{color:var(--ink)}footer{margin:14px 2px}details{padding-top:11px}summary{cursor:pointer;font-weight:650;color:var(--teal)}details p{max-width:90ch}
+@media(max-width:930px){.cards{gap:8px}.scene{gap:7px}article{padding:12px}.hint,.key,.stat{font-size:12px}h2{font-size:15px}.line b{font-size:16px}.measure small{font-size:11px}}
+@media(max-width:740px){.cards{grid-template-columns:1fr}.scene{grid-template-columns:91px 1fr;gap:15px}.mesh{max-width:127px}article{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px 15px}.line{grid-column:span 2}.scene{grid-template-columns:39% 1fr;gap:5px;margin:2px 0}.data{border:0;align-self:center;padding:0}.stat{flex-direction:column;gap:0}.measure small{font-size:10px}.line b{font-size:18px}#play{min-width:95px;padding:7px;font-size:12px}.scrub{gap:6px}.head{gap:3px}section{padding:12px}.controls{gap:8px}.switch button{padding-inline:8px;font-size:12px}.top{padding:15px 0}.top select{width:100%}.story{font-size:13px}#plot{height:170px}#quick{order:2;width:100%;justify-content:space-between;gap:3px}#quick button{flex:1;font-size:12px;padding:5px}header small{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><div class="flex brand"><span class="icon"><svg width="21" height="19" viewBox="0 0 21 19"><path d="M3 14 C10 14 6 5 13 5 L18 5" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg></span>Capilar 58</div><small>Laboratorio · Videos simulados</small></header>
+<div class="top"><div><h1>Una presión, tres desenlaces</h1><p>La misma mano puede recuperar el color, detenerse o retomar el cambio.</p></div><select aria-label="Seleccionar mano" id="case"></select></div>
+<div class="controls">
+<div class="switch" id="light"><button aria-pressed="true">Sin reflejo</button><button aria-pressed="false">Con reflejo</button></div>
+<div class="switch" id="map"><button aria-pressed="true">Contraste medido</button><button aria-pressed="false">Corregido</button></div>
+<label><input id="dots" type="checkbox" checked>Mostrar puntos</label><small id="hand"></small></div>
+<div class="cards" id="cards"></div>
+<div class="key"><span class="scale">−12<span class="bar"></span>+12</span><span>Contraste respecto al reposo · Escala común en las tres tomas</span><span>Gradiente entre 40 pares de vecinos</span></div>
+<section><div class="head"><h2>Recuperación programada en el simulador</h2><small>El trazo horizontal marca el 90 %</small></div>
+<canvas id="plot" aria-label="Porcentaje de recuperación programada durante los diez segundos después de la retirada"></canvas>
+<div class="scrub"><button id="play">Reproducir</button><input type="range" id="time" min="0" max="10" step=".01" aria-label="Segundos desde la retirada"><output id="stamp"></output><button id="end">Ver final</button></div>
+<div class="story" id="story"></div></section>
+<footer>Los resultados bajo cada mapa corresponden a la lectura final del reloj 58. El porcentaje coloreado y las curvas proceden del simulador. Estos cinco ejemplos seleccionados incluyen errores y abstenciones. Uso exclusivo de investigación.
+<details><summary>Cómo interpretar el mapa y el tiempo</summary>
+<p>Los 25 puntos se desplazan con el pulpejo estimado. El color de cada casilla indica el contraste óptico respecto al reposo inicial descontando dos zonas de la falange. El rojo indica contraste positivo, el azul negativo y el tono claro cercanía al reposo. Los extremos de la escala saturan en ±12 unidades logarítmicas. La cifra de gradiente resume la diferencia cuadrática media entre vecinos de la malla.</p>
+<p>El mapa es una visualización retrospectiva con 46 muestras desde 0,6 s tras la retirada estimada hasta cerca del final. Se muestra la muestra más próxima, sin extrapolar fuera de la ventana. La opción «Corregido» resta el cambio que el modelo atribuyó a la luz. La recuperación programada de la curva y el brillo simulado quedan fuera de la predicción. El reposo solo interviene en comprobaciones para aceptar o descartar una cifra.</p>
+<p>T90 mide desde el primer movimiento estimado de retirada del operador. La fecha de emisión se cuenta aquí desde la retirada del simulador. Una cifra anterior al cruce o sin cruce es un falso positivo. Una abstención deja el tiempo sin determinar.</p>
+</details></footer>
+</main>
+<script>
+const cases=/*CASOS*/;
+const $=id=>document.getElementById(id),fmt=(n,d=2)=>n.toFixed(d).replace('.',','),sec=n=>fmt(n)+' s';
+const labels=['Continúa','Se detiene','Se reanuda'],colors=['#00776c','#b76824','#6358b4'];
+const select=$('case');cases.forEach((s,i)=>select.add(new Option('0'+(i+1)+' · '+s.label,i)));
+let movie=[],items=[],lit=0,layer=0,example,playing=false,last=0,raf,range;
+const now=()=>+$('time').value;
+const nearest=(t,a)=>a.reduce((p,x,i)=>Math.abs(x-t)<Math.abs(a[p]-t)?i:p,0);
+function state(s){if(s.fp)return ['bad',s.early?'Emisión prematura':'Falso positivo'];if(!s.t90)return ['','Sin cifra confirmada'];return [s.hit?'hit':'miss','Error absoluto de '+sec(s.err)]}
+function load(reset){
+ stop();example=cases[+select.value];items=example.items.slice(3*lit,3*lit+3);
+ $('hand').textContent=example.fingers+' dedos · '+(example.glove?'Con guante':'Sin guante');
+ if(reset)$('time').value=Math.min(9.3,example.resume+.64);
+ $('cards').innerHTML=items.map((s,j)=>{
+ let [cls,note]=state(s);
+ return '<article style="--accent:'+colors[j]+'"><div class="line"><h2><i class="dot"></i>'+labels[j]+'</h2><b id="percent'+j+'"></b></div><div class="scene"><canvas width="360" height="640" class="movie" id="frame'+j+'"></canvas><div class="measure"><canvas width="300" height="300" id="mesh'+j+'" class="mesh"></canvas><small id="grad'+j+'"></small></div></div><div class="data"><div class="stat"><span>T90 simulado</span><b>'+(s.T?sec(s.T):'Sin cruce')+'</b></div><div class="stat"><span>Reloj 58</span><b>'+(s.t90?sec(s.t90):'—')+'</b></div><div class="stat"><span>Emisión</span><b>'+(s.at?sec(s.at):'—')+'</b></div><div class="note '+cls+'">'+note+'</div></div></article>'
+ }).join('');
+ movie.forEach(v=>{v.removeAttribute('src');v.load()});
+ movie=items.map((s,j)=>{const v=document.createElement('video');v.preload='auto';v.muted=true;v.playsInline=true;v.onloadedmetadata=()=>{v.currentTime=s.start+now()};v.onseeked=()=>{if(movie[j]===v)picture(j)};v.src=s.video;return v});
+ draw()
+}
+function picture(j){
+ let v=movie[j],s=items[j],ctx=$('frame'+j).getContext('2d');
+ if(v.readyState<2)return;ctx.drawImage(v,0,0,360,640);
+ let t=v.currentTime-s.start;if(!$('dots').checked||!s.motion.length||t<s.motion[0][0]-.02)return;
+ let m=s.motion[nearest(t,s.motion.map(a=>a[0]))];ctx.lineWidth=1.8;ctx.strokeStyle='#143a4c';ctx.fillStyle='#f8ffde';
+ for(let [x,y] of s.grid){ctx.beginPath();ctx.arc(4*(x+m[1]),4*(y+m[2]),3.5,0,Math.PI*2);ctx.fill();ctx.stroke()}
+}
+const palette=[[24,89,148],[117,187,204],[241,241,232],[240,166,91],[164,61,53]];
+function tint(v){let f=Math.min(4,Math.max(0,2+v/6)),k=Math.min(3,Math.floor(f));return 'rgb('+palette[k].map((x,i)=>Math.round(x+(f-k)*(palette[k+1][i]-x))).join(',')+')'}
+function mesh(j,t){
+ let s=items[j],c=$('mesh'+j).getContext('2d');c.clearRect(0,0,300,300);
+ if(t<s.age[0]||t>s.age.at(-1)){$('grad'+j).textContent='Fuera de la malla';c.fillStyle='#eff4f5';c.fillRect(0,0,300,300);return}
+ let i=nearest(t,s.age),m=s[layer?'clean':'raw'][i],g=0;
+ m.forEach((z,h)=>{let x=h%5,y=Math.floor(h/5);c.fillStyle=tint(z);c.beginPath();c.roundRect(60*x+2,60*y+2,56,56,8);c.fill();if(x<4)g+=(z-m[h+1])**2;if(y<4)g+=(z-m[h+5])**2});
+ $('grad'+j).textContent='Gradiente '+fmt(Math.sqrt(g/40))
+}
+function graph(t){
+ const pl=$('plot'),w=pl.clientWidth,h=pl.clientHeight,d=window.devicePixelRatio||1;pl.width=w*d;pl.height=h*d;const c=pl.getContext('2d');c.scale(d,d);
+ const left=45,end=w-19,x=s=>left+(end-left)*s/10,y=v=>h-29-v*(h-49)/100;range=[left,end];
+ const line=(x0,y0,x1,y1,color,width=1)=>{c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.strokeStyle=color;c.lineWidth=width;c.stroke()};
+ c.font='12px -apple-system,BlinkMacSystemFont,sans-serif';c.fillStyle='#f2f0fb';c.fillRect(x(example.stop),y(100),x(example.resume)-x(example.stop),y(0)-y(100));
+ c.fillStyle='#526f80';c.textAlign='right';c.textBaseline='middle';
+ for(let p of [0,25,50,75,90]){if(p===90)c.setLineDash([5,4]);line(left,y(p),end,y(p),p===90?'#667d8a':'#deeaed');c.setLineDash([]);c.fillText(p+' %',left-8,y(p))}
+ c.textAlign='center';for(let k=0;k<=10;k+=w<500?2:1)c.fillText(k+' s',x(k),h-12);
+ [1,2,0].forEach(j=>{let s=items[j];c.beginPath();s.exact.forEach((a,i)=>c.lineTo(x(i/20),y(a)));c.strokeStyle=colors[j];c.lineWidth=2.6;c.stroke()});
+ line(x(t),y(100)-6,x(t),y(0),'#193544',1.3);
+ items.forEach((s,j)=>{let a=s.exact[Math.round(t*20)];c.fillStyle=colors[j];c.strokeStyle='white';c.lineWidth=1.5;c.beginPath();c.arc(x(t),y(a),4.6,0,Math.PI*2);c.fill();c.stroke();$('percent'+j).textContent=fmt(a,1)+' %'})
+}
+function draw(){
+ let t=now();$('stamp').textContent=sec(t);graph(t);
+ items.forEach((s,j)=>{let v=movie[j];if(v.readyState>=1&&Math.abs(v.currentTime-s.start-t)>.002)v.currentTime=s.start+t;else picture(j);mesh(j,t)});
+ const zone=t<=example.stop?'Las tres tomas comparten el mismo comienzo.':t<=example.resume?'La pausa y la detención aún tienen las mismas imágenes.':'La tercera toma ya retomó la recuperación.';
+ $('story').innerHTML='<b>'+zone+'</b> La franja violeta indica la pausa al '+fmt(example.level,example.level%1?1:0)+' %, desde '+sec(example.stop)+' hasta '+sec(example.resume)+'.'
+}
+function stop(){cancelAnimationFrame(raf);playing=false;$('play').textContent='Reproducir'}
+function tick(ms){if(!playing)return;let t=Math.min(10,now()+(ms-last)/1000);last=ms;$('time').value=t;draw();if(t>=10)stop();else raf=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing)return stop();if(now()>=9.99)$('time').value=0;playing=true;$('play').textContent='Pausar';last=performance.now();raf=requestAnimationFrame(tick)};
+$('time').oninput=()=>{stop();draw()};$('end').onclick=()=>{stop();$('time').value=10;draw()};
+$('plot').onpointerdown=e=>{stop();$('time').value=10*(e.offsetX-range[0])/(range[1]-range[0]);draw()};
+select.onchange=()=>load(true);$('dots').onchange=draw;
+['light','map'].forEach(id=>{let buttons=[...$(id).children];buttons.forEach((b,j)=>b.onclick=()=>{buttons.forEach((u,h)=>u.setAttribute('aria-pressed',j===h));if(id==='light'){lit=j;load(false)}else{layer=j;draw()}})});
+window.onresize=()=>graph(now());load(true)
+</script></body></html>

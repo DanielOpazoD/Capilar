@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 46 · ¿Se puede anticipar el cruce?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f3f5f3;color:#172f39;max-width:1140px;font:16px/1.5 system-ui,sans-serif;padding:22px}h1,h2{margin:10px 0;letter-spacing:-.045em;line-height:1.14}h1{font-size:clamp(26px,4.1vw,42px)}h2{font-size:22px}p{margin:6px 0 15px;max-width:80ch}
+.brand{letter-spacing:1.8px;font-size:12px;text-transform:uppercase;font-weight:700;color:#116156}
+nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+small,.muted{color:#506470;font-size:14px}a{color:#006259;font-weight:620;text-decoration-thickness:1px;text-underline-offset:3px}
+main{display:grid;grid-template-columns:1fr 1.45fr;gap:15px}section{padding:20px;border:1px solid #d9e2de;background:white;border-radius:18px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stats section{padding:12px 17px}.stats b{display:block;font-size:27px;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+select,button{padding:10px;border:1px solid #b7c9c9;background:#fff;border-radius:9px;color:#134e47;font:inherit;font-size:14px;cursor:pointer}
+video{width:100%;aspect-ratio:9/16;background:#0b151a;border-radius:12px;display:block;margin:10px 0}#steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#steps b{font-size:18px;font-variant-numeric:tabular-nums}
+label{font-size:14px;display:flex;align-items:center;gap:6px}
+output{font-size:20px;font-variant-numeric:tabular-nums;font-weight:660}input[type=range]{width:100%;margin:0 0 10px;accent-color:#00685a}
+.amber{color:#a24c11}.green{color:#00685a}#focus{font-weight:640;font-size:16px}#forecast{background:#eff5f4;border-radius:9px;padding:11px 15px;margin:12px 0;font-size:15px}
+svg{width:100%;display:block;font-family:inherit}.foot{margin:15px 0;color:#485c64;font-size:14px}
+@media(max-width:750px){main{grid-template-columns:1fr}.stats{gap:5px}.stats section{padding:8px}.stats b{font-size:20px}.stats small{font-size:12px}body{padding:12px}section{padding:13px}video{height:31vh;object-fit:contain;background:#1f2829}#steps b{font-size:16px}}
+</style></head><body>
+<nav><span class="brand">Capilar 46 · Laboratorio</span><a href="Prueba-humana.html">Prueba con cronómetro</a></nav>
+<h1>Un mismo inicio, dos desenlaces</h1>
+<p>El dedo y la cámara son iguales en cada pareja. Una recuperación se detiene al 89 % y la otra llega al 90 %. Mueve el tiempo para ver desde cuándo hay información que permita distinguirlas.</p>
+<div class="stats"><section><b>192</b><small>Parejas del examen</small></section><section><b>1.364</b><small>Pronósticos idénticos antes de separarse</small></section><section><b>0 de 192</b><small>Pares resueltos por 46 en menos de 5 s con error &lt;0,50 s</small></section></div>
+<main>
+<section><div class="row"><label>Caso <select id="which"></select></label><label>Motor <select id="arm"><option>45E</option><option selected>46</option><option>46B</option></select></label></div>
+<div id="steps"><div><video muted playsinline preload="auto"></video><b class="amber" id="a"></b><div id="left"></div></div>
+<div><video muted playsinline preload="auto"></video><b class="green" id="b"></b><div id="right"></div></div></div>
+<p class="foot">El porcentaje procede de la trayectoria simulada. La cifra del motor aparece solo a partir del fotograma en que la confirmó.</p></section>
+<section><div class="row"><h2>Recuperación simulada</h2><label><input type="checkbox" id="zoom"> Ver del 80 al 92 %</label></div>
+<svg id="plot" viewBox="0 0 565 243" role="img" aria-label="Curvas simuladas desde la retirada, con el tramo futuro en línea discontinua"></svg>
+<div class="row"><output id="moment"></output><small>Línea discontinua · futuro</small></div>
+<input id="time" type="range" min="-2.5" step=".01" aria-label="Segundos desde el inicio de la retirada">
+<div class="row"><button id="press">Presión</button><button id="early">Antes de separarse</button><button id="cross">Cruce del 90 %</button><button id="late">+4,5 s</button><button id="last">Final</button></div>
+<div id="forecast"></div><div id="focus"></div><p id="explain" class="muted"></p></section></main>
+<p class="foot">Tres ejemplos seleccionados para ilustrar conductas distintas. En «Acierto rápido» se muestra la única pareja que resolvió 46B con ambos criterios. La comparación entre los motores debe hacerse sobre todas las parejas. Cada motor analizó los clips por separado. Datos simulados, sin validación clínica.</p>
+<script>
+const DATA=/*DATA*/null,$=x=>document.getElementById(x),vid=[...document.querySelectorAll('video')];
+let sample,now,show;
+function fmt(t,k=2){return t.toFixed(k).replace('.',',')}
+function load(){
+ sample=DATA[+$('which').value];$('time').max=sample.end;
+ vid.forEach((v,i)=>{v.onloadedmetadata=draw;v.src=sample.pair[i].file});
+ $('arm').value=+$('which').value===2?'46B':'46';
+ go(sample.split-.15)
+}
+function go(t){$('time').value=t;draw()}
+function draw(){
+ now=+$('time').value;const {end,t,start,pair,split,fps}=sample;
+ const zoom=$('zoom').checked,lo=zoom?80:0,hi=zoom?92:100;
+ const x=s=>47+499*s/end,y=f=>204-(f-lo)/(hi-lo)*177;
+ let svg='<defs><clipPath id="pane"><rect x="47" y="20" width="500" height="184"/></clipPath></defs>';
+ for(let f of zoom?[80,84,88,90,92]:[0,25,50,75,90,100]){
+  svg+='<path d="M47 '+y(f)+'H546" stroke="'+(f===90?'#849899':'#e1e9e7')+'"/><text x="41" text-anchor="end" y="'+(y(f)+4)+'" fill="#536872" font-size="13">'+f+' %</text>'
+ }
+ for(let j=0;j<end;j+=5)svg+='<text x="'+x(j)+'" text-anchor="middle" y="226" font-size="13" fill="#52676e">'+j+' s</text>';
+ svg+='<path d="M'+x(Math.max(0,now))+' 20V204" stroke="#192932" stroke-width="1.5"/>';
+ const i0=Math.floor(Math.max(0,Math.min(600,now/end*600)));
+ pair.forEach((u,j)=>{
+   const c=j?'#00695d':'#bd6223';
+   for(const [from,to,dash] of [[0,i0,''],[i0,600,'6 5']]){
+     let path='';for(let i=from;i<=to;i+=1)path+=(i===from?'M':'L')+x(i*end/600)+','+y(u.truth[i]);
+     svg+='<path d="'+path+'" clip-path="url(#pane)" stroke="'+c+'" stroke-width="'+(j?2.4:4)+'" fill="none" stroke-dasharray="'+dash+'"/>'
+   }
+   let f=u.truth[i0];if(now>=0&&i0<600)f+=(u.truth[i0+1]-f)*(now/end*600-i0);
+   if(f>=lo)svg+='<circle cx="'+x(Math.max(0,now))+'" cy="'+y(f)+'" r="4.6" fill="'+c+'"/>';
+   if(vid[j].readyState>=1)vid[j].currentTime=start+Math.floor(now*fps+1.e-6)/fps;
+   $(j?'b':'a').textContent=now<0?'Antes de la retirada':(j?'B · ':'A · ')+fmt(f,2)+' %';
+   const e=u.events[$('arm').value];
+   $(j?'right':'left').textContent=e&&e.at<=start+now?'T90 de '+fmt(e.t90)+' s'+(!j?' · falso positivo':''):'Sin confirmar'
+ });
+ $('plot').innerHTML=svg;
+ $('moment').textContent=now<0?fmt(-now)+' s antes de la retirada':fmt(now)+' s desde la retirada';
+ const g=pair[0].first,h=pair[1].first;
+ $('forecast').textContent=g&&h&&g.at===h.at&&g.at<=start+split&&now+start>=g.at?'La red anticipó el mismo T90 para ambos a los '+fmt(g.at-start)+' s. Estimó '+fmt(g.prediction)+' s. En A el cruce nunca llegó.':'La predicción anticipada y el tiempo confirmado son resultados separados.';
+ $('focus').textContent=now<=split?'Hasta aquí los cuadros son idénticos.':now<t?'Las trayectorias ya empiezan a separarse.':'Solo B alcanzó el 90 %.';
+ $('explain').textContent='El primer cambio entre las trayectorias se produce a los '+fmt(split)+' s. El T90 real de B es '+fmt(t)+' s. El tiempo adicional sirve para confirmar el cruce, sin sumarlo al T90.'
+}
+DATA.forEach((s,i)=>$('which').add(new Option(s.label,i)));$('which').onchange=load;
+$('arm').onchange=$('zoom').onchange=$('time').oninput=draw;
+$('press').onclick=()=>go(-.50);$('last').onclick=()=>go(sample.end);$('early').onclick=()=>go(sample.split-.15);$('cross').onclick=()=>go(Math.ceil(sample.t*100)/100);$('late').onclick=()=>go(sample.t+4.5);load();
+</script></body></html>

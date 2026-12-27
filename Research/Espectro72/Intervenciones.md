@@ -1,0 +1,7 @@
+# Prueba de sensibilidad después del examen original
+
+Los tres aciertos o errores que 72B añadió en la serie inicial tenían rebote. Al quitar el rebote manteniendo la semilla y el T90 se perdieron las tres propuestas. Las películas están elegidas por su resultado, lo que impide generalizar esa fracción.
+
+Con las decisiones congeladas de A y B se usan **todos** los 172 cruces con rebote de la cohorte de confirmación, elegidos por el mecanismo del simulador, independientemente de la decisión del lector. Se comparan la recuperación original, la misma trayectoria sin sobrepaso y un placebo con la misma trayectoria y ruido renovado solo después del T90. Se comprobará que los fotogramas decodificados coinciden hasta el cruce. El lector recibe una película cada vez. Se emparejan los registros después de la lectura. Las claves del generador se conocen en el programa de evaluación.
+
+Se cuentan los cambios de decisión por etapa y por guante y se informa el cambio del T90 indicado cuando hay dos cifras. En una prueba separada se usa la parada emparejada de la misma mano con un pulso de la forma del rebote tras el instante de cruce del hermano. El pulso se limita al 90 % de la distancia restante al umbral de cruce. Así el déficit ponderado siempre supera el 10 %. Se cuentan tanto las falsas emisiones previas como las incorporadas por A y B. Cualquier falsa emisión adicional en este control impide recomendar la variante. No se reajusta la regla con los resultados. La comparación se hace con 69B en adelante y sin la vía de 67 en ambos brazos.

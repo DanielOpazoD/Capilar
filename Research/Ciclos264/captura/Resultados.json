@@ -1,0 +1,222 @@
+{
+  "escenarios": {
+    "fijo": {
+      "clock": {
+        "decodedUS": [
+          416666.5,
+          1150000,
+          2516666.5,
+          3616666.5,
+          5216666.5,
+          6450000,
+          7850000
+        ],
+        "directUS": [
+          416666.5,
+          1150000,
+          2516666.5,
+          3616666.5,
+          5216666.5,
+          6450000,
+          7850000
+        ],
+        "externalUS": [
+          652333,
+          1384283,
+          2768464,
+          3859109,
+          5473341,
+          6715021,
+          8115400
+        ],
+        "residualUS": 7730.9531031399965,
+        "sensitivityUS": 33334,
+        "slope": 1.0040000223318382
+      },
+      "metrics": [
+        {
+          "clockSensitivity": 0.012615483528442871,
+          "codecError": 0.008506274428839932,
+          "decodedError": 0.010018247835729587,
+          "directError": 0.004996277385680056,
+          "region": "center"
+        },
+        {
+          "clockSensitivity": 0.004748452492133288,
+          "codecError": 0.0033539356773202218,
+          "decodedError": 0.00686558019168341,
+          "directError": 0.005357401052374038,
+          "region": "ring"
+        },
+        {
+          "clockSensitivity": 0.013355221720841356,
+          "codecError": 0.00932760941595428,
+          "decodedError": 0.012247185473854042,
+          "directError": 0.007461627884877135,
+          "region": "centerRing"
+        },
+        {
+          "clockSensitivity": 0.003907946662766127,
+          "codecError": 0.004541643007926375,
+          "decodedError": 0.011189531939804891,
+          "directError": 0.009479768899965211,
+          "region": "nearFar"
+        }
+      ],
+      "origin": "synthetic",
+      "windows": 214
+    },
+    "intercambio": {
+      "clock": {
+        "decodedUS": [
+          416666.5,
+          1150000,
+          2516666.5,
+          3616666.5,
+          5216666.5,
+          6450000,
+          7850000
+        ],
+        "directUS": [
+          416666.5,
+          1150000,
+          2516666.5,
+          3616666.5,
+          5216666.5,
+          6450000,
+          7850000
+        ],
+        "externalUS": [
+          652333,
+          1384283,
+          2768464,
+          3859109,
+          5473341,
+          6715021,
+          8115400
+        ],
+        "residualUS": 7730.9531031399965,
+        "sensitivityUS": 33334,
+        "slope": 1.0040000223318382
+      },
+      "metrics": [
+        {
+          "clockSensitivity": 0.00393738277841317,
+          "codecError": 0.008506274428839932,
+          "decodedError": 0.06898966688886236,
+          "directError": 0.07159695899504616,
+          "region": "center"
+        },
+        {
+          "clockSensitivity": 0.004748452492133288,
+          "codecError": 0.0033539356773202218,
+          "decodedError": 0.00686558019168341,
+          "directError": 0.005357401052374038,
+          "region": "ring"
+        },
+        {
+          "clockSensitivity": 0.005647153306198949,
+          "codecError": 0.00932760941595428,
+          "decodedError": 0.0693637238380958,
+          "directError": 0.07188887057511051,
+          "region": "centerRing"
+        },
+        {
+          "clockSensitivity": 0.012638483503116764,
+          "codecError": 0.004541643007926375,
+          "decodedError": 0.07235571092951891,
+          "directError": 0.07299944112317036,
+          "region": "nearFar"
+        }
+      ],
+      "origin": "synthetic",
+      "windows": 214
+    },
+    "movil": {
+      "clock": {
+        "decodedUS": [
+          416666.5,
+          1150000,
+          2516666.5,
+          3616666.5,
+          5216666.5,
+          6450000,
+          7850000
+        ],
+        "directUS": [
+          416666.5,
+          1150000,
+          2516666.5,
+          3616666.5,
+          5216666.5,
+          6450000,
+          7850000
+        ],
+        "externalUS": [
+          652333,
+          1384283,
+          2768464,
+          3859109,
+          5473341,
+          6715021,
+          8115400
+        ],
+        "residualUS": 7730.9531031399965,
+        "sensitivityUS": 33334,
+        "slope": 1.0040000223318382
+      },
+      "metrics": [
+        {
+          "clockSensitivity": 0.012615483528442871,
+          "codecError": 0.007592494484078559,
+          "decodedError": 0.1729571419500957,
+          "directError": 0.1696971622699102,
+          "region": "center"
+        },
+        {
+          "clockSensitivity": 0.004748452492133288,
+          "codecError": 0.006101033970714384,
+          "decodedError": 0.11374263272272939,
+          "directError": 0.10840911303094382,
+          "region": "ring"
+        },
+        {
+          "clockSensitivity": 0.013355221720841356,
+          "codecError": 0.007953213827647715,
+          "decodedError": 0.061764373032569646,
+          "directError": 0.0636471111866933,
+          "region": "centerRing"
+        },
+        {
+          "clockSensitivity": 0.003907946662766127,
+          "codecError": 0.004541643007926375,
+          "decodedError": 0.011189531939804891,
+          "directError": 0.009479768899965211,
+          "region": "nearFar"
+        }
+      ],
+      "origin": "synthetic",
+      "windows": 214
+    }
+  },
+  "rechazos": [
+    "pantalla declarada calibrada",
+    "marca interior desplazada",
+    "marca ausente",
+    "deriva",
+    "marcas periódicas",
+    "sin calibración",
+    "referencia interrumpida",
+    "referencia saturada",
+    "referencia incompleta",
+    "reloj duplicado",
+    "pérdida de bloqueo",
+    "descarte",
+    "hueco de cámara",
+    "pulso del códec retrasado",
+    "sin verde útil",
+    "sin baliza",
+    "destello"
+  ],
+  "sha256": "d96e6b90b09d067bd0d7d3a6c756842d6bbea9b0a23d4d536ceba4566be1c399"
+}

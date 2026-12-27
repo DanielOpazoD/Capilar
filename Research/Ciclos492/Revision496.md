@@ -1,0 +1,9 @@
+# 496R · Revisión secundaria previa a la réplica y a la confirmación
+
+La lectura principal, el criterio para promoverla y los comparadores continúan fijados en Sello496.json. Se añade una pregunta secundaria porque en el primer examen 496 no abrió ninguna lectura frente a 489T. Esa serie dio una mejora de 0,207 a 0,182 s entre 14 cifras comunes y un acierto útil adicional en 96 recuperaciones.
+
+¿Hay episodios donde la imagen ya es concluyente pese a que la red de cruce o la interpretación de las zonas sean ambiguas? Solo se permiten aperturas cuando tanto 489T como 496 se abstienen y hay seguimiento del contacto con bajo índice estimado de compresión. No se cambian las decisiones aceptadas o vetadas. La rama temprana exige un déficit residual pequeño respecto al ruido, concordancia de dos referencias del mismo tejido y un cruce temprano. La tardía exige un déficit a ocho segundos, una ventana local persistente y un descenso hasta el final con apoyo de ambas redes. Las referencias comparten píxeles y no son réplicas independientes.
+
+En desarrollo, la primera variante añadió un error de lado en el histórico 490. Se añadió como requisito que el ajuste de iluminación local también situara el cruce a partir de ocho segundos. Con este cambio se añade una recuperación útil en el histórico, una en las 16 manos nuevas de desarrollo y dos en examen. Estas dos últimas tienen T90 de 3,30 y 8,47 s. Son ejemplos usados para elaborar la regla.
+
+Se fija [revision496.py](revision496.py) antes de consultar resultados de réplica o confirmación. La comparación secundaria informa las aperturas entre 192 recuperaciones y 384 controles de estas dos series, 64 manos en total. Se comparan 496R y 496 toma por toma, con sus errores nuevos de lado y falsos positivos. Se muestran las diferencias de cada uno frente a 489T y 478R y las cifras comunes. La revisión requiere validación en otra ronda y no puede sustituir el desenlace primario.

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 79 · Relojes para el relleno lento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#153449;font:16px/1.52 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:22px 22px 42px}header,.row,.filters,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd9dc;padding-bottom:18px}header b{font-size:20px;display:flex;align-items:center;gap:10px}header svg{background:#00695f;border-radius:10px}h1{font-size:clamp(28px,4.5vw,47px);line-height:1.08;letter-spacing:-.04em;margin:31px 0 12px;max-width:830px}h2{font-size:23px;line-height:1.2;margin:6px 0 14px;letter-spacing:-.02em}p{margin:8px 0 14px;max-width:78ch}.sub,small,footer{font-size:14px;color:#496577}.label{color:#00695f;font-size:12px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}section{background:white;border:1px solid #d2e0e1;border-radius:18px;padding:22px;margin-top:18px}button,select{min-height:40px;border:1px solid #b9ced0;background:white;color:#153449;font:inherit;font-size:14px;font-weight:620;border-radius:9px;padding:8px 11px;max-width:100%;cursor:pointer}button[aria-pressed=true]{background:#00695f;color:white;border-color:#00695f}button:focus-visible,select:focus-visible{outline:3px solid #db8e16;outline-offset:2px}.filters{justify-content:start;margin:15px 0 8px;gap:6px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:17px 0}.tile{background:#edf5f5;border-radius:12px;padding:14px;font-size:14px}.tile b{display:block;margin:5px 0;font-size:27px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.tile:first-child{background:#e1f4ef;color:#005d53}.tile small{font-size:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:14px}td,th{border-bottom:1px solid #dee9eb;padding:9px;white-space:nowrap}th{color:#4f6b7d}td:first-child,th:first-child{text-align:left}tbody tr:last-child{font-weight:700;background:#edf6f4}#decision{padding:14px;border-left:4px solid #b36b12;background:#fff4e3;margin:16px 0 4px;border-radius:3px 9px 9px 3px}#points{width:100%;display:block}#points text{font:13px system-ui;fill:#456274}.key{justify-content:flex-start;font-size:13px;gap:13px}.good{color:#00786c}.bad{color:#a8440e}#why{font-size:14px}.bar{display:flex;border-radius:5px;background:#ebf1f3;height:12px;margin-bottom:10px;overflow:hidden}.bar i{background:#00786c}.bar em{background:#d88b54}details{margin-top:13px}summary{cursor:pointer;font-weight:630}footer{padding:17px 4px}a{color:#00695f}
+@media(max-width:730px){main{padding:14px}section{padding:15px}.tiles{grid-template-columns:1fr 1fr}.tile{padding:10px}.tile b{font-size:21px}.tile small{display:block}header small{font-size:12px}.row{gap:6px}h2{font-size:21px}.scroll{margin:0 -4px}#points text{font-size:17px}}@media(max-width:380px){main{padding:8px}.tile{font-size:12px}section{padding:12px}header b{font-size:18px}}
+</style>
+<main>
+<header><b><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M7 24C17 25 13 11 23 11H29" stroke="white" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg> Capilar 79</b><small>Laboratorio de investigación · Simulación</small></header>
+<h1>¿Cuándo podemos medir un relleno lento?</h1>
+<p>El reloj empieza cuando el operador comienza a retirar el dedo. El T90 marca la recuperación del 90 % del color del pulpejo. El simulador conoce ambos instantes.</p>
+<section>
+<div class="row"><span class="label">01 · Prueba de video</span><select id="bank" aria-label="Banco de películas"><option value="Resultados">Prueba principal · 200 manos</option><option value="Replica">Réplica · 100 manos</option><option value="Conjunto">Conjunto · 300 manos</option></select></div>
+<div class="filters" id="duration"><button data-range="slow">Desde 6 s</button><button data-range="all">Todos</button><button data-range="0">&lt;3 s</button><button data-range="3">3 a &lt;6 s</button><button data-range="6">6 a &lt;8 s</button><button data-range="8">Desde 8 s</button></div>
+<div class="tiles" id="tiles" aria-live="polite"></div>
+<div class="scroll" id="table"></div>
+<div id="decision"></div>
+<details open><summary>¿Qué cambia con un MP4 nuevo?</summary><p class="sub">Las tablas de arriba conservan la primera decisión histórica. En el conjunto de 300 manos, al quitar ese dato, el lector 79 pasó de 19 a 8 cifras en 300 lentos. Acertó en 7 de esas 8. Esta comparación adicional se limita a los MP4 originales y usa 70 relecturas directas.</p></details>
+<details><summary>Cómo interpretar las cifras</summary><p>Una cifra válida requiere que el evento se haya producido al emitirla. Un acierto exige un error absoluto inferior a 0,50 s. El error medio se calcula sobre las cifras válidas. Los falsos incluyen controles sin cruce y emisiones prematuras, y siempre se muestran para el banco completo. Las variantes de una mano están relacionadas.</p></details>
+</section>
+<section><span class="label">Caso seleccionado · Guante y pulpejo</span>
+<h2>La misma compresión, dos desenlaces</h2>
+<p>El único relleno lento adicional y su control emparejado. El reloj empieza a los 5 s de película. Avanza cuadro a cuadro con las flechas del teclado sobre el deslizador.</p>
+<div class="filters"><label for="tail">Rebote posterior al T90 del video izquierdo</label><select id="tail"><option value="0">Original</option><option value="2">A la mitad</option><option value="3">Sin rebote</option></select></div><p class="sub" id="change"></p>
+<div style="display:flex;gap:14px;justify-content:center;align-items:start;text-align:center">
+<div style="max-width:46%"><video style="width:100%;max-width:168px;border-radius:12px;background:#173747" id="cross" src="Cruce.mp4" aria-label="Película simulada con cruce" preload="auto" playsinline muted></video><br><b class="good">Con cruce</b><br><output id="f0"></output></div>
+<div style="max-width:46%"><video style="width:100%;max-width:168px;border-radius:12px;background:#173747" id="stop" src="Detencion.mp4" aria-label="Película simulada con detención" preload="auto" playsinline muted></video><br><b class="bad">Detención</b><br><output id="f1"></output></div>
+</div>
+<svg id="curves" viewBox="0 0 650 170" style="display:block;width:100%" role="img" aria-label="Recuperación verdadera asignada por el simulador tras la retirada, durante diez segundos"></svg>
+<input type="range" style="width:100%;accent-color:#00695f" min="0" max="450" value="150" step="1" id="frame" aria-label="Cuadro de las dos películas">
+<div class="row"><output id="seconds"></output><button id="play">Reproducir</button></div>
+<div class="filters"><button data-frame="0">Inicio</button><button data-frame="150">Retirada</button><button data-frame="404">Estimación de 79</button><button data-frame="419">T90 simulado</button></div>
+<p id="videoWarning" hidden>Para ver las películas abre el panel junto a los cuatro MP4, incluidos en el paquete de la ronda.</p>
+<p class="sub">Las curvas muestran el color asignado por el simulador desde la retirada. La curva izquierda alcanza el 90 % a los 8,958 s en las tres variantes. El segundo llega al 84,0 % al cierre. Capilar 79 estimó 8,476 s al revisar la versión original completa y se abstuvo en el segundo. Los botones se aproximan al cuadro más cercano a 30 fps.</p></section>
+<section>
+<div class="label">02 · Tiempo observado y referencia</div>
+<div class="row"><h2>¿Cuánto se desvió cada lectura?</h2><select id="reader" aria-label="Lector del gráfico"><option value="3">Capilar 79</option><option value="2">Capilar 78</option><option value="1">Capilar 77C</option></select></div>
+<p class="sub">Cada punto representa una lectura con referencia. La línea diagonal indica coincidencia exacta. La banda muestra el margen de medio segundo. Se usa la duración elegida arriba.</p>
+<div class="key"><b class="good">● Acierto</b><b class="bad">● Error ≥0,50 s</b><span>Borde oscuro · cifra adicional frente a 77C</span></div>
+<svg id="points" role="img" aria-label="Segundos estimados en el eje vertical y T90 simulado en el horizontal" viewBox="0 0 660 300"></svg>
+<div id="why"></div>
+<details><summary>¿En qué casos se abstuvo Capilar 79?</summary><div id="reasons"></div></details>
+</section>
+<section><span class="label">03 · Dentro del modelo</span><h2>¿Qué aporta seguir cada zona?</h2>
+<p class="sub">Comparación sobre los perfiles disponibles del banco seleccionado. Cada red propone una fecha si suponemos que hubo cruce. Solo el lector completo decide si puede emitirla.</p>
+<div id="inner" class="scroll"></div><p id="hidden" class="sub"></p></section>
+<section><span class="label">04 · Antes del final</span><h2>¿Puede saber cuánto falta?</h2><p>Prueba principal. Se consideran rellenos lentos aún activos que cruzarán en los próximos cuatro segundos, según el simulador. La estimación interna se compara con responder siempre «faltan 2 s».</p>
+<div class="filters" id="time"><button data-t="3.0">3 s</button><button data-t="5.0">5 s</button><button data-t="7.0">7 s</button><button data-t="9.75">9,75 s</button></div><div id="future"></div></section>
+<section><span class="label">05 · Cámara y exposición</span><h2>Qué cambia al simular otra cámara</h2><p class="sub">Ensayo de desarrollo en 16 manos, con 30 cruces que conservaron un perfil en las cuatro versiones. Los desplazamientos se comparan con la película original.</p>
+<div class="scroll" id="sensor"></div><p>La exposición cálida borró detalle en el 79,7 % de los parches rojos que tenían variación. Comprimir gradualmente las altas luces redujo esa pérdida al 20,1 %.</p></section>
+<section><div class="label">06 · Exploración posterior</div><h2>¿Se complementan los dos lectores?</h2>
+<p>La variante 79B conserva las cifras de 78 y prueba 79 cuando falta una. En el conjunto de 600 cruces alcanzó 68 cifras válidas y 52 aciertos, con los mismos nueve falsos positivos en 2.760 controles. El error absoluto medio fue de 0,410 s.</p>
+<p class="sub">Esta combinación surgió al revisar los resultados. Faltan datos nuevos para comprobarla de forma independiente.</p></section>
+<footer>Uso exclusivo de investigación. Estos ensayos no validan el rendimiento clínico ni autorizan cambios en la atención de pacientes.</footer>
+</main>
+<script>
+const D=__MODEL__, el=id=>document.getElementById(id), f=(a,k=3)=>a==null?'—':a.toFixed(k).replace('.',','), pct=a=>a==null?'—':f(a*100,1)+' %', sec=a=>a==null?'—':f(a)+' s';
+let range='slow',time='5.0';
+const table=(head,rows)=>'<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function show(){
+ const key=el('bank').value, bank=D[key], a=range==='all'?bank:range==='slow'?bank.slow:bank.duration[range], r=a['79'],base=a['77C'];
+ document.querySelectorAll('[data-range]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.range===range)));
+ el('tiles').innerHTML=[['Cobertura',pct(r.coverage),r.valid+' de '+r.crossings+' cruces'],['Aciertos',r.hit+' / '+r.valid,'Entre cifras válidas'],['Error medio',sec(r.mae),'Absoluto, en segundos'],['Falsos nuevos',bank.newFP.length,'En todo el banco']].map(q=>'<div class="tile">'+q[0]+'<b>'+q[1]+'</b><small>'+q[2]+'</small></div>').join('');
+ el('table').innerHTML=table(['Lector','Cifras','Aciertos','% acierto','Error medio','Falsos totales'],['77C','78','79'].map(n=>{let v=a[n];return [n,v.valid,v.hit,pct(v.precision),sec(v.mae),bank[n].fp]}));
+ el('decision').textContent='Frente a 77C en el tramo elegido, el cambio fue de '+(r.valid-base.valid)+(r.valid-base.valid===1?' cifra y ':' cifras y ')+(r.hit-base.hit)+(r.hit-base.hit===1?' acierto.':' aciertos.')+' En todo el banco hubo '+bank['79'].fp+' falsos, con '+bank['79'].controls+' controles. '+(bank.slow.passes?'Se cumplieron los criterios en lentos en esta muestra.':'No se cumplieron todos los criterios en lentos en esta muestra.');
+ const rows=D.rows[key].filter(x=>x[0]!=null&&(range==='all'||(range==='slow'?x[0]>=6:x[0]>=+range&&x[0]<({0:3,3:6,6:8,8:10})[range]))), n=+el('reader').value;
+ const X=x=>52+57*x,Y=y=>252-22*y;
+ let svg='<polygon points="52,241 593.5,32 622,32 622,43 80.5,252 52,252" fill="#deefed"/>';
+ for(let i=0;i<=10;i+=2)svg+='<path d="M52 '+Y(i)+'H622M'+X(i)+' 32 V252" stroke="#d9e4e6"/><text x="'+X(i)+'" y="273" text-anchor="middle">'+i+'</text><text x="40" y="'+(Y(i)+5)+'" text-anchor="end">'+i+'</text>';
+ svg+='<path d="M52 252 L622 32" stroke="#588d88" stroke-dasharray="4,3"/><text x="52" y="20">Estimado (s)</text><text x="622" y="296" text-anchor="end">T90 simulado (s)</text>';
+ let shown=0;
+ for(let x of rows){if(x[n]==null)continue;shown++;let good=Math.abs(x[n]-x[0])<.5;
+ svg+='<circle cx="'+X(x[0])+'" cy="'+Y(x[n])+'" r="5.6" stroke="'+(x[1]==null?'#123849':'white')+'" stroke-width="1.8" fill="'+(good?'#00786c':'#c56225')+'"><title>Referencia '+sec(x[0])+' · estimado '+sec(x[n])+' · '+x[4]+'</title></circle>';}
+ el('points').innerHTML=svg;
+ el('why').textContent='Se muestran '+shown+' de '+rows.length+' cruces. Cada caso sin cifra también cuenta para calcular la cobertura.';
+ let why={};for(let x of rows)if(x[3]==null)why[x[5]]=(why[x[5]]||0)+1;
+ el('reasons').innerHTML=Object.entries(why).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<div class="row"><span>'+k+'</span><b>'+v+'</b></div><div class="bar"><i style="display:block;width:'+v*100/rows.length+'%"></i></div>').join('');
+ let b=bank.internal;
+ el('inner').innerHTML=table(['Red','Brier','Error en lentos','Aciertos en lentos','Activaciones falsas¹'],[['ref78','Referencia 78'],['reloj','Temporal'],['zonas','Con vecindad'],['camara','Vecindad y cámara'],['mezcla','Combinación 79']].map(([j,l])=>[l,f(b[j].brier),sec(b[j].mae),b[j].hit+' / '+b.slow,b[j].negative90]));
+ el('hidden').textContent='El Brier mide el error de la probabilidad de cruce sobre '+b.rows+' perfiles, incluidos los controles. Menor es mejor. ¹ Veces que la red asignó al menos un 90 % de probabilidad a un cruce que aún no había ocurrido. Estas señales internas pasan por filtros antes de emitir una cifra.';
+}
+function future(){
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===time)));
+ let z=D.Ventanas[time].todas;
+ el('future').innerHTML=(z.pending?'<p>En '+z.pending+' casos, el error medio al predecir cuánto faltaba fue de <b>'+sec(z.remainingMAE)+'</b>. El error de la referencia fija fue de '+sec(z.fixed2MAE)+'.</p>':'<p>No quedaron cruces lentos futuros dentro de esta ventana.</p>')+'<small>En todos los perfiles, incluidos los controles, el Brier fue '+f(z.brier)+'.</small>';
+}
+el('sensor').innerHTML=table(['Condición','Error interno','Cambio ≥0,5 s','Brier'],[['original','Original'],['codec','Recodificación'],['calida','Cálida'],['rodilla','Gradual']].map(([j,l])=>{let v=D.ContrasteCamara[j].todas;return [l,sec(v.meanError),v.moved+' / '+v.n,f(v.brier)]}));
+document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;show()});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{time=b.dataset.t;future()});
+el('reader').onchange=show;el('bank').onchange=show;show();future()
+const pair=D.Ejemplo.slice(0,2), clips=[el('cross'),el('stop')], slider=el('frame');
+const cx=j=>46+j*1.92,cy=v=>135-1.12*v;
+function redraw(){el('curves').innerHTML='<path stroke="#7e929d" stroke-dasharray="4 4" d="M46 '+cy(90)+'H622"/><text x="0" y="38" font-size="16" fill="#526675">90%</text>'+
+pair.map((a,i)=>'<polyline fill="none" stroke="'+(i?'#bc591a':'#00786c')+'" stroke-width="3" '+(i?'stroke-dasharray="6 5"':'')+' points="'+a.fraction.map((v,j)=>cx(j)+','+cy(v)).join(' ')+'"/>').join('')+
+[0,2,4,6,8,10].map(v=>'<text fill="#486277" font-size="17" x="'+cx(v*30)+'" y="160" text-anchor="middle">'+v+' s</text>').join('')+'<line id="cursor" stroke="#18384c" stroke-width="2" y1="6" y2="140"/>';
+}
+redraw()
+let animation=0;
+function sync(index,seek=true){
+ index=Math.min(450,Math.max(0,index));slider.value=index;
+ const j=index-150;
+ el('cursor').style.display=j<0?'none':'';
+ for(const a of ['x1','x2'])el('cursor').setAttribute(a,cx(j));
+ el('seconds').textContent=f(Math.abs(j)/30,2)+' s '+(j<0?'antes de la retirada':'desde la retirada');
+ pair.forEach((d,i)=>{el('f'+i).textContent=j<0?'Antes de retirar':f(d.fraction[j],1)+' %';if(seek&&clips[i].readyState>=1)clips[i].currentTime=(index+.05)/30});
+}
+function pause(){cancelAnimationFrame(animation);animation=0;clips.forEach(c=>c.pause());el('play').textContent='Reproducir'}
+clips.forEach(c=>{c.onloadedmetadata=()=>sync(+slider.value);c.onerror=()=>{el('videoWarning').hidden=false};if(c.error)el('videoWarning').hidden=false});
+slider.oninput=()=>{pause();sync(+slider.value)};
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{pause();sync(+b.dataset.frame)});
+el('play').onclick=async()=>{
+ if(animation){pause();return}if(+slider.value>=450)sync(0);
+ try{await Promise.all(clips.map(c=>c.play()))}catch{pause();el('videoWarning').hidden=false;return}
+ el('play').textContent='Pausar';
+ function tick(){
+ const y=clips[0].currentTime;
+ if(Math.abs(clips[1].currentTime-y)>.07)clips[1].currentTime=y;
+ sync(Math.floor(30*y+.001),false);
+ if(y>=15||clips[0].ended){pause();sync(450)}else animation=requestAnimationFrame(tick)}
+ tick()
+};
+function selectTail(){
+ const k=+el('tail').value;
+ pause();
+ pair[0]=D.Ejemplo[k];
+ el('change').textContent=k===0?'Capilar 79 estimó 8,476 s. El reloj se adelantó 0,481 s.':'Capilar 79 se abstuvo. El T90 verdadero no cambió. Solo varía el color después del cruce.';
+ document.querySelector('[data-frame="404"]').disabled=k!==0;
+ redraw();
+ if(clips[0].getAttribute('src')!==pair[0].file){clips[0].src=pair[0].file;clips[0].load()}
+ sync(+slider.value)
+}
+el('tail').onchange=selectTail;
+selectTail();
+sync(150)
+</script></html>

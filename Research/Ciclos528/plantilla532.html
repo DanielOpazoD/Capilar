@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 532 · El final del video</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1024px;padding:24px 20px;background:#f2f6f6;color:#132f3e;font:16px/1.46 system-ui}header,.row,.cards{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cadcda;padding-bottom:15px;font-weight:700}header span{color:#086c60}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.04em;line-height:1.1;margin:30px 0 10px}h2{margin:0;font-size:20px}p{margin:8px 0 16px}section,.cards div{background:white;border:1px solid #dbe4e6;padding:20px;border-radius:16px;margin-top:14px}.cards div{flex:1;min-width:180px}.cards b{display:block;font-size:30px;letter-spacing:-.03em;color:#02665b}small,.note{color:#506978;font-size:14px}button,select{padding:11px;border:1px solid #b4cccd;border-radius:9px;background:white;color:#174153;font:inherit;max-width:100%;cursor:pointer}button{background:#00695d;color:white;font-weight:650}svg{width:100%;display:block}table{font-size:14px;border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:right;padding:9px;border-bottom:1px solid #e4ebec;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}tr:nth-last-child(-n+2) td{background:#eff9f6;font-weight:650}.scroll{overflow-x:auto}.legend{display:flex;flex-wrap:wrap;gap:20px;font-weight:650;font-size:14px;margin-top:12px}.legend span{color:#007a6b}.legend i{color:#a65316;font-style:normal}#readout{padding:12px;background:#eff6f6;border-radius:10px}footer{padding:18px 3px} @media(max-width:550px){body{padding:14px}section,.cards div{padding:12px}.cards{gap:0}.cards div{min-width:100%}.cards b{font-size:24px}svg{min-width:530px}}
+</style>
+<header><span>Capilar / 532</span><small>Laboratorio · 72 manos simuladas</small></header>
+<h1>¿Alcanzó el 90 % antes del corte?</h1>
+<p>Se observaron entre 1,7 y 2,2 segundos tras la retirada. De 216 recuperaciones, 150 alcanzaron el T90 dentro del video. Las otras 66 terminaron antes de poder confirmarlo.</p>
+<div class="cards"><div><b>1 de 150</b>Sin reposo previo</div><div><b>3 de 150</b>Con reposo separado</div><div><b>0 de 432</b>Falsos positivos por ruta</div></div>
+<section>
+<div class="row"><h2>Dos desenlaces de una misma mano</h2><select id="filter" aria-label="Grupo"><option value="yes">Con cifra en alguna ruta</option><option value="same">Matriz idéntica y cruce</option><option value="cut">Video truncado</option><option value="all">Todas las parejas</option></select></div>
+<p class="note">Misma iluminación, movimiento y codificación. El simulador deja avanzar una recuperación y detiene la otra antes del 90 %.</p>
+<div class="row"><select id="case" aria-label="Elegir pareja"></select><button id="next">Siguiente →</button></div>
+<div class="legend"><span>━ Recuperación</span><i>┄ Control detenido</i> │ T90 programado</div>
+<div class="scroll"><svg viewBox="0 0 780 252" role="img" aria-label="Contraste de color de ambas trayectorias tras retirar el dedo" id="plot"></svg></div>
+<div id="readout"></div><p class="note" id="explain"></p>
+<small>Mediana del contraste logarítmico verde/rojo respecto de la falange. La altura de la curva no equivale al porcentaje recuperado. Cada línea usa la retirada estimada de su propia toma.</small>
+</section>
+<section><h2>Qué ocurre al cambiar de lector</h2><p class="note">Un acierto exige un error inferior a 0,5 s. Las cifras fuera de tiempo se cuentan en la última columna.</p>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras / 150</th><th>Aciertos</th><th>FP / 432</th><th>Anticipos / 66</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">526 exige 9,9 s posteriores. Las dos rutas 532 se comparan por separado. La prueba con reposo usa los primeros 0,5 s de la escena como comprobación independiente, con el recorte de presión suministrado aparte.</p></section>
+<footer class="note">Uso experimental. Cada mano aporta nueve videos relacionados. Cero falsos positivos observados en estos controles no garantiza riesgo cero. Sin validación clínica.</footer>
+<script>
+const cases=@@DATA@@,stats=@@TABLE@@;
+const el=id=>document.getElementById(id),sec=t=>t==null?'sin cifra':t.toFixed(2).replace('.',',')+' s';
+let visible=[];
+function selectGroup(){
+const f=el('filter').value;
+visible=cases.filter(r=>f==='all'||(f==='yes'&&(r.short||r.base))||(f==='same'&&r.same&&r.t<=r.post)||(f==='cut'&&r.t>r.post));
+el('case').innerHTML=visible.map((r,i)=>'<option value="'+i+'">'+(i+1)+'/'+visible.length+' · Mano '+r.num+' · '+(r.k?'CRF '+r.k:'RGB')+'</option>').join('');paint()}
+function paint(){
+const r=visible[+el('case').value], z=r.a.concat(r.b),lo=Math.min(...z,0)-.004,hi=Math.max(...z,.001)+.004;
+const X=t=>55+690*t/2.25,Y=v=>196-162*(v-lo)/(hi-lo);
+let s='<g font-family="system-ui" font-size="14" fill="#506978">';
+for(let j=0;j<4;j++){let v=lo+(hi-lo)*j/3;s+='<path stroke="#deeaed" d="M55 '+Y(v)+'H745"/><text x="1" y="'+(Y(v)+4)+'">'+v.toFixed(2)+'</text>'}
+for(let t=0;t<2.2;t+=.5)s+='<text x="'+X(t)+'" y="221">'+t.toFixed(1)+' s</text>';
+if(r.t<=r.post)s+='<path d="M'+X(r.t)+' 24V198" stroke="#36556a" stroke-dasharray="3 3"/><text x="'+(X(r.t)-28)+'" y="17">'+sec(r.t)+'</text>';
+for(const [v,c,d] of [[r.a,'#007a6b','none'],[r.b,'#b75413','6 5']])s+='<polyline fill="none" stroke-width="3.5" stroke="'+c+'" stroke-dasharray="'+d+'" points="'+v.map((w,i)=>X(.3+i*.1)+','+Y(w)).join(' ')+'"/>';
+el('plot').innerHTML=s+'</g>';
+el('readout').textContent='Sin reposo · '+sec(r.short)+'     |     Con reposo · '+sec(r.base)+'     |     Referencia · '+(r.t>r.post?'fuera de la ventana':sec(r.t));
+el('explain').textContent='Video hasta '+sec(r.post)+' tras la retirada real. Control al '+(100*r.limit).toFixed(1).replace('.',',')+' %. '+(r.same?'Ambas matrices son idénticas. La red recibe exactamente los mismos datos.':'Hay diferencias en las matrices. Su origen puede ser óptico o de codificación.')}
+el('filter').onchange=selectGroup;el('case').onchange=paint;el('next').onclick=()=>{el('case').selectedIndex=(el('case').selectedIndex+1)%visible.length;paint()};selectGroup();
+for(const [k,name] of Object.entries({'526':'526 · Ventana larga',raw:'Red sobre color local',ratio:'Red con referencia',clean:'Reconstrucción local',paired:'Reconstrucción relativa',ensemble:'Promedio de redes',curve:'Ajuste exponencial',primary:'532 · Sin reposo',backup:'532 · Con reposo'})){let r=stats[k];el('table').innerHTML+='<tr><td>'+name+'</td><td>'+r.numbers+'</td><td>'+r.correct+'</td><td>'+r.fp+'</td><td>'+r.premature+'</td></tr>'}
+</script></html>

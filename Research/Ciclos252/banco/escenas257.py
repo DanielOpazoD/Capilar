@@ -1,0 +1,38 @@
+"""Comparar imágenes de reposo decodificadas a la resolución del rastreador."""
+
+from pathlib import Path
+
+from escenas245 import BUILD, cv, scan
+from prefijos import get, write
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    assert __debug__
+    cv.setNumThreads(1)
+    by_seed, by_image = {}, {}
+    previous = get(HERE.parents[1] / "Ciclos246/banco/Escenas.json")
+    previous["extra251"] = get(
+        HERE.parents[1] / "Ciclos246/banco/ConfirmacionEntradas.json"
+    )["frames"]
+    report = {}
+    for key, folder, counts in (
+        ("239", "ciclos234/banco", (240, 1920)),
+        ("extra239", "ciclos234/extra", (64, 576)),
+        ("245", "ciclos240/banco", (240, 1920)),
+        ("251", "ciclos246/banco", (240, 1920)),
+        ("extra251", "ciclos246/confirmacion/banco", (48, 384)),
+        ("257", "ciclos252/banco", (240, 1920)),
+        ("extra257", "ciclos252/confirmacion/banco", (48, 384)),
+    ):
+        report[key] = scan(BUILD / folder, by_seed, by_image, counts)
+        if key not in ("257", "extra257"):
+            assert report[key] == previous[key]
+    assert len(by_seed) == len(by_image) == 1120
+    write(HERE / "Escenas.json", report)
+    print("1120 primeras imágenes diferentes en 9024 videos")
+
+
+if __name__ == "__main__":
+    main()

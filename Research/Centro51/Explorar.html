@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 51 · Seguimiento del pulpejo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f4;font:15px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#142e3d}
+main{margin:0 auto;max-width:1100px;padding:24px}
+header,.row,.heading,.keys,nav,.scrub,.split{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:16px;border-bottom:1px solid #d5e1e2}
+strong{font-size:17px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{background:#036d63;border-radius:10px;padding:6px}
+.tag{color:#336373;background:#e0ebef;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:600}
+.heading{margin:24px 0 19px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3.1vw,33px);letter-spacing:-1.1px;line-height:1.17}
+h2{font-size:18px;letter-spacing:-.35px}
+p,small,.keys,footer{font-size:13px;color:#486173}
+p{margin-top:5px}
+select,button{font:inherit;font-size:14px;color:#162f3f;border:1px solid #bbcfd4;border-radius:9px;padding:10px 13px;background:#fff;cursor:pointer;font-weight:600}
+select{min-width:255px;max-width:100%}
+button:hover,select:hover{background:#e9f3f3}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #da932e;outline-offset:3px}
+button.active,#play{background:#076d61;color:#fff;border-color:#076d61}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.metric,section{background:white;border:1px solid #d6e3e4;border-radius:16px}
+.metric{padding:14px 18px}
+.metric b{display:block;font-size:26px;letter-spacing:-.9px;color:#006d60}
+.metric span,.metric small{font-size:12px;color:#3d5666}
+.metric span{font-weight:600}
+section{padding:20px;margin-bottom:15px}
+.stage{display:grid;grid-template-columns:240px 1fr;gap:21px}
+#video{display:none}
+.figure{background:#132a32;display:flex;align-items:center;justify-content:center;position:relative;border-radius:12px;overflow:hidden}
+#image{height:350px;max-width:100%;object-fit:contain}
+#chart{display:block;width:100%;height:193px;margin-top:6px}
+.right{min-width:0}
+.keys{justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:12px}
+label{display:inline-flex;align-items:center;gap:4px}
+input{accent-color:#007469}
+input[type=checkbox]{margin-left:0}
+.dot{display:inline-block;height:3px;width:14px;vertical-align:middle;margin-right:5px}
+#mark{position:absolute;bottom:9px;left:10px;color:white;border-radius:6px;background:#0a2537d9;font-size:12px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.scrub{margin:6px 0 15px;border-top:1px solid #e1eaeb;padding-top:12px}
+.scrub button{font-size:13px;padding:8px 10px}
+#play{min-width:93px}
+input[type=range]{flex:1;min-width:48px}
+#readings{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.value{background:#f0f6f6;padding:9px 14px;border-radius:9px;display:flex;flex-direction:column}
+.value b{font-size:21px;letter-spacing:-.7px}
+#info{margin-top:12px;font-size:12px;line-height:1.6}
+#note{padding-top:13px;margin-top:15px;border-top:1px solid #e3eced}
+#note b{color:#05695d}
+#note.bad b{color:#9a4628}
+#note p{font-size:14px}
+summary{font-weight:650;cursor:pointer;font-size:16px}
+nav{justify-content:flex-start;margin:14px 0;gap:5px}
+nav button{font-size:13px;padding:7px 11px}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{padding:9px;border-bottom:1px solid #e7eeee}td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:#476071}
+footer{padding:0 0 30px;font-size:12px}
+@media(max-width:760px){
+main{padding:14px}.heading,.split{align-items:flex-start;flex-direction:column;margin:17px 0}.stage{grid-template-columns:1fr;gap:12px}
+.figure{width:100%}#image{height:276px}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px}.metric b{font-size:23px}
+section{padding:12px}#info{text-align:center}select{width:100%;min-width:0}.scrub{gap:6px}
+.scrub button{padding:8px}#play{min-width:86px}#readings{gap:6px}.value{padding:7px}.value b{font-size:16px}.value small{font-size:11px}
+#chart{height:178px}.row{align-items:flex-start;flex-wrap:wrap;gap:6px}.brand strong{font-size:15px}header{gap:6px}.tag{font-size:10px;padding:6px}
+table{font-size:11px}td,th{padding:6px 3px;overflow-wrap:anywhere}nav{flex-wrap:wrap}
+}
+</style>
+<main>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 26 26"><path d="M2 21C13 21 7 5 20 5H24" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/></svg><strong>Capilar 51</strong></div><span class="tag" id="badge">Laboratorio · Simulación</span></header>
+<div class="heading"><div><h1>¿Seguimos el mismo tejido?</h1><p>Compara el lugar de la presión y el tiempo al 90 % de recuperación.</p></div><select aria-label="Escena" id="which"></select></div>
+<div class="metrics" id="metrics"></div>
+<section>
+<div class="stage">
+<div><div class="figure"><video id="video" muted playsinline preload="auto"></video><canvas id="image" width="540" height="960" aria-label="Pulpejo simulado con el centro real y los centros estimados"></canvas><span id="mark"></span></div><div id="info"></div></div>
+<div class="right">
+<div class="row"><h2>Contraste del pulpejo</h2><small id="map"></small></div>
+<div class="keys">
+<label><input type="checkbox" id="opt" checked><span><i class="dot" style="background:#057d72"></i>Centro óptico</span></label>
+<label><input type="checkbox" id="anat" checked><span><i class="dot" style="background:#c27129"></i>Centro anatómico</span></label>
+<label><input type="checkbox" id="truth" checked>Blanco real ○</label>
+</div>
+<canvas id="chart" aria-label="Contraste de color en las dos ubicaciones desde la retirada"></canvas>
+<div class="scrub"><button id="play">Reproducir</button><input type="range" aria-label="Segundos desde la retirada" min="0" max="10" step=".01" id="time" value="1.25"><button id="reset">Inicio</button></div>
+<div id="readings"></div>
+</div></div>
+<div id="note" aria-live="polite"></div>
+<p><a href="Pares.html" style="color:#076d61;font-weight:650">Comparar dos videos idénticos hasta la respuesta →</a></p>
+</section>
+<section><details open><summary>¿Qué relojes funcionan mejor juntos?</summary><nav><button class="active" id="correction">Lecturas previas</button><button id="late">Tramo largo</button></nav>
+<p id="why"></p><p style="padding:10px 12px;border-radius:8px;background:#eff6f5;margin:10px 0" id="pairs"></p>
+<table><thead><tr><th>Reloj o media simple</th><th>Error medio</th><th>Aciertos</th><th>Error ≥ 1 s</th></tr></thead><tbody id="tbody"></tbody></table>
+<p id="relation"></p>
+</details></section>
+<details style="margin:0 0 16px"><summary>Cómo interpretar las marcas</summary>
+<p>El círculo blanco identifica el centro del blanqueamiento programado. La cruz verde y el disco delimitan la estimación óptica y sus 49 puntos de lectura. El rombo naranja sigue el centro anatómico de comparación. La distancia se expresa como mediana en radios del dedo durante el seguimiento. Las marcas usan la muestra registrada más próxima y solo se dibujan cuando hay soporte después de la retirada. Al mover la barra se repasa el análisis ya cerrado.</p>
+<p>Las curvas expresan contraste cromático logarítmico relativo al final del tramo observado. No son porcentajes de recuperación. Las líneas verticales señalan el T90 programado y el instante estimado por 51 sobre el eje de la retirada real. El lector cuenta desde su propia estimación de la retirada. Emitir una cifra antes del cruce verdadero o en una toma sin cruce constituye un falso.</p>
+<p>El reloj previo es Capilar 50. La corrección aprende a ajustar esa cifra. El cruce directo usa la trayectoria visible del color. El bosque usa árboles de decisión y la red espacial compara la evolución del color y sus gradientes. El lector definitivo aplica ponderaciones y vetos, descritos en la documentación del experimento.</p>
+</details>
+<footer>Ejemplos elegidos para mostrar aciertos y fallos. Las cifras globales incluyen todas las tomas. Investigación en videos simulados, sin validación clínica.</footer>
+</main>
+<script>
+const data=/*DATOS*/;
+const $=id=>document.getElementById(id), v=$('video'),f=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',','),sec=x=>x==null?'Sin cifra':f(x)+' s';
+let i=0,playing=false,ref=0;
+const item=()=>data.scenes[i];
+const sum=data.summary, a=sum['50'], b=sum['51'];
+$('badge').textContent=(data.name==='examen'?'Examen':'Piloto')+' · '+b.n.toLocaleString('es-CL')+' videos simulados';
+$('metrics').innerHTML=[['Cobertura de cruces',s=>f(100*s.ok/s.yes,1)+' %'],['Error absoluto medio',s=>f(s.mae,3)+' s'],['Aciertos bajo 0,5 s',s=>s.hits+' de '+s.ok],['Falsos totales',s=>s.fp]].map(([l,fn])=>'<div class="metric"><span>'+l+'</span><b>'+fn(b)+'</b><small>Capilar 50 · '+fn(a)+'</small></div>').join('');
+$('which').innerHTML=data.scenes.map((r,j)=>'<option value="'+j+'">'+(j+1).toString().padStart(2,'0')+' · '+r.name+'</option>').join('');
+function details(){
+ const s=item();
+ $('info').textContent='Mano '+s.id+' · '+s.fingers+' dedos · '+(s.glove?'Con guante':'Sin guante')+' · '+(s.shine?'Reflejo móvil':'Sin foco añadido');
+ $('map').textContent='Distancia al blanco · '+f(s.location)+' radios';
+ $('readings').innerHTML=[['Capilar 50',sec(s.previous)],['Capilar 51',sec(s.reading)],['Simulador',s.truth==null?'Sin cruce':sec(s.truth)]].map(([k,val])=>'<div class="value"><small>'+k+'</small><b>'+val+'</b></div>').join('');
+ let state=s.fp?(s.early?'Emisión prematura':'Falso positivo'):s.reading==null?'Sin medición':(s.hit?'Acierto':'Fuera del margen')+' · Error de '+sec(s.error);
+ $('note').className=s.fp||s.error>=.5?'bad':'';
+ $('note').innerHTML='<b>'+state+'</b><p>'+s.note+'</p>';
+}
+function plot(s,t){
+ const c=$('chart'), w=c.clientWidth,h=c.clientHeight,ctx=c.getContext('2d');
+ c.width=w*2;c.height=h*2;ctx.scale(2,2);
+ const vals=s.trace.flatMap(z=>z.slice(1)),lo=Math.min(0,...vals),step=Math.max(.5,(Math.max(...vals)-lo)/4);
+ const x=u=>32+(w-52)*u/10,y=m=>h-29-(h-59)*(m-lo)/step/4;
+ function line(points,col,thick=1,dash=[]){ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=thick;ctx.setLineDash(dash);points.forEach(([u,m],k)=>{if(k)ctx.lineTo(u,m);else ctx.moveTo(u,m)});ctx.stroke()}
+ ctx.font='11px system-ui';ctx.fillStyle='#506674';ctx.textAlign='right';
+ for(let j=0;j<=4;j++){let n=lo+step*j;line([[32,y(n)],[w-20,y(n)]],'#e0eaec');ctx.fillText(f(n,1),29,y(n)+4)}
+ ctx.textAlign='center';for(let j=0;j<=10;j+=2)ctx.fillText(j+' s',x(j),h-7);
+ for(const [k,co,id] of [[2,'#bb6a24','anat'],[1,'#04776b','opt']])if($(id).checked)line(s.trace.map(z=>[x(z[0]),y(z[k])]),co,2.6,k===2?[5,4]:[]);
+ for(const [t0,co,title] of [[s.truth,'#36485f','Real'],[s.instant,'#027469','51']]){
+  if(t0==null||t0>10||t0<0)continue;
+  line([[x(t0),21],[x(t0),h-29]],co,1.4,[4,3]);ctx.fillStyle=co;const left=title==='51'?s.instant<s.truth:s.truth<=s.instant;ctx.textAlign=left?'right':'left';ctx.fillText(title,x(t0)+(left?-3:3),15)
+ }
+ line([[x(t),24],[x(t),h-29]],'#7695a0',1.1);
+}
+function draw(){
+ const s=item(),t=+$('time').value,ctx=$('image').getContext('2d');
+ if(v.readyState<2||v.seeking)return;
+ ctx.setTransform(6,0,0,6,0,0);ctx.drawImage(v,0,0,90,160);ctx.translate(.5,.5);
+ const p=s.xy.reduce((l,r)=>Math.abs(l[0]-t)<Math.abs(r[0]-t)?l:r);
+ const [,tx,ty,ax,ay,ox,oy,r]=p;
+ ctx.lineWidth=.85;ctx.shadowBlur=3;ctx.shadowColor='#0f2439';
+ if(t>=s.hidden&&Math.abs(p[0]-t)<.18){
+ if($('opt').checked){
+ ctx.strokeStyle='#1bffce';ctx.fillStyle='#00d4b52a';ctx.beginPath();ctx.arc(ox,oy,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(ox-2.5,oy);ctx.lineTo(ox+2.5,oy);ctx.moveTo(ox,oy-2.5);ctx.lineTo(ox,oy+2.5);ctx.stroke()}
+ if($('anat').checked){ctx.strokeStyle='#ffb568';ctx.beginPath();ctx.moveTo(ax,ay-2.6);ctx.lineTo(ax+2.6,ay);ctx.lineTo(ax,ay+2.6);ctx.lineTo(ax-2.6,ay);ctx.closePath();ctx.stroke()}
+ if($('truth').checked){ctx.strokeStyle='white';ctx.beginPath();ctx.arc(tx,ty,1.9,0,Math.PI*2);ctx.stroke()}}
+ $('mark').textContent=f(t)+' s tras la retirada';plot(s,t)
+}
+function seek(){v.currentTime=item().start+(+$('time').value);if(!v.seeking)draw()}
+function stop(){playing=false;$('play').textContent='Reproducir';v.pause()}
+function choose(){stop();i=+$('which').value;$('time').value=1.25;details();v.src=item().source;v.load()}
+v.addEventListener('loadedmetadata',seek);v.addEventListener('seeked',draw);v.addEventListener('loadeddata',draw);
+function run(){if(!playing)return;const t=Math.max(0,v.currentTime-item().start);$('time').value=Math.min(t,10);draw();if(t>=9.98||v.ended){stop();return}requestAnimationFrame(run)}
+$('play').onclick=async()=>{if(playing){stop();return}if(+$('time').value>9.9){$('time').value=0;seek()}await v.play();playing=true;$('play').textContent='Pausa';requestAnimationFrame(run)};
+$('time').oninput=()=>{stop();seek()};$('reset').onclick=()=>{stop();$('time').value=0;seek()};
+for(const name of ['opt','anat','truth'])$(name).onchange=draw;
+$('which').onchange=choose;window.addEventListener('resize',draw);
+function group(name){
+ const d=data.clocks[name],prior=name==='correction';
+ for(const k of ['correction','late'])$(k).classList.toggle('active',name===k);
+ const copy={previo:'Previo',correccion:'Corrección',cruce:'Cruce',espacio:'Red espacial',bosque:'Bosque'};
+ $('why').textContent='Se comparan '+d.n+' tomas '+(prior?'con una cifra previa y mapa óptico.':'con cruce, mapa óptico y al menos 9,8 s observados, incluidas abstenciones.')+' Cada fila usa los mismos videos. Menor error es mejor.';
+ const pair=prior?'previo+correccion':'bosque+espacio', q=d.pairs[pair];
+ $('pairs').textContent=(prior?'El reloj previo y su corrección':'El bosque y la red espacial')+' fallaron juntos en '+q.fail+' tomas. En '+q.same+' de ellas erraron hacia el mismo lado. Correlación de errores con signo de '+f(q.corr)+'.';
+ $('tbody').innerHTML=Object.entries(d.means).sort((a,b)=>a[1].mae-b[1].mae).map(([k,s])=>'<tr><td>'+k.split('+').map(x=>copy[x]).join(' + ')+'</td><td>'+f(s.mae,3)+' s</td><td>'+s.hits+'</td><td>'+s.large+'</td></tr>').join('');
+ $('relation').textContent='En '+d.all_wrong+' tomas fallaron todos los relojes individuales. En '+d.all_same+' se equivocaron en la misma dirección. Los promedios son comparaciones experimentales.';
+}
+for(const key of ['correction','late'])$(key).onclick=()=>group(key);
+choose();group('correction');
+</script>
+</html>

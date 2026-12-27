@@ -1,0 +1,3 @@
+# 80C · Análisis secundario antes de abrir la confirmación
+
+En las 940 películas ya conocidas, 80B admite una detención que el umbral común de 80 bloqueaba. Antes de leer los resultados de las 600 películas nuevas se fija además la intersección de las dos reglas. Solo revisar o añadir la estimación tardía de 80B cuando el filtro de 80 también admite por su vía densa una estimación de al menos 6 s. En cualquier otro caso se conserva 79. Se evalúan ambas hipótesis en las mismas 100 manos, sin tratarlas como réplicas independientes. Es un análisis secundario exploratorio. Los dos filtros comparten señales y pesos.

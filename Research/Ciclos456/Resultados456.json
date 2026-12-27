@@ -1,0 +1,4274 @@
+{
+  "clips": 144,
+  "hands": 16,
+  "frameSizes": [
+    [
+      192,
+      108,
+      3
+    ],
+    [
+      256,
+      144,
+      3
+    ],
+    [
+      320,
+      180,
+      3
+    ]
+  ],
+  "onsetMedian": 0.0,
+  "onsetMax": 0.0333333333333341,
+  "ideal": [
+    {
+      "scale": 1,
+      "true90": 6.0,
+      "knownRest": 127.12,
+      "fit": {
+        "amplitude": 7.1200000091657465,
+        "top": 127.11999999262329,
+        "r2": 1.0,
+        "tau": 2.6057668770796654
+      }
+    },
+    {
+      "scale": 0.89,
+      "true90": null,
+      "knownRest": 128.0,
+      "fit": {
+        "amplitude": 7.1200000091657465,
+        "top": 127.11999999262329,
+        "r2": 1.0,
+        "tau": 2.6057668770796654
+      }
+    }
+  ],
+  "groups": {
+    "todos": {
+      "freeRed": {
+        "libre": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 99,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 23
+            },
+            "versusSameCut": {
+              "n": 33,
+              "eligible": 48,
+              "mae": 2.318893842473863,
+              "bias": -2.1306683161772217,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 33,
+              "eligible": 48,
+              "mae": 2.318893842473863,
+              "bias": -2.1306683161772217,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 21,
+              "eligible": 30,
+              "mae": 2.1096889831594887,
+              "bias": -2.0597987975695387,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 35,
+              "nula": 31
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 93,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 29
+            },
+            "versusSameCut": {
+              "n": 15,
+              "eligible": 21,
+              "mae": 3.057847687753799,
+              "bias": -3.057847687753799,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 30,
+              "eligible": 48,
+              "mae": 1.5322458173232916,
+              "bias": -1.0653753958585348,
+              "hits": 4
+            },
+            "slowT90": {
+              "n": 20,
+              "eligible": 30,
+              "mae": 1.4115411344207967,
+              "bias": -0.7417235150445416,
+              "hits": 3
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 15,
+            "emittedOnT90Controls": {
+              "detenida": 32,
+              "nula": 31
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 68,
+              "d\u00e9bil o ajuste pobre": 29,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 23,
+              "cruce sin confirmar": 2
+            },
+            "versusSameCut": {
+              "n": 31,
+              "eligible": 48,
+              "mae": 2.317031926016109,
+              "bias": -2.1703862071232165,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 31,
+              "eligible": 48,
+              "mae": 2.317031926016109,
+              "bias": -2.1703862071232165,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 20,
+              "eligible": 30,
+              "mae": 2.0220337046132952,
+              "bias": -1.9696490097438477,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 31,
+              "nula": 6
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 67,
+              "d\u00e9bil o ajuste pobre": 26,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 29
+            },
+            "versusSameCut": {
+              "n": 14,
+              "eligible": 21,
+              "mae": 2.8658886455861055,
+              "bias": -2.8658886455861055,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 29,
+              "eligible": 48,
+              "mae": 1.4823712726987552,
+              "bias": -0.9994018711834896,
+              "hits": 4
+            },
+            "slowT90": {
+              "n": 19,
+              "eligible": 30,
+              "mae": 1.3290639514200573,
+              "bias": -0.6239927731292624,
+              "hits": 3
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 15,
+            "emittedOnT90Controls": {
+              "detenida": 30,
+              "nula": 8
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 31,
+              "cola variable": 37,
+              "d\u00e9bil o ajuste pobre": 29,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 23,
+              "cruce sin confirmar": 2
+            },
+            "versusSameCut": {
+              "n": 13,
+              "eligible": 48,
+              "mae": 2.190940217592422,
+              "bias": -2.190940217592422,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 48,
+              "mae": 2.190940217592422,
+              "bias": -2.190940217592422,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 9,
+              "eligible": 30,
+              "mae": 1.851106326179621,
+              "bias": -1.851106326179621,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 13,
+              "nula": 5
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 31,
+              "cola variable": 36,
+              "d\u00e9bil o ajuste pobre": 26,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 29
+            },
+            "versusSameCut": {
+              "n": 6,
+              "eligible": 21,
+              "mae": 3.601629946189129,
+              "bias": -3.601629946189129,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 48,
+              "mae": 1.171998916503604,
+              "bias": -0.7286034082551235,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 9,
+              "eligible": 30,
+              "mae": 0.9493995458253797,
+              "bias": -0.30893936724424137,
+              "hits": 1
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 7,
+            "emittedOnT90Controls": {
+              "detenida": 13,
+              "nula": 5
+            }
+          }
+        }
+      },
+      "red": {
+        "libre": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "sentido inverso": 100,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 12,
+              "admitida": 10
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 30,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 10
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "sentido inverso": 100,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 12,
+              "admitida": 10
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 21,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 30,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 10
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "sentido inverso": 100,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 12,
+              "d\u00e9bil o ajuste pobre": 8,
+              "cruce sin confirmar": 1,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 30,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "sentido inverso": 100,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 12,
+              "d\u00e9bil o ajuste pobre": 8,
+              "admitida": 2
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 21,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 30,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 2
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "sentido inverso": 100,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 12,
+              "d\u00e9bil o ajuste pobre": 8,
+              "cruce sin confirmar": 1,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 30,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "sentido inverso": 100,
+              "sin ajuste interior": 22,
+              "fuera de ventana": 12,
+              "d\u00e9bil o ajuste pobre": 8,
+              "cola variable": 1,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 21,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 48,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 30,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          }
+        }
+      },
+      "minusRed": {
+        "confirmado": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 67,
+              "d\u00e9bil o ajuste pobre": 21,
+              "sin ajuste interior": 22,
+              "sentido inverso": 22,
+              "fuera de ventana": 11,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 31,
+              "eligible": 48,
+              "mae": 2.317031926016109,
+              "bias": -2.1703862071232165,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 31,
+              "eligible": 48,
+              "mae": 2.317031926016109,
+              "bias": -2.1703862071232165,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 20,
+              "eligible": 30,
+              "mae": 2.0220337046132952,
+              "bias": -1.9696490097438477,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 31,
+              "nula": 5
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 65,
+              "d\u00e9bil o ajuste pobre": 18,
+              "sin ajuste interior": 22,
+              "sentido inverso": 22,
+              "fuera de ventana": 17
+            },
+            "versusSameCut": {
+              "n": 14,
+              "eligible": 21,
+              "mae": 2.8658886455861055,
+              "bias": -2.8658886455861055,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 29,
+              "eligible": 48,
+              "mae": 1.4823712726987552,
+              "bias": -0.9994018711834896,
+              "hits": 4
+            },
+            "slowT90": {
+              "n": 19,
+              "eligible": 30,
+              "mae": 1.3290639514200573,
+              "bias": -0.6239927731292624,
+              "hits": 3
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 15,
+            "emittedOnT90Controls": {
+              "detenida": 30,
+              "nula": 6
+            }
+          }
+        }
+      },
+      "difference": {
+        "confirmado": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 99,
+              "fuera de ventana": 10,
+              "d\u00e9bil o ajuste pobre": 9,
+              "cruce sin confirmar": 7,
+              "sin ajuste interior": 14,
+              "sentido inverso": 5
+            },
+            "versusSameCut": {
+              "n": 42,
+              "eligible": 48,
+              "mae": 1.8675045116954598,
+              "bias": -1.7952441643520913,
+              "hits": 9
+            },
+            "versusT90": {
+              "n": 42,
+              "eligible": 48,
+              "mae": 1.8675045116954598,
+              "bias": -1.7952441643520913,
+              "hits": 9
+            },
+            "slowT90": {
+              "n": 29,
+              "eligible": 30,
+              "mae": 1.8250237615810732,
+              "bias": -1.767746357246472,
+              "hits": 5
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 41,
+              "nula": 16
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 93,
+              "fuera de ventana": 17,
+              "d\u00e9bil o ajuste pobre": 10,
+              "sin ajuste interior": 14,
+              "cruce sin confirmar": 5,
+              "sentido inverso": 5
+            },
+            "versusSameCut": {
+              "n": 21,
+              "eligible": 21,
+              "mae": 1.9965659135283278,
+              "bias": -1.962482039058661,
+              "hits": 3
+            },
+            "versusT90": {
+              "n": 38,
+              "eligible": 48,
+              "mae": 1.3996339583156625,
+              "bias": -0.5091800927243257,
+              "hits": 10
+            },
+            "slowT90": {
+              "n": 26,
+              "eligible": 30,
+              "mae": 1.3775941861077894,
+              "bias": -0.3531710284956916,
+              "hits": 7
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 17,
+            "emittedOnT90Controls": {
+              "detenida": 38,
+              "nula": 17
+            }
+          }
+        }
+      },
+      "minusGreen": {
+        "confirmado": {
+          "90.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 89,
+              "sin ajuste interior": 11,
+              "d\u00e9bil o ajuste pobre": 10,
+              "sentido inverso": 17,
+              "cruce sin confirmar": 3,
+              "fuera de ventana": 14
+            },
+            "versusSameCut": {
+              "n": 34,
+              "eligible": 48,
+              "mae": 1.892799914286269,
+              "bias": -1.8668014704356162,
+              "hits": 3
+            },
+            "versusT90": {
+              "n": 34,
+              "eligible": 48,
+              "mae": 1.892799914286269,
+              "bias": -1.8668014704356162,
+              "hits": 3
+            },
+            "slowT90": {
+              "n": 25,
+              "eligible": 30,
+              "mae": 1.622194883154974,
+              "bias": -1.5868369995180862,
+              "hits": 3
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 35,
+              "nula": 20
+            }
+          },
+          "95.0": {
+            "files": 144,
+            "reasons": {
+              "admitida": 86,
+              "sin ajuste interior": 11,
+              "d\u00e9bil o ajuste pobre": 10,
+              "sentido inverso": 17,
+              "fuera de ventana": 20
+            },
+            "versusSameCut": {
+              "n": 18,
+              "eligible": 21,
+              "mae": 2.289917491045981,
+              "bias": -2.289917491045981,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 33,
+              "eligible": 48,
+              "mae": 0.964120631943022,
+              "bias": -0.4162273922835527,
+              "hits": 15
+            },
+            "slowT90": {
+              "n": 24,
+              "eligible": 30,
+              "mae": 0.788950147101615,
+              "bias": -0.07481928878524942,
+              "hits": 11
+            },
+            "crossingUnobserved": 27,
+            "emittedWhenUnobserved": 15,
+            "emittedOnT90Controls": {
+              "detenida": 34,
+              "nula": 19
+            }
+          }
+        }
+      }
+    },
+    "crf0": {
+      "freeRed": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 36,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 5
+            },
+            "versusSameCut": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.012123951175363,
+              "bias": -1.6332891773687244,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.012123951175363,
+              "bias": -1.6332891773687244,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.6918973780284747,
+              "bias": -1.560935640854856,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 12
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 33,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 8
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 2.7474044085420086,
+              "bias": -2.7474044085420086,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 1.101237208344633,
+              "bias": -0.7364582598082551,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 10,
+              "mae": 0.8322075730917803,
+              "bias": -0.31109478946838326,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 12
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 27,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 9,
+              "fuera de ventana": 5
+            },
+            "versusSameCut": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.012123951175363,
+              "bias": -1.6332891773687244,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.012123951175363,
+              "bias": -1.6332891773687244,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.6918973780284747,
+              "bias": -1.560935640854856,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 3
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 25,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 8,
+              "fuera de ventana": 8
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 2.7474044085420086,
+              "bias": -2.7474044085420086,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 1.101237208344633,
+              "bias": -0.7364582598082551,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 10,
+              "mae": 0.8322075730917803,
+              "bias": -0.31109478946838326,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 4
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 14,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 9,
+              "cola variable": 13,
+              "fuera de ventana": 5
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 16,
+              "mae": 1.9655749940121605,
+              "bias": -1.9655749940121605,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 5,
+              "eligible": 16,
+              "mae": 1.9655749940121605,
+              "bias": -1.9655749940121605,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 4,
+              "eligible": 10,
+              "mae": 1.7429119852088903,
+              "bias": -1.7429119852088903,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 6,
+              "nula": 3
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 14,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 8,
+              "fuera de ventana": 8,
+              "cola variable": 11
+            },
+            "versusSameCut": {
+              "n": 2,
+              "eligible": 7,
+              "mae": 3.0444383563293167,
+              "bias": -3.0444383563293167,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 5,
+              "eligible": 16,
+              "mae": 0.9040734228400525,
+              "bias": -0.37781485732965037,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 4,
+              "eligible": 10,
+              "mae": 0.8106682599075614,
+              "bias": -0.15284505301955864,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 3,
+            "emittedOnT90Controls": {
+              "detenida": 6,
+              "nula": 3
+            }
+          }
+        }
+      },
+      "red": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 36,
+              "sin ajuste interior": 7,
+              "admitida": 4,
+              "fuera de ventana": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 4
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 36,
+              "sin ajuste interior": 7,
+              "admitida": 3,
+              "fuera de ventana": 2
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 3
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 36,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 4,
+              "fuera de ventana": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 36,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 3,
+              "fuera de ventana": 2
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 36,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 4,
+              "fuera de ventana": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 36,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 3,
+              "fuera de ventana": 2
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "minusRed": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 27,
+              "sin ajuste interior": 7,
+              "sentido inverso": 5,
+              "fuera de ventana": 4,
+              "d\u00e9bil o ajuste pobre": 5
+            },
+            "versusSameCut": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.012123951175363,
+              "bias": -1.6332891773687244,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.012123951175363,
+              "bias": -1.6332891773687244,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.6918973780284747,
+              "bias": -1.560935640854856,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 3
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 25,
+              "sin ajuste interior": 7,
+              "sentido inverso": 5,
+              "fuera de ventana": 6,
+              "d\u00e9bil o ajuste pobre": 5
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 2.7474044085420086,
+              "bias": -2.7474044085420086,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 1.101237208344633,
+              "bias": -0.7364582598082551,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 10,
+              "mae": 0.8322075730917803,
+              "bias": -0.31109478946838326,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 4
+            }
+          }
+        }
+      },
+      "difference": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 35,
+              "d\u00e9bil o ajuste pobre": 2,
+              "cruce sin confirmar": 4,
+              "sin ajuste interior": 3,
+              "sentido inverso": 3,
+              "fuera de ventana": 1
+            },
+            "versusSameCut": {
+              "n": 14,
+              "eligible": 16,
+              "mae": 1.9272184740519729,
+              "bias": -1.8541362217158224,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 14,
+              "eligible": 16,
+              "mae": 1.9272184740519729,
+              "bias": -1.8541362217158224,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 10,
+              "eligible": 10,
+              "mae": 1.8640842741557337,
+              "bias": -1.7812549241999436,
+              "hits": 1
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 14,
+              "nula": 7
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 33,
+              "d\u00e9bil o ajuste pobre": 3,
+              "fuera de ventana": 5,
+              "sin ajuste interior": 3,
+              "cruce sin confirmar": 1,
+              "sentido inverso": 3
+            },
+            "versusSameCut": {
+              "n": 7,
+              "eligible": 7,
+              "mae": 2.359269091948621,
+              "bias": -2.359269091948621,
+              "hits": 1
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 16,
+              "mae": 0.9325410230437352,
+              "bias": -0.6308844733695662,
+              "hits": 7
+            },
+            "slowT90": {
+              "n": 9,
+              "eligible": 10,
+              "mae": 0.7403336604740187,
+              "bias": -0.5242761645283277,
+              "hits": 6
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 6,
+            "emittedOnT90Controls": {
+              "detenida": 13,
+              "nula": 7
+            }
+          }
+        }
+      },
+      "minusGreen": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 31,
+              "sin ajuste interior": 3,
+              "sentido inverso": 4,
+              "cruce sin confirmar": 2,
+              "fuera de ventana": 5,
+              "d\u00e9bil o ajuste pobre": 3
+            },
+            "versusSameCut": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.0370848732408224,
+              "bias": -1.963422615663973,
+              "hits": 1
+            },
+            "versusT90": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 2.0370848732408224,
+              "bias": -1.963422615663973,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 9,
+              "eligible": 10,
+              "mae": 1.762517039931386,
+              "bias": -1.6643006964955864,
+              "hits": 1
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 7
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 30,
+              "sin ajuste interior": 3,
+              "sentido inverso": 4,
+              "fuera de ventana": 8,
+              "d\u00e9bil o ajuste pobre": 3
+            },
+            "versusSameCut": {
+              "n": 6,
+              "eligible": 7,
+              "mae": 2.6003836280366017,
+              "bias": -2.6003836280366017,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 0.8931157777608871,
+              "bias": -0.7354099192990778,
+              "hits": 7
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 0.6250072095589431,
+              "bias": -0.40816165417395533,
+              "hits": 6
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 7
+            }
+          }
+        }
+      }
+    },
+    "crf18": {
+      "freeRed": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 31,
+              "fuera de ventana": 9,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 2.331911244917916,
+              "bias": -2.180508964726142,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 2.331911244917916,
+              "bias": -2.180508964726142,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 2.5687526833749716,
+              "bias": -2.5687526833749716,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 8
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 28,
+              "fuera de ventana": 12,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 3.2961503791594926,
+              "bias": -3.2961503791594926,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 1.1804134372066042,
+              "bias": -1.1136992889840935,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.2845151932550962,
+              "bias": -1.2749516556205114,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 10,
+              "nula": 8
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 22,
+              "fuera de ventana": 9,
+              "d\u00e9bil o ajuste pobre": 8,
+              "sin ajuste interior": 8,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.481831115304232,
+              "bias": -2.481831115304232,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.481831115304232,
+              "bias": -2.481831115304232,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 2.5687526833749716,
+              "bias": -2.5687526833749716,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 10,
+              "nula": 2
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 23,
+              "fuera de ventana": 12,
+              "d\u00e9bil o ajuste pobre": 5,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 3.2961503791594926,
+              "bias": -3.2961503791594926,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 1.1804134372066042,
+              "bias": -1.1136992889840935,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.2845151932550962,
+              "bias": -1.2749516556205114,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 10,
+              "nula": 3
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 6,
+              "cola variable": 16,
+              "fuera de ventana": 9,
+              "d\u00e9bil o ajuste pobre": 8,
+              "sin ajuste interior": 8,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 3,
+              "eligible": 16,
+              "mae": 2.443245678142894,
+              "bias": -2.443245678142894,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 3,
+              "eligible": 16,
+              "mae": 2.443245678142894,
+              "bias": -2.443245678142894,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 2,
+              "eligible": 10,
+              "mae": 2.2059759245081376,
+              "bias": -2.2059759245081376,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 2,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 6,
+              "cola variable": 17,
+              "fuera de ventana": 12,
+              "d\u00e9bil o ajuste pobre": 5,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 2,
+              "eligible": 7,
+              "mae": 3.8852013748868575,
+              "bias": -3.8852013748868575,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 3,
+              "eligible": 16,
+              "mae": 1.0982841662292229,
+              "bias": -1.0982841662292229,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 2,
+              "eligible": 10,
+              "mae": 0.9685347082201905,
+              "bias": -0.9685347082201905,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 1,
+            "emittedOnT90Controls": {
+              "detenida": 2,
+              "nula": 1
+            }
+          }
+        }
+      },
+      "red": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "fuera de ventana": 6,
+              "admitida": 2,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 2
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "fuera de ventana": 5,
+              "admitida": 3,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 3
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "fuera de ventana": 6,
+              "d\u00e9bil o ajuste pobre": 2,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "fuera de ventana": 5,
+              "d\u00e9bil o ajuste pobre": 2,
+              "sin ajuste interior": 8,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "fuera de ventana": 6,
+              "d\u00e9bil o ajuste pobre": 2,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "fuera de ventana": 5,
+              "d\u00e9bil o ajuste pobre": 2,
+              "sin ajuste interior": 8,
+              "cola variable": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "minusRed": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 22,
+              "sentido inverso": 8,
+              "d\u00e9bil o ajuste pobre": 6,
+              "fuera de ventana": 3,
+              "sin ajuste interior": 8,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.481831115304232,
+              "bias": -2.481831115304232,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.481831115304232,
+              "bias": -2.481831115304232,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 2.5687526833749716,
+              "bias": -2.5687526833749716,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 10,
+              "nula": 2
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 22,
+              "sentido inverso": 8,
+              "fuera de ventana": 7,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sin ajuste interior": 8
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 3.2961503791594926,
+              "bias": -3.2961503791594926,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 1.1804134372066042,
+              "bias": -1.1136992889840935,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.2845151932550962,
+              "bias": -1.2749516556205114,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 10,
+              "nula": 2
+            }
+          }
+        }
+      },
+      "difference": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 31,
+              "d\u00e9bil o ajuste pobre": 4,
+              "fuera de ventana": 6,
+              "sin ajuste interior": 5,
+              "cruce sin confirmar": 1,
+              "sentido inverso": 1
+            },
+            "versusSameCut": {
+              "n": 13,
+              "eligible": 16,
+              "mae": 2.0482358206334226,
+              "bias": -2.0482358206334226,
+              "hits": 1
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 16,
+              "mae": 2.0482358206334226,
+              "bias": -2.0482358206334226,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 9,
+              "eligible": 10,
+              "mae": 1.948926261725316,
+              "bias": -1.948926261725316,
+              "hits": 1
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 13,
+              "nula": 5
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 30,
+              "d\u00e9bil o ajuste pobre": 4,
+              "fuera de ventana": 6,
+              "sin ajuste interior": 5,
+              "sentido inverso": 1,
+              "cruce sin confirmar": 2
+            },
+            "versusSameCut": {
+              "n": 7,
+              "eligible": 7,
+              "mae": 2.0952671922747435,
+              "bias": -2.0952671922747435,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 12,
+              "eligible": 16,
+              "mae": 1.3198038234396894,
+              "bias": -0.8086627781915712,
+              "hits": 3
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.3240388542625925,
+              "bias": -0.6245235213558875,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 6
+            }
+          }
+        }
+      },
+      "minusGreen": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 27,
+              "sin ajuste interior": 4,
+              "sentido inverso": 6,
+              "fuera de ventana": 6,
+              "cruce sin confirmar": 1,
+              "d\u00e9bil o ajuste pobre": 4
+            },
+            "versusSameCut": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 2.049085174762985,
+              "bias": -2.049085174762985,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 2.049085174762985,
+              "bias": -2.049085174762985,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.7781684643018982,
+              "bias": -1.7781684643018982,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 5
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 27,
+              "sin ajuste interior": 4,
+              "sentido inverso": 6,
+              "fuera de ventana": 7,
+              "d\u00e9bil o ajuste pobre": 4
+            },
+            "versusSameCut": {
+              "n": 6,
+              "eligible": 7,
+              "mae": 2.3897240026507736,
+              "bias": -2.3897240026507736,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 0.9448704115498642,
+              "bias": -0.5623601548214393,
+              "hits": 4
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 0.7397178926458452,
+              "bias": -0.21376628964426092,
+              "hits": 3
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 5
+            }
+          }
+        }
+      }
+    },
+    "crf28": {
+      "freeRed": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 9
+            },
+            "versusSameCut": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.6726985693436056,
+              "bias": -2.6726985693436056,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.6726985693436056,
+              "bias": -2.6726985693436056,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 10,
+              "mae": 2.1936819316959473,
+              "bias": -2.1936819316959473,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 11
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 9
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 7,
+              "mae": 3.1299882755598962,
+              "bias": -3.1299882755598962,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 10,
+              "eligible": 16,
+              "mae": 2.3150868064186376,
+              "bias": -1.345968638783256,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 10,
+              "mae": 2.0997540738918423,
+              "bias": -0.71529954869844,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 11
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 19,
+              "d\u00e9bil o ajuste pobre": 12,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 9,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 16,
+              "mae": 2.5404656821503004,
+              "bias": -2.5404656821503004,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 9,
+              "eligible": 16,
+              "mae": 2.5404656821503004,
+              "bias": -2.5404656821503004,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.9154964946313793,
+              "bias": -1.9154964946313793,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 9,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 19,
+              "d\u00e9bil o ajuste pobre": 13,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 9
+            },
+            "versusSameCut": {
+              "n": 4,
+              "eligible": 7,
+              "mae": 2.4761667749244918,
+              "bias": -2.4761667749244918,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 9,
+              "eligible": 16,
+              "mae": 2.241362272527948,
+              "bias": -1.1645643084886348,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.9532784843013415,
+              "bias": -0.3380815382423723,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 9,
+              "nula": 1
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 11,
+              "cola variable": 8,
+              "d\u00e9bil o ajuste pobre": 12,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 9,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 16,
+              "mae": 2.264922164842401,
+              "bias": -2.264922164842401,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 5,
+              "eligible": 16,
+              "mae": 2.264922164842401,
+              "bias": -2.264922164842401,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 3,
+              "eligible": 10,
+              "mae": 1.7587857152549173,
+              "bias": -1.7587857152549173,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 5,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 11,
+              "cola variable": 8,
+              "d\u00e9bil o ajuste pobre": 13,
+              "sin ajuste interior": 7,
+              "fuera de ventana": 9
+            },
+            "versusSameCut": {
+              "n": 2,
+              "eligible": 7,
+              "mae": 3.875250107351212,
+              "bias": -3.875250107351212,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 5,
+              "eligible": 16,
+              "mae": 1.4841532603317837,
+              "bias": -0.8575835043961371,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 3,
+              "eligible": 10,
+              "mae": 1.1216178187859303,
+              "bias": -0.0773348922265189,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 3,
+            "emittedOnT90Controls": {
+              "detenida": 5,
+              "nula": 1
+            }
+          }
+        }
+      },
+      "red": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "sin ajuste interior": 7,
+              "admitida": 4,
+              "fuera de ventana": 5
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 4
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "sin ajuste interior": 7,
+              "admitida": 4,
+              "fuera de ventana": 5
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 4
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 2,
+              "fuera de ventana": 5,
+              "cruce sin confirmar": 1,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 3,
+              "fuera de ventana": 5,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 2,
+              "fuera de ventana": 5,
+              "cruce sin confirmar": 1,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 32,
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 3,
+              "fuera de ventana": 5,
+              "admitida": 1
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 7,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 16,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 10,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 1
+            }
+          }
+        }
+      },
+      "minusRed": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 18,
+              "d\u00e9bil o ajuste pobre": 10,
+              "sin ajuste interior": 7,
+              "sentido inverso": 9,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 16,
+              "mae": 2.5404656821503004,
+              "bias": -2.5404656821503004,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 9,
+              "eligible": 16,
+              "mae": 2.5404656821503004,
+              "bias": -2.5404656821503004,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.9154964946313793,
+              "bias": -1.9154964946313793,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 9,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 18,
+              "d\u00e9bil o ajuste pobre": 10,
+              "sin ajuste interior": 7,
+              "sentido inverso": 9,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 4,
+              "eligible": 7,
+              "mae": 2.4761667749244918,
+              "bias": -2.4761667749244918,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 9,
+              "eligible": 16,
+              "mae": 2.241362272527948,
+              "bias": -1.1645643084886348,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 6,
+              "eligible": 10,
+              "mae": 1.9532784843013415,
+              "bias": -0.3380815382423723,
+              "hits": 1
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 9,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "difference": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 33,
+              "fuera de ventana": 3,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sin ajuste interior": 6,
+              "cruce sin confirmar": 2,
+              "sentido inverso": 1
+            },
+            "versusSameCut": {
+              "n": 15,
+              "eligible": 16,
+              "mae": 1.6551376790831462,
+              "bias": -1.521018808702122,
+              "hits": 6
+            },
+            "versusT90": {
+              "n": 15,
+              "eligible": 16,
+              "mae": 1.6551376790831462,
+              "bias": -1.521018808702122,
+              "hits": 6
+            },
+            "slowT90": {
+              "n": 10,
+              "eligible": 10,
+              "mae": 1.674450998876594,
+              "bias": -1.5911758762620407,
+              "hits": 3
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 14,
+              "nula": 4
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "fuera de ventana": 6,
+              "admitida": 30,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sin ajuste interior": 6,
+              "sentido inverso": 1,
+              "cruce sin confirmar": 2
+            },
+            "versusSameCut": {
+              "n": 7,
+              "eligible": 7,
+              "mae": 1.5351614563616187,
+              "bias": -1.4329098329526189,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 16,
+              "mae": 1.940416248857719,
+              "bias": -0.1110301562631663,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 9,
+              "eligible": 10,
+              "mae": 2.062459451159513,
+              "bias": 0.059136323412674247,
+              "hits": 0
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 6,
+            "emittedOnT90Controls": {
+              "detenida": 13,
+              "nula": 4
+            }
+          }
+        }
+      },
+      "minusGreen": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 31,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sin ajuste interior": 4,
+              "sentido inverso": 7,
+              "fuera de ventana": 3
+            },
+            "versusSameCut": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 1.579112880404586,
+              "bias": -1.579112880404586,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 1.579112880404586,
+              "bias": -1.579112880404586,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.3083588756345863,
+              "bias": -1.3083588756345863,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 12,
+              "nula": 8
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 29,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sin ajuste interior": 4,
+              "sentido inverso": 7,
+              "fuera de ventana": 5
+            },
+            "versusSameCut": {
+              "n": 6,
+              "eligible": 7,
+              "mae": 1.879644842450569,
+              "bias": -1.879644842450569,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 11,
+              "eligible": 16,
+              "mae": 1.0543757065183146,
+              "bias": 0.04908789726985892,
+              "hits": 4
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 10,
+              "mae": 1.0021253391000569,
+              "bias": 0.397470077462468,
+              "hits": 2
+            },
+            "crossingUnobserved": 9,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 11,
+              "nula": 7
+            }
+          }
+        }
+      }
+    },
+    "hill": {
+      "freeRed": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 5,
+              "admitida": 32
+            },
+            "versusSameCut": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 1.6481485152304116,
+              "bias": -1.2599333672435882,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 1.6481485152304116,
+              "bias": -1.2599333672435882,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 13,
+              "eligible": 15,
+              "mae": 1.7055241393941796,
+              "bias": -1.624932301133491,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 16,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 10,
+              "admitida": 27
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 12,
+              "mae": 2.974098125686819,
+              "bias": -2.974098125686819,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 24,
+              "mae": 1.0356708830430885,
+              "bias": -0.22573003579044243,
+              "hits": 3
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 1.0965701126126128,
+              "bias": -0.26994754945704585,
+              "hits": 2
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 4,
+            "emittedOnT90Controls": {
+              "detenida": 14,
+              "nula": 0
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 5,
+              "admitida": 30,
+              "d\u00e9bil o ajuste pobre": 2
+            },
+            "versusSameCut": {
+              "n": 15,
+              "eligible": 24,
+              "mae": 1.7025109135087888,
+              "bias": -1.399443094463478,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 15,
+              "eligible": 24,
+              "mae": 1.7025109135087888,
+              "bias": -1.399443094463478,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 13,
+              "eligible": 15,
+              "mae": 1.7055241393941796,
+              "bias": -1.624932301133491,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 15,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 10,
+              "admitida": 27
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 12,
+              "mae": 2.974098125686819,
+              "bias": -2.974098125686819,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 24,
+              "mae": 1.0356708830430885,
+              "bias": -0.22573003579044243,
+              "hits": 3
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 1.0965701126126128,
+              "bias": -0.26994754945704585,
+              "hits": 2
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 4,
+            "emittedOnT90Controls": {
+              "detenida": 14,
+              "nula": 0
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 5,
+              "cola variable": 18,
+              "admitida": 12,
+              "d\u00e9bil o ajuste pobre": 2
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 24,
+              "mae": 2.2229101913682197,
+              "bias": -2.2229101913682197,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 5,
+              "eligible": 24,
+              "mae": 2.2229101913682197,
+              "bias": -2.2229101913682197,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 5,
+              "eligible": 15,
+              "mae": 2.2229101913682197,
+              "bias": -2.2229101913682197,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 7,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 10,
+              "cola variable": 15,
+              "admitida": 12
+            },
+            "versusSameCut": {
+              "n": 3,
+              "eligible": 12,
+              "mae": 4.421646461892837,
+              "bias": -4.421646461892837,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 5,
+              "eligible": 24,
+              "mae": 1.2403079958659782,
+              "bias": -0.7828560003515893,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 5,
+              "eligible": 15,
+              "mae": 1.2403079958659782,
+              "bias": -0.7828560003515893,
+              "hits": 0
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 2,
+            "emittedOnT90Controls": {
+              "detenida": 7,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "red": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 2,
+              "sentido inverso": 35
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 2,
+              "sentido inverso": 35
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 12,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 2,
+              "sentido inverso": 35
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 2,
+              "sentido inverso": 35
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 12,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 2,
+              "sentido inverso": 35
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "fuera de ventana": 2,
+              "sentido inverso": 35
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 12,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "minusRed": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "sentido inverso": 2,
+              "admitida": 30,
+              "fuera de ventana": 3,
+              "d\u00e9bil o ajuste pobre": 2
+            },
+            "versusSameCut": {
+              "n": 15,
+              "eligible": 24,
+              "mae": 1.7025109135087888,
+              "bias": -1.399443094463478,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 15,
+              "eligible": 24,
+              "mae": 1.7025109135087888,
+              "bias": -1.399443094463478,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 13,
+              "eligible": 15,
+              "mae": 1.7055241393941796,
+              "bias": -1.624932301133491,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 15,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 11,
+              "sentido inverso": 2,
+              "fuera de ventana": 8,
+              "admitida": 27
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 12,
+              "mae": 2.974098125686819,
+              "bias": -2.974098125686819,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 24,
+              "mae": 1.0356708830430885,
+              "bias": -0.22573003579044243,
+              "hits": 3
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 1.0965701126126128,
+              "bias": -0.26994754945704585,
+              "hits": 2
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 4,
+            "emittedOnT90Controls": {
+              "detenida": 14,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "difference": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 36,
+              "cruce sin confirmar": 5,
+              "fuera de ventana": 7
+            },
+            "versusSameCut": {
+              "n": 18,
+              "eligible": 24,
+              "mae": 1.0798462064392678,
+              "bias": -0.9701770484911513,
+              "hits": 6
+            },
+            "versusT90": {
+              "n": 18,
+              "eligible": 24,
+              "mae": 1.0798462064392678,
+              "bias": -0.9701770484911513,
+              "hits": 6
+            },
+            "slowT90": {
+              "n": 14,
+              "eligible": 15,
+              "mae": 0.9907390263527035,
+              "bias": -0.9315752049557106,
+              "hits": 4
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 18,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "fuera de ventana": 13,
+              "cruce sin confirmar": 3
+            },
+            "versusSameCut": {
+              "n": 12,
+              "eligible": 12,
+              "mae": 1.6311102453032285,
+              "bias": -1.5714634649813117,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 1.0099868221724608,
+              "bias": 0.47938796379885007,
+              "hits": 5
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 0.8842099023480303,
+              "bias": 0.7188186758239965,
+              "hits": 4
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 4,
+            "emittedOnT90Controls": {
+              "detenida": 16,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "minusGreen": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 1,
+              "cruce sin confirmar": 3,
+              "fuera de ventana": 10,
+              "admitida": 27
+            },
+            "versusSameCut": {
+              "n": 13,
+              "eligible": 24,
+              "mae": 1.2716759249404856,
+              "bias": -1.2036799948695476,
+              "hits": 2
+            },
+            "versusT90": {
+              "n": 13,
+              "eligible": 24,
+              "mae": 1.2716759249404856,
+              "bias": -1.2036799948695476,
+              "hits": 2
+            },
+            "slowT90": {
+              "n": 13,
+              "eligible": 15,
+              "mae": 1.2716759249404856,
+              "bias": -1.2036799948695476,
+              "hits": 2
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 14,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sin ajuste interior": 7,
+              "d\u00e9bil o ajuste pobre": 1,
+              "fuera de ventana": 15,
+              "admitida": 25
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 12,
+              "mae": 2.318805052958139,
+              "bias": -2.318805052958139,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 12,
+              "eligible": 24,
+              "mae": 0.4997980940243729,
+              "bias": 0.3326628067054527,
+              "hits": 8
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 0.4997980940243729,
+              "bias": 0.3326628067054527,
+              "hits": 8
+            },
+            "crossingUnobserved": 12,
+            "emittedWhenUnobserved": 3,
+            "emittedOnT90Controls": {
+              "detenida": 13,
+              "nula": 0
+            }
+          }
+        }
+      }
+    },
+    "doble": {
+      "freeRed": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 36,
+              "fuera de ventana": 9,
+              "sin ajuste interior": 3
+            },
+            "versusSameCut": {
+              "n": 17,
+              "eligible": 24,
+              "mae": 2.950183562232406,
+              "bias": -2.950183562232406,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 17,
+              "eligible": 24,
+              "mae": 2.950183562232406,
+              "bias": -2.950183562232406,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 15,
+              "mae": 2.7664568542781156,
+              "bias": -2.7664568542781156,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 19,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 35,
+              "fuera de ventana": 10,
+              "sin ajuste interior": 3
+            },
+            "versusSameCut": {
+              "n": 6,
+              "eligible": 9,
+              "mae": 3.1834720308542694,
+              "bias": -3.1834720308542694,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 17,
+              "eligible": 24,
+              "mae": 1.911979590596388,
+              "bias": -1.7074571417929585,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 8,
+              "eligible": 15,
+              "mae": 1.8839976671330727,
+              "bias": -1.449387463425785,
+              "hits": 1
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 11,
+            "emittedOnT90Controls": {
+              "detenida": 18,
+              "nula": 0
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "fuera de ventana": 9,
+              "cruce sin confirmar": 1,
+              "sin ajuste interior": 3,
+              "d\u00e9bil o ajuste pobre": 3
+            },
+            "versusSameCut": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 2.8931453752417218,
+              "bias": -2.8931453752417218,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 2.8931453752417218,
+              "bias": -2.8931453752417218,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 15,
+              "mae": 2.6098371828773677,
+              "bias": -2.6098371828773677,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 16,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "fuera de ventana": 10,
+              "sin ajuste interior": 3,
+              "d\u00e9bil o ajuste pobre": 3
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 9,
+              "mae": 2.671111581404821,
+              "bias": -2.671111581404821,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 1.8453153392939843,
+              "bias": -1.6280102374403405,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 15,
+              "mae": 1.727624817947105,
+              "bias": -1.2309274422816334,
+              "hits": 1
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 11,
+            "emittedOnT90Controls": {
+              "detenida": 16,
+              "nula": 0
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 14,
+              "cola variable": 18,
+              "fuera de ventana": 9,
+              "cruce sin confirmar": 1,
+              "sin ajuste interior": 3,
+              "d\u00e9bil o ajuste pobre": 3
+            },
+            "versusSameCut": {
+              "n": 8,
+              "eligible": 24,
+              "mae": 2.170958983982549,
+              "bias": -2.170958983982549,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 8,
+              "eligible": 24,
+              "mae": 2.170958983982549,
+              "bias": -2.170958983982549,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 4,
+              "eligible": 15,
+              "mae": 1.3863514946938724,
+              "bias": -1.3863514946938724,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 6,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 14,
+              "cola variable": 18,
+              "fuera de ventana": 10,
+              "sin ajuste interior": 3,
+              "d\u00e9bil o ajuste pobre": 3
+            },
+            "versusSameCut": {
+              "n": 3,
+              "eligible": 9,
+              "mae": 2.7816134304854208,
+              "bias": -2.7816134304854208,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 8,
+              "eligible": 24,
+              "mae": 1.12930574190212,
+              "bias": -0.6946955381948323,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 4,
+              "eligible": 15,
+              "mae": 0.5857639832746317,
+              "bias": 0.28345642413994354,
+              "hits": 1
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 5,
+            "emittedOnT90Controls": {
+              "detenida": 6,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "red": {
+        "libre": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 41,
+              "sin ajuste interior": 3,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 41,
+              "sin ajuste interior": 3,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 9,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        },
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 41,
+              "sin ajuste interior": 3,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 41,
+              "sin ajuste interior": 3,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 9,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        },
+        "meseta": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 41,
+              "sin ajuste interior": 3,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "sentido inverso": 41,
+              "sin ajuste interior": 3,
+              "fuera de ventana": 4
+            },
+            "versusSameCut": {
+              "n": 0,
+              "eligible": 9,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 0,
+              "eligible": 24,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 0,
+              "eligible": 15,
+              "mae": null,
+              "bias": null,
+              "hits": 0
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 0,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "minusRed": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "fuera de ventana": 5,
+              "cruce sin confirmar": 1,
+              "sin ajuste interior": 3,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sentido inverso": 4
+            },
+            "versusSameCut": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 2.8931453752417218,
+              "bias": -2.8931453752417218,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 2.8931453752417218,
+              "bias": -2.8931453752417218,
+              "hits": 0
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 15,
+              "mae": 2.6098371828773677,
+              "bias": -2.6098371828773677,
+              "hits": 0
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 16,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 32,
+              "fuera de ventana": 6,
+              "sin ajuste interior": 3,
+              "d\u00e9bil o ajuste pobre": 3,
+              "sentido inverso": 4
+            },
+            "versusSameCut": {
+              "n": 5,
+              "eligible": 9,
+              "mae": 2.671111581404821,
+              "bias": -2.671111581404821,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 16,
+              "eligible": 24,
+              "mae": 1.8453153392939843,
+              "bias": -1.6280102374403405,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 7,
+              "eligible": 15,
+              "mae": 1.727624817947105,
+              "bias": -1.2309274422816334,
+              "hits": 1
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 11,
+            "emittedOnT90Controls": {
+              "detenida": 16,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "difference": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 47,
+              "cruce sin confirmar": 1
+            },
+            "versusSameCut": {
+              "n": 24,
+              "eligible": 24,
+              "mae": 2.458248240637604,
+              "bias": -2.4140445012477962,
+              "hits": 3
+            },
+            "versusT90": {
+              "n": 24,
+              "eligible": 24,
+              "mae": 2.458248240637604,
+              "bias": -2.4140445012477962,
+              "hits": 3
+            },
+            "slowT90": {
+              "n": 15,
+              "eligible": 15,
+              "mae": 2.6036895144608847,
+              "bias": -2.5481727660511826,
+              "hits": 1
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 23,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 44,
+              "fuera de ventana": 2,
+              "cruce sin confirmar": 2
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 9,
+              "mae": 2.48384013782846,
+              "bias": -2.48384013782846,
+              "hits": 1
+            },
+            "versusT90": {
+              "n": 22,
+              "eligible": 24,
+              "mae": 1.6830136936925366,
+              "bias": -1.2281386792866353,
+              "hits": 5
+            },
+            "slowT90": {
+              "n": 14,
+              "eligible": 15,
+              "mae": 1.8004950007590115,
+              "bias": -1.2720193464839957,
+              "hits": 3
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 13,
+            "emittedOnT90Controls": {
+              "detenida": 22,
+              "nula": 0
+            }
+          }
+        }
+      },
+      "minusGreen": {
+        "confirmado": {
+          "90.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 42,
+              "fuera de ventana": 2,
+              "sin ajuste interior": 2,
+              "sentido inverso": 2
+            },
+            "versusSameCut": {
+              "n": 21,
+              "eligible": 24,
+              "mae": 2.277305241024135,
+              "bias": -2.277305241024135,
+              "hits": 1
+            },
+            "versusT90": {
+              "n": 21,
+              "eligible": 24,
+              "mae": 2.277305241024135,
+              "bias": -2.277305241024135,
+              "hits": 1
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 2.001923754554003,
+              "bias": -2.001923754554003,
+              "hits": 1
+            },
+            "crossingUnobserved": 0,
+            "emittedWhenUnobserved": 0,
+            "emittedOnT90Controls": {
+              "detenida": 21,
+              "nula": 0
+            }
+          },
+          "95.0": {
+            "files": 48,
+            "reasons": {
+              "admitida": 42,
+              "fuera de ventana": 2,
+              "sin ajuste interior": 2,
+              "sentido inverso": 2
+            },
+            "versusSameCut": {
+              "n": 9,
+              "eligible": 9,
+              "mae": 2.261029929133824,
+              "bias": -2.261029929133824,
+              "hits": 0
+            },
+            "versusT90": {
+              "n": 21,
+              "eligible": 24,
+              "mae": 1.2294477964679642,
+              "bias": -0.8441646488486987,
+              "hits": 7
+            },
+            "slowT90": {
+              "n": 12,
+              "eligible": 15,
+              "mae": 1.0781022001788572,
+              "bias": -0.48230138427595154,
+              "hits": 3
+            },
+            "crossingUnobserved": 15,
+            "emittedWhenUnobserved": 12,
+            "emittedOnT90Controls": {
+              "detenida": 21,
+              "nula": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "direction": {
+    "llega": {
+      "n": 48,
+      "medianRGB": [
+        -7.126083991641067,
+        -26.340278033820944,
+        -20.684543017951796
+      ],
+      "decliningRGB": [
+        41,
+        45,
+        45
+      ]
+    },
+    "detenida": {
+      "n": 48,
+      "medianRGB": [
+        -6.579526089000069,
+        -23.956266893659304,
+        -19.214503759267373
+      ],
+      "decliningRGB": [
+        39,
+        44,
+        44
+      ]
+    },
+    "nula": {
+      "n": 48,
+      "medianRGB": [
+        -0.6852353829105198,
+        -2.117353924602085,
+        -1.9517535903826655
+      ],
+      "decliningRGB": [
+        29,
+        34,
+        31
+      ]
+    }
+  },
+  "idealCurves": {
+    "hill": {
+      "85.0": {
+        "curves": 8,
+        "n": 8,
+        "eligible": 8,
+        "mae": 0.7663262164496394,
+        "bias": 0.1405356444921699,
+        "hits": 4
+      },
+      "88.5": {
+        "curves": 8,
+        "n": 8,
+        "eligible": 8,
+        "mae": 0.9400413832627175,
+        "bias": 0.15711419346859132,
+        "hits": 2
+      },
+      "90.0": {
+        "curves": 8,
+        "n": 8,
+        "eligible": 8,
+        "mae": 1.031899144886732,
+        "bias": 0.1445407637373145,
+        "hits": 2
+      },
+      "95.0": {
+        "curves": 8,
+        "n": 4,
+        "eligible": 4,
+        "mae": 1.52497248305446,
+        "bias": -1.52497248305446,
+        "hits": 0
+      }
+    },
+    "doble": {
+      "85.0": {
+        "curves": 8,
+        "n": 8,
+        "eligible": 8,
+        "mae": 1.4698790821953802,
+        "bias": -1.4698790821953802,
+        "hits": 1
+      },
+      "88.5": {
+        "curves": 8,
+        "n": 8,
+        "eligible": 8,
+        "mae": 2.0105248991391633,
+        "bias": -2.0105248991391633,
+        "hits": 0
+      },
+      "90.0": {
+        "curves": 8,
+        "n": 8,
+        "eligible": 8,
+        "mae": 2.295683624444429,
+        "bias": -2.295683624444429,
+        "hits": 0
+      },
+      "95.0": {
+        "curves": 8,
+        "n": 3,
+        "eligible": 3,
+        "mae": 2.713482718490592,
+        "bias": -2.713482718490592,
+        "hits": 0
+      }
+    }
+  }
+}

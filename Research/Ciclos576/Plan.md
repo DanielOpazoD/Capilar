@@ -1,0 +1,11 @@
+# Capilar 576–580 · Protocolo inicial
+
+La pregunta es si hay evidencia de que el tejido comprimido alcanzó el T90 **dentro de los primeros 8 s**. El origen es la retirada programada. Jamás convertir una abstención en una prolongación. Separar el tiempo estimado del tiempo al cual se pudo confirmar. Evaluar una vez al segundo 8 y, en una segunda modalidad, al segundo 10 sin admitir cruces posteriores a 8. Medir la diferencia y comprobar también si cambian las cifras ya dadas.
+
+1. 576. Auditar el historial y aislar los límites de la regla anterior con curvas ideales, dos clases de movimiento y negativos emparejados. Incorporar la cola manteniendo el prefijo intacto.
+2. 577. Entrenar con secuencias simuladas en GPU. Comparar varias representaciones, un reloj de 8 s y una confirmación retrospectiva. Evaluar la distribución temporal del cambio y la consistencia espacial, incluidos casos donde el ángulo no ayuda.
+3. 578. Construir un reloj físico que pueda trabajar sin exigir excitación angular en cámara estable.
+4. 579. Comparar y combinar solo con calibración independiente. Prohibido modificar tiempos ya emitidos al recibir datos de confirmación. Cerrar las decisiones antes de abrir los resultados de examen. Conservar el comparador 574 sin modificar.
+5. 580. Comparar en nuevas familias de señales, otra distribución de ruido y escenas programadas de 1080p que pasen por Swift. Conservar controles imposibles y fallos del capturador. No sumar porcentajes de bancos heterogéneos. Medir el desacuerdo entre sensores y la transferencia por fases.
+
+Reportar por archivo la cifra, cobertura entre llegadas, error absoluto medio condicional, aciertos con error estrictamente inferior a medio segundo, fallos de 6–8 y 7,5–8 s, falsos en controles, anticipaciones en pendientes y cifras que se ganaron y perdieron. No promover ante ningún falso nuevo, anticipación nueva o falta de transferencia a cuadros. El protocolo es instrumental. La sincronización física del dispositivo y los resultados en humanos requieren pruebas independientes. No utilizar videos privados ni la reserva 2.1.5. Las cifras de 574 en la literatura interna son de bancos anteriores y se vuelven a medir en los nuevos.

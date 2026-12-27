@@ -1,0 +1,7 @@
+# Capilar 49 · Réplica de la intervención de cámara
+
+En el examen hubo una pareja de MP4 indistinguibles con verdades opuestas. El estudio posterior en 960 de esos casos encontró 68 → 101 aciertos y 3 → 0 falsos al reducir la compresión, con pérdidas individuales. Esta asociación requiere verificación independiente.
+
+Se fijan 144 manos nuevas, 1506001 a 1506144. Cada una presenta cinco casos del generador sensor. Hay una recuperación con cámara adaptativa, su pareja con barrido luminoso, una reanudación, una detención al 89 % y un control sin blanqueamiento con reflejo. Se bifurcan los píxeles de cada caso antes de codificar con H.264, una vez con la distribución original y otra con CRF 12. Son 720 escenas y 1.440 MP4. No se vuelven a ajustar los modelos ni los umbrales. Las dos calidades llegan por separado al lector, sin fusión ni elección posterior de la mejor cifra.
+
+Contraste principal emparejado por mano entre las dos codificaciones con 49. Comparar aciertos a <0,50 s, cobertura, falsos individuales nuevos y evitados, tiempo de respuesta, error común, errores por escenario y coste en bytes. Como controles, comparar 48T y 49 dentro de cada calidad y verificar el mismo punto de corte mediante los MP4 truncados. Para recomendar una modalidad de captura en el laboratorio se pide más cobertura y aciertos, error común sin deterioro y ningún falso nuevo. Con pérdidas individuales no se fuerza un cambio automático de modalidad. No se extrapolan parámetros a la cámara de un teléfono real.

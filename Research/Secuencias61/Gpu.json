@@ -1,0 +1,332 @@
+{
+  "build": 441.553669,
+  "stages": [
+    {
+      "phase": "pre",
+      "jobs": 3,
+      "seconds": 91.270283,
+      "client": 205.7555543340277,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.15.0+cu132",
+      "models": [
+        {
+          "name": "pre0-0.npz",
+          "seed": 61701,
+          "aug": 0,
+          "pre": false,
+          "steps": 6144,
+          "seen": 786432,
+          "seconds": 50.742194228,
+          "peak": 343888384,
+          "sha256": "f43a7c894b37d3870912f5024e3b1c5a5d019682d879d1c0941a6a1fd6e6b248"
+        },
+        {
+          "name": "pre1-0.npz",
+          "seed": 61702,
+          "aug": 0,
+          "pre": false,
+          "steps": 6144,
+          "seen": 786432,
+          "seconds": 58.336919191999996,
+          "peak": 381735936,
+          "sha256": "b52bbec9d4f76c6bd43263cd260c3bb39a94cb2764a13bb23e11ec1d1f1b15c6"
+        },
+        {
+          "name": "pre2-0.npz",
+          "seed": 61703,
+          "aug": 0,
+          "pre": false,
+          "steps": 6144,
+          "seen": 786432,
+          "seconds": 57.280079824999994,
+          "peak": 381735936,
+          "sha256": "aa70947d1f64d833eb20bda384652a73c998022de97c6f58608791b4d33a311b"
+        }
+      ],
+      "readings": 2359296,
+      "longest": 58.336919191999996
+    },
+    {
+      "phase": "par",
+      "jobs": 3,
+      "seconds": 190.992448,
+      "client": 216.81023662514053,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.15.0+cu132",
+      "models": [
+        {
+          "name": "par0-0.npz",
+          "seed": 61881,
+          "steps": 16384,
+          "seen": 2097152,
+          "seconds": 115.50134478499999,
+          "peak": 351752704,
+          "sha256": "3a4fd612ebe60cebe40b44192645846527ab223b76333775268c010d06e0a1e0"
+        },
+        {
+          "name": "par1-0.npz",
+          "seed": 61882,
+          "steps": 16384,
+          "seen": 2097152,
+          "seconds": 148.988680016,
+          "peak": 388027392,
+          "sha256": "8e39d2fce48bf03865858fe3a36d8df7d81b1301add46b0c48bbb652c0a43f61"
+        },
+        {
+          "name": "par2-0.npz",
+          "seed": 61883,
+          "steps": 16384,
+          "seen": 2097152,
+          "seconds": 139.31947162400002,
+          "peak": 388027392,
+          "sha256": "80de254d449560657633302ac53e9b92a1ccfc8f3be6c399381aa98cac6630fb"
+        }
+      ],
+      "readings": 6291456,
+      "longest": 148.988680016
+    },
+    {
+      "phase": "fin",
+      "jobs": 3,
+      "seconds": 128.981408,
+      "client": 139.7914562500082,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.15.0+cu132",
+      "models": [
+        {
+          "name": "fin0-0.npz",
+          "seed": 61801,
+          "aug": 0,
+          "pre": false,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 23.230128692999997,
+          "peak": 525306368,
+          "sha256": "778e7da8326927f609e6b1b3bc1065299c261224b4b94aff20db7098e769c3c9"
+        },
+        {
+          "name": "fin0-1.npz",
+          "seed": 61811,
+          "aug": 0,
+          "pre": true,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 13.861984438999997,
+          "peak": 525306368,
+          "sha256": "50f64f6652efd5d9916f2e66fbb3c26a2c166428355871a6fdd701b308fd6d66"
+        },
+        {
+          "name": "fin0-2.npz",
+          "seed": 61821,
+          "aug": 2,
+          "pre": false,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 14.681981685000004,
+          "peak": 525306368,
+          "sha256": "2a585cc1fd238d966462db6c35dc6c1a3665af819c2f3df457a44dcbddc2592c"
+        },
+        {
+          "name": "fin0-3.npz",
+          "seed": 61831,
+          "aug": 2,
+          "pre": true,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 14.689549904000003,
+          "peak": 525306368,
+          "sha256": "aba6efce44503bee940253021e5940a177c38bae47e5ded61dd629f2359e5c9e"
+        },
+        {
+          "name": "fin1-0.npz",
+          "seed": 61802,
+          "aug": 0,
+          "pre": false,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 27.020455621000004,
+          "peak": 559483904,
+          "sha256": "89a8e1df39309f882545f87d43f01be5b51ef548cab28d481f70ed76211b26d8"
+        },
+        {
+          "name": "fin1-1.npz",
+          "seed": 61812,
+          "aug": 0,
+          "pre": true,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 16.749197171999995,
+          "peak": 559483904,
+          "sha256": "53e283bbee6b312e998fe3def2aea95b93c00841648a899b1703f7a2a572a2d4"
+        },
+        {
+          "name": "fin1-2.npz",
+          "seed": 61822,
+          "aug": 2,
+          "pre": false,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 18.575855670000003,
+          "peak": 559483904,
+          "sha256": "43400b841ee88348d8b210c1de32e5ac55982caa4cab7c7c468c4907721d06d7"
+        },
+        {
+          "name": "fin1-3.npz",
+          "seed": 61832,
+          "aug": 2,
+          "pre": true,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 18.639039952000005,
+          "peak": 559483904,
+          "sha256": "db539348f4e312ae8b90d0b397e753c7ab3238e960cfe47bae29a6d62be7e77e"
+        },
+        {
+          "name": "fin2-0.npz",
+          "seed": 61803,
+          "aug": 0,
+          "pre": false,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 31.918430337,
+          "peak": 560532480,
+          "sha256": "0b8f8a7f34edaba83dd2af380eda6d4d0acf51c1b521fa528932b65d6a879303"
+        },
+        {
+          "name": "fin2-1.npz",
+          "seed": 61813,
+          "aug": 0,
+          "pre": true,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 18.840055139999997,
+          "peak": 560532480,
+          "sha256": "1589a0364755a6898dbdfdb1a974f55689805fa72855b083e6cca37cca51d444"
+        },
+        {
+          "name": "fin2-2.npz",
+          "seed": 61823,
+          "aug": 2,
+          "pre": false,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 18.475469151,
+          "peak": 560532480,
+          "sha256": "586967ce0ab2a2e667e6e0d7726e8c33d823c079bc356ce5163e202c2f3f6ac8"
+        },
+        {
+          "name": "fin2-3.npz",
+          "seed": 61833,
+          "aug": 2,
+          "pre": true,
+          "steps": 2600,
+          "seen": 332800,
+          "seconds": 18.38033855900001,
+          "peak": 560532480,
+          "sha256": "4a7eb0754725012e92a3ab7ab8de907e121f7d85b9d0ef19b863f48dbf5b841e"
+        }
+      ],
+      "readings": 3993600,
+      "longest": 87.614293187
+    },
+    {
+      "phase": "duo",
+      "jobs": 3,
+      "seconds": 176.793154,
+      "client": 190.58611837518401,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "torch": "2.15.0+cu132",
+      "models": [
+        {
+          "name": "duo0-0.npz",
+          "seed": 61940,
+          "steps": 1800,
+          "seen": 230400,
+          "synthetic": 0.0,
+          "seconds": 22.566266959999997,
+          "peak": 540647936,
+          "sha256": "ca99fc65d2b5b5cc289b673d81906eb9cec7334a1502d5fefb5d3659bd731a23"
+        },
+        {
+          "name": "duo0-1.npz",
+          "seed": 61950,
+          "steps": 6144,
+          "seen": 786432,
+          "synthetic": 0.625,
+          "seconds": 41.541460226,
+          "peak": 544145408,
+          "sha256": "cf004064b2612ec2103807b2cb05ea8c128088cbb4b187b2133a6b6413a4e57e"
+        },
+        {
+          "name": "duo1-0.npz",
+          "seed": 61941,
+          "steps": 1800,
+          "seen": 230400,
+          "synthetic": 0.0,
+          "seconds": 25.952063492999997,
+          "peak": 576398336,
+          "sha256": "7c1bd13a1ee3b0857d06b46cd04a1984827369cf43095f99c19225acd1a6e12d"
+        },
+        {
+          "name": "duo1-1.npz",
+          "seed": 61951,
+          "steps": 6144,
+          "seen": 786432,
+          "synthetic": 0.625,
+          "seconds": 52.316030262999995,
+          "peak": 580253184,
+          "sha256": "c50535e7064cdbeeedc56e1c9c24f828bb319f1dad6ab780535160a910a9bcb9"
+        },
+        {
+          "name": "duo2-0.npz",
+          "seed": 61942,
+          "steps": 1800,
+          "seen": 230400,
+          "synthetic": 0.0,
+          "seconds": 25.740941467,
+          "peak": 576922624,
+          "sha256": "62ac5edff85f142a7e4c8300f6c91252312e3f4aeeca3e7a03c81c5ad1995e89"
+        },
+        {
+          "name": "duo2-1.npz",
+          "seed": 61952,
+          "steps": 6144,
+          "seen": 786432,
+          "synthetic": 0.625,
+          "seconds": 50.04205768799999,
+          "peak": 580777472,
+          "sha256": "a99c963e62f2b86e45155199dc2f5255d418eaf164f7c090d3b118836bc5aa30"
+        }
+      ],
+      "readings": 3050496,
+      "longest": 78.26809375599998
+    }
+  ],
+  "mac": {
+    "device": "mps",
+    "torch": "2.15.0",
+    "batch": 128,
+    "history": [
+      {
+        "step": 8,
+        "loss": 4.2919602394104,
+        "seconds": 8.301515667000785,
+        "rate": 123.35096879603385
+      },
+      {
+        "step": 40,
+        "loss": 3.936891555786133,
+        "seconds": 2.6922143332194537,
+        "rate": 1521.424185830645
+      }
+    ]
+  },
+  "gpuRate": 19529.198698096498,
+  "macRate": 1521.424185830645,
+  "factor": 12.836130041822774,
+  "seen": 15694848,
+  "frames": 1004470272,
+  "cloudRunUSD": 1.9995615782477625,
+  "buildUSD": 0.0441553669,
+  "estimateUSD": 2.0437169451477626
+}

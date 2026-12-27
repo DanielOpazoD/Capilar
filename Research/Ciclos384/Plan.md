@@ -1,0 +1,13 @@
+# Protocolo prospectivo 384–388
+
+El T90 se cuenta desde la primera retirada del operador. Los eventos desde 8 s se comunican como categoría tras confirmar el cruce. Se conserva el rechazo de recuperaciones detenidas y de las imágenes sin evidencia suficiente. El lector es retrospectivo. Las 6.944 observaciones hasta 382 quedan abiertas. Los recortes de una misma mano no se consideran sujetos independientes.
+
+1. Entrenar redes con pares de la misma mano y escena en los que se modifica la recuperación manteniendo el resto de la representación. Incorporar el orden relativo a la pérdida, sin necesidad de la otra película durante la inferencia.
+2. Probar si se recupera información tras la compresión en pares previos donde se conoce la señal a la entrada del codificador.
+3. Contrastar captura directa con señal decodificada, indicando cuándo los datos solo permiten un piloto simulado.
+4. Aprender si la cinética tiene dos componentes y especializar el reloj. Comparar con y sin entrenamiento por pares, con y sin especialización, sobre las mismas entradas e inicializaciones.
+5. Cuantificar la información disponible para decidir. Fijar candidato, referencias y pruebas antes de abrir los resultados. Constatar por separado las pérdidas por captura, seguimiento y decisión. Las propuestas 2 y 3 se evalúan como métodos de adquisición, fuera de la decisión sobre los MP4 nuevos.
+
+Datos de aprendizaje con curva hasta 376, comprobación de época y calibración con las manos de 382 divididas por paridad. Excluir duplicados por huella y perfiles inválidos del aprendizaje. Conservar todos los intentos de evaluación. La inferencia por archivo no usa etiquetas, semillas, pares, familia verdadera ni información de otros ejemplos.
+
+La principal contiene 40 manos simuladas nuevas en dos series (30401001–30401020 y 30402001–30402020), 640 videos. La prueba de estrés contiene 100 manos más (30404001–30404100) y 200 videos con luz descendente. Se permite producir imágenes, perfiles y lecturas históricas antes del sello. No seleccionar reglas con estos ejemplos. La referencia de investigación sigue siendo 376 y se informan también 334R, 364, 370R y 382. El criterio de cambio exige, en los casos ≥6 s de la principal, más cifras, más aciertos puntuales y menor error absoluto medio que 376. Cada serie debe evitar cualquier alarma nueva por archivo (control o anticipación) y cualquier confusión nueva de lado de 8 s frente a cada referencia. Informar las diferencias en cifras comunes, estabilidad por mano y aciertos con error <0,5 s y categoría correcta. Mantener fuera la reserva 2.1.5 y el motor de la aplicación.

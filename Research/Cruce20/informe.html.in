@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Resultados de los dos ensayos</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f6f7f3;color:#152e32}
+main{max-width:960px;margin:auto;padding:40px 20px 64px}header{display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap;border-bottom:1px solid #bbcbc9;padding-bottom:14px;color:#086456;font-weight:650}
+h1{letter-spacing:-.04em;font-size:clamp(28px,5vw,42px);line-height:1.13;margin:30px 0 12px}h2{font-size:21px;margin-top:30px}p{max-width:76ch}
+label{display:block;font-size:14px;font-weight:650}select{font:inherit;display:block;min-height:44px;margin-top:4px;border-radius:7px;background:#fff;color:#183f40;border:1px solid #a9bfba;padding:6px 12px;max-width:100%}
+section{display:flex;flex-wrap:wrap;gap:15px 28px;margin:24px 0}
+#numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:1px;background:#2c5655;color:#effdfa}
+article{background:#103b3b;padding:16px;font-size:14px}strong{font-size:25px;display:block;font-weight:580;color:#9debd8}
+div{overflow-x:auto}table{border-collapse:collapse;width:100%;background:white}td,th{padding:11px 12px;text-align:right;border-bottom:1px solid #d8e2e0;font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{font-size:14px;color:#445d5d}tbody tr:nth-child(3){background:#dff2ea;color:#054f46;font-weight:640}aside{border-left:4px solid #bd6c2c;padding:8px 16px;background:#fff4e6;margin:20px 0}small{display:block;color:#425b5a;margin:12px 0}
+</style>
+<main>
+<header><span>Capilar · Pruebas locales</span><span>15 dic 2026 · Simulación</span></header>
+<h1>¿En cuántos videos acierta Capilar?</h1>
+<p>Se cuenta un acierto cuando la app ofrece una cifra de T90 y su error absoluto es menor de 0,50 s. Un intervalo indica que detectó recuperación, pero evitó dar una cifra única.</p>
+<section>
+<label>Ensayo<select id="lot"><option value="ambos">Ambos lotes</option><option value="0">Primer lote</option><option value="1">Segundo lote</option></select></label>
+<label>Videos<select id="group">
+<option value="original">Todos los originales</option>
+<optgroup label="Originales por duración del T90">
+<option value="duracion/&lt;3">Menos de 3 s</option><option value="duracion/3–&lt;5">3 a menos de 5 s</option>
+<option value="duracion/5–&lt;7">5 a menos de 7 s</option><option value="duracion/≥7">7 s o más</option></optgroup>
+<optgroup label="Originales por escena">
+<option value="operador/con">Con guante</option><option value="operador/sin">Sin guante</option>
+<option value="dedos/varios">Varios dedos</option><option value="dedos/uno">Un dedo</option></optgroup>
+<optgroup label="Mismas escenas con y sin recodificación">
+<option value="pareado">Originales con copia</option>
+<option value="hevc">Copias HEVC</option><option value="h264">Copias H.264</option>
+<option value="hevc_moderada">HEVC moderada</option><option value="hevc_intensa">HEVC intensa</option>
+<option value="h264_moderada">H.264 moderada</option><option value="h264_intensa">H.264 intensa</option></optgroup>
+</select></label>
+</section>
+<div id="numbers" aria-live="polite"></div>
+<h2>Resultados sobre los mismos videos completos</h2>
+<div><table><thead><tr><th>Lectura</th><th>Cifras</th><th>Aciertos</th><th>Error ≥ 0,50 s</th><th>Error medio¹</th><th>Máximo</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>¹ Error absoluto medio de las cifras emitidas, en segundos. El máximo contempla también el redondeo de pantalla. La fila de adiciones ya está incluida en la revisión actual.</small>
+<p id="controls"></p>
+<aside>Las pruebas son sintéticas. El objetivo de medio segundo no garantiza la exactitud de una grabación real. El resultado principal sigue igual.</aside>
+<h2>Cómo comparar las fuentes</h2>
+<p>Selecciona «Originales con copia», «Copias HEVC» y «Copias H.264» para ver las mismas maniobras. Los 1.600 originales y sus 1.600 copias representan 1.600 escenas distintas. El segundo lote cambió la resolución de salida y el nivel de compresión en la mitad de las copias.</p>
+<p>El primer lote ganó seis cifras en originales y ninguna en copias. El segundo ganó ocho en originales y una en HEVC, con un error de 0,475 s en esa copia. Ninguna copia con compresión intensa obtuvo una cifra en la revisión experimental.</p>
+</main>
+<script>
+const lots=/*RESULTADOS*/[];
+const el=id=>document.getElementById(id);
+const seconds=x=>x==null?'—':x.toFixed(3).replace('.',',')+' s';
+function update(){
+  const chosen=el('lot').value, group=el('group').value;
+  const data=lots.filter((_,i)=>chosen==='ambos'||i===Number(chosen)).map(l=>group.split('/').reduce((a,k)=>a[k],l));
+  const sum=f=>data.reduce((a,r)=>a+(f(r)??0),0);
+  const n=sum(r=>r.clases.completo), read=sum(r=>r.lecturas.completo);
+  const hit=sum(r=>r.despues.aciertos), issued=sum(r=>r.despues.n);
+  const pct=(100*hit/n).toFixed(1).replace('.',',')+' %';
+  el('numbers').innerHTML=[['Aciertos sobre el total',hit+' / '+n+' · '+pct],['Solo intervalo',read-issued],['Sin lectura',n-read]].map(([s,v])=>'<article>'+s+'<strong>'+v+'</strong></article>').join('');
+  el('rows').innerHTML=[['principal','Principal'],['antes','Revisión anterior'],['despues','Revisión actual'],['extra','Solo adiciones']].map(([k,label])=>{
+    const m=sum(r=>r[k].n);
+    const mae=m?sum(r=>r[k].mae*r[k].n)/m:null;
+    const worst=m?Math.max(...data.map(r=>r[k].maximo??0)):null;
+    return '<tr><th scope="row">'+label+'</th>'+[m,sum(r=>r[k].aciertos),sum(r=>r[k].fallos),seconds(mae),seconds(worst)].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  }).join('');
+  const neg=sum(r=>r.clases.control),fp=sum(r=>r.despues.controles), cut=sum(r=>r.clases.corte);
+  el('controls').textContent=neg?'En '+neg+' controles hubo '+fp+' cifras y '+(sum(r=>r.lecturas.control)-fp)+' intervalos. En '+cut+' tomas cortadas hubo '+sum(r=>r.despues.cortes)+' cifras.':'La selección por característica incluye solo videos completos. Para revisar los controles, selecciona una fuente de video.';
+}
+el('lot').onchange=el('group').onchange=update;
+update();
+</script>
+</html>

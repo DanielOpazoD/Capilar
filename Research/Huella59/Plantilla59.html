@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 59 · Huella de compresión</title>
+<style>
+:root{--ink:#142e3d;--soft:#526b76;--line:#d8e4e5;--green:#006e65;--amber:#bd5e18;--sea:#e4f3ef}
+*{box-sizing:border-box}body{margin:0;background:#f2f6f6;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:0 28px 24px}
+header,.line,.filters,.slider,.legend,nav,.meter{display:flex;align-items:center;gap:12px}
+header,.line,.filters,.meter{justify-content:space-between}header{height:69px;border-bottom:1px solid #d2dfe0}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:720;letter-spacing:-.6px}
+header small{color:var(--soft);font-weight:550}h1{font-size:clamp(26px,3.3vw,37px);letter-spacing:-1.5px;margin:22px 0 2px;line-height:1.2}
+p{margin:0;color:var(--soft)}button,select{background:white;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:600 14px/1.1 inherit;font-family:inherit;font-weight:590;font-size:14px;padding:10px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#589691}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #489ddd}
+button.active,#play{background:var(--green);color:white;border-color:var(--green)}
+nav{border:1px solid var(--line);padding:3px;background:white;border-radius:10px;gap:2px}nav button{border:1px solid transparent;padding:7px 13px}
+.filters{margin:21px auto 14px;flex-wrap:wrap}select{height:42px;max-width:100%;min-width:177px}
+#light{display:flex;align-items:center;gap:9px}#light i{display:block;width:29px;height:17px;background:#9cafb4;border-radius:19px;padding:3px}
+#light i:before{content:"";display:block;background:white;border-radius:100%;width:11px;height:11px}#light[aria-pressed=true] i{background:var(--green)}#light[aria-pressed=true] i:before{margin-left:auto}
+.surface{border-radius:17px;border:1px solid var(--line);background:#fff;overflow:hidden}
+.lab{display:grid;grid-template-columns:220px minmax(0,1fr);padding:21px 23px 16px;gap:28px}
+#frame{display:block;width:100%;aspect-ratio:9/16;background:#10232f;border-radius:11px}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:11px}
+#dots{padding:8px 10px;width:100%;color:var(--green);font-size:13px}aside p{font-size:12px;text-align:center}
+.grids{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}figure{margin:0;min-width:0}
+figcaption{font-weight:650;font-size:14px;margin:0 0 10px}
+figure canvas{width:100%;max-width:160px;display:block;margin:auto}
+.legend{justify-content:center;font-size:12px;color:var(--soft);gap:9px;margin:13px 0}
+.scale{width:150px;height:9px;background:linear-gradient(90deg,#eff5f4,#8cd1bb,#198477,#073c4c);border-radius:5px}
+.chart{border-top:1px solid var(--line);padding-top:15px}
+.meter{flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.meter strong{font-size:15px;letter-spacing:-.2px}.meter span{display:inline-flex;align-items:center;font-size:13px;gap:5px;font-weight:560}
+.meter span:before{content:"";width:18px;border-top:3px solid var(--green)}.meter span:last-child:before{border-top:3px dashed var(--amber)}
+.meter b{font-size:17px;color:var(--green)}.meter span:last-child b{color:#ac5110}
+#graph{width:100%;height:151px;cursor:crosshair;display:block}
+#status{font-size:13px;min-height:19px;margin-top:3px}
+.slider{padding:17px 23px;border-top:1px solid var(--line);background:#f9fbfb}
+#play{width:125px}input{min-width:50px;width:100%;accent-color:var(--green);cursor:pointer}
+output{font-weight:650;min-width:60px;text-align:right}
+footer{margin-top:14px;color:var(--soft);font-size:13px}
+footer summary{font-weight:650;color:var(--ink);cursor:pointer;margin-bottom:7px}
+footer p{max-width:880px;margin-bottom:9px}.note{margin-top:11px;font-size:12px}
+@media(max-width:830px){.lab{grid-template-columns:175px minmax(0,1fr);gap:15px;padding:16px}aside{justify-content:start}.meter strong{width:100%}nav{order:3}figcaption{font-size:13px}main{padding:0 16px 24px}.meter{gap:13px}}
+@media(max-width:660px){main{padding:0 12px 20px}header{height:55px}.brand{font-size:17px}header small{font-size:11px}.lab{display:block;padding:12px}.filters{gap:7px}nav{width:100%;justify-content:space-between}nav button{padding:8px 5px;font-size:12px;flex:1}select,#light{padding:8px;font-size:12px}select{min-width:0}aside{display:grid;grid-template-columns:110px auto;align-content:center;align-items:center;margin:0 0 16px;gap:10px 17px}#frame{grid-row:span 2;max-height:193px}aside p{align-self:end}#dots{align-self:start}figcaption{font-size:12px;line-height:1.2}.meter span{font-size:12px} #play{width:auto;font-size:12px}.slider{padding:10px;gap:6px}.slider button{padding:9px}.meter{gap:8px}.meter b{font-size:14px}.grids{gap:8px}.legend{font-size:11px}.scale{width:90px}output{font-size:13px;min-width:47px}}
+</style>
+<main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#006e65"/><path d="M6 21h3c6 0 3-11 10-11h7" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg>Capilar 59</div><small>Laboratorio &nbsp;·&nbsp; Video simulado</small></header>
+<h1>¿Cuánto queda de la huella?</h1>
+<p>Desplaza la compresión y compara lo que reconstruye la red con el cambio de color programado.</p>
+<div class="filters">
+<select id="hand" aria-label="Mano simulada"><option value="1608002">01 · Recuperación lenta</option><option value="1608024">02 · Recuperación rápida</option><option value="1608018">03 · Señal difícil</option><option value="1608025">04 · Otra cámara</option></select>
+<nav aria-label="Posición de la compresión"><button>Izquierda</button><button>Centro</button><button>Derecha</button><button>Sin huella</button></nav>
+<button id="light" aria-pressed="false"><i></i>Luz móvil</button></div>
+<section class="surface">
+<div class="lab">
+<aside><canvas id="frame" width="450" height="800" aria-label="Video con el seguimiento de 25 zonas del pulpejo"></canvas>
+<p id="info"></p><button id="dots" aria-pressed="true">Ocultar los 25 puntos</button></aside>
+<article>
+<div class="grids">
+<figure><figcaption>Huella inicial estimada</figcaption><canvas id="first" width="360" height="360" aria-label="Huella en la retirada"></canvas></figure>
+<figure><figcaption>Remanente estimado</figcaption><canvas id="live" width="360" height="360" aria-label="Huella que persiste"></canvas></figure>
+<figure><figcaption>Remanente simulado</figcaption><canvas id="truth" width="360" height="360" aria-label="Referencia conocida"></canvas></figure>
+</div>
+<div class="legend">Sin cambio <i class="scale"></i> Máximo contraste</div>
+<div class="chart">
+<div class="meter"><strong>Huella que persiste</strong><span>Capilar <b id="est"></b></span><span>Simulador <b id="ref"></b></span></div>
+<canvas id="graph" aria-label="Persistencia durante los diez segundos desde la retirada"></canvas>
+<p id="status" aria-live="polite"></p></div>
+</article>
+</div>
+<div class="slider"><button id="play">Reproducir</button><button id="minus" aria-label="Retroceder una muestra">−</button>
+<input id="time" type="range" min="0" max="45" step="1" value="9" aria-label="Tiempo desde la retirada">
+<button id="plus" aria-label="Avanzar una muestra">+</button><output id="now" for="time"></output></div>
+</section>
+<footer><details><summary>Cómo interpretar los colores y el tiempo</summary>
+<p>El primer mapa estima la distribución del blanqueamiento al comenzar la retirada. Los dos siguientes muestran lo que queda en el instante elegido. Todos usan la misma escala de intensidad local. Los puntos corresponden a parches seguidos en el video.</p>
+<p>El porcentaje mide cuánto del patrón original se conserva. Se calcula proyectando la huella de cada instante sobre la inicial. Si el simulador no produjo huella, el porcentaje carece de referencia. Cualquier zona verde en ese control es una respuesta espuria de la red.</p>
+<p>La gráfica usa la secuencia completa de 46 muestras disponible en la visita. Mover el control recorre una reconstrucción retrospectiva. La línea del 10 % sirve de orientación y su cruce no autoriza el T90. El T90 programado describe el cambio global del simulador.</p></details>
+<p class="note">Cuatro manos seleccionadas para mostrar aciertos y fallos. Las imágenes y los valores son sintéticos. Solo investigación, sin validación clínica.</p></footer>
+</main>
+<script>
+const scenarios=/*DATOS*/[], $=id=>document.getElementById(id), movie=document.createElement('video')
+let slot=0,lit=false,dots=true,current,timer=null,idx=9
+const fmt=(v,d=2)=>v.toFixed(d).replace('.',','), pct=v=>fmt(100*v,1)+' %'
+const palette=[[239,245,244],[140,209,187],[25,132,119],[7,60,76]]
+function color(v){
+ const z=Math.max(0,Math.min(3,v*3)),k=Math.min(2,Math.floor(z))
+ return 'rgb('+palette[k].map((a,i)=>Math.round(a+(palette[k+1][i]-a)*(z-k))).join(',')+')'
+}
+function map(id,values){
+ const c=$(id).getContext('2d')
+ c.clearRect(0,0,360,360)
+ values.forEach((v,i)=>{c.fillStyle=color(v);c.beginPath();c.roundRect(i%5*72+2,Math.floor(i/5)*72+2,68,68,11);c.fill()})
+}
+function drawFrame(){
+ if(!current||movie.readyState<2||movie.seeking)return
+ const c=$('frame').getContext('2d')
+ c.drawImage(movie,0,0,450,800)
+ if(!dots)return
+ const t=current.t[idx]
+ const [,dx,dy]=current.motion.reduce((a,b)=>Math.abs(a[0]-t)<Math.abs(b[0]-t)?a:b)
+ current.pts.forEach(([x,y],j)=>{
+   c.beginPath();c.arc((x+dx+.5)*5,(y+dy+.5)*5,5.8,0,2*Math.PI)
+   c.fillStyle=color(current.maps[idx][j]);c.fill();c.strokeStyle='#0a3546';c.lineWidth=1.7;c.stroke()
+ })
+}
+function graph(){
+ const cv=$('graph'), w=cv.clientWidth,h=cv.clientHeight,c=cv.getContext('2d')
+ cv.width=w*2;cv.height=h*2;c.scale(2,2)
+ const X=x=>40+(w-56)*x/10,Y=y=>10+(h-35)*(1-y)
+ c.font='12px -apple-system,BlinkMacSystemFont,Arial';c.textAlign='right'
+ for(const y of [1,.75,.50,.25,.1,0]){
+  c.fillStyle=y===.1?'#8d4b22':'#526b76';c.fillText((100*y)+'%',34,Y(y)+4)
+  c.strokeStyle=y===.1?'#c6ac93':'#e2ebeb';c.setLineDash(y===.1?[2,4]:[]);c.beginPath();c.moveTo(40,Y(y));c.lineTo(w-16,Y(y));c.stroke()
+ }
+ c.textAlign='center';c.fillStyle='#526b76'
+ for(let x=0;x<=10;x+=2)c.fillText(x+' s',X(x),h-4)
+ if(!current.target){c.fillStyle='#ffffffed';c.fillRect(40,30,w-54,70);c.fillStyle='#526b76';c.fillText('Sin huella de referencia',w/2+13,70);return}
+ const x=X(current.t[idx])
+ c.strokeStyle='#728b96';c.beginPath();c.moveTo(x,7);c.lineTo(x,h-25);c.stroke()
+ for(const [line,tone,dash] of [[current.ref,'#bd5e18',[6,4]],[current.rem,'#006e65',[]]]){
+  c.strokeStyle=tone;c.lineWidth=2.7;c.setLineDash(dash);c.beginPath()
+  line.forEach((v,i)=>c.lineTo(X(current.t[i]),Y(v)));c.stroke();c.setLineDash([])
+  c.fillStyle=tone;c.beginPath();c.arc(x,Y(line[idx]),4.6,0,2*Math.PI);c.fill();c.strokeStyle='white';c.lineWidth=1.5;c.stroke()
+ }
+}
+function to(i){
+ idx=Math.min(45,Math.max(0,Number(i)))
+ const t=current.t[idx]
+ $('time').value=idx;$('now').textContent=fmt(t)+' s'
+ map('first',current.origin);map('live',current.maps[idx]);map('truth',current.d[idx]);graph()
+ $('est').textContent=current.target?pct(current.rem[idx]):'—'
+ $('ref').textContent=current.target?pct(current.ref[idx]):'—'
+ $('status').textContent=current.target?'T90 programado de '+fmt(current.target)+' s. La curva es retrospectiva.':'Control sin blanqueamiento. Una mancha en la estimación indica un error.'
+ movie.currentTime=current.start+t
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function change(){
+ stop()
+ current=scenarios.find(r=>r.hand===Number($('hand').value)&&r.slot===(slot===3?6+Number(lit):slot+3*Number(lit)))
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.classList.toggle('active',j===slot);b.setAttribute('aria-pressed',j===slot)})
+ $('light').setAttribute('aria-pressed',lit)
+ $('info').textContent='Mano '+current.hand+' · '+current.fps+' fps'
+ movie.src='data:video/mp4;base64,'+current.source
+ movie.load();to(idx)
+}
+movie.muted=true;movie.playsInline=true;movie.onseeked=drawFrame;movie.onloadeddata=drawFrame
+$('hand').onchange=change
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{slot=i;change()})
+$('light').onclick=()=>{lit=!lit;change()}
+$('dots').onclick=()=>{dots=!dots;$('dots').setAttribute('aria-pressed',dots);$('dots').textContent=(dots?'Ocultar':'Mostrar')+' los 25 puntos';drawFrame()}
+$('play').onclick=()=>{
+ if(timer)return stop()
+ if(idx>=45)to(0)
+ $('play').textContent='Pausar'
+ timer=setInterval(()=>{if(!movie.seeking)to(idx+1);if(idx===45)stop()},1000*(current.t[1]-current.t[0]))
+}
+$('time').oninput=e=>{stop();to(e.target.value)}
+$('plus').onclick=()=>{stop();to(idx+1)}
+$('minus').onclick=()=>{stop();to(idx-1)}
+$('graph').onclick=e=>{stop();const t=10*(e.offsetX-40)/($('graph').clientWidth-56);to(Math.round(45*(t-current.t[0])/(current.t[45]-current.t[0])))}
+window.addEventListener('resize',graph)
+if(scenarios.length)change()
+</script></html>

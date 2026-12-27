@@ -1,0 +1,8 @@
+# Capilar 76 · Protocolo previo
+
+Se estudia el T90 del pulpejo comprimido desde el primer movimiento de retirada del operador. Se conserva el cierre de 9,90 s. Experimento de simulación aislado de la aplicación y de la reserva 2.1.5.
+
+1. Comparar con 74B y con la última regla experimental 75C. Conservar su hora de emisión para contar anticipos. Separar la estimación temporal del permiso de emitir.
+2. Entrenar solo en el banco sintético de aprendizaje, elegir épocas en verificación y desarrollar decisiones en control y ajuste. Probar iluminación de centro, periferia y falange, discriminación espacial de pares y selección de relojes por error, reforzando desacuerdos. Las variantes de una mano permanecen juntas. En inferencia se usa exclusivamente una película.
+3. Reservar desde 3.400.001 y 3.401.001 dos estratos de 100 manos y desde 3.410.001 y 3.411.001 dos de 60. Dos recuperaciones por mano, una de 1,25 a 6 s y otra de 6 a 9,5 s. Dos detenciones, un nulo y un activo. Aplicar pulso e imitación tempranos en una detención de cada mano y cuatro cambios tardíos sobre cuatro controles de una de cada cinco manos. Las variantes no son manos independientes.
+4. Fijar política y pesos por huella antes de puntuar los dos exámenes de 76. Medir por identidad el incremento de cobertura, aciertos estrictamente a menos de 0,50 s, fracción de aciertos y error medio absoluto. Exigir en ambos exámenes más cifras válidas y más aciertos, sin empeorar ni fracción ni error. No aceptar falsos nuevos en ningún bloque, incluidos los controles ópticos y el archivo anterior. Remuestrear por mano. Publicar fallos y abstenciones. El resultado no equivale a validación clínica.

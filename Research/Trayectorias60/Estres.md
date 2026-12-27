@@ -1,0 +1,5 @@
+# Comprobación adicional de deformación en MP4
+
+Definida antes de conocer la tabla del examen y sin modificar el motor. Se toman, por número de mano y sin elegir según el resultado, las primeras 32 manos de la serie principal y 16 de los tres finales. Las 480 escenas tendrán dos copias cada una, reprocesada sin deformación y reprocesada con deformación local suave tras la retirada. Se mantienen los tiempos de los fotogramas y el T90 programado. El movimiento se programa sin acceder al T90. El generador usa la posición del dedo solo para situar la deformación. El lector solo recibe el MP4.
+
+Evaluar los dos lectores sobre ambas copias. Medir el cambio absoluto del tiempo en las parejas donde ambos videos producen cifra válida, las altas y bajas de cobertura, los aciertos y los nuevos falsos. Las 960 tomas derivadas no aumentan el denominador de las pruebas independientes. Esta prueba examina la sensibilidad al remuestreo y al movimiento. Es una deformación de la imagen, sin cambiar la óptica ni recrear la mecánica de un dedo real.

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrón óptico 156 · Capilar</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#dedede;color:#132832;font-family:system-ui,sans-serif}
+  canvas{display:block;position:fixed;inset:0;height:100%;width:100%;z-index:-1}
+  header,footer{position:fixed;left:0;width:100%;text-align:center;padding:14px 16px}
+  header{top:0}
+  footer{bottom:0}
+  h1{font-size:clamp(19px,2.1vw,28px);margin:0;letter-spacing:-.035em}
+  p{margin:.38em auto;font-size:clamp(13px,1.35vw,16px);max-width:62ch;line-height:1.4}
+  .options{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+  select,button,label{font:inherit;padding:10px;border-radius:10px}
+  select{border:1px solid #93a5ab;background:#f8fafb;color:inherit}
+  button{background:#056a60;color:white;border:0;cursor:pointer;padding:12px 20px;font-weight:650}
+  input{accent-color:#056a60}
+  #status{font-weight:630}
+  [hidden]{display:none!important}
+  @media(max-height:540px){p{font-size:12px}header,footer{padding:4px}label,select,button{font-size:13px;padding:5px}h1{font-size:16px}}
+</style>
+<canvas id="display" aria-label="Disco de calibración con un punto central de inicio"></canvas>
+<header id="guide">
+  <h1>Capilar · Patrón óptico 156</h1>
+  <p>En el iPhone, abre Prueba de cámara y elige Patrón 156. Centra el anillo en el círculo y empieza a grabar antes de iniciar la prueba.</p>
+</header>
+<footer id="panel">
+  <p id="status" role="status">Ensayo de color en pantalla · Sin medición clínica</p>
+  <div class="options" id="options">
+    <select id="duration" aria-label="Recuperación del patrón">
+      <option value="1">T90 nominal de 1 s</option>
+      <option value="3">T90 nominal de 3 s</option>
+      <option value="6" selected>T90 nominal de 6 s</option>
+      <option value="7">T90 nominal de 7 s</option>
+      <option value="8">T90 nominal de 8 s</option>
+      <option value="static">Control · Color constante</option>
+      <option value="stop">Control · Se detiene al 89 %</option>
+      <option value="flash">Control · Destello breve</option>
+    </select>
+    <label><input type="checkbox" id="motion"> Mover el disco</label>
+    <button id="go">Iniciar patrón</button>
+  </div>
+  <button id="reset" hidden>Preparar otra toma</button>
+</footer>
+<script>
+'use strict';
+const byID = id => document.getElementById(id);
+const screenCanvas = byID('display'), context = screenCanvas.getContext('2d',{alpha:false});
+const select = byID('duration'), move = byID('motion'), statusText = byID('status');
+let began = null, origin = null, previous = null, worst = 0, running = false;
+function recovery(t, choice) {
+  if (choice === 'static' || t < -1.5) return 1;
+  if (t < 0) return 0;
+  if (choice === 'flash') return Number(t >= 1 && t < 1.3);
+  if (choice === 'stop') return Math.min(.89,1-Math.pow(10,-t/3));
+  return 1-Math.pow(10,-t/Number(choice));
+}
+function paint(t, moving, choice) {
+  const w = screenCanvas.width, h = screenCanvas.height;
+  const side = Math.min(w,h), radius=side*.17, shift = moving ? .068*side : 0;
+  const x=w/2+shift*Math.sin(t*1.8), y=h/2+shift*Math.cos(t*1.3);
+  const q=recovery(t,choice);
+  const color='rgb('+Math.round(166+24*q)+','+Math.round(154-56*q)+','+Math.round(138-19*q)+')';
+  context.fillStyle='#dedede';
+  context.fillRect(0,0,w,h);
+  function disc(scale,fill) {
+    context.fillStyle=fill;
+    context.beginPath();
+    context.arc(x,y,scale*radius,0,Math.PI*2);
+    context.fill();
+  }
+  disc(1,'#171717');
+  disc(.78,color);
+  disc(.12,t>=0?'#ededed':'#171717');
+}
+function prepare() {
+  running=false;
+  began=origin=previous=null;
+  worst=0;
+  screenCanvas.width=Math.round(innerWidth*devicePixelRatio);
+  screenCanvas.height=Math.round(innerHeight*devicePixelRatio);
+  paint(-3.5,false,select.value);
+  byID('guide').hidden=byID('options').hidden=false;
+  byID('reset').hidden=true;
+  statusText.textContent='Ensayo de color en pantalla · Sin medición clínica';
+}
+function finish(valid) {
+  running=false;
+  byID('reset').hidden=false;
+  statusText.textContent=valid?'Fin · Detén la toma en el iPhone.':'Prueba interrumpida · Descarta la toma en el iPhone.';
+}
+function advance(now) {
+  if (!running) return;
+  if (began === null) began = now;
+  if (previous !== null) worst=Math.max(worst,now-previous);
+  previous=now;
+  if (now-began >= 3500 && origin === null) origin=now;
+  const t=origin === null ? (now-began)/1000-3.5 : (now-origin)/1000;
+  paint(t,move.checked,select.value);
+  if (t >= 10.6) finish(worst < 70);
+  else requestAnimationFrame(advance);
+}
+byID('go').addEventListener('click',()=>{
+  if (running) return;
+  running=true;
+  byID('guide').hidden=byID('options').hidden=true;
+  statusText.textContent='';
+  requestAnimationFrame(advance);
+});
+byID('reset').addEventListener('click',prepare);
+document.addEventListener('visibilitychange',()=>{ if (document.hidden && running) finish(false) });
+window.addEventListener('resize',()=>{ if (running) finish(false); else if (byID('reset').hidden) prepare() });
+prepare();
+</script>
+</html>

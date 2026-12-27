@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Confirmación 629</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#142e3e;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:0 22px 36px}header,.row,.key{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid #d6e4e2;color:#006e61;font-size:19px;font-weight:730}
+small,label,footer,p{color:#496472;font-size:14px}h1{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-.04em;margin:30px 0 10px}h2{font-size:20px;margin:0;letter-spacing:-.02em}p{margin:8px 0 14px}
+section{border-radius:17px;background:#fff;padding:22px;border:1px solid #d7e6e4;margin:18px 0}
+label{display:grid;flex:1;gap:5px;min-width:0;font-weight:630}
+select{font:inherit;border:1px solid #bfd4d3;background:white;color:#1a3a49;padding:10px;border-radius:9px;min-width:0;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.inside{background:#f4f8f8;padding:15px;border-radius:10px}
+h3{font-size:15px;margin:0 0 9px}.track{height:8px;border-radius:5px;background:#dae7e7;overflow:hidden;margin:5px 0 8px}.bar{height:100%;background:#537794}.bar.now{background:#006b5d}.key{font-size:14px}.key:last-of-type{color:#006b5d}
+b{color:#006b5d}table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px;text-align:right;border-bottom:1px solid #dae6e6}th{font-weight:600}th:first-child{text-align:left}tr> :last-child{background:#e5f4ef;color:#005e54}
+.note{padding:13px 16px;border-left:4px solid #c35f27;background:#fff5eb;color:#7b4016;margin:14px 0 0}
+details{margin-top:16px;font-size:14px}summary{cursor:pointer;color:#006b5d;font-weight:650}
+@media(max-width:630px){main{padding:0 12px 25px}.grid{grid-template-columns:1fr}section{padding:13px}.row{display:grid;grid-template-columns:1fr}th,td{font-size:13px;padding:8px 4px}header{font-size:16px}small{font-size:12px}}
+select,summary{cursor:pointer}select:focus-visible,summary:focus-visible{outline:3px solid #2688ad;outline-offset:3px}
+.key strong{font-size:14px}.grid>div{min-width:0}td{white-space:nowrap}
+@media(max-width:420px){.inside{padding:12px}.key{gap:6px}.key strong{font-size:13px}th,td{font-size:12px}header{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Capilar · Ensayo 629</span><small>Laboratorio de simulación</small></header>
+<h1>¿Cuándo conviene dar una cifra de T90?</h1>
+<p id="intro"></p>
+<section>
+<div class="row">
+<label>Escenario<select id="bank"><option value="normal">Conjunto ordinario</option><option value="adaptada">Conjunto con ajuste local</option><option value="general629">Solo serie general</option><option value="par629">Copias ópticas</option><option value="swift629">Solo extractor Swift</option><option value="luz629">Dos luces · sin ajuste</option><option value="tono629">Dos luces · con ajuste</option></select></label>
+<label>Duración del T90<select id="time"><option value="todas">Todas hasta 8 s</option><option value="rapidas">Menos de 3 s</option><option value="medias">3 a menos de 6 s</option><option value="lentas">6 a 8 s</option><option value="limite">7,5 a 8 s</option></select></label>
+<label>Comparar con 621<select id="model"></select></label>
+</div>
+<p id="scope" aria-live="polite"></p>
+<div class="grid" id="graphs"></div>
+<div id="timing"></div>
+<p id="change"></p>
+</section>
+<section>
+<h2>Controles y cruces tardíos</h2>
+<p>Incluye todo el escenario, independientemente del tramo de duración elegido.</p>
+<div id="safety"></div>
+<p class="note" id="caution"></p>
+<details><summary>Qué se compara en este ensayo</summary>
+<p>El primer movimiento de retirada y el tejido ya están identificados. El T90 de referencia proviene del simulador. Los cruces por encima de 8 s se evalúan aparte. La falta de cifra significa que no se confirmó la medición.</p>
+<p>Los dos conjuntos incluyen las mismas familias. Solo varía la cámara en las tomas con dos luces. Las dos opciones de dos luces permiten aislar ese efecto. No se deben sumar ambos conjuntos.</p>
+<p>El lector 621 es la referencia de comparación. La versión 626S corrige el tiempo y suspende la medición si encuentra evidencia contradictoria. Las variantes 628A, 628B y 629 también pueden recuperar mediciones que 621 descartó. Para hacerlo exigen evidencia óptica adicional.</p>
+<p>La cobertura cuenta las mediciones emitidas dentro de cada tramo. Los aciertos requieren un error absoluto inferior a 0,50 s. Ambos porcentajes usan como denominador todas las recuperaciones del tramo, incluidas aquellas sin cifra. El error absoluto medio solo usa cifras emitidas. Para el error común se comparan las tomas que ambos lectores midieron. El sesgo negativo indica adelanto medio.</p>
+<p>Una falsa alarma es una cifra en un control sin T90 del tejido. Una anticipación ocurre al informar una cifra en el intervalo de 8 s si la recuperación sigue pendiente al terminar ese intervalo. Las alarmas y anticipaciones nuevas se cuentan caso por caso frente a 621, aunque desaparezcan otras.</p></details>
+</section>
+<footer>Uso experimental. Las señales son sintéticas, incluidas las procesadas por el extractor del iPhone. No se ha evaluado la precisión clínica.</footer>
+</main>
+<script>
+"use strict";
+const [decision,results,models]=/*DATOS*/;
+const el=id=>document.getElementById(id), fmt=(x,n=0)=>x==null?'—':x.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n}),sec=x=>x==null?'—':fmt(x,3)+' s';
+el('intro').textContent='La base experimental elegida es Capilar '+decision.lector+'. Compara cada lector con 621, elige un tramo de duración o aísla el efecto del ajuste local de la cámara.';
+for(const name of models)el('model').add(new Option(name+(name===decision.lector?' · seleccionado':''),name));
+el('model').value=decision.lector;
+function redraw(){
+const m=el('model').value,b=el('bank').value,r=el('time').value;
+const a=results[b]['621'],c=results[b][m],x=a.tramos[r],y=c.tramos[r];
+el('scope').textContent=fmt(c.secuencias)+' secuencias de '+fmt(c.familias)+' familias. Hay '+fmt(y.n)+(y.n===1?' recuperación':' recuperaciones')+' en el tramo elegido.';
+function graph(title,prop){
+return '<div class="inside"><h3>'+title+'</h3>'+[x,y].map((v,i)=>{const value=v.n?100*v[prop]/v.n:null;return '<div class="key"><span>'+(i?m:'621')+'</span><strong>'+(value===null?'—':fmt(value,2)+' %')+' · '+fmt(v[prop])+' de '+fmt(v.n)+'</strong></div><div class="track"><div class="bar '+(i?'now':'')+'" style="width:'+(value||0)+'%"></div></div>'}).join('')+'</div>'}
+el('graphs').innerHTML=graph('Cobertura','cifras')+graph('Aciertos con error menor de 0,50 s','estricto');
+function table(id,rows){
+el(id).innerHTML='<table><thead><tr><th>Indicador</th><th>621</th><th>'+m+'</th></tr></thead><tbody>'+rows.map(([k,v,w])=>'<tr><th scope="row">'+k+'</th><td>'+v+'</td><td>'+w+'</td></tr>').join('')+'</tbody></table>'}
+table('timing',[['Cifras emitidas',fmt(x.cifras),fmt(y.cifras)],['Sin cifra',fmt(x.sinCifra),fmt(y.sinCifra)],['Error absoluto medio',sec(x.mae),sec(y.mae)],['Error en '+fmt(y.comun)+(y.comun===1?' medición común':' mediciones comunes'),sec(y.maeComun621),sec(y.maeComun)],['Sesgo en comunes',sec(y.sesgoComun621),sec(y.sesgoComun)]]);
+el('change').textContent=m==='621'?'Ambas columnas muestran el lector de referencia 621. Elige otro lector para comparar.':'El lector '+m+' añade '+fmt(y.ganadas)+(y.ganadas===1?' medición':' mediciones')+' y retira '+fmt(y.perdidas)+' respecto de 621 en este tramo.';
+table('safety',[['Falsas alarmas de '+fmt(c.controles)+' controles',fmt(a.fp),fmt(c.fp)],['Cruces anticipados de '+fmt(c.tardios)+' tardíos',fmt(a.anticipa),fmt(c.anticipa)]]);
+const balance=(avoided,added,one,many)=>'Se '+(avoided===1?'evitó 1 '+one:'evitaron '+fmt(avoided)+' '+many)+' y '+(added===1?'apareció 1 nueva.':'aparecieron '+fmt(added)+' nuevas.');
+el('caution').textContent=m==='621'?'Estas son las alarmas y anticipaciones de referencia.':balance(c.fpEvitado,c.fpNuevo,'falsa alarma','falsas alarmas')+' '+balance(c.anticipaEvitada,c.anticipaNueva,'anticipación','anticipaciones')+' Ambas comparaciones usan 621 como referencia.';
+}
+for(const s of document.querySelectorAll('select'))s.onchange=redraw;
+redraw();
+</script>
+</body>
+</html>

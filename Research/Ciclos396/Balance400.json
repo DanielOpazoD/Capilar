@@ -1,0 +1,642 @@
+{
+  "versus": {
+    "anterior": {
+      "bootstrap": {
+        "valid": {
+          "n": 10000,
+          "bounds": [
+            -1.0,
+            12.0
+          ]
+        },
+        "joint": {
+          "n": 10000,
+          "bounds": [
+            -3.0,
+            11.0
+          ]
+        },
+        "mae": {
+          "n": 10000,
+          "bounds": [
+            -0.27150604923621874,
+            0.09949842886823466
+          ]
+        },
+        "common": {
+          "n": 10000,
+          "bounds": [
+            -0.023388871014942435,
+            0.13405896421509386
+          ]
+        },
+        "fp": {
+          "n": 10000,
+          "bounds": [
+            -11.0,
+            0.0
+          ]
+        },
+        "useful": {
+          "n": 10000,
+          "bounds": [
+            -3.0,
+            12.0
+          ]
+        }
+      },
+      "common": {
+        "n": 41,
+        "errors": [
+          0.3402303777516999,
+          0.39409979279131435
+        ],
+        "plus_joint": 3,
+        "plus_valid": 0,
+        "plus_fp": 0,
+        "plus_under": 0,
+        "plus_over": 0,
+        "plus_long": 0,
+        "plus_useful": 3,
+        "minus_joint": 4,
+        "minus_valid": 0,
+        "minus_fp": 0,
+        "minus_under": 0,
+        "minus_over": 0,
+        "minus_long": 0,
+        "minus_useful": 4
+      },
+      "hands": {
+        "better": 6,
+        "same": 16,
+        "worse": 2
+      }
+    },
+    "referencia": {
+      "bootstrap": {
+        "valid": {
+          "n": 10000,
+          "bounds": [
+            0.0,
+            5.0
+          ]
+        },
+        "joint": {
+          "n": 10000,
+          "bounds": [
+            -3.0,
+            7.0
+          ]
+        },
+        "mae": {
+          "n": 10000,
+          "bounds": [
+            -0.03229084562652903,
+            0.012690636778848303
+          ]
+        },
+        "common": {
+          "n": 10000,
+          "bounds": [
+            -0.02448903093796103,
+            0.015424719184122674
+          ]
+        },
+        "fp": {
+          "n": 10000,
+          "bounds": [
+            -8.0,
+            0.0
+          ]
+        },
+        "useful": {
+          "n": 10000,
+          "bounds": [
+            -2.0,
+            8.0
+          ]
+        }
+      },
+      "common": {
+        "n": 46,
+        "errors": [
+          0.38309081332354383,
+          0.38037119898763966
+        ],
+        "plus_joint": 2,
+        "plus_valid": 0,
+        "plus_fp": 0,
+        "plus_under": 0,
+        "plus_over": 0,
+        "plus_long": 0,
+        "plus_useful": 2,
+        "minus_joint": 2,
+        "minus_valid": 0,
+        "minus_fp": 0,
+        "minus_under": 0,
+        "minus_over": 0,
+        "minus_long": 0,
+        "minus_useful": 2
+      },
+      "hands": {
+        "better": 4,
+        "same": 18,
+        "worse": 2
+      }
+    }
+  },
+  "bands": {
+    "6": {
+      "n": 96,
+      "hands": 12,
+      "anterior": {
+        "valid": 32,
+        "joint": 26,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 32
+      },
+      "referencia": {
+        "valid": 35,
+        "joint": 30,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 35
+      },
+      "final": {
+        "valid": 37,
+        "joint": 31,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 37
+      }
+    },
+    "7": {
+      "n": 48,
+      "hands": 6,
+      "anterior": {
+        "valid": 5,
+        "joint": 3,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 5
+      },
+      "referencia": {
+        "valid": 5,
+        "joint": 3,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 5
+      },
+      "final": {
+        "valid": 5,
+        "joint": 4,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 5
+      }
+    },
+    "7.5": {
+      "n": 48,
+      "hands": 6,
+      "anterior": {
+        "valid": 6,
+        "joint": 5,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 6
+      },
+      "referencia": {
+        "valid": 6,
+        "joint": 3,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 6
+      },
+      "final": {
+        "valid": 6,
+        "joint": 3,
+        "long": 0,
+        "under": 0,
+        "over": 0,
+        "answer": 6
+      }
+    },
+    "8": {
+      "n": 80,
+      "hands": 10,
+      "anterior": {
+        "valid": 14,
+        "joint": 0,
+        "long": 0,
+        "under": 13,
+        "over": 0,
+        "answer": 14
+      },
+      "referencia": {
+        "valid": 11,
+        "joint": 0,
+        "long": 0,
+        "under": 10,
+        "over": 0,
+        "answer": 11
+      },
+      "final": {
+        "valid": 6,
+        "joint": 0,
+        "long": 0,
+        "under": 6,
+        "over": 0,
+        "answer": 6
+      }
+    },
+    "8.5": {
+      "n": 112,
+      "hands": 14,
+      "anterior": {
+        "valid": 14,
+        "joint": 0,
+        "long": 1,
+        "under": 14,
+        "over": 0,
+        "answer": 15
+      },
+      "referencia": {
+        "valid": 3,
+        "joint": 0,
+        "long": 1,
+        "under": 3,
+        "over": 0,
+        "answer": 4
+      },
+      "final": {
+        "valid": 2,
+        "joint": 0,
+        "long": 2,
+        "under": 2,
+        "over": 0,
+        "answer": 4
+      }
+    }
+  },
+  "stops": [
+    {
+      "seed": 30601001,
+      "T": 6.0,
+      "limit": 0.88,
+      "first": 214,
+      "arrival": {
+        "key": "bc2d500e6bb6cf6f6dd30a59",
+        "anterior_side": "-1",
+        "referencia_side": "",
+        "final_side": "",
+        "final_t": "",
+        "decision": "detención plausible",
+        "Pshort": "0.6552435193294599",
+        "Plong": "0.02634790866413822",
+        "Ps": "0.31710754770459504",
+        "conjunto_event": "0.5479591442601698",
+        "conjunto_p8": "0.020339275501196796",
+        "qsupport": "0.6517401167324611"
+      },
+      "stop": {
+        "key": "63d79b389ae5f79185dd91e9",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "2.4991294261228867",
+        "decision": "rápido heredado",
+        "Pshort": "0.8246402141573116",
+        "Plong": "0.02807718789356566",
+        "Ps": "0.14630389884362857",
+        "conjunto_event": "0.764811442056769",
+        "conjunto_p8": "0.015788809292744493",
+        "qsupport": "0.649966721023832"
+      },
+      "pairedUseful": false
+    },
+    {
+      "seed": 30601002,
+      "T": 6.833333333333333,
+      "limit": 0.89,
+      "first": 196,
+      "arrival": {
+        "key": "a5b7208eada38c245faa30b3",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.601268283670457",
+        "decision": "reloj combinado",
+        "Pshort": "0.8669007487900288",
+        "Plong": "0.11835947916998889",
+        "Ps": "0.014376529555702308",
+        "conjunto_event": "0.9717954970750364",
+        "conjunto_p8": "0.14802676440993884",
+        "qsupport": "0.6574323305061885"
+      },
+      "stop": {
+        "key": "da670147d945f6288c3388cb",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.3674601888570965",
+        "decision": "reloj combinado",
+        "Pshort": "0.8219160424494806",
+        "Plong": "0.11348149125620793",
+        "Ps": "0.06397903729940504",
+        "conjunto_event": "0.8535204809734784",
+        "conjunto_p8": "0.18494254118698633",
+        "qsupport": "0.6823623606136867"
+      },
+      "pairedUseful": true
+    },
+    {
+      "seed": 30601009,
+      "T": 7.866666666666666,
+      "limit": 0.899,
+      "first": 236,
+      "arrival": {
+        "key": "1bb19c80bda2d4256834ea0a",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.93584500133745",
+        "decision": "reloj combinado",
+        "Pshort": "0.8281438045523776",
+        "Plong": "0.14772758793116844",
+        "Ps": "0.02350992839756402",
+        "conjunto_event": "0.946859225574306",
+        "conjunto_p8": "0.19927469006074194",
+        "qsupport": "0.4744247091667993"
+      },
+      "stop": {
+        "key": "7e18b94066ad9b40a7e073cb",
+        "anterior_side": "",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.861018733143267",
+        "decision": "reloj combinado",
+        "Pshort": "0.8226792336532963",
+        "Plong": "0.13254074794077148",
+        "Ps": "0.04394306242418332",
+        "conjunto_event": "0.898658385992064",
+        "conjunto_p8": "0.17237067366183018",
+        "qsupport": "0.49540295771190096"
+      },
+      "pairedUseful": false
+    },
+    {
+      "seed": 30601009,
+      "T": 7.866666666666666,
+      "limit": 0.899,
+      "first": 235,
+      "arrival": {
+        "key": "be9d72fafd6db53d7891eca2",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "7.295053521192491",
+        "decision": "reloj combinado",
+        "Pshort": "0.5575302507092134",
+        "Plong": "0.3631102787557112",
+        "Ps": "0.0777283754927772",
+        "conjunto_event": "0.9066449819447193",
+        "conjunto_p8": "0.5376108989571536",
+        "qsupport": "0.46971055439540316"
+      },
+      "stop": {
+        "key": "11e940e627a43723f757e480",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "7.156046062946373",
+        "decision": "reloj combinado",
+        "Pshort": "0.47454631931578956",
+        "Plong": "0.30814925417200656",
+        "Ps": "0.21500954484745613",
+        "conjunto_event": "0.7288873398042953",
+        "conjunto_p8": "0.5204771965480003",
+        "qsupport": "0.4656219461134502"
+      },
+      "pairedUseful": false
+    },
+    {
+      "seed": 30601021,
+      "T": 7.5,
+      "limit": 0.89,
+      "first": 219,
+      "arrival": {
+        "key": "fbdae1cda4d0b35f680b048c",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "7.255603908901642",
+        "decision": "reloj combinado",
+        "Pshort": "0.4761925314402616",
+        "Plong": "0.4366399050814591",
+        "Ps": "0.08560418954848793",
+        "conjunto_event": "0.8485182844421874",
+        "conjunto_p8": "0.5251327552048086",
+        "qsupport": "0.2559870864663805"
+      },
+      "stop": {
+        "key": "11e7420bcb5258e6d0afb861",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "7.169902933544146",
+        "decision": "reloj combinado",
+        "Pshort": "0.4504357062902268",
+        "Plong": "0.40351088974764615",
+        "Ps": "0.14420199477683948",
+        "conjunto_event": "0.7763196019269663",
+        "conjunto_p8": "0.49666369667074417",
+        "qsupport": "0.2430060835821288"
+      },
+      "pairedUseful": true
+    },
+    {
+      "seed": 30601022,
+      "T": 8.2,
+      "limit": 0.895,
+      "first": 242,
+      "arrival": {
+        "key": "4e9301994ed9c88056fa6407",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "4.916776334303698",
+        "decision": "reloj combinado",
+        "Pshort": "0.7651682712980487",
+        "Plong": "0.1041642866969196",
+        "Ps": "0.12706744565236922",
+        "conjunto_event": "0.6774700519093406",
+        "conjunto_p8": "0.09867592277041773",
+        "qsupport": "0.45134754691805157"
+      },
+      "stop": {
+        "key": "580b8a298fa35061e8996caf",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "5.2332645975543866",
+        "decision": "reloj combinado",
+        "Pshort": "0.7993043223716156",
+        "Plong": "0.10849972685641916",
+        "Ps": "0.08895754073831925",
+        "conjunto_event": "0.7915888631286361",
+        "conjunto_p8": "0.10804759441373235",
+        "qsupport": "0.4258826183421271"
+      },
+      "pairedUseful": false
+    },
+    {
+      "seed": 30602004,
+      "T": 8.066666666666666,
+      "limit": 0.88,
+      "first": 225,
+      "arrival": {
+        "key": "70e136d1d64f9180badcc5a6",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.901508531195398",
+        "decision": "reloj combinado",
+        "Pshort": "0.8183406937695573",
+        "Plong": "0.14017634449632832",
+        "Ps": "0.04053111851135406",
+        "conjunto_event": "0.9525930463416894",
+        "conjunto_p8": "0.2374739696004455",
+        "qsupport": "0.35637444044862476"
+      },
+      "stop": {
+        "key": "a4c71e0dec3bf61aab034066",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.818134511764629",
+        "decision": "reloj combinado",
+        "Pshort": "0.7678812367051799",
+        "Plong": "0.12080728243205831",
+        "Ps": "0.10981897660150154",
+        "conjunto_event": "0.86793931018959",
+        "conjunto_p8": "0.21095502913517925",
+        "qsupport": "0.36702036218983786"
+      },
+      "pairedUseful": false
+    },
+    {
+      "seed": 30602004,
+      "T": 8.066666666666666,
+      "limit": 0.88,
+      "first": 217,
+      "arrival": {
+        "key": "bc8ddb35c1b0694d32eacadc",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.286412352363886",
+        "decision": "reloj combinado",
+        "Pshort": "0.8831199563920094",
+        "Plong": "0.06294430858450425",
+        "Ps": "0.05284011265190291",
+        "conjunto_event": "0.9307950450772946",
+        "conjunto_p8": "0.056611359648740485",
+        "qsupport": "0.286887135888849"
+      },
+      "stop": {
+        "key": "5b18573fb8418446f0f0ac53",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.206238203330052",
+        "decision": "reloj combinado",
+        "Pshort": "0.8883851615941982",
+        "Plong": "0.057318730383979735",
+        "Ps": "0.05330897992280355",
+        "conjunto_event": "0.9265071407351609",
+        "conjunto_p8": "0.052554651440567285",
+        "qsupport": "0.278767575110708"
+      },
+      "pairedUseful": false
+    },
+    {
+      "seed": 30602011,
+      "T": 8.733333333333333,
+      "limit": 0.895,
+      "first": 288,
+      "arrival": {
+        "key": "b068932688ca7be559c0dc14",
+        "anterior_side": "1",
+        "referencia_side": "1",
+        "final_side": "1",
+        "final_t": "",
+        "decision": "prolongado con respaldo",
+        "Pshort": "0.2843414083079745",
+        "Plong": "0.666594076772602",
+        "Ps": "0.04657905510511975",
+        "conjunto_event": "0.9263605236327118",
+        "conjunto_p8": "0.9148539123768418",
+        "qsupport": "0.511380563889231"
+      },
+      "stop": {
+        "key": "c78224ad3ab44c0dedc22c13",
+        "anterior_side": "1",
+        "referencia_side": "1",
+        "final_side": "1",
+        "final_t": "",
+        "decision": "prolongado con respaldo",
+        "Pshort": "0.2741816410105142",
+        "Plong": "0.6556623559465795",
+        "Ps": "0.06678909523642762",
+        "conjunto_event": "0.896385474880535",
+        "conjunto_p8": "0.9102110836739472",
+        "qsupport": "0.5213217458554676"
+      },
+      "pairedUseful": true
+    },
+    {
+      "seed": 30602012,
+      "T": 9.4,
+      "limit": 0.899,
+      "first": 289,
+      "arrival": {
+        "key": "ca2ba545a64968d525395b87",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.625711796798011",
+        "decision": "reloj combinado",
+        "Pshort": "0.7549677362607546",
+        "Plong": "0.1962908719809824",
+        "Ps": "0.047932582654732964",
+        "conjunto_event": "0.9224908584909918",
+        "conjunto_p8": "0.1760541971262254",
+        "qsupport": "0.4525431713887623"
+      },
+      "stop": {
+        "key": "60c3de5fdbd3492f2b985d72",
+        "anterior_side": "-1",
+        "referencia_side": "-1",
+        "final_side": "-1",
+        "final_t": "6.626117633642664",
+        "decision": "reloj combinado",
+        "Pshort": "0.7541800777464168",
+        "Plong": "0.196478133876835",
+        "Ps": "0.048537819615956164",
+        "conjunto_event": "0.9226261888895306",
+        "conjunto_p8": "0.1759609210016258",
+        "qsupport": "0.4523868241480419"
+      },
+      "pairedUseful": false
+    }
+  ]
+}

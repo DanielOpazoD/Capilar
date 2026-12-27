@@ -1,0 +1,5 @@
+# Réplica independiente 514R
+
+El examen 514 ya se abrió. El candidato falló porque la revisión de una cifra correcta creó una falsa prolongación. La variante diagnóstica sin revisión añadió dos aciertos en ese mismo examen. Esa observación motivó esta réplica y no se cuenta como evidencia confirmatoria.
+
+Antes de generar datos adicionales se fija una sola variante, `sinRevision` del código sellado 514 sin cambios de parámetros. Se preservan todas las respuestas de 496 y solo se reevalúan las abstenciones. No se entrenará ni recalibrará. Generar una vez 24 manos independientes, ocho por serie, semillas 31061001–008, 31062001–008, 31063001–008. Mantener las tres familias de iluminación y las dos cinéticas del generador 514 con un sorteo nuevo por estrato. Leer los 216 MP4 individualmente. No detenerse en los primeros resultados. Declarar éxito técnico solo si pasa los mismos criterios de Plan514.md sobre el conjunto completo. El examen de 514 se mantiene publicado por separado. Esta réplica de tamaño reducido no reemplaza la referencia ni supera la limitación de emplear un simulador emparentado.

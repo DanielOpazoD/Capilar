@@ -1,0 +1,5 @@
+# 92 · Aprender una preferencia frente a la detención
+
+El ciclo 91 conservó dos falsos en el grupo de detención rápida y abrió cero lecturas. Coincidimos con Neon en conservar las cifras y ensayar aperturas por margen. Cada recuperación compite con su variante detenida y las detenciones con interferencia contra el cruce limpio. Para el entrenamiento se usan logits individuales, clasificación y una pérdida logística sobre la diferencia. Hay 1.525 enlaces dirigidos válidos. En inferencia cada video se procesa solo.
+
+Se añaden 37 observables del lector 83. Las cuatro familias difieren en los grupos de canales disponibles. La apertura requiere concordancia del reloj, bajo déficit residual, margen frente a controles y precisión mantenida en calibración. Se prueban cortes compartidos o separados a 4 s con contracción al global y al menos ocho controles elegibles por banda. La supervisión por clases añade comparaciones entre manos de forma indirecta. Queda el riesgo de identificar el artificio de la detención.

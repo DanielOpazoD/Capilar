@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 37 · Rellenos lentos</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e36;--sub:#455f66;--line:#d5e3df;--green:#08735f;--light:#e7f3ef;--orange:#d38339;--paper:#fff}
+body{margin:0;color:var(--ink);background:#f5f7f4;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:990px;margin:auto;padding:36px 32px}header{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:680;letter-spacing:.095em;text-transform:uppercase;font-size:12px}
+header span{letter-spacing:.01em;text-transform:none;color:var(--sub);font-weight:500}
+h1{font-size:clamp(29px,5vw,46px);line-height:1.04;letter-spacing:-.048em;margin:26px 0 10px}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 10px}
+p{margin:8px 0;color:var(--sub)}.intro{max-width:780px}.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-top:21px;padding:25px 28px}
+.controls{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+fieldset{min-width:0;padding:0;margin:0;border:none}legend{font-size:13px;font-weight:620;margin-bottom:7px}
+.pills{border-radius:10px;background:#edf2ef;padding:3px;display:flex;gap:2px}
+button{cursor:pointer;background:none;color:var(--ink);border:0;padding:9px 13px;border-radius:8px;font:inherit;font-weight:550;font-size:14px}
+button[aria-pressed=true]{background:var(--ink);color:white}button:focus-visible{outline:3px solid #a55914;outline-offset:2px}
+#meaning{font-size:14px;margin:15px 0 22px}#headline{font-size:24px;letter-spacing:-.035em;line-height:1.18;font-weight:670;margin-bottom:6px}
+#subtitle{font-size:14px}.chart{margin:22px 0 11px}.row{display:grid;grid-template-columns:96px minmax(0,1fr) 120px;gap:16px;align-items:center;margin-top:12px;font-size:14px}.row b:last-child{text-align:right}
+.track{height:26px;display:flex;background:#e9efec;border-radius:4px;overflow:hidden}.hit{background:var(--green)}.miss{background:var(--orange)}
+.key{display:flex;flex-wrap:wrap;gap:7px 20px;margin:22px 0 13px;color:var(--sub);font-size:13px}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+th,td{border-top:1px solid var(--line);padding:11px 5px}th{font-size:13px;color:var(--sub);font-weight:510}th:first-child,td:first-child{text-align:left;padding-left:0}
+tbody tr:nth-child(2) td{font-weight:650;color:var(--green)}
+.safety{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.safety div{background:var(--light);border-radius:10px;padding:15px;font-size:14px}.safety b{display:block;font-size:24px;letter-spacing:-.04em}.safety small{font-size:12px;color:var(--sub)}.safety .warn{background:#fff1e3}
+.note,footer{color:var(--sub);font-size:13px;margin-top:16px}.note strong{color:var(--ink)}footer{margin:20px 4px 0}
+@media(max-width:680px){main{padding:20px 13px}.box{padding:18px 14px}header{font-size:10px;letter-spacing:.06em}h1{margin-top:23px}.intro{font-size:15px}.safety{grid-template-columns:1fr}.safety div{padding:11px 14px}.safety b{font-size:21px}button{font-size:13px;padding:8px 10px}.pills{flex-wrap:wrap}.row{grid-template-columns:63px 1fr 80px;gap:7px;font-size:12px}#headline{font-size:21px}.track{height:21px}table{font-size:13px}thead{display:none}tbody,tr{display:block}tr{border-top:1px solid var(--line);padding:10px 0}td{border:none;display:flex;justify-content:space-between;padding:2px 0}td:first-child{font-size:15px;font-weight:650}td:not(:first-child)::before{content:attr(data-name);color:var(--sub);font-weight:400}.key{gap:6px 10px}.key,.note{font-size:12px}}
+</style>
+<main>
+<header>Capilar &nbsp;/&nbsp; 37 <span>Laboratorio de video · Simulación</span></header>
+<h1>El final de los rellenos lentos</h1>
+<p class="intro">En 240 manos simuladas, el pulpejo tardó entre 6 y 12 segundos en recuperar el 90 % de su color. El reloj empieza cuando el operador inicia la retirada. Un acierto exige un error inferior a medio segundo.</p>
+<section class="box">
+<div class="controls">
+<fieldset><legend>Desde cuándo se cuenta el tiempo extra</legend>
+<div id="reference" class="pills"><button data-k="t99">T99 · Casi en reposo</button><button data-k="t90">T90 · Cruce</button></div></fieldset>
+<fieldset><legend>Grabación adicional</legend><div id="seconds" class="pills">
+<button data-k="all">Los tres cortes</button><button data-k="1">1 s</button><button data-k="3">3 s</button><button data-k="4.5">4,5 s</button>
+</div></fieldset>
+</div>
+<p id="meaning"></p>
+<div aria-live="polite"><div id="headline"></div><p id="subtitle"></p></div>
+<div class="chart" id="chart"></div>
+<div class="key"><span><i class="hit"></i>Acierto</span><span><i class="miss"></i>Error ≥ 0,50 s</span><span><i style="background:#e9efec"></i>Sin cifra</span></div>
+<table><thead><tr><th>Lector</th><th>Cifras</th><th>Cobertura</th><th>Aciertos entre cifras</th><th>Error medio absoluto</th></tr></thead>
+<tbody id="values"></tbody></table>
+<p class="note" id="sampling"></p>
+</section>
+<section class="box">
+<h2>¿Se emitió alguna cifra indebida?</h2>
+<p id="scope"></p><div id="safety" class="safety"></div>
+<p class="note">Cada recuadro cuenta videos con al menos una cifra indebida. Una misma mano puede aportar varios videos y cortes. Cero fallos observados no garantiza riesgo cero.</p>
+</section>
+<footer><strong>Uso experimental.</strong> El T99 es una aproximación al reposo exclusiva de esta simulación. Los cortes se eligieron para evaluar el lector de archivos. Estos resultados no validan la medición clínica ni una indicación para detener la grabación.</footer>
+</main>
+<script>
+const data=/*RESULTADOS*/;
+const el=id=>document.getElementById(id);
+let ref="t99",extra="all";
+const fmt=(x,p=1)=>x==null?"—":x.toLocaleString("es-CL",{minimumFractionDigits:p,maximumFractionDigits:p});
+const pct=n=>n==null?"—":fmt(100*n)+" %";
+const signed=n=>(n>0?"+":"")+fmt(n);
+function update(){
+ for(const [id,on] of [["reference",ref],["seconds",extra]])for(const b of el(id).children)b.setAttribute("aria-pressed",b.dataset.k===on);
+ const group=data[ref],all=extra==="all",rows=all?group.pooled:group.windows[ref+"_"+extra];
+ const a=rows["36"],b=rows["37"],diff=b.hits-a.hits;
+ el("meaning").textContent=ref==="t99"?"El corte se hace después de la recuperación simulada del 99 %. El resultado que debe encontrar el lector sigue siendo el T90.":"El corte se hace poco después del propio T90. El color puede seguir cambiando al final del archivo. Con solo 1 s, el margen de 1,5 s exigido a las nuevas cifras favorece estimaciones prematuras.";
+ el("headline").textContent="Capilar 37 acertó en "+b.hits+" de "+b.n+" cortes";
+ el("subtitle").textContent="Con los mismos archivos, pasó de "+a.measured+" a "+b.measured+" cifras. "+(diff>0?"Sumó "+diff+" aciertos.":"No sumó aciertos.");
+ const list=[["36","Capilar 36"],["37","Capilar 37"],["estricto","37 estricto"]];
+ el("chart").innerHTML=list.map(([k,name])=>{const s=rows[k];return '<div class="row"><b>'+name+'</b><div class="track"><span class="hit" style="width:'+100*s.hits/s.n+'%"></span><span class="miss" style="width:'+100*(s.measured-s.hits)/s.n+'%"></span></div><b>'+s.hits+' aciertos</b></div>'}).join("");
+ el("values").innerHTML=list.map(([k,name])=>{const s=rows[k];return '<tr><td>'+name+'</td><td>'+s.measured+'</td><td>'+pct(s.coverage)+'</td><td>'+pct(s.accuracy)+'</td><td>'+fmt(s.mae,2)+(s.measured?' s':'')+'</td></tr>'}).join("");
+ document.querySelectorAll("#values tr").forEach(tr=>Array.from(tr.children).forEach((cell,i)=>cell.dataset.name=document.querySelectorAll("thead th")[i].textContent));
+ const [low,high]=group.delta.hits_pp.ci95;
+ el("sampling").textContent=(all?"Se programaron tres cortes por video. "+(group.absent?group.absent+" quedaron fuera del límite de 40 s. ":"")+"Por cada 100 cortes, Capilar 37 sumó "+fmt(group.delta.hits_pp.delta)+" aciertos. El intervalo del 95 % por mano va de "+signed(low)+" a "+signed(high)+". ":"Un corte por cada video disponible. ")+"La variante estricta pide más concordancia con el color anterior a la presión. El error se calcula solo entre las cifras emitidas.";
+}
+for(const b of el("reference").children)b.onclick=()=>{ref=b.dataset.k;update()};
+for(const b of el("seconds").children)b.onclick=()=>{extra=b.dataset.k;update()};
+el("scope").textContent="Todos los cortes del examen y las pruebas de estrés, con "+data.totals.families+" manos simuladas. Esta sección permanece fija al cambiar el tiempo extra.";
+el("safety").innerHTML=[["control","Sin relleno local"],["antes","Corte anterior al T90"],["incompleto","Recuperación incompleta"]].map(([k,title])=>{const c=data.safety[k];return '<div class="'+(c["37"].clips?'warn':'')+'">'+title+'<b>'+c["37"].clips+' de '+c.tested.clips+'</b><small>Capilar 36 registró '+c["36"].clips+' de '+c.tested.clips+'</small></div>'}).join("");
+update();
+</script>
+</html>

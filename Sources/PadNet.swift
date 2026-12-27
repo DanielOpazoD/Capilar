@@ -8,13 +8,17 @@ final class PadNet: @unchecked Sendable {
   private let model:MLModel
   private let lock=NSLock()
   private init() throws {
+    let settings=MLModelConfiguration()
+    settings.computeUnits = .cpuOnly
+    if let compiled = Bundle.main.url(forResource:"Pad",withExtension:"mlmodelc") {
+      model=try MLModel(contentsOf:compiled,configuration:settings)
+      return
+    }
     guard let url=Bundle.main.url(forResource:"Pad",withExtension:"mlmodel") else {
       throw Problem("Falta la red de pulpejo.")
     }
     let compiled=try MLModel.compileModel(at:url)
     defer {try? FileManager.default.removeItem(at:compiled)}
-    let settings=MLModelConfiguration()
-    settings.computeUnits = .cpuOnly
     model=try MLModel(contentsOf:compiled,configuration:settings)
   }
   struct Mask {

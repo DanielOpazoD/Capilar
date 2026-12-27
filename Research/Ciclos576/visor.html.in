@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Laboratorio 576–583</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#152f37;font:16px/1.47 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:24px 26px 50px}header,.spread,.entry,.legend,.row{display:flex;align-items:center;gap:14px}header,.spread{justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #cedcd7;padding-bottom:17px}header b{font-size:21px;letter-spacing:-.6px}.label{font-size:11px;letter-spacing:1.6px;font-weight:700;color:#126753;text-transform:uppercase}header>span:last-child{color:#934615;background:#fcead9;padding:6px 11px;border-radius:6px;font-size:13px}
+h1,h2{letter-spacing:-.04em;line-height:1.08}h1{font-size:clamp(30px,4vw,47px);margin:12px 0 14px;max-width:910px}h2{font-size:26px;margin:0}p{max-width:890px;margin:9px 0 15px;color:#485f63}article{padding:24px;margin-top:16px;border:1px solid #d7e1de;border-radius:17px;background:white}select{max-width:100%;font-size:16px;padding:10px 14px;background:white;color:#16393b;border:1px solid #a4bab3;border-radius:8px}small,footer{display:block;color:#50676b;line-height:1.5}footer{margin-top:23px;font-size:13px}table{width:100%;text-align:right;border-collapse:collapse;font-size:15px}th,td{padding:12px 9px;border-bottom:1px solid #e2e9e7}th{font-weight:600;font-size:13px;color:#476268}tr>*:first-child{text-align:left}tbody tr:last-child{font-weight:680;background:#edf7f3}.fp{color:#ab411c}.bars{display:grid;grid-template-columns:95px minmax(0,1fr) 144px;align-items:center;gap:8px 14px;margin:21px 0}.rail{height:17px;background:#e9efed;border-radius:4px;overflow:hidden}.bar{height:100%;background:#0a7665}.bars b{text-align:right;font-size:15px}.bars span{font-size:14px}
+#notice{padding:12px 14px;font-size:15px;background:#f3f7f7;border-left:3px solid #117462;margin:15px 0}.legend{flex-wrap:wrap;font-size:13px;color:#435c62}i{display:inline-block;width:17px;border-top:3px solid;vertical-align:middle;margin-right:6px}#plot{width:100%;display:block;overflow:visible}.row{flex-wrap:wrap;margin:12px 0}.row input{flex:1;min-width:90px;accent-color:#097966}.row b{min-width:55px}button{border:1px solid #b7ceca;border-radius:8px;background:white;color:#164e49;padding:9px;font-weight:600;cursor:pointer}button:hover{background:#e7f7f3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0}.box{background:#ecf6f2;border-radius:10px;padding:16px}.box:nth-child(2){background:#fff2e6}.box b{display:block;font-size:24px;margin:3px 0}.box strong{font-size:15px}.minor{font-size:14px}
+@media(max-width:650px){main{padding:16px 12px}article{padding:15px 11px}header{gap:8px}h2{font-size:23px}th,td{padding:10px 3px;font-size:12px}table{table-layout:fixed}th:first-child{width:17%}.bars{grid-template-columns:34px minmax(0,1fr) 120px;gap:9px}.bars b,.bars span{font-size:12px}.box{padding:11px}.box strong{font-size:13px}.box b{font-size:20px}.row button{font-size:12px}.row{gap:7px}.row{display:grid;grid-template-columns:50px minmax(40px,1fr) 34px 34px 39px;gap:4px}.row input{min-width:0;width:100%}.row button{padding:9px 0}select{width:100%}}
+</style>
+<main>
+<header><b>Capilar <span style="color:#117561">/</span> 576–583</b><span>Simulación · Solo investigación</span></header>
+<section style="margin:28px 0 23px">
+<div class="label">13.852 tomas en cinco pruebas nuevas</div>
+<h1>El reloj mejora. La luz todavía puede engañarlo.</h1>
+<p>En señales habituales pasamos de 31 a 144 aciertos sobre 640. Con sombras irregulares, el mismo lector informó 89 tiempos en 720 controles. La versión experimental queda fuera de la app.</p></section>
+<article>
+<div class="spread"><h2>Qué logró medir</h2>
+<select id="bank" aria-label="Banco de simulación"><option value="replica">Señales habituales</option><option value="dificil">Iluminación difícil</option><option value="cuadros">Cuadros de 1080p</option><option value="giros">Movimiento igualado</option><option value="relieve">Sombras irregulares</option></select></div>
+<p id="desc" class="minor"></p>
+<div class="label">Aciertos con error menor de 0,5 s</div>
+<div id="bars" class="bars"></div>
+<table><thead><tr><th>Lector</th><th>Cifras</th><th>Error medio</th><th>Aciertos<br>6–8&nbsp;s</th><th>Falsos positivos</th><th>Falsos nuevos</th></tr></thead><tbody id="table"></tbody></table>
+<div id="notice" aria-live="polite"></div>
+<small>Las barras incluyen todas las llegadas, también las rechazadas. El error absoluto medio considera solo las llegadas con cifra. Un falso nuevo corresponde a un control en que 574 se abstuvo. Las tomas de una misma familia comparten parámetros.</small>
+</article>
+<article>
+<div class="label">Un caso emparejado · Familia 5830172</div><h2 style="margin-top:9px">Dos causas, casi el mismo tiempo</h2>
+<p>La primera serie recupera el color. En la segunda, el tejido se detiene al 88,7 % y la luz completa el color que faltaba. Mueve el cursor para comparar lo que ve la cámara con lo programado en el tejido.</p>
+<div class="legend"><span><i style="color:#097661"></i>Tejido recuperándose</span><span><i style="color:#bb4d18"></i>Tejido detenido</span><span><i style="color:#60749e;border-style:dashed"></i>Color observado en ambas</span></div>
+<svg id="plot" role="img" aria-label="Recuperación programada y color observado desde la retirada hasta los diez segundos"></svg>
+<div class="row"><b id="time"></b><input aria-label="Segundos desde el inicio de la retirada" id="scrub" type="range" value="80" min="0" max="100" step="1"><button data-at="60">6 s</button><button data-at="80">8 s</button><button data-at="100">10 s</button></div>
+<div class="grid"><div class="box"><strong>Recuperación real simulada</strong><b id="one"></b><small id="first"></small></div><div class="box"><strong>Recuperación aparente</strong><b id="two"></b><small id="second"></small></div></div>
+<small id="caption"></small>
+</article>
+<footer>El T90 se cuenta desde el inicio programado de la retirada del operador. Los dos segundos finales solo sirven para confirmar. El visor muestra simulaciones con inicio conocido. No hay validación clínica ni grabaciones de pacientes. Una abstención no establece que el relleno esté prolongado.</footer>
+</main>
+<script>
+const db=__DATOS__,p=__PAR__,el=id=>document.getElementById(id),fmt=(x,k=1)=>x.toFixed(k).replace('.',','),pct=x=>fmt(x*100)+' %';
+const msg={replica:'Un control detenido engañó a 582. En los 160 casos de 7,5 a 8 s acertó 16 veces.',dificil:'La baja tasa de falsos positivos coincide con una cobertura de solo 25 de 640 llegadas.',cuadros:'Son cuadros sintéticos procesados por el código Swift. Se incluyen las diez tomas ilegibles. Tres aciertos no bastan para afirmar una mejora.',giros:'582 se abstuvo en todas las tomas, incluidas las 240 llegadas. El movimiento era el mismo para las distintas causas.',relieve:'De los 89 falsos positivos, 45 eran sombras y 44 combinaban luz con recuperación parcial. Se perdieron las 240 llegadas de gradiente casi plano.'};
+function change(){
+ const name=el('bank').value,b=db[name];el('desc').textContent=b.groups+' familias · '+b.n+' llegadas · '+b.c+' controles · '+b.p+' cruces después de 8 s';
+ el('bars').innerHTML='';el('table').innerHTML='';
+ ['c574','c580','c582'].forEach((key,i)=>{
+ const m=b.models[key],label=key.slice(1),f=m.aciertos/m.total;
+ el('bars').innerHTML+='<span>'+label+'</span><div class="rail"><div class="bar" style="background:'+['#8498a2','#397f9c','#0a7665'][i]+';width:'+100*f+'%"></div></div><b>'+m.aciertos+'/'+m.total+' · '+pct(f)+'</b>';
+ el('table').innerHTML+='<tr><td>'+label+'</td><td>'+m.cifras+'</td><td>'+(m.mae==null?'—':fmt(m.mae,3)+' s')+'</td><td>'+m.slow.aciertos+'/'+m.slow.total+'</td><td class="fp">'+m.fp+'/'+b.c+'</td><td>'+(i?m.nf:'—')+'</td></tr>'
+ });
+ const last=b.models.c582,early=b.models.inicio582;
+ el('notice').textContent=msg[name]+' Al segundo 8, 582 llevaba '+early.aciertos+' aciertos. La confirmación al segundo 10 añadió '+(last.aciertos-early.aciertos)+'.'
+}
+function draw(){
+ const q=+el('scrub').value,w=Math.max(270,el('plot').clientWidth),h=238,X=i=>39+(w-56)*i/100,Y=a=>201-a*164;
+ el('plot').setAttribute('viewBox','0 0 '+w+' '+h);
+ let s='<rect x="'+X(80)+'" width="'+(X(100)-X(80))+'" y="17" height="184" fill="#f0f4f5"/>';
+ function line(x,y,u,v,c,dash=''){s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>'}
+ function label(x,y,txt,anchor='middle'){s+='<text font-size="11" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#496267">'+txt+'</text>'}
+ for(let a of [0,.25,.5,.75,.9,1]){line(X(0),Y(a),X(100),Y(a),a===.9?'#708587':'#dbe4e3',a===.9?'5 4':'');label(34,Y(a)+4,Math.round(100*a)+'%','end')}
+ for(let i=0;i<=100;i+=20) label(X(i),221,i/10+' s');
+ for(let [vec,col,dash] of [[p.optical,'#60749e','4 4'],[p.a,'#097661',''],[p.b,'#bb4d18','7 4']]){
+ s+='<polyline fill="none" stroke="'+col+'" stroke-width="2.5" stroke-dasharray="'+dash+'" points="'+vec.map((a,i)=>X(i)+','+Y(a)).join(' ')+'"/>';
+ s+='<circle cx="'+X(q)+'" cy="'+Y(vec[q])+'" r="3.5" fill="'+col+'" stroke="white"/>'
+ }
+ line(X(q),17,X(q),201,'#153b3d','2 3');el('plot').innerHTML=s;
+ el('time').textContent=fmt(q/10)+' s';el('one').textContent=pct(p.a[q]);el('two').textContent=pct(p.b[q]);
+ el('first').textContent='T90 real de la simulación '+fmt(p.t90,2)+' s · Estimación final '+fmt(p.t1,3)+' s';
+ el('second').textContent='Sin cruce real · Estimación final '+fmt(p.t2,3)+' s';
+ el('caption').textContent='A los '+fmt(q/10)+' s el color normalizado observado marca '+pct(p.optical[q])+' en ambas tomas. Los canales de textura sí difieren. La zona gris representa el tramo de confirmación. El ejemplo se eligió por ser el más cercano a 7 s entre los pares con dos cifras.'
+}
+el('bank').onchange=change;el('scrub').oninput=draw;document.querySelectorAll('[data-at]').forEach(btn=>btn.onclick=()=>{el('scrub').value=btn.dataset.at;draw()});window.onresize=draw;change();draw();
+</script></html>

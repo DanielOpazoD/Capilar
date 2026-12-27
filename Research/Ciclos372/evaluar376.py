@@ -1,0 +1,138 @@
+"""Abrir el banco solo tras comprobar huellas del candidato y de cada observación."""
+
+import csv
+import json
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+
+from banco372 import GROUPS, ROOT, inputs, profiles, read, verify_identity
+from lector376 import HERE, analyze, digest, verify
+from metricas376 import READERS
+from metricas376 import main as report
+from politica375 import evaluate
+
+
+def record(r, f):
+    from inferencia374 import legacy
+
+    old, e, why, rev = legacy(r)
+    out, decision = evaluate(old, r["m"], r["p"], e, f)
+    item = {
+        k: r.get(k)
+        for k in (
+            "key",
+            "seed",
+            "sha",
+            "start",
+            "T",
+            "tag",
+            "band",
+            "family",
+            "case",
+            "light",
+            "limit",
+            "crf",
+            "glove",
+            "motion",
+        )
+    }
+    item.update(
+        reason=why,
+        revision=rev,
+        decision=decision,
+        valid=int(r["m"]["valid"]),
+        origin=r["m"]["start"],
+    )
+    item.update({k: v for k, v in f.items() if not isinstance(v, dict)})
+    for key in ("central", "multi", "mix"):
+        item.update({"net_" + key + "_" + k: v for k, v in f[key].items() if k != "d"})
+    item.update({k: e[k] for k in ("low8", "upper", "strong", "pmin", "pmax")})
+    for key in READERS:
+        value = out[key]
+        for field in ("side", "t", "at"):
+            item[key + "_" + field] = value[field] if value else None
+    curves = {
+        "target": r["latent"],
+        "prior": (
+            0.6 * np.array(r["est"]["simple"]) + 0.4 * np.array(r["est"]["pares"])
+        ).tolist(),
+        "central": f["central"]["d"],
+        "multi": f["multi"]["d"],
+    }
+    return item, curves, out["final"]
+
+
+def worker_init():
+    import cv2
+    import torch
+
+    torch.set_num_threads(1)
+    cv2.setNumThreads(1)
+
+
+def check(item):
+    r, v = item
+    path = ROOT / "clips" / (r["key"] + ".mp4")
+    assert digest(path) == r["sha"]
+    out, _ = analyze(path)
+    assert bool(out) == bool(v), r["key"]
+    diff = 0.0
+    if out:
+        assert out["side"] == v["side"] and (v["t"] is None) == (out["t"] is None)
+        diff = max(abs(out["at"] - v["at"]), abs((out["t"] or 0) - (v["t"] or 0)))
+    assert diff < 1e-4
+    return {"key": r["key"], "delta": diff}
+
+
+def run():
+    verify()
+    verify_identity()
+    worker_init()
+    from inferencia374 import batch
+
+    rows = []
+    curves = {}
+    tests = []
+    for tag in GROUPS:
+        x = inputs(tag)
+        z = profiles(tag)
+        rr = read(tag)
+        seen = set()
+        for r, f, start, clock in zip(
+            rr, batch(x), z["start"], x["std"][1][:, 0], strict=True
+        ):
+            assert (
+                abs(start - r["m"]["start"]) < 1e-4
+                and abs(clock - r["m"]["clock"]) < 1e-4
+            )
+            item, line, v = record(r, f)
+            curves[r["key"]] = line
+            rows.append(item)
+            why = item["decision"]
+            if (
+                why not in seen
+                or why in ("prolongado", "nueva cifra", "duración contradictoria")
+                or (v and v["side"] != item["base_side"])
+                or len(rows) % 80 == 0
+            ):
+                tests.append((item, v))
+            seen.add(why)
+        print(tag, len(rr), flush=True)
+    verify()
+    with (HERE / "Evaluacion376.csv").open("w") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    (HERE / "Curvas376.json").write_text(
+        json.dumps(curves, allow_nan=False, separators=(",", ":")) + "\n"
+    )
+    print(report()["gate"], len(tests), flush=True)
+    with ProcessPoolExecutor(3, initializer=worker_init) as pool:
+        checks = list(pool.map(check, tests))
+    (HERE / "Paridad376.json").write_text(json.dumps(checks, indent=2) + "\n")
+    print("Relecturas", len(checks), flush=True)
+
+
+if __name__ == "__main__":
+    run()

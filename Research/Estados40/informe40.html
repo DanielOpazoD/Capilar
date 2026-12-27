@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Capilar 40 · Estados del pulpejo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#153534;--soft:#546c6b;--sea:#086859;--border:#d8e1de;--teal:#d9f0e9;--sand:#f5eee0;--warm:#91470c;--grey:#e4e8e7;--muted:#f2f5f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f6f3;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1110px;width:94%;padding:23px 0 45px}header,.line,.tabs,.legend{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header{padding-bottom:17px;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:9px;font-weight:770;font-size:20px;letter-spacing:-.6px}
+.brand svg{width:32px;height:32px;background:var(--sea);border-radius:10px;padding:5px}.tag,.eyebrow{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700}.tag{background:var(--sand);color:var(--warm);border-radius:5px;padding:5px 8px}
+h1,h2,p,h3{margin:0}h1{font:650 clamp(28px,4vw,43px)/1.08 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-1.7px;margin:24px 0 10px}p{color:var(--soft);max-width:90ch}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:15px}.eyebrow{color:var(--sea)}.lead{margin-bottom:20px}
+button,select{font:inherit;font-size:13px;font-weight:560;color:var(--ink);background:white;border:1px solid var(--border);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover,select:hover{background:var(--muted)}button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e28c32;outline-offset:2px}
+.tabs,.legend{justify-content:flex-start;gap:5px}.card{background:white;border:1px solid var(--border);border-radius:16px;padding:21px 25px;margin:15px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.kpi{padding:15px 17px;background:white;border-radius:13px;border:1px solid var(--border);min-width:0}
+.kpi b{font-size:30px;line-height:1.3;letter-spacing:-.8px;display:block;color:var(--sea)}small,.note,.kpi span,footer{font-size:13px;color:var(--soft)}.note{margin:10px 0 0}.toggle{margin-top:15px}
+.grid{overflow:auto;margin:10px 0}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}th{font-weight:580;font-size:12px;color:var(--soft)}.focus{background:var(--teal);font-weight:650}
+summary{font-size:14px;font-weight:620;color:var(--sea);cursor:pointer;margin:14px 0 6px}
+.bars{margin:17px 0}.bar{display:grid;grid-template-columns:120px minmax(60px,1fr) 152px;gap:12px;align-items:center;margin:12px 0;font-size:14px}
+.track{display:flex;height:15px;border-radius:3px;overflow:hidden;background:var(--grey)}.track i:first-child{background:#08796a}.track i:last-child{background:#d38a38}.bar span:last-child{text-align:right}
+.pip{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.legend{font-size:12px;color:var(--soft);gap:12px;margin-top:10px}
+.panel{padding:12px 14px;background:var(--muted);border-radius:9px;margin:12px 0}.panel b{font-size:15px}
+#graph{width:100%;display:block;max-height:280px}#slider{width:100%;accent-color:var(--sea);cursor:pointer}.twins{display:grid;grid-template-columns:1fr 1fr;gap:13px}.twins section{background:var(--muted);border-radius:10px;padding:14px}.twins b{font-size:17px;display:block;margin:6px 0 3px}.twins a,footer a{font-size:13px;color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:22px}#sample{max-width:100%}footer a{display:inline-block;margin-right:14px}.space{margin-top:15px}#pop{color:var(--soft);font-size:14px}strong{color:var(--ink)}
+@media(max-width:690px){body{font-size:14px}main{width:94%;padding-top:13px}.card{padding:15px 13px;margin:12px 0}.metrics{gap:6px}.kpi{padding:11px 8px}.kpi b{font-size:22px}.kpi span,small,.note{font-size:12px}.eyebrow{font-size:10px;letter-spacing:.3px}.tag{font-size:9px}button{padding:7px 8px;font-size:12px}h2{font-size:19px}th,td{padding:8px 6px}.bar{grid-template-columns:86px minmax(48px,1fr) 103px;font-size:12px;gap:5px}.legend{gap:7px}.twins section{padding:10px}.twins{gap:6px}.twins b{font-size:15px}#graph{min-height:108px}h1{letter-spacing:-.8px}}
+@media(max-width:690px){
+.grid table.readings,.readings tbody{display:block;width:100%}.readings thead{position:absolute;clip:rect(0,0,0,0);height:1px;width:1px;overflow:hidden}
+.readings tr{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;padding:10px;margin-top:8px;border:1px solid var(--border);border-radius:9px}
+.readings td{border:0;padding:0;text-align:left;display:flex;flex-direction:column;white-space:normal}
+.readings td:first-child{font-weight:700;grid-column:1/-1}
+.readings td:not(:first-child)::before{content:attr(data-label);font-size:11px;font-weight:450;color:var(--soft)}
+#graph text{font-size:16px}
+.grid table:not(.readings) tr>*:first-child{position:sticky;left:0;background:white}
+}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 23L5 23C10 23 7 5 24 5" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="5.5" r="3.1" fill="#fec479"/></svg>Capilar 40</div><span class="tag">Simulación · Sin validación clínica</span></header>
+<h1>¿Sigue cambiando el color del pulpejo?</h1>
+<p class="lead">El T90 va desde el primer movimiento de retirada del operador hasta que el color del mismo pulpejo se ha recuperado un 90 %. La confirmación puede llegar después.</p>
+<details class="card" id="archive"><summary style="font-size:16px;margin:0">40C · Contraste retrospectivo en 1.220 videos anteriores</summary>
+<p class="note">Esta última variante usa la red para vetar cifras de 39C o 38c. Se probó en los videos simulados de la ronda 39, que ya conocíamos. La comparación es exploratoria.</p>
+<div class="line space"><div class="tabs" id="baseC"><button>Todo el video</button><button>Tras T90</button><button>Tras T99</button></div></div>
+<div class="grid"><table><thead><tr><th>Lector</th><th>Medidos</th><th>Cobertura</th><th>Error &lt; 0,50 s</th><th>Acierto entre cifras</th><th>Error medio</th><th>Error ≥ 1 s</th></tr></thead><tbody id="historicTable"></tbody></table></div>
+<p class="note" id="scopeC"></p>
+<p class="note"><strong>Los mismos dos cierres falsos en ambos lectores.</strong> Un relleno nunca llegó al 90 %. En otro, el reloj entregó 10,50 s para un T90 real de 16,61 s antes de que se alcanzara ese punto. La cantidad de errores de un segundo o más aumentó en el conjunto de videos completos.</p>
+<p class="note"><a href="cortesC.csv">Descargar cortes del contraste histórico</a></p></details>
+<div class="line"><div class="tabs" id="bank"><button>40 · Prueba inicial</button><button>40B · Réplica</button></div><span id="pop"></span></div>
+<div id="cards" class="metrics" aria-live="polite"></div>
+<div class="card">
+<div class="line"><h2>Cuántos videos reciben una cifra</h2><div class="tabs" id="ref"><button>Tras T90</button><button>Tras T99</button></div></div>
+<div class="line toggle"><div class="tabs" id="mode"><button>Por video</button><button>+1 s</button><button>+3 s</button><button>+4,5 s</button><button>Por corte</button></div></div>
+<p class="note" id="definition"></p>
+<div class="grid"><table><thead><tr><th>Lector</th><th>Medidos</th><th>Cobertura</th><th>Error &lt; 0,50 s</th><th>Acierto entre cifras</th><th>Error medio¹</th><th>Error ≥ 1 s</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">¹ Error absoluto medio entre las cifras emitidas. El porcentaje de acierto usa solo los casos medidos. Las abstenciones cuentan al calcular la cobertura.</p>
+<p class="note" id="delta"></p>
+<details><summary>Desglose por duración real y condiciones de grabación</summary><p class="note">Se juntan los tres cortes disponibles. Un video puede aportar más de un corte y pertenecer a varios grupos.</p>
+<div class="grid"><table><thead><tr><th>Grupo</th><th>Medidos</th><th>Aciertos</th><th>Error medio</th></tr></thead><tbody id="strata"></tbody></table></div></details>
+</div>
+<div class="card"><h2>Tres estados, con posibilidad de abstenerse</h2>
+<p class="note">Cada barra incluye todas las visitas programadas del estado real, también cuando se perdió de vista el pulpejo. La cámara simulada se observa cada dos segundos, del segundo 7 al 39.</p>
+<div id="bars" class="bars"></div>
+<div class="legend"><span><i class="pip" style="background:#08796a"></i>Acierto de estado</span><span><i class="pip" style="background:#d38a38"></i>Confusión</span><span><i class="pip" style="background:#e4e8e7"></i>Indeterminado</span></div>
+<div class="panel" id="states"></div>
+<details><summary>Ver todas las confusiones y abstenciones</summary><div class="grid"><table id="matrix"></table></div><p class="note">Cada fila corresponde a la verdad simulada. Las columnas indican lo que decidió Capilar. «Sin señal» significa que el control carece de recuperación en la región objetivo.</p></details>
+</div>
+<div class="card">
+<div class="line"><h2>Una pausa, dos desenlaces</h2><select id="sample" aria-label="Par de videos"></select></div>
+<p class="note">Las curvas muestran el color real programado en el simulador. Los videos de cada par son idénticos hasta que una rama reanuda la recuperación. Mueve el cursor para comparar la lectura con la verdad en la última visita.</p>
+<svg viewBox="0 0 850 245" id="graph" aria-label="Recuperación simulada entre 0 y 40 segundos" role="img"></svg>
+<div class="legend"><span><i class="pip" style="background:#08796a"></i>A · Se reanuda</span><span><i class="pip" style="background:#b6651b"></i>B · Permanece en pausa</span></div>
+<label class="line space" for="slider"><strong id="point"></strong><small id="split"></small></label>
+<input type="range" id="slider" min="7" max="39" step="1" value="19">
+<div class="twins" id="twins"></div>
+<p class="note" id="pairAudit"></p>
+<p class="note">«Estancado» significa que falta más del 10 % y que la recuperación avanzó como máximo un punto porcentual en los últimos dos segundos. Este criterio experimental permite que el color vuelva a avanzar.</p>
+</div>
+<div class="card"><h2>Falsos positivos y estabilidad del reloj</h2><p class="note">Una cifra es falsa si aparece antes del T90 real o si la recuperación nunca lo alcanza. Un error grande al cronometrar un T90 ya alcanzado se cuenta aparte.</p>
+<div class="grid"><table><thead><tr><th>Situación</th><th>Videos</th><th>Cortes</th><th>Falsas por corte</th><th>Videos afectados</th></tr></thead><tbody id="false"></tbody></table></div>
+<p id="audit"></p>
+<details><summary>Qué se comparó y qué falta demostrar</summary><p class="note">38c es Capilar 38 con confirmación. 39C congela la primera cifra y 40 añade un clasificador neuronal. 40B contrasta las propuestas con la fase y corrige el sesgo de los tiempos largos. La primera prueba sirvió para desarrollar 40B. Solo la réplica permite evaluar esa variante en manos nuevas. Todas las cámaras, manos y curvas se simularon con el mismo generador.</p><p class="note">T99 significa que se recuperó el 99 % del color. Las ventanas que superan el límite del video de 40 s se excluyen. La aplicación de iPhone y Mac conserva su lector anterior.</p></details>
+</div>
+<footer><div id="exports"></div><p class="note">Informe local de investigación · Los tiempos de una grabación real pueden diferir. Esta prueba no establece la precisión clínica del programa.</p></footer>
+</main>
+<script>
+const banks=__DATOS__, byId=id=>document.getElementById(id), num=(n,d=0)=>n==null?'—':n.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}), pct=n=>n==null?'—':num(n*100,1)+' %'
+const labels=['Activo','Terminado','Estancado','Sin señal','Indeterminado']
+function mobile(id){
+ const section=byId(id),table=section.closest('table')
+ table.classList.add('readings')
+ for(const row of section.rows)for(const cell of row.cells)cell.dataset.label=table.tHead.rows[0].cells[cell.cellIndex].textContent
+}
+const historical=__HISTORICO__
+function historic(i){
+ const h=[null,historical.t90,historical.t99][i]
+ Array.from(byId('baseC').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ byId('historicTable').innerHTML=['39C','40C'].map(k=>{
+  const x=h?h.files[k]:historical.locks[k].stats
+  return '<tr class="'+(k==='40C'?'focus':'')+'"><td>Capilar '+k+'</td><td>'+x.measured+' / '+x.n+'</td><td>'+pct(x.coverage)+'</td><td>'+x.hits+'</td><td>'+pct(x.accuracy)+'</td><td>'+num(x.mae,2)+' s</td><td>'+x.over1+'</td></tr>'
+ }).join('')
+ mobile('historicTable')
+ const a=h?h.paired.common:null
+ byId('scopeC').textContent=h?'Primera cifra en los tres cortes de cada video con T90 de 10 a 18 s. En los '+a['39C'].measured+' que ambos midieron, el error medio pasó de '+num(a['39C'].mae,3)+' a '+num(a['40C'].mae,3)+' s.':'Se cuentan solo las cifras emitidas después del cruce en los 620 videos con recuperación de cualquier duración. Los otros 600 fueron controles o no alcanzaron el 90 %. El error medio depende de qué videos acepta cada lector.'
+}
+Array.from(byId('baseC').children).forEach((b,i)=>b.onclick=()=>historic(i))
+historic(0)
+const setting={bank:0,mode:0,ref:0}
+for(const [key] of Object.entries(setting))Array.from(byId(key).children).forEach((button,i)=>button.onclick=()=>{setting[key]=i;update(key==='bank')})
+function card(title,value,note){return '<div class="kpi"><div class="eyebrow">'+title+'</div><b>'+value+'</b><span>'+note+'</span></div>'}
+function renderData(){
+ const d=banks[setting.bank],a=d.result,m=setting.mode,k=d.key,ref=setting.ref?'t99':'t90',stats=a[ref]
+ const tab=m===0?stats.files:m===4?stats.cuts:Object.values(stats.margins)[m-1],u=tab[k],unit=m===4?'cortes':'videos'
+ byId('pop').textContent=num(d.files)+' videos simulados · '+num(d.hands)+' manos'
+ const neg=Object.values(a.negatives).map(row=>row[k]),fp=neg.reduce((s,r)=>s+r.issued,0),total=neg.reduce((s,r)=>s+r.cuts,0)
+ byId('cards').innerHTML=card('Cobertura',pct(u.coverage),u.measured+' de '+u.n+' '+unit)+card('Error < 0,50 s',u.hits+' / '+u.measured,'Entre las cifras emitidas')+card('Cifras falsas',fp+' / '+num(total),'En todos los cortes negativos')
+ const explanation=['Primera cifra disponible en los tres cortes de cada video.','Un segundo adicional.','Tres segundos adicionales.','Cuatro segundos y medio adicionales.','Se cuentan por separado los cortes a 1, 3 y 4,5 s.'][m]
+ byId('definition').textContent='T90 simulado de 10 a 18 s. '+explanation+' La ventana empieza al recuperar el '+(setting.ref?'99':'90')+' % del color. '+(setting.ref?stats.excluded+' cortes de '+stats.planned+' excedieron la grabación.':'')
+ byId('table').innerHTML=Object.entries(tab).sort(([x],[y])=>parseInt(x)-parseInt(y)||x.localeCompare(y)).map(([key,r])=>'<tr class="'+(key===k?'focus':'')+'"><td>Capilar '+key+'</td><td>'+r.measured+' / '+r.n+'</td><td>'+pct(r.coverage)+'</td><td>'+r.hits+'</td><td>'+pct(r.accuracy)+'</td><td>'+num(r.mae,2)+' s</td><td>'+r.over1+'</td></tr>').join('')
+ mobile('table')
+ const diff=(m===0?stats.paired_files:stats.paired)['39C'],ci=diff.coverage_pp
+ byId('delta').textContent=m===0||m===4?'Diferencia de cobertura frente a 39C de '+num(ci.d,1)+' puntos porcentuales. Intervalo del 95 % por remuestreo de manos de '+num(ci.ci[0],1)+' a '+num(ci.ci[1],1)+' puntos.':'Cada video aporta como máximo una observación en este corte.'
+ const strata={...Object.fromEntries(Object.entries(stats.times).map(([s,row])=>[s+' a '+(Number(s)+2)+' s',row])),...stats.conditions}
+ const names={guante:'Con guante',sin_guante:'Sin guante',varios:'Varios dedos',vecino:'Dedo vecino activo',reflejo:'Reflejo intenso'}
+ byId('strata').innerHTML=Object.entries(strata).map(([s,row])=>{const x=row[k];return '<tr><td>'+(names[s]||s)+'</td><td>'+x.measured+' / '+x.n+'</td><td>'+x.hits+'</td><td>'+num(x.mae,2)+' s</td></tr>'}).join('')
+ const matrix=a.states.all.matrix
+ byId('bars').innerHTML=matrix.map((r,i)=>{const n=r.reduce((s,v)=>s+v),correct=r[i],wrong=n-r[4]-correct;return '<div class="bar"><strong>'+labels[i]+'</strong><div class="track"><i style="width:'+100*correct/n+'%"></i><i style="width:'+100*wrong/n+'%"></i></div><span>'+num(correct)+' / '+num(n)+'</span></div>'}).join('')
+ const bad=matrix[0][1]+matrix[2][1]+matrix[3][1]
+ byId('states').innerHTML='<b>Clasificó el '+pct(a.states.all.coverage)+' de las '+num(a.states.all.n)+' visitas.</b> Acertó en el '+pct(a.states.all.accuracy)+' de las que clasificó, incluidos los controles. Marcó «terminado» antes de tiempo o sin recuperación en '+num(bad)+' visitas. El reloj exige una comprobación adicional.'
+ byId('matrix').innerHTML='<thead><tr><th>Estado real</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+matrix.map((r,i)=>'<tr><td>'+labels[i]+'</td>'+r.map((n,j)=>'<td class="'+(i===j?'focus':'')+'">'+num(n)+'</td>').join('')+'</tr>').join('')+'</tbody>'
+ byId('false').innerHTML=['control','incompleto','antes'].map((s,i)=>{const g=a.negatives[s][k];return '<tr><td>'+['Controles','Sin alcanzar T90','Antes de T90'][i]+'</td><td>'+g.files+'</td><td>'+num(g.cuts)+'</td><td>'+g.issued+'</td><td>'+g.bad_files+'</td></tr>'}).join('')
+ const z=d.audit,lock=a.locks[k]
+ byId('audit').textContent='En todo el video, hubo '+lock.early+' cierres falsos entre '+lock.issued+' cifras. En '+z.exact+' de '+z.replays+' relecturas se mantuvo la decisión al recortar el MP4 o cambiar la cola. La banda descriptiva incluyó el valor real en '+lock.within+' de '+lock.eligible+' mediciones posteriores al cruce.'
+ byId('pairAudit').textContent='Los '+num(z.frames)+' fotogramas compartidos se compararon píxel a píxel. Coincidieron las decisiones en '+z.same+' de '+z.n+' pares. Se detectó la pausa antes de la separación en '+z.recognized+' de '+z.n+'.'
+ byId('exports').innerHTML='<a href="cortes'+d.suffix+'.csv">Descargar mediciones CSV</a><a href="estados'+d.suffix+'.csv">Descargar estados CSV</a>'
+}
+function plot(){
+ const d=banks[setting.bank],r=d.examples[+byId('sample').value],cursor=Number(byId('slider').value)
+ const X=t=>42+t*19.6,Y=h=>208-h*1.82
+ let svg='<rect x="'+X(r.settle)+'" y="22" width="'+(X(r.at)-X(r.settle))+'" height="186" fill="#f6eee1"/>'
+ for(const h of [0,50,90,100])svg+='<text x="36" y="'+(Y(h)+4)+'" text-anchor="end" fill="#506865" font-size="12">'+h+'%</text><path d="M42 '+Y(h)+'H826" stroke="'+(h===90?'#788582':'#d8e1de')+'" stroke-dasharray="'+(h===90?'5,5':'none')+'"/>'
+ for(const t of [0,5,10,15,20,25,30,35,40])svg+='<text x="'+X(t)+'" y="230" text-anchor="middle" fill="#506865" font-size="13">'+t+' s</text>'
+ for(const i of [1,0]){
+  const points=r.lines[i].map((h,j)=>j>=10*r.start?X(j/10).toFixed(1)+','+Y(h).toFixed(1):'').join(' ')
+  svg+='<polyline points="'+points+'" stroke="'+(i?'#b6651b':'#08796a')+'" fill="none" stroke-width="3.5"/>'
+ }
+ svg+='<path d="M'+X(cursor)+' 19V210" stroke="#163e3c" stroke-width="1.8"/><text x="'+X((r.at+r.settle)/2)+'" y="15" font-size="13" text-anchor="middle" fill="#845222">Pausa</text>'
+ for(const i of [0,1])svg+='<circle cx="'+X(cursor)+'" cy="'+Y(r.lines[i][cursor*10])+'" r="5" fill="'+(i?'#b6651b':'#08796a')+'" stroke="white" stroke-width="1.5"/>'
+ byId('graph').innerHTML=svg
+ byId('point').textContent='Segundo '+cursor+' del video'
+ byId('split').textContent='La rama A retoma el cambio en '+num(r.at,2)+' s'
+ byId('twins').innerHTML=r.traces.map((seq,i)=>{
+  const [at,truth,state,reason]=seq.filter(v=>v[0]<=cursor).at(-1),path='../../Capilar/build/r40/'+d.base+'/clips/'+(i?r.b:r.a)+'.mp4'
+  return '<section><div class="eyebrow">'+(i?'B · Sin cruce':'A · T90 de '+num(r.t90,2)+' s')+'</div><b>'+labels[state]+'</b><p>Real a los '+at+' s · '+labels[truth]+'</p><small>'+reason+'</small><br><a href="'+path+'">Abrir video simulado</a></section>'
+ }).join('')
+}
+function selectPair(){const d=banks[setting.bank],r=d.examples[Number(byId('sample').value)];byId('slider').value=Math.min(39,Math.ceil(r.at)+5);plot()}
+function update(reset){
+ for(const [key,index] of Object.entries(setting))Array.from(byId(key).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+ renderData()
+ if(reset){
+ const d=banks[setting.bank]
+ byId('sample').innerHTML=d.examples.map((r,i)=>'<option value="'+i+'">Par '+r.index+' de '+d.examples.length+'</option>').join('')
+ byId('sample').value=d.best
+ selectPair()
+ }
+}
+byId('sample').onchange=selectPair
+byId('slider').oninput=plot
+update(true)
+</script></body></html>

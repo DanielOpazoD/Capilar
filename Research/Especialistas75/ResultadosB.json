@@ -1,0 +1,3933 @@
+{
+  "policy": "c1c872e372989af88310ece84f899fb19efcdb0d0bede55489a605c54017622f",
+  "groups": {
+    "control": {
+      "ordinarios": {
+        "74B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 9,
+          "coverage": 0.028125,
+          "hit": 7,
+          "precision": 0.7777777777777778,
+          "yield_hits": 0.021875,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3150418549698928,
+          "p90": 0.5902900661517319
+        },
+        "added": {
+          "total": 1,
+          "crossings": 1,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 1.0,
+          "hit": 1,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.20981219183833844,
+          "p90": 0.20981219183833844
+        },
+        "revised": {
+          "total": 9,
+          "crossings": 9,
+          "controls": 0,
+          "valid": 9,
+          "coverage": 1.0,
+          "hit": 7,
+          "precision": 0.7777777777777778,
+          "yield_hits": 0.7777777777777778,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3150418549698928,
+          "p90": 0.5902900661517319
+        },
+        "gained": 1,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 171,
+          "sin señal": 111,
+          "juez de color": 10,
+          "voto": 15,
+          "seguimiento": 2,
+          "color": 1
+        },
+        "interval95": {
+          "hands": 160,
+          "coverage": [
+            0.0,
+            0.009375
+          ],
+          "yield_hits": [
+            0.0,
+            0.009375
+          ],
+          "precision": [
+            0.0,
+            0.1071428571428571
+          ],
+          "mae": [
+            -0.05371067908083037,
+            0.007254904757964864
+          ],
+          "maeSamples": 9987
+        },
+        "75B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 10,
+          "coverage": 0.03125,
+          "hit": 8,
+          "precision": 0.8,
+          "yield_hits": 0.025,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3045188886567374,
+          "p90": 0.5865729309218765
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "ajuste": {
+      "ordinarios": {
+        "74B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 37,
+          "coverage": 0.115625,
+          "hit": 29,
+          "precision": 0.7837837837837838,
+          "yield_hits": 0.090625,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.29864976302429613,
+          "p90": 0.6659772805550435
+        },
+        "added": {
+          "total": 3,
+          "crossings": 3,
+          "controls": 0,
+          "valid": 3,
+          "coverage": 1.0,
+          "hit": 3,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.26957823308214013,
+          "p90": 0.366386094879015
+        },
+        "revised": {
+          "total": 42,
+          "crossings": 37,
+          "controls": 5,
+          "valid": 37,
+          "coverage": 1.0,
+          "hit": 29,
+          "precision": 0.7837837837837838,
+          "yield_hits": 0.7837837837837838,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.29864976302429613,
+          "p90": 0.6659772805550435
+        },
+        "gained": 3,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 155,
+          "sin señal": 95,
+          "voto": 20,
+          "juez de color": 8,
+          "color": 1,
+          "seguimiento": 1
+        },
+        "interval95": {
+          "hands": 160,
+          "coverage": [
+            0.0,
+            0.021875
+          ],
+          "yield_hits": [
+            0.0,
+            0.021875
+          ],
+          "precision": [
+            0.0,
+            0.03968253968253965
+          ],
+          "mae": [
+            -0.015478843185142125,
+            0.008604253779562653
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 40,
+          "coverage": 0.125,
+          "hit": 32,
+          "precision": 0.8,
+          "yield_hits": 0.1,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.29646939827863444,
+          "p90": 0.6659652992840341
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 320,
+          "crossings": 0,
+          "controls": 320,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 320,
+          "crossings": 0,
+          "controls": 320,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "inicial": {
+      "ordinarios": {
+        "74B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 31,
+          "coverage": 0.0484375,
+          "hit": 26,
+          "precision": 0.8387096774193549,
+          "yield_hits": 0.040625,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.21106219456178693,
+          "p90": 0.6074754581601605
+        },
+        "added": {
+          "total": 2,
+          "crossings": 2,
+          "controls": 0,
+          "valid": 2,
+          "coverage": 1.0,
+          "hit": 2,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.22353971284870022,
+          "p90": 0.2983383534636698
+        },
+        "revised": {
+          "total": 33,
+          "crossings": 31,
+          "controls": 2,
+          "valid": 31,
+          "coverage": 1.0,
+          "hit": 26,
+          "precision": 0.8387096774193549,
+          "yield_hits": 0.8387096774193549,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.21106219456178693,
+          "p90": 0.6074754581601605
+        },
+        "gained": 2,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 370,
+          "juez de color": 19,
+          "sin señal": 187,
+          "seguimiento": 6,
+          "voto": 20,
+          "luz": 5
+        },
+        "interval95": {
+          "hands": 320,
+          "coverage": [
+            0.0,
+            0.0078125
+          ],
+          "yield_hits": [
+            0.0,
+            0.0078125
+          ],
+          "precision": [
+            0.0,
+            0.027450980392156765
+          ],
+          "mae": [
+            -0.009408761915572009,
+            0.011999446515584973
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 33,
+          "coverage": 0.0515625,
+          "hit": 28,
+          "precision": 0.8484848484848485,
+          "yield_hits": 0.04375,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": 0.21181840779129682,
+          "p90": 0.5869404028853694
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 3,
+          "crossings": 0,
+          "controls": 3,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "segunda": {
+      "ordinarios": {
+        "74B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 38,
+          "coverage": 0.059375,
+          "hit": 27,
+          "precision": 0.7105263157894737,
+          "yield_hits": 0.0421875,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.4319847063898201,
+          "p90": 0.9912048737455675
+        },
+        "added": {
+          "total": 5,
+          "crossings": 5,
+          "controls": 0,
+          "valid": 5,
+          "coverage": 1.0,
+          "hit": 5,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.2553985658507722,
+          "p90": 0.38594416109613566
+        },
+        "revised": {
+          "total": 39,
+          "crossings": 38,
+          "controls": 1,
+          "valid": 38,
+          "coverage": 1.0,
+          "hit": 27,
+          "precision": 0.7105263157894737,
+          "yield_hits": 0.7105263157894737,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.4319847063898201,
+          "p90": 0.9912048737455675
+        },
+        "gained": 5,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 373,
+          "luz": 2,
+          "sin señal": 182,
+          "juez de color": 22,
+          "voto": 13,
+          "color": 2,
+          "seguimiento": 3
+        },
+        "interval95": {
+          "hands": 320,
+          "coverage": [
+            0.0015625,
+            0.015625
+          ],
+          "yield_hits": [
+            0.0015625,
+            0.015625
+          ],
+          "precision": [
+            0.00732578397212541,
+            0.0720731548856548
+          ],
+          "mae": [
+            -0.05506388253106008,
+            0.0014440380185522413
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 43,
+          "coverage": 0.0671875,
+          "hit": 32,
+          "precision": 0.7441860465116279,
+          "yield_hits": 0.05,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.41145143423411684,
+          "p90": 0.8307622714982286
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 5,
+          "crossings": 0,
+          "controls": 5,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "examen": {
+      "ordinarios": {
+        "74B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 30,
+          "coverage": 0.046875,
+          "hit": 23,
+          "precision": 0.7666666666666667,
+          "yield_hits": 0.0359375,
+          "fp": 3,
+          "early": 1,
+          "false_control": 2,
+          "mae": 0.316775430217039,
+          "p90": 0.7110263417708781
+        },
+        "added": {
+          "total": 1,
+          "crossings": 1,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 1.0,
+          "hit": 1,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.18749830562542158,
+          "p90": 0.18749830562542158
+        },
+        "revised": {
+          "total": 33,
+          "crossings": 31,
+          "controls": 2,
+          "valid": 30,
+          "coverage": 0.967741935483871,
+          "hit": 23,
+          "precision": 0.7666666666666667,
+          "yield_hits": 0.7419354838709677,
+          "fp": 3,
+          "early": 1,
+          "false_control": 2,
+          "mae": 0.316775430217039,
+          "p90": 0.7110263417708781
+        },
+        "gained": 1,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "luz": 2,
+          "relojes": 341,
+          "sin señal": 233,
+          "juez de color": 18,
+          "voto": 10,
+          "seguimiento": 4
+        },
+        "interval95": {
+          "hands": 320,
+          "coverage": [
+            0.0,
+            0.0046875
+          ],
+          "yield_hits": [
+            0.0,
+            0.0046875
+          ],
+          "precision": [
+            0.0,
+            0.02946500576036866
+          ],
+          "mae": [
+            -0.01655163683205067,
+            0.0
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 31,
+          "coverage": 0.0484375,
+          "hit": 24,
+          "precision": 0.7741935483870968,
+          "yield_hits": 0.0375,
+          "fp": 3,
+          "early": 1,
+          "false_control": 2,
+          "mae": 0.312605200391503,
+          "p90": 0.6965694933598456
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "pulso_local-d72b5c2da60dd22199f4da75"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "repite": {
+      "ordinarios": {
+        "74B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 22,
+          "coverage": 0.06875,
+          "hit": 17,
+          "precision": 0.7727272727272727,
+          "yield_hits": 0.053125,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3277063522400256,
+          "p90": 0.6903679362019137
+        },
+        "added": {
+          "total": 1,
+          "crossings": 1,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 1.0,
+          "hit": 1,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.16035702052082357,
+          "p90": 0.16035702052082357
+        },
+        "revised": {
+          "total": 22,
+          "crossings": 22,
+          "controls": 0,
+          "valid": 22,
+          "coverage": 1.0,
+          "hit": 17,
+          "precision": 0.7727272727272727,
+          "yield_hits": 0.7727272727272727,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3277063522400256,
+          "p90": 0.6903679362019137
+        },
+        "gained": 1,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 169,
+          "juez de color": 15,
+          "voto": 5,
+          "sin señal": 102,
+          "luz": 2,
+          "seguimiento": 4
+        },
+        "interval95": {
+          "hands": 160,
+          "coverage": [
+            0.0,
+            0.009375
+          ],
+          "yield_hits": [
+            0.0,
+            0.009375
+          ],
+          "precision": [
+            0.0,
+            0.04040404040404044
+          ],
+          "mae": [
+            -0.029561301442197627,
+            0.0
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 23,
+          "coverage": 0.071875,
+          "hit": 18,
+          "precision": 0.782608695652174,
+          "yield_hits": 0.05625,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.32043029433919074,
+          "p90": 0.6811887885388402
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 4,
+          "crossings": 0,
+          "controls": 4,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "repite2": {
+      "ordinarios": {
+        "74B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 19,
+          "coverage": 0.059375,
+          "hit": 15,
+          "precision": 0.7894736842105263,
+          "yield_hits": 0.046875,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.36709992685227505,
+          "p90": 0.8499983531073564
+        },
+        "added": {
+          "total": 2,
+          "crossings": 2,
+          "controls": 0,
+          "valid": 2,
+          "coverage": 1.0,
+          "hit": 2,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.159738718184947,
+          "p90": 0.2658643152066361
+        },
+        "revised": {
+          "total": 19,
+          "crossings": 19,
+          "controls": 0,
+          "valid": 19,
+          "coverage": 1.0,
+          "hit": 15,
+          "precision": 0.7894736842105263,
+          "yield_hits": 0.7894736842105263,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.36709992685227505,
+          "p90": 0.8499983531073564
+        },
+        "gained": 2,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "sin señal": 96,
+          "relojes": 180,
+          "voto": 9,
+          "juez de color": 14
+        },
+        "interval95": {
+          "hands": 160,
+          "coverage": [
+            0.0,
+            0.015625
+          ],
+          "yield_hits": [
+            0.0,
+            0.015625
+          ],
+          "precision": [
+            0.0,
+            0.07211538461538458
+          ],
+          "mae": [
+            -0.07692653666202197,
+            0.003551558699211976
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 21,
+          "coverage": 0.065625,
+          "hit": 17,
+          "precision": 0.8095238095238095,
+          "yield_hits": 0.053125,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3473512403125295,
+          "p90": 0.8455109894987487
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 3,
+          "crossings": 0,
+          "controls": 3,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "historico": {
+      "ordinarios": {
+        "74B": {
+          "total": 12576,
+          "crossings": 4000,
+          "controls": 8576,
+          "valid": 405,
+          "coverage": 0.10125,
+          "hit": 282,
+          "precision": 0.6962962962962963,
+          "yield_hits": 0.0705,
+          "fp": 36,
+          "early": 1,
+          "false_control": 35,
+          "mae": 0.4238768195505986,
+          "p90": 1.0657291309962327
+        },
+        "added": {
+          "total": 9,
+          "crossings": 9,
+          "controls": 0,
+          "valid": 9,
+          "coverage": 1.0,
+          "hit": 7,
+          "precision": 0.7777777777777778,
+          "yield_hits": 0.7777777777777778,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.35757117837845853,
+          "p90": 0.8287310468803328
+        },
+        "revised": {
+          "total": 441,
+          "crossings": 406,
+          "controls": 35,
+          "valid": 405,
+          "coverage": 0.9975369458128078,
+          "hit": 282,
+          "precision": 0.6962962962962963,
+          "yield_hits": 0.6945812807881774,
+          "fp": 36,
+          "early": 1,
+          "false_control": 35,
+          "mae": 0.4238768195505986,
+          "p90": 1.0657291309962327
+        },
+        "gained": 7,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 1898,
+          "sin señal": 1262,
+          "juez de color": 180,
+          "voto": 194,
+          "seguimiento": 19,
+          "color": 14,
+          "luz": 18
+        },
+        "interval95": {
+          "hands": 2096,
+          "coverage": [
+            0.000994530084535057,
+            0.003763171098845961
+          ],
+          "yield_hits": [
+            0.0005032712632108706,
+            0.0032242863940511643
+          ],
+          "precision": [
+            -0.004734550219187239,
+            0.00759026237609115
+          ],
+          "mae": [
+            -0.0063445907235055695,
+            0.003766059625049515
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 12576,
+          "crossings": 4000,
+          "controls": 8576,
+          "valid": 414,
+          "coverage": 0.1035,
+          "hit": 289,
+          "precision": 0.6980676328502415,
+          "yield_hits": 0.07225,
+          "fp": 36,
+          "early": 1,
+          "false_control": 35,
+          "mae": 0.42243539256859547,
+          "p90": 1.0659428996853908
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "mixto": {
+      "ordinarios": {
+        "74B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 68,
+          "coverage": 0.10625,
+          "hit": 53,
+          "precision": 0.7794117647058824,
+          "yield_hits": 0.0828125,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.3724110123882967,
+          "p90": 0.7228081961877781
+        },
+        "added": {
+          "total": 3,
+          "crossings": 3,
+          "controls": 0,
+          "valid": 3,
+          "coverage": 1.0,
+          "hit": 2,
+          "precision": 0.6666666666666666,
+          "yield_hits": 0.6666666666666666,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.34412209885597395,
+          "p90": 0.6514856312492958
+        },
+        "revised": {
+          "total": 72,
+          "crossings": 68,
+          "controls": 4,
+          "valid": 68,
+          "coverage": 1.0,
+          "hit": 53,
+          "precision": 0.7794117647058824,
+          "yield_hits": 0.7794117647058824,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.3724110123882967,
+          "p90": 0.7228081961877781
+        },
+        "gained": 2,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "voto": 27,
+          "relojes": 303,
+          "sin señal": 190,
+          "juez de color": 40,
+          "color": 7,
+          "luz": 2
+        },
+        "interval95": {
+          "hands": 320,
+          "coverage": [
+            0.0,
+            0.0109375
+          ],
+          "yield_hits": [
+            0.0,
+            0.0078125
+          ],
+          "precision": [
+            -0.032457844705046174,
+            0.013899195314132407
+          ],
+          "mae": [
+            -0.016022831520320985,
+            0.015018582249128646
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 71,
+          "coverage": 0.1109375,
+          "hit": 55,
+          "precision": 0.7746478873239436,
+          "yield_hits": 0.0859375,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": 0.3712157061827056,
+          "p90": 0.7359697665741542
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 5,
+          "crossings": 0,
+          "controls": 5,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 192,
+          "crossings": 0,
+          "controls": 192,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 192,
+          "crossings": 0,
+          "controls": 192,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "lento": {
+      "ordinarios": {
+        "74B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 25,
+          "coverage": 0.078125,
+          "hit": 18,
+          "precision": 0.72,
+          "yield_hits": 0.05625,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.3399543824386629,
+          "p90": 0.6748380680300167
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 26,
+          "crossings": 25,
+          "controls": 1,
+          "valid": 25,
+          "coverage": 1.0,
+          "hit": 18,
+          "precision": 0.72,
+          "yield_hits": 0.72,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.3399543824386629,
+          "p90": 0.6748380680300167
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 180,
+          "sin señal": 97,
+          "juez de color": 8,
+          "voto": 10
+        },
+        "interval95": {
+          "hands": 160,
+          "coverage": [
+            0.0,
+            0.0
+          ],
+          "yield_hits": [
+            0.0,
+            0.0
+          ],
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "mae": [
+            0.0,
+            0.0
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 25,
+          "coverage": 0.078125,
+          "hit": 18,
+          "precision": 0.72,
+          "yield_hits": 0.05625,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.3399543824386629,
+          "p90": 0.6748380680300167
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 3,
+          "crossings": 0,
+          "controls": 3,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "imitacion-75f65b89baf8aed380d2710d",
+          "pulso_local-478813e36cfd6c38864438e9",
+          "pulso_local-75f65b89baf8aed380d2710d"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "confirmacion": {
+      "ordinarios": {
+        "74B": {
+          "total": 720,
+          "crossings": 240,
+          "controls": 480,
+          "valid": 20,
+          "coverage": 0.08333333333333333,
+          "hit": 11,
+          "precision": 0.55,
+          "yield_hits": 0.04583333333333333,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.49621382625128974,
+          "p90": 0.8405803638000701
+        },
+        "added": {
+          "total": 1,
+          "crossings": 1,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 1.0,
+          "hit": 1,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.20582559334135198,
+          "p90": 0.20582559334135198
+        },
+        "revised": {
+          "total": 21,
+          "crossings": 20,
+          "controls": 1,
+          "valid": 20,
+          "coverage": 1.0,
+          "hit": 11,
+          "precision": 0.55,
+          "yield_hits": 0.55,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.49621382625128974,
+          "p90": 0.8405803638000701
+        },
+        "gained": 1,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "voto": 11,
+          "relojes": 107,
+          "juez de color": 16,
+          "sin señal": 79,
+          "color": 2,
+          "seguimiento": 2,
+          "luz": 2
+        },
+        "interval95": {
+          "hands": 120,
+          "coverage": [
+            0.0,
+            0.0125
+          ],
+          "yield_hits": [
+            0.0,
+            0.0125
+          ],
+          "precision": [
+            0.0,
+            0.07826086956521738
+          ],
+          "mae": [
+            -0.05226785249569745,
+            0.0
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 720,
+          "crossings": 240,
+          "controls": 480,
+          "valid": 21,
+          "coverage": 0.0875,
+          "hit": 12,
+          "precision": 0.5714285714285714,
+          "yield_hits": 0.05,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": 0.4823858151603403,
+          "p90": 0.8119738800985048
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 384,
+          "crossings": 0,
+          "controls": 384,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 384,
+          "crossings": 0,
+          "controls": 384,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 240,
+          "crossings": 0,
+          "controls": 240,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "a9ba86897c8c5a481c518fed-cromatica"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 240,
+          "crossings": 0,
+          "controls": 240,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "prueba75": {
+      "ordinarios": {
+        "74B": {
+          "total": 1440,
+          "crossings": 480,
+          "controls": 960,
+          "valid": 56,
+          "coverage": 0.11666666666666667,
+          "hit": 40,
+          "precision": 0.7142857142857143,
+          "yield_hits": 0.08333333333333333,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.408970160545214,
+          "p90": 1.009045436052731
+        },
+        "added": {
+          "total": 3,
+          "crossings": 3,
+          "controls": 0,
+          "valid": 3,
+          "coverage": 1.0,
+          "hit": 2,
+          "precision": 0.6666666666666666,
+          "yield_hits": 0.6666666666666666,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3076558213784509,
+          "p90": 0.5346483908899139
+        },
+        "revised": {
+          "total": 59,
+          "crossings": 56,
+          "controls": 3,
+          "valid": 56,
+          "coverage": 1.0,
+          "hit": 40,
+          "precision": 0.7142857142857143,
+          "yield_hits": 0.7142857142857143,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.408970160545214,
+          "p90": 1.009045436052731
+        },
+        "gained": 2,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 212,
+          "sin señal": 164,
+          "voto": 21,
+          "luz": 2,
+          "juez de color": 20,
+          "seguimiento": 2
+        },
+        "interval95": {
+          "hands": 240,
+          "coverage": [
+            0.0,
+            0.014583333333333334
+          ],
+          "yield_hits": [
+            0.0,
+            0.010416666666666666
+          ],
+          "precision": [
+            -0.03427878473985021,
+            0.02187543483302409
+          ],
+          "mae": [
+            -0.02079006951537386,
+            0.009086871215148614
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 1440,
+          "crossings": 480,
+          "controls": 960,
+          "valid": 59,
+          "coverage": 0.12291666666666666,
+          "hit": 42,
+          "precision": 0.711864406779661,
+          "yield_hits": 0.0875,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.4038185839774125,
+          "p90": 0.8865097650237662
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 768,
+          "crossings": 0,
+          "controls": 768,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 4,
+          "crossings": 0,
+          "controls": 4,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 768,
+          "crossings": 0,
+          "controls": 768,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 480,
+          "crossings": 0,
+          "controls": 480,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 5,
+          "crossings": 0,
+          "controls": 5,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "9604724e64e2d5f4774e100c-cromatica"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 480,
+          "crossings": 0,
+          "controls": 480,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 6,
+          "early": 0,
+          "false_control": 6,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "replica75": {
+      "ordinarios": {
+        "74B": {
+          "total": 720,
+          "crossings": 240,
+          "controls": 480,
+          "valid": 27,
+          "coverage": 0.1125,
+          "hit": 17,
+          "precision": 0.6296296296296297,
+          "yield_hits": 0.07083333333333333,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.45397284013238515,
+          "p90": 0.8420833615291419
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 27,
+          "crossings": 27,
+          "controls": 0,
+          "valid": 27,
+          "coverage": 1.0,
+          "hit": 17,
+          "precision": 0.6296296296296297,
+          "yield_hits": 0.6296296296296297,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.45397284013238515,
+          "p90": 0.8420833615291419
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 113,
+          "juez de color": 14,
+          "sin señal": 69,
+          "voto": 14,
+          "color": 3
+        },
+        "interval95": {
+          "hands": 120,
+          "coverage": [
+            0.0,
+            0.0
+          ],
+          "yield_hits": [
+            0.0,
+            0.0
+          ],
+          "precision": [
+            0.0,
+            0.0
+          ],
+          "mae": [
+            0.0,
+            0.0
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 720,
+          "crossings": 240,
+          "controls": 480,
+          "valid": 27,
+          "coverage": 0.1125,
+          "hit": 17,
+          "precision": 0.6296296296296297,
+          "yield_hits": 0.07083333333333333,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.45397284013238515,
+          "p90": 0.8420833615291419
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 384,
+          "crossings": 0,
+          "controls": 384,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 384,
+          "crossings": 0,
+          "controls": 384,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 240,
+          "crossings": 0,
+          "controls": 240,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 240,
+          "crossings": 0,
+          "controls": 240,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "extra75": {
+      "ordinarios": {
+        "74B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 32,
+          "coverage": 0.1,
+          "hit": 21,
+          "precision": 0.65625,
+          "yield_hits": 0.065625,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.44198090516725186,
+          "p90": 0.6847640009565453
+        },
+        "added": {
+          "total": 1,
+          "crossings": 1,
+          "controls": 0,
+          "valid": 1,
+          "coverage": 1.0,
+          "hit": 1,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.2789229534845461,
+          "p90": 0.2789229534845461
+        },
+        "revised": {
+          "total": 37,
+          "crossings": 32,
+          "controls": 5,
+          "valid": 32,
+          "coverage": 1.0,
+          "hit": 21,
+          "precision": 0.65625,
+          "yield_hits": 0.65625,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.44198090516725186,
+          "p90": 0.6847640009565453
+        },
+        "gained": 1,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "voto": 18,
+          "relojes": 133,
+          "sin señal": 102,
+          "juez de color": 23,
+          "luz": 5,
+          "seguimiento": 3,
+          "color": 3
+        },
+        "interval95": {
+          "hands": 160,
+          "coverage": [
+            0.0,
+            0.009375
+          ],
+          "yield_hits": [
+            0.0,
+            0.009375
+          ],
+          "precision": [
+            0.0,
+            0.037878787878787956
+          ],
+          "mae": [
+            -0.018729456669822182,
+            0.0
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 960,
+          "crossings": 320,
+          "controls": 640,
+          "valid": 33,
+          "coverage": 0.103125,
+          "hit": 22,
+          "precision": 0.6666666666666666,
+          "yield_hits": 0.06875,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.43703975511626075,
+          "p90": 0.6837843438614076
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 512,
+          "crossings": 0,
+          "controls": 512,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 320,
+          "crossings": 0,
+          "controls": 320,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 320,
+          "crossings": 0,
+          "controls": 320,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "pruebas75": {
+      "ordinarios": {
+        "74B": {
+          "total": 2160,
+          "crossings": 720,
+          "controls": 1440,
+          "valid": 83,
+          "coverage": 0.11527777777777778,
+          "hit": 57,
+          "precision": 0.6867469879518072,
+          "yield_hits": 0.07916666666666666,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.42360958643501667,
+          "p90": 0.8592611952351638
+        },
+        "added": {
+          "total": 3,
+          "crossings": 3,
+          "controls": 0,
+          "valid": 3,
+          "coverage": 1.0,
+          "hit": 2,
+          "precision": 0.6666666666666666,
+          "yield_hits": 0.6666666666666666,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.3076558213784509,
+          "p90": 0.5346483908899139
+        },
+        "revised": {
+          "total": 86,
+          "crossings": 83,
+          "controls": 3,
+          "valid": 83,
+          "coverage": 1.0,
+          "hit": 57,
+          "precision": 0.6867469879518072,
+          "yield_hits": 0.6867469879518072,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.42360958643501667,
+          "p90": 0.8592611952351638
+        },
+        "gained": 2,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 325,
+          "sin señal": 233,
+          "voto": 35,
+          "luz": 2,
+          "juez de color": 34,
+          "seguimiento": 2,
+          "color": 3
+        },
+        "interval95": {
+          "hands": 360,
+          "coverage": [
+            0.0,
+            0.009722222222222222
+          ],
+          "yield_hits": [
+            0.0,
+            0.006944444444444444
+          ],
+          "precision": [
+            -0.02212600376247369,
+            0.016618221584639006
+          ],
+          "mae": [
+            -0.015409276862633731,
+            0.005259439075122552
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 2160,
+          "crossings": 720,
+          "controls": 1440,
+          "valid": 86,
+          "coverage": 0.11944444444444445,
+          "hit": 59,
+          "precision": 0.686046511627907,
+          "yield_hits": 0.08194444444444444,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": 0.41956468765397353,
+          "p90": 0.8463778199556473
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 1152,
+          "crossings": 0,
+          "controls": 1152,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 5,
+          "crossings": 0,
+          "controls": 5,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 1152,
+          "crossings": 0,
+          "controls": 1152,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 720,
+          "crossings": 0,
+          "controls": 720,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 6,
+          "early": 0,
+          "false_control": 6,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 6,
+          "crossings": 0,
+          "controls": 6,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 6,
+          "early": 0,
+          "false_control": 6,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "9604724e64e2d5f4774e100c-cromatica"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 720,
+          "crossings": 0,
+          "controls": 720,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 7,
+          "early": 0,
+          "false_control": 7,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "anteriores": {
+      "ordinarios": {
+        "74B": {
+          "total": 23856,
+          "crossings": 7760,
+          "controls": 16096,
+          "valid": 658,
+          "coverage": 0.0847938144329897,
+          "hit": 472,
+          "precision": 0.7173252279635258,
+          "yield_hits": 0.060824742268041236,
+          "fp": 48,
+          "early": 2,
+          "false_control": 46,
+          "mae": 0.39827240879422865,
+          "p90": 0.9397443018170469
+        },
+        "added": {
+          "total": 24,
+          "crossings": 24,
+          "controls": 0,
+          "valid": 24,
+          "coverage": 1.0,
+          "hit": 21,
+          "precision": 0.875,
+          "yield_hits": 0.875,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.2853223963659501,
+          "p90": 0.6561349462675449
+        },
+        "revised": {
+          "total": 706,
+          "crossings": 660,
+          "controls": 46,
+          "valid": 658,
+          "coverage": 0.996969696969697,
+          "hit": 472,
+          "precision": 0.7173252279635258,
+          "yield_hits": 0.7151515151515152,
+          "fp": 48,
+          "early": 2,
+          "false_control": 46,
+          "mae": 0.39827240879422865,
+          "p90": 0.9397443018170469
+        },
+        "gained": 21,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 3921,
+          "juez de color": 332,
+          "sin señal": 2428,
+          "seguimiento": 38,
+          "voto": 299,
+          "luz": 33,
+          "color": 25
+        },
+        "interval95": {
+          "hands": 3976,
+          "coverage": [
+            0.0019309989701338827,
+            0.004381443298969072
+          ],
+          "yield_hits": [
+            0.0016683778234086242,
+            0.003876970793486689
+          ],
+          "precision": [
+            5.272645287780488e-05,
+            0.010711820312608604
+          ],
+          "mae": [
+            -0.008095330846601075,
+            0.00025434232153533906
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 23856,
+          "crossings": 7760,
+          "controls": 16096,
+          "valid": 682,
+          "coverage": 0.08788659793814432,
+          "hit": 493,
+          "precision": 0.7228739002932552,
+          "yield_hits": 0.06353092783505154,
+          "fp": 48,
+          "early": 2,
+          "false_control": 46,
+          "mae": 0.3942976282982189,
+          "p90": 0.9273364880129752
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 6016,
+          "crossings": 0,
+          "controls": 6016,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 25,
+          "early": 0,
+          "false_control": 25,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 4,
+          "crossings": 0,
+          "controls": 4,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 25,
+          "crossings": 0,
+          "controls": 25,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 25,
+          "early": 0,
+          "false_control": 25,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "pulso_local-d72b5c2da60dd22199f4da75",
+          "imitacion-75f65b89baf8aed380d2710d",
+          "pulso_local-478813e36cfd6c38864438e9",
+          "pulso_local-75f65b89baf8aed380d2710d"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 6016,
+          "crossings": 0,
+          "controls": 6016,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 29,
+          "early": 0,
+          "false_control": 29,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 432,
+          "crossings": 0,
+          "controls": 432,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 3,
+          "crossings": 0,
+          "controls": 3,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 3,
+          "early": 0,
+          "false_control": 3,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [
+          "a9ba86897c8c5a481c518fed-cromatica"
+        ],
+        "declined": {},
+        "75B": {
+          "total": 432,
+          "crossings": 0,
+          "controls": 432,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 4,
+          "early": 0,
+          "false_control": 4,
+          "mae": null,
+          "p90": null
+        }
+      }
+    },
+    "desarrollo": {
+      "ordinarios": {
+        "74B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 46,
+          "coverage": 0.071875,
+          "hit": 36,
+          "precision": 0.782608695652174,
+          "yield_hits": 0.05625,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.30185691144843463,
+          "p90": 0.6429942267588029
+        },
+        "added": {
+          "total": 4,
+          "crossings": 4,
+          "controls": 0,
+          "valid": 4,
+          "coverage": 1.0,
+          "hit": 4,
+          "precision": 1.0,
+          "yield_hits": 1.0,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": 0.2546367227711897,
+          "p90": 0.3554296873209337
+        },
+        "revised": {
+          "total": 51,
+          "crossings": 46,
+          "controls": 5,
+          "valid": 46,
+          "coverage": 1.0,
+          "hit": 36,
+          "precision": 0.782608695652174,
+          "yield_hits": 0.782608695652174,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.30185691144843463,
+          "p90": 0.6429942267588029
+        },
+        "gained": 4,
+        "lost": 0,
+        "newFP": [],
+        "declined": {
+          "relojes": 326,
+          "sin señal": 206,
+          "juez de color": 18,
+          "voto": 35,
+          "seguimiento": 3,
+          "color": 2
+        },
+        "interval95": {
+          "hands": 320,
+          "coverage": [
+            0.0015625,
+            0.0125
+          ],
+          "yield_hits": [
+            0.0015625,
+            0.0125
+          ],
+          "precision": [
+            0.002806723307219883,
+            0.03970740284448875
+          ],
+          "mae": [
+            -0.015867046230844565,
+            0.005710604002372673
+          ],
+          "maeSamples": 10000
+        },
+        "75B": {
+          "total": 1920,
+          "crossings": 640,
+          "controls": 1280,
+          "valid": 50,
+          "coverage": 0.078125,
+          "hit": 40,
+          "precision": 0.8,
+          "yield_hits": 0.0625,
+          "fp": 5,
+          "early": 0,
+          "false_control": 5,
+          "mae": 0.298079296354255,
+          "p90": 0.6246205637442205
+        }
+      },
+      "reto": {
+        "74B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 2,
+          "crossings": 0,
+          "controls": 2,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 1024,
+          "crossings": 0,
+          "controls": 1024,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 2,
+          "early": 0,
+          "false_control": 2,
+          "mae": null,
+          "p90": null
+        }
+      },
+      "temprana": {
+        "74B": {
+          "total": 320,
+          "crossings": 0,
+          "controls": 320,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "added": {
+          "total": 0,
+          "crossings": 0,
+          "controls": 0,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 0,
+          "early": 0,
+          "false_control": 0,
+          "mae": null,
+          "p90": null
+        },
+        "revised": {
+          "total": 1,
+          "crossings": 0,
+          "controls": 1,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        },
+        "gained": 0,
+        "lost": 0,
+        "newFP": [],
+        "declined": {},
+        "75B": {
+          "total": 320,
+          "crossings": 0,
+          "controls": 320,
+          "valid": 0,
+          "coverage": null,
+          "hit": 0,
+          "precision": null,
+          "yield_hits": null,
+          "fp": 1,
+          "early": 0,
+          "false_control": 1,
+          "mae": null,
+          "p90": null
+        }
+      }
+    }
+  },
+  "safety": false,
+  "passed": false,
+  "replay": [
+    {
+      "key": "25e99441949c63b35f01013d",
+      "delta": 0.0
+    },
+    {
+      "key": "51cb999b4726ca09270a12a6",
+      "delta": 1.4305114781620887e-07
+    },
+    {
+      "key": "0c9d56f544facb95753a29b9",
+      "delta": 1.4305114781620887e-07
+    },
+    {
+      "key": "9226b2b22a96e91af30787b2",
+      "delta": 0.0
+    },
+    {
+      "key": "441660a1654454b3bba1348a",
+      "delta": 0.0
+    },
+    {
+      "key": "edc06e70d0a563289d6f4529",
+      "delta": 8.881784197001252e-16
+    },
+    {
+      "key": "647ac90a2119b3f9429b1af1",
+      "delta": 2.145767212802241e-07
+    },
+    {
+      "key": "26eeeabaed4594cc53f66f47",
+      "delta": 0.0
+    },
+    {
+      "key": "fde3aaff610076bb3da69c58",
+      "delta": 0.0
+    }
+  ],
+  "causes": {
+    "voto": 18,
+    "relojes": 133,
+    "sin señal": 102,
+    "juez de color": 24,
+    "luz": 5,
+    "seguimiento": 3,
+    "color": 3
+  }
+}

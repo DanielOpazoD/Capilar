@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 538 · Tiempo de observación</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f6;color:#173342;font:16px/1.46 system-ui;max-width:1080px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid #bed7da;padding:4px 0 17px;color:#006b60;font-weight:740}h1{font-size:clamp(30px,4vw,45px);letter-spacing:-.04em;line-height:1.1;margin:28px 0 14px}p{margin:8px 0 15px}small,footer{font-size:14px;color:#4a6372}section{padding:20px;border-radius:16px;background:white;margin:16px 0;border:1px solid #d7e4e5}h2{font-size:21px;margin:0 0 6px}button,select{padding:9px 14px;font:inherit;border-radius:9px;background:white;color:#184653;border:1px solid #b6cece;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#06685f;color:white}nav{justify-content:flex-start}#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.tile{border-radius:12px;background:#eff6f6;padding:15px}.tile b{display:block;font-weight:700;font-size:clamp(23px,3vw,32px);color:#06685f}.bars{margin:18px 0;display:grid;gap:12px}.bar{display:grid;grid-template-columns:120px 1fr 85px;align-items:center;gap:12px}.track{height:16px;background:#ecf1f2;border-radius:4px;overflow:hidden}.ink{background:#0a8376;height:100%}.num{text-align:right;font-variant-numeric:tabular-nums}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{text-align:right;padding:10px;border-bottom:1px solid #e0eaeb}td:first-child,th:first-child{text-align:left}td.warn{color:#ab4c20;font-weight:650}.info{border-left:4px solid #da9257;padding:5px 12px;margin-top:14px;background:#fff9f1} @media(max-width:620px){body{padding:14px}section{padding:14px}#metrics{grid-template-columns:1fr}.bar{grid-template-columns:82px 1fr 66px;gap:6px;font-size:14px}button{padding:8px}}
+</style>
+<header>Capilar / 538 <small>Investigación · Simulación a 30 Hz</small></header>
+<h1>¿Cuánto ayuda seguir grabando?</h1>
+<p>Elige una serie de manos y cambia el momento del corte. El reloj empieza cuando el operador comienza a retirar el dedo. Cada mano aporta nueve videos relacionados.</p>
+<section><div class="row"><h2>Tiempo después de soltar</h2><select id="bank" aria-label="Banco de pruebas"><option value="0">Primer examen · 72 manos</option><option value="1">Réplica · 64 manos</option></select></div>
+<nav id="windows" aria-label="Duración"><button data-k="corto">Corto · 1,7–2,2 s</button><button data-k="1">1 s</button><button data-k="2">2 s</button><button data-k="3">3 s</button><button data-k="5">5 s</button></nav>
+<div id="metrics" aria-live="polite"></div><div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras en cruces</th><th>Aciertos</th><th>Error medio</th><th>FP</th><th>Anticipos</th></tr></thead><tbody id="table"></tbody></table></div>
+<div class="info" id="note"></div><small>Un acierto requiere error absoluto inferior a 0,5 s. Los falsos positivos corresponden a controles sin blanqueamiento o detenidos al 89–89,5 %. Los anticipos son cifras emitidas en videos que terminan antes del cruce.</small></section>
+<section><div class="row"><h2>Aciertos entre cruces visibles</h2><select id="method" aria-label="Variante"><option value="538">538 estricta</option><option value="sensible">538 sensible</option></select></div>
+<div class="bars" id="bars"></div><small>Escala de 0 a 100 %. Los videos se repiten al cambiar la duración. Con más tiempo, otras recuperaciones alcanzan el T90 y aumenta el denominador.</small></section>
+<section><h2>Cuando el lector sigue al dedo vecino</h2>
+<p>En esta simulación, el guante azul comprime el dedo izquierdo. El derecho cambia de color de manera independiente. El lector 538 siguió el derecho y emitió una cifra aunque el objetivo se detuvo al 89,5 %.</p>
+<div class="row"><label for="frame">Momento de la escena</label><select id="frame"><option value="0">Durante la presión</option><option value="1">0,2 s tras soltar</option><option value="2" selected>0,6 s tras soltar</option><option value="3">1,6 s tras soltar</option></select></div>
+<svg viewBox="0 0 216 275" style="border-radius:12px;display:block;max-width:360px;width:100%;margin:14px auto" aria-label="Presión en el dedo izquierdo y seguimiento equivocado del derecho" role="img">
+<image id="photo" width="216" height="384" href="@@F2@@"/>
+<g stroke-width="1.6" fill="none"><circle stroke="#9bffed" cx="64" cy="124" r="22"/><circle stroke="#ffb854" cx="158" cy="124" r="22" stroke-dasharray="4 2"/><path d="M64 102V51" stroke="#9bffed"/><path d="M158 102V51" stroke="#ffb854"/></g>
+<g text-anchor="middle" font-size="10" font-weight="700"><text x="64" y="43" fill="#9bffed">Comprimido</text><text x="158" y="43" fill="#ffb854">Seguido</text></g></svg>
+<small>Ejemplo sintético de la réplica. Los círculos señalan los dos dedos a modo de guía. La ubicación seguida corresponde al fotograma de anclaje. Las fotografías no pertenecen al usuario.</small></section>
+<footer>El lector 532 se evaluó en la ventana corta. La combinación conserva sus cifras y usa la variante sensible al abstenerse. Se definió tras el primer examen y se evaluó en la réplica. Resultados experimentales sin validación clínica.</footer>
+<script>
+const frames=['@@F0@@','@@F1@@','@@F2@@','@@F3@@'];
+document.getElementById('frame').onchange=e=>document.getElementById('photo').setAttribute('href',frames[+e.target.value]);
+const all=[@@Resultados@@,@@Confirmacion@@],id=s=>document.getElementById(s),names={'532':'532 sin reposo','538':'538 estricta',sensible:'538 sensible',union:'Combinación',red:'Redes solas',exponencial:'Ajuste solo',fija:'Malla inmóvil','10Hz':'Color a 10 Hz'};
+let cut='corto';
+function paint(){
+const data=all[+id('bank').value],d=data[cut],r=d['538'];
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===cut)));
+id('metrics').innerHTML=[[r.visible,'Cruces observables'],[r.controls,'Controles'],[r.truncated,'Clips truncados']].map(([v,t])=>'<div class="tile"><b>'+v+'</b>'+t+'</div>').join('');
+id('table').innerHTML=['532','538','sensible','union','red','exponencial','fija','10Hz'].filter(k=>d[k]).map(k=>{let a=d[k];return '<tr><td>'+names[k]+'</td><td>'+a.reported+' / '+r.visible+'</td><td>'+a.correct+'</td><td>'+(a.mae==null?'—':a.mae.toFixed(3).replace('.',',')+' s')+'</td><td class="'+(a.fp?'warn':'')+'">'+a.fp+'</td><td class="'+(a.premature?'warn':'')+'">'+a.premature+'</td></tr>'}).join('');
+id('note').textContent='La variante estricta dio cifras en '+r.hands+' manos distintas. El error medio se calcula solo entre las cifras de videos con cruce observable.';
+id('bars').innerHTML=['corto','1','2','3','5'].map(k=>{const a=data[k][id('method').value],pct=100*a.correct/a.visible;return '<div class="bar"><span>'+(k==='corto'?'Corto':k+' s')+' · '+a.correct+'/'+a.visible+'</span><div class="track"><div class="ink" style="width:'+pct+'%"></div></div><span class="num">'+pct.toFixed(1).replace('.',',')+' %</span></div>'}).join('');
+}
+id('bank').onchange=id('method').onchange=paint;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{cut=b.dataset.k;paint()});paint();
+</script></html>

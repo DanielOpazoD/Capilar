@@ -1,0 +1,111 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 264–268 · El final del relleno</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f7;color:#173248;font:16px/1.48 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 24px 52px}header,.row,.legend{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c8d5da;padding-bottom:16px}header b{font-size:20px}header span,.tag{font-size:13px;letter-spacing:.035em;color:#275762;font-weight:650}h1,h2,p{margin:0}h1{font-size:clamp(29px,4.7vw,44px);line-height:1.1;letter-spacing:-.04em;margin:24px 0 10px}h2{font-size:21px;letter-spacing:-.025em;line-height:1.25}p{margin-top:10px}section{padding:24px;background:white;border:1px solid #d5e1e5;border-radius:16px;margin:18px 0}small,.note{color:#526977;font-size:14px}select,button{max-width:100%;font:inherit;font-size:15px;font-weight:600;color:#193d51;background:#fff;border:1px solid #b8ced7;border-radius:8px;min-height:42px;padding:7px 12px;cursor:pointer}button:hover,select:hover{background:#f2f8fa}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #168aaf}
+button[aria-pressed=true]{background:#006961;color:white;border-color:#006961}a{color:#006962}strong{color:#006961}.status{background:#fff6e6;color:#784508;padding:13px 18px;border-left:4px solid #c77d20;margin-top:18px}.track{height:13px;border-radius:8px;background:#ecf1f3;display:flex;overflow:hidden;min-width:150px}.track i{display:block;background:#05796e}.track em{display:block;background:#d99739}.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}th,td{padding:12px 8px;text-align:right;border-bottom:1px solid #e1e8ea;white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:13px;color:#496779;font-weight:600}.selection{background:#f0f8f7}td.bar{width:25%}.legend{color:#44616d;justify-content:flex-start;gap:18px;font-size:14px;margin-top:14px}.legend b:before{content:"";display:inline-block;width:12px;height:10px;border-radius:3px;background:var(--c,#05796e);margin-right:6px}.half{display:grid;grid-template-columns:1fr 1fr;gap:18px}.half section{margin:0;min-width:0}svg{width:100%;display:block;overflow:visible;margin:16px 0 6px}svg text{font-family:inherit;font-size:13px;fill:#536c79}input{accent-color:#05796e;min-width:0;flex:1}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filters>*{flex:1}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.cards div{padding:13px;background:#f1f6f7;border-radius:9px;min-width:0}.cards b{display:block;font-size:23px;letter-spacing:-.03em}.cards span{font-size:14px}.bad{color:#9c4321}.tight{margin-top:12px}.tight b{font-size:14px}.nav{display:flex;gap:6px;align-items:center}.nav span{min-width:88px;text-align:center}details{margin-top:16px}summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){main{padding:14px}section{padding:16px}.half{grid-template-columns:1fr}.cards b{font-size:19px}.cards div{padding:9px}.bar{display:none}td,th{padding:9px 5px}h2{font-size:19px}.cards{gap:6px}.cards span{font-size:13px}header{gap:6px}.nav{width:100%;justify-content:space-between}.filters>*{flex:auto}select{width:100%}.legend{gap:10px}svg text{font-size:18px}.wrap{margin-right:-4px}}
+</style>
+<main>
+<header><b>Capilar <strong>264–268</strong></b><span>LABORATORIO · SIMULACIÓN · USO EXPERIMENTAL</span></header>
+<h1>¿Cuándo termina el relleno?</h1>
+<p>Tiempo hasta recuperar el 90 % del color del pulpejo desde que el operador empieza a retirar el dedo. Cada lector decide una vez, a los 9,9 s de la retirada estimada.</p>
+<div class="status" id="decision"></div>
+<section>
+<div class="row"><h2>Resultados por grupo</h2><select id="bank" aria-label="Grupo de videos"></select></div>
+<div class="cards" id="totals"></div>
+<div class="wrap"><table><thead><tr><th>Versión</th><th class="bar">Todas las recuperaciones</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>FP del banco</th></tr></thead><tbody id="results"></tbody></table></div>
+<div class="legend"><b>Acierto &lt;0,50 s</b><b style="--c:#d99739">Error ≥0,50 s</b><b style="--c:#e1e8ea">Sin cifra válida</b></div>
+<p id="change"></p>
+<details><summary>Cómo leer los resultados</summary><p class="note">La cobertura divide las cifras válidas por las recuperaciones programadas. La precisión divide los aciertos por las cifras válidas. El error medio es absoluto y usa esas mismas cifras. Los controles y los falsos positivos corresponden siempre al banco completo. FP cuenta una cifra en un control o una decisión anterior al cruce programado. Una abstención no indica una recuperación prolongada. El lector muestra ≥8 s cuando acepta esos tiempos. La auditoría conserva los tiempos internos.</p>
+<p class="note">244 es la referencia. 264 exige que 256 y 262 den cifra en el mismo momento y usa el tiempo de 262. 268 conserva las admisiones de 244 y comprueba las adicionales mediante señal tardía, residuo de color y acuerdo temporal. Desliza la tabla lateralmente en pantallas pequeñas.</p></details>
+</section>
+<section>
+<div class="row"><h2>Una mano, dos falsos positivos</h2><span class="tag">ARCHIVO 215 · RECONSTRUCCIÓN</span></div>
+<p>En esta mano, el control alcanzó el 89,42 % y se detuvo. Compara el color que programó el simulador con el que reconstruyeron las cuatro referencias de Capilar.</p>
+<div class="filters" id="modes"></div>
+<div class="legend"><b>Simulador</b><b style="--c:#475ca7">Estimación mediana</b><b style="--c:#bcc8eb">Cuatro zonas</b></div>
+<svg id="case" role="img" aria-label="Recuperación y estimaciones por zona desde los cinco segundos"></svg>
+<div class="row tight"><b>5 s</b><input type="range" min="18" max="37" value="37" id="time" aria-label="Tiempo desde la retirada"><b id="stamp"></b></div>
+<div class="cards" id="reading"></div>
+<p id="detail" class="note"></p>
+</section>
+<section>
+<div class="row"><h2>Explorar 640 parejas de relleno lento</h2><div class="nav"><button id="prev" aria-label="Anterior">←</button><span id="count"></span><button id="next" aria-label="Siguiente">→</button></div></div>
+<p>Cada pareja reproduce la misma mano en dos escenarios. Una toma cruza el 90 % y la otra se detiene antes. De 672 recuperaciones lentas, 640 cuentan con esta comparación directa. El lector recibe cada película por separado.</p>
+<div class="filters"><select id="cohort" aria-label="Banco"><option value="0">Examen</option><option value="1">Confirmación</option></select><select id="filter" aria-label="Subgrupo"><option value="all">Todas las parejas</option><option value="new">Cifras adicionales de 268</option><option value="wrong">Errores de 268 ≥0,50 s</option><option value="close">Control de 89 a &lt;90 %</option><option value="glove">Con guante</option><option value="bare">Sin guante</option><option value="lost">MP4 idénticos</option></select><select id="layer" aria-label="Qué trazar"><option value="signal">Color programado</option><option value="measured">Color reconstruido</option></select></div>
+<div id="paircontent">
+<div class="legend"><b>Recuperación</b><b style="--c:#c06b32">Detención</b></div>
+<svg id="pair" role="img" aria-label="Pareja de trayectorias de color"></svg>
+<p id="caption"></p>
+<div class="wrap"><table><thead><tr><th>Escenario</th><th>Referencia</th><th>244</th><th>264</th><th>268</th></tr></thead><tbody id="pairtable"></tbody></table></div>
+<p class="note" id="why"></p></div>
+<p class="note">El porcentaje reconstruido es un índice óptico experimental. Puede rebasar el 100 %. Las curvas ilustran la señal en ventanas de 0,25 s. El lector toma su decisión final con varios indicadores y la trayectoria completa.</p></section>
+<div class="half">
+<section><h2>Seguimiento del mismo tejido</h2><p id="track"></p><p class="note" id="motion"></p><p><a href="continuidad/README.md">Pruebas de posición y oclusión</a></p></section>
+<section><h2>La compresión puede ocultar el final</h2><p>Dos parejas de videos completos quedaron idénticas tras codificarlas, aunque sus desenlaces eran distintos. En esas condiciones los píxeles disponibles no permiten separar las dos respuestas.</p><p class="note">La prueba de cámara en el iPhone compara señal directa y H.264. La baliza de pantalla solo verifica el reloj. Falta una captura física con instrumento independiente.</p><p><a href="captura/Baliza268.html">Abrir la baliza de sincronización</a></p></section>
+</div><p class="note">Resultados técnicos de investigación. Sin validación clínica. <a href="Tomas.csv">Descargar mediciones</a> · <a href="README.md">Informe</a> · <a href="Protocolo.md">Protocolo</a></p>
+</main>
+<script>
+const d=__DATOS__, $=id=>document.getElementById(id), fmt=(x,n=1)=>x==null?'—':x.toLocaleString('es-CL',{minimumFractionDigits:n,maximumFractionDigits:n}), pc=x=>fmt(x*100)+' %', sec=x=>x==null?'Sin cifra':x>=8?'≥8 s':fmt(x,2)+' s', models=['244','256','262','264','268'], names={t2:'Examen · 6 a <8 s',extra:'Confirmación · 6 a <8 s',combined:'Lentos combinados',total:'Examen completo',t0:'Menos de 3 s',t1:'3 a <6 s',t3:'8 s o más',base:'Estrés · Contraste basal',alto:'Estrés · Contraste alto',old:'Archivo completo',oldSlow:'Archivo · 6 a <8 s'};
+$('decision').textContent=d.status;
+Object.entries(names).forEach(([v,t])=>$('bank').add(new Option(t,v)));
+function metrics(){
+ const k=$('bank').value, results=d.sets[k], b=results['244'], z=results['268'];
+ const safety=id=>{
+  const a=d.sets[k.startsWith('old')?'old':k==='extra'?'extra':'total'][id];
+  const extra=k==='combined'?d.sets.extra[id]:{controls:0,false:[]};
+  return {controls:a.controls+extra.controls,flags:[...a.false,...extra.false]};
+ };
+ $('totals').innerHTML=[['Recuperaciones',b.positive],['Controles del banco',safety('244').controls],['Manos',b.hands]].map(([s,t])=>'<div><span>'+s+'</span><b>'+fmt(t,0)+'</b></div>').join('');
+ $('results').innerHTML=models.map(id=>{const v=results[id];return '<tr class="'+(id==='268'?'selection':'')+'"><td>'+id+'</td><td class="bar"><div class="track"><i style="width:'+100*v.hit/v.positive+'%"></i><em style="width:'+100*(v.valid-v.hit)/v.positive+'%"></em></div></td><td>'+pc(v.coverage)+'</td><td>'+v.hit+' / '+v.valid+'</td><td>'+(v.valid?pc(v.precision):'—')+'</td><td>'+(v.valid?fmt(v.mae,3)+' s':'—')+'</td><td>'+safety(id).flags.length+'</td></tr>'}).join('');
+ const delta=x=>x>0?'+'+x:String(x);
+ $('change').textContent='Cambio de 244 a 268 en este grupo · '+delta(z.valid-b.valid)+' cifras válidas, '+delta(z.hit-b.hit)+' aciertos, '+safety('268').flags.filter(x=>!safety('244').flags.includes(x)).length+' falsos positivos nuevos en el banco completo.';
+}
+$('bank').onchange=metrics;metrics();
+function plot(id,lines,minimum,idx=null){
+ const el=$(id), mobile=innerWidth<710,w=mobile?520:960,h=mobile?306:244,l=56,r=w-28,b=h-37;
+ const pts=lines.flatMap(v=>v.data?v.data.filter((_,j)=>.5+.25*j+(v.dt||0)>=minimum):[]);
+ const lo=Math.min(minimum?70:0,Math.floor(Math.min(...pts)/10)*10), hi=Math.max(100,Math.ceil(Math.max(...pts)/10)*10);
+ const X=v=>l+(r-l)*(v-minimum)/(10-minimum),Y=v=>b-(v-lo)*(b-20)/(hi-lo);
+ let html='';
+ for(let i=lo;i<=hi;i+=hi-lo>65?20:10)if(i!==90)html+='<path d="M'+l+' '+Y(i)+'H'+r+'" stroke="#e3e9ed"/><text x="'+(l-8)+'" y="'+(Y(i)+5)+'" text-anchor="end">'+i+'%</text>';
+ for(let i=minimum;i<=10;i+=minimum?1:2)html+='<text x="'+X(i)+'" y="'+(b+27)+'" text-anchor="middle">'+i+' s</text>';
+ html+='<text text-anchor="end" x="'+(l-8)+'" y="'+(Y(90)+5)+'">90%</text><path d="M'+l+' '+Y(90)+'H'+r+'" stroke="#b77518" stroke-dasharray="5 4"/>';
+ if(idx!=null)html+='<path stroke="#7d919d" d="M'+X(.5+idx/4)+' 12V'+b+'"/>';
+ for(const v of lines){
+ if(!v.data)continue;
+ let c=v.data.map((y,j)=>[.5+.25*j+(v.dt||0),y]).filter(p=>p[0]>=minimum&&p[0]<=10);
+ html+='<polyline fill="none" stroke="'+v.color+'" stroke-width="'+(v.line||3.1)+'" stroke-linejoin="round" stroke-dasharray="'+(v.dashes||'none')+'" points="'+c.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ if(idx!=null&&!v.line)html+='<circle fill="'+v.color+'" stroke="white" stroke-width="2" cx="'+X(.5+idx/4)+'" cy="'+Y(v.data[idx])+'" r="6"/>';
+ }
+ el.setAttribute('viewBox','0 0 '+w+' '+h);el.innerHTML=html;
+}
+let mode=1,index=0;
+['Cruce simulado','Detención suave','Con destello','Con cambio cromático'].forEach((name,i)=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{mode=i;draw()};$('modes').appendChild(btn)});
+function draw(){
+ const p=d.fp[mode], i=+$('time').value, mult=a=>a.map(x=>100*x);
+ [...$('modes').children].forEach((el,j)=>el.setAttribute('aria-pressed',j===mode));
+ plot('case',[...[0,1,2,3].map(j=>({data:p.zones.map(v=>100*v[j]),color:'#b8c8eb',line:1.7})),{data:mult(p.estimated),color:'#475ca7'},{data:mult(p.programmed),color:'#05796e'}],5,i);
+ $('stamp').textContent=fmt(.5+i*.25,2)+' s';
+ $('reading').innerHTML=[['Programado',pc(p.programmed[i])],['Estimado',pc(p.estimated[i])],['268 al decidir',sec(p.time['268'])]].map(([s,v])=>'<div><span>'+s+'</span><b>'+v+'</b></div>').join('');
+ $('detail').textContent=(mode===0?'T90 programado de '+sec(p.T):p.time['268']?'Falso positivo. El control se mantuvo por debajo del 90 %.':'El lector se abstuvo pese al alto puntaje.')+' Verificador tardío al decidir · '+pc(p.verifier)+'. El cursor explora la señal y no modifica esa decisión.';
+}
+$('time').oninput=draw;draw();
+const route=v=>({'previa':'cifra conservada de 244','adicional':'nueva cifra aceptada','sin apoyo previo':'evidencia insuficiente en los lectores previos','fuera del especialista lento':'sin respaldo para una cifra de 6 a 8 s','geometría':'posición incierta','veto anterior':'rechazo por un control de calidad previo'})[v]||v;
+function twins(){
+ const f=$('filter').value;
+ const rows=d.pairs.filter(p=>p.bank===+$('cohort').value&&({all:true,new:p.a.t[0]==null&&p.a.t[2]!=null,wrong:p.a.t[2]!=null&&Math.abs(p.truth-p.a.t[2])>=.50,close:p.limit>=89,glove:p.glove,bare:!p.glove,lost:p.same})[f]);
+ const n=rows.length;index=n?(index+n)%n:0;
+ $('count').textContent=n?(index+1)+' de '+n:'Sin pares';$('prev').disabled=$('next').disabled=n<=1;$('paircontent').hidden=!n;if(!n)return;
+ const p=rows[index],key=$('layer').value,curve=(obj,color,dashes)=>({data:obj[key]?.map(x=>x/100),dt:key==='signal'?0:obj.offset,color,dashes});
+ plot('pair',[curve(p.a,'#05796e'),curve(p.b,'#c06b32','7 4')],0);
+ $('caption').textContent='Pareja '+p.id+' · '+(p.glove?'Con guante':'Sin guante')+' · Control hasta '+fmt(p.limit,2)+' %'+(p.same?' · MP4 idénticos':'');
+ $('pairtable').innerHTML=[[p.a,'Recuperación',sec(p.truth)],[p.b,'Detención','Sin cruce']].map(([v,n,t])=>'<tr><td>'+n+'</td><td>'+t+'</td>'+v.t.map(x=>'<td>'+sec(x)+'</td>').join('')+'</tr>').join('');
+ $('why').textContent='Decisión de 268 en la recuperación · '+route(p.a.via)+'. En el control · '+route(p.b.via)+'. Si falta registro, la curva reconstruida queda vacía.';
+}
+$('next').onclick=()=>{index++;twins()};$('prev').onclick=()=>{index--;twins()};
+for(const s of ['cohort','filter','layer'])$(s).onchange=()=>{if(s!=='layer')index=0;twins()};twins();
+window.onresize=()=>{draw();twins()};
+$('track').textContent=d.track;$('motion').textContent=d.motion;
+</script></html>

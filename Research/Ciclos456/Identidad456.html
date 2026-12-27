@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Capilar 456 · Una curva, dos referencias</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f7f6;color:#173743;font:16px/1.5 -apple-system,system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:950px;margin:auto;padding:clamp(14px,3vw,30px)}header{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#046860;border-bottom:1px solid #ccdfdc;padding:0 0 15px}h1{font-size:clamp(26px,4vw,38px);line-height:1.16;letter-spacing:-.04em;margin-bottom:12px}p{color:#415d69;margin:10px 0}section{background:white;border-radius:20px;border:1px solid #d2e1de;padding:clamp(12px,2.5vw,23px);margin-top:22px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:15px;background:#eff6f4;border-radius:14px}.card+div{background:#fdf2e7}.value{display:block;font-size:clamp(20px,3vw,26px);color:#006b62}.card+div .value{color:#92460b}.chart{overflow:auto}svg{width:100%;display:block;min-width:525px}button{border:1px solid #aacdc6;border-radius:8px;background:#f8fcfb;font:inherit;color:#185047;padding:5px 10px;cursor:pointer}label{font-weight:650}input{flex:1;min-width:135px;accent-color:#00776d}output{font-size:18px;font-weight:700}small,p.muted{color:#4c6873;font-size:14px}.g{color:#006c65}.o{color:#975115}details{margin-top:14px;font-size:15px}summary{font-weight:600;cursor:pointer}header strong{white-space:nowrap}
+@media(max-width:540px){.cards{grid-template-columns:1fr;gap:8px}.card{padding:10px}.row{gap:7px}header small{text-align:right}}
+</style>
+<main>
+<header><strong>Capilar 456</strong><small>Laboratorio · Señal matemática ideal</small></header>
+<h1>¿Puede haber dos desenlaces para la misma curva?</h1>
+<p>Mueve la referencia de reposo. Los valores observados después de la retirada permanecen idénticos. Cambia cuánto representa ese color respecto del que tendría el tejido en reposo.</p>
+<section>
+<div class="row"><label for="rest">Color de reposo supuesto</label><input type="range" id="rest" min="12712" max="12800" step="1" value="12800"><output for="rest" id="level"></output></div>
+<div class="row" style="margin:12px 0 15px"><button id="one">Reposo en 127,12</button><button id="two">Reposo en 128,00</button></div>
+<div class="cards">
+<div class="card">T90 según el techo de la curva<strong class="value">6,00 s</strong></div>
+<div class="card" aria-live="polite">T90 según el reposo supuesto<strong class="value" id="outcome"></strong></div>
+</div>
+<div class="chart"><svg viewBox="0 0 800 285" role="img" aria-label="Curva verde fija, nivel de reposo gris y umbral de cruce naranja. Ejes de tiempo en segundos y color en niveles.">
+<g id="axis"></g>
+<path id="line" fill="none" stroke="#00776d" stroke-width="3.5" stroke-linecap="round"/>
+<path id="target" stroke="#b85c14" stroke-width="2" stroke-dasharray="6 3"/>
+<path id="baseline" stroke="#647782" stroke-width="1.8" stroke-dasharray="3 5"/>
+<path id="cursor" stroke="#b85c14" stroke-width="2" stroke-dasharray="3 3"/>
+<circle id="point" r="5" fill="#b85c14" stroke="white" stroke-width="1.5"/>
+</svg></div>
+<div class="row"><b class="g">Señal observada</b><b class="o" id="goal"></b><span>Reposo supuesto</span></div>
+<p id="why" aria-live="polite"></p>
+</section>
+<details><summary>Cómo se calcula</summary>
+<p>En este ejemplo ideal el canal empieza en 120 y tiende a 127,12. En el segundo t vale 120 + 7,12 × (1 − 10<sup>−t/6</sup>). El ajuste exponencial con techo libre es perfecto, R² = 1. El 90 % de su propio cambio de 7,12 niveles ocurre a los 6 s.</p>
+<p>Si el color real de reposo es 128, la amplitud completa sería 8. La curva solo recuperaría 7,12 / 8 = 89 % y nunca llegaría a 127,20. La línea naranja indica 120 + 0,90 × (reposo − 120). El caso intermedio en que falta tiempo de observación se informa por separado.</p>
+</details>
+<p class="muted">Ejemplo de identificabilidad. El reposo debe observarse de manera independiente y con condiciones ópticas comparables para poder contrastarlo. El ejercicio no cambia la definición de T90 en la aplicación ni aporta mediciones de pacientes.</p>
+</main>
+<script>
+const e=id=>document.getElementById(id),x=t=>60+71*t,y=q=>238-24*(q-120),fmt=q=>q.toFixed(2).replace('.',',');
+const signal=t=>120+7.12*(1-10**(-t/6));
+e('line').setAttribute('d',Array.from({length:301},(_,i)=>(i?'L':'M')+x(i/30)+' '+y(signal(i/30))).join(' '));
+let axis='<g fill="#48636e" font-size="14">';
+for(let i=0;i<=8;i+=2)axis+='<path stroke="#d8e4e3" d="M60 '+y(i+120)+'H770"/><text x="47" y="'+(y(i+120)+5)+'" text-anchor="end">'+(i+120)+'</text>';
+for(let i=0;i<=10;i+=2)axis+='<text x="'+x(i)+'" y="269" text-anchor="middle">'+i+' s</text>';
+e('axis').innerHTML=axis+'</g>';
+function refresh(){
+ const rest=Number(e('rest').value)/100;
+ const target=120+.9*(rest-120);
+ const crossing=target>=127.12?Infinity:-6*Math.log10(1-(target-120)/7.12);
+ const seen=crossing<=10;
+ e('level').textContent=fmt(rest);
+ e('outcome').textContent=seen?fmt(crossing)+' s':Number.isFinite(crossing)?'Sin cruce en 10 s':'Nunca alcanza el 90 %';
+ e('goal').textContent='Objetivo al 90 % · '+fmt(target);
+ e('why').textContent='El techo de la señal equivale al '+fmt(712/(rest-120))+' % de la recuperación completa. '+(seen?'Hay un cruce en la ventana de observación.':Number.isFinite(crossing)?'El modelo predice un cruce después del segundo 10.':'Incluso si se siguiera observando esta curva, el color no alcanzaría el umbral.');
+ e('baseline').setAttribute('d','M60 '+y(rest)+'H770');
+ e('target').setAttribute('d','M60 '+y(target)+'H770');
+ e('point').style.display=seen?'':'none';
+ e('cursor').setAttribute('d',seen?'M'+x(crossing)+' '+y(target)+'V238':'');
+ if(seen){e('point').setAttribute('cx',x(crossing));e('point').setAttribute('cy',y(target))}
+}
+e('rest').oninput=refresh;
+e('one').onclick=()=>{e('rest').value=12712;refresh()};
+e('two').onclick=()=>{e('rest').value=12800;refresh()};
+refresh();
+</script>
+</html>

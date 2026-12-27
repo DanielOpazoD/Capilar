@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 612 · El color del pulpejo bajo luz fija</title>
+<style>
+:root{--ink:#162f40;--sub:#496273;--teal:#006d61;--mint:#e6f4ef;--line:#d7e2e4;--amber:#93490f;--sand:#fff2e5;--paper:#f0f5f4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,100%);margin:auto;padding:0 24px 38px}
+header,.head,.cluster,.key,.point{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line);color:var(--teal);font-size:19px;font-weight:720}
+.brand{display:flex;align-items:center;gap:10px}header small{font-size:13px;font-weight:600;color:var(--sub)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.7vw,45px);letter-spacing:-.043em;text-wrap:balance;line-height:1.1;margin:26px 0 9px}
+h2{font-size:22px;letter-spacing:-.6px;line-height:1.2}h3{font-size:17px;letter-spacing:-.25px}
+p,small,caption,footer{color:var(--sub)}.intro{max-width:860px;text-wrap:pretty}
+section{background:white;border:1px solid var(--line);border-radius:17px;padding:22px;margin:20px 0}
+label,small{font-size:14px}label{font-weight:600;color:var(--sub)}
+select{font:inherit;color:var(--ink);font-weight:600;border:1px solid #b8cacc;border-radius:8px;padding:10px 26px 10px 10px;background:#fff;max-width:100%;width:100%;cursor:pointer}
+select:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #498abd;outline-offset:2px}
+.head{flex-wrap:wrap}.head label{display:flex;align-items:center;gap:9px;max-width:100%}
+.head label:first-of-type:has(#sample){flex:0 1 460px;min-width:0}
+#sample{min-width:0;text-overflow:ellipsis}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:24px;margin-top:18px}
+figure{min-width:0;margin:0}figcaption,.tiny{color:var(--sub);font-size:13px}
+#plot{display:block;width:100%;height:258px;touch-action:pan-y;cursor:crosshair;overflow:visible}
+.axis{fill:var(--sub);font-size:12px}.scrub{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+output{color:var(--teal);font-weight:700;min-width:54px}
+input{accent-color:var(--teal);cursor:pointer;min-width:0;flex:1;margin:0;height:30px}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+button{font:inherit;color:var(--ink);border:1px solid var(--line);background:white;border-radius:9px;cursor:pointer;text-align:left;padding:9px 10px}
+button[aria-pressed=false]{color:var(--sub);background:#f5f7f8;border-style:dashed}
+button[aria-pressed=false] .marker{visibility:hidden}button[aria-pressed=false] .key{text-decoration:line-through}
+button:hover{border-color:#79aaa3}.key{font-size:13px;font-weight:600;justify-content:flex-start;gap:6px}
+.marker{width:15px;border-top:3px solid var(--c);display:inline-block}
+button b{font-size:19px;display:block;font-weight:680}
+.lineNote{margin-top:9px}
+aside{border-radius:12px;background:#f0f6f5;padding:17px;min-width:0}
+aside small{display:block;overflow-wrap:anywhere;font-size:12px;font-weight:600}
+aside h3{margin:9px 0 4px;line-height:1.26;font-size:20px}
+aside p{font-size:14px}.offset{background:#fff;border-radius:8px;padding:10px;margin-top:11px}.offset b{display:block;color:var(--teal);font-size:17px}.offset span{font-size:13px;color:var(--sub)}
+dl{margin:10px 0 0}dl>div{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #d2e2e2;padding:9px 0;gap:8px}
+dt{font-size:14px;color:var(--sub)}dd{font-weight:700;text-align:right;margin:0;line-height:1.35}dd small{color:var(--teal)}
+.warn,dd small.warn{color:var(--amber)}
+.colorError{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px 16px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
+.colorError span{color:var(--sub)}.colorError b{color:var(--ink)}
+.cluster{justify-content:flex-start;flex-wrap:wrap}.cluster select{width:auto}
+.tally{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:right;border-bottom:1px solid #e4ebed;padding:9px 10px;line-height:1.35}
+td:first-child,th:first-child{text-align:left;width:48%}
+th{font-size:14px;color:var(--sub);font-weight:580}
+thead th{font-size:15px;color:var(--ink);font-weight:680}thead th:not(:first-child){width:26%}
+.compare tr>*:last-child{background:#edf7f3;color:#006458;font-weight:680}
+.note{margin-top:16px;padding:12px 15px;background:var(--mint);color:#005f54;font-size:15px;border-radius:9px}.note.warn{color:var(--amber);background:var(--sand)}
+details{margin-top:15px;font-size:14px}summary{font-weight:650;color:var(--teal);cursor:pointer}details p{margin-top:9px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0 12px}
+.duo h3{margin-bottom:3px}.duo small{display:block;margin-bottom:8px}
+footer{font-size:14px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr) 245px;gap:14px}.lines{grid-template-columns:repeat(2,1fr)}.lines button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px}.duo{grid-template-columns:1fr}}
+@media(max-width:760px){main{padding:0 14px 24px}header{font-size:17px;padding:15px 0}header small{font-size:11px}section{padding:16px 13px;margin-top:15px}
+h1{margin-top:21px}h2{font-size:20px}.intro{font-size:15px}.layout{display:flex;flex-direction:column;margin-top:12px}
+.head,.head label,.cluster{width:100%;gap:7px}.head label:first-of-type:has(#sample){flex-basis:100%}.head{gap:13px}
+.cluster{display:grid;grid-template-columns:1fr 1fr;align-items:end}.cluster label{display:block;min-width:0}.cluster select{width:100%;margin-top:4px;padding:10px 6px}
+#plot{height:220px}.scrub{gap:5px;margin-bottom:6px}.key{font-size:12px}.marker{width:10px}.lines b{font-size:15px}
+aside{padding:14px}aside dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}dl>div{display:block;padding:9px 0 0}
+dt,dd{font-size:13px;text-align:left}dd small{font-size:11px}.duo{gap:18px}
+td,th,thead th,.note{font-size:13px}td,th{padding:8px 4px}
+.colorError{gap:6px 13px;font-size:13px}.colorError strong{width:100%}.tiny{font-size:12px}}
+@media(max-width:390px){header small{max-width:102px;text-align:right}.lines button{display:block;padding:7px 9px}.lines b{font-size:17px}aside dl{grid-template-columns:1fr}dl>div{display:flex}dd{text-align:right}.cluster{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 29 29"><rect width="29" height="29" rx="8" fill="#006d61"/><path d="M5 19c10 0 5-10 15-10h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 612</span><small>Laboratorio · Simulación</small></header>
+<h1>El color del pulpejo bajo luz fija</h1>
+<p class="intro">La cámara recoge cambios del tejido y de la luz. La red intenta separar ambos efectos. En estas escenas podemos comparar su reconstrucción con el color que programó el simulador.</p>
+<section>
+<div class="head"><h2>Una toma, cuatro curvas</h2><label>Ejemplo <select id="sample"></select></label></div>
+<div class="layout">
+<figure>
+<figcaption>Contraste de color frente al reposo · Mediana de 13 zonas</figcaption>
+<svg id="plot" role="img" aria-label="Contraste de color durante los diez segundos desde la retirada"></svg>
+<div class="scrub"><label for="time">Tras la retirada</label><input id="time" type="range" min="0" max="100" step="1" value="50"><output id="seconds" for="time"></output></div>
+<div class="lines" id="lines"></div>
+<p class="tiny lineNote">Pulsa una curva en la leyenda para ocultarla o volver a mostrarla. La franja gris señala los dos segundos posteriores al límite de 8 s.</p>
+</figure>
+<aside aria-live="polite"><small id="source"></small><h3 id="cause"></h3><p id="why"></p><dl>
+<div><dt>T90 simulado</dt><dd id="truth"></dd></div>
+<div><dt>Capilar 607</dt><dd id="base"></dd></div>
+<div><dt>Capilar 612</dt><dd id="current"></dd></div>
+</dl><div class="offset"><span id="moment"></span><b id="gap"></b></div></aside>
+</div>
+<div class="colorError" id="distance"></div>
+<details><summary>Cómo interpretar el gráfico</summary>
+<p>El contraste es −22 × Δlog(R/G) respecto al reposo. Un valor positivo indica que disminuyó la relación entre rojo y verde. Cero representa el contraste de reposo. Los valores se expresan en unidades de contraste. El porcentaje de recuperación del tejido se calcula por separado en el simulador.</p>
+<p>«Cámara» conserva los cambios de iluminación. «Testigos» usa ocho zonas de referencia para corregirlos. «Red» estima el contraste que veríamos bajo una iluminación constante. «Ideal» es esa misma escena simulada con luz blanca fija, sin reflejos ni ruido. El error de color es la distancia absoluta media a la curva ideal en los 101 instantes.</p>
+<p>El T90 es el primer instante en que la recuperación programada alcanza el 90 %. La marca vertical del T90 solo se dibuja si hay un cruce de referencia en la ventana de 8 s. Los dos segundos restantes permiten examinar la evolución posterior. El deslizador consulta la toma ya procesada. El lector combina varias señales para fechar el cruce. La curva de color es una de ellas.</p></details>
+</section>
+<section>
+<div class="head"><h2>Resultados frente a 607</h2><div class="cluster"><label>Serie <select id="serie"></select></label><label>Duración <select id="range"><option value="todas">Hasta 8 s</option><option value="rapidas">Menos de 3 s</option><option value="medias">3 a menos de 6 s</option><option value="lentas">6 a 8 s</option><option value="limite">7,5 a 8 s</option></select></label></div></div>
+<p id="counts" class="tally"></p>
+<div class="duo">
+<div><h3>Recuperaciones con T90</h3><small id="eligible"></small><table class="compare" id="timing"></table></div>
+<div><h3>Controles y cruces tardíos</h3><small>Serie completa, independientemente de la duración elegida.</small><table class="compare" id="alarms"></table></div>
+</div>
+<p id="change" class="note"></p>
+<details><summary>Falsas alarmas por causa</summary><table id="causes"></table><p>Una falsa alarma es una cifra en una escena sin T90 del tejido. Una anticipación es una cifra de hasta 8 s cuando el cruce real del simulador ocurre después de ese límite. Las abstenciones quedan fuera de ambos recuentos.</p></details>
+<details><summary>Criterios de comparación</summary><p>La cobertura incluye las recuperaciones con una cifra. Los aciertos exigen un error absoluto inferior a 0,50 s. La comparación de errores en casos comunes emplea únicamente las recuperaciones medidas por los dos lectores. La duración se filtra por el T90 programado, nunca por el tiempo estimado.</p><p id="interval"></p></details>
+</section>
+<footer>Investigación con datos simulados. El sitio de medición y el inicio de la retirada ya están definidos. Los ejemplos ilustran mecanismos concretos y sus frecuencias no representan la distribución de la prueba. Sin validación clínica.</footer>
+</main>
+<script>
+"use strict";
+const {samples, results}=/*DATOS612*/;
+const get=id=>document.getElementById(id), text=(id,value)=>get(id).textContent=value;
+const fmt=(v,p=0)=>Number.isFinite(v)?v.toLocaleString("es-CL",{minimumFractionDigits:p,maximumFractionDigits:p}):"—";
+const sec=(v,p=2)=>Number.isFinite(v)?fmt(v,p)+" s":"—";
+const pct=(v,n)=>n?fmt(100*v/n,1)+" %":"—";
+const banks={total:"Todas las series",principal612:"Principal",luces612:"Dos fuentes de luz",copias612:"Copias ópticas",swift612:"Captura Swift",nueva:"Principal 607",otrasLuces:"Dos luces 607",copias:"Copias 607"};
+const causes={
+ llega:["Recuperación completa","El tejido recupera el 90 % dentro de los ocho segundos. El contraste puede seguir cambiando después."],
+ detenida:["Recuperación parcial","El tejido empieza a recuperarse y se detiene antes del 90 %. Una curva estable puede ocultar color residual."],
+ pendiente:["Recuperación tardía","El tejido aún no alcanza el 90 % a los ocho segundos. Una cifra anterior anticiparía el cruce."],
+ mixta:["Cambio de luz y tejido","La recuperación se detiene antes del 90 %. Un cambio de iluminación disimula parte del color residual."],
+ copia:["Copia óptica","La cámara ve la misma señal que en una recuperación completa, aunque el simulador deja el tejido sin cambios."],
+ giro:["Giro del dedo","El movimiento cambia la luz que recibe el sensor. El tejido conserva su color de reposo."],
+ sombra:["Sombra","Una variación de luz local imita el cambio de color. El tejido permanece en reposo."],
+ extendida:["Iluminación extensa","La luz también cambia alrededor del centro. Los testigos permiten identificar parte de la variación."],
+ reflejo:["Reflejo","Un brillo sobre la superficie modifica la señal sin que se recupere el tejido."],
+ deriva:["Deriva luminosa"],aditiva:["Luz adicional"],rafaga:["Destello"]
+};
+const traces=[
+ ["observado","Cámara","#9b4c14",""],
+ ["plano","Testigos","#6279a6","3 4"],
+ ["red","Red","#007568",""],
+ ["ideal","Ideal","#222e42","8 5"]
+];
+const visible=new Set(traces.map(t=>t[0]));
+const which=()=>samples[Number(get("sample").value)];
+samples.forEach((r,i)=>get("sample").add(new Option(r.nombre,i)));
+for(const id of ["total",...results.total.series])get("serie").add(new Option(banks[id]||id,id));
+for(const [key,label,col,dash] of traces){
+ const button=document.createElement("button");
+ button.type="button";
+ button.style.setProperty("--c",col);
+ button.setAttribute("aria-pressed","true");
+ button.innerHTML='<span class="key"><i class="marker"></i>'+label+'</span><b id="v'+key+'"></b>';
+ if(dash)button.querySelector("i").style.borderTopStyle=key==="plano"?"dotted":"dashed";
+ button.onclick=()=>{
+  if(visible.has(key)){if(visible.size===1)return;visible.delete(key)}else visible.add(key);
+  button.setAttribute("aria-pressed",String(visible.has(key)));
+  draw();
+ };
+ get("lines").append(button);
+}
+const plot=get("plot");
+function draw(){
+ const r=which(),i=Number(get("time").value),w=plot.clientWidth,h=plot.clientHeight;
+ if(!w||!h)return;
+ const start=43,end=w-18,top=25,bot=h-26;
+ const x=n=>start+(end-start)*n/100;
+ const vals=traces.flatMap(([k])=>r[k]);
+ const low=Math.min(0,...vals),high=Math.max(0,...vals);
+ const guess=Math.max(.0001,(high-low)/4),mag=10**Math.floor(Math.log10(guess));
+ const step=mag*[1,2,2.5,5,10].find(m=>m*mag>=guess);
+ const lo=Math.min(0,Math.floor(low/step)),hi=Math.max(1,Math.ceil(high/step));
+ const y=v=>bot-(v/step-lo)*(bot-top)/(hi-lo);
+ const piece=(a,b,c,d,col,dash="")=>'<line x1="'+a+'" x2="'+c+'" y1="'+b+'" y2="'+d+'" stroke="'+col+'" stroke-dasharray="'+dash+'"/>';
+ const label=(a,b,t,anchor="end")=>'<text x="'+a+'" y="'+b+'" class="axis" text-anchor="'+anchor+'">'+t+'</text>';
+ let svg='<rect x="'+x(80)+'" y="'+top+'" width="'+(end-x(80))+'" height="'+(bot-top)+'" fill="#f0f4f6"/>';
+ const dp=Math.min(4,Math.max(1,-Math.floor(Math.log10(step))+(step/mag===2.5?1:0)));
+ for(let j=lo;j<=hi;j++)svg+=piece(start,y(j*step),end,y(j*step),j?"#deeaeb":"#9ab1bb")+label(start-7,y(j*step)+4,fmt(j*step,dp));
+ for(let j=0;j<=100;j+=w<500?20:10)svg+=label(x(j),h-5,(j/10)+" s","middle");
+ if(r.caso==="llega"&&Number.isFinite(r.verdad)){
+   const tx=x(r.verdad*10);
+   svg+=piece(tx,top,tx,bot,"#637986","3 4")+label(tx,top-8,"T90 · "+sec(r.verdad),"middle");
+ }
+ svg+=piece(x(i),top,x(i),bot,"#008375");
+ let dots="";
+ for(const [key,,col,dash] of traces){
+  text("v"+key,fmt(r[key][i],3));
+  if(!visible.has(key))continue;
+  const pts=r[key].map((v,n)=>x(n).toFixed(2)+","+y(v).toFixed(2)).join(" ");
+  svg+='<polyline fill="none" stroke="'+col+'" stroke-width="'+(key==="red"?3:2)+'" stroke-dasharray="'+dash+'" stroke-linejoin="round" points="'+pts+'"/>';
+  dots+='<circle cx="'+x(i)+'" cy="'+y(r[key][i])+'" r="4" fill="'+col+'" stroke="white" stroke-width="1.5"/>';
+ }
+ plot.innerHTML=svg+dots;
+ text("moment","Error de color de la red · "+sec(i/10,1));
+ text("gap",fmt(Math.abs(r.red[i]-r.ideal[i]),3)+" unidades");
+ text("seconds",sec(i/10,1));get("time").setAttribute("aria-valuetext",sec(i/10,1));
+}
+function scrub(e){
+ const rect=plot.getBoundingClientRect();
+ get("time").value=Math.round((e.clientX-rect.left-43)/(rect.width-61)*100);
+ draw();
+}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);scrub(e)};
+plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))scrub(e)};
+get("time").oninput=draw;
+new ResizeObserver(draw).observe(plot);
+function sample(){
+ const r=which(),late=r.caso==="pendiente",positive=r.caso==="llega";
+ text("source",(banks[r.serie]||r.serie)+" · "+r.id);
+ text("cause",causes[r.caso]?.[0]||r.caso);
+ text("why",causes[r.caso]?.[1]||"");
+ text("truth",positive?sec(r.verdad):late?"Más de 8 s":"Sin cruce");
+ for(const [id,v] of [["base",r.base],["current",r.actual]]){
+   text(id,Number.isFinite(v)?sec(v):"Sin cifra");
+   if(Number.isFinite(v)){
+    const note=document.createElement("small");
+    const delta=v-r.verdad;
+    note.textContent=positive?(delta>0?"+":"")+sec(delta):late?"Anticipación":"Falsa alarma";
+    if(!positive||Math.abs(delta)>=.5)note.className="warn";
+    get(id).append(note);
+   }
+ }
+ get("distance").innerHTML="<strong>Error de color en esta toma</strong>"+traces.slice(0,3).map(([k,label])=>{
+  const err=r[k].reduce((a,v,j)=>a+Math.abs(v-r.ideal[j]),0)/r[k].length;
+  return "<span>"+label+" <b>"+fmt(err,3)+"</b></span>";
+ }).join("");
+ draw();
+}
+function comparison(){
+ const group=results[get("serie").value], models=group.modelos, m=models["612"], range=get("range").value, t=m.tramos[range];
+ text("counts",fmt(m.secuencias)+" secuencias simuladas en "+fmt(m.familias)+" familias o perfiles.");
+ text("eligible",fmt(t.n)+" recuperaciones en el tramo seleccionado.");
+ const table=(id,rows)=>{
+  const head="<thead><tr><th scope='col'>Indicador</th><th scope='col'>607</th><th scope='col'>612</th></tr></thead>";
+  get(id).innerHTML=head+"<tbody>"+rows.map(([name,fn])=>"<tr><th scope='row'>"+name+"</th>"+["607","612"].map(key=>"<td>"+fn(models[key],models[key].tramos[range])+"</td>").join("")+"</tr>").join("")+"</tbody>";
+ };
+ table("timing",[
+  ["Cifras emitidas",(_,a)=>fmt(a.cifras)],
+  ["Cobertura",(_,a)=>pct(a.cifras,a.n)],
+  ["Aciertos a menos de 0,50 s",(_,a)=>fmt(a.estricto)],
+  ["Error absoluto medio",(_,a)=>sec(a.mae,3)],
+  ["Error en "+fmt(t.comun)+" casos comunes",(v,a)=>sec(v===m?a.maeComun:t.maeComun607,3)]
+ ]);
+ table("alarms",[
+  ["Controles sin T90",v=>fmt(v.controles)],
+  ["Falsas alarmas",v=>fmt(v.fp)],
+  ["Tasa de falsas alarmas",v=>pct(v.fp,v.controles)],
+  ["Cruces tras 8 s",v=>fmt(v.tardios)],
+  ["Anticipaciones",v=>fmt(v.anticipa)]
+ ]);
+ const alarm=m.fpEvitado===1?"una falsa alarma":fmt(m.fpEvitado)+" falsas alarmas";
+ const early=m.anticipaEvitada===1?"una anticipación":fmt(m.anticipaEvitada)+" anticipaciones";
+ const addedAlarms=m.fpNuevo===1?"una falsa alarma nueva":fmt(m.fpNuevo)+" falsas alarmas nuevas";
+ const addedEarly=m.anticipaNueva===1?"una anticipación nueva":fmt(m.anticipaNueva)+" anticipaciones nuevas";
+ const change=m.fpNuevo||m.anticipaNueva
+   ?"Se registraron "+addedAlarms+" y "+addedEarly+"."
+   :"No aparecieron falsas alarmas ni anticipaciones nuevas.";
+ text("change","Frente a 607, Capilar 612 evitó "+alarm+" y "+early+". "+change);
+ get("change").classList.toggle("warn",Boolean(m.fpNuevo||m.anticipaNueva));
+ const keys=new Set([...Object.keys(m.causas),...Object.keys(models["607"].causas)]);
+ const rows=[...keys].sort((a,b)=>(m.causas[b]||0)-(m.causas[a]||0)).map(k=>[causes[k]?.[0]||"Otra causa",v=>fmt(v.causas[k]||0)]);
+ table("causes",rows.length?rows:[["Todas",()=>0]]);
+ const ci=group.diferencias?.["607"]?.["aciertos"+(range==="todas"?"":"_"+range)];
+ text("interval",ci?"La proporción de aciertos entre todas las recuperaciones del tramo cambió en "+fmt(ci[0],2)+" puntos porcentuales. El intervalo del 95 % por remuestreo de familias va de "+fmt(ci[1],2)+" a "+fmt(ci[2],2)+" puntos.":"");
+}
+get("sample").onchange=sample;
+get("serie").onchange=get("range").onchange=comparison;
+sample();comparison();
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+{
+  "factorial": {
+    "range": {
+      "mean": 0.08102475286939427,
+      "interval": [
+        0.034840972913559594,
+        0.13257613884647823
+      ],
+      "improved": 0.0002666666666666667
+    },
+    "rangeWithCost": {
+      "mean": 0.14207796453127897,
+      "interval": [
+        0.08960061960843888,
+        0.19954601660166243
+      ],
+      "improved": 0.0
+    },
+    "costNarrow": {
+      "mean": 0.05674929984095846,
+      "interval": [
+        0.008183385220121814,
+        0.13820619786469227
+      ],
+      "improved": 0.007166666666666667
+    },
+    "costWide": {
+      "mean": 0.11780251150284317,
+      "interval": [
+        0.058661470643780855,
+        0.21769157049948507
+      ],
+      "improved": 3.3333333333333335e-05
+    },
+    "ensembleVsNarrow": {
+      "mean": 0.05814334431424339,
+      "interval": [
+        0.02108509075903343,
+        0.10588608758173532
+      ],
+      "improved": 0.00036666666666666667
+    },
+    "interaction": {
+      "mean": 0.0610532116618847,
+      "interval": [
+        0.018838436771355778,
+        0.10497923347598338
+      ],
+      "improved": 0.0025666666666666667
+    }
+  },
+  "shape": {
+    "bothTracked": 47,
+    "meanSignedGammaMinusHill": 0.3994908249076909,
+    "meanAbsoluteDifference": 0.5215101600797604,
+    "gapsAtLeastHalf": 20,
+    "twoReports": 7,
+    "oneReport": 7
+  },
+  "total": {
+    "178": {
+      "n": 169,
+      "handCount": 71,
+      "meanStartAbs": 0.009861932938856054,
+      "meanEndAbs": 0.2610445691332534,
+      "meanDuration": -0.02106349109309913,
+      "medianWait": 5.42445894758106,
+      "errors": 22,
+      "persistIfStartFixed": 22,
+      "earlyEnd": 10,
+      "lateEnd": 12
+    },
+    "182": {
+      "n": 172,
+      "handCount": 73,
+      "meanStartAbs": 0.009883720930232596,
+      "meanEndAbs": 0.2598593109350794,
+      "meanDuration": -0.01032212119752684,
+      "medianWait": 5.427980562571527,
+      "errors": 24,
+      "persistIfStartFixed": 24,
+      "earlyEnd": 12,
+      "lateEnd": 13
+    },
+    "190": {
+      "n": 178,
+      "handCount": 74,
+      "meanStartAbs": 0.009550561797752845,
+      "meanEndAbs": 0.2604473333847341,
+      "meanDuration": -0.028007347973797826,
+      "medianWait": 5.349484007796251,
+      "errors": 23,
+      "persistIfStartFixed": 23,
+      "earlyEnd": 11,
+      "lateEnd": 13
+    },
+    "196": {
+      "n": 178,
+      "handCount": 74,
+      "meanStartAbs": 0.009550561797752845,
+      "meanEndAbs": 0.2586338896549153,
+      "meanDuration": -0.04046505536006079,
+      "medianWait": 5.349484007796251,
+      "errors": 25,
+      "persistIfStartFixed": 25,
+      "earlyEnd": 13,
+      "lateEnd": 12
+    },
+    "route": {
+      "178": 169,
+      "abstención": 667,
+      "182": 3,
+      "sin seguimiento": 6,
+      "geometría": 13,
+      "190": 6
+    }
+  },
+  "slow": {
+    "178": {
+      "n": 59,
+      "handCount": 24,
+      "meanStartAbs": 0.011299435028248622,
+      "meanEndAbs": 0.2858694669793678,
+      "meanDuration": -0.16434143645589974,
+      "medianWait": 3.0079405993947184,
+      "errors": 8,
+      "persistIfStartFixed": 8,
+      "earlyEnd": 8,
+      "lateEnd": 0
+    },
+    "182": {
+      "n": 59,
+      "handCount": 24,
+      "meanStartAbs": 0.011299435028248622,
+      "meanEndAbs": 0.27068110409134316,
+      "meanDuration": -0.15607120700666222,
+      "medianWait": 3.0079405993947184,
+      "errors": 7,
+      "persistIfStartFixed": 7,
+      "earlyEnd": 7,
+      "lateEnd": 0
+    },
+    "190": {
+      "n": 65,
+      "handCount": 25,
+      "meanStartAbs": 0.010256410256410288,
+      "meanEndAbs": 0.2776486939371547,
+      "meanDuration": -0.18242989092855924,
+      "medianWait": 2.7192948447068828,
+      "errors": 7,
+      "persistIfStartFixed": 7,
+      "earlyEnd": 7,
+      "lateEnd": 0
+    },
+    "196": {
+      "n": 65,
+      "handCount": 25,
+      "meanStartAbs": 0.010256410256410288,
+      "meanEndAbs": 0.2772626790467236,
+      "meanDuration": -0.19553757131343974,
+      "medianWait": 2.7192948447068828,
+      "errors": 10,
+      "persistIfStartFixed": 10,
+      "earlyEnd": 10,
+      "lateEnd": 0
+    },
+    "route": {
+      "abstención": 316,
+      "geometría": 1,
+      "178": 59,
+      "sin seguimiento": 2,
+      "190": 6
+    }
+  },
+  "transfer": {
+    "178": {
+      "n": 18,
+      "handCount": 12,
+      "meanStartAbs": 0.007407407407407455,
+      "meanEndAbs": 0.30541087942034284,
+      "meanDuration": -0.180658743293001,
+      "medianWait": 4.446408106926089,
+      "errors": 3,
+      "persistIfStartFixed": 3,
+      "earlyEnd": 4,
+      "lateEnd": 0
+    },
+    "182": {
+      "n": 20,
+      "handCount": 13,
+      "meanStartAbs": 0.00666666666666671,
+      "meanEndAbs": 0.2931598599784281,
+      "meanDuration": -0.16605230025980605,
+      "medianWait": 4.446408106926089,
+      "errors": 4,
+      "persistIfStartFixed": 4,
+      "earlyEnd": 4,
+      "lateEnd": 0
+    },
+    "190": {
+      "n": 21,
+      "handCount": 14,
+      "meanStartAbs": 0.007936507936507972,
+      "meanEndAbs": 0.2973338818317187,
+      "meanDuration": -0.1544549488303566,
+      "medianWait": 4.346254378582165,
+      "errors": 5,
+      "persistIfStartFixed": 4,
+      "earlyEnd": 4,
+      "lateEnd": 0
+    },
+    "196": {
+      "n": 21,
+      "handCount": 14,
+      "meanStartAbs": 0.007936507936507972,
+      "meanEndAbs": 0.30415413734511226,
+      "meanDuration": -0.17057580024081756,
+      "medianWait": 4.346254378582165,
+      "errors": 4,
+      "persistIfStartFixed": 4,
+      "earlyEnd": 4,
+      "lateEnd": 0
+    },
+    "route": {
+      "abstención": 73,
+      "geometría": 2,
+      "190": 1,
+      "178": 18,
+      "182": 2
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Regla de examen 520
+
+Se congela un único candidato. Mantiene las decisiones de 496 y usa 514R para ampliar las abstenciones sin revisar las cifras anteriores. El veto global de 518 solo rige para propuestas adicionales de 520. Aplicarlo también a 514R quitó seis aciertos en desarrollo. La decisión nueva se emite a 9,9 s de la retirada estimada y requiere seguimiento, superficie persistente y evidencia de llegada. Las hipótesis internas de tiempo pueden superar 8 s. Al usuario solo le corresponde el aviso ≥8 s si se confirma el lado tardío.
+
+Para dar una cifra, la curva regional debe estar corroborada y los cinco tiempos deben quedar por debajo de 7,5 s y abarcar como máximo 0,65 s. Se usa su mediana. Para el aviso tardío se pide apoyo regional y neuronal además de compatibilidad cinética. Se acepta un cierre regional parcial si el centro y la periferia muestran un déficit inferior a 10 %, con descenso, ruido bajo y corroboración reforzada de la red 517. Los umbrales completos y variantes están en politica520.py.
+
+La exploración usó 416 manos, incluidas algunas vistas por las redes. De 31 aciertos adicionales frente a 496, 27 ya procedían de 514R. Los cuatro restantes fueron CRF18. Retirar el requisito espacial añadió dos falsos positivos y una falsa prolongación frente a 496. Los resultados de desarrollo están sesgados por selección. Se informa por separado la regresión en 24 manos históricas de 514R, ya estudiadas para esa versión y fuera de la selección 520. No cuentan para aprobar el examen.

@@ -6,10 +6,11 @@ import numpy as np,cv2 as cv
 cv.setNumThreads(1)
 pos=['basal','vecino','tres_dedos','dedo_derecha','doble_campo','pequeno','oscuro','retirada_gradual','textura','cambio_luz']
 neg=['sin_palidez','flash_color','una_dorsal','otro_dedo','dos_dedos','vecino_cambia','enfrentados','desincronizado','dos_manchas','luz_puntual','doble_flash','doble_asimetrico']
-def render(args):
+def render(args, *, duration=None, tail=None, stress=None, rest_time=None, recording=None):
  out,num,k,seed,look,hidden=args
  rng=np.random.default_rng(seed);u=rng.uniform
  hz=int(rng.choice([20,25,30,36]));w,h=162,288
+ if getattr(stress,'frame_rate',None) is not None:hz=stress.frame_rate
  r=u(21,39); d=2*r
  tx=w*u(.35,.62); cy=h*u(.24,.41)
  many=k in ['doble_campo','pequeno','doble_flash','doble_asimetrico','dedo_derecha','tres_dedos','otro_dedo','vecino','vecino_azul','dos_pulsos','vecino_cambia','dos_dedos']
@@ -21,6 +22,11 @@ def render(args):
  if k=='tres_dedos':tx=w*.265;r=u(13,16);d=r*2
  if many:tilt=u(-.042,.042)
  phi=math.atan(tilt); s,c=math.sin(phi),math.cos(phi)
+ # Escalar la geometría antes de muestrear textura, oclusión y color.
+ scale=getattr(getattr(stress,'take',None),'native',1)
+ assert scale in (1,2,3)
+ if scale!=1:
+  w*=scale; h*=scale; r*=scale; d*=scale; tx*=scale; cy*=scale
  Y,X=np.mgrid[:h,:w].astype(np.float32)
  x=((X-tx)*c-(Y-cy)*s)/r;y=((Y-cy)*c+(X-tx)*s)/r
  rad=x*x+np.minimum(y,0)**2
@@ -65,15 +71,25 @@ def render(args):
    base=base*(1-m3)+cv.warpAffine(face,third,(w,h))*m3
   other=cv.warpAffine(patch,move,(w,h))[:,:,None]*np.array([0,.21*tone,.12*tone],'f')
  start=0 if hidden else u(.65,1.55)
+ if rest_time is not None:start=rest_time
  hold=u(.22,.58) if k=='breve' else u(.68,2.85)
  release=round((start+hold)*hz)/hz
  T=u(.44,.72) if k=='rapido' else u(2.5,4.3) if k=='lento' else u(.62,2.26)
  post=T+u(.70,2.2)
+ # Experimento pareado de duración. Conservar ambos sorteos anteriores para
+ # que la misma semilla mantenga el aspecto y el movimiento de la escena.
+ if duration is not None:
+  assert k in pos and duration>0 and tail is not None and tail>=0
+  T=duration
+  post=T+tail
+ if recording is not None:post=recording
  if k=='incompleto':post=T*.45
  if k=='doble':post+=3.8
  if k=='muy_breve':release=round((start+.19)*hz)/hz
  if k=='recorte':post=min(T,.6)
  release=max(release,math.ceil((2.4-post)*hz)/hz)
+ if stress is not None:
+  release+=stress.phase/hz
  length=math.ceil((release+post)*hz)
  direction=int(rng.choice([-1,1]))
  if many:direction=1 if k=='dedo_derecha' else -1
@@ -100,9 +116,21 @@ def render(args):
  if k=='dos_manchas':gain*=np.clip(a1*a2+(1-a1)*(1-a2),0,1)
  if k=='luz_puntual':gain=patch[:,:,None]*np.array([22,26,25],dtype='f')*(.6+.4*a1)
 
+ # El laboratorio de duración puede especificar oclusión y distribución
+ # del contraste. Los demás protocolos conservan sus sorteos y escenas.
+ if hasattr(stress,'prepare'):
+  lag,gain=stress.prepare(lag,gain,x,y,k in pos)
  shape=u(.85,1.7)
  fn=Path('build')/out/f'{num:04d}.mp4';fn.parent.mkdir(exist_ok=True,parents=True)
- with subprocess.Popen(['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(hz),'-i','-','-c:v','libx264','-threads','1','-crf',str(int(u(17,29))),'-preset','veryfast','-pix_fmt','yuv420p','-y',str(fn)],stdin=subprocess.PIPE) as p:
+ quality=['-crf',str(int(u(17,29)))]
+ if hasattr(stress,'encoding'):
+  quality=stress.encoding(hz,quality)
+ outputs=[(fn,quality)]
+ if hasattr(stress,'extra_encodings'):outputs.extend(stress.extra_encodings(hz))
+ command=['ffmpeg','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(hz),'-i','-']
+ for filename,settings in outputs:
+  command+=['-c:v','libx264','-threads','1',*settings,'-preset','veryfast','-pix_fmt','yuv420p','-y',str(filename)]
+ with subprocess.Popen(command,stdin=subprocess.PIPE) as p:
   for j in range(length):
    t=j/hz;q=t-release
    if k=='doble' and q>1.35:q-=3.2
@@ -112,9 +140,13 @@ def render(args):
    if k=='desplazamiento' and q>=0:dx+=1.27*r
    if k=='dedo_distinto' and q>=0:dx+=.92*r
    g=math.exp(-math.log(10)*(max(q,0)/T)**shape) if t>=start else 0
+   if stress is not None and t>=start and k in pos:
+    g=stress.recovery(max(q,0)/T)
    if k=='pulso':g=math.sin(7*t)
    if k=='incompleto':g=1-max(0,q)/T
    im=base+gain*g
+   # Iluminación local sobre la piel, antes del movimiento y de la oclusión.
+   if hasattr(stress,'illuminate'):stress.illuminate(im,t,q)
    if k=='cambio_luz':im*=1+.018*math.sin(4.3*t)
    if k=='enfrentados':im=base+gain*g*(1.-1.55*a2)
    if k in ('desincronizado','doble_asimetrico'):
@@ -122,6 +154,7 @@ def render(args):
     im=base+gain*((1-a1)*g+a1*g2)
 
    if k in ['otro_dedo','vecino_cambia','dos_pulsos','dos_dedos']:im+=other*g
+   if getattr(stress,'neighbor_pulse',False):im+=other*g
    if k=='varios':im+=gain*math.exp(-25*(q-.87)**2)
    im=cv.warpAffine(im,np.float32([[1,0,dx],[0,1,dy]]),(w,h),borderMode=cv.BORDER_REPLICATE)
    offset=max(0,(start-t)/.13,q/lag)
@@ -129,7 +162,7 @@ def render(args):
    if k=='sin_retirada':offset=10
    if k in ['lado','guante_lateral']:offset+=1.42
    if k=='parcial' and q>0:offset=min(.9,offset)
-   if offset<1+w/rr:
+   if offset<1+w/rr and not getattr(stress,'no_operator',False):
     U=direction*(X-tx-dx)/rr; V=(Y-cy-dy)/rr
     along=U*math.cos(ang)+V*math.sin(ang)-offset
     across=V*math.cos(ang)-U*math.sin(ang)
@@ -144,7 +177,11 @@ def render(args):
      second=np.minimum((X-tx-dx-dx2)/rr-offset,0)**2+((Y-cy-dy-dy2)/rr)**2
      b=np.clip((1-second)*12,0,1)[:,:,None]
      im=im*(1-b)+b*np.array([63,95,173],'f')
-   p.stdin.write(im.clip(0,255).astype('uint8').tobytes())
+   if stress is not None:im=stress.capture(im,t)
+   pixels=im.clip(0,255).astype('uint8').tobytes()
+   if hasattr(stress,'digital'):pixels=stress.digital(pixels,t,q)
+   if hasattr(stress,'observe_pixels'):stress.observe_pixels(pixels)
+   p.stdin.write(pixels)
   p.stdin.close(); assert p.wait()==0
  return dict(id=fn.stem,operator=look,seed=seed,scene=k,expected=int(k in pos),fps=hz,release=release,t90=T if k in pos else '',power=shape,
   x=tx,y=cy,r=r,tilt=tilt,speed=speed,speedY=speedY,dir=direction,rr=rr,ang=ang,lag=lag,rest=start)

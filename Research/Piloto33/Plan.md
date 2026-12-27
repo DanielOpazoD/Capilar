@@ -1,0 +1,22 @@
+# Capilar 33 · Piloto local E0
+
+Medir el T90 desde el primer movimiento de retirada. Se conserva el criterio estricto de error absoluto inferior a 0,50 s. No tocar la reserva 2.1.5, la app ni el material personal. Los datos son exclusivamente sintéticos. Cada archivo debe poder inferirse solo.
+
+## Antes de experimentar
+
+- Formar con forma30, una selección de otros bancos de formación si hace falta y familias nuevas. Desarrollar con elige30 y su réplica seleccion31, más familias nuevas. Los exámenes anteriores se reservan para repetición descriptiva al final. Los bancos nuevos empiezan en 510001, 520001, 530001 y 540001 para formación, selección, calibración y examen respectivamente. Otros controles de examen desde 550001. Separar familias completas, incluidos los pares de ruido. Registrar pesos y reglas antes de puntuar.
+- Reextraer de cada MP4 la misma trayectoria y preservar la decisión de identidad. En los bancos históricos usar las coordenadas guardadas y la admisión original. En los nuevos videos comparar directamente con el lector 32B, incluidos sus dos controles anatómicos. Evaluar el reloj en las mismas lecturas antes de estudiar rescates.
+- Comparar por separado un control local con referencia terminal, el cambio a una representación sin cero terminal, el acceso global al tiempo y ambos juntos. Mantener capacidad y entrenamiento comparables. Comparar la reducción espacial en enteros con la integración en float32 y la integración de los fotogramas intermedios en los mismos tiempos. Sin penalización entre réplicas. Incluir una prueba a resolución nativa de 240 × 426 y 30 fps. El reposo descubierto antes de comprimir solo servirá como comprobación independiente.
+- H1 de Gemini propone reducir el error medio en tiempos de 8 s o más al menos un 35 % y alcanzar una pendiente de respuesta de 0,70 entre pares con el mismo inicio sin dañar los de 6 a menos de 8 s. Menos de 15 % o pendiente inferior a 0,60 es desfavorable. H2 propone bajar el percentil 95 del cambio por ruido al menos un 20 % sin perder respuesta a diferencias reales. Identificar explícitamente análisis parciales y no confundir una reducción del ruido por regresión a la media con mayor precisión.
+- Reloj y rescate se eligen únicamente en desarrollo. Un rescate solo se considera tras verificar localización, seguimiento y coincidencia con el testigo de contacto. Medir por separado las nuevas cifras en maniobras, sus errores y cada nueva falsa alarma. No modificar el umbral con resultados del examen. Si aumentan las falsas alarmas no adoptar ese rescate. Comparar lecturas, aciertos sobre todas y entre lecturas, error, sesgo, inicios, falsas alarmas, duración y coste. Remuestrear por familias.
+- Si un ensayo adicional se justifica después de observar una prueba, se declarará como tal y se evaluará en nuevas familias. Ninguna cifra implica validación clínica.
+
+## Prueba adicional solicitada por Fable, antes de abrir los exámenes
+
+- Una media atractiva en 8–10 s puede proceder de predecir casi lo mismo siempre. En 96 familias totalmente nuevas desde 560001 se usarán tres curvas con forma continua y duraciones de archivo variables. Dos tendrán inicio común y tiempos entre 8 y 11,9 s con diferencias de 0,5–1,5 s. Una tercera llega al mismo final de la primera pese a un comienzo diferente. Comparar también contra una constante por estrato con acceso privilegiado al rango verdadero.
+- Verificar igualdad de píxeles decodificados hasta el nudo. Informar pendiente e intervalo por familias, también para el contraste inverso. Límite inferior de pendiente 0,70 para sostener sensibilidad fina. En 6 a <8 s, informar si el deterioro excede 0,03 s. Contar cambios cifra ↔ abstención. No usar estas familias para ajustar nada.
+- Separar prueba de la propuesta de Gemini de una combinación seleccionada en desarrollo. A efectos de la decisión E0 informar la meta relativa del 25 % en MAE largo o en p95 por ruido frente al lector anterior y al control de igual formación.
+
+## Extensión local antes del examen, fuera de las siete comparaciones E0
+
+La selección preliminar sigue mostrando error en finales lentos. Añadir un octavo reloj auxiliar con contracción y dilatación temporal durante la formación. Cada copia de una trayectoria conserva su etiqueta reescalada y la curva completa se interpola sin completar finales invisibles. No generar muestras para calibración ni prueba con este método. Tres semillas nuevas. La selección puede darle peso cero. Mantener la confianza para rescates basada solo en los siete brazos originales.

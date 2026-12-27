@@ -1,0 +1,1665 @@
+{
+  "ensayo": {
+    "metodos": {
+      "568": {
+        "llegadas": 384,
+        "cifras": 15,
+        "aciertos": 11,
+        "cobertura": 0.02865,
+        "mae": 0.46413,
+        "sesgo": 0.12738,
+        "fuera": 4,
+        "nuevos_fuera": 0,
+        "lentos": 240,
+        "utiles_lentos": 5,
+        "entre75y8": 96,
+        "utiles75": 2,
+        "controles": 2304,
+        "falsos": 46,
+        "falsos_nuevos": 0,
+        "pendientes": 384,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 384,
+        "cifras": 167,
+        "aciertos": 162,
+        "cobertura": 0.42188,
+        "mae": 0.17786,
+        "sesgo": -0.04396,
+        "fuera": 5,
+        "nuevos_fuera": 5,
+        "lentos": 240,
+        "utiles_lentos": 63,
+        "entre75y8": 96,
+        "utiles75": 2,
+        "controles": 2304,
+        "falsos": 9,
+        "falsos_nuevos": 2,
+        "pendientes": 384,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "573": {
+        "llegadas": 384,
+        "cifras": 84,
+        "aciertos": 82,
+        "cobertura": 0.21354,
+        "mae": 0.14968,
+        "sesgo": -0.00614,
+        "fuera": 2,
+        "nuevos_fuera": 2,
+        "lentos": 240,
+        "utiles_lentos": 23,
+        "entre75y8": 96,
+        "utiles75": 0,
+        "controles": 2304,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 384,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 384,
+        "cifras": 37,
+        "aciertos": 37,
+        "cobertura": 0.09635,
+        "mae": 0.13297,
+        "sesgo": 0.05679,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 240,
+        "utiles_lentos": 10,
+        "entre75y8": 96,
+        "utiles75": 0,
+        "controles": 2304,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 384,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "573",
+    "pareada": {
+      "ganados": 82,
+      "perdidos": 11,
+      "cambio_pp": 18.49,
+      "rango95_pp": [
+        13.802,
+        22.923
+      ],
+      "familias": 384,
+      "familias_con_falso": 0
+    },
+    "motivo_llegadas": {
+      "aceptada": 84,
+      "error óptico en reposo": 94,
+      "cruce no sostenido": 21,
+      "desacuerdo de las redes": 113,
+      "giro insuficiente en reposo": 43,
+      "sin giro sincronizado": 20,
+      "relojes incompatibles": 9
+    },
+    "archivos": 3072,
+    "fallos_sensor": {},
+    "falsos_por_tipo": {},
+    "ablacion": {
+      "inercial": {
+        "mae_forzado": 0.231088,
+        "pares": {
+          "aditiva": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 360,
+            "igual": 20,
+            "peor": 4
+          },
+          "mixta": {
+            "mejor": 380,
+            "igual": 0,
+            "peor": 4
+          },
+          "detenida": {
+            "mejor": 377,
+            "igual": 0,
+            "peor": 7
+          },
+          "extendida": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "pendiente": {
+            "mejor": 379,
+            "igual": 0,
+            "peor": 5
+          }
+        }
+      },
+      "textura": {
+        "mae_forzado": 0.505108,
+        "pares": {
+          "aditiva": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 383,
+            "igual": 0,
+            "peor": 1
+          },
+          "detenida": {
+            "mejor": 335,
+            "igual": 0,
+            "peor": 49
+          },
+          "extendida": {
+            "mejor": 383,
+            "igual": 0,
+            "peor": 1
+          },
+          "nula": {
+            "mejor": 377,
+            "igual": 0,
+            "peor": 7
+          },
+          "pendiente": {
+            "mejor": 360,
+            "igual": 0,
+            "peor": 24
+          }
+        }
+      },
+      "anillo": {
+        "mae_forzado": 0.469954,
+        "pares": {
+          "aditiva": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "detenida": {
+            "mejor": 317,
+            "igual": 0,
+            "peor": 67
+          },
+          "extendida": {
+            "mejor": 383,
+            "igual": 0,
+            "peor": 1
+          },
+          "nula": {
+            "mejor": 372,
+            "igual": 0,
+            "peor": 12
+          },
+          "pendiente": {
+            "mejor": 345,
+            "igual": 0,
+            "peor": 39
+          }
+        }
+      },
+      "centro": {
+        "mae_forzado": 0.550974,
+        "pares": {
+          "aditiva": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "detenida": {
+            "mejor": 328,
+            "igual": 0,
+            "peor": 56
+          },
+          "extendida": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 371,
+            "igual": 0,
+            "peor": 13
+          },
+          "pendiente": {
+            "mejor": 331,
+            "igual": 0,
+            "peor": 53
+          }
+        }
+      },
+      "sin_textura": {
+        "mae_forzado": 0.266418,
+        "pares": {
+          "aditiva": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 361,
+            "igual": 20,
+            "peor": 3
+          },
+          "mixta": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "detenida": {
+            "mejor": 376,
+            "igual": 0,
+            "peor": 8
+          },
+          "extendida": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "pendiente": {
+            "mejor": 382,
+            "igual": 0,
+            "peor": 2
+          }
+        },
+        "decision573": {
+          "llegadas": 384,
+          "cifras": 58,
+          "aciertos": 58,
+          "cobertura": 0.15104,
+          "mae": 0.15642,
+          "sesgo": -0.00223,
+          "fuera": 0,
+          "nuevos_fuera": 0,
+          "lentos": 240,
+          "utiles_lentos": 17,
+          "entre75y8": 96,
+          "utiles75": 0,
+          "controles": 2304,
+          "falsos": 116,
+          "falsos_nuevos": 116,
+          "pendientes": 384,
+          "anticipaciones": 0,
+          "anticipaciones_nuevas": 0
+        }
+      },
+      "ajeno": {
+        "mae_forzado": 0.777128,
+        "pares": {
+          "aditiva": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 371,
+            "igual": 0,
+            "peor": 13
+          },
+          "detenida": {
+            "mejor": 332,
+            "igual": 0,
+            "peor": 52
+          },
+          "extendida": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 373,
+            "igual": 0,
+            "peor": 11
+          },
+          "pendiente": {
+            "mejor": 352,
+            "igual": 0,
+            "peor": 32
+          }
+        },
+        "decision573": {
+          "llegadas": 384,
+          "cifras": 4,
+          "aciertos": 4,
+          "cobertura": 0.01042,
+          "mae": 0.05604,
+          "sesgo": 0.03239,
+          "fuera": 0,
+          "nuevos_fuera": 0,
+          "lentos": 240,
+          "utiles_lentos": 0,
+          "entre75y8": 96,
+          "utiles75": 0,
+          "controles": 2304,
+          "falsos": 4,
+          "falsos_nuevos": 0,
+          "pendientes": 384,
+          "anticipaciones": 0,
+          "anticipaciones_nuevas": 0
+        }
+      },
+      "sin_giro": {
+        "mae_forzado": 0.649038,
+        "pares": {
+          "aditiva": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 384,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 379,
+            "igual": 0,
+            "peor": 5
+          },
+          "detenida": {
+            "mejor": 334,
+            "igual": 0,
+            "peor": 50
+          },
+          "extendida": {
+            "mejor": 384,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 379,
+            "igual": 0,
+            "peor": 5
+          },
+          "pendiente": {
+            "mejor": 357,
+            "igual": 0,
+            "peor": 27
+          }
+        },
+        "decision573": {
+          "llegadas": 384,
+          "cifras": 0,
+          "aciertos": 0,
+          "cobertura": 0.0,
+          "mae": null,
+          "sesgo": null,
+          "fuera": 0,
+          "nuevos_fuera": 0,
+          "lentos": 240,
+          "utiles_lentos": 0,
+          "entre75y8": 96,
+          "utiles75": 0,
+          "controles": 2304,
+          "falsos": 0,
+          "falsos_nuevos": 0,
+          "pendientes": 384,
+          "anticipaciones": 0,
+          "anticipaciones_nuevas": 0
+        }
+      }
+    }
+  },
+  "cambio": {
+    "metodos": {
+      "568": {
+        "llegadas": 256,
+        "cifras": 14,
+        "aciertos": 7,
+        "cobertura": 0.02734,
+        "mae": 0.64503,
+        "sesgo": -0.3234,
+        "fuera": 7,
+        "nuevos_fuera": 0,
+        "lentos": 160,
+        "utiles_lentos": 3,
+        "entre75y8": 64,
+        "utiles75": 0,
+        "controles": 1536,
+        "falsos": 53,
+        "falsos_nuevos": 0,
+        "pendientes": 256,
+        "anticipaciones": 4,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 256,
+        "cifras": 90,
+        "aciertos": 76,
+        "cobertura": 0.29688,
+        "mae": 0.23735,
+        "sesgo": 0.11372,
+        "fuera": 14,
+        "nuevos_fuera": 11,
+        "lentos": 160,
+        "utiles_lentos": 27,
+        "entre75y8": 64,
+        "utiles75": 1,
+        "controles": 1536,
+        "falsos": 11,
+        "falsos_nuevos": 4,
+        "pendientes": 256,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "573": {
+        "llegadas": 256,
+        "cifras": 29,
+        "aciertos": 27,
+        "cobertura": 0.10547,
+        "mae": 0.16281,
+        "sesgo": 0.13424,
+        "fuera": 2,
+        "nuevos_fuera": 1,
+        "lentos": 160,
+        "utiles_lentos": 12,
+        "entre75y8": 64,
+        "utiles75": 0,
+        "controles": 1536,
+        "falsos": 1,
+        "falsos_nuevos": 0,
+        "pendientes": 256,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 256,
+        "cifras": 12,
+        "aciertos": 12,
+        "cobertura": 0.04688,
+        "mae": 0.11295,
+        "sesgo": 0.0857,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 160,
+        "utiles_lentos": 3,
+        "entre75y8": 64,
+        "utiles75": 0,
+        "controles": 1536,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 256,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "573",
+    "pareada": {
+      "ganados": 27,
+      "perdidos": 7,
+      "cambio_pp": 7.812,
+      "rango95_pp": [
+        3.516,
+        12.109
+      ],
+      "familias": 256,
+      "familias_con_falso": 1
+    },
+    "motivo_llegadas": {
+      "aceptada": 29,
+      "error óptico en reposo": 131,
+      "giro insuficiente en reposo": 34,
+      "desacuerdo de las redes": 35,
+      "sin giro sincronizado": 13,
+      "dispersión de zonas o cola": 3,
+      "cruce no sostenido": 7,
+      "relojes incompatibles": 4
+    },
+    "archivos": 2048,
+    "fallos_sensor": {},
+    "falsos_por_tipo": {
+      "giro": 1
+    },
+    "ablacion": {
+      "inercial": {
+        "mae_forzado": 0.285374,
+        "pares": {
+          "aditiva": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 237,
+            "igual": 13,
+            "peor": 6
+          },
+          "mixta": {
+            "mejor": 250,
+            "igual": 0,
+            "peor": 6
+          },
+          "detenida": {
+            "mejor": 237,
+            "igual": 0,
+            "peor": 19
+          },
+          "extendida": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 255,
+            "igual": 0,
+            "peor": 1
+          },
+          "pendiente": {
+            "mejor": 255,
+            "igual": 0,
+            "peor": 1
+          }
+        }
+      },
+      "textura": {
+        "mae_forzado": 0.571229,
+        "pares": {
+          "aditiva": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 254,
+            "igual": 0,
+            "peor": 2
+          },
+          "detenida": {
+            "mejor": 214,
+            "igual": 0,
+            "peor": 42
+          },
+          "extendida": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 241,
+            "igual": 0,
+            "peor": 15
+          },
+          "pendiente": {
+            "mejor": 243,
+            "igual": 0,
+            "peor": 13
+          }
+        }
+      },
+      "anillo": {
+        "mae_forzado": 0.607992,
+        "pares": {
+          "aditiva": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "detenida": {
+            "mejor": 207,
+            "igual": 0,
+            "peor": 49
+          },
+          "extendida": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 240,
+            "igual": 0,
+            "peor": 16
+          },
+          "pendiente": {
+            "mejor": 234,
+            "igual": 0,
+            "peor": 22
+          }
+        }
+      },
+      "centro": {
+        "mae_forzado": 0.595104,
+        "pares": {
+          "aditiva": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "detenida": {
+            "mejor": 216,
+            "igual": 0,
+            "peor": 40
+          },
+          "extendida": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 243,
+            "igual": 0,
+            "peor": 13
+          },
+          "pendiente": {
+            "mejor": 233,
+            "igual": 0,
+            "peor": 23
+          }
+        }
+      },
+      "sin_textura": {
+        "mae_forzado": 0.293687,
+        "pares": {
+          "aditiva": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 237,
+            "igual": 13,
+            "peor": 6
+          },
+          "mixta": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "detenida": {
+            "mejor": 248,
+            "igual": 0,
+            "peor": 8
+          },
+          "extendida": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "pendiente": {
+            "mejor": 253,
+            "igual": 0,
+            "peor": 3
+          }
+        },
+        "decision573": {
+          "llegadas": 256,
+          "cifras": 27,
+          "aciertos": 26,
+          "cobertura": 0.10156,
+          "mae": 0.12927,
+          "sesgo": 0.02701,
+          "fuera": 1,
+          "nuevos_fuera": 1,
+          "lentos": 160,
+          "utiles_lentos": 12,
+          "entre75y8": 64,
+          "utiles75": 0,
+          "controles": 1536,
+          "falsos": 54,
+          "falsos_nuevos": 54,
+          "pendientes": 256,
+          "anticipaciones": 0,
+          "anticipaciones_nuevas": 0
+        }
+      },
+      "ajeno": {
+        "mae_forzado": 0.81178,
+        "pares": {
+          "aditiva": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 243,
+            "igual": 0,
+            "peor": 13
+          },
+          "detenida": {
+            "mejor": 212,
+            "igual": 0,
+            "peor": 44
+          },
+          "extendida": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 245,
+            "igual": 0,
+            "peor": 11
+          },
+          "pendiente": {
+            "mejor": 238,
+            "igual": 0,
+            "peor": 18
+          }
+        },
+        "decision573": {
+          "llegadas": 256,
+          "cifras": 4,
+          "aciertos": 1,
+          "cobertura": 0.00391,
+          "mae": 1.18557,
+          "sesgo": -0.46861,
+          "fuera": 3,
+          "nuevos_fuera": 0,
+          "lentos": 160,
+          "utiles_lentos": 0,
+          "entre75y8": 64,
+          "utiles75": 0,
+          "controles": 1536,
+          "falsos": 6,
+          "falsos_nuevos": 0,
+          "pendientes": 256,
+          "anticipaciones": 0,
+          "anticipaciones_nuevas": 0
+        }
+      },
+      "sin_giro": {
+        "mae_forzado": 0.642221,
+        "pares": {
+          "aditiva": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 0,
+            "igual": 256,
+            "peor": 0
+          },
+          "mixta": {
+            "mejor": 251,
+            "igual": 0,
+            "peor": 5
+          },
+          "detenida": {
+            "mejor": 205,
+            "igual": 0,
+            "peor": 51
+          },
+          "extendida": {
+            "mejor": 256,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 253,
+            "igual": 0,
+            "peor": 3
+          },
+          "pendiente": {
+            "mejor": 241,
+            "igual": 0,
+            "peor": 15
+          }
+        },
+        "decision573": {
+          "llegadas": 256,
+          "cifras": 0,
+          "aciertos": 0,
+          "cobertura": 0.0,
+          "mae": null,
+          "sesgo": null,
+          "fuera": 0,
+          "nuevos_fuera": 0,
+          "lentos": 160,
+          "utiles_lentos": 0,
+          "entre75y8": 64,
+          "utiles75": 0,
+          "controles": 1536,
+          "falsos": 0,
+          "falsos_nuevos": 0,
+          "pendientes": 256,
+          "anticipaciones": 0,
+          "anticipaciones_nuevas": 0
+        }
+      }
+    }
+  },
+  "swift": {
+    "metodos": {
+      "568": {
+        "llegadas": 48,
+        "cifras": 0,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": null,
+        "sesgo": null,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 12,
+        "utiles75": 0,
+        "controles": 128,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 16,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 48,
+        "cifras": 4,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": 0.84545,
+        "sesgo": -0.84545,
+        "fuera": 4,
+        "nuevos_fuera": 4,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 12,
+        "utiles75": 0,
+        "controles": 128,
+        "falsos": 4,
+        "falsos_nuevos": 4,
+        "pendientes": 16,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "573": {
+        "llegadas": 48,
+        "cifras": 2,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": 0.70404,
+        "sesgo": -0.70404,
+        "fuera": 2,
+        "nuevos_fuera": 2,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 12,
+        "utiles75": 0,
+        "controles": 128,
+        "falsos": 2,
+        "falsos_nuevos": 2,
+        "pendientes": 16,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 48,
+        "cifras": 0,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": null,
+        "sesgo": null,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 12,
+        "utiles75": 0,
+        "controles": 128,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 16,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "573",
+    "pareada": {
+      "ganados": 0,
+      "perdidos": 0,
+      "cambio_pp": 0.0,
+      "rango95_pp": [
+        0.0,
+        0.0
+      ],
+      "familias": 8,
+      "familias_con_falso": 1
+    },
+    "motivo_llegadas": {
+      "desacuerdo de las redes": 35,
+      "relojes incompatibles": 2,
+      "giro insuficiente en reposo": 6,
+      "aceptada": 2,
+      "serie incompleta": 3
+    },
+    "archivos": 192,
+    "fallos_sensor": {
+      "Faltan color o textura en la misma zona": 12
+    },
+    "falsos_por_tipo": {
+      "sombra": 1,
+      "copia": 1
+    },
+    "luz": {
+      "ambiente": {
+        "llegadas": 24,
+        "cifras": 2,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": 0.70404,
+        "sesgo": -0.70404,
+        "fuera": 2,
+        "nuevos_fuera": 2,
+        "lentos": 18,
+        "utiles_lentos": 0,
+        "entre75y8": 6,
+        "utiles75": 0,
+        "controles": 64,
+        "falsos": 2,
+        "falsos_nuevos": 2,
+        "pendientes": 8,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0,
+        "completos": 84
+      },
+      "continua": {
+        "llegadas": 24,
+        "cifras": 0,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": null,
+        "sesgo": null,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 18,
+        "utiles_lentos": 0,
+        "entre75y8": 6,
+        "utiles75": 0,
+        "controles": 64,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 8,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0,
+        "completos": 96
+      }
+    },
+    "reaparicion_igual_a_retirada": 180
+  },
+  "replica": {
+    "metodos": {
+      "568": {
+        "llegadas": 512,
+        "cifras": 21,
+        "aciertos": 14,
+        "cobertura": 0.02734,
+        "mae": 0.41831,
+        "sesgo": 0.10837,
+        "fuera": 7,
+        "nuevos_fuera": 0,
+        "lentos": 320,
+        "utiles_lentos": 7,
+        "entre75y8": 128,
+        "utiles75": 2,
+        "controles": 3072,
+        "falsos": 69,
+        "falsos_nuevos": 0,
+        "pendientes": 512,
+        "anticipaciones": 2,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 512,
+        "cifras": 208,
+        "aciertos": 196,
+        "cobertura": 0.38281,
+        "mae": 0.1871,
+        "sesgo": -0.04019,
+        "fuera": 12,
+        "nuevos_fuera": 12,
+        "lentos": 320,
+        "utiles_lentos": 68,
+        "entre75y8": 128,
+        "utiles75": 2,
+        "controles": 3072,
+        "falsos": 10,
+        "falsos_nuevos": 5,
+        "pendientes": 512,
+        "anticipaciones": 3,
+        "anticipaciones_nuevas": 3
+      },
+      "573": {
+        "llegadas": 512,
+        "cifras": 98,
+        "aciertos": 97,
+        "cobertura": 0.18945,
+        "mae": 0.14807,
+        "sesgo": 0.01437,
+        "fuera": 1,
+        "nuevos_fuera": 1,
+        "lentos": 320,
+        "utiles_lentos": 28,
+        "entre75y8": 128,
+        "utiles75": 0,
+        "controles": 3072,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 512,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 512,
+        "cifras": 34,
+        "aciertos": 34,
+        "cobertura": 0.06641,
+        "mae": 0.12536,
+        "sesgo": 0.00582,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 320,
+        "utiles_lentos": 10,
+        "entre75y8": 128,
+        "utiles75": 0,
+        "controles": 3072,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 512,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "574",
+    "pareada": {
+      "ganados": 34,
+      "perdidos": 14,
+      "cambio_pp": 3.906,
+      "rango95_pp": [
+        1.367,
+        6.445
+      ],
+      "familias": 512,
+      "familias_con_falso": 0
+    },
+    "motivo_llegadas": {
+      "error óptico en reposo": 132,
+      "desacuerdo de las redes": 152,
+      "sin giro sincronizado": 27,
+      "verde incompatible": 34,
+      "relojes incompatibles": 9,
+      "giro insuficiente en reposo": 71,
+      "cruce no sostenido": 22,
+      "aceptada": 34,
+      "giro sin beneficio en reposo": 6,
+      "relojes sin acuerdo": 22,
+      "zonas no concordantes": 2,
+      "dispersión de zonas o cola": 1
+    },
+    "archivos": 4096,
+    "fallos_sensor": {},
+    "falsos_por_tipo": {},
+    "ablacion": {
+      "inercial": {
+        "mae_forzado": 0.221006,
+        "pares": {
+          "aditiva": {
+            "mejor": 512,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 482,
+            "igual": 27,
+            "peor": 3
+          },
+          "mixta": {
+            "mejor": 507,
+            "igual": 0,
+            "peor": 5
+          },
+          "detenida": {
+            "mejor": 502,
+            "igual": 0,
+            "peor": 10
+          },
+          "extendida": {
+            "mejor": 512,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 512,
+            "igual": 0,
+            "peor": 0
+          },
+          "pendiente": {
+            "mejor": 509,
+            "igual": 0,
+            "peor": 3
+          }
+        }
+      }
+    }
+  },
+  "adversa": {
+    "metodos": {
+      "568": {
+        "llegadas": 512,
+        "cifras": 15,
+        "aciertos": 9,
+        "cobertura": 0.01758,
+        "mae": 0.63992,
+        "sesgo": 0.33161,
+        "fuera": 6,
+        "nuevos_fuera": 0,
+        "lentos": 320,
+        "utiles_lentos": 3,
+        "entre75y8": 128,
+        "utiles75": 1,
+        "controles": 3072,
+        "falsos": 57,
+        "falsos_nuevos": 0,
+        "pendientes": 512,
+        "anticipaciones": 5,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 512,
+        "cifras": 174,
+        "aciertos": 163,
+        "cobertura": 0.31836,
+        "mae": 0.18959,
+        "sesgo": 0.11781,
+        "fuera": 11,
+        "nuevos_fuera": 9,
+        "lentos": 320,
+        "utiles_lentos": 56,
+        "entre75y8": 128,
+        "utiles75": 1,
+        "controles": 3072,
+        "falsos": 16,
+        "falsos_nuevos": 10,
+        "pendientes": 512,
+        "anticipaciones": 1,
+        "anticipaciones_nuevas": 1
+      },
+      "573": {
+        "llegadas": 512,
+        "cifras": 57,
+        "aciertos": 56,
+        "cobertura": 0.10938,
+        "mae": 0.1686,
+        "sesgo": 0.14302,
+        "fuera": 1,
+        "nuevos_fuera": 1,
+        "lentos": 320,
+        "utiles_lentos": 12,
+        "entre75y8": 128,
+        "utiles75": 0,
+        "controles": 3072,
+        "falsos": 1,
+        "falsos_nuevos": 0,
+        "pendientes": 512,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 512,
+        "cifras": 20,
+        "aciertos": 20,
+        "cobertura": 0.03906,
+        "mae": 0.17078,
+        "sesgo": 0.14924,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 320,
+        "utiles_lentos": 4,
+        "entre75y8": 128,
+        "utiles75": 0,
+        "controles": 3072,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 512,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "574",
+    "pareada": {
+      "ganados": 20,
+      "perdidos": 9,
+      "cambio_pp": 2.148,
+      "rango95_pp": [
+        0.195,
+        4.297
+      ],
+      "familias": 512,
+      "familias_con_falso": 0
+    },
+    "motivo_llegadas": {
+      "giro sin beneficio en reposo": 7,
+      "zonas no concordantes": 6,
+      "error óptico en reposo": 234,
+      "aceptada": 20,
+      "desacuerdo de las redes": 104,
+      "giro insuficiente en reposo": 62,
+      "sin giro sincronizado": 27,
+      "dispersión de zonas o cola": 5,
+      "relojes sin acuerdo": 13,
+      "verde incompatible": 11,
+      "relojes incompatibles": 8,
+      "cruce no sostenido": 14,
+      "contraste bajo": 1
+    },
+    "archivos": 4096,
+    "fallos_sensor": {},
+    "falsos_por_tipo": {},
+    "ablacion": {
+      "inercial": {
+        "mae_forzado": 0.265617,
+        "pares": {
+          "aditiva": {
+            "mejor": 512,
+            "igual": 0,
+            "peor": 0
+          },
+          "giro": {
+            "mejor": 472,
+            "igual": 27,
+            "peor": 13
+          },
+          "mixta": {
+            "mejor": 503,
+            "igual": 0,
+            "peor": 9
+          },
+          "detenida": {
+            "mejor": 489,
+            "igual": 0,
+            "peor": 23
+          },
+          "extendida": {
+            "mejor": 512,
+            "igual": 0,
+            "peor": 0
+          },
+          "nula": {
+            "mejor": 512,
+            "igual": 0,
+            "peor": 0
+          },
+          "pendiente": {
+            "mejor": 505,
+            "igual": 0,
+            "peor": 7
+          }
+        }
+      }
+    }
+  },
+  "nativa": {
+    "metodos": {
+      "568": {
+        "llegadas": 72,
+        "cifras": 0,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": null,
+        "sesgo": null,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 6,
+        "utiles75": 0,
+        "controles": 192,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 72,
+        "cifras": 5,
+        "aciertos": 5,
+        "cobertura": 0.06944,
+        "mae": 0.06385,
+        "sesgo": 0.00778,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 6,
+        "utiles75": 0,
+        "controles": 192,
+        "falsos": 4,
+        "falsos_nuevos": 4,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "573": {
+        "llegadas": 72,
+        "cifras": 5,
+        "aciertos": 5,
+        "cobertura": 0.06944,
+        "mae": 0.06385,
+        "sesgo": 0.00778,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 6,
+        "utiles75": 0,
+        "controles": 192,
+        "falsos": 2,
+        "falsos_nuevos": 2,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 72,
+        "cifras": 5,
+        "aciertos": 5,
+        "cobertura": 0.06944,
+        "mae": 0.06385,
+        "sesgo": 0.00778,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 6,
+        "utiles75": 0,
+        "controles": 192,
+        "falsos": 2,
+        "falsos_nuevos": 2,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "574",
+    "pareada": {
+      "ganados": 5,
+      "perdidos": 0,
+      "cambio_pp": 6.944,
+      "rango95_pp": [
+        0.0,
+        16.667
+      ],
+      "familias": 12,
+      "familias_con_falso": 1
+    },
+    "motivo_llegadas": {
+      "error óptico en reposo": 3,
+      "desacuerdo de las redes": 46,
+      "serie incompleta": 18,
+      "aceptada": 5
+    },
+    "archivos": 288,
+    "fallos_sensor": {
+      "Faltan color o textura en la misma zona": 60,
+      "Sin ganancia estable en las 21 zonas": 12
+    },
+    "falsos_por_tipo": {
+      "sombra": 1,
+      "copia": 1
+    },
+    "luz": {
+      "ambiente": {
+        "llegadas": 36,
+        "cifras": 1,
+        "aciertos": 1,
+        "cobertura": 0.02778,
+        "mae": 0.12066,
+        "sesgo": -0.12066,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 18,
+        "utiles_lentos": 0,
+        "entre75y8": 3,
+        "utiles75": 0,
+        "controles": 96,
+        "falsos": 2,
+        "falsos_nuevos": 2,
+        "pendientes": 12,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0,
+        "completos": 84
+      },
+      "continua": {
+        "llegadas": 36,
+        "cifras": 4,
+        "aciertos": 4,
+        "cobertura": 0.11111,
+        "mae": 0.04965,
+        "sesgo": 0.03989,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 18,
+        "utiles_lentos": 0,
+        "entre75y8": 3,
+        "utiles75": 0,
+        "controles": 96,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 12,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0,
+        "completos": 132
+      }
+    },
+    "reaparicion_igual_a_retirada": 264
+  },
+  "luz": {
+    "metodos": {
+      "568": {
+        "llegadas": 72,
+        "cifras": 0,
+        "aciertos": 0,
+        "cobertura": 0.0,
+        "mae": null,
+        "sesgo": null,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 9,
+        "utiles75": 0,
+        "controles": 216,
+        "falsos": 0,
+        "falsos_nuevos": 0,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "red": {
+        "llegadas": 72,
+        "cifras": 8,
+        "aciertos": 7,
+        "cobertura": 0.09722,
+        "mae": 0.21225,
+        "sesgo": 0.16159,
+        "fuera": 1,
+        "nuevos_fuera": 1,
+        "lentos": 36,
+        "utiles_lentos": 1,
+        "entre75y8": 9,
+        "utiles75": 0,
+        "controles": 216,
+        "falsos": 7,
+        "falsos_nuevos": 7,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "573": {
+        "llegadas": 72,
+        "cifras": 5,
+        "aciertos": 4,
+        "cobertura": 0.05556,
+        "mae": 0.17826,
+        "sesgo": 0.09721,
+        "fuera": 1,
+        "nuevos_fuera": 1,
+        "lentos": 36,
+        "utiles_lentos": 1,
+        "entre75y8": 9,
+        "utiles75": 0,
+        "controles": 216,
+        "falsos": 4,
+        "falsos_nuevos": 4,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      },
+      "574": {
+        "llegadas": 72,
+        "cifras": 3,
+        "aciertos": 3,
+        "cobertura": 0.04167,
+        "mae": 0.06755,
+        "sesgo": -0.06755,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 9,
+        "utiles75": 0,
+        "controles": 216,
+        "falsos": 3,
+        "falsos_nuevos": 3,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0
+      }
+    },
+    "principal": "574",
+    "pareada": {
+      "ganados": 3,
+      "perdidos": 0,
+      "cambio_pp": 4.167,
+      "rango95_pp": [
+        0.0,
+        12.5
+      ],
+      "familias": 24,
+      "familias_con_falso": 1
+    },
+    "motivo_llegadas": {
+      "desacuerdo de las redes": 46,
+      "error óptico en reposo": 3,
+      "serie incompleta": 18,
+      "aceptada": 3,
+      "relojes sin acuerdo": 1,
+      "verde incompatible": 1
+    },
+    "archivos": 312,
+    "fallos_sensor": {
+      "Sin ganancia estable en las 21 zonas": 78
+    },
+    "falsos_por_tipo": {
+      "sombra": 1,
+      "copia": 1,
+      "compensada": 1
+    },
+    "luz": {
+      "continua": {
+        "llegadas": 72,
+        "cifras": 3,
+        "aciertos": 3,
+        "cobertura": 0.04167,
+        "mae": 0.06755,
+        "sesgo": -0.06755,
+        "fuera": 0,
+        "nuevos_fuera": 0,
+        "lentos": 36,
+        "utiles_lentos": 0,
+        "entre75y8": 9,
+        "utiles75": 0,
+        "controles": 216,
+        "falsos": 3,
+        "falsos_nuevos": 3,
+        "pendientes": 24,
+        "anticipaciones": 0,
+        "anticipaciones_nuevas": 0,
+        "completos": 234
+      }
+    },
+    "reaparicion_igual_a_retirada": 247
+  }
+}

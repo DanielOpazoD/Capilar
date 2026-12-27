@@ -1,0 +1,9 @@
+# Confirmación y prueba complementaria de cámara
+
+El sesgo de adelanto observado en tono618 motivó esta segunda hipótesis. Se excluyen sus familias de la nueva evaluación. Se entrenan cuatro redes pequeñas combinando los seis bancos de desarrollo de 616 y dos exposiciones artificiales nuevas por toma con dos memorias, rápida y lenta. El resultado que se quiere aprender es cuánto se adelanta el reloj medio de las tres redes 615 al procesar cada exposición frente a su original. No recibe como entrada la duración verdadera ni el ajuste utilizado. La nueva prueba usa otro tipo de procesador, el que motivó la pregunta, con familias inéditas.
+
+Se compara 612R, 618, 619 y una alternativa 619B más permisiva. 619 deja inalterada la decisión de abstención y corrige solo si la puntuación supera 0,88. Aumenta linealmente el factor hasta 0,98. Descuenta media desviación estándar de las cuatro estimaciones y limita el cambio entre 0 y 0,55 s. Si la corrección excede 8 s, retira la cifra. 619B ilustra el efecto de adelantar la rampa a 0,60–0,90.
+
+* La confirmación de 618 usa control619, luz619 y swift619. La prueba tono619 sirve como intervención paralela sobre luz619. La mezcla de cámaras se informa por separado. No se suma dos veces una escena al total.
+* 619 solo sustituye a 618 si, frente a él, reduce el error común en la prueba de tono y mejora el promedio de U2 de los dos mundos (control + Swift + luz, control + Swift + tono), sin perder más de 0,005 s en el error común del primero. Exigir cero alarmas y anticipaciones nuevas frente a 612R en ambos mundos para una ampliación. 619B es solo diagnóstico. Esta mezcla equitativa es un ensayo de sensibilidad, no una prevalencia estimada de procesado local.
+* Si la confirmación de 618 añade falsas alarmas o anticipaciones en alguno de los dos mundos, descartar la ampliación de cobertura y revisar las variantes ya congeladas sin rescates. La réplica inicial queda publicada sin alterar.

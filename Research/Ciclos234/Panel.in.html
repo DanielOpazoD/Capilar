@@ -1,0 +1,63 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 238 · Examen 239</title>
+<style>
+:root{color-scheme:light;--ink:#103249;--teal:#006e65;--sub:#496478;--line:#d7e3e7}
+*{box-sizing:border-box}body{background:#f3f7f8;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;font-variant-numeric:tabular-nums}main{width:min(1040px,94vw);margin:30px auto 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #c7d6dc;padding:0 0 16px}header b{font-size:19px}header span{color:var(--teal);font-weight:650;font-size:14px}h1{font-size:clamp(28px,4.3vw,46px);letter-spacing:-.045em;line-height:1.08;margin:29px 0 10px;max-width:840px}h2{font-size:21px;margin:0 0 3px;letter-spacing:-.025em}p{margin:6px 0 14px;color:var(--sub)}section{background:#fff;border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:24px}select{font:inherit;color:var(--ink);border:1px solid #9bb6bd;border-radius:8px;background:white;padding:9px 12px;max-width:100%}label{font-size:14px;color:var(--sub)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.tiles div{background:#eef6f5;border-radius:10px;padding:12px 15px;color:#385c6a;font-size:14px}.tiles strong{display:block;color:var(--teal);font-size:26px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;white-space:nowrap}td,th{padding:10px 9px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--sub)}tr:last-child td{font-weight:650;background:#f3f8f9}small{display:block;color:var(--sub);font-size:14px;margin-top:10px}.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:14px;margin:14px 0 20px}.legend i{display:inline-block;height:10px;width:10px;border-radius:2px;margin-right:5px}.hit{background:#02796e}.miss{background:#d9903f}.none{background:#dce7ed}.bar{display:flex;height:20px;border-radius:4px;overflow:hidden}.line{display:grid;grid-template-columns:120px 1fr 125px;gap:14px;align-items:center;margin:12px 0}.line strong{text-align:right}.line span{font-size:15px}#verdict{font-weight:600;color:#794510}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two section{margin:0}a{color:var(--teal);font-weight:600}footer{padding:16px 0;color:var(--sub);font-size:.9em}button{font:inherit;cursor:pointer;color:var(--teal);background:#fff;border-radius:7px;border:1px solid #a3c3c0;padding:6px 10px}button[aria-pressed=true]{background:var(--teal);color:white}.group{display:flex;gap:6px}
+@media(max-width:730px){main{margin:14px auto 35px}.two{grid-template-columns:1fr}section{padding:15px}.tiles{grid-template-columns:1fr 1fr}.tiles div{padding:9px}.tiles strong{font-size:22px}.line{grid-template-columns:91px 1fr 77px;gap:5px}.line span,.line strong{font-size:13px}header{gap:2px}.legend{gap:8px}.scroll{margin-inline:-5px}th,td{padding:8px}}
+</style>
+<main><header><b>Capilar / 234–238</b><span>Examen 239 · Investigación en simulación</span></header>
+<h1>¿Cuántos rellenos puede medir con menos de medio segundo de error?</h1>
+<p>El T90 mide el tiempo entre el inicio de la retirada y el 90 % de recuperación del color del pulpejo. La referencia en este examen procede del simulador.</p>
+<section><div class="row"><h2>Medición del T90</h2><label>Grupo &nbsp;<select id="bank" aria-label="Grupo del examen"></select></label></div>
+<p id="sample"></p><div class="tiles" id="tiles"></div>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras válidas</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>Errores ≥1 s</th><th>FP</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>La cobertura divide las cifras válidas por las recuperaciones. La precisión divide los aciertos por las cifras válidas. FP cuenta una cifra en un control o antes del cruce. El error medio es absoluto.</small><p id="delta"></p>
+</section>
+<section><div class="row"><h2>Resultados por duración real simulada</h2><div class="group" id="toggles"></div></div>
+<div class="legend"><span><i class="hit"></i>Error &lt;0,50 s</span><span><i class="miss"></i>Error ≥0,50 s</span><span><i class="none"></i>Sin cifra válida</span></div>
+<div id="bars"></div><small>Las barras muestran todas las recuperaciones del examen nuevo. A la derecha se indican los aciertos sobre el total del tramo.</small></section>
+<section><h2>¿Cuánto conviene observar tras el posible cruce?</h2>
+<p>Las cuatro variantes revisan el color en ventanas distintas del mismo video. Todas utilizan el registro completo y emiten a los 9,9 s después de la retirada estimada.</p>
+<div class="scroll"><table><thead><tr><th>Ventana de revisión</th><th>Cifras válidas</th><th>Aciertos</th><th>Precisión</th><th>Error absoluto medio</th><th>FP del examen</th><th>FP acumulados</th></tr></thead><tbody id="windows"></tbody></table></div>
+<small id="rangeInfo"></small></section>
+<div class="two"><section><h2>Por qué faltan cifras</h2><p id="miss"></p><div id="fail"></div><small>Los motivos se cuentan una vez por recuperación sin cifra. Una propuesta descartada puede acertar por azar.</small></section>
+<section><h2>Reflejo sobre piel real</h2><p>En 2.205 instantes comparables, la corrección redujo el error de color de 0,0573 a 0,0097 en log (verde / rojo). La prueba usó 40 pulpejos fotografiados con cambios simulados.</p><p>Con compresión fuerte y reflejo, solo 95 de 3.040 instantes siguieron siendo legibles para el registro original.</p><small>Prueba óptica independiente. El lector de T90 conserva el registro anterior.</small><a href="tejido/README.md">Revisar el experimento</a></section></div>
+<section><h2>Decisión del examen</h2><p id="verdict"></p><p id="history"></p><small id="uncertainty"></small></section><section><h2>¿Ayuda exigir acuerdo entre dos de los tres plazos?</h2>
+<p>Exploración posterior con 576 videos nuevos de 64 manos simuladas. Se conserva el tiempo del 232 cuando ya había medición. Los rescates exclusivos del 232 se mantienen.</p>
+<div class="scroll"><table><thead><tr><th>Lector</th><th>Cifras válidas</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>FP</th></tr></thead><tbody id="extra"></tbody></table></div>
+<small id="conclusion"></small> <a href="Concordancia.md">Leer la regla</a></section><footer><a href="Tomas.csv">Datos por video</a> · <a href="README.md">Informe</a> · <a href="Protocolo.md">Protocolo</a> · <a href="Resultado.json">Resultados completos</a></footer>
+</main><script>
+const D=@@DATA@@,q=id=>document.getElementById(id),names={total:'Examen completo',principal:'Principal',deriva:'Deriva de color',estres:'Reto lento',base:'Lento · contraste basal',alto:'Lento · contraste alto',t0:'Menos de 3 s',t1:'3 a menos de 6 s',t2:'6 a menos de 8 s',t3:'Desde 8 s'},keys=['220','232','238'],fmt=(v,n=1)=>v==null?'—':v.toFixed(n).replace('.',','),pct=v=>v==null?'—':fmt(100*v)+' %',sign=v=>v>0?'+'+v:String(v);
+function show(){
+ const k=q('bank').value,g=D.sets[k],a=g[238],b=g[232];
+ q('sample').textContent=a.total+' videos · '+a.positive+' recuperaciones · '+a.controls+' controles';
+ const tile=(x,y)=>'<div>'+x+'<strong>'+y+'</strong></div>';
+ q('tiles').innerHTML=tile('Aciertos del 238',a.hit+' / '+a.positive)+tile('Cobertura',pct(a.coverage))+tile('Precisión temporal',pct(a.precision))+tile('Falsos positivos',a.controls||a.fp?a.fp:'Sin controles');
+ q('rows').innerHTML=keys.map(v=>{let s=g[v];return '<tr>'+[v,s.valid,pct(s.coverage),s.hit,pct(s.precision),s.mae==null?'—':fmt(s.mae,4)+' s',s.large,s.fp].map(t=>'<td>'+t+'</td>').join('')+'</tr>'}).join('');
+ q('delta').textContent='Cambio del 238 frente al 232 en este grupo · '+sign(a.valid-b.valid)+' cifras válidas · '+sign(a.hit-b.hit)+' aciertos.';
+}
+function plot(k){
+ q('bars').innerHTML=['t0','t1','t2','t3'].map((v,i)=>{const a=D.sets[v][k],t=a.positive;
+ return '<div class="line"><span>'+['< 3 s','3 a < 6 s','6 a < 8 s','Desde 8 s'][i]+'</span><div class="bar none" title="'+a.hit+' aciertos, '+(a.valid-a.hit)+' errores, '+(t-a.valid)+' sin cifra válida"><div class="hit" style="width:'+100*a.hit/t+'%"></div><div class="miss" style="width:'+100*(a.valid-a.hit)/t+'%"></div></div><strong>'+a.hit+' / '+t+'</strong></div>'}).join('');
+ for(const b of q('toggles').children)b.setAttribute('aria-pressed',b.textContent===k);
+}
+for(const k of Object.keys(names))q('bank').add(new Option(names[k],k));
+for(const k of keys){let b=document.createElement('button');b.textContent=k;b.onclick=()=>plot(k);q('toggles').append(b)}
+q('bank').onchange=show;show();plot('238');
+q('verdict').textContent=D.promote?'Superó los criterios técnicos en simulación. Falta medir el T90 en personas.':'El lector 238 sigue en investigación. No superó todos los criterios fijados antes del examen.';
+q('history').textContent='Falsos positivos en 15.360 lecturas por motor, incluidas las recodificaciones · '+keys.map(k=>k+' con '+D.sets.all[k].fp).join(' · ')+'. Nuevos frente al 220 · '+D.newFalse[220].length+'.';
+const ci=D.bayes[232].mae.interval;
+q('uncertainty').textContent='Cambio de error medio frente al 232 en el examen nuevo, intervalo central del 95 % de '+fmt(ci[0]*1000,2)+' a '+fmt(ci[1]*1000,2)+' milisegundos. Se remuestrearon manos completas 30.000 veces.';
+q('windows').innerHTML=['f25','f50','f100','238'].map((k,i)=>{
+ const t=k==='238'?D.sets.total[k]:D.fixed[k].total, h=k==='238'?D.sets.all[k]:D.fixed[k].all;
+ return '<tr>'+[['0,25 s','0,50 s','1 s','Adaptativa'][i],t.valid,t.hit,pct(t.precision),fmt(t.mae,4)+' s',t.fp,h.fp].map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+}).join('');
+q('rangeInfo').textContent='Mediciones válidas según la ventana elegida · '+['0.25','0.5','1.0','None'].map((k,i)=>['0,25 s','0,50 s','1 s','Sin ventana completa'][i]+' con '+D.waits[k].valid).join(' · ')+'.';
+const a=D.sets.total[238],missing=a.positive-a.valid;
+q('miss').textContent=missing+' de '+a.positive+' recuperaciones quedaron sin cifra válida.';
+q('fail').innerHTML=Object.entries(D.missing.routes).sort((a,b)=>b[1]-a[1]).map(([key,n])=>'<div class="row" style="border-bottom:1px solid #dde6ea;padding:6px 0"><span>'+key+'</span><b>'+n+'</b></div>').join('');
+q('extra').innerHTML=['232','238','consenso'].map(k=>{
+ const v=D.extra[k];return '<tr>'+[k==='consenso'?'Acuerdo':k,v.valid,pct(v.coverage),v.hit,pct(v.precision),fmt(v.mae,4)+' s',v.fp].map(t=>'<td>'+t+'</td>').join('')+'</tr>';
+}).join('');
+q('conclusion').textContent=D.extra[232].positive+' recuperaciones y '+D.extra[232].controls+' controles. Esta prueba se planteó tras ver el examen principal y se evalúa por separado.';
+</script></html>

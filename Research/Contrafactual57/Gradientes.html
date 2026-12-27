@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 57 · Atlas de gradientes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142f3e;font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--green:#006f66;--muted:#466370;--line:#ccdcdf}
+header{background:#fff;border-bottom:1px solid var(--line)}header>div,main{width:min(1120px,94vw);margin:auto}
+.row,.title,.modes,.tools,.key,.scale,.range,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.title,header>div,.scale{justify-content:space-between}
+header>div{height:64px}.logo{background:var(--green);border-radius:9px;vertical-align:middle;margin-right:8px}strong{font-size:18px;letter-spacing:-.4px}.tag{border-radius:6px;background:#e3f4ee;padding:6px 10px;color:#09675d;font-size:12px;font-weight:650}
+.title{margin:22px 0 17px}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-1.1px;line-height:1.15;margin:0 0 7px}p{color:var(--muted);margin:0}
+select,button{font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border-radius:8px;padding:9px 12px;background:white;border:1px solid var(--line);color:inherit}select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #42b3a2}button[aria-pressed=true],#play{background:var(--green);border-color:var(--green);color:#fff}
+section,.box{background:white;padding:19px;border-radius:15px;border:1px solid #d6e2e4}.tools{justify-content:space-between;gap:14px}.modes{gap:6px}.label{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px 0 12px}article{min-width:0}h2{font-weight:680;letter-spacing:-.3px;font-size:18px;line-height:1.2;margin:0 0 5px}.fine,.key,label,details{font-size:13px;color:var(--muted)}.surface,.chart{width:100%;display:block}.surface{border-radius:11px;aspect-ratio:1.14;background:#eaf0ed;margin:9px 0 0}.chart{height:70px;cursor:crosshair}
+.score{padding:9px 11px;background:#f1f6f6;border-radius:8px;font-size:13px;color:#305160;display:flex;justify-content:space-between;align-items:center;gap:5px}.score b{font-size:15px;color:#005952}
+.key{gap:18px;justify-content:space-between;margin:18px 0 0}.strip{display:inline-block;height:10px;width:130px;border-radius:4px;background:linear-gradient(90deg,#126486,#f2f4e9,#c44823)}.scale{font-variant-numeric:tabular-nums;font-size:12px}
+.range{margin-top:18px;padding-top:17px;border-top:1px solid #d8e4e4}.range input{flex:1;min-width:50px}input{accent-color:var(--green)}output{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;min-width:61px}#play{min-width:100px}#description{line-height:1.55;margin:16px 0 0;font-size:14px}.box{margin:15px 0 7px;padding:15px 19px}.box h2{font-size:16px}.box p{font-size:14px}summary{cursor:pointer;font-weight:600}details{margin:15px 0}details p{margin:10px 0}.footer{font-size:12px;color:var(--muted);padding:6px 0 26px}
+@media(max-width:930px){.cards{gap:12px}.score{align-items:flex-start;flex-direction:column}section{padding:14px}.fine{font-size:12px}.key{gap:8px}}
+@media(max-width:660px){.cards{grid-template-columns:1fr;gap:20px;max-width:365px;margin:15px auto}.surface{aspect-ratio:1.28}.score{flex-direction:row;align-items:center}select,button{font-size:13px;padding:8px 9px}.label{width:100%}select{width:100%}.title{margin-top:17px}.tag{font-size:11px}#seek{flex-basis:100%;order:-1}#play{min-width:90px}.range{gap:7px}.range button{font-size:12px}header>div{height:57px}}
+</style>
+<header><div><strong><svg viewBox="0 0 32 32" class="logo" width="32" height="32"><path d="M5 23 C14 23 12 10 22 10 L27 10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar 57</strong><span class="tag">Gradientes · Simulación</span></div></header>
+<main><div class="title"><div><h1>¿Dónde cambia el color?</h1><p>La misma mano bajo la misma luz, con tres respuestas distintas del pulpejo.</p></div><select id="case" aria-label="Ejemplo"></select></div>
+<section>
+<div class="tools"><div id="grids" class="modes"><span class="label">Puntos</span></div><div id="fields" class="modes"><span class="label">Mapa</span></div></div>
+<div class="key"><span id="hand"></span><span class="scale"><span id="low"></span><span class="strip"></span><span id="high"></span></span><label><input id="points" type="checkbox" checked> Ver puntos</label><label><input type="checkbox" id="arrows" checked> Ver gradientes</label></div>
+<div class="cards" id="cards"></div>
+<div class="range"><button id="play">Reproducir</button><output id="stamp" for="seek"></output><input type="range" min="0" max="10" step=".01" id="seek" aria-label="Tiempo desde la retirada simulada"><button id="peak">Pico de luz</button><button id="end">Final</button></div>
+<p id="description"></p></section>
+<div class="box"><h2>Cómo interpretar la señal</h2><p>Los puntos marcan muestras del video y el fondo interpola entre ellas. Las flechas señalan hacia dónde aumenta el valor local. La curva inferior resume la zona. El detector busca cualquier cambio del tejido, también el parcial. Su puntuación de 0 a 1 utiliza toda la ventana.</p></div>
+<details><summary>Qué se mide y qué queda incierto</summary><p>Los mapas están orientados según el dedo. Cada una de las tres tomas se sigue por separado. Si falta un instante exacto se usa la muestra disponible más cercana. La escala de color es compartida por las tres escenas de cada vista y recorta valores extremos. Las flechas resumen diferencias entre puntos cercanos. No indican la dirección de la sangre.</p>
+<p>La malla adaptativa conserva los 25 puntos iniciales y ubica otros 24 según diferencias locales de color y luz a lo largo del prefijo. Las zonas muestreadas con mayor densidad no reciben más votos por ocupar más puntos. La selección se fija para toda la trayectoria y puede equivocarse.</p>
+<p>La clasificación de tejido no determina si se alcanzó el 90 %. El reloj de Capilar 57 permanece independiente de esta prueba. Los ejemplos se eligieron después de puntuar la reserva para ilustrar señales claras y fallos.</p></details>
+<div class="footer">Laboratorio de Capilar 57 · Solo investigación con videos simulados. Sin validación clínica.</div>
+</main>
+<script>
+const data=/*MAPAS*/;
+const $=id=>document.getElementById(id),fmt=(x,d=2)=>x.toFixed(d).replace('.',','),sec=x=>fmt(x)+' s';
+const labels=['Recuperación completa','Recuperación parcial','Solo reflejo'];
+const modes=['base25','fija49','adaptativa49','densa81'];
+const descriptions=['Contraste observado en cada punto, relativo al tramo final. Incluye los cambios que provoca la luz.','Brillo compartido por los tres canales de color, relativo al tramo final.','Contraste tras restar el efecto estimado del reflejo. El reloj usa su propia malla de 25 zonas.','Se descuenta la parte del gradiente de color que coincide con el gradiente de luz. Puede quedar brillo residual o perderse parte de la recuperación.'];
+let grid=2,field=3,group=[],cap=1,animation=0,playing=false;
+const t=()=>Number($('seek').value);
+function buttons(id,arr,select){
+ arr.forEach((s,j)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{select(j);refresh()};$(id).appendChild(b)})
+}
+buttons('grids',['25','49 fijos','49 adaptativos','81'],v=>grid=v);
+buttons('fields',['Color','Brillo','Corregido','Aislado'],v=>field=v);
+data.cases.forEach((a,i)=>$('case').add(new Option('0'+(i+1)+' · '+a.title,i)));
+labels.forEach((label,i)=>{
+ let a=document.createElement('article');a.innerHTML='<h2>'+label+'</h2><p class="fine"></p><canvas class="surface" width="360" height="315" aria-label="Mapa de '+label+'"></canvas><canvas class="chart" width="600" height="122" aria-label="Media espacial"></canvas><div class="score"></div>';
+ $('cards').appendChild(a);a.querySelector('.chart').onclick=e=>{let rect=e.currentTarget.getBoundingClientRect();pause();update(10*(e.clientX-rect.left)/rect.width)}
+});
+const texture=document.createElement('canvas');texture.width=texture.height=72;
+function prepare(ids){
+ const pts=ids.map(i=>data.xy[i].map(v=>.09+.82*v));
+ const near=(u,v)=>pts.map(([x,y],i)=>[i,(x-u)**2+(y-v)**2]).sort((a,b)=>a[1]-b[1]);
+ const w=[];for(let y=0;y<72;y++)for(let x=0;x<72;x++){
+  let nodes=near((x+.5)/72,(y+.5)/72).slice(0,6);
+  let q=nodes.map(([i,d])=>1/(d+.00022)**1.55),sum=q.reduce((a,b)=>a+b,0);
+  w.push(nodes.map(([i],j)=>[i,q[j]/sum]))
+ }
+ return {w,pts,adj:pts.map(([x,y])=>near(x,y).slice(1,5).map(([i])=>i))}
+}
+function surface(row,n){
+ let c=row.a.querySelector('.surface'),g=c.getContext('2d'),W=c.width,H=c.height;
+ let a=row.signal[field][n],ctx=texture.getContext('2d'),im=ctx.createImageData(72,72);
+ row.w.forEach((weights,k)=>{
+  let v=weights.reduce((s,[i,w])=>s+a[i]*w,0)/cap,u=Math.min(1,Math.abs(v));
+  [242,244,233].forEach((z,j)=>im.data[4*k+j]=z*(1-u)+(v<0?[18,100,134]:[196,72,35])[j]*u);im.data[4*k+3]=255
+ });
+ ctx.putImageData(im,0,0);g.drawImage(texture,0,0,W,H);
+ row.pts.forEach(([x,y],i)=>{
+  if($('arrows').checked){
+   let dx=0,dy=0;
+   row.adj[i].forEach(j=>{let [u,v]=row.pts[j],d=(a[j]-a[i])/((u-x)**2+(v-y)**2);dx+=(u-x)*d;dy+=(v-y)*d});
+   let r=Math.hypot(dx,dy),len=Math.min(24,6*r/cap);
+   if(len>=5){
+    g.save();g.translate(W*x,H*y);g.rotate(Math.atan2(dy,dx));g.beginPath();g.moveTo(0,0);g.lineTo(len,0);g.moveTo(len-4,-3);g.lineTo(len,0);g.lineTo(len-4,3);g.strokeStyle='#153749';g.lineWidth=1.8;g.stroke();g.restore()
+   }
+  }
+  if($('points').checked){g.beginPath();g.arc(W*x,H*y,i<25&&grid===2?4:3,0,2*Math.PI);g.fillStyle=grid===2&&i>=25?'#ffcd4f':'#fff';g.fill();g.strokeStyle='#193645';g.lineWidth=1.7;g.stroke()}
+ });
+ let p=row.a.querySelector('.chart'),h=p.getContext('2d');h.clearRect(0,0,600,122);
+ h.fillStyle='#f6f9f9';h.fillRect(0,8,600,101);
+ h.beginPath();h.moveTo(0,58);h.lineTo(600,58);h.strokeStyle='#b8c9cb';h.lineWidth=1.5;h.stroke();
+ h.beginPath();row.average[field].forEach((z,i)=>h.lineTo(60*row.times[i],58-46*Math.max(-1,Math.min(1,z/cap))));
+ h.strokeStyle='#027569';h.lineWidth=4;h.stroke();h.fillStyle='#1b3c4b';h.fillRect(t()*60-1.5,8,3,101);
+}
+function update(value){
+ $('seek').value=value;$('stamp').textContent=sec(t());
+ group.forEach(row=>{const n=row.times.reduce((j,x,i)=>Math.abs(x-t())<Math.abs(row.times[j]-t())?i:j,0);surface(row,n)})
+}
+function refresh(){
+ let scene=data.cases[+$('case').value],vals=[];
+ $('hand').textContent='Mano '+scene.seed+' · '+(scene.direction===1?'Ida':'Vuelta');
+ $('description').textContent=descriptions[field]+(grid===2?' Los 24 puntos amarillos se agregan a los 25 blancos.':'');
+ for(let [id,index] of [['grids',grid],['fields',field]])$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ group=scene.items.map((it,j)=>{
+  let r=it.modes[modes[grid]],a=$('cards').children[j];
+  a.querySelector('.fine').textContent=j===0?'T90 programado de '+sec(it.truth):j===1?'Se detiene antes del 90 %':'El tejido no cambia';
+  a.querySelector('.score').innerHTML='<span>Señal de tejido · '+fmt(r.score,3)+'</span><b>'+(r.score>r.threshold?'Detectada':'Sin confirmar')+'</b>';
+  a.querySelector('.score').title='Corte experimental '+fmt(r.threshold,4);
+  vals.push(...r.signal[field].flat().map(Math.abs));
+  return {...r,...prepare(r.ids),a,times:it.times}
+ });
+ vals.sort((a,b)=>a-b);cap=Math.max(1,Math.ceil(vals[Math.floor(vals.length*.98)]));
+ $('low').textContent='−'+cap;$('high').textContent='+'+cap+' u.';update(t())
+}
+function pause(){playing=false;cancelAnimationFrame(animation);$('play').textContent='Reproducir'}
+function load(){pause();$('seek').value=data.cases[+$('case').value].items[0].peak;refresh()}
+$('case').onchange=load;$('seek').oninput=()=>{pause();update(t())};
+$('end').onclick=()=>{pause();update(10)};$('peak').onclick=load;
+$('points').onchange=$('arrows').onchange=()=>update(t());
+$('play').onclick=()=>{
+ if(playing){pause();return}
+ playing=true;let start=performance.now()-(t()>=9.99?0:t())*1000;$('play').textContent='Pausar';
+ function tick(now){if(!playing)return;update((now-start)/1000);if(t()>=10)pause();else animation=requestAnimationFrame(tick)}
+ animation=requestAnimationFrame(tick)
+};
+load()
+</script></html>

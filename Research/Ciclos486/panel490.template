@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 490 · Prueba de los ocho segundos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#143344;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1120px,94%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:21px 0;border-bottom:1px solid #ccd9d9}header strong{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.6px}
+header svg{width:32px}.badge{padding:5px 10px;background:#e4eded;color:#365266;border-radius:6px;font-weight:600;font-size:12px}
+h1,h2,p{margin:0}h1{font-size:clamp(31px,4.4vw,46px);line-height:1.1;letter-spacing:-1.9px;margin:10px 0 12px}h2{font-size:22px;letter-spacing:-.7px;margin-bottom:5px}.intro{display:grid;gap:20px;grid-template-columns:1fr auto;align-items:end;margin:32px 0 22px}
+p,small{color:#476277}small{font-size:13px}label,.cap{display:block;font-size:12px;color:#466278;font-weight:650;letter-spacing:.15px}.cap{text-transform:uppercase;color:#007562;letter-spacing:1.4px}
+.filters{display:flex;gap:12px}select,button{background:white;color:#16364a;font:inherit;font-size:14px;border:1px solid #bfd0d6;border-radius:8px;padding:10px 9px;cursor:pointer;max-width:100%}select{width:100%;display:block;margin-top:5px;font-weight:550}button:hover{background:#e2f3ef}button:focus-visible,select:focus-visible{outline:3px solid #2793aa}
+article{background:white;border:1px solid #dce5e7;border-radius:17px;padding:24px;margin:16px 0}.flex{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:13px;color:#436077;margin:21px 0 12px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.h{background:#007463}.l{background:#66c4ae}.m{background:#f0bd68}.w{background:#d66548}.f{background:#8e3e73}.a{background:#e6edef}
+.bar{display:grid;align-items:center;grid-template-columns:154px 1fr 120px;gap:14px;margin:14px 0}.bar b{font-size:14px}.bar strong{text-align:right;font-size:15px}.track{display:flex;height:23px;overflow:hidden;border-radius:5px}.bar.emph{color:#006654}.bar:last-child{border-top:1px dashed #ccd8dd;padding-top:13px}
+.insight{background:#eef6f5;padding:14px 16px;color:#204b50;border-radius:9px;font-size:14px}
+.wrap{overflow-x:auto;margin:16px 0 10px}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px;border-bottom:1px solid #dfebed}th{color:#516779;font-size:13px;font-weight:550}th:first-child,td:first-child{padding-left:6px;text-align:left;font-weight:650}tr.best{background:#eef8f5;color:#006558;font-weight:650}
+.twocol{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center}.caseNav{display:flex;align-items:end;gap:7px;margin-top:18px}.caseNav label{min-width:0;flex:1}.caseNav button{width:44px;font-size:18px;padding:7px}
+#chart{width:100%;display:block;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}#summary{font-size:14px}.note{margin-top:14px}details{font-size:14px;color:#415970}summary{cursor:pointer;font-weight:650;color:#17394b}details p{margin:10px 0}
+footer{margin:20px 0 42px;font-size:13px;color:#476277}.empty{padding:26px 0}.compare{border-left:3px solid #007463;padding-left:13px;margin-bottom:18px}.compare:last-child{border-color:#b55732}.compare b,.compare small{display:block;margin-bottom:3px}
+@media(max-width:930px){.intro,.twocol{grid-template-columns:1fr}.filters label{flex:1;min-width:0}.intro{margin-top:22px}}
+@media(max-width:610px){article{padding:15px;border-radius:13px}.bar{grid-template-columns:1fr auto;gap:5px;margin:13px 0}.track{grid-row:2;grid-column:1/-1;height:18px}.bar strong,.bar b{font-size:14px}.legend{font-size:12px;gap:6px 12px}select{font-size:13px}h2{font-size:20px}header strong{font-size:17px}.badge{font-size:11px}p{font-size:14px}.intro{gap:14px}.filters{gap:8px}header{padding:15px 0}.twocol{gap:10px}.caseNav button{width:37px}}
+.flex{margin-bottom:8px}.guide{display:none} @media(max-width:900px){.guide{display:block;font-size:12px;margin-top:10px;color:#477383}.wrap{margin-top:4px} th:first-child,td:first-child{position:sticky;left:0;background:white;box-shadow:2px 0 #e8eeee} tr.best td:first-child{background:#eef8f5}}</style>
+</head>
+<body>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006e61"/><path d="M6 21 C16 21 12 10 23 10 H26" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg>Capilar 490</strong><span class="badge">Simulación · Investigación</span></header>
+<main>
+<div class="intro">
+<div><div class="cap">T90 &nbsp; / &nbsp; 7,5 a 8,5 segundos</div><h1>¿Ayuda corregir el reloj?</h1><p id="sample"></p></div>
+<div class="filters"><label>Serie<select id="group"><option value="">Todas las series</option><option value="confirmacion">Prueba de 490R</option><option value="examen">Examen</option><option value="replica">Réplica</option><option value="extra">Confirmación</option></select></label><label>Condición<select id="filter"></select></label></div>
+</div>
+<article>
+<div class="flex"><h2>Resultados útiles en la banda</h2><span class="badge" id="count"></span></div>
+<p>Antes de 8 s se exige un error menor de 0,5 s. Desde 8 s cuenta la categoría ≥8 s.</p>
+<div class="legend" id="legend"></div><div id="bars"></div>
+<div id="contrast" class="insight"></div><p class="note" id="ceiling"></p>
+</article>
+<article>
+<h2>Precisión y cobertura</h2><p id="denom"></p>
+<span class="guide">Desliza la tabla para ver todas las columnas →</span><div class="wrap"><table><thead><tr><th>Lector</th><th>Respuestas</th><th>Aciertos / cifras</th><th>Error medio</th><th>≥8 s correctos</th><th>Lado erróneo</th><th>Sin lectura</th></tr></thead><tbody id="table"></tbody></table></div>
+<p id="bias" class="insight"></p><small>El error absoluto medio solo incluye las cifras emitidas después de un cruce real anterior a 8 s. Los errores de lado se cuentan aparte.</small>
+</article>
+<article>
+<h2>Controles y otros tiempos</h2><p id="safe"></p>
+<span class="guide">Desliza la tabla para ver todas las columnas →</span><div class="wrap"><table><thead><tr><th>Lector</th><th>FP en controles</th><th>Antes del cruce</th><th>FP nuevos</th><th>Lados erróneos nuevos</th><th>Útiles fuera de banda</th></tr></thead><tbody id="faults"></tbody></table></div>
+<small>Cada error nuevo se verifica en el mismo archivo frente a 478R. Un acierto adicional en otro video nunca lo compensa.</small>
+</article>
+<article>
+<h2>Una mano, dos desenlaces</h2>
+<p>Se compara la huella del mismo tejido en la recuperación y en una película que se detiene justo antes del 90 %.</p>
+<div class="caseNav"><label>Mano y compresión<select id="case"></select></label><button type="button" id="prev" aria-label="Caso anterior">‹</button><button type="button" id="next" aria-label="Caso siguiente">›</button></div>
+<div class="twocol">
+<div><div class="legend"><span><i class="h"></i>Recuperación</span><span><i class="w"></i>Detención</span><span>┊ T90 programado</span></div>
+<svg id="chart" role="img" aria-label="Déficit de color estimado desde los seis segundos tras la retirada"></svg></div>
+<div id="summary"></div>
+</div>
+<div class="insight" id="finding"></div>
+<small>El gráfico usa el déficit óptico estimado por 488. Los huecos indican muestras sin soporte. La línea horizontal del 10 % corresponde a la referencia del T90. El lector opera con una sola película y desconoce su desenlace.</small>
+</article>
+<article><details><summary>Cómo interpretar los siete métodos</summary>
+<p><b>478R</b> es la referencia. <b>484R</b> revisa las decisiones según el seguimiento regional. <b>486</b> conserva cada emisión de 478R y corrige como máximo 0,30 s. <b>489T</b> añade la predicción de la red y dos comprobaciones ópticas con las mismas emisiones. <b>490</b> también puede emitir o retirar un resultado. <b>490R</b> es una revisión posterior al examen, con las emisiones de 478R y desplazamientos de hasta 0,60 s. Para evaluarla elige «Prueba de 490R», que agrupa réplica y confirmación.</p>
+<p><b>Hacia 7,75 s</b> es un control. Si 478R da una cifra de al menos 6,5 s, la acerca hasta 0,30 s al centro de la mitad inferior de la banda. Permite comprobar si concentrar las cifras donde abundan los ejemplos basta para aparentar una mejoría.</p>
+<p>Un falso positivo es una respuesta en ausencia de cruce o emitida antes de que ocurra. Los controles incluyen detenciones al 89 o 89,5 % y casos sin blanqueamiento. Todos los tiempos parten del comienzo de la retirada. La decisión puede requerir imágenes de hasta 9,9 s después.</p>
+</details></article>
+<footer>Se mantiene 478R como referencia. El lector 490 añadió tres errores de lado en la evaluación conjunta. Evaluación retrospectiva con manos simuladas. Tres codificaciones de una misma mano comparten el desenlace. Sin validación clínica.</footer>
+</main>
+<script>
+const data=__DATA__
+const $=id=>document.getElementById(id)
+const models=['478R · Base','484R','486 · Ajuste fijo','489T · Red','490 · Completo','490R · Revisión','Hacia 7,75 s']
+const labels={h:'Cifra acertada',l:'≥8 s acertado',m:'Error ≥0,5 s',w:'Lado erróneo',f:'Falso positivo',a:'Sin lectura'}
+const filters=[['Todas',()=>true],['RGB conservado',r=>!r.crf],['CRF 18',r=>r.crf===18],['CRF 28',r=>r.crf===28],['Con guante',r=>r.glove],['Sin guante',r=>!r.glove],['Otro dedo cambia',r=>r.neighbor],['Con movimiento',r=>r.motion],['Luz descendente',r=>r.light==='descenso'],['Contraste bajo',r=>r.contrast===1.1]]
+filters.forEach(([name],i)=>$('filter').add(new Option(name,i)))
+$('legend').innerHTML=Object.entries(labels).map(([k,v])=>'<span><i class="'+k+'"></i>'+v+'</span>').join('')
+const fmt=(n,d=2)=>n==null?'—':n.toFixed(d).replace('.',',')
+const nums=(a,b)=>a+' / '+b
+const hands=rr=>new Set(rr.map(r=>r.seed)).size
+const crf=r=>r.crf?'CRF '+r.crf:'RGB'
+const time=t=>t==null?'Sin lectura':(typeof t==='string'?'≥8':fmt(t))+' s'
+let cases=[]
+function draw(){
+ const tag=$('group').value
+ const rows=data.filter(r=>(!tag||r.tag===tag||(tag==='confirmacion'&&r.tag!=='examen'))&&filters[+$('filter').value][1](r))
+ const rr=rows.filter(r=>r.band), controls=rows.filter(r=>!r.T),outside=rows.filter(r=>r.T&&!r.band),under=rr.filter(r=>r.T<8).length
+ const emphasis=tag==='confirmacion'?5:4
+ $('sample').textContent=hands(rows)+' manos simuladas · '+rows.length+' videos · '+controls.length+' controles'
+ $('count').textContent=rr.length+' recuperaciones en '+hands(rr)+' manos'
+ $('denom').textContent=under+' recuperaciones antes de los 8 s y '+(rr.length-under)+' desde los 8 s.'
+ $('safe').textContent='En los '+rows.length+' videos seleccionados se incluyen '+outside.length+' recuperaciones fuera de la banda.'
+ const bars=[],table=[],faults=[],useful=[],errors=[]
+ for(const [i,name] of models.entries()){
+  const n=(list,code)=>list.filter(r=>code.includes(r.y[i])).length
+  const counts=Object.keys(labels).map(k=>[k,n(rr,k)])
+  const good=n(rr,'hl'),a=n(rr,'a'),h=n(rr,'h'),l=n(rr,'l'),p=n(rr,'hm')
+  const mae=p?rr.reduce((s,r)=>s+('hm'.includes(r.y[i])?Math.abs(r.val[i]-r.T):0),0)/p:null
+  const early=rows.filter(r=>r.T&&r.y[i]==='f').length
+  const added=k=>rows.filter(r=>r.y[i]===k&&r.y[0]!==k).length
+  useful.push(good);errors.push(mae)
+  const track=counts.map(([k,v])=>'<span class="'+k+'" title="'+labels[k]+' · '+v+'" style="width:'+100*v/rr.length+'%"></span>').join('')
+  bars.push('<div class="bar '+(i===emphasis?'emph':'')+'"><b>'+name+'</b><div class="track" role="img" aria-label="'+counts.map(([k,v])=>v+' '+labels[k]).join(', ')+'">'+track+'</div><strong>'+good+'/'+rr.length+' · '+fmt(good*100/rr.length,1)+' %</strong></div>')
+  const row=items=>'<tr class="'+(i===emphasis?'best':'')+'">'+[name,...items].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+  table.push(row([nums(rr.length-a,rr.length),nums(h,p),mae===null?'—':fmt(mae,3)+' s',nums(l,rr.length-under),n(rr,'w'),a]))
+  faults.push(row([nums(n(controls,'f'),controls.length),early,added('f'),added('w'),nums(n(outside,'hl'),outside.length)]))
+ }
+ $('bars').innerHTML=bars.join('')
+ const recoverable=rr.filter(r=>r.y[0]==='m'&&Math.abs(r.val[0]-r.T)<.8-1e-9).length
+ const missed=rr.filter(r=>r.y[0]==='m').length
+ $('ceiling').textContent=missed?'De las '+missed+' cifras de 478R que fallaron por 0,5 s o más, se podrían recuperar como máximo '+recoverable+' con una corrección de hasta 0,30 s. Este límite se calcula con los tiempos conocidos del simulador.':'En esta selección, 478R no tiene cifras evaluables con error de 0,5 s o más. Las abstenciones y los errores de lado requieren otra estrategia.'
+ $('table').innerHTML=table.join('')
+ $('faults').innerHTML=faults.join('')
+ $('bias').textContent=errors[0]===null?'Sin cifras comunes para comparar el ajuste.':'La regla que acerca las cifras a 7,75 s logra un error medio de '+fmt(errors[6],3)+' s. El de 489T es de '+fmt(errors[3],3)+' s en esos mismos archivos. Una muestra concentrada en este intervalo puede favorecer a la regla simple.'
+ const title=tag==='confirmacion'?'Réplica y confirmación son la prueba independiente de 490R.':tag===''||tag==='examen'?'490R se diseñó tras ver el examen. Para juzgarlo, elige «Prueba de 490R».':'Esta serie se reservó para comprobar la revisión 490R.'
+ $('contrast').textContent='Con las mismas emisiones, 478R logra '+useful[0]+' resultados útiles, 486 logra '+useful[2]+' y 489T logra '+useful[3]+'. '+title
+ cases=rr.slice().sort((a,b)=>Number(b.same)-Number(a.same)||Number(b.y[4]!==b.y[0])-Number(a.y[4]!==a.y[0])||a.seed-b.seed||a.crf-b.crf)
+ $('case').replaceChildren(...cases.map((r,i)=>new Option(r.seed+' · '+crf(r)+' · '+time(r.T)+(r.same?' · idénticos':''),i)))
+ preview()
+}
+function preview(){
+ const r=cases[+$('case').value]
+ if(!r)return
+ const width=Math.max(302,Math.round($('chart').getBoundingClientRect().width)),height=234
+ const xs=[...r.yes.x,...r.no.x].filter(([x,y])=>x>=6&&x<=10&&y!=null)
+ const lo=Math.min(0,...xs.map(q=>Math.floor(q[1]/5)*5)),hi=Math.max(20,...xs.map(q=>Math.ceil(q[1]/5)*5))
+ const X=x=>44+(width-64)*(x-6)/4,Y=y=>height-34-(height-65)*(y-lo)/(hi-lo)
+ let svg='<text x="3" y="13" fill="#496573">Déficit de color estimado (%)</text>'
+ for(const y of new Set([lo,10,hi])){
+  svg+='<line x1="40" x2="'+(width-16)+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="'+(y===10?'#85a7b3':'#dfebee')+'"/><text x="33" y="'+(Y(y)+4)+'" text-anchor="end" fill="#496573">'+y+'</text>'
+ }
+ for(let x=6;x<=10;x++)svg+='<text x="'+X(x)+'" y="'+(height-11)+'" fill="#496573" text-anchor="middle">'+x+' s</text>'
+ svg+='<line x1="'+X(r.T)+'" x2="'+X(r.T)+'" y1="21" y2="'+(height-34)+'" stroke="#284c64" stroke-dasharray="3 4"/>'
+ for(const [d,c,dash] of [[r.yes,'#007463',''],[r.no,'#ce6743','5 4']]){
+  let last=null
+  for(const [x,y] of d.x){
+   if(x<6||x>10||y==null){last=null;continue}
+   if(last)svg+='<line x1="'+last[0]+'" y1="'+last[1]+'" x2="'+X(x)+'" y2="'+Y(y)+'" stroke="'+c+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>'
+   svg+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(dash?2.2:3.6)+'" fill="'+c+'"><title>'+fmt(x)+' s · '+fmt(y,1)+' %</title></circle>'
+   last=[X(x),Y(y)]
+  }
+ }
+ if(!xs.length)svg+='<text x="46" y="76" fill="#526b7a">Sin curva óptica fiable</text>'
+ $('chart').setAttribute('viewBox','0 0 '+width+' '+height)
+ $('chart').innerHTML=svg
+ $('summary').innerHTML=[[r.yes,'T90 de '+time(r.T)],[r.no,'Detención al '+fmt(r.limit*100,1)+' %']].map(([d,name])=>'<div class="compare"><b>'+name+'</b><div>Capilar 490 · '+time(d.t)+'</div><small>'+d.why+'</small><small>'+(d.x.length?'Puntuación de cruce de la red '+fmt(d.e,3):d.light)+'</small></div>').join('')
+ $('finding').textContent=r.same?'Estos dos archivos son idénticos tras la compresión. Cualquier resultado que se emita en la recuperación será también un falso positivo en el control.':'La mano y la compresión coinciden. Los archivos son distintos. Las curvas pueden superponerse incluso si cambian algunos píxeles.'
+}
+$('group').onchange=$('filter').onchange=draw
+$('case').onchange=preview
+for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('case').selectedIndex=($('case').selectedIndex+step+cases.length)%cases.length;preview()}
+window.addEventListener('resize',preview)
+draw()
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+{
+  "cycle": 638,
+  "sources": {
+    "program": "daf73c6b9705819f3b774bd8125ce4b944494221350a9b5a8403d7cfa4054e3c",
+    "model": "4d9c98993b6ce4421220c7623d6427aabea8bb359495560889879279b6483829",
+    "input": "a73d128734c1a168c3ca834a24108269f23241deb1dbc0487ce1a54bdb14832b"
+  },
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "stages": [
+    {
+      "region": "us-east4",
+      "attempt": 1,
+      "tasks": 2,
+      "completed": 0,
+      "failedAtMount": 2,
+      "seconds": 45.151,
+      "withWait": 51.248
+    },
+    {
+      "region": "us-east4",
+      "attempt": 2,
+      "tasks": 2,
+      "completed": 2,
+      "failedAtMount": 0,
+      "seconds": 380.177,
+      "withWait": 394.942
+    },
+    {
+      "region": "us-central1",
+      "attempt": 1,
+      "tasks": 2,
+      "completed": 1,
+      "failedAtMount": 1,
+      "seconds": 404.769,
+      "withWait": 409.322
+    },
+    {
+      "region": "us-central1",
+      "attempt": 2,
+      "tasks": 1,
+      "completed": 1,
+      "failedAtMount": 0,
+      "seconds": 380.771,
+      "withWait": 388.716
+    }
+  ],
+  "networks": 4,
+  "peak": 4,
+  "overlapSeconds": 198.69410681724548,
+  "presentations": 7168000,
+  "steps": 56000,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "estimatedUSDByRun": 0.5933085255,
+  "estimatedUSDWithWait": 0.610394418,
+  "method": "Se asigna a cada tarea la duraci\u00f3n completa de su ejecuci\u00f3n, incluso si fall\u00f3 al montar antes de entrenar. Estimaci\u00f3n orientativa.",
+  "verified": true
+}

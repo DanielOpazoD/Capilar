@@ -1,0 +1,215 @@
+{
+  "reference": "496",
+  "criteria": {
+    "retains": false,
+    "newPoint": true,
+    "controls": true,
+    "falseLong": false,
+    "short": true,
+    "coverage": true,
+    "useful": true,
+    "precision": false,
+    "slow": true
+  },
+  "details": {
+    "total": {
+      "changes": {
+        "sin cambio": 37,
+        "abstención": 377,
+        "FP conservado": 3,
+        "nueva respuesta útil": 2,
+        "error de lado conservado": 5,
+        "error de cifra conservado": 7,
+        "error de lado nuevo": 1
+      },
+      "reasons": {
+        "déficit y cierre confirmado": 1,
+        "cifra corta revisada": 1,
+        "dos relojes y cierre confirmado": 1
+      },
+      "rejects": {
+        "tejido persistente insuficiente": 11,
+        "cierre distinto al previsto": 9,
+        "recuperación sin persistencia": 147,
+        "sin seguimiento": 170,
+        "frontera temporal incierta": 11,
+        "señal local inestable": 13,
+        "lado tardío sin suficiente respaldo": 5,
+        "cinética sin estimar": 1,
+        "dispersión de los relojes": 3,
+        "falta reloj temprano": 1,
+        "incertidumbre óptica alta": 2,
+        "llegada sin respaldo secuencial": 3,
+        "hipótesis temporal imprecisa": 1
+      },
+      "losses": [
+        "3f9d489078a338c02caceb28"
+      ],
+      "newFP": [],
+      "newWrong": [
+        "3f9d489078a338c02caceb28"
+      ],
+      "hands": {
+        "up": 2,
+        "down": 1,
+        "same": 45
+      }
+    },
+    "resto": {
+      "changes": {
+        "sin cambio": 26,
+        "abstención": 54,
+        "error de cifra conservado": 7,
+        "error de lado conservado": 2,
+        "error de lado nuevo": 1
+      },
+      "reasons": {
+        "cifra corta revisada": 1
+      },
+      "rejects": {
+        "tejido persistente insuficiente": 1,
+        "frontera temporal incierta": 7,
+        "señal local inestable": 6,
+        "recuperación sin persistencia": 28,
+        "cinética sin estimar": 1,
+        "lado tardío sin suficiente respaldo": 1,
+        "sin seguimiento": 4,
+        "incertidumbre óptica alta": 2,
+        "llegada sin respaldo secuencial": 2,
+        "hipótesis temporal imprecisa": 1,
+        "cierre distinto al previsto": 1
+      },
+      "losses": [
+        "3f9d489078a338c02caceb28"
+      ],
+      "newFP": [],
+      "newWrong": [
+        "3f9d489078a338c02caceb28"
+      ],
+      "hands": {
+        "up": 0,
+        "down": 1,
+        "same": 29
+      }
+    },
+    "control": {
+      "changes": {
+        "abstención": 285,
+        "FP conservado": 3
+      },
+      "reasons": {},
+      "rejects": {
+        "cierre distinto al previsto": 7,
+        "recuperación sin persistencia": 104,
+        "tejido persistente insuficiente": 6,
+        "sin seguimiento": 159,
+        "señal local inestable": 6,
+        "dispersión de los relojes": 1,
+        "falta reloj temprano": 1,
+        "llegada sin respaldo secuencial": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 48
+      }
+    },
+    "posteriores": {
+      "changes": {
+        "sin cambio": 5,
+        "abstención": 13
+      },
+      "reasons": {},
+      "rejects": {
+        "recuperación sin persistencia": 10,
+        "cinética sin estimar": 1,
+        "señal local inestable": 1,
+        "frontera temporal incierta": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 0,
+        "down": 0,
+        "same": 6
+      }
+    },
+    "objetivo": {
+      "changes": {
+        "abstención": 38,
+        "sin cambio": 11,
+        "nueva respuesta útil": 2,
+        "error de lado conservado": 3
+      },
+      "reasons": {
+        "déficit y cierre confirmado": 1,
+        "dos relojes y cierre confirmado": 1
+      },
+      "rejects": {
+        "lado tardío sin suficiente respaldo": 4,
+        "recuperación sin persistencia": 15,
+        "cierre distinto al previsto": 1,
+        "tejido persistente insuficiente": 4,
+        "dispersión de los relojes": 2,
+        "frontera temporal incierta": 4,
+        "sin seguimiento": 7,
+        "señal local inestable": 1
+      },
+      "losses": [],
+      "newFP": [],
+      "newWrong": [],
+      "hands": {
+        "up": 2,
+        "down": 0,
+        "same": 16
+      }
+    },
+    "adyacentes": {
+      "changes": {
+        "abstención": 21,
+        "sin cambio": 3,
+        "error de lado conservado": 1,
+        "error de lado nuevo": 1,
+        "error de cifra conservado": 1
+      },
+      "reasons": {
+        "cifra corta revisada": 1
+      },
+      "rejects": {
+        "frontera temporal incierta": 3,
+        "lado tardío sin suficiente respaldo": 1,
+        "señal local inestable": 2,
+        "recuperación sin persistencia": 9,
+        "sin seguimiento": 3,
+        "llegada sin respaldo secuencial": 2,
+        "incertidumbre óptica alta": 1
+      },
+      "losses": [
+        "3f9d489078a338c02caceb28"
+      ],
+      "newFP": [],
+      "newWrong": [
+        "3f9d489078a338c02caceb28"
+      ],
+      "hands": {
+        "up": 0,
+        "down": 1,
+        "same": 8
+      }
+    }
+  },
+  "hashes": {
+    "Evaluacion514.jsonl": "ddbf178e5f5d5c4867d6ff8b2d73c1e6665489f197db964a0806ea9122c33884",
+    "Entradas514.npz": "d30c9b5bada635e8e53985c31a97fed80e26a1b1b027eaada5b7ea02eca35944",
+    "Sello514.json": "4f9b5190c1b08a49c7073ebd3d41bab866d21ce598d5ff251aed2f900d77e8e6",
+    "Resultados514.json": "cac6f2fc607e23c03289cc63b048826c20cd918905ad9bb6431fc4bc0d5c0d61",
+    "Comparacion514.csv": "0293537fbde2036df73c3815528a8026941102c18f9308e2bc964d954e3aaf96",
+    "Revision514.csv": "5607b002a3f2d32ceadba72c2377de49662114272b6f1d5f05302d9c9b7b2472",
+    "Paridad514.json": "75cd845bac9e54e1a555acb1d39b0ed9739761d549cae871d2995fe7ad0677d3",
+    "Auditoria514.json": "9e0670fa4ca32d77e3bd3d7fda46ad996d98a49bb5e1156ebfdf81120009787c"
+  }
+}

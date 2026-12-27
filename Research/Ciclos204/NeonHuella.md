@@ -1,0 +1,5 @@
+**Interpretación.** Que 42/64 prefijos en T90 (2/64 a +0,5 s) igualen al control 89,8 % marca un **límite de información**: sin bits diferenciales, ningún detector causal distingue ambas trayectorias. Que a +0,5 s solo 56/64 cumplan la regla (3 cuadros, ≥2 niveles en R−G, ≥64 píxeles) entre 62/64 ya distintos mide **sensibilidad del criterio**: los otros 6/64 tienen señal subumbral, breve o fuera de R−G.
+
+**Prueba causal (sin tocar el examen congelado).** En simulación, fijar las 64 trayectorias físicas y suprimir la cuantización (8 bits a flotante) con umbral físico equivalente: los prefijos idénticos que desaparecen demuestran techo por cuantización (no muestreo); los fallos residuales a +0,5 s aíslan sensibilidad del criterio.
+
+**Amenazas de validez.** 1) **Emparejamiento ideal:** restar controles gemelos cancela movimiento, deriva y ruido independiente, sobrestimando la sensibilidad sin contrafactual. 2) **Fidelidad del simulador:** desajustes en fototipo, compresión/ISP o ruido real (que aporta *dithering* o tapa 2 niveles) impiden extrapolar estos techos a clínica.

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Capilar 268 · Comprobar la sincronización</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eff5f4;color:#15343a;font:16px/1.43 system-ui,sans-serif;margin:0}
+main{max-width:1010px;margin:auto;display:grid;grid-template-columns:minmax(310px,1fr) 1fr;
+gap:clamp(18px,5vw,66px);align-items:center;min-height:100svh;padding:24px}
+h1{font-size:clamp(29px,3.1vw,44px);letter-spacing:-.045em;line-height:1.08;margin:12px 0 20px}
+h2{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.11em;color:#026659}
+p,li{max-width:44ch}li{padding-left:6px;margin:10px 0}ol{padding-left:22px}
+li::marker{font-weight:750;color:#047165}
+.notice{font-size:14px;color:#416066}
+article{border:1px solid #c4d6d3;padding:16px;border-radius:17px;background:white;margin:22px 0}
+#status{font-weight:650;display:block;min-height:3em}
+#lights{display:flex;gap:6px;margin:10px 0 18px}
+#lights i{background:#dde9e7;height:6px;flex:1;border-radius:8px}
+#lights i.on{background:#017663}
+button{font:inherit;font-weight:660;background:#00695f;border:1px solid #00695f;border-radius:9px;
+color:white;padding:10px 15px;cursor:pointer;min-height:45px}
+button:focus-visible{outline:3px solid #1d83bd;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+button.secondary{color:#254e53;background:white;border-color:#b4c9c7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.controls{display:flex;justify-content:space-between;gap:15px}
+#target{width:min(100%,calc((100svh - 52px) * 9 / 16));aspect-ratio:9/16;
+background:#32393b;position:relative;margin:auto;border-radius:3px;
+box-shadow:0 8px 32px #162c3420,0 0 0 2px #fff}
+#target i{position:absolute;aspect-ratio:1;width:4.8%;transform:translate(-50%,-50%);background:#ba8772}
+#target .base{background:#a67866}
+#target #mark{left:18%;top:50%;width:7%;background:#454545;outline:2px solid #56bac5;outline-offset:5px}
+#target #mark.active{background:#dbdbdb}
+#target b{position:absolute;width:6%;aspect-ratio:1;border:solid #cfd5d5;border-width:3px 0 0 3px}
+#target b:nth-child(1){top:3%;left:5%}
+#target b:nth-child(2){top:3%;right:5%;transform:rotate(90deg)}
+#target b:nth-child(3){bottom:3%;right:5%;transform:rotate(180deg)}
+#target b:nth-child(4){bottom:3%;left:5%;transform:rotate(270deg)}
+@media(max-width:730px){
+ main{display:flex;flex-direction:column;padding:16px;gap:16px}
+ section{max-width:440px}
+ #target{width:min(78vw,40svh)}
+}
+</style>
+<main>
+<section>
+<h2>Capilar 268 · Laboratorio</h2>
+<h1>Comprobar la sincronización</h1>
+<ol>
+<li>En el iPhone abre <strong>Señales 256</strong> y activa <strong>Baliza de referencia</strong>.</li>
+<li>Encuadra el rectángulo vertical. Alinea los siete cuadrados y la marca celeste. Mantén ambos dispositivos quietos.</li>
+<li>Cuando el teléfono indique <strong>Grabando</strong>, inicia los pulsos aquí. No cambies de pestaña ni de tamaño.</li>
+</ol>
+<article>
+<span id="status" role="status">Listo para emitir siete pulsos en unos 10 segundos.</span>
+<div id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="actions">
+<button id="start">Iniciar pulsos</button>
+<button id="save" hidden>Guardar JSON del reloj</button>
+<button class="secondary" id="cancel" hidden>Detener</button>
+</div>
+</article>
+<p class="notice">Se ilumina brevemente el cuadrado celeste. La prueba registra los instantes del navegador. No certifica la emisión física de luz, la calibración del color ni el tiempo de relleno.</p>
+<p class="notice">Todo funciona en este dispositivo. Sin acceso a la cámara ni envío de archivos.</p>
+</section>
+<div id="target" aria-label="Patrón vertical con siete cuadrados de prueba y baliza a la izquierda" role="img">
+<b></b><b></b><b></b><b></b><i id="mark"></i>
+</div>
+</main>
+<script>
+"use strict";
+const id = x => document.getElementById(x);
+const target = id("target"), marker = id("mark"), label = id("status");
+const lights = [...id("lights").children];
+for(const [x,y] of [[0,0],[-.056,-.056],[.056,-.056],[-.056,.056],[.056,.056],[0,.2],[0,.36]]){
+  const dot=document.createElement("i");
+  dot.style.left=(50+100*x)+"%";
+  dot.style.top=(50+100*y*9/16)+"%";
+  if(y>.1) dot.className="base";
+  target.append(dot);
+}
+let running=false,marks=[],raf,zero,last,gaps,next,bright;
+function finish(ok){
+  running=false;
+  cancelAnimationFrame(raf);
+  marker.classList.remove("active");
+  id("start").hidden=false;
+  id("start").textContent="Repetir";
+  id("cancel").hidden=true;
+  id("save").hidden=!ok;
+  id("start").classList.toggle("secondary",ok);
+  label.textContent=ok ?
+    "Detén la toma. Guarda el JSON antes de repetir y úsalo solo con esta grabación." :
+    "Ensayo interrumpido. Descarta la toma y repite la secuencia completa.";
+  if(!ok) marks=[];
+}
+function advance(ms){
+  if(!running) return;
+  if(zero===null){zero=ms;last=ms;next=ms+700}
+  if(ms-last>100 || document.hidden) return finish(false);
+  last=ms;
+  if(ms>=next){
+    if(bright){
+      bright=false;
+      marker.classList.remove("active");
+      next=zero+marks.at(-1)/1000+(gaps[marks.length-1]??850);
+    } else if(marks.length===7) return finish(true);
+    else {
+      bright=true;
+      marks.push(Math.round((ms-zero)*1000));
+      marker.classList.add("active");
+      lights[marks.length-1].classList.add("on");
+      label.textContent="Pulso "+marks.length+" de 7. Mantén la cámara quieta.";
+      next=ms+170;
+    }
+  }
+  raf=requestAnimationFrame(advance);
+}
+id("start").onclick=()=>{
+  if(running)return;
+  running=true;marks=[];zero=null;bright=false;
+  const t = [870,1000,1130,1280,1450,1620];
+  gaps=t.map(x=>x+Math.random()*70).sort(()=>Math.random()-.5);
+  lights.forEach(dot=>dot.classList.remove("on"));
+  id("start").hidden=true;id("save").hidden=true;id("cancel").hidden=false;
+  label.textContent="Preparando la primera marca…";
+  raf=requestAnimationFrame(advance);
+};
+id("cancel").onclick=()=>finish(false);
+window.addEventListener("resize",()=>{if(running)finish(false)});
+document.addEventListener("visibilitychange",()=>{if(running && document.hidden)finish(false)});
+id("save").onclick=()=>{
+  if(running||marks.length!==7)return;
+  const source={schema:"capilar-clock-268",origin:"display",calibrated:false,pulseUS:marks,frames:[]};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(source)],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="Baliza-268-"+marks.at(-1)+".json";
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+</script>
+</html>

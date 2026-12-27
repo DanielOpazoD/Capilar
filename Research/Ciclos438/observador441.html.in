@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data:; img-src data:">
+<title>Capilar · Prueba del observador</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f5;color:#133343;font:16px/1.45 system-ui,-apple-system,sans-serif}main,nav{max-width:970px;width:94%;margin:auto}header{background:white;border-bottom:1px solid #d5e4e4}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:12px 0}.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.5px;font-size:19px}.logo svg{width:32px}h1,h2,p{margin:0}h1{letter-spacing:-1.6px;font-size:clamp(1.82rem,3.8vw,2.5rem);line-height:1.12}h2{font-size:1.2rem;letter-spacing:-.3px}p,small,footer{color:#425e6c}p{margin:9px 0}.top{margin:22px 0 16px}.tag{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:#00685d;font-weight:700;margin-bottom:6px}.progress{display:flex;gap:5px;margin:14px 0 7px}.progress i{height:6px;background:#d5e3e2;border-radius:20px;flex:1}.progress .done{background:#006d64}.progress .now{background:#da9144}button,input{font:inherit;color:inherit}button{border:1px solid #b7cbd1;border-radius:10px;background:white;cursor:pointer;font-weight:600;padding:10px 14px}button:hover:not(:disabled){border-color:#087166;background:#effaf8}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #db9839;outline-offset:2px}.primary{color:white;background:#006d64;border-color:#006d64}.primary:hover:not(:disabled){background:#00584e}.full{width:100%}.ghost{font-size:.88rem;color:#315e62;border:none}.layout{display:grid;grid-template-columns:minmax(280px,43%) 1fr;gap:20px;align-items:stretch}section{border:1px solid #d9e5e4;border-radius:18px;background:white;padding:clamp(14px,3vw,26px)}.stage{border-radius:18px;overflow:hidden;background:#102d39;position:relative;display:grid;place-items:center;min-height:364px}video{background:#102d39;display:block;max-width:100%;width:auto;height:clamp(415px,63vh,560px);pointer-events:none}#watch{display:flex;flex-direction:column;gap:15px;justify-content:center}#position{color:#006d64;font-weight:700}#state{position:absolute;top:14px;left:14px;background:#153441e6;color:white;padding:5px 11px;border-radius:20px;font-size:13px}#watch p{font-size:.96rem}.buttons{display:flex;gap:9px;flex-wrap:wrap}.buttons button{flex:1 0 auto}.time{font:600 1.45rem/1.25 ui-monospace,"SF Mono",monospace;letter-spacing:-1px;color:#005a52}#timer{padding:9px 12px;background:#eaf5f4;border-radius:11px}#timer button{padding:8px;font-size:.9rem}input[type=checkbox]{width:19px;height:19px;accent-color:#006d64}label{display:flex;gap:8px;align-items:center}#reply{border-top:1px solid #d5e4e4;padding-top:13px}.answer{display:flex;gap:8px;margin:10px 0}.answer input{min-width:0;width:100%;border:1px solid #a7c0c6;border-radius:9px;padding:10px;font-size:1.12rem}.answer button{white-space:nowrap}.answer label{min-width:0;flex:1}.error{color:#9c2a22;font-size:.9rem}small{display:block;font-size:.84rem}footer{font-size:.83rem;padding:15px 0 25px}#hint{border-top:1px solid #d3e4e3;padding-top:12px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.cards div{padding:14px;background:#eef6f5;border-radius:10px}.cards b{font-size:1.7rem;color:#006d64}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}td,th{padding:10px;text-align:left;border-bottom:1px solid #d9e5e4}th{color:#395867;font-weight:600}.ok{color:#00685d}.off{color:#a24713}dialog{max-width:min(90vw,420px);border:1px solid #b8cece;border-radius:14px;color:inherit;padding:24px}dialog::backdrop{background:#12323f9a}
+[hidden]{display:none!important}
+@media(max-width:680px){.layout{grid-template-columns:1fr;gap:12px}video{height:clamp(270px,42vh,410px)}.stage{min-height:270px}#watch{gap:9px}.top{margin:12px 0}nav{padding:7px 0}.logo{font-size:16px}.logo svg{width:27px}.cards{grid-template-columns:1fr}.cards div{display:flex;align-items:center;gap:15px}#watch p{font-size:.91rem;margin:5px 0}.tag{font-size:.68rem}body{font-size:.95rem}.ghost{padding:7px}.buttons button{font-size:.88rem}#state{font-size:.73rem;top:8px;left:8px}.progress{margin:8px 0 0}}
+</style>
+<header><nav><div class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d64"/><path d="M7 25C18 25 12 11 24 11H29" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Capilar · Observador</div><button id="reset" class="ghost">Reiniciar prueba</button></nav></header>
+<main>
+<div class="top"><div class="tag">Piloto personal · Video simulado</div><div class="row"><h1 id="title">¿Cuándo vuelve el color?</h1><span id="position"></span></div><div id="progress" class="progress" aria-hidden="true"></div></div>
+<div id="trial" class="layout">
+<div class="stage"><video id="film" playsinline muted preload="auto" disablepictureinpicture disableremoteplayback aria-label="Video simulado de compresión del pulpejo"></video><span id="state" role="status"></span></div>
+<section id="watch">
+<div><h2>Observa el pulpejo presionado</h2>
+<p>Cuenta desde que el operador empieza a retirar el dedo hasta que te parezca que el color ha vuelto. Sigue la misma zona durante toda la toma.</p></div>
+<label><input type="checkbox" id="mode">Usar cronómetro visible</label>
+<div id="timer" class="row" hidden><output id="digits" class="time" aria-live="off">0,00 s</output><button id="tick" disabled>Iniciar reloj</button></div>
+<small id="manual" hidden>Durante el video, pulsa para iniciar el reloj y otra vez para detenerlo. Al terminar podrás ajustar la cifra.</small>
+<button class="primary full" id="play">Reproducir video</button>
+<div id="hint"><small>Al terminar, escribe los segundos o indica si el color no volvió o tienes dudas. Verás las referencias al completar las 12 tomas.</small></div>
+<form id="reply" hidden>
+<h2>¿Qué observaste?</h2>
+<div class="answer"><label><input id="seconds" autocomplete="off" inputmode="decimal" aria-label="Segundos estimados" placeholder="Segundos" maxlength="6"><b>s</b></label><button id="save" class="primary">Guardar</button></div>
+<div class="buttons"><button id="no" type="button">Sin recuperación</button><button id="unsure" type="button">Duda</button></div>
+</form>
+<div role="alert" class="error" id="error" hidden></div>
+</section>
+</div>
+<section id="results" hidden>
+<div class="row"><h2>Tus 12 respuestas</h2><button id="export" class="primary">Descargar CSV</button></div>
+<div class="cards" id="cards"></div>
+<p>La referencia es el primer cruce del 90 % programado desde la retirada. Tu criterio visual puede ser distinto. En los controles la curva se detuvo antes de ese nivel.</p>
+<div class="table"><table><thead><tr><th>Toma</th><th>Método</th><th>Tu respuesta</th><th>Referencia</th><th>Diferencia</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="summary"></p><small>Las diferencias se calculan con todas las cifras antes de redondear. Solo se compara el tiempo cuando existe un cruce y anotaste segundos. Los controles se evalúan por separado. Repetir esta prueba puede cambiar el resultado por familiaridad.</small>
+</section>
+<footer>Doce manos sintéticas del banco 436. Uso de investigación. Las respuestas se conservan en esta pestaña hasta reiniciar o cerrar. Descarga el CSV al final para guardarlas. Sin envío de datos.</footer>
+</main>
+<dialog id="confirm"><h2>¿Reiniciar la prueba?</h2><p>Se borrarán las respuestas de esta ronda y se mezclarán de nuevo los mismos videos.</p><div class="buttons"><button id="cancel">Cancelar</button><button id="again" class="primary">Reiniciar</button></div></dialog>
+<script>
+"use strict";
+const clips=__CLIPS__, $=id=>document.getElementById(id), film=$("film");
+const fmt=v=>v.toFixed(2).replace(".",",")+" s";
+let order=[],answers=[],item,plays,running,first,last,ready,trialMode,stopped,token=0;
+function resetClock(){
+ first=last=null;stopped=false;$("digits").textContent="0,00 s";$("tick").textContent="Iniciar reloj";$("tick").disabled=true;
+}
+function fail(message){$("error").hidden=!message;$("error").textContent=message}
+function draw(){
+ if(!running)return;
+ if(first!==null && last===null)$("digits").textContent=fmt(Math.max(0,film.currentTime-first));
+ requestAnimationFrame(draw);
+}
+function prepare(){
+ const n=answers.length;
+ item=order[n];plays=0;ready=false;running=false;trialMode=false;token++;
+ resetClock();fail("");$("play").disabled=false;$("play").textContent="Reproducir video";
+ $("mode").disabled=false;$("state").textContent="Listo";$("reply").hidden=true;$("hint").hidden=false;$("seconds").value="";
+ $("position").textContent="Toma "+(n+1)+" de 12";$("progress").innerHTML=order.map((_,i)=>'<i class="'+(i<n?'done':i===n?'now':'')+'"></i>').join("");
+ film.src=item.src;film.load();window.scrollTo(0,0);
+}
+function start(){
+ order=clips.slice();for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ answers=[];$("results").hidden=true;$("body").replaceChildren();$("cards").replaceChildren();$("summary").textContent="";
+ $("trial").hidden=false;$("title").textContent="¿Cuándo vuelve el color?";$("progress").hidden=false;
+ $("mode").checked=false;setMode();prepare();
+}
+function setMode(){$("timer").hidden=$("manual").hidden=!$("mode").checked}
+$("mode").onchange=setMode;
+$("play").onclick=async()=>{
+ if(running)return;
+ const t=token;
+ running=true;ready=false;trialMode=$("mode").checked;
+ resetClock();fail("");$("seconds").value="";$("reply").hidden=true;$("hint").hidden=false;
+ $("mode").disabled=true;$("play").disabled=true;$("state").textContent="Preparando";
+ $("play").textContent="En reproducción";film.currentTime=0;film.playbackRate=1;
+ try{await film.play();if(t!==token)return;plays++;$("tick").disabled=!trialMode;$("state").textContent="Observa";draw()}
+ catch(e){if(t!==token)return;running=false;$("play").disabled=false;$("play").textContent="Volver a intentar";$("state").textContent="En pausa";fail("No se pudo reproducir el video. Abre el archivo en Chrome o Safari.")}
+};
+$("tick").onclick=()=>{
+ if(!running||!trialMode||last!==null)return;
+ if(first===null){first=film.currentTime;$("tick").textContent="Detener reloj"}
+ else{last=film.currentTime;stopped=true;$("digits").textContent=fmt(last-first);$("tick").disabled=true;$("seconds").value=(last-first).toFixed(2).replace(".",",")}
+};
+film.onended=()=>{
+ if(!running)return;
+ running=false;ready=true;$("tick").disabled=true;
+ if(first!==null&&last===null)$("digits").textContent=fmt(film.currentTime-first);
+ $("reply").hidden=false;$("hint").hidden=true;$("play").textContent="Volver a ver";$("play").disabled=false;$("state").textContent="Video completo";
+};
+function record(kind,value=null){
+ if(!ready||running)return;ready=false;
+ answers.push({key:item.key,reference:item.T,limit:item.limit,release:item.start,mode:trialMode?"visible":"mental",first,last,stopped,kind,value,plays});
+ if(answers.length===order.length)finish();else prepare();
+}
+$("reply").onsubmit=e=>{
+ e.preventDefault();const s=$("seconds").value.trim().replace(",",".");
+ if(!/^\d{1,2}(\.\d{1,3})?$/.test(s)||Number(s)<=0||Number(s)>film.duration){fail("Escribe un número positivo de segundos dentro de la duración del video.");return}
+ record("cifra",Number(s));
+};
+$("no").onclick=()=>record("sin recuperación");
+$("unsure").onclick=()=>record("duda");
+function finish(){
+ $("trial").hidden=true;$("results").hidden=false;$("progress").hidden=true;$("position").textContent="12 de 12";$("title").textContent="Comparación con el simulador";
+ const times=answers.filter(a=>a.reference!==null&&a.value!==null);
+ const deltas=times.map(a=>Math.abs(a.reference-a.value));
+ const correct=deltas.filter(d=>d<.5-1e-9).length;
+ const fp=answers.filter(a=>a.reference===null&&a.value!==null).length;
+ const average=deltas.length?fmt(deltas.reduce((a,b)=>a+b,0)/deltas.length):"—";
+ $("cards").innerHTML=[[correct+" / 9","Aciertos a menos de 0,5 s"],[average,"Error medio en "+times.length+" cifras"],[fp+" / 3","Cifras en controles"]].map(([value,label])=>'<div><b>'+value+'</b><small>'+label+'</small></div>').join("");
+ $("body").innerHTML=answers.map((a,i)=>{
+ const ref=a.reference===null?"Detención al "+(100*a.limit).toFixed(1).replace(".",",")+" %":fmt(a.reference);
+ const delta=a.reference===null||a.value===null?null:a.value-a.reference;
+ const text=delta===null?"—":(delta>0?"+":"")+fmt(delta);
+ return '<tr><td>'+(i+1)+'</td><td>'+a.mode+'</td><td>'+(a.value===null?a.kind:fmt(a.value))+'</td><td>'+ref+'</td><td class="'+(delta===null?'':Math.abs(delta)<.5-1e-9?'ok':'off')+'">'+text+'</td></tr>';
+ }).join("");
+ $("summary").textContent="Dudas en "+answers.filter(a=>a.kind==="duda").length+" tomas. Sin recuperación en "+answers.filter(a=>a.kind==="sin recuperación").length+".";
+ window.scrollTo(0,0);
+}
+$("export").onclick=()=>{
+ if(answers.length!==12)return;
+ const rows=[["toma","id_sintetico","metodo","respuesta","estimacion_s","T90_simulado_s","tope_fraccion","error_s","retirada_s","inicio_reloj_s","fin_reloj_s","reproducciones"]];
+ answers.forEach((a,i)=>rows.push([i+1,a.key,a.mode,a.kind,a.value,a.reference,a.limit,a.reference===null||a.value===null?null:a.value-a.reference,a.release,a.first,a.last,a.plays]));
+ const csv=rows.map(r=>r.map(v=>v===null?"":typeof v==="number"?String(Number(v.toFixed(6))).replace(".",","):v).join(";")).join("\r\n");
+ const link=document.createElement("a");link.href=URL.createObjectURL(new Blob(["\uFEFF"+csv+"\r\n"],{type:"text/csv;charset=utf-8"}));link.download="Capilar-observador.csv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+};
+$("reset").onclick=()=>{if(running)film.pause();$("confirm").showModal()};
+$("cancel").onclick=()=>$("confirm").close("cancel");
+$("again").onclick=()=>$("confirm").close("again");
+$("confirm").oncancel=e=>{e.preventDefault();$("confirm").close("cancel")};
+$("confirm").onclose=()=>{if($("confirm").returnValue==="again"){film.pause();start()}else if(running)film.play().catch(()=>fail("Reinicia la prueba para continuar."))};
+start();
+</script>
+</html>

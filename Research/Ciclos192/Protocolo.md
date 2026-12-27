@@ -1,0 +1,24 @@
+# Protocolo previo · Capilar 192–196
+
+El objetivo es el tiempo de recuperación del 90 % del color del pulpejo comprimido, desde el comienzo de la retirada del operador. Es una prueba de video retrospectiva. El anuncio se evalúa a 9,9 s de la retirada estimada. Se conservan los tiempos internos sin truncamiento. El lector de una toma agrupa los resultados desde 8 s. No se cambia el producto a partir de simulaciones.
+
+## Comparación y decisión
+
+Se exige frente al 178 en las mismas películas más cifras, más aciertos, mejor proporción de aciertos y error medio y recuento de errores grandes iguales o inferiores. Se exige además igualar o superar al 182 y al 190 en cobertura, aciertos y precisión, sin aumentar sus recuentos de errores grandes. En el reto lento, no perder aciertos ni aumentar errores grandes frente a 178 y 182. El 30 % de cobertura es una meta aparte.
+
+Se exige **cero falsos** en los controles de la muestra principal y de la prueba de transferencia, y cero emisiones anteriores al cruce verdadero. Un falso positivo consiste en informar un T90 en un control o anunciarlo antes de que ocurra el cruce. Los errores de fecha reconstruida se penalizan por su magnitud aunque el anuncio sea posterior. Acierto exige error absoluto estrictamente inferior a 0,50 s. Un error de al menos un segundo cuenta como grande. Las pérdidas de seguimiento permanecen en los denominadores de cobertura y controles.
+
+* Muestra principal 197 de 240 manos simuladas nuevas con 864 recuperaciones y 1.056 controles. Replicar las condiciones del 191 en otros videos. Informar remuestreo bayesiano pareado por mano, estratificado por banco, en 30.000 extracciones.
+* Prueba de transferencia en otras 48 manos, con recuperaciones y detenciones de dos familias de curvas reservadas. Informar aparte de la muestra principal, incluidas las abstenciones. Ambas familias se aplican a la misma mano con idéntico T90 de 4 a 9 s en las recuperaciones.
+* Control histórico de regresión adicional en 48 manos ya exploradas del ensayo 185. No ajustar la política con ese conjunto. Ante falsos, detener la promoción.
+* No utilizar la reserva 2.1.5, ni seleccionar umbrales en los exámenes 173, 179, 185, 191 o 197. Los resultados del 191 solo motivan la hipótesis. No abrir métricas del 197 o de transferencia hasta sellar la política y los pesos.
+
+## Hipótesis y comparadores
+
+1. **192.** A igual mano, óptica y condición de cámara, la ampliación de 6–8 a 4–9 s del componente nuevo de los lotes reduce la contracción al centro. Se compara en la red sin filtros el sesgo firmado en [6, 6,25) y [7,75, 8), así como en todo el reto y por contraste. La reducción debe verse en ambos extremos y sin empeorar el error medio para considerar respaldada la hipótesis. El análisis incluye toda recuperación con perfil, aunque hubiera rechazo. Condicionar la fecha al cruce no demuestra detección del evento.
+2. **193.** Diseño factorial con ocho redes, dos semillas por celda. Variar el intervalo de entrenamiento y el coste de los residuos por tramo. Se mantienen las mismas 48 muestras históricas aleatorias, 12 parejas históricas y 12 nuevas por lote entre brazos, permutando solo las duraciones de las parejas nuevas. Comparar los dos efectos y su combinación, sin seleccionar el mejor brazo sobre el examen.
+3. **194.** Reconstruir la última parte mediante varias curvas del déficit de color, incluyendo hipótesis de detención. Usar amplitud, diferencia de ajuste, discrepancia temporal y estabilidad de la cola para distinguir fechas identificables. Los modelos son aproximaciones ópticas. No se les atribuye valor fisiológico individual sin verificación física.
+4. **195.** Entrenar una cabeza auxiliar para anticipar si hay evidencia de cruce con error inferior a medio segundo o un segundo. Comparar su puntuación bruta con la probabilidad de cruce. Estimar los riesgos de emisión en campañas separadas del entrenamiento de las redes.
+5. **196.** Combinar las estimaciones con los relojes históricos, restringir la corrección según incertidumbre y permitir abstención. Examinar generalización, intervenciones y exclusión de grupos de variables. Reportar el fracaso de cualquier criterio de promoción. La [consulta](Consulta.md) y la [crítica de Gemini Neon](Neon.md) orientan el diseño. Se eligió comparar el cambio de rango que motivó la ronda y separar el efecto del contraste sin alterar los videos de examen.
+
+Redes con perfiles anteriores de 125, 131 y 137 y los cuartetos completos de la campaña 192. Selección en 143. Combinación y límites de riesgo en 149, 155, 161 y 167 excluyendo una campaña por turno. Los componentes anteriores ya se desarrollaron con esas campañas. Sus estimaciones son orientativas. La lectura individual no recibe semilla, familia, tiempo real, grupo, control emparejado, categoría de cámara ni multiplicador del simulador.

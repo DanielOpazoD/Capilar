@@ -1,0 +1,5 @@
+## Calibración adicional antes de examinar 73
+
+Las abstenciones en desarrollo pueden reflejar el ajuste de filtros anteriores. Se añaden 160 manos exclusivamente de desarrollo posteriores a las versiones congeladas, en dos series de 80 con semillas desde 3.120.001 y 3.121.001. Se reservan para estudiar la ordenación de pares completos, relojes y máximos entre controles, usando la referencia desde 69 en ambos métodos. Añadir 512 alteraciones de cámara. Los 320 sujetos del examen no intervienen aquí.
+
+Gemini recomendó estudiar los canales de calidad del registro y comprobar una luz que imita la dirección del cambio local. Fable señaló que las nuevas redes deben aportar capacidad para ordenar pares y que una aparente ganancia de cobertura puede depender del ruido al final de la trayectoria. Se evaluará la discriminación fuera del entrenamiento, incluidos casos a los que la referencia no daría acceso. La fracción de pares correctamente ordenados es un diagnóstico distinto de la especificidad ante controles y no se presupone una distribución normal de puntajes.

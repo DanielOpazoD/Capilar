@@ -1,0 +1,136 @@
+{
+  "total": 768,
+  "pairs": 749,
+  "positive": 375,
+  "hands": 189,
+  "quieto": {
+    "drift": 0.0,
+    "closer": 749,
+    "farther": 0,
+    "P90": 0.0,
+    "highNeg": 0,
+    "highPos": 110,
+    "mae": 0.4234435774191285,
+    "hits": 244,
+    "residualShift": 0.0
+  },
+  "movil": {
+    "drift": 0.13406798870730136,
+    "closer": 0,
+    "farther": 0,
+    "P90": 0.3929174192577194,
+    "highNeg": 3,
+    "highPos": 155,
+    "mae": 0.41975186198971215,
+    "hits": 267,
+    "residualShift": 0.01837438997541814
+  },
+  "reposoFijo": {
+    "drift": 0.12475180950672847,
+    "closer": 380,
+    "farther": 369,
+    "P90": 0.36535773691721296,
+    "highNeg": 0,
+    "highPos": 157,
+    "mae": 0.39619865230818313,
+    "hits": 271,
+    "residualShift": 0.01663337675378955
+  },
+  "soloReposoMovil": {
+    "drift": 0.04846781491882243,
+    "closer": 563,
+    "farther": 186,
+    "P90": 0.1430499540612801,
+    "highNeg": 2,
+    "highPos": 114,
+    "mae": 0.44545378900342175,
+    "hits": 247,
+    "residualShift": 0.007925762053211039
+  },
+  "paired": {
+    "261": {
+      "handsPositive": 96,
+      "pairsPositive": 190,
+      "pairsControl": 190,
+      "delta": -0.028734628133412744,
+      "range": [
+        -0.06510721159764608,
+        0.0024829728735932337
+      ],
+      "byView": {
+        "quieto": {
+          "mae": 0.4472406629701267,
+          "highNeg": 0
+        },
+        "movil": {
+          "mae": 0.449519296463385,
+          "highNeg": 1
+        },
+        "reposoFijo": {
+          "mae": 0.42078466832997224,
+          "highNeg": 0
+        },
+        "soloReposoMovil": {
+          "mae": 0.46075613937012433,
+          "highNeg": 1
+        }
+      }
+    },
+    "262": {
+      "handsPositive": 93,
+      "pairsPositive": 185,
+      "pairsControl": 184,
+      "delta": -0.018231752893107814,
+      "range": [
+        -0.04541289634068663,
+        0.008035222583509007
+      ],
+      "byView": {
+        "quieto": {
+          "mae": 0.39900332739377914,
+          "highNeg": 0
+        },
+        "movil": {
+          "mae": 0.3891799022599941,
+          "highNeg": 2
+        },
+        "reposoFijo": {
+          "mae": 0.37094814936688625,
+          "highNeg": 0
+        },
+        "soloReposoMovil": {
+          "mae": 0.4297378615997812,
+          "highNeg": 1
+        }
+      }
+    },
+    "26": {
+      "handsPositive": 189,
+      "pairsPositive": 375,
+      "pairsControl": 374,
+      "delta": -0.023553209681528978,
+      "range": [
+        -0.04527668282767402,
+        -0.0023595434710819217
+      ],
+      "byView": {
+        "quieto": {
+          "mae": 0.4234435774191285,
+          "highNeg": 0
+        },
+        "movil": {
+          "mae": 0.41975186198971215,
+          "highNeg": 3
+        },
+        "reposoFijo": {
+          "mae": 0.39619865230818313,
+          "highNeg": 0
+        },
+        "soloReposoMovil": {
+          "mae": 0.44545378900342175,
+          "highNeg": 2
+        }
+      }
+    }
+  }
+}

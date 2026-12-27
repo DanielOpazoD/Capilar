@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Laboratorio del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#16383d;font:16px/1.52 system-ui,-apple-system,sans-serif}
+main{max-width:1120px;padding:28px 22px 70px;margin:auto}
+header,section,label,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #c2cecb;color:#06645e;font-weight:650;font-size:14px}
+h1{letter-spacing:-.045em;line-height:1.08;font-size:clamp(32px,5vw,51px);margin:30px 0 14px}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;letter-spacing:-.025em}
+p{max-width:83ch;margin:9px 0}small{font-size:14px;color:#476261}
+section{justify-content:flex-start;margin:24px 0 14px;gap:18px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600;max-width:100%}
+select{color:inherit;font:inherit;background:white;border-radius:8px;border:1px solid #93aeaa;padding:10px;min-height:44px;width:100%}
+#scene{min-width:130px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:14px;margin:18px 0}
+article{padding:22px;border-radius:12px;background:white;border:1px solid #dce4de}
+.legend{justify-content:flex-start;font-size:13px;gap:14px;margin:10px 0}
+.legend span:before{content:"";width:14px;display:inline-block;vertical-align:middle;border-top:3px solid var(--c);margin-right:5px}
+svg{width:100%;height:auto;display:block}
+#map{width:100%;max-width:265px;margin:auto}
+#plot{margin-top:15px}
+#why{background:#103f42;border-radius:10px;color:#e2faf3;padding:18px 21px;min-height:80px}
+#why b{color:#90e0c9}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #dae5e0;padding:9px 3px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border:0}
+aside{background:#f9ead4;border-left:4px solid #b8792b;padding:16px 20px;margin-top:15px}
+.scroll{overflow:auto}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:20px 12px}article{padding:16px}table{font-size:14px}}
+</style>
+<main>
+<header><span>Capilar · Laboratorio del pulpejo</span><span>Ronda 22 · Simulación</span></header>
+<h1>Una escena, un cambio a la vez</h1>
+<p>Compara una maniobra de referencia con la misma escena tras cambiar una sola condición. El modelo sigue el dedo y observa nueve zonas, la piel próxima y los dedos vecinos.</p>
+<section><label>Escena<select id="scene"></select></label>
+<label>Cambio que quieres probar<select id="variant">
+<option value="exposicion">Cambiar la exposición</option>
+<option value="temblor">Mover la cámara</option>
+<option value="vecino">Cambiar el color del dedo vecino</option>
+<option value="gradiente">Retrasar un lado del pulpejo</option>
+<option value="destello">Simular un reflejo neutro</option>
+<option value="sin_respuesta">Quitar la recuperación</option>
+<option value="mas_lento">Alargar el relleno un 35 %</option>
+<option value="luz_equivalente">Imitar el tejido con luz coloreada</option>
+</select></label></section>
+<small id="caption"></small>
+<div class="grid">
+<article><h2>Cambio de color tras la retirada</h2>
+<div class="legend"><span style="--c:#485e86">Referencia corregida</span><span style="--c:#cb6f29">Cambio sin corregir</span><span style="--c:#007964">Cambio corregido</span></div>
+<svg id="plot" viewBox="0 0 600 318" role="img" aria-label="Evolución del canal verde respecto del final"></svg>
+<small>El eje vertical muestra la diferencia del canal verde frente al color final. Para corregir la iluminación se usa otra zona de piel del mismo dedo. Las curvas pueden superponerse.</small>
+</article>
+<article><h2>Tiempo local al 50 %</h2>
+<svg id="map" viewBox="0 0 250 250" role="img" aria-label="Nueve zonas del pulpejo"></svg>
+<small>Segundos desde la retirada. El verde más oscuro indica una llegada más tardía dentro de esta escena. El guion indica señal insuficiente. Este mapa describe la distribución espacial.</small></article>
+</div>
+<div id="why" aria-live="polite"></div>
+<div class="grid">
+<article class="scroll"><h2>Qué observó el modelo</h2><table><thead><tr><th>Medida</th><th>Referencia</th><th>Con cambio</th></tr></thead><tbody id="rows"></tbody></table>
+<small>Los cruces T90 son descriptores del color. Pueden existir aunque no haya relleno. El valor programado solo aparece cuando el simulador define un T90 único.</small></article>
+<article><h2>La prueba de identidad</h2>
+<p>Cuando cambió el dedo vecino, elegir el dedo por el contraste acertó en <b>26 de 32</b> escenas. Buscar dónde el operador dejó de tapar el contorno acertó en <b>32 de 32</b>.</p>
+<p>En otras 32 parejas, una luz coloreada imitó exactamente los píxeles de una recuperación. Las imágenes por sí solas no permiten distinguir esas dos causas.</p>
+</article></div>
+<article class="scroll"><h2>Prueba independiente de estimación del T90</h2><p>En 960 videos completos, la comparación conservadora sumó 34 aciertos. El motor de estimación se congeló antes de desarrollar el mapa de nueve zonas.</p>
+<table><thead><tr><th>Lectura</th><th>Cifras</th><th>Error &lt; 0,50 s</th><th>Falsos en 480 controles</th></tr></thead><tbody>
+<tr><td>Revisión anterior</td><td>75</td><td>73</td><td>0</td></tr>
+<tr><td>Anterior + estimación estricta</td><td>109</td><td>107</td><td>0</td></tr>
+<tr><td>Motor nuevo sin límite de incertidumbre</td><td>499</td><td>341</td><td>2</td></tr>
+</tbody></table></article>
+<aside>Resultados técnicos sobre escenas sintéticas. Los cambios se mantienen en el laboratorio. No se ha establecido su precisión en personas.</aside></main>
+<script>
+const cases=/*SIM*/{};
+const el=id=>document.getElementById(id);
+const fmt=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',',');
+const labels={vecino:'dos dedos',dedo_derecha:'dedo a la derecha',tres_dedos:'tres dedos',doble_campo:'dos pulpejos',sin_guante:'sin guante',simple:'simple',mixta:'mixta',potencia:'potencia',lognormal:'lognormal'};
+const help={
+ exposicion:'La luz cambia en más de una zona. La corrección usa la piel de referencia para separar la variación común del cambio local.',
+ temblor:'La cámara se desplaza. El seguimiento trata de mantener las ventanas sobre el mismo tejido. Compara el movimiento residual.',
+ vecino:'Otro dedo también cambia de color. La localización usa el movimiento del operador alrededor de la punta. La señal vecina se guarda por separado.',
+ gradiente:'Una mitad recupera el color antes. La diferencia derecha menos izquierda aporta información que se pierde al promediar las nueve zonas.',
+ destello:'La variación óptica afecta de forma parecida a los tres canales. Se programó un reflejo sin recuperación. Puede aparecer un cruce falso.',
+ sin_respuesta:'El operador se retira, pero se eliminó el cambio de color del pulpejo. El movimiento por sí solo no demuestra recuperación.',
+ mas_lento:'La recuperación dura un 35 % más. Se mantiene el instante de retirada y cambia la evolución del tejido.',
+ luz_equivalente:'Se eliminó la recuperación del tejido y se añadió una luz coloreada idéntica en cada píxel. Las mediciones coinciden por construcción. La causa queda indeterminada.'};
+function draw(a,b){
+ const series=[[a,a.local,'#485e86',3],[b,b.before,'#cb6f29',2],[b,b.local,'#007964',2.6]];
+ const all=series.flatMap(v=>v[1]),lo=Math.floor(Math.min(...all,-1)/5)*5,hi=Math.ceil(Math.max(...all,5)/5)*5;
+ const X=t=>52+Math.min(t,17)/17*530,Y=v=>265-225*(v-lo)/(hi-lo);
+ let s='<g fill="#476261" font-size="14"><text x="52" y="19">Cambio de verde</text>';
+ for(let i=0;i<=5;i++){let v=lo+(hi-lo)*i/5;s+='<path d="M52 '+Y(v)+'H582" stroke="#dbe6e1"/><text x="43" text-anchor="end" y="'+(Y(v)+5)+'">'+fmt(v,0)+'</text>'}
+ for(let t of [0,3,6,9,12,15])s+='<text text-anchor="middle" x="'+X(t)+'" y="287">'+t+'</text>';
+ s+='<text x="582" y="310" text-anchor="end">Segundos desde la retirada</text></g>';
+ for(let [r,arr,col,w] of series)s+='<polyline fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linejoin="round" points="'+arr.map((v,i)=>X(r.times[i])+','+Y(v)).join(' ')+'"/>';
+ el('plot').innerHTML=s;
+ let map='<path fill="#f8ede0" stroke="#d4ae8a" d="M17 247V110A108 108 0 0 1 233 110V247"/>';
+ const values=b.field.filter(v=>v!=null),min=Math.min(...values),max=Math.max(...values);
+ b.field.forEach((v,i)=>{const x=31+(i%3)*64,y=54+Math.floor(i/3)*61,p=v===null?0:(v-min)/Math.max(.15,max-min);map+='<rect x="'+x+'" y="'+y+'" width="60" height="56" rx="10" fill="'+(v==null?'#eee':'hsl(168,44%,'+(89-60*p)+'%)')+'"/><text x="'+(x+30)+'" y="'+(y+34)+'" font-size="16" text-anchor="middle" fill="'+(p>.66?'white':'#103f42')+'">'+fmt(v)+'</text>'});
+ el('map').innerHTML=map;
+}
+function update(){
+ const group=cases[el('scene').value],v=el('variant').value,a=group.base,b=group[v];
+ el('caption').textContent=labels[a.finger]+' · '+(labels[a.operator]||'guante '+a.operator)+' · curva '+labels[a.family];
+ draw(a,b);
+ el('why').textContent=help[v];
+ const metrics=[['target','T90 programado (s)'],['raw90','Cruce óptico inicial (s)'],['corrected90','Cruce tras corregir luz (s)'],['delay','Desfase lateral al 50 % (s)'],['neighbor','Cambio de verde del vecino'],['movement','Movimiento en radios de punta'],['light','Variación de luz (log)'],['chroma','Distancia del cambio al gris']];
+ el('rows').innerHTML=metrics.map(([k,l])=>'<tr><td>'+l+'</td><td>'+fmt(a[k],k==='light'?4:2)+'</td><td>'+fmt(b[k],k==='light'?4:2)+'</td></tr>').join('');
+}
+for(const i of Object.keys(cases))el('scene').add(new Option('Escena '+(Number(i)+1),i));
+el('scene').value='10';el('variant').value='exposicion';el('scene').onchange=el('variant').onchange=update;update();
+</script></html>

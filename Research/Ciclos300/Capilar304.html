@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 304 · Cuándo engaña el movimiento</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f1f5f6;color:#123145;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:930px;padding:0 24px;margin:30px auto} header,.trial>div,.score{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{font-weight:750;color:#00695d;border-bottom:1px solid #bed0d3;padding-bottom:14px}
+header span{font-weight:500;color:#425e71;font-size:.88rem;text-align:right}
+h1,h2{line-height:1.17;letter-spacing:-.032em;text-wrap:balance}h1{font-size:clamp(1.9rem,4vw,3rem);margin:32px 0 14px} h2{font-size:1.42rem;margin:0 0 14px} p{margin:12px 0}section{background:white;border:1px solid #d9e3e6;padding:24px;border-radius:16px;margin:22px 0}
+.alert{border-left:4px solid #b03a24;background:#ffede5;color:#812b17;padding:13px 16px;border-radius:5px}
+table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:10px 7px;border-bottom:1px solid #dbe3e6}th:first-child{text-align:left}
+thead th{font-size:.87em;color:#4c6778;vertical-align:bottom}small,footer,.note{color:#486273;font-size:.88em}small{display:block}
+#models tbody tr:last-child{color:#006558;background:#ecf8f4;font-weight:680}
+.options{display:flex;gap:8px;flex-wrap:wrap;position:relative;margin-top:18px}
+input{position:absolute;opacity:0}label{cursor:pointer;border:1px solid #cbdadb;font-size:.91rem;border-radius:9px;padding:9px 14px}
+input:focus-visible+label{outline:3px solid #4098dd}input:checked+label{background:#00685c;color:white;border-color:#00685c}
+.plots{order:1;width:100%;display:none}input:checked+label+.plots{display:block}
+.trial{padding-top:12px}.rail{height:12px;background:#e6edf0;flex:1;border-radius:10px;overflow:hidden}
+.rail span{display:block;background:#087d70;height:100%}.danger span{background:#b03a24}.danger b{color:#9b2a1c}
+.score{font-size:.92rem;color:#485e6e}.trial b{text-align:right}footer{margin-bottom:40px}
+@media(max-width:560px){main{padding:0 12px}section{padding:16px 12px}th,td{padding:9px 3px;font-size:.78rem}label{padding:8px;font-size:.83rem;flex:1 1 42%;text-align:center}.trial{font-size:.9em}}
+</style><main>
+<header>Capilar 300–304 <span>Examen 305 · Solo simulación</span></header>
+<h1>El movimiento puede parecer recuperación</h1>
+<p>En 192 manos simuladas se compararon 768 recuperaciones de 6 a menos de 8 s y 768 controles detenidos. Cada mano aporta varias tomas.</p>
+<div class="alert"><b>Se conserva el lector 244.</b> El candidato obtuvo 10 aciertos más, pero introdujo una falsa alarma y aumentó el error medio.</div>
+<section><h2>¿Cuántas tomas se pudieron medir?</h2>
+<table id="models"><thead><tr><th>Lector</th><th>Cifras<br>válidas</th><th>Aciertos<br>&lt;0,5 s</th><th>Error<br>medio</th><th>Falsas<br>alarmas</th></tr></thead><tbody><tr><th scope="row">244</th>
+        <td>179 <small>23,3 %</small></td>
+        <td>163 <small>91,1 %</small></td>
+        <td>0,207 s</td><td>0</td></tr><tr><th scope="row">298</th>
+        <td>184 <small>24,0 %</small></td>
+        <td>168 <small>91,3 %</small></td>
+        <td>0,210 s</td><td>0</td></tr><tr><th scope="row">304</th>
+        <td>193 <small>25,1 %</small></td>
+        <td>173 <small>89,6 %</small></td>
+        <td>0,222 s</td><td>1</td></tr></tbody></table>
+<p class="note">La cobertura usa todas las recuperaciones. El porcentaje de aciertos y el error absoluto medio usan las cifras válidas. Se mantuvieron 575 recuperaciones sin cifra. Los intervalos incluyeron 185 de 193 referencias.</p></section>
+<section><h2>La misma mano, dos desenlaces</h2>
+<p>En una toma el color alcanza el 90 % a los <b>7,14 s</b>. En la otra se detiene antes del 90 %. Cambia la escena para ver qué informa 304.</p>
+<div class="options" role="group" aria-label="Condición de la escena"><input id="view0" type="radio" name="escena" ><label for="view0">Sin cambio</label>
+        <div class="plots"><div class="trial "><div>Recuperación<b>7,04 s</b></div>
+            <div class="score"><div class="rail"><span style="width:99.62%"></span></div>0,996</div></div><div class="trial "><div>Control<b>Sin cifra</b></div>
+            <div class="score"><div class="rail"><span style="width:17.69%"></span></div>0,177</div></div></div><input id="view1" type="radio" name="escena" ><label for="view1">Solo luz</label>
+        <div class="plots"><div class="trial "><div>Recuperación<b>7,21 s</b></div>
+            <div class="score"><div class="rail"><span style="width:99.75%"></span></div>0,998</div></div><div class="trial "><div>Control<b>Sin cifra</b></div>
+            <div class="score"><div class="rail"><span style="width:94.83%"></span></div>0,948</div></div></div><input id="view2" type="radio" name="escena" checked><label for="view2">Solo movimiento</label>
+        <div class="plots"><div class="trial "><div>Recuperación<b>6,16 s</b></div>
+            <div class="score"><div class="rail"><span style="width:99.38%"></span></div>0,994</div></div><div class="trial danger"><div>Control<b>6,15 s · falsa alarma</b></div>
+            <div class="score"><div class="rail"><span style="width:98.51%"></span></div>0,985</div></div></div><input id="view3" type="radio" name="escena" ><label for="view3">Luz y movimiento</label>
+        <div class="plots"><div class="trial "><div>Recuperación<b>6,46 s</b></div>
+            <div class="score"><div class="rail"><span style="width:99.96%"></span></div>1,000</div></div><div class="trial "><div>Control<b>Sin cifra</b></div>
+            <div class="score"><div class="rail"><span style="width:99.73%"></span></div>0,997</div></div></div></div>
+<p class="note">Cada barra indica cuánto favorecen las redes la hipótesis de cruce, en una escala de 0 a 1. El tiempo de la derecha corresponde a la decisión completa. La puntuación no representa el porcentaje de color recuperado. Caso seleccionado por su fallo.</p></section>
+<section><h2>¿Ayuda estabilizar la grabación?</h2>
+<p>Con el movimiento conocido del simulador y la geometría de la toma quieta, el error del reloj pasó de 0,713 a 0,537 s en 24 recuperaciones. Después se intentó estimar el movimiento desde el propio MP4.</p>
+<table><thead><tr><th>Prueba</th><th>Pares</th><th>Antes</th><th>Estabilizado</th><th>Aciertos</th></tr></thead><tbody><tr><th scope="row">Examen</th><td>21</td><td>0,630 s</td><td>0,536 s</td><td>12 → 13</td></tr><tr><th scope="row">Confirmación</th><td>24</td><td>0,403 s</td><td>0,387 s</td><td>17 → 16</td></tr></tbody></table>
+<p>En confirmación, 2 de 24 controles pasaron a superar 0,95 en el detector tras estabilizar. Se trata de puntuaciones internas. La regla de publicación no se volvió a ajustar.</p>
+<p class="note">Experimento posterior con el reloj neuronal aislado. Sus valores incluyen propuestas que el lector completo podría rechazar. Se compararon solo casos con ambas lecturas. Faltaron 5 de las 96 comparaciones.</p></section>
+<section><h2>Una prueba difícil de iluminación</h2>
+<p>En copias de doce manos con una mancha de luz móvil, las falsas alarmas bajaron de 10 a 1 entre 48 controles. El candidato entregó 8 cifras en 48 recuperaciones y ninguna acertó con menos de medio segundo de error.</p>
+<p class="note">Las copias reutilizan las manos del examen. Los datos no permiten trasladar este rendimiento a grabaciones clínicas.</p></section>
+<footer>Uso exclusivo de investigación · Banco simulado · Sin validación clínica · Sin cambios en la app del iPhone.</footer>
+</main></html>

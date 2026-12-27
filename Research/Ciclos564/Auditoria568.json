@@ -1,0 +1,230 @@
+{
+  "principal": {
+    "acumulado": {
+      "seguimiento": {
+        "lentos": 180,
+        "controles": 719
+      },
+      "blanqueamiento": {
+        "lentos": 180,
+        "controles": 362
+      },
+      "ventana": {
+        "lentos": 180,
+        "controles": 362
+      },
+      "evidencia": {
+        "lentos": 91,
+        "controles": 62
+      },
+      "concordancia": {
+        "lentos": 86,
+        "controles": 59
+      },
+      "decision": {
+        "lentos": 0,
+        "controles": 1
+      }
+    },
+    "porFormato": {
+      "0": {
+        "n": 64,
+        "identidad": 60,
+        "tiempo": 40,
+        "ambos": 38,
+        "ordenPares": 61,
+        "ambosPreseleccion": 2
+      },
+      "18": {
+        "n": 64,
+        "identidad": 60,
+        "tiempo": 32,
+        "ambos": 30,
+        "ordenPares": 57,
+        "ambosPreseleccion": 11
+      },
+      "28": {
+        "n": 64,
+        "identidad": 60,
+        "tiempo": 22,
+        "ambos": 21,
+        "ordenPares": 44,
+        "ambosPreseleccion": 12
+      }
+    },
+    "individual": {
+      "memory": {
+        "MAE": 0.7939253226546316,
+        "intercambio": 0.8155145560200628,
+        "orden": 0.055013517569460275,
+        "IC": [
+          -0.19255251099155044,
+          0.2973532617383559
+        ]
+      },
+      "time568": {
+        "MAE": 0.7022770350628745,
+        "intercambio": 0.7951991612371748,
+        "orden": 0.29636757591541035,
+        "IC": [
+          0.05481553138642934,
+          0.5059003068745412
+        ]
+      },
+      "tiempo0": {
+        "MAE": 0.5821303812993897,
+        "intercambio": 0.6783685076632102,
+        "orden": 0.3005817586365573,
+        "IC": [
+          0.06461897319511392,
+          0.5049971988116829
+        ]
+      },
+      "tiempo3": {
+        "MAE": 0.6869674628807437,
+        "intercambio": 0.8100896812458501,
+        "orden": 0.35412946713755866,
+        "IC": [
+          0.1177839867197905,
+          0.5595564349159837
+        ]
+      }
+    }
+  },
+  "bifurca": {
+    "acumulado": {
+      "seguimiento": {
+        "lentos": 88,
+        "controles": 256
+      },
+      "blanqueamiento": {
+        "lentos": 88,
+        "controles": 129
+      },
+      "ventana": {
+        "lentos": 87,
+        "controles": 129
+      },
+      "evidencia": {
+        "lentos": 46,
+        "controles": 18
+      },
+      "concordancia": {
+        "lentos": 45,
+        "controles": 16
+      },
+      "decision": {
+        "lentos": 1,
+        "controles": 0
+      }
+    },
+    "porFormato": {
+      "0": {
+        "n": 34,
+        "identidad": 29,
+        "tiempo": 20,
+        "ambos": 19,
+        "ordenPares": 30,
+        "ambosPreseleccion": 2
+      },
+      "18": {
+        "n": 34,
+        "identidad": 29,
+        "tiempo": 14,
+        "ambos": 13,
+        "ordenPares": 27,
+        "ambosPreseleccion": 3
+      },
+      "28": {
+        "n": 34,
+        "identidad": 31,
+        "tiempo": 16,
+        "ambos": 15,
+        "ordenPares": 27,
+        "ambosPreseleccion": 5
+      }
+    },
+    "individual": {
+      "memory": {
+        "MAE": 1.0357453156893204,
+        "intercambio": 1.117903901303477,
+        "orden": 0.15918653844751263,
+        "IC": [
+          -0.15920506708574242,
+          0.45542622285032436
+        ]
+      },
+      "time568": {
+        "MAE": 0.8834251686824811,
+        "intercambio": 1.0799060689985356,
+        "orden": 0.4771008645112771,
+        "IC": [
+          0.13768420028289402,
+          0.7279185421982755
+        ]
+      },
+      "tiempo0": {
+        "MAE": 0.8382201091915953,
+        "intercambio": 0.9593989889285769,
+        "orden": 0.37082361055045193,
+        "IC": [
+          0.01797190795180308,
+          0.6604203240974075
+        ]
+      },
+      "tiempo3": {
+        "MAE": 0.771921724275826,
+        "intercambio": 1.0132724488961464,
+        "orden": 0.5465251854495302,
+        "IC": [
+          0.18723379236734128,
+          0.7991816787694793
+        ]
+      }
+    }
+  },
+  "separacion": {
+    "medianaCuadros": [
+      1.0,
+      4.0,
+      14.5
+    ],
+    "minMax": [
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        3,
+        11,
+        59
+      ]
+    ]
+  },
+  "fallos": [
+    {
+      "semilla": 31114027,
+      "formato": 0,
+      "prediccion": 1.9232966116048056,
+      "fraccion": 0.895,
+      "puntuacion": 0.8243790810912712,
+      "puntuacionDelPar": 0.7779054457734798,
+      "evidenciaCruce": 0.9904165863990784
+    }
+  ],
+  "filtroCamara": {
+    "inicial": {
+      "candidato óptico": 2
+    },
+    "desarrollo": {
+      "candidato óptico": 5,
+      "sin cruce": 3,
+      "retroceso": 8
+    },
+    "transferencia": {
+      "cambio común de canales": 13,
+      "sin cruce": 3
+    }
+  }
+}

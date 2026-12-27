@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 550 · Evolución del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#153046;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1100px;padding:0 26px 44px}
+header,.row,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:68px;border-bottom:1px solid #cedcde}header strong{display:flex;align-items:center;gap:9px;font-size:19px}
+header svg{border-radius:9px;background:#006b61}small,.note,footer{font-size:13px;color:#496275}
+h1,h2,h3,p{margin:0}h1{letter-spacing:-.045em;line-height:1.12;font-size:clamp(28px,4vw,42px);margin:30px 0 9px}h2{font-size:22px;letter-spacing:-.028em}
+h3{font-size:17px}p{max-width:78ch;color:#455f71}.card{background:white;border:1px solid #d6e0e2;border-radius:19px;padding:20px;margin:20px 0}
+label{font-weight:600}select,button{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid #bcced3;padding:9px 12px;border-radius:9px;cursor:pointer;min-height:42px;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dfac55;outline-offset:2px}button[aria-pressed=true],.play{background:#006b61;color:#fff;border-color:#006b61}
+button:hover{box-shadow:0 0 0 2px #006b6138}nav{gap:5px;justify-content:flex-start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 12px}
+.pair article{background:#f1f6f5;padding:13px 14px;border-radius:14px;min-width:0}.pair article+article{background:#f9f4ef}
+.pair h3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pair b{color:#007165}.pair article+article b{color:#9a501a}
+.screen{display:flex;align-items:center;justify-content:space-evenly;gap:8px;margin:10px 0}
+canvas{display:block;max-width:100%;border-radius:9px}.img{width:38%;aspect-ratio:9/16;background:#152f3d}.map{width:56%;height:auto}
+#legend{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px}
+#ramp{height:9px;width:136px;border-radius:8px;background:linear-gradient(90deg,#265884,#eff5f4,#ad392d)}
+.controls{margin:15px 0 9px}input[type=range]{accent-color:#006b61;min-width:60px;flex:1;width:100%}output{font-weight:700;font-size:19px;min-width:72px}
+#chart{display:block;width:100%;height:auto;margin:9px 0}#chart text{font:13px -apple-system,BlinkMacSystemFont,sans-serif;fill:#526979}
+#info{padding:9px 0 0;border-top:1px solid #dce5e5}.result{font-size:14px;color:#254960}.tag{border-radius:7px;background:#e4eeec;color:#326059;padding:5px 8px;font-size:12px;font-weight:600}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:13px 0 10px;text-align:right}td,th{padding:12px 8px;border-bottom:1px solid #dce6e8}th{font-size:13px;color:#4c6879}th:first-child,td:first-child{text-align:left}tbody tr:last-child{font-weight:700;background:#edf6f3}
+#summary{padding:12px 14px;border-left:3px solid #0c7b70;background:#f3f7f6;margin:12px 0}details{margin-top:16px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0}footer{padding-top:5px}a{color:#00685f}
+@media(max-width:690px){main{padding:0 12px 30px}.card{padding:13px}.pair{gap:7px}.pair article{padding:9px}.pair h3{font-size:14px}.screen{flex-direction:column}.img{width:74%}.map{width:100%}.controls{gap:6px}.result{font-size:12px}button,select{font-size:13px;padding:8px}.row{gap:9px}header{height:58px}header strong{font-size:16px}h2{font-size:19px}.tag{font-size:10px}nav{gap:4px}nav button{flex:1}.controls output{font-size:16px;min-width:52px}#legend{gap:6px;font-size:12px}#ramp{width:90px}}
+#bins{display:grid;gap:8px;margin:16px 0}.bar{display:grid;grid-template-columns:88px 1fr 72px;align-items:center;gap:10px;font-size:14px}.bar i{display:block;height:15px;background:#168176;border-radius:4px}.bar em{background:#edf3f2;border-radius:4px}.bar strong{text-align:right}#compression{margin-top:8px}
+#zoom{font-size:13px;min-height:37px}.graphhead{padding-top:9px}.graphhead strong{font-size:15px}
+@media(max-width:630px){
+.table table,.table tbody{display:block} .table thead{display:none}.table tr{display:grid;grid-template-columns:1fr 1fr;padding:8px 10px;border-top:1px solid #dce6e8}
+.table td{border:0;padding:5px 0;font-size:14px;text-align:left}.table td:first-child{grid-column:1/-1;font-weight:700}
+.table td:before{content:attr(data-title);display:block;color:#486173;font-size:12px;font-weight:400}
+}
+@media(max-width:490px){.pair h3{display:grid;grid-template-rows:42px 22px;align-items:start;gap:3px}.pair h3 b{align-self:end}header{height:auto;min-height:58px;padding:12px 0;gap:5px}.controls{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center}.controls output{grid-column:1/-1;text-align:center}.controls button{padding:6px 8px}.tag{font-size:10px}.controls input{min-width:0}}
+</style>
+<main>
+<header><strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 21C14 21 10 9 19 9H25" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Capilar 550</strong><span class="tag">Laboratorio · Video simulado</span></header>
+<h1>¿Se ve el último punto porcentual?</h1>
+<p>La misma mano, con dos finales distintos. Mueve el tiempo y mira dónde cambia el color. La línea de referencia indica cuándo el simulador alcanza el 90&nbsp;% de recuperación global.</p>
+<section class="card">
+<div class="row"><select id="pattern" aria-label="Propagación simulada"></select><select id="view" aria-label="Variable del mapa"><option value="d">Cambio de color</option><option value="oc">Oclusión inicial estimada</option><option value="bl">Blanqueamiento inicial estimado</option><option value="w">Peso en la huella</option></select></div>
+<div class="pair"></div>
+<div id="legend"><span id="lo"></span><span id="ramp"></span><span id="hi"></span></div>
+<div class="controls"><button id="play" class="play">Reproducir</button><button id="prev" aria-label="Retroceder">−</button><input type="range" id="time" min="0" step="1" value="0" aria-label="Tiempo desde la retirada"><button id="next" aria-label="Avanzar">+</button><output for="time" id="t"></output></div>
+<div class="row graphhead"><strong>Recuperación simulada</strong><button id="zoom" aria-pressed="false">Ampliar 85–92 %</button></div>
+<svg id="chart" role="img" aria-label="Recuperación global programada, con línea del 90 por ciento"></svg>
+<div id="info" class="note"></div>
+<details><summary>Cómo leer el mapa</summary>
+<p>Las dos imágenes muestran fotogramas de los videos H.264. Los puntos siguen las posiciones usadas por el lector. La cuadrícula amplía 169 zonas en las coordenadas del tejido. El cambio de color se mide respecto del anclaje inicial y se corrige con ocho referencias de la falange. Los tonos rojos y azules reflejan el signo y la magnitud del contraste óptico. El gris marca una zona sin señal utilizable.</p>
+<p>Los otros tres mapas se fijan al inicio. Estiman qué tapó el operador, qué zonas cambiaron de color y con qué peso se analizan. Ninguno mide fuerza. La red agrupa las 169 zonas en 49 vecindades y las compara en el tiempo. Los porcentajes de los encabezados y las curvas proceden del simulador. La decisión bajo cada imagen corresponde al clip completo.</p>
+</details>
+</section>
+<section class="card"><div class="row"><h2>Resultados por banco</h2><nav aria-label="Elegir banco"><button data-bank="examen">Examen</button><button data-bank="replica">Réplica</button><button data-bank="ondas">Límite</button></nav></div>
+<p id="sample" class="note" style="margin-top:10px"></p>
+<div class="table"><table><thead><tr><th>Lector</th><th>Aciertos</th><th>Cobertura útil</th><th>Error medio</th><th>FP</th><th>Anticipos</th></tr></thead><tbody></tbody></table></div>
+<p id="summary"></p>
+<p class="note">Un acierto requiere el tejido correcto, un T90 visible y un error absoluto menor de 0,5 s. El error medio absoluto considera solo las cifras emitidas con cruce visible. Un falso positivo (FP) es una cifra sobre una curva detenida o sin blanqueamiento. Un anticipo es una cifra emitida antes de un cruce posterior.</p>
+</section>
+<section class="card"><h2>Cuando dos finales dan la misma imagen</h2>
+<p id="compression">En 12 de 22 pares con compresión H.264 fuerte (CRF 28), todos los píxeles del núcleo simulado coincidieron desde la retirada hasta el fotograma del T90, incluido. ¿Cuándo apareció la primera diferencia en esos 12 pares?</p>
+<div id="bins"></div>
+<p class="note">Estas diferencias aparecieron entre 0,033 y 0,133 s después del cruce. Una diferencia de un solo píxel ya cuenta. Esto no demuestra que se pueda confirmar un T90 en ese plazo. El visor de arriba muestra otras codificaciones de las mismas simulaciones (CRF 18).</p></section>
+<footer>Solo para investigación. Sin validación clínica. Cada mano genera nueve clips relacionados. Las muestras ilustran cuatro patrones simulados y se eligen por visibilidad e identidad, sin usar el resultado del lector.</footer>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),num=(v,n=2)=>Number(v).toFixed(n).replace('.',','),pct=v=>num(100*v,1)+' %';
+let timer=null,eg,images,rev=0;
+const choices={centro:'Centro hacia el borde',borde:'Borde hacia el centro',izquierda:'Izquierda a derecha',derecha:'Derecha a izquierda'};
+for(const k of Object.keys(data.cases))$('pattern').add(new Option(choices[k],k));
+document.querySelector('.pair').innerHTML=['Cruza el 90 %','Se detiene antes'].map((s,i)=>'<article><h3>'+s+'<b id="value'+i+'"></b></h3><div class="screen"><canvas id="img'+i+'" width="270" height="480" class="img" aria-label="Fotograma simulado"></canvas><canvas id="map'+i+'" width="338" height="338" class="map" aria-label="Huella de 169 zonas"></canvas></div><div id="result'+i+'" class="result"></div></article>').join('');
+function color(v,mode){
+if(v===-200)return '#c8d3d5';
+const a=[240,245,244],b=mode==='d'?(v<0?[38,88,132]:[173,57,45]):[0,108,99];
+return 'rgb('+a.map((z,i)=>Math.round(z+(b[i]-z)*Math.min(1,Math.abs(v/100)))).join(',')+')'}
+function graph(t){
+const zoom=$('zoom').getAttribute('aria-pressed')==='true';const W= Math.max(220,$('chart').clientWidth),H=145,scale=eg.steps.at(-1),X=i=>39+(W-59)*i/scale,Y=y=>110-94*(zoom?(y-.85)/.07:y);
+$('chart').setAttribute('viewBox','0 0 '+W+' '+H);
+let html='';for(const j of (zoom?[.85,.90,.92]:[0,.5,.9]))html+='<path d="M39 '+Y(j)+' H'+(W-19)+'" stroke="'+(j===.9?'#58727b':'#d9e3e3')+'" stroke-dasharray="'+(j===.9?'4 4':'none')+'"/><text x="2" y="'+(Y(j)+4)+'">'+Math.round(j*100)+' %</text>';
+for(let i=0;i<=scale;i+=15)html+='<text text-anchor="middle" x="'+X(i)+'" y="134">'+num(i/30,1)+' s</text>';
+html+='<defs><clipPath id="window"><rect x="36" y="7" width="'+(W-46)+'" height="105"/></clipPath></defs><g clip-path="url(#window)">';
+eg.parts.forEach((p,k)=>{let c=['#006e64','#b55b18'][k];html+='<polyline fill="none" stroke-width="2.7" stroke="'+c+'" points="'+p.curve.map((y,i)=>X(i)+','+Y(y)).join(' ')+'" '+(k?'stroke-dasharray="6 5"':'')+'/><circle cx="'+X(t)+'" cy="'+Y(p.curve[t])+'" r="4" fill="'+c+'"/>'});
+$('chart').innerHTML=html+'</g><path d="M'+X(t)+' 8 V112" stroke="#153046" stroke-width="1.3"/>';
+}
+function render(){
+const idx=+$('time').value,t=eg.steps[idx],mode=$('view').value,u=++rev;
+$('t').textContent=num(t/30)+' s';
+eg.parts.forEach((part,j)=>{
+let frame=part.frames[idx],img=images[j][idx],ctx=$('img'+j).getContext('2d'),m=$('map'+j).getContext('2d');
+function show(){if(u!==rev)return;ctx.drawImage(img,0,0,270,480);
+frame.p.forEach(([x,y],k)=>{if(part.w[k]>0){ctx.beginPath();ctx.arc(x*.27,y*.48,1.5,0,Math.PI*2);ctx.fillStyle='#f4fff8';ctx.fill();ctx.lineWidth=.55;ctx.strokeStyle='#045c58';ctx.stroke()}})}
+if(img.complete&&img.naturalWidth)show();else img.onload=show;
+m.clearRect(0,0,338,338);(mode==='d'?frame.d:part[mode]).forEach((v,k)=>{m.fillStyle=color(v,mode);m.fillRect(26*(k%13),26*Math.floor(k/13),24,24)});
+$('value'+j).textContent=pct(part.curve[t]);$('result'+j).textContent='550 · '+(eg.decisions[j]?num(eg.decisions[j])+' s':'Sin confirmar');
+});
+$('lo').textContent=mode==='d'?'Menor contraste':'Menor peso';
+$('hi').textContent=mode==='d'?'Mayor contraste':'Mayor peso';
+$('ramp').style.background=mode==='d'?'':'linear-gradient(90deg,#f0f5f4,#006c63)';
+graph(t);
+}
+$('zoom').onclick=()=>{let now=$('zoom').getAttribute('aria-pressed')!=='true';$('zoom').setAttribute('aria-pressed',String(now));$('zoom').textContent=now?'Ver curva completa':'Ampliar 85–92 %';graph(eg.steps[+$('time').value])};
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function change(){
+stop();eg=data.cases[$('pattern').value];
+images=eg.parts.map(p=>p.frames.map(f=>{let im=new Image();im.src='data:image/jpeg;base64,'+f.i;return im}));
+$('time').max=eg.steps.length-1;$('time').value=eg.steps.length-1;
+$('info').textContent='Mano '+eg.seed+' · Primer cruce a los '+num(eg.t)+' s. Una curva termina en '+pct(eg.cap)+' y la otra en '+pct(eg.stop)+'. El reloj empieza al retirarse el operador. La cuadrícula aparece a los 0,60 s. Se muestran 15 muestras por segundo de grabación en cámara lenta (0,44×).';
+render()}
+$('time').oninput=()=>{stop();render()};$('pattern').onchange=change;$('view').onchange=render;
+$('prev').onclick=()=>{stop();$('time').stepDown();render()};$('next').onclick=()=>{stop();$('time').stepUp();render()};
+$('play').onclick=()=>{if(timer)return stop();if(+$('time').value>=+$('time').max)$('time').value=0;$('play').textContent='Pausar';render();timer=setInterval(()=>{$('time').stepUp();render();if(+$('time').value>=+$('time').max)stop()},150)};
+window.addEventListener('resize',()=>graph(eg.steps[+$('time').value]));
+$('bins').innerHTML=[1,2,3,4].map(n=>{
+let count=data.delays.filter(v=>v===n).length;
+return '<div class="bar"><span>+'+num(n/30,3)+' s</span><em><i style="width:'+100*count/data.delays.length+'%"></i></em><strong>'+count+(count===1?' par':' pares')+'</strong></div>'}).join('');
+function bank(name){
+const d=data.stats[name],r=d.results['550'];
+for(let el of document.querySelectorAll('[data-bank]'))el.setAttribute('aria-pressed',String(name===el.dataset.bank));
+$('sample').textContent=d.hands+' manos · '+d.n+' videos · '+d.visible+' cruces visibles · '+d.control+' controles · '+d.censored+' cruces posteriores al corte';
+document.querySelector('tbody').innerHTML=['544','545','550'].map(k=>{let a=d.results[k];return '<tr><td>'+({'544':'544 · Original','545':'545 · Huella','550':'550 · Candidato'})[k]+'</td><td>'+a.correct+'/'+d.visible+'</td><td>'+pct(a.coverage)+'</td><td>'+(a.mae==null?'—':num(a.mae,3)+' s')+'</td><td>'+a.fp+'/'+d.control+'</td><td>'+a.early+'/'+d.censored+'</td></tr>'}).join('');
+document.querySelectorAll('tbody tr').forEach(row=>[...row.children].forEach((td,i)=>td.dataset.title=i?document.querySelectorAll("thead th")[i].textContent:""));
+$('summary').textContent='Frente a 544, el candidato suma '+r.gained+' aciertos y pierde '+r.lost+'. Aciertos netos por remuestreo de manos, intervalo del 95 % de '+r.ci95[0]+' a '+r.ci95[1]+'. Se registraron '+r.newFP+' falsos positivos adicionales en los controles.';
+}
+document.querySelectorAll('[data-bank]').forEach(el=>el.onclick=()=>bank(el.dataset.bank));change();bank('examen');
+</script></html>

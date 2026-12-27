@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 41 · El color del pulpejo</title>
+<style>
+:root{--ink:#132d32;--muted:#4e666a;--line:#d5e1dd;--paper:#f4f7f4;--sea:#006d61;--pale:#e0f2ec;--rose:#b34031;--mint:#92edce}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:0 auto;padding:0 28px 60px}
+header,.row,.choices,.key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding:22px 0;font-weight:700}header strong{font-size:20px;display:flex;align-items:center;gap:9px;letter-spacing:-.5px}
+header svg{width:30px;height:32px}
+.tag,small,.kicker{font-size:12px;line-height:1.5;letter-spacing:.075em;text-transform:uppercase;font-weight:700}
+.tag{color:var(--muted);letter-spacing:.04em}
+.hero{background:#102f33;color:white;padding:32px 36px 28px;border-radius:22px;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-9px;top:2px;width:33%;opacity:.72}
+.hero>div{position:relative;z-index:2}
+.kicker{color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.3vw,49px);line-height:1.07;letter-spacing:-.045em;font-weight:680;margin:12px 0 14px;max-width:710px}
+.hero p{max-width:640px;color:#d3e8e3;font-size:17px}
+.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:24px;border-top:1px solid #497071;padding-top:20px;gap:16px}
+.numbers div+div{border-left:1px solid #497071;padding-left:24px}
+.numbers b{display:block;font-size:31px;font-weight:590;line-height:1.16;color:var(--mint);letter-spacing:-.04em}
+.numbers span{font-size:14px;line-height:1.32;display:block;color:#e8f4f2;margin-top:5px}
+section{border:1px solid var(--line);background:white;border-radius:18px;padding:26px 30px;margin-top:18px}
+h2{font-size:25px;font-weight:670;letter-spacing:-.035em;line-height:1.2;margin-bottom:9px}
+h3{font-size:18px;letter-spacing:-.018em;margin-bottom:8px}
+p{color:var(--muted);max-width:84ch}
+small{display:block;color:var(--sea);margin-bottom:7px}
+.choices{justify-content:flex-start;gap:4px;padding:4px;border-radius:12px;background:#edf2f0}
+button,select{color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;cursor:pointer;border-radius:8px;border:0;background:transparent}
+button:hover{background:#dde8e3}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #dd9149;outline-offset:2px}
+.row{margin:18px 0}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;line-height:1.4;margin:14px 0}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:580}
+th:first-child,td:first-child{text-align:left;font-weight:670}
+tbody tr.sel{background:var(--pale);color:#00564b;font-weight:670}
+tbody tr.sel td{border-bottom-color:transparent}
+tbody tr.risk td:last-child,.warning{color:var(--rose);font-weight:670}
+.note{font-size:14px;line-height:1.5}
+.message{background:#f2f6f3;border-left:3px solid var(--sea);padding:14px 16px;font-size:15px;margin:16px 0;border-radius:0 10px 10px 0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;margin-top:20px}
+.grid>div{min-width:0}
+.aside{background:var(--paper);padding:18px;border-radius:12px}
+.aside b{display:block;font-size:25px;letter-spacing:-.035em;color:var(--sea);margin-bottom:6px}
+.aside p+p{margin-top:10px}
+.bars>div{display:grid;grid-template-columns:145px 1fr 60px;gap:10px;align-items:center;font-size:14px;padding:7px 0}
+.meter{height:10px;border-radius:10px;background:#eaf0ee;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:10px;background:#8da4a7}
+.bars b{text-align:right}
+.bars>div:first-child{color:var(--sea);font-weight:680}
+.bars>div:first-child i{background:var(--sea)}
+select{background:var(--paper);border:1px solid var(--line);max-width:100%}
+details{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+details p{margin-top:12px;font-size:14px}
+.key{justify-content:flex-start;gap:15px;color:var(--muted);font-size:13px;margin:15px 0 2px}
+.key span:before{content:"";display:inline-block;width:14px;height:3px;vertical-align:middle;background:var(--c);margin-right:6px}
+#plot{width:100%;display:block;max-height:290px;overflow:visible}
+input{width:100%;accent-color:var(--sea);cursor:pointer}
+#point{min-height:62px;margin-top:10px;font-size:15px}
+footer{color:var(--muted);font-size:13px;margin:22px 3px}
+@media(max-width:760px){
+ main{padding:0 12px 36px}
+ .hero{padding:23px 19px 20px;border-radius:16px}
+ .hero svg{opacity:.17;width:50%}
+ .hero p{font-size:15px}
+ .numbers{gap:10px;grid-template-columns:1fr}
+ .numbers div,.numbers div+div{padding:0;border:none;display:grid;grid-template-columns:107px 1fr;gap:6px;align-items:center}
+ .numbers b{font-size:23px}
+ .numbers span{margin:0}
+ header{padding:15px 2px}header strong{font-size:18px}
+ .tag,small,.kicker{font-size:11px}
+ section{padding:20px 14px}h2{font-size:22px}
+ .grid{grid-template-columns:1fr;gap:14px}
+ .bars>div{grid-template-columns:123px 1fr 56px;font-size:13px;gap:7px}
+ table{font-size:13px}th{font-size:11px}td,th{padding:9px 4px}
+ .choices{width:100%;gap:2px}button{flex-grow:1;padding:7px 6px;font-size:13px}
+ .omit{display:none}.row{margin:14px 0}
+ .message{padding:11px 12px;font-size:14px}
+ .aside{padding:14px}p{font-size:15px}
+}
+</style>
+</head>
+<body><main>
+<header><strong><svg viewBox="0 0 32 34" aria-hidden="true"><rect x="2" y="1" width="28" height="32" rx="14" fill="#006d61"/><path d="M7 19Q7 6 16 6Q25 6 25 16C25 22 21 25 21 27M11 22Q9 10 16 10Q23 10 20 20L17 28M14 26Q17 14 16 15" fill="none" stroke="#96edce" stroke-linecap="round" stroke-width="1.8"/></svg>Capilar <span style="font-weight:400">/ 41</span></strong><span class="tag">Laboratorio · 16 dic 2026</span></header>
+<div class="hero">
+<svg viewBox="0 0 320 230" aria-hidden="true" id="print"></svg>
+<div><div class="kicker">528 videos sintéticos · 208 manos · 41C</div>
+<h1>¿Cuándo vuelve el color<br>del pulpejo?</h1>
+<p>El modelo estima mejor el color final. La variante 41C redujo el error en los rellenos de 10 a 18 s y perdió dos mediciones en el conjunto completo.</p>
+<div class="numbers"><div><b id="drop"></b><span>de error óptico frente a la mediana reciente</span></div><div><b>59 de 280</b><span>rellenos con una cifra válida</span></div><div><b>1 de 528</b><span>videos con un cierre falso</span></div></div>
+</div></div>
+<section>
+<small>01 · Rellenos de 10 a 18 segundos</small>
+<h2>Cuánto aporta seguir grabando</h2>
+<p>El T90 comienza al retirarse el dedo que presiona y termina al recuperarse el 90 % del color del mismo pulpejo. Prueba distintos márgenes de grabación tras el T90 o tras el 99 % de recuperación.</p>
+<div class="row"><div class="choices" id="ref" role="group" aria-label="Origen de la espera"></div><div class="choices" id="mode" role="group" aria-label="Margen de grabación"></div></div>
+<div aria-live="polite">
+<table><thead><tr><th>Motor</th><th>Cifras</th><th class="omit">Cobertura</th><th>Error<br>&lt; 0,50 s</th><th>Error<br>≥ 1 s</th><th>Error medio<br>absoluto</th></tr></thead><tbody id="window"></tbody></table>
+<p id="explain" class="note"></p></div>
+<div class="message" id="matched"></div>
+<p class="note"><b>40C</b> es la referencia. <b>41S</b> requiere dos observaciones separadas al menos 2 s para aceptar propuestas nuevas. <b>41C</b> solo comprueba propuestas que ya admite 40C.</p>
+</section>
+<section>
+<small>02 · Reconstrucción del color</small>
+<h2>Qué color tendría el tejido ya recuperado</h2>
+<p>Una segunda simulación repite la cámara, la mano y la luz sin blanqueamiento. Sirve para comprobar el color en los mismos puntos del pulpejo. Al medir, Capilar solo recibe la primera toma.</p>
+<div class="row"><label for="photo">Comparar el error óptico</label>
+<select id="photo"><option value="all">Todos los márgenes tras el T90</option><option value="1.0">Hasta 1 s después</option><option value="3.0">Hasta 3 s después</option><option value="4.5">Hasta 4,5 s después</option><option value="alternative">Otra curva de recuperación</option><option value="slow">T90 de 18 a 26 s</option><option value="incomplete">Casos sin recuperación completa</option></select></div>
+<div class="grid" aria-live="polite"><div><div id="bars" class="bars"></div><p class="note" style="margin-top:8px">Error absoluto medio en ln(verde/rojo). Las barras más cortas indican menor error. Esta escala no equivale a segundos.</p></div>
+<div id="photoInfo" class="aside"></div></div>
+<details><summary>Por qué hay visitas sin referencia</summary><p>Se pidió la última visita ordinaria disponible antes de cada corte. En 184 manos con rellenos de 10 a 26 s hubo 552 oportunidades, algunas sobre el mismo cuadro. La comparación exige que el registro y los cinco métodos tengan señal. Se agruparon las visitas por mano para cuantificar la incertidumbre. El índice depende de la cámara y de la luz.</p></details>
+</section>
+<section>
+<small>03 · El fallo compartido</small>
+<h2>Una pausa que pareció un final</h2>
+<p>En una de las 64 grabaciones incompletas, el cambio real se detuvo antes del 90 %. Los motores 40C, 41S y 41C confirmaron una cifra en el segundo 23. Explora las estimaciones al alargar la toma.</p>
+<div class="key"><span style="--c:#006d61">Recuperación simulada</span><span style="--c:#b34031">Estimación de la red</span><span style="--c:#7f9295">Umbral del 90 %</span></div>
+<svg id="plot" role="img" aria-label="Porcentaje recuperado real y estimado frente a los segundos de video"></svg>
+<label for="instant" class="note">Instante de la grabación</label>
+<input type="range" id="instant" min="0" step="1">
+<div id="point" class="message" aria-live="polite"></div>
+<p class="note">Las observaciones posteriores al segundo 23 son una reconstrucción para estudiar el error. La primera cifra emitida permanece fija.</p>
+<details><summary>Qué pasó al repetir 48 variantes de esta escena</summary><div id="variants"></div></details>
+</section>
+<section>
+<small>04 · Todos los videos · 40 s</small>
+<h2>Cobertura, aciertos y falsos positivos</h2>
+<p>Se compararon 280 videos con recuperación, 184 controles sin blanqueamiento y 64 casos incompletos. Un cierre antes del T90 también cuenta como falso.</p>
+<table><thead><tr><th>Motor</th><th>Válidas<br>de 280</th><th class="omit">Cobertura</th><th>Error<br>&lt; 0,50 s</th><th>Error<br>medio</th><th>Falsos<br>de 528</th></tr></thead><tbody id="full"></tbody></table>
+<p class="note">Se descartó 41 inicial por sus dos cierres anticipados adicionales. 41S añadió cinco cifras frente a 40C y perdió dos. Ninguna de las cinco nuevas acertó. Los promedios solo incluyen cifras válidas. Un acierto requiere un error absoluto menor de 0,50 s.</p>
+<div class="grid"><div class="aside"><h3>Incertidumbre del tiempo</h3><p id="band"></p></div><div><h3>¿Se mantiene la medición?</h3><p id="checks"></p></div></div>
+<details><summary>Resultados por duración y pausas</summary><div id="duration"></div></details>
+<details><summary>Qué queda por resolver</summary><p id="limits"></p><p>Faltan videos reales con tiempos independientes de referencia. La cobertura del color y la de las cifras de tiempo tienen denominadores diferentes.</p></details>
+</section>
+<footer>Capilar 41 · Análisis local de simulaciones. Sin validación clínica. El resultado no indica cuándo dejar de grabar ni permite tomar decisiones clínicas.</footer>
+</main>
+<script>
+const data=__RESULTADOS__
+const byId=id=>document.getElementById(id)
+const fmt=(v,n=2)=>v===null?'—':v.toFixed(n).replace('.',',').replace('-','−')
+const pct=v=>fmt(100*v,1)+' %'
+const sec=v=>v===null?'—':fmt(v)+' s'
+const range=ci=>ci.map(v=>fmt(v,3)).join(' a ')
+function row(k,items){
+ return '<tr class="'+(k==='41C'?'sel':k==='41'?'risk':'')+'"><td>'+(k==='41'?'41 inicial':k)+'</td>'+items.map((v,i)=>'<td'+(i===1?' class="omit"':'')+'>'+v+'</td>').join('')+'</tr>'
+}
+const print=byId('print')
+for(let j=0;j<12;j++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ const a=13*j
+ path.setAttribute('d','M '+(25+a*.33)+' '+(242+a)+' C '+(46+a)+' '+(118+a*.2)+' '+(109+a*.5)+' '+(212-a*.3)+' '+(128+a*.8)+' '+(97+a*.52)+' S '+(318-a*.45)+' '+(-30+a*.98)+' '+(300-a*.4)+' '+(74+a*.9))
+ path.setAttribute('stroke',j===5?'#a4edd3':'#3a7572')
+ path.setAttribute('stroke-width',j===5?'3':'1.4')
+ path.setAttribute('fill','none')
+ print.appendChild(path)
+}
+const state={ref:'t90',mode:'files'}
+const arms=['40C','41S','41C']
+function chart(){
+ const series=data.windows[state.ref],cells=series.cells[state.mode]
+ const ref=state.ref==='t90'?'90 %':'99 %'
+ const unit=state.mode==='cuts'?'cortes':'videos'
+ const text=state.mode==='files'?'Se cuenta la primera cifra disponible en los tres cortes de cada video.':state.mode==='cuts'?'Cada video aporta hasta tres cortes y puede repetirse.':'Se agregó un margen de '+state.mode.replace('.',',')+' s después del '+ref+'.'
+ byId('window').innerHTML=arms.map(k=>{
+  const a=cells[k]
+  return row(k,[a.measured+' / '+a.n,pct(a.coverage),a.hits,a.over1,sec(a.mae)])
+ }).join('')
+ byId('explain').textContent=text+' Hay '+cells['41C'].n+' '+unit+' evaluables.'+(series.excluded?' El tope de 40 s excluye '+series.excluded+' de los 432 cortes planificados en este análisis.':'')
+ const d=series.paired,common=d.common
+ byId('matched').textContent='En los '+common['41C'].n+' videos con cifra en ambos motores, considerando los tres márgenes tras el '+ref+', el error medio pasó de '+sec(common['40C'].mae)+' en 40C a '+sec(common['41C'].mae)+' en 41C. Diferencia de '+fmt(d.shared_mae.d,3)+' s, con intervalo del 95 % de '+range(d.shared_mae.ci)+' s por mano.'
+}
+function controls(id,options){
+ const el=byId(id)
+ for(const [key,title] of options){
+  const btn=document.createElement('button')
+  btn.textContent=title
+  btn.setAttribute('aria-pressed',String(state[id]===key))
+  btn.onclick=()=>{
+   state[id]=key
+   for(const b of el.children)b.setAttribute('aria-pressed',String(b===btn))
+   chart()
+  }
+  el.append(btn)
+ }
+}
+controls('ref',[['t90','Tras T90'],['t99','Tras T99']])
+controls('mode',[['files','Por video'],['1','+1 s'],['3','+3 s'],['4.5','+4,5 s'],['cuts','Cortes']])
+chart()
+function photo(){
+ const a=data.photos[byId('photo').value]
+ const methods=[['limit','Modelo conjunto'],['tail','Dos últimas muestras'],['recent','Mediana de cinco'],['spatial','Solo referencias'],['free','Asíntota libre']]
+ const max=Math.max(...methods.map(([k])=>a[k].mae))
+ byId('bars').innerHTML=methods.map(([k,title])=>'<div><span>'+title+'</span><div class="meter"><i style="width:'+100*a[k].mae/max+'%"></i></div><b>'+fmt(a[k].mae,5)+'</b></div>').join('')
+ byId('photoInfo').innerHTML='<b>'+a.usable+' de '+a.planned+' visitas</b><p>La banda de color incluyó todas las observaciones disponibles en '+a.all_covered+' de '+a.hands+' manos.</p><p class="note">La reducción del error frente a la mediana de cinco muestras fue de '+pct(1-a.limit.mae/a.recent.mae)+'.</p>'
+}
+byId('photo').onchange=photo
+byId('drop').textContent='−'+pct(1-data.photos.all.limit.mae/data.photos.all.recent.mae)
+photo()
+const story=data.example,slider=byId('instant')
+slider.max=story.length-1
+slider.value=story.findIndex(r=>r.tick===23)
+function plot(){
+ const p=byId('plot'),sample=story[+slider.value],w=Math.max(p.clientWidth,265),h=w<550?205:242
+ const pos=t=>40+(t-story[0].tick)/(story[story.length-1].tick-story[0].tick)*(w-61)
+ const y=q=>16+q*(h-48)/.66
+ const colors=['#006d61','#b34031']
+ p.setAttribute('viewBox','0 0 '+w+' '+h)
+ p.setAttribute('height',h)
+ let html='<rect x="'+pos(data.pause)+'" width="'+(pos(23)-pos(data.pause))+'" y="16" height="'+(h-48)+'" rx="4" fill="#f1f6f3"/>'
+ for(const v of [100,90,70,50]){
+  const yy=y(1-v/100)
+  html+='<path d="M40 '+yy+' H'+(w-21)+'" stroke="'+(v===90?'#7f9295':'#dfe7e2')+'" stroke-dasharray="'+(v===90?'5 3':'0')+'"/><text x="0" y="'+(yy+4)+'" font-size="11" fill="#526c6f">'+v+'%</text>'
+ }
+ for(const t of [7,15,23,31,39]){
+  if(t>story[story.length-1].tick)continue
+  html+='<text x="'+pos(t)+'" y="'+(h-9)+'" text-anchor="middle" font-size="12" fill="#4e666a">'+t+' s</text>'
+ }
+ html+='<path d="M'+pos(sample.tick)+' 16 V'+(h-32)+'" stroke="#2d454a" stroke-dasharray="3 3"/>'
+ for(const [i,k] of ['actual','modeled'].entries()){
+  html+='<polyline stroke="'+colors[i]+'" stroke-width="2.6" stroke-linejoin="round" fill="none" points="'+story.map(r=>pos(r.tick)+','+y(r[k])).join(' ')+'"/>'
+  html+=story.map(r=>'<circle fill="'+colors[i]+'" cx="'+pos(r.tick)+'" cy="'+y(r[k])+'" r="'+(r===sample?5.5:2.7)+'" stroke="white" stroke-width="1"/>').join('')
+ }
+ p.innerHTML=html
+ byId('point').innerHTML='<b>Segundo '+sample.tick+'</b> · Recuperación real '+pct(1-sample.actual)+' · Estimada '+pct(1-sample.modeled)+'<br>'+ (sample.tick===23?'La red estimó que se había cruzado el 90 %. La pausa real continuaba.':sample.tick>23?'La cifra ya se había emitido. Esta observación solo sirve para analizar el fallo.':'Todavía no había una cifra confirmada.')
+}
+slider.oninput=plot
+window.addEventListener('resize',plot)
+plot()
+const v=data.interventions
+byId('variants').innerHTML='<p>Hubo '+v.noise.reduce((a,b)=>a+b)+' cierres falsos en 48 repeticiones de la misma mano. Solo cambiaron cuatro componentes de la imagen y tres realizaciones del ruido.</p><table><thead><tr><th>Componente</th><th>Sin él</th><th>Con él</th></tr></thead><tbody>'+[['sweep','Reflejo móvil'],['spot','Brillo inicial'],['gain','Cambios de ganancia'],['motion','Movimiento']].map(([k,t])=>'<tr><td>'+t+'</td><td>'+v[k][0]+' / 24</td><td>'+v[k][1]+' / 24</td></tr>').join('')+'</tbody></table><p>Con los cuatro componentes desactivados, el error persistió en dos de tres repeticiones. Es un diagnóstico de un caso, sin inferencia sobre otras manos.</p>'
+byId('full').innerHTML=['40C','41','41S','41C'].map(k=>{
+ const a=data.all[k]
+ return row(k,[a.measured,pct(a.coverage),a.hits,sec(a.mae),a.fp])
+}).join('')
+const b=data.bands.all,checks=data.checks['41C']
+byId('band').textContent='La banda incluyó '+b.within+' de '+b.n+' tiempos válidos, pero su semianchura mediana fue de '+sec(b.median_radius)+'. Sigue siendo amplia para distinguir medio segundo.'
+byId('checks').textContent='Las '+checks.n+' cifras de 41C se reprodujeron al recortar la grabación y al reemplazar la cola por blanco. También se reprodujo el cierre falso.'
+byId('duration').innerHTML='<table><thead><tr><th>T90 real</th><th>40C</th><th>41S</th><th>41C</th></tr></thead><tbody>'+[['short','Hasta 10 s'],['primary','10 a 18 s'],['slow','18 a 26 s'],['resumed','Reanudado']].map(([k,t])=>'<tr><td>'+t+'</td>'+arms.map(m=>{const z=data.groups[k][m];return '<td>'+z.measured+' / '+z.n+'<br>'+sec(z.mae)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table><p>Cada celda muestra las cifras válidas sobre el total y el error medio absoluto con la grabación completa. En los 24 pares con una pausa inicial idéntica, 41S reconoció la pausa en '+data.pairs.recognized+' pares antes de que uno reanudara la recuperación.</p>'
+byId('limits').textContent='En los '+data.gain['41C'].common+' videos comunes, el cambio del error de 41C frente a 40C fue de '+fmt(data.common.shared_mae.d,3)+' s. El intervalo del 95 % entre '+range(data.common.shared_mae.ci)+' s incluye el cero. De las cinco cifras que añadió 41S, ninguna quedó a menos de medio segundo. La recomendación es estudiar 41C y conservar 40C como referencia.'
+</script></body></html>

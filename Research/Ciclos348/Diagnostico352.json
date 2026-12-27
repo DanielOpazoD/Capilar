@@ -1,0 +1,382 @@
+{
+  "steps": {
+    "recuperacion": {
+      "intentos": 400,
+      "admitido": 138,
+      "ajustado": 99,
+      "sin_apoyo": 63,
+      "sin_evidencia": 143,
+      "sin_calidad": 49,
+      "adicional": 5,
+      "sin_perfil": 2
+    },
+    "control": {
+      "intentos": 300,
+      "admitido": 31,
+      "ajustado": 18,
+      "alarma": 31,
+      "sin_calidad": 56,
+      "sin_apoyo": 122,
+      "sin_evidencia": 89,
+      "adicional": 1,
+      "sin_perfil": 1
+    },
+    "lenta": {
+      "intentos": 216,
+      "sin_evidencia": 80,
+      "admitido": 40,
+      "ajustado": 23,
+      "sin_calidad": 40,
+      "sin_apoyo": 53,
+      "adicional": 1,
+      "sin_perfil": 2
+    }
+  },
+  "paired": {
+    "hands": 99,
+    "anterior": {
+      "slope1": [
+        0.7584066711350261,
+        0.6817406671906147,
+        0.8313794697261144
+      ],
+      "slope325": [
+        0.8561093360239119,
+        0.7787942270939759,
+        0.9293201564171885
+      ],
+      "signed": [
+        1.2569290255055283,
+        1.079379883047306,
+        1.4346479485432306
+      ],
+      "drift": [
+        1.3556894738264758,
+        1.1998700817576562,
+        1.5142673975439984
+      ],
+      "driftPerSecond": [
+        0.0977026648888875,
+        0.03131230844984572,
+        0.16311691477801232
+      ],
+      "mae": [
+        1.1875828769873287,
+        1.0712161717701842,
+        1.3099394131484456
+      ]
+    },
+    "t": {
+      "slope1": [
+        0.7432219048888364,
+        0.674404020360244,
+        0.8130439304412997
+      ],
+      "slope325": [
+        0.8667478278784788,
+        0.8240235075130188,
+        0.9088006352981511
+      ],
+      "signed": [
+        0.21505871324828177,
+        0.10527233835121598,
+        0.32347150812245373
+      ],
+      "drift": [
+        0.6399273234184342,
+        0.5647643266904234,
+        0.7168618985498794
+      ],
+      "driftPerSecond": [
+        0.12352592298964248,
+        0.08181346735943748,
+        0.16588869206696236
+      ],
+      "mae": [
+        0.8685521080036355,
+        0.7790205130016161,
+        0.9612791370628058
+      ]
+    },
+    "deltaMAE": [
+      -0.3190307689836932,
+      -0.4280328600289242,
+      -0.21198956726175366
+    ]
+  },
+  "light": {
+    "original": {
+      "readers": {
+        "base": {
+          "valid": 0,
+          "hit": 0,
+          "joint": 0,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 0,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 0,
+          "added_large": 0,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": null,
+          "bias": null,
+          "common": 0,
+          "commonMAE": [],
+          "alarmHands": 0
+        },
+        "mezcla": {
+          "valid": 0,
+          "hit": 0,
+          "joint": 0,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 0,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 0,
+          "added_large": 0,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": null,
+          "bias": null,
+          "common": 0,
+          "commonMAE": [],
+          "alarmHands": 0
+        },
+        "filtro": {
+          "valid": 0,
+          "hit": 0,
+          "joint": 0,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 0,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 0,
+          "added_large": 0,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": null,
+          "bias": null,
+          "common": 0,
+          "commonMAE": [],
+          "alarmHands": 0
+        },
+        "amplio": {
+          "valid": 0,
+          "hit": 0,
+          "joint": 0,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 0,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 0,
+          "added_large": 0,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": null,
+          "bias": null,
+          "common": 0,
+          "commonMAE": [],
+          "alarmHands": 0
+        }
+      },
+      "common": 62,
+      "mae": 1.2652184597907528,
+      "within": 18,
+      "profiles": 62,
+      "routes": {
+        "elegibilidad": 48,
+        "cruce": 10,
+        "sin registro": 6
+      }
+    },
+    "flat": {
+      "readers": {
+        "base": {
+          "valid": 16,
+          "hit": 14,
+          "joint": 14,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 0,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 0,
+          "added_large": 0,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": 0.22956270443970458,
+          "bias": 0.04022063254465601,
+          "common": 16,
+          "commonMAE": [
+            0.22956270443970458,
+            0.22956270443970458
+          ],
+          "alarmHands": 0
+        },
+        "mezcla": {
+          "valid": 16,
+          "hit": 10,
+          "joint": 10,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 2,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 4,
+          "added_large": 2,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": 0.42929900004955734,
+          "bias": 0.3546114413810586,
+          "common": 16,
+          "commonMAE": [
+            0.22956270443970458,
+            0.42929900004955734
+          ],
+          "alarmHands": 0
+        },
+        "filtro": {
+          "valid": 16,
+          "hit": 10,
+          "joint": 10,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 2,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 4,
+          "added_large": 2,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": 0.42929900004955734,
+          "bias": 0.3546114413810586,
+          "common": 16,
+          "commonMAE": [
+            0.22956270443970458,
+            0.42929900004955734
+          ],
+          "alarmHands": 0
+        },
+        "amplio": {
+          "valid": 16,
+          "hit": 10,
+          "joint": 10,
+          "controlFP": 0,
+          "early": 0,
+          "false": 0,
+          "large": 2,
+          "under": 0,
+          "over": 0,
+          "ambiguous": 0,
+          "added_false": 0,
+          "lost_false": 0,
+          "added_joint": 0,
+          "lost_joint": 4,
+          "added_large": 2,
+          "lost_large": 0,
+          "added_under": 0,
+          "added_over": 0,
+          "lost_under": 0,
+          "lost_over": 0,
+          "n": 64,
+          "controls": 48,
+          "mae": 0.42929900004955734,
+          "bias": 0.3546114413810586,
+          "common": 16,
+          "commonMAE": [
+            0.22956270443970458,
+            0.42929900004955734
+          ],
+          "alarmHands": 0
+        }
+      },
+      "common": 62,
+      "mae": 0.7361031147741502,
+      "within": 32,
+      "profiles": 62,
+      "routes": {
+        "elegibilidad": 32,
+        "previa": 15,
+        "cruce": 9,
+        "adicional": 1,
+        "sin registro": 6,
+        "tiempo": 1
+      }
+    }
+  }
+}

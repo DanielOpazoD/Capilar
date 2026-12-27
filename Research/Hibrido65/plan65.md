@@ -1,0 +1,18 @@
+# Capilar · Plan de la ronda 65
+
+Objetivo técnico exploratorio. La unidad independiente es la persona o mano, no el fotograma. Se conserva el lector de 63 y su decisión de abstenerse. Nunca se optimiza contra T90 de evaluación. El criterio de cruce sigue siendo el 90 % desde la primera retirada, dentro de 10 s.
+
+1. Reproducir la partición de 64 de las 70 personas de entrenamiento anatómico. Ajustar únicamente con las primeras 30. Derivar en el Mac proporciones del contorno, anchuras, contraste, posición de pliegue y estadísticas multiescala por persona. Solo salen cuantiles agregados. La prueba de 40 personas ya fue observada en la ronda previa y se declarará exploratoria. Se excluyen las divisiones de validación y prueba de 2.1.5.
+2. Tres ajustes independientes en CUDA de un modelo generativo en coordenadas materiales, con campos de albedo, relieve y surcos. Usar los tres por rotación entre manos, sin elegir el mejor por los resultados. El pliegue orienta la anatomía, nunca indica un instante fisiológico.
+3. Renderizar las mismas trayectorias con la textura de 64, anatomía adaptada, nueva piel y deformación adicional. Mantener las masas y el tiempo de recuperación entre variantes. Cruzar guantes, giro, reflejo, compresión y tiempo de relleno. Incluir control sin relleno y control detenido al 89,5 %. Semillas 2100001–2100004 de desarrollo y 2101001–2101080 de evaluación, sin ajustar en el segundo grupo.
+4. Medir realismo estático fuera del ajuste con una sonda de dominio, otra familia de descriptores, contorno y pliegue. Auditar el campo dinámico y su inversa sin llamarlo validación biomecánica. Medir por separado cobertura, error absoluto, aciertos por debajo de medio segundo, cambios por mano y falsos positivos. No promover cambios del lector o inferir utilidad clínica.
+
+### Revisión de implementación
+
+- Fable 5.2 con esfuerzo máximo propuso medir el canal por separado, comprobar la posible fuga por el primer fotograma y duplicar la escala temporal. Se agrega el quinto caso por mano con los tiempos de perfusión y los retrasos locales multiplicados por dos. Se conserva la misma cámara y mecánica. Medimos el cambio de tiempo en las parejas con dos lecturas.
+- Gemini 4 Neon XHigh recomendó desacoplar el reloj mecánico y medir con absorción congelada. Se usan dos constantes independientes del T90 y se conserva el caso nulo mientras la piel se mueve. No se infiere una dinámica humana de fotos fijas.
+- La decisión final mantiene el análisis de imágenes reales en el Mac. Las tres réplicas CUDA producen material y modos de movimiento. La sonda de dominio compara 40 manos por fuente en cinco particiones sin repetir persona entre ajuste y prueba de cada partición. Se comparan imágenes antes del códec, imágenes con un canal común y fotografías frente al MP4 nativo. Las particiones se fijan antes de calcular resultados.
+
+### Ampliación exploratoria tras la prueba principal
+
+La comparación con una maniobra corta motivó una prueba de sombra de contacto. Suponer que las superficies reciben menos iluminación cerca de la interfaz. Reservar 28 manos adicionales de los mapas CUDA, semillas 2101081 a 2101108. Comparar la misma toma con la sombra amplia de base y dos intensidades adicionales de sombra local, 0,65 y 0,92. Cada una tendrá cinco trayectorias con el mismo reloj y cámara. Medir la intensidad de la línea dominante bajo presión y al soltar, la fracción desplazada hacia la punta y las decisiones del mismo lector. No reajustar por el resultado ni mezclar esta serie con las 80 manos originales. La comparación con una sola persona sirve para detectar lagunas del simulador. No permite estimar una distribución de uso real.

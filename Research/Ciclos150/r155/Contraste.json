@@ -1,0 +1,4723 @@
+{
+ "155": {
+  "all": {
+   "metrics": {
+    "origin": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 102,
+     "large": 5,
+     "hit": 82,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.009122983526610517,
+     "mae": 0.33186281716355437,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 104,
+     "large": 4,
+     "hit": 83,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.021513829191059188,
+     "mae": 0.3212551577246324,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 117,
+     "large": 4,
+     "hit": 90,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.05975099915715551,
+     "mae": 0.322325095592925,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 123,
+     "large": 5,
+     "hit": 105,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.05363849560714169,
+     "mae": 0.3026111373501426,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 104,
+     "large": 0,
+     "hit": 86,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.03654924876156706,
+     "mae": 0.2846012112917719,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 97,
+     "large": 0,
+     "hit": 80,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.03815369370524769,
+     "mae": 0.2884081615486061,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 98,
+     "large": 0,
+     "hit": 81,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.03807055625506038,
+     "mae": 0.28577140707960896,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 97,
+     "large": 1,
+     "hit": 83,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.03435091206413392,
+     "mae": 0.27485879953553893,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 97,
+     "mae": 0.30628192797282383,
+     "hit": 75,
+     "large": 1
+    },
+    "conventional": {
+     "n": 97,
+     "mae": 0.42501407965041355,
+     "hit": 72,
+     "large": 6
+    },
+    "differential": {
+     "n": 97,
+     "mae": 0.5099209425270054,
+     "hit": 63,
+     "large": 10
+    },
+    "selected": {
+     "n": 97,
+     "mae": 0.27485879953553893,
+     "hit": 83,
+     "large": 1
+    }
+   },
+   "reasons": {
+    "Margen insuficiente frente a los controles": 98,
+    "Falta persistencia o corroboración entre fuentes": 292,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 463,
+    "Recuperación confirmada": 96,
+    "Sin seguimiento": 9,
+    "Contradicción tras retirar deriva sin confirmación de 136": 1,
+    "Recuperación corroborada por contraste diferencial": 1
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 73,
+      "prior": {
+       "positive": 73,
+       "controls": 0,
+       "valid": 73,
+       "large": 2,
+       "hit": 58,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.017598330386579392,
+       "mae": 0.3201695535742402,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 73,
+       "controls": 0,
+       "valid": 73,
+       "large": 0,
+       "hit": 64,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.014550976926864074,
+       "mae": 0.26113459539955397,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 73
+      }
+     },
+     "lost": {
+      "n": 31,
+      "prior": {
+       "positive": 31,
+       "controls": 0,
+       "valid": 31,
+       "large": 2,
+       "hit": 25,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.030734197343543875,
+       "mae": 0.32381158040136276,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 31,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 27,
+       "Falta persistencia o corroboración entre fuentes": 3,
+       "La recuperación no alcanza el 90 % en las tres ventanas": 1
+      }
+     },
+     "added": {
+      "n": 24,
+      "prior": {
+       "positive": 24,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 24,
+       "controls": 0,
+       "valid": 24,
+       "large": 1,
+       "hit": 19,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0945757147733297,
+       "mae": 0.3166032537824932,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 23,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 88,
+      "prior": {
+       "positive": 88,
+       "controls": 0,
+       "valid": 88,
+       "large": 2,
+       "hit": 74,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.06604496052932045,
+       "mae": 0.29229149063170085,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 88,
+       "controls": 0,
+       "valid": 88,
+       "large": 1,
+       "hit": 76,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.021756346415152398,
+       "mae": 0.2690299814100816,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 87,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 35,
+      "prior": {
+       "positive": 35,
+       "controls": 0,
+       "valid": 35,
+       "large": 3,
+       "hit": 31,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.02244509808852082,
+       "mae": 0.32855767767079636,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 35,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 30,
+       "Falta persistencia o corroboración entre fuentes": 4,
+       "La recuperación no alcanza el 90 % en las tres ventanas": 1
+      }
+     },
+     "added": {
+      "n": 9,
+      "prior": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.15749777618750876,
+       "mae": 0.3318516878733442,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 9
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 96,
+      "prior": {
+       "positive": 96,
+       "controls": 0,
+       "valid": 96,
+       "large": 0,
+       "hit": 79,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.04631435632553363,
+       "mae": 0.28171551575856785,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 96,
+       "controls": 0,
+       "valid": 96,
+       "large": 1,
+       "hit": 82,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.03367713142763077,
+       "mae": 0.2766903093935296,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 96
+      }
+     },
+     "lost": {
+      "n": 8,
+      "prior": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 8,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.08063204200603175,
+       "mae": 0.31922955769022077,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1,
+       "Falta persistencia o corroboración entre fuentes": 1,
+       "Margen insuficiente frente a los controles": 6
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09903385316843583,
+       "mae": 0.09903385316843583,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 96,
+      "prior": {
+       "positive": 96,
+       "controls": 0,
+       "valid": 96,
+       "large": 0,
+       "hit": 80,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.04507179602048361,
+       "mae": 0.2848917452255978,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 96,
+       "controls": 0,
+       "valid": 96,
+       "large": 1,
+       "hit": 82,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.03367713142763077,
+       "mae": 0.2766903093935296,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 96
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.625984128557401,
+       "mae": 0.625984128557401,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09903385316843583,
+       "mae": 0.09903385316843583,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 97,
+      "prior": {
+       "positive": 97,
+       "controls": 0,
+       "valid": 97,
+       "large": 0,
+       "hit": 81,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.044916480840755856,
+       "mae": 0.28226405943550803,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 97,
+       "controls": 0,
+       "valid": 97,
+       "large": 1,
+       "hit": 83,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.03435091206413392,
+       "mae": 0.27485879953553893,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 96,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.625984128557401,
+       "mae": 0.625984128557401,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.06770833333333333,
+      0.033854166666666664,
+      10000
+     ],
+     "yield": [
+      -0.044270833333333336,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      -0.025580079230333896,
+      0.14810151104223168,
+      10000
+     ],
+     "mae": [
+      -0.11223653522025795,
+      0.017423159543777378,
+      10000
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.10677083333333333,
+      -0.028645833333333332,
+      10000
+     ],
+     "yield": [
+      -0.09375,
+      -0.0234375,
+      10000
+     ],
+     "precision": [
+      -0.05154061624649864,
+      0.05555555555555547,
+      10000
+     ],
+     "mae": [
+      -0.07597764170150434,
+      0.01833733911898197,
+      10000
+     ]
+    },
+    "reference": {
+     "coverage": [
+      -0.036458333333333336,
+      -0.0026041666666666665,
+      10000
+     ],
+     "yield": [
+      -0.028645833333333332,
+      0.013020833333333334,
+      10000
+     ],
+     "precision": [
+      -0.010947853644482919,
+      0.08013776087180013,
+      10000
+     ],
+     "mae": [
+      -0.03108012726422693,
+      0.009623367046988823,
+      10000
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.018229166666666668,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.06818181818181823,
+      10000
+     ],
+     "mae": [
+      -0.033575906947962836,
+      0.005169466579085791,
+      10000
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      -0.0078125,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.013020833333333334,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.06373732496378559,
+      10000
+     ],
+     "mae": [
+      -0.02857151181307649,
+      0.005969555053990883,
+      10000
+     ]
+    }
+   }
+  },
+  "middle": {
+   "metrics": {
+    "origin": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 6,
+     "large": 1,
+     "hit": 3,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.26303674564173435,
+     "mae": 0.6820012014490183,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 6,
+     "large": 1,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.32524895490406536,
+     "mae": 0.7647647380642733,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 7,
+     "large": 1,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.33469572367281447,
+     "mae": 0.758925342578486,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 7,
+     "large": 1,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.3061541622728371,
+     "mae": 0.6309791085459511,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 6,
+     "large": 0,
+     "hit": 3,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.0967901223079554,
+     "mae": 0.49619325290009114,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 6,
+     "large": 0,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.1360038328763887,
+     "mae": 0.4991637788765189,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 6,
+     "large": 0,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.1360038328763887,
+     "mae": 0.4991637788765189,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 6,
+     "large": 1,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.12234290993353181,
+     "mae": 0.5252176434712377,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 6,
+     "mae": 0.4825351656001617,
+     "hit": 3,
+     "large": 0
+    },
+    "conventional": {
+     "n": 6,
+     "mae": 0.6415861268088277,
+     "hit": 3,
+     "large": 1
+    },
+    "differential": {
+     "n": 6,
+     "mae": 0.7317184178794495,
+     "hit": 3,
+     "large": 1
+    },
+    "selected": {
+     "n": 6,
+     "mae": 0.5252176434712377,
+     "hit": 4,
+     "large": 1
+    }
+   },
+   "reasons": {
+    "Falta persistencia o corroboración entre fuentes": 9,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 34,
+    "Margen insuficiente frente a los controles": 15,
+    "Recuperación confirmada": 6
+   },
+   "changes": {
+    "base": {
+     "lost": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.6463407377746005,
+       "mae": 0.8840811542777786,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 3
+      }
+     },
+     "kept": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.004157172033530128,
+       "mae": 0.645448321850768,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.057077987960378884,
+       "mae": 0.5262905001864467,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3
+      }
+     },
+     "added": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.18760783190668473,
+       "mae": 0.5241447867560286,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3
+      }
+     }
+    },
+    "last": {
+     "lost": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.4765331890869054,
+       "mae": 0.6899939622836104,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 3
+      }
+     },
+     "kept": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.17836989216228583,
+       "mae": 0.5867179682427066,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.3097157229688017,
+       "mae": 0.6616251071383525,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 4
+      }
+     },
+     "added": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.25240271613700793,
+       "mae": 0.25240271613700793,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 2
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 6,
+      "prior": {
+       "positive": 6,
+       "controls": 0,
+       "valid": 6,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0967901223079554,
+       "mae": 0.49619325290009114,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 6,
+       "controls": 0,
+       "valid": 6,
+       "large": 1,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12234290993353181,
+       "mae": 0.5252176434712377,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 6
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 6,
+      "prior": {
+       "positive": 6,
+       "controls": 0,
+       "valid": 6,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.1360038328763887,
+       "mae": 0.4991637788765189,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 6,
+       "controls": 0,
+       "valid": 6,
+       "large": 1,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12234290993353181,
+       "mae": 0.5252176434712377,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 6
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 6,
+      "prior": {
+       "positive": 6,
+       "controls": 0,
+       "valid": 6,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.1360038328763887,
+       "mae": 0.4991637788765189,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 6,
+       "controls": 0,
+       "valid": 6,
+       "large": 1,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12234290993353181,
+       "mae": 0.5252176434712377,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 6
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.078125,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      -0.03125,
+      0.109375,
+      10000
+     ],
+     "precision": [
+      -0.23076923076923073,
+      1.0,
+      9833
+     ],
+     "mae": [
+      -0.6345341172895236,
+      0.24561562919834135,
+      9833
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.09375,
+      0.078125,
+      10000
+     ],
+     "yield": [
+      -0.0625,
+      0.078125,
+      10000
+     ],
+     "precision": [
+      -0.25,
+      0.4935064935064935,
+      9935
+     ],
+     "mae": [
+      -0.3724877832770448,
+      0.21572462553001925,
+      9935
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.6000000000000001,
+      9961
+     ],
+     "mae": [
+      -0.06044201919343928,
+      0.13387192892501987,
+      9961
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9961
+     ],
+     "mae": [
+      -0.06884575239957402,
+      0.10751232540550387,
+      9961
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9961
+     ],
+     "mae": [
+      -0.06884575239957402,
+      0.10751232540550387,
+      9961
+     ]
+    }
+   }
+  },
+  "tail": {
+   "metrics": {
+    "origin": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 7,
+     "large": 1,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1341723286931422,
+     "mae": 0.28692043479691254,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 8,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.17310716956487304,
+     "mae": 0.22946210701598024,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 8,
+     "large": 1,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.15330335835359676,
+     "mae": 0.3039962383273713,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 9,
+     "large": 1,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.2191312639215544,
+     "mae": 0.3036608183824565,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 3,
+     "large": 0,
+     "hit": 3,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.022681627105922253,
+     "mae": 0.149509049709286,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 3,
+     "large": 0,
+     "hit": 3,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.001428195689426796,
+     "mae": 0.14884757884663577,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 4,
+     "large": 0,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.006430409129652759,
+     "mae": 0.11913724003169968,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 4,
+     "large": 0,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.031158719047548633,
+     "mae": 0.13865691517976542,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 4,
+     "mae": 0.1440016440690659,
+     "hit": 4,
+     "large": 0
+    },
+    "conventional": {
+     "n": 4,
+     "mae": 0.1485764498484068,
+     "hit": 4,
+     "large": 0
+    },
+    "differential": {
+     "n": 4,
+     "mae": 0.13107199618934917,
+     "hit": 4,
+     "large": 0
+    },
+    "selected": {
+     "n": 4,
+     "mae": 0.13865691517976542,
+     "hit": 4,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "Margen insuficiente frente a los controles": 6,
+    "Recuperación confirmada": 3,
+    "Falta persistencia o corroboración entre fuentes": 13,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 39,
+    "Sin seguimiento": 2,
+    "Recuperación corroborada por contraste diferencial": 1
+   },
+   "changes": {
+    "base": {
+     "lost": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.28466356079603355,
+       "mae": 0.33465184755400423,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 4,
+       "La recuperación no alcanza el 90 % en las tres ventanas": 1
+      }
+     },
+     "kept": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.012820149153727792,
+       "mae": 0.05414587278594022,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.008533674340586236,
+       "mae": 0.15186460251687528,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09903385316843583,
+       "mae": 0.09903385316843583,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "last": {
+     "lost": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.37510761630950656,
+       "mae": 0.46619806365646443,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 4,
+       "La recuperación no alcanza el 90 % en las tres ventanas": 1
+      }
+     },
+     "kept": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.024160823436614187,
+       "mae": 0.10048926178994666,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.031158719047548633,
+       "mae": 0.13865691517976542,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.022681627105922253,
+       "mae": 0.149509049709286,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.008533674340586236,
+       "mae": 0.15186460251687528,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09903385316843583,
+       "mae": 0.09903385316843583,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.001428195689426796,
+       "mae": 0.14884757884663577,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.008533674340586236,
+       "mae": 0.15186460251687528,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09903385316843583,
+       "mae": 0.09903385316843583,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.006430409129652759,
+       "mae": 0.11913724003169968,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.031158719047548633,
+       "mae": 0.13865691517976542,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 3,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.140625,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.09375,
+      0.03125,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.6,
+      9562
+     ],
+     "mae": [
+      -0.36390011333004024,
+      0.10110636007064011,
+      9562
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.140625,
+      -0.015625,
+      10000
+     ],
+     "yield": [
+      -0.125,
+      -0.015625,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.4,
+      9562
+     ],
+     "mae": [
+      -0.5033403210841256,
+      0.03762025902169194,
+      9562
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9562
+     ],
+     "mae": [
+      -0.08162344478971839,
+      0.024755258359387966,
+      9562
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9562
+     ],
+     "mae": [
+      -0.04789147016218642,
+      0.02106074180182471,
+      9562
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9562
+     ],
+     "mae": [
+      -0.04789147016218642,
+      0.06819372014705483,
+      9562
+     ]
+    }
+   }
+  },
+  "losses": [
+   {
+    "seed": 7100029,
+    "slot": 7,
+    "t": 6.9398124965894485,
+    "observed": 8.007441424583519,
+    "reason": "Recuperación confirmada",
+    "false": false
+   }
+  ]
+ },
+ "deriva": {
+  "all": {
+   "metrics": {
+    "origin": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 15,
+     "large": 1,
+     "hit": 11,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.0692311794824396,
+     "mae": 0.33500542993781546,
+     "fpKeys": [
+      "05e0f4014a1b668e3ca67cf0"
+     ]
+    },
+    "base": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 16,
+     "large": 1,
+     "hit": 11,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.08724773141680334,
+     "mae": 0.35411094775040175,
+     "fpKeys": [
+      "05e0f4014a1b668e3ca67cf0"
+     ]
+    },
+    "prev": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 17,
+     "large": 0,
+     "hit": 12,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.05685771711268141,
+     "mae": 0.33319266794939795,
+     "fpKeys": [
+      "05e0f4014a1b668e3ca67cf0"
+     ]
+    },
+    "last": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 17,
+     "large": 1,
+     "hit": 12,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.04653839710254219,
+     "mae": 0.33155820072020425,
+     "fpKeys": [
+      "05e0f4014a1b668e3ca67cf0"
+     ]
+    },
+    "reference": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 13,
+     "large": 0,
+     "hit": 10,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.0008371974108789537,
+     "mae": 0.27290996308613097,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 13,
+     "large": 0,
+     "hit": 9,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.004476000562742153,
+     "mae": 0.26774082142828387,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 14,
+     "large": 0,
+     "hit": 10,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.005037951221393833,
+     "mae": 0.24949814202511117,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 14,
+     "large": 0,
+     "hit": 11,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.02544149235385253,
+     "mae": 0.2384495942651573,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 14,
+     "mae": 0.26682042222682445,
+     "hit": 11,
+     "large": 0
+    },
+    "conventional": {
+     "n": 14,
+     "mae": 0.4964873675394922,
+     "hit": 10,
+     "large": 3
+    },
+    "differential": {
+     "n": 14,
+     "mae": 0.7619244011744047,
+     "hit": 8,
+     "large": 4
+    },
+    "selected": {
+     "n": 14,
+     "mae": 0.2384495942651573,
+     "hit": 11,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "La recuperación no alcanza el 90 % en las tres ventanas": 114,
+    "Falta persistencia o corroboración entre fuentes": 44,
+    "Margen insuficiente frente a los controles": 20,
+    "Recuperación confirmada": 13,
+    "Recuperación corroborada por contraste diferencial": 1
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 13,
+      "prior": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.09654100380305145,
+       "mae": 0.27858448257565915,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0506852053073189,
+       "mae": 0.2335051956669994,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 12,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.04697688440972817,
+       "mae": 0.6813922968409528,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 3
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.30272677604121023,
+       "mae": 0.30272677604121023,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 1
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 11,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0749998383754116,
+       "mae": 0.27657667670427183,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 11,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.02544149235385253,
+       "mae": 0.2384495942651573,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 13,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.08628166217084843,
+       "mae": 0.5881386461278888,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 3
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 13,
+      "prior": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0008371974108789537,
+       "mae": 0.27290996308613097,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.030330747272630392,
+       "mae": 0.2538596537016879,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 13
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 13,
+      "prior": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 0,
+       "hit": 9,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.004476000562742153,
+       "mae": 0.26774082142828387,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.030330747272630392,
+       "mae": 0.2538596537016879,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 13
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.005037951221393833,
+       "mae": 0.24949814202511117,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 11,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.02544149235385253,
+       "mae": 0.2384495942651573,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 13,
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.0625,
+      0.020833333333333332,
+      10000
+     ],
+     "yield": [
+      -0.03125,
+      0.03125,
+      10000
+     ],
+     "precision": [
+      -0.008547008547008517,
+      0.25,
+      9996
+     ],
+     "mae": [
+      -0.25279801749561803,
+      -0.002249058365996398,
+      9996
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.07291666666666667,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.052083333333333336,
+      0.020833333333333332,
+      10000
+     ],
+     "precision": [
+      -0.0636363636363636,
+      0.25630252100840334,
+      9996
+     ],
+     "mae": [
+      -0.17313239485632337,
+      -0.01713871160379865,
+      9996
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0854700854700855,
+      9994
+     ],
+     "mae": [
+      -0.1137397680873416,
+      0.012457803728363803,
+      9994
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.052083333333333336,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.2916666666666667,
+      9994
+     ],
+     "mae": [
+      -0.11303761914402832,
+      0.01887967087726948,
+      9994
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.23076923076923078,
+      9996
+     ],
+     "mae": [
+      -0.054584779838072084,
+      0.02386894360027489,
+      9996
+     ]
+    }
+   }
+  },
+  "middle": {
+   "metrics": {
+    "origin": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.04090346446848514,
+     "mae": 0.11631092941160937,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.0005144412458113479,
+     "mae": 0.08727424967793418,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.07915417829242122,
+     "mae": 0.16796263674180922,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.012129318072621853,
+     "mae": 0.19731848024082543,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.04605170552414073,
+     "mae": 0.14091672944158606,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.03216672058960279,
+     "mae": 0.12739662770921045,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.03216672058960279,
+     "mae": 0.12739662770921045,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.12998926977494651,
+     "mae": 0.12998926977494651,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 2,
+     "mae": 0.16796263674180922,
+     "hit": 2,
+     "large": 0
+    },
+    "conventional": {
+     "n": 2,
+     "mae": 0.4070565853548356,
+     "hit": 1,
+     "large": 0
+    },
+    "differential": {
+     "n": 2,
+     "mae": 0.48427511791709144,
+     "hit": 1,
+     "large": 0
+    },
+    "selected": {
+     "n": 2,
+     "mae": 0.12998926977494651,
+     "hit": 2,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "Margen insuficiente frente a los controles": 7,
+    "Falta persistencia o corroboración entre fuentes": 8,
+    "La recuperación no alcanza el 90 % en las tres ventanas": 15,
+    "Recuperación confirmada": 2
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0005144412458113479,
+       "mae": 0.08727424967793418,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12998926977494651,
+       "mae": 0.12998926977494651,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 2
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.012129318072621853,
+       "mae": 0.19731848024082543,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12998926977494651,
+       "mae": 0.12998926977494651,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 2
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.04605170552414073,
+       "mae": 0.14091672944158606,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12998926977494651,
+       "mae": 0.12998926977494651,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 2
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.03216672058960279,
+       "mae": 0.12739662770921045,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12998926977494651,
+       "mae": 0.12998926977494651,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 2
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.03216672058960279,
+       "mae": 0.12739662770921045,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12998926977494651,
+       "mae": 0.12998926977494651,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 2
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6409
+     ],
+     "mae": [
+      0.042715020097012335,
+      0.042715020097012335,
+      6409
+     ]
+    },
+    "last": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6409
+     ],
+     "mae": [
+      -0.06732921046587892,
+      -0.06732921046587892,
+      6409
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6409
+     ],
+     "mae": [
+      -0.01092745966663955,
+      -0.01092745966663955,
+      6409
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6409
+     ],
+     "mae": [
+      0.0025926420657360616,
+      0.0025926420657360616,
+      6409
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6409
+     ],
+     "mae": [
+      0.0025926420657360616,
+      0.0025926420657360616,
+      6409
+     ]
+    }
+   }
+  },
+  "tail": {
+   "metrics": {
+    "origin": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.008902313284957941,
+     "mae": 0.030268340751133493,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.19848765276253744,
+     "mae": 0.19848765276253744,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.0422646172527994,
+     "mae": 0.0635901646383239,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.09098928953466956,
+     "mae": 0.09098928953466956,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.012343309783865664,
+     "mae": 0.012343309783865664,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.0381188215902597,
+     "mae": 0.0381188215902597,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 1,
+     "mae": 0.0213255473855245,
+     "hit": 1,
+     "large": 0
+    },
+    "conventional": {
+     "n": 1,
+     "mae": 0.12290644461398159,
+     "hit": 1,
+     "large": 0
+    },
+    "differential": {
+     "n": 1,
+     "mae": 0.11496901327853237,
+     "hit": 1,
+     "large": 0
+    },
+    "selected": {
+     "n": 1,
+     "mae": 0.0381188215902597,
+     "hit": 1,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "La recuperación no alcanza el 90 % en las tres ventanas": 17,
+    "Falta persistencia o corroboración entre fuentes": 12,
+    "Margen insuficiente frente a los controles": 2,
+    "Recuperación corroborada por contraste diferencial": 1
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.17513176868350122,
+       "mae": 0.17513176868350122,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.22184353684157365,
+       "mae": 0.22184353684157365,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 1
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.04004604001339196,
+       "mae": 0.04004604001339196,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.14193253905594716,
+       "mae": 0.14193253905594716,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 1
+      }
+     }
+    },
+    "reference": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "prior148": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.012343309783865664,
+       "mae": 0.012343309783865664,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0381188215902597,
+       "mae": 0.0381188215902597,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.09375,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.09375,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6536
+     ],
+     "mae": [
+      -0.16036883117227774,
+      -0.16036883117227774,
+      6536
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.09375,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.09375,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6536
+     ],
+     "mae": [
+      -0.05287046794440986,
+      -0.05287046794440986,
+      6536
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "precision": null,
+     "mae": null
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "precision": null,
+     "mae": null
+    },
+    "rescue": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6536
+     ],
+     "mae": [
+      0.025775511806394036,
+      0.025775511806394036,
+      6536
+     ]
+    }
+   }
+  },
+  "losses": []
+ },
+ "estres": {
+  "all": {
+   "metrics": {
+    "origin": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 37,
+     "large": 1,
+     "hit": 33,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.028252116385308692,
+     "mae": 0.2430993899907371,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 41,
+     "large": 1,
+     "hit": 37,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.011183388491631372,
+     "mae": 0.2403265121794802,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 43,
+     "large": 0,
+     "hit": 39,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.01614543322689917,
+     "mae": 0.20279498851504563,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 63,
+     "large": 2,
+     "hit": 54,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.08228649278196791,
+     "mae": 0.2611421437663585,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 33,
+     "large": 2,
+     "hit": 28,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.03679125868934487,
+     "mae": 0.2986078255346245,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 34,
+     "large": 2,
+     "hit": 31,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.02074398105276792,
+     "mae": 0.26253866620472505,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 44,
+     "large": 3,
+     "hit": 38,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.0839038356541911,
+     "mae": 0.27891960866443827,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 44,
+     "large": 2,
+     "hit": 38,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.06431666847685662,
+     "mae": 0.2582646211045833,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 44,
+     "mae": 0.2775786436182405,
+     "hit": 38,
+     "large": 2
+    },
+    "conventional": {
+     "n": 44,
+     "mae": 0.3843294169349438,
+     "hit": 32,
+     "large": 1
+    },
+    "differential": {
+     "n": 44,
+     "mae": 0.4002971521855219,
+     "hit": 32,
+     "large": 3
+    },
+    "selected": {
+     "n": 44,
+     "mae": 0.2582646211045833,
+     "hit": 38,
+     "large": 2
+    }
+   },
+   "reasons": {
+    "La recuperación no alcanza el 90 % en las tres ventanas": 474,
+    "Margen insuficiente frente a los controles": 90,
+    "Falta persistencia o corroboración entre fuentes": 145,
+    "Recuperación confirmada": 33,
+    "Recuperación corroborada por contraste diferencial": 11,
+    "Contradicción tras retirar deriva sin confirmación de 136": 1,
+    "Sin seguimiento": 14
+   },
+   "changes": {
+    "base": {
+     "added": {
+      "n": 18,
+      "prior": {
+       "positive": 18,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 18,
+       "controls": 0,
+       "valid": 18,
+       "large": 2,
+       "hit": 14,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1613885696301719,
+       "mae": 0.3590702373540144,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 11,
+       "Recuperación corroborada por contraste diferencial": 7
+      }
+     },
+     "kept": {
+      "n": 26,
+      "prior": {
+       "positive": 26,
+       "controls": 0,
+       "valid": 26,
+       "large": 0,
+       "hit": 25,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.055395100845922106,
+       "mae": 0.1920470490799258,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 26,
+       "controls": 0,
+       "valid": 26,
+       "large": 0,
+       "hit": 24,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0028869553985155097,
+       "mae": 0.18847611754728488,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 22,
+       "Recuperación corroborada por contraste diferencial": 4
+      }
+     },
+     "lost": {
+      "n": 15,
+      "prior": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 15,
+       "large": 1,
+       "hit": 12,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12658610334339074,
+       "mae": 0.32401091488537453,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 13,
+       "Falta persistencia o corroboración entre fuentes": 2
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 44,
+      "prior": {
+       "positive": 44,
+       "controls": 0,
+       "valid": 44,
+       "large": 1,
+       "hit": 38,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05634481853108966,
+       "mae": 0.26132444650090075,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 44,
+       "controls": 0,
+       "valid": 44,
+       "large": 2,
+       "hit": 38,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.06431666847685662,
+       "mae": 0.2582646211045833,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 33,
+       "Recuperación corroborada por contraste diferencial": 11
+      }
+     },
+     "lost": {
+      "n": 19,
+      "prior": {
+       "positive": 19,
+       "controls": 0,
+       "valid": 19,
+       "large": 1,
+       "hit": 16,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.14236194894189647,
+       "mae": 0.26071996901268163,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 19,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 18,
+       "Falta persistencia o corroboración entre fuentes": 1
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 31,
+      "prior": {
+       "positive": 31,
+       "controls": 0,
+       "valid": 31,
+       "large": 1,
+       "hit": 28,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.011268673033741905,
+       "mae": 0.2573151902086775,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 31,
+       "controls": 0,
+       "valid": 31,
+       "large": 1,
+       "hit": 27,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.019907736944073978,
+       "mae": 0.2543911222442526,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 29,
+       "Recuperación corroborada por contraste diferencial": 2
+      }
+     },
+     "lost": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.43239133635119087,
+       "mae": 0.9386436730868035,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 1,
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     },
+     "added": {
+      "n": 13,
+      "prior": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 1,
+       "hit": 11,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.17021488982426136,
+       "mae": 0.2675014260792181,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 9,
+       "Recuperación confirmada": 4
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 33,
+      "prior": {
+       "positive": 33,
+       "controls": 0,
+       "valid": 33,
+       "large": 1,
+       "hit": 31,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.02012474879613363,
+       "mae": 0.22899704802709492,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 33,
+       "controls": 0,
+       "valid": 33,
+       "large": 1,
+       "hit": 30,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.020381952294442354,
+       "mae": 0.22664960146893456,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 33
+      }
+     },
+     "added": {
+      "n": 11,
+      "prior": {
+       "positive": 11,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 11,
+       "controls": 0,
+       "valid": 11,
+       "large": 1,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.31841253079075355,
+       "mae": 0.3531096800115296,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 11
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": -1.369412066066519,
+       "mae": 1.369412066066519,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 43,
+      "prior": {
+       "positive": 43,
+       "controls": 0,
+       "valid": 43,
+       "large": 2,
+       "hit": 38,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05400829541204394,
+       "mae": 0.2535593189574131,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 43,
+       "controls": 0,
+       "valid": 43,
+       "large": 2,
+       "hit": 37,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0644710805155615,
+       "mae": 0.26292945064625856,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 33,
+       "Recuperación corroborada por contraste diferencial": 10
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05767695081254676,
+       "mae": 0.05767695081254676,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": -1.369412066066519,
+       "mae": 1.369412066066519,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.028645833333333332,
+      0.044270833333333336,
+      10000
+     ],
+     "yield": [
+      -0.028645833333333332,
+      0.033854166666666664,
+      10000
+     ],
+     "precision": [
+      -0.19780219780219788,
+      0.1097402597402598,
+      10000
+     ],
+     "mae": [
+      -0.08892943713723431,
+      0.13681810946060136,
+      10000
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.078125,
+      -0.026041666666666668,
+      10000
+     ],
+     "yield": [
+      -0.0703125,
+      -0.018229166666666668,
+      10000
+     ],
+     "precision": [
+      -0.08076923076923082,
+      0.09072580645161288,
+      10000
+     ],
+     "mae": [
+      -0.0599104303548485,
+      0.06272374744539361,
+      10000
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.010416666666666666,
+      0.049479166666666664,
+      10000
+     ],
+     "yield": [
+      0.010416666666666666,
+      0.044270833333333336,
+      10000
+     ],
+     "precision": [
+      -0.07986111111111116,
+      0.13554987212276215,
+      10000
+     ],
+     "mae": [
+      -0.1448270917356727,
+      0.038571846084134886,
+      10000
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0078125,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0026041666666666665,
+      0.036458333333333336,
+      10000
+     ],
+     "precision": [
+      -0.17521367521367515,
+      0.06813186813186811,
+      10000
+     ],
+     "mae": [
+      -0.10433381581467846,
+      0.08298318872921756,
+      10000
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      -0.0078125,
+      0.0078125,
+      10000
+     ],
+     "yield": [
+      -0.0078125,
+      0.0078125,
+      10000
+     ],
+     "precision": [
+      -0.06336725254394082,
+      0.0627705627705627,
+      10000
+     ],
+     "mae": [
+      -0.08592053884851861,
+      0.02394611374163011,
+      10000
+     ]
+    }
+   }
+  },
+  "middle": {
+   "metrics": {
+    "origin": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 37,
+     "large": 1,
+     "hit": 33,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.028252116385308692,
+     "mae": 0.2430993899907371,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 41,
+     "large": 1,
+     "hit": 37,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.011183388491631372,
+     "mae": 0.2403265121794802,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 43,
+     "large": 0,
+     "hit": 39,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.01614543322689917,
+     "mae": 0.20279498851504563,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 63,
+     "large": 2,
+     "hit": 54,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.08228649278196791,
+     "mae": 0.2611421437663585,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 33,
+     "large": 2,
+     "hit": 28,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.03679125868934487,
+     "mae": 0.2986078255346245,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 34,
+     "large": 2,
+     "hit": 31,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.02074398105276792,
+     "mae": 0.26253866620472505,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 44,
+     "large": 3,
+     "hit": 38,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.0839038356541911,
+     "mae": 0.27891960866443827,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 44,
+     "large": 2,
+     "hit": 38,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.06431666847685662,
+     "mae": 0.2582646211045833,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "prior": {
+     "n": 44,
+     "mae": 0.2775786436182405,
+     "hit": 38,
+     "large": 2
+    },
+    "conventional": {
+     "n": 44,
+     "mae": 0.3843294169349438,
+     "hit": 32,
+     "large": 1
+    },
+    "differential": {
+     "n": 44,
+     "mae": 0.4002971521855219,
+     "hit": 32,
+     "large": 3
+    },
+    "selected": {
+     "n": 44,
+     "mae": 0.2582646211045833,
+     "hit": 38,
+     "large": 2
+    }
+   },
+   "reasons": {
+    "La recuperación no alcanza el 90 % en las tres ventanas": 139,
+    "Margen insuficiente frente a los controles": 89,
+    "Falta persistencia o corroboración entre fuentes": 104,
+    "Recuperación confirmada": 33,
+    "Recuperación corroborada por contraste diferencial": 11,
+    "Contradicción tras retirar deriva sin confirmación de 136": 1,
+    "Sin seguimiento": 7
+   },
+   "changes": {
+    "base": {
+     "added": {
+      "n": 18,
+      "prior": {
+       "positive": 18,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 18,
+       "controls": 0,
+       "valid": 18,
+       "large": 2,
+       "hit": 14,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1613885696301719,
+       "mae": 0.3590702373540144,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 11,
+       "Recuperación corroborada por contraste diferencial": 7
+      }
+     },
+     "kept": {
+      "n": 26,
+      "prior": {
+       "positive": 26,
+       "controls": 0,
+       "valid": 26,
+       "large": 0,
+       "hit": 25,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.055395100845922106,
+       "mae": 0.1920470490799258,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 26,
+       "controls": 0,
+       "valid": 26,
+       "large": 0,
+       "hit": 24,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0028869553985155097,
+       "mae": 0.18847611754728488,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 22,
+       "Recuperación corroborada por contraste diferencial": 4
+      }
+     },
+     "lost": {
+      "n": 15,
+      "prior": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 15,
+       "large": 1,
+       "hit": 12,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12658610334339074,
+       "mae": 0.32401091488537453,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 13,
+       "Falta persistencia o corroboración entre fuentes": 2
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 44,
+      "prior": {
+       "positive": 44,
+       "controls": 0,
+       "valid": 44,
+       "large": 1,
+       "hit": 38,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05634481853108966,
+       "mae": 0.26132444650090075,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 44,
+       "controls": 0,
+       "valid": 44,
+       "large": 2,
+       "hit": 38,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.06431666847685662,
+       "mae": 0.2582646211045833,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 33,
+       "Recuperación corroborada por contraste diferencial": 11
+      }
+     },
+     "lost": {
+      "n": 19,
+      "prior": {
+       "positive": 19,
+       "controls": 0,
+       "valid": 19,
+       "large": 1,
+       "hit": 16,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.14236194894189647,
+       "mae": 0.26071996901268163,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 19,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 18,
+       "Falta persistencia o corroboración entre fuentes": 1
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 31,
+      "prior": {
+       "positive": 31,
+       "controls": 0,
+       "valid": 31,
+       "large": 1,
+       "hit": 28,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.011268673033741905,
+       "mae": 0.2573151902086775,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 31,
+       "controls": 0,
+       "valid": 31,
+       "large": 1,
+       "hit": 27,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.019907736944073978,
+       "mae": 0.2543911222442526,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 29,
+       "Recuperación corroborada por contraste diferencial": 2
+      }
+     },
+     "lost": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.43239133635119087,
+       "mae": 0.9386436730868035,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Margen insuficiente frente a los controles": 1,
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     },
+     "added": {
+      "n": 13,
+      "prior": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 13,
+       "controls": 0,
+       "valid": 13,
+       "large": 1,
+       "hit": 11,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.17021488982426136,
+       "mae": 0.2675014260792181,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 9,
+       "Recuperación confirmada": 4
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 33,
+      "prior": {
+       "positive": 33,
+       "controls": 0,
+       "valid": 33,
+       "large": 1,
+       "hit": 31,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.02012474879613363,
+       "mae": 0.22899704802709492,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 33,
+       "controls": 0,
+       "valid": 33,
+       "large": 1,
+       "hit": 30,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.020381952294442354,
+       "mae": 0.22664960146893456,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 33
+      }
+     },
+     "added": {
+      "n": 11,
+      "prior": {
+       "positive": 11,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 11,
+       "controls": 0,
+       "valid": 11,
+       "large": 1,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.31841253079075355,
+       "mae": 0.3531096800115296,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 11
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": -1.369412066066519,
+       "mae": 1.369412066066519,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     }
+    },
+    "rescue": {
+     "kept": {
+      "n": 43,
+      "prior": {
+       "positive": 43,
+       "controls": 0,
+       "valid": 43,
+       "large": 2,
+       "hit": 38,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05400829541204394,
+       "mae": 0.2535593189574131,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 43,
+       "controls": 0,
+       "valid": 43,
+       "large": 2,
+       "hit": 37,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0644710805155615,
+       "mae": 0.26292945064625856,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación confirmada": 33,
+       "Recuperación corroborada por contraste diferencial": 10
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05767695081254676,
+       "mae": 0.05767695081254676,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Recuperación corroborada por contraste diferencial": 1
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": -1.369412066066519,
+       "mae": 1.369412066066519,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Contradicción tras retirar deriva sin confirmación de 136": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.028645833333333332,
+      0.044270833333333336,
+      10000
+     ],
+     "yield": [
+      -0.028645833333333332,
+      0.033854166666666664,
+      10000
+     ],
+     "precision": [
+      -0.19780219780219788,
+      0.1097402597402598,
+      10000
+     ],
+     "mae": [
+      -0.08892943713723431,
+      0.13681810946060136,
+      10000
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.078125,
+      -0.026041666666666668,
+      10000
+     ],
+     "yield": [
+      -0.0703125,
+      -0.018229166666666668,
+      10000
+     ],
+     "precision": [
+      -0.08076923076923082,
+      0.09072580645161288,
+      10000
+     ],
+     "mae": [
+      -0.0599104303548485,
+      0.06272374744539361,
+      10000
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.010416666666666666,
+      0.049479166666666664,
+      10000
+     ],
+     "yield": [
+      0.010416666666666666,
+      0.044270833333333336,
+      10000
+     ],
+     "precision": [
+      -0.07986111111111116,
+      0.13554987212276215,
+      10000
+     ],
+     "mae": [
+      -0.1448270917356727,
+      0.038571846084134886,
+      10000
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0078125,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0026041666666666665,
+      0.036458333333333336,
+      10000
+     ],
+     "precision": [
+      -0.17521367521367515,
+      0.06813186813186811,
+      10000
+     ],
+     "mae": [
+      -0.10433381581467846,
+      0.08298318872921756,
+      10000
+     ]
+    },
+    "rescue": {
+     "coverage": [
+      -0.0078125,
+      0.0078125,
+      10000
+     ],
+     "yield": [
+      -0.0078125,
+      0.0078125,
+      10000
+     ],
+     "precision": [
+      -0.06336725254394082,
+      0.0627705627705627,
+      10000
+     ],
+     "mae": [
+      -0.08592053884851861,
+      0.02394611374163011,
+      10000
+     ]
+    }
+   }
+  },
+  "tail": {
+   "metrics": {
+    "origin": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    }
+   },
+   "clocks": {},
+   "reasons": {},
+   "changes": {
+    "base": {},
+    "last": {},
+    "reference": {},
+    "prior148": {},
+    "rescue": {}
+   },
+   "interval": {}
+  },
+  "losses": [
+   {
+    "seed": 7300048,
+    "slot": 4,
+    "t": 6.662167511547563,
+    "observed": 5.608203551331848,
+    "reason": "Recuperación corroborada por contraste diferencial",
+    "false": false
+   },
+   {
+    "seed": 7300088,
+    "slot": 4,
+    "t": 6.543569302200208,
+    "observed": 5.36528998600945,
+    "reason": "Recuperación confirmada",
+    "false": false
+   }
+  ]
+ }
+}

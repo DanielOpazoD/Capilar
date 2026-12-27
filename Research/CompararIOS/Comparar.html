@@ -1,0 +1,91 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Capilar · Comparar dos lecturas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff6f4;color:#082e38;font:16px/1.53 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{margin:54px auto;padding:0 20px;max-width:910px}header{font-size:12px;letter-spacing:2px;color:#00635d;font-weight:700}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.9px;line-height:1.08;margin:16px 0}p{max-width:76ch}h2{font-size:22px;line-height:1.25}section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}label{font-size:20px;font-weight:600;background:#fff;padding:22px;border:1px solid #dae8e5;border-radius:18px;min-width:0}
+input{display:block;width:100%;font:14px system-ui;margin:14px 0}b{font-size:14px;font-weight:500;color:#456065}button,::file-selector-button{background:#00665e;color:#fff;font:600 14px system-ui;border:0;border-radius:9px;padding:12px;cursor:pointer}button{color:#00665e;background:white}small{display:block;color:#436167;margin:18px 0}.panel{overflow:auto;background:white;border-radius:15px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #deeae7;text-align:left;vertical-align:top;padding:11px 14px}td:not(:first-child){text-align:right}th:not(:first-child){text-align:right}th{color:white;background:#102f38}.diff td{background:#fff1dc;color:#71420b}output{color:#094840;font-size:21px;line-height:1.3;font-weight:620;display:block;margin:20px 0}output.warn{color:#824309}footer{display:flex;gap:18px;align-items:center;justify-content:space-between}footer button{flex-shrink:0}
+@media(max-width:610px){main{margin:28px auto;padding:0 15px}section{grid-template-columns:1fr}td,th{padding:10px;font-size:14px}label{padding:15px}footer{align-items:start;flex-direction:column;gap:2px}}
+</style>
+<main><header>CAPILAR · PRUEBA ENTRE EQUIPOS</header>
+<h1>Una toma, dos lecturas</h1>
+<p>Abre el mismo video original en el Mac y en el iPhone. Exporta el CSV de pulpejo desde cada equipo y elige los dos archivos aquí. Preserva la velocidad, la orientación y la compresión del original.</p>
+<section>
+<label>Mac<input id="mac" type="file" accept=".csv,text/csv"><b id="macInfo">Sin cargar</b></label>
+<label>iPhone<input id="ios" type="file" accept=".csv,text/csv"><b id="iosInfo">Sin cargar</b></label>
+</section>
+<output id="status" aria-live="polite">Esperando los dos CSV</output>
+<div class="panel" id="table"></div><small id="detail"></small>
+<footer><small>El análisis se realiza en esta página sin enviar ni guardar archivos. Solo verifica compatibilidad técnica. Las lecturas no se han validado clínicamente.</small><button id="clear">Borrar lecturas</button></footer>
+</main>
+<script>
+const field=id=>document.getElementById(id), pair={}, version={mac:0,ios:0}
+const pretty=s=>Number(s).toFixed(2).replace('.',',')
+const seconds=n=>pretty(n)+' s'
+const point=r=>r.t90_presentacion==='puntual_e_intervalo'
+const timer=n=>Number(n).toFixed(3).replace('.',',')+' s'
+const interval=r=>pretty(r.t90_min_s)+'–'+seconds(r.t90_max_s)
+const check=(x,m)=>{if(!x)throw new Error(m)}
+function parse(s){
+ const lines=s.replace(/^\uFEFF/,'').trim().split(/\r?\n/)
+ check(lines.length>32,'El CSV está vacío o incompleto.')
+ const names=lines.shift().split(','), first=lines[0].split(',')
+ check(first.length===names.length && names.includes('t90_presentacion') && names.includes('cifra_revision'),'Elige el CSV de pulpejo de Capilar 2.1.16.')
+ const d=Object.fromEntries(names.map((k,i)=>[k,first[i]]))
+ check(d.version==='2.1.16' && d.metodo==='pulpejo' && ['puntual_e_intervalo','solo_intervalo'].includes(d.t90_presentacion),'Versión o modo incompatible.')
+ for (const key of ['retirada_s','despeje_s','pico_s','desde_retirada_s','t90_min_s','t90_max_s']) {
+   check(d[key] && Number.isFinite(Number(d[key])) && Number(d[key])>=0,'Falta un tiempo obligatorio.')
+ }
+ check(+d.t90_min_s<=+d.t90_max_s,'Intervalo inválido.')
+ let last=-1
+ d.times=lines.map(line=>{
+   const cells=line.split(','),time=cells[names.indexOf('t_s')]
+   check(cells.length===names.length && time && Number.isFinite(+time) && +time>last,'Hay datos truncados o tiempos fuera de orden.')
+   last=Number(time)
+   return last
+ })
+ return d
+}
+function compare(){
+ const a=pair.mac,b=pair.ios,table=field('table'),msg=field('status')
+ msg.className='';table.replaceChildren();field('detail').textContent=''
+ if (!a||!b){msg.textContent='Esperando los dos CSV';return}
+ const clock=a.times.length===b.times.length && a.times.every((t,i)=>Math.abs(t-b.times[i])<=.000002)
+ const sameKind=!a.patron_sintetico||!b.patron_sintetico||a.patron_sintetico===b.patron_sintetico
+ if(!clock||!sameKind){msg.className='warn';msg.textContent='No son comparables. Revisa la toma, los tiempos de los cuadros y si uno es una simulación.';return}
+ const rows=[
+ ['Presentación',r=>point(r)?'Cifra e intervalo':'Solo intervalo'],
+ ['T90',r=>point(r)?seconds(r.desde_retirada_s):'Sin cifra'],
+ ['Intervalo',interval],
+ ['Retirada',r=>timer(r.retirada_s)],
+ ['Pulpejo despejado',r=>timer(r.despeje_s)],
+ ['Máxima palidez',r=>timer(r.pico_s)],
+ ['Meseta',r=>({no_alcanzada:'No alcanzada',estable:'Estable',sin_confirmar:'Sin confirmar'})[r.meseta_estado]||'Sin datos'],
+ ['Reflejo por zonas',r=>!r.zonas_patron_reflejo_rgb?'Sin datos':Number(r.zonas_patron_reflejo_rgb)>=3?'Aviso':'Sin aviso'],
+ ['Reflejo por modelo',r=>r.modelo_color_reflejo==='1'?'Aviso':r.modelo_color_reflejo==='0'?'Sin aviso':'Sin datos']
+ ]
+ const t=document.createElement('table')
+ const head=t.createTHead().insertRow()
+ for (const k of ['Dato','Mac','iPhone']){const th=document.createElement('th');th.textContent=k;head.append(th)}
+ let differences=0
+ const body=t.createTBody()
+ for(const [k,read] of rows){const r=body.insertRow(),x=read(a),y=read(b);if(x!==y){differences++;r.className='diff'}for (const label of [k,x,y]) r.insertCell().textContent=label}
+ table.append(t)
+ const delta=Math.abs(Number(a.desde_retirada_s)-Number(b.desde_retirada_s))
+ const strict=delta<.005 && pretty(a.desde_retirada_s)===pretty(b.desde_retirada_s) && interval(a)===interval(b) && point(a)===point(b) && Math.abs(+a.retirada_s-b.retirada_s)<.005
+ msg.textContent=strict ? (differences?'Coinciden el T90 y su intervalo. Hay diferencias en otros datos.':'Coinciden los campos revisados.') : 'Las lecturas difieren según el criterio de comparación.'
+ if(differences||!strict)msg.className='warn'
+ field('detail').textContent='Comparados '+a.times.length+' cuadros. Diferencia absoluta entre cruces internos de '+(1000*delta).toFixed(1).replace('.',',')+' ms. Se exige la misma presentación e intervalo a centésimas, el mismo cruce redondeado y una diferencia inferior a 5 ms en cruce y retirada. Si solo hay intervalo, el cruce interno sigue siendo provisional. La coincidencia de los tiempos de cuadro no garantiza que los archivos de origen sean iguales.'
+}
+for(const k of Object.keys(version))field(k).onchange=async()=>{
+ const id=++version[k];delete pair[k];compare()
+ const f=field(k).files[0];if(!f)return
+ const tip=field(k+'Info');tip.textContent='Leyendo…'
+ try{
+  check(f.size<25e6,'Archivo demasiado grande. Selecciona el CSV.')
+  const t=await f.text();if(version[k]!==id)return
+  pair[k]=parse(t);tip.textContent=pair[k].times.length+' cuadros · '+(pair[k].patron_sintetico==='1'?'Simulación':'Pulpejo')
+  compare()
+ }catch(e){if(id===version[k])tip.textContent=e.message}
+}
+field('clear').onclick=()=>{for(const k of Object.keys(version)){version[k]++;delete pair[k];field(k).value='';field(k+'Info').textContent='Sin cargar'}compare()}
+</script></html>

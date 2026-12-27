@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Capilar · Rendimiento en el grupo general</title>
+<style>
+:root{color-scheme:light;--ink:#122f40;--muted:#476373;--line:#d8e5e5;--teal:#006b60;--soft:#e4f5f0;--blue:#607d9e;--rust:#a3410f}
+*{box-sizing:border-box}
+body{margin:0;background:#f0f5f5;color:var(--ink);font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:0 24px 32px}
+header,header b,.line,.key,.labels{display:flex;align-items:center;gap:10px}
+header,.line,.labels{justify-content:space-between}
+header{border-bottom:1px solid #cfdede;padding:17px 0}
+header b{font-size:19px;color:var(--teal);letter-spacing:-.5px}
+header span,.status{font-size:13px;font-weight:650;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,4vw,39px);line-height:1.13;letter-spacing:-.045em;margin:24px 0 7px}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.3}
+p,small,footer{color:var(--muted)}
+p{font-size:14px}
+small,footer{font-size:13px}
+select,button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1985b2;outline-offset:3px}
+select{background:white;min-width:0;width:100%;font-size:15px;color:var(--ink);border:1px solid #b9cecf;border-radius:9px;padding:9px;font-weight:550}
+label{display:grid;gap:5px;font-size:13px;font-weight:620;color:var(--muted);min-width:0}
+section,.global{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px}
+.global{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:center;margin:17px 0}
+.global>div{border-left:1px solid var(--line);padding-left:20px}
+.global p{font-size:13px;margin:3px 0 0}
+.delta{display:block;font-size:26px;letter-spacing:-.8px;line-height:1.3}
+.status{display:inline-block;background:var(--soft);color:var(--teal);border-radius:6px;padding:3px 8px}
+.status.bad{color:var(--rust);background:#fff0df}
+#intro{max-width:850px;font-size:15px}
+.fp{display:block;margin-top:8px;font-size:13px;color:var(--muted);grid-column:1/-1}
+.filters,.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.filters{margin-bottom:19px}
+.line,.key{flex-wrap:wrap}
+.key{gap:15px;font-size:13px;color:var(--muted);font-weight:650}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--blue)}
+.key span+span:before{background:var(--teal)}
+#scope{margin:5px 0 14px}
+.options button{background:white;border:1px solid var(--line);border-radius:11px;padding:13px 15px;text-align:left}
+.options button[aria-pressed=true]{background:#eef9f6;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.options button:hover{border-color:var(--teal)}
+.options b{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:15px}
+.options b:after{content:"";display:block;flex-shrink:0;width:12px;height:12px;border-radius:50%;border:1px solid #91aaac}
+.options [aria-pressed=true] b:after{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 3px white}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 67px;gap:6px;align-items:center;margin-top:8px;color:var(--muted);font-size:14px;text-align:right}
+.bar + .bar{font-weight:700;color:var(--teal)}
+.track{height:8px;border-radius:4px;overflow:hidden;background:#dfe8eb}
+.fill{height:100%;display:block;background:var(--blue)}
+.bar + .bar .fill{background:var(--teal)}
+#reads{border-top:1px solid var(--line);padding-top:19px;margin:20px 0 6px}
+.layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);align-items:start;gap:24px}
+h3{font-size:15px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+td,th{padding:9px 6px;text-align:right;border-bottom:1px solid #e3eceb}
+td{white-space:nowrap}
+th{font-weight:530;overflow-wrap:anywhere}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--muted);font-weight:630}
+thead th:not(:first-child){min-width:40px;white-space:nowrap}
+tr>:nth-child(3){color:var(--teal);background:#f0f9f6;font-weight:640}
+td:last-child{font-weight:630;padding-right:0;color:var(--muted)}
+td small{display:block;font-size:12px;font-weight:450}
+.good{color:var(--teal)!important}
+.warn{color:var(--rust)!important}
+#all{margin-top:19px}
+#risk{padding:9px 13px;border:1px solid #bfded7;background:var(--soft);border-radius:10px;margin:14px 0 0;color:var(--teal)}
+#risk.warn{background:#fff3e8;border-color:#f2d5bb}
+#risk span{font-weight:680}
+#key,h1{overflow-wrap:anywhere}
+thead th:nth-child(3){max-width:116px;white-space:normal}
+@media(max-width:650px){thead th:nth-child(3){max-width:70px}}
+#movement,#events{font-size:13px;margin-top:9px}
+#events{padding:11px 12px;background:#f2f6f8;border-radius:9px}
+#events.warn{background:#fff3e8}
+details{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}
+summary{cursor:pointer;color:var(--teal);font-weight:660}
+details p{margin-top:10px}
+footer{margin-top:16px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr;gap:12px}
+.global{grid-template-columns:1fr 1fr;gap:12px}
+.global>div:nth-child(3){padding:0;border:0}
+.global,.filters,.options{gap:9px}
+.options button{padding:10px}
+.options b{font-size:14px}
+}
+@media(max-width:650px){
+main{padding:0 12px 24px}
+section,.global{padding:15px;border-radius:12px}
+header{padding:13px 0}
+header b{font-size:17px}
+header span{font-size:12px}
+h1{margin-top:20px}
+.global,.options{grid-template-columns:1fr}
+.global>div{padding:0;border:0}
+.delta{display:inline;font-size:19px;margin-left:7px}
+.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.filters label:last-child{grid-column:1/-1}
+.options button{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.options b{grid-column:1/-1}
+.bar{font-size:12px;grid-template-columns:minmax(0,1fr) 53px;margin-top:4px}
+.key{font-size:12px}
+h2{font-size:18px}
+td,th{padding:9px 4px}
+td,th,thead th{font-size:13px}
+select{font-size:14px;padding:9px 4px}
+}
+@media(max-width:390px){
+main{padding:0 8px 18px}
+section,.global{padding:11px}
+th,td,thead th{font-size:12px;padding:8px 3px}
+td small{font-size:10px}
+header span{max-width:130px;text-align:right}
+select{font-size:13px}
+}
+@media print{body{background:#fff}section,.global{break-inside:avoid}main{padding:0}}
+#stage:not([hidden]){display:flex;gap:5px;flex-wrap:wrap;margin:18px 0 12px}
+#stage button{padding:7px 12px;min-width:0;width:auto;font-size:13px;line-height:1.4;font-weight:650;color:var(--ink);background:white;border:1px solid #bccfd2;border-radius:8px}
+#stage button[aria-pressed="true"]{background:var(--teal);color:white;border-color:var(--teal)}
+#swift{margin:24px 0 12px;padding-top:18px;border-top:2px solid var(--line)}
+#swift p{margin:3px 0 9px;color:var(--muted)}
+#swift h2{font-size:18px}
+[hidden]{display:none!important}
+section + section{margin-top:16px}
+.pulse{margin:13px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.pulse article{background:#f1f6f7;border-radius:10px;padding:13px}
+.pulse h3{margin:0;color:var(--muted);font-weight:580;font-size:14px}
+.pulse b{display:block;font-size:24px;letter-spacing:-.7px;margin:4px 0}
+.pulse small{font-size:12px;display:block}
+#explain{margin-top:5px}
+#changes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#changes p{font-size:13px;display:grid;gap:6px}
+#changes b{color:var(--ink)}
+#changes .track{display:flex;gap:1px;background:#eff4f5}
+#changes i:first-child{background:var(--teal)}
+#changes i:last-child{background:#bb5b30}
+#controls td{white-space:normal}
+#risk{font-size:13px}
+#risk.warn{color:#873702!important}
+#reason{overflow-wrap:anywhere}
+#detail{font-size:19px}
+#swift{margin-top:16px}
+#criteria{padding-top:0;margin-top:0;border-top:0}
+@media(max-width:970px){.pulse{grid-template-columns:repeat(3,minmax(0,1fr))}.pulse article{padding:10px}.global{gap:10px}.global>div{padding-left:10px}}
+@media(max-width:650px){.pulse{grid-template-columns:1fr 1fr}.pulse article:nth-child(3){grid-column:1/-1}.pulse b{font-size:20px}.pulse h3{font-size:13px}.pulse article{padding:9px}.global>div{padding-left:0}.global>div:nth-child(4){margin-top:4px}.global{margin-top:12px}#stage button{font-size:12px;padding:7px}#stage{margin-top:13px}}
+@media(max-width:380px){#stage button{flex:1}#detail{font-size:17px}#changes{gap:6px}.pulse article{padding:8px}.pulse b{font-size:18px}.pulse small{font-size:11px}thead th:nth-child(3){max-width:60px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <b><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect fill="#006b60" width="30" height="30" rx="9"/><path fill="none" stroke="white" stroke-linecap="round" stroke-width="2.6" d="M6 20 C15 20 10 10 18 10 H24"/></svg><span id="version"></span></b>
+ <span>Laboratorio · Datos simulados</span>
+</header>
+<h1 id="headline"></h1>
+<p id="intro"></p>
+<div id="stage" role="group" aria-label="Elegir etapa" hidden>
+ <button type="button" id="initial">Selección · {{INICIO}}</button>
+ <button type="button" id="replication">Confirmación · {{FIN}}</button>
+</div>
+<div class="global">
+ <label>Comparar con 641S<select id="model"></select></label>
+ <div><small>Cambio de U2 global</small><strong id="delta" class="delta"></strong><p id="interval"></p></div>
+ <div><small>Cambio de U2 general</small><strong id="deltaGen" class="delta"></strong><p id="intervalGen"></p></div>
+ <div aria-live="polite"><span id="status" class="status"></span><p id="reason"></p></div>
+</div>
+<section aria-labelledby="summary">
+ <div class="line"><h2 id="summary">Grupo general · Todas las duraciones</h2><small id="families"></small></div>
+ <p id="explain"></p>
+ <div class="pulse" id="highlights" aria-live="polite"></div>
+ <p id="risk"></p>
+</section>
+<section aria-label="Comparación por cámara y duración">
+ <div class="filters">
+  <label>Réplica<select id="rep"></select></label>
+  <label>Grupo de simulación<select id="origin"></select></label>
+  <label>Duración del T90<select id="range">
+   <option value="todas">Todas hasta 8 s</option>
+   <option value="rapidas">Menos de 3 s</option>
+   <option value="medias">3 a menos de 6 s</option>
+   <option value="lentas">Lentas · 6 a 8 s</option>
+   <option value="limite">Límite · 7,5 a 8 s</option>
+  </select></label>
+ </div>
+ <div class="line"><h2>Aciertos con error menor de 0,50&nbsp;s</h2>
+  <div class="key"><span>641S</span><span id="key"></span></div>
+ </div>
+ <p id="scope"></p>
+ <div class="options" role="group" aria-label="Elegir cámara para ver el detalle">
+  <button data-scene="base"><b>Sin ajuste</b></button>
+  <button data-scene="tono"><b>Ajuste de cámara</b></button>
+  <button data-scene="deriva"><b>Deriva de color</b></button>
+ </div>
+ <div id="reads" aria-live="polite"><h2 id="detail"></h2></div>
+ <div class="layout">
+  <div>
+   <h3 id="counts"></h3>
+   <div id="fullTable"></div>
+   <div id="changes"></div>
+  </div>
+  <div>
+   <h3>Falsos positivos y anticipaciones</h3>
+   <small>Estos recuentos incluyen todas las duraciones del grupo elegido.</small>
+   <div id="controls"></div>
+   <p id="events"></p>
+  </div>
+ </div>
+ <div id="all">
+  <h3 id="allTitle"></h3>
+  <div id="allTable"></div>
+ </div>
+ <div id="swift" hidden>
+  <h2>Prueba del extractor Swift en la selección</h2>
+  <p id="swiftSubtitle"></p>
+  <div id="swiftTable"></div>
+  <p id="swiftNote"></p>
+ </div>
+</section>
+<section>
+ <details id="criteria">
+  <summary>Cómo se decide si el candidato mejora a 641S</summary>
+  <p><strong>Qué se mide.</strong> T90 es el primer instante en que la recuperación del tejido llega al 90 % desde el inicio de la retirada. El lector puede observar 10 s y dar una cifra de hasta 8 s. En la simulación el tejido y la retirada ya están identificados.</p>
+  <p><strong>Qué se cuenta.</strong> El denominador de cobertura y aciertos incluye todas las recuperaciones de ese tramo, también las abstenciones. Los cambios se expresan en puntos porcentuales (pp). El error absoluto medio (MAE) se calcula sobre las cifras emitidas. El MAE común compara las mismas tomas. Una raya indica que no hay observaciones suficientes.</p>
+  <p><strong>Ganancias y pérdidas.</strong> Una cifra ganada es una medición donde 641S se abstuvo. También se puede ganar o perder un acierto al cambiar la cifra de una toma ya medida. Cada familia aparece bajo tres condiciones de luz y cámara. Sus tres respuestas cuentan en los cambios netos, pero se mantienen juntas al calcular incertidumbre.</p>
+  <p><strong>Alarmas.</strong> Una cifra en un control sin T90 es un falso positivo. Una cifra cuando la recuperación sigue pendiente a los 8 s es una anticipación. Cualquier alarma nueva frente a 641S descarta al candidato, aunque haya evitado otras.</p>
+  <p><strong>Comparación global.</strong> U2 resta los errores de los aciertos por cien recuperaciones y descuenta dos veces la suma de los porcentajes de falsos positivos y anticipaciones. Cada réplica y cámara recibe el mismo peso. Se exige mejorar el promedio global y el del grupo general, con más aciertos y al menos tantas cifras en este grupo.</p>
+  <p><strong>Precisión.</strong> En cada combinación de réplica y cámara, el aumento del MAE común debe ser de 5 ms o menos, tanto globalmente como en el grupo general. Cuando no hay cifras comunes en el conjunto global se exige conservar todas las anteriores y un MAE inferior a 0,50 s en las nuevas.</p>
+  <p id="bootstrap"></p>
+ </details>
+</section>
+<footer>Uso exclusivo de investigación. Estos resultados simulados no demuestran rendimiento en pacientes ni en un iPhone físico.</footer>
+</main>
+<script type="application/json" id="report">/*DATOS*/</script>
+<script>
+"use strict";
+const initial=JSON.parse(document.getElementById("report").textContent);
+const base="641S", confirm=initial.confirmation, adopted=initial.adopted?.lector;
+const id=k=>document.getElementById(k), txt=(k,s)=>id(k).textContent=s;
+const cameras=[...document.querySelectorAll("[data-scene]")];
+const fmt=(x,n=0)=>x==null?"—":x.toLocaleString("es-CL",{minimumFractionDigits:n,maximumFractionDigits:n});
+const signed=(x,n=0)=>x==null?"—":Math.abs(x)<0.5/(10**n)?fmt(0,n):(x>0?"+":"−")+fmt(Math.abs(x),n);
+const seconds=x=>x==null?"—":fmt(x,3)+" s";
+const pc=(a,n)=>n?fmt(100*a/n,1)+" %":"—";
+const counts=(a,n)=>fmt(a)+" / "+fmt(n);
+const label=(k,items)=>Object.hasOwn(items,k)?items[k]:k;
+const sum=(items,fn)=>items.reduce((total,x)=>total+fn(x),0);
+let active="base",D,V,aggregate,page;
+function start(second=false){
+ page=second?confirm:initial;
+ D=page.decision;V=page.views;
+ const reps=Object.keys(V), group=reps.includes("total")?"total":reps[0];
+ aggregate=V[group];active="base";
+ for(const k of ["model","origin","rep"])id(k).replaceChildren();
+ txt("version",confirm?"Capilar {{INICIO}}–{{FIN}}":"Capilar {{INICIO}}");
+ id("stage").hidden=!confirm;
+ txt("replication",!initial.orden.length||!adopted?"Análisis descriptivo · {{FIN}}":"Confirmación · {{FIN}}");
+ id("initial").setAttribute("aria-pressed",!second);
+ id("replication").setAttribute("aria-pressed",second);
+ const retained=adopted===base||!initial.orden.length;
+ txt("headline",retained?"Se conserva Capilar 641S":adopted?"Se adopta "+adopted:"La selección favorece a "+initial.decision.lector);
+ const info=!initial.orden.length?"Ningún candidato superó todos los requisitos en la selección.":!adopted?"La selección es provisional hasta completar la confirmación.":retained?"La prueba independiente no confirmó una mejora que permitiera cambiar de lector.":"El candidato superó la selección y la confirmación con familias simuladas distintas.";
+ txt("intro",info+" Puedes comparar también los candidatos descartados en la selección.");
+ txt("bootstrap","Los intervalos del 95 % usan "+fmt(page.samples)+" remuestreos en familias, conservando las tres cámaras juntas. Son descriptivos. No corrigen la selección entre candidatos ni las diferencias con videos reales.");
+ const choices=Object.keys(D.balance).filter(m=>m!==base).sort((a,b)=>initial.decision.balance[b]-initial.decision.balance[a]);
+ for(const m of choices.length?choices:[base]){
+  const state=m===adopted?"adoptado":page.orden.includes(m)?"supera la base":D.elegibles[m]?"sin ventaja":"descartado";
+  id("model").add(new Option(m+" · "+state,m));
+ }
+ id("model").value=[adopted,initial.decision.lector,page.orden[0]].find(m=>choices.includes(m))||choices[0]||base;
+ for(const [i,r] of reps.entries()){
+  const text=r==="total"?"Todas":("Réplica "+(i+(reps.includes("total")?0:1))+" · "+r);
+  id("rep").add(new Option(text,r));
+ }
+ id("rep").value=group;
+ for(const o of Object.keys(aggregate)){
+  id("origin").add(new Option(label(o,{total:"Todos",general:"General",otrasLuces:"Otras luces",copias:"Copias ópticas"}),o));
+ }
+ id("origin").value="general";id("range").value="todas";
+ draw();
+}
+function node(tag,s,cls=""){
+ const e=document.createElement(tag);
+ e.className=cls;e.textContent=s;return e;
+}
+function bar(rate,n){
+ const b=node("span","","bar"), track=node("span","","track"), fill=node("span","","fill");
+ fill.style.width=(n?100*rate/n:0)+"%";track.append(fill);
+ b.append(track,node("span",pc(rate,n)));return b;
+}
+function table(target,m,rows){
+ const t=document.createElement("table");
+ const head=t.createTHead().insertRow();
+ t.setAttribute("aria-label","Capilar 641S frente a "+m);
+ for(const s of ["Indicador","641S",m.length>8?"Candidato":m,"Cambio"]){
+  const h=node("th",s);h.scope="col";head.append(h);
+ }
+ const body=t.createTBody();
+ for(const [title,a,b,type,n] of rows){
+  const row=body.insertRow(),th=node("th",title);th.scope="row";row.append(th);
+  const pp=type==="rate", time=type==="time";
+  for(const x of [a,b]){
+   const td=node("td",pp?pc(x,n):time?seconds(x):fmt(x));
+   if(pp)td.append(node("small",counts(x,n)));
+   row.append(td);
+  }
+  const raw=a==null||b==null||(pp&&!n)?null:b-a;
+  const delta=raw==null?null:pp?100*raw/n:raw;
+  const digits=pp?1:time?3:0;
+  const tiny=delta!=null&&Math.abs(delta)<0.5/(10**digits);
+  const text=delta==null?"—":signed(delta,digits)+(pp?" pp":time?" s":"");
+  const better=pp;
+  row.append(node("td",text,!delta||tiny?"":(delta>0)===better?"good":"warn"));
+ }
+ id(target).replaceChildren(t);
+}
+const scores=(x,y)=>[
+ ["Cobertura",x.cifras,y.cifras,"rate",y.n],
+ ["Aciertos",x.estricto,y.estricto,"rate",y.n],
+ ["Error absoluto medio",x.mae,y.mae,"time"],
+ ["Error en "+fmt(y.comun)+" comunes",y.maeComun641S,y.maeComun,"time"]
+];
+function scoresU2(suffix,balance,interval,m){
+ const delta=balance[m]-balance[base],ci=interval[m];
+ txt("delta"+suffix,signed(delta,3));
+ id("delta"+suffix).className="delta"+(delta>0?" good":delta<0?" warn":"");
+ txt("interval"+suffix,ci?"IC 95 % de "+signed(ci[1],3)+" a "+signed(ci[2],3):"Sin intervalo suficiente");
+}
+function decision(m){
+ scoresU2("",D.balance,D.deltaU2IC95,m);
+ scoresU2("Gen",D.balanceGeneral,D.deltaU2GeneralIC95,m);
+ const reasons=D.vetos[m]||[], rejected=!D.elegibles[m];
+ id("status").className="status"+(rejected?" bad":"");
+ txt("status",m===base?"Referencia":rejected?"Descartado":m===adopted?"Adoptado":page.orden.includes(m)?"Supera la base":"Sin mejora global");
+ const why={{{VETO_PREVIO}}fpNuevo:"FP nuevos",anticipaNueva:"anticipaciones nuevas",maeComun:"aumento del error común",sinComunes:"pérdida de cifras o error en cifras nuevas",maeComunGeneral:"más de 5 ms de deterioro en el grupo general",u2General:"sin aumento de U2 general",aciertosGeneral:"sin aumento de aciertos en el grupo general",cifrasGeneral:"menos cifras en el grupo general"};
+ const causes=new Set(reasons.flatMap(x=>x.motivos.map(k=>label(k,why)+(x.condicion==="swift"?" en Swift":""))));
+ txt("reason",m===base?"Esta etapa solo incluye a 641S.":rejected?"Motivos · "+[...causes].join(", ")+".":"U2 global de "+fmt(D.balance[m],3)+" frente a "+fmt(D.balance[base],3)+" de 641S.");
+ const all=Object.values(aggregate.total).map(c=>c[m]);
+ const fp=sum(all,c=>c.fpNuevo), early=sum(all,c=>c.anticipaNueva);
+ const swift=page.swift?.[m];
+ id("risk").className=fp||early||swift?.fpNuevo||swift?.anticipaNueva?"warn":"";
+ id("risk").replaceChildren(node("span","Alarmas nuevas en todos los grupos · "));
+ id("risk").append(fmt(fp)+" falsos positivos y "+fmt(early)+" anticipaciones."+(swift?" En Swift se observaron "+fmt(swift.fpNuevo)+" y "+fmt(swift.anticipaNueva)+", respectivamente.":""));
+}
+function pulse(label,value,explanation,sign){
+ const item=node("article","");
+ item.append(node("h3",label),node("b",value,sign>0?"good":sign<0?"warn":""),node("small",explanation));
+ id("highlights").append(item);
+}
+function summary(m){
+ const cells=Object.values(aggregate.general), totals=cells.map(c=>c[m].tramos.todas);
+ const common=sum(totals,t=>t.comun);
+ const avg=key=>common?sum(totals,t=>t.comun*t[key])/common:null;
+ const previous=avg("maeComun641S"),current=avg("maeComun");
+ const n=sum(totals,t=>t.n);
+ txt("families",fmt(cells[0][base].familias)+" familias · Tres cámaras");
+ txt("explain","Los cambios frente a 641S reúnen "+fmt(n)+" observaciones de recuperación. Cada familia aparece tres veces. Los filtros de abajo solo cambian el detalle.");
+ id("highlights").replaceChildren();
+ const gains=sum(totals,t=>t.ganadas), losses=sum(totals,t=>t.perdidas);
+ const hits=sum(totals,t=>t.nuevosAciertos), missed=sum(totals,t=>t.aciertosPerdidos);
+ pulse("Cifras",signed(D.deltaCifrasGeneral[m]),fmt(gains)+" ganadas · "+fmt(losses)+" perdidas",gains-losses);
+ pulse("Aciertos",signed(D.deltaAciertosGeneral[m]),fmt(hits)+" ganados · "+fmt(missed)+" perdidos",hits-missed);
+ const ms=common?(current-previous)*1000:null;
+ pulse("Error en comunes",common?signed(ms,1)+" ms":"—",common?seconds(previous)+" → "+seconds(current)+" en "+fmt(common)+" tomas":"Sin cifras comunes",Math.abs(ms)<0.05?0:-ms);
+ for(const [title,metric,added,removed] of [["Falsos positivos","fp","fpNuevo","fpEvitado"],["Anticipaciones","anticipa","anticipaNueva","anticipaEvitada"]]){
+  const a=sum(cells,c=>c[base][metric]),b=sum(cells,c=>c[m][metric]),newCount=sum(cells,c=>c[m][added]);
+  pulse(title,fmt(a)+" → "+fmt(b),title==="Anticipaciones"?fmt(newCount)+" nuevas · "+fmt(sum(cells,c=>c[m][removed]))+" evitadas":fmt(newCount)+" nuevos · "+fmt(sum(cells,c=>c[m][removed]))+" evitados",newCount?-1:a-b);
+ }
+}
+function movement(title,gained,lost,n,suffix){
+ const p=node("p",""),track=node("span","","track");
+ for(const count of [gained,lost]){
+  const i=node("i","");i.style.width=(n?100*count/n:0)+"%";track.append(i);
+ }
+ p.append(node("b",title+" · "+signed(gained-lost)),track,node("span",fmt(gained)+" ganad"+suffix+" · "+fmt(lost)+" perdid"+suffix));
+ id("changes").append(p);
+}
+function alarms(a,b){
+ return [["FP en "+fmt(b.controles)+" controles",a.fp,b.fp,"alarm"],
+  ["Anticipaciones en "+fmt(b.tardios)+" pendientes",a.anticipa,b.anticipa,"alarm"]];
+}
+function alarmText(b){
+ return "FP · "+fmt(b.fp-b.fpNuevo)+" previos, "+fmt(b.fpNuevo)+" nuevos y "+fmt(b.fpEvitado)+" evitados. Anticipaciones · "+fmt(b.anticipaNueva)+" nuevas y "+fmt(b.anticipaEvitada)+" evitadas.";
+}
+function draw(){
+ const m=id("model").value, r=id("range").value;
+ decision(m);summary(m);txt("key",m);
+ const bank=V[id("rep").value][id("origin").value];
+ const a=bank[active][base],b=bank[active][m],x=a.tramos[r],y=b.tramos[r];
+ txt("scope",fmt(y.n)+" recuperaciones por cámara. Elige una cámara para ver el detalle.");
+ for(const btn of cameras){
+  const k=btn.dataset.scene, ref=bank[k][base],alt=bank[k][m],before=ref.tramos[r],after=alt.tramos[r];
+  btn.setAttribute("aria-pressed",k===active);
+  const line="FP · "+fmt(ref.fp)+" → "+fmt(alt.fp)+" · "+fmt(alt.fpNuevo)+(alt.fpNuevo===1?" nuevo":" nuevos");
+  btn.replaceChildren(btn.querySelector("b"),bar(before.estricto,before.n),bar(after.estricto,after.n),node("span",line,alt.fpNuevo?"fp warn":"fp"));
+  if(k===active)txt("detail",btn.querySelector("b").textContent+" · "+id("range").selectedOptions[0].text);
+ }
+ txt("counts",id("origin").selectedOptions[0].text+" · "+fmt(y.n)+" recuperaciones");
+ table("fullTable",m,[...scores(x,y),["Sin cifra",x.n-x.cifras,y.n-y.cifras,"miss"]]);
+ id("changes").replaceChildren();
+ movement("Cifras",y.ganadas,y.perdidas,y.n,"as");
+ movement("Aciertos",y.nuevosAciertos,y.aciertosPerdidos,y.n,"os");
+ table("controls",m,alarms(a,b));
+ id("events").className=b.fpNuevo+b.anticipaNueva?"warn":"";
+ txt("events",alarmText(b));
+ const global=V[id("rep").value].total[active];
+ id("all").hidden=id("origin").value==="total"&&r==="todas";
+ txt("allTitle","Todos los grupos y duraciones · "+fmt(global[m].tramos.todas.n)+" recuperaciones");
+ table("allTable",m,[...scores(global[base].tramos.todas,global[m].tramos.todas),...alarms(global[base],global[m])]);
+ const swift=page===initial&&initial.swift?.[m];
+ id("swift").hidden=!swift;
+ if(swift){
+  const old=initial.swift[base];
+  txt("swiftSubtitle",fmt(swift.secuencias)+" secuencias RGB simuladas, con "+fmt(swift.rechazosEntrada)+" rechazos de entrada. Se incluyen todas las tomas, sin aplicar los filtros del detalle.");
+  table("swiftTable",m,[...scores(old.tramos.todas,swift.tramos.todas),...alarms(old,swift)]);
+  txt("swiftNote",alarmText(swift));
+ }
+}
+for(const s of document.querySelectorAll("select"))s.addEventListener("change",draw);
+for(const b of cameras)b.addEventListener("click",()=>{active=b.dataset.scene;draw()});
+id("initial").addEventListener("click",()=>start(false));
+id("replication").addEventListener("click",()=>start(true));
+start(Boolean(confirm&&adopted&&initial.orden.length));
+</script>
+</body>
+</html>

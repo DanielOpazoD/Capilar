@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 42 · Pausas cerca del 90 %</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f3;color:#143337;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:980px;padding:22px;margin:auto}header,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-size:21px;font-weight:650;margin-bottom:16px;letter-spacing:-.6px}small{display:block;font-size:12px;letter-spacing:.09em;font-weight:700;text-transform:uppercase;color:#006e60}header small{color:#4c6667}section{background:#fff;border:1px solid #d7e1dc;border-radius:17px;padding:25px 28px;margin-bottom:15px}.hero{border:0;background:#113338;color:#fff;padding:29px}.hero small{color:#91edd0}.hero p{color:#d5e7e3;max-width:74ch}h1,h2,p{margin:0}h1{font-size:clamp(29px,4.4vw,42px);line-height:1.08;letter-spacing:-1.6px;margin:9px 0 14px}h2{font-size:23px;line-height:1.2;letter-spacing:-.6px;margin:6px 0 9px}p,footer{color:#4a6567}footer,.note{font-size:14px}.row{margin:14px 0}select{font:inherit;font-weight:560;font-size:14px;padding:9px 13px;border-radius:9px;border:1px solid #d7e1dc;color:#123236;background:#f4f7f5;max-width:100%}table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0 16px}td,th{padding:9px 10px;border-bottom:1px solid #d7e1dc}th{font-size:13px;color:#53696b;font-weight:560}tr>*:first-child{text-align:left;font-weight:620}tr.accent{background:#dff3ec;color:#005e53}tr.base{background:#eef3f3}.legend{justify-content:flex-start;font-size:14px;gap:20px}.legend span:before{display:inline-block;content:"";width:15px;height:4px;border-radius:5px;background:var(--c);margin:0 6px 3px 0}svg{width:100%;display:block;overflow:visible}strong{color:#103338}.callout{padding:14px 18px;border-radius:10px;border-left:3px solid #057663;background:#f2f7f5;color:#183e41;margin:11px 0;font-size:15px}.foot{padding-bottom:18px}details{border-top:1px solid #d7e1dc;margin-top:16px;padding-top:12px}summary{font-weight:600;cursor:pointer}details p{font-size:14px;margin-top:10px}
+@media(max-width:650px){main{padding:12px}section,.hero{padding:17px 13px}header{font-size:18px}small{font-size:10px}p{font-size:15px}table{font-size:13px}td,th{padding:8px 4px}th{font-size:11px}.legend{gap:10px;font-size:12px}.hide{display:none}.row{gap:6px}select{width:100%}}
+</style></head><body><main>
+<header>Capilar / 42 <small>Laboratorio · 16 dic 2026</small></header>
+<section class="hero"><small>Piloto · 72 manos · 180 videos simulados</small>
+<h1>¿El color volvió o se quedó en pausa?</h1>
+<p>En esta prueba, 41C y la regla combinada evitaron los cierres falsos. La combinación perdió una medición y mantuvo los mismos tres aciertos. Con estos resultados conservamos 41C como referencia.</p></section>
+<section><small>01 · Comparación</small><h2>Qué ocurre al exigir más evidencia</h2>
+<div class="row"><label for="scope">Tipo de recuperación</label><select id="scope"><option value="all">Todo el piloto</option><option value="parcial">Pausa por debajo del 90 %</option><option value="retoma">Pausa seguida de recuperación</option><option value="supera">Meseta por encima del 90 %</option><option value="normal">Relleno continuo</option><option value="control">Control sin blanqueamiento</option></select></div>
+<table><thead><tr><th>Regla</th><th>Válidas</th><th>Error<br>&lt; 0,50 s</th><th class="hide">Error<br>≥ 1 s</th><th>Media<br>absoluta</th><th>Falsos<br>cierres</th></tr></thead><tbody id="metrics"></tbody></table>
+<p id="den" class="note" aria-live="polite"></p>
+<p class="callout"><strong>El acierto adicional de Fable llegó tarde.</strong> En un video con T90 real de 6,10 s, esperó hasta el segundo 35 en lugar del 17. El error bajó de 0,66 a 0,31 s. Con un máximo de 4,5 s adicionales, Fable y 41C lograron dos aciertos cada uno.</p>
+<details><summary>Cómo se compararon las reglas</summary>
+<p>41C es el motor de referencia. Fable propuso seguir la tendencia del color durante cinco segundos. Astra incorporó un veto cuando discrepan los relojes y queda incertidumbre de color. La regla 42 combina las dos comprobaciones. También se midió el efecto de esperar al menos cinco segundos, pedir dos propuestas consecutivas y abstenerse siempre.</p>
+<p>Se cuenta el primer resultado de cada archivo. Un cierre sin recuperación o antes del T90 es falso. Se comparan 108 recuperaciones, 36 mesetas que no alcanzaron el 90 % y 36 controles. Las cifras válidas pueden tener errores grandes.</p></details></section>
+<section><small>02 · Prueba por mano</small><h2>Tres evoluciones con la misma cámara y luz</h2>
+<p>Dos grabaciones comienzan igual. Al terminar la pausa, una sigue detenida y otra vuelve a cambiar. En la tercera el color se estabiliza después de cruzar el 90 %.</p>
+<div class="row"><label for="hand">Explorar las 36 manos</label><select id="hand"></select></div>
+<div class="legend"><span style="--c:#bb4d32">Parcial</span><span style="--c:#007367">Se reanuda</span><span style="--c:#665aba">Supera el 90 %</span></div>
+<svg id="graph" role="img" aria-label="Porcentaje recuperado simulado, detalle del 75 al 100 %, frente a segundos del video"></svg>
+<p class="note">Se amplía el tramo del 75 al 100 % de recuperación programada. La zona sombreada indica la pausa compartida. Las curvas son la referencia de la simulación.</p>
+<table><thead><tr><th>Escena</th><th>T90 real</th><th>41C</th><th>Fable</th><th>42</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="note">Los tiempos se cuentan desde la retirada del dedo que presiona. El guion indica que el lector se abstuvo. En la primera fila el cruce nunca sucede.</p>
+<p class="callout" id="shared"></p>
+</section>
+<section><small>03 · Límite de la prueba</small><h2>Una etiqueta también puede equivocarse</h2>
+<p>41C y 42 indicaron «terminado» antes de tiempo o sin cruce real en cuatro videos cada uno. No emitieron una cifra falsa. En los 36 pares, ambos reconocieron la pausa en solo seis de los tramos compartidos.</p>
+<p style="margin-top:12px">En la escena problemática del estudio anterior, la propuesta de Fable sola no evitó el cierre. Al repetir esa misma mano en 48 condiciones, se observaron siete cierres falsos con 41C y seis con 42. Esas variantes se reservaron para desarrollo y no se suman al piloto.</p></section>
+<footer class="foot">Experimento de Astra y Claude Fable 5.2 · Resultados sintéticos sin validación clínica · Aplicaciones de Mac y iPhone sin cambios.</footer>
+</main><script>
+const D=__DATA__
+const $=id=>document.getElementById(id)
+const fmt=x=>x==null?'—':x.toFixed(2).replace('.',',')+' s'
+const methods={'41C':'41C','42F':'Fable','42A':'Astra','42':'42 combinada','espera':'Esperar 5 s','doble':'Dos visitas','ninguno':'Abstención'}
+function table(){
+ const d=D.rows[$('scope').value],a=d['42']
+ $('metrics').innerHTML=['41C','42F','42A','42','espera','doble','ninguno'].map(k=>{
+ const v=d[k];return '<tr class="'+(k==='42'?'accent':k==='41C'?'base':'')+'"><td>'+methods[k]+'</td><td>'+(v.positive?v.valid+' / '+v.positive:'—')+'</td><td>'+v.hits+'</td><td class="hide">'+v.severe+'</td><td>'+fmt(v.mae)+'</td><td>'+v.false+'</td></tr>'
+ }).join('')
+ $('den').textContent='Se incluyen '+a.files+' archivos, con '+a.positive+' cruces reales. El promedio solo incluye las cifras emitidas después del cruce.'
+}
+const names=['Parcial','Se reanuda','Supera 90 %']
+const colors=['#bb4d32','#007367','#665aba']
+const hand=$('hand')
+Object.entries(D.pairs).forEach(([k,r],i)=>hand.add(new Option('Mano '+(i+1)+' · '+r.plateau+' % · pausa de '+r.delay+' s',k)))
+function plot(){
+ const c=D.pairs[hand.value],a=[c.parcial,c.retoma,c.supera]
+ const svg=$('graph'),w=Math.max(260,svg.clientWidth),h=244
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ svg.setAttribute('height',h)
+ const x=t=>42+(w-63)*t/40,y=q=>20+(100-q)*(h-59)/25
+ let s='<rect x="'+x(c.begin)+'" y="20" width="'+(x(c.end)-x(c.begin))+'" height="'+(h-59)+'" fill="#e5efec"/>'
+ for(let q=75;q<=100;q+=5)s+='<path d="M42 '+y(q)+' H'+x(40)+'" stroke="'+(q===90?'#344a4a':'#dae5e0')+'" stroke-dasharray="'+(q===90?'5 4':'0')+'"/><text x="4" y="'+(y(q)+4)+'" font-size="12" fill="#526467">'+q+'%</text>'
+ for(let t=0;t<=40;t+=10)s+='<text x="'+x(t)+'" y="'+(h-12)+'" text-anchor="middle" font-size="12" fill="#526467">'+t+' s</text>'
+ for(const i of [2,1,0]){
+  const pts=a[i].points.map((v,j)=>v>=75?x(j/10)+','+y(v):'').join(' ')
+  s+='<polyline fill="none" stroke="'+colors[i]+'" points="'+pts+'" stroke-width="'+(i===1?3.4:2.5)+'" stroke-dasharray="'+(i===0?'6 4':'0')+'"/>'
+ }
+ svg.innerHTML=s
+ $('cases').innerHTML=a.map((r,i)=>'<tr><td>'+names[i]+'</td><td>'+(i?fmt(r.T):'Nunca')+'</td><td>'+fmt(r.a.time)+'</td><td>'+fmt(r.f.time)+'</td><td>'+fmt(r.b.time)+'</td></tr>').join('')
+ $('shared').textContent='Las dos primeras tomas coinciden hasta el segundo '+fmt(c.end).replace(' s','')+'. En todo el piloto se comprobaron '+D.rows.pairs.frames.toLocaleString('es-CL')+' cuadros idénticos. Los lectores tomaron las mismas decisiones durante el tramo común de cada par.'
+}
+$('scope').onchange=table
+hand.onchange=plot
+window.addEventListener('resize',plot)
+table()
+plot()
+</script></body></html>

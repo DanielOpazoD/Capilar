@@ -1,0 +1,18 @@
+# Capilar 420–424 · Evaluación fijada antes de leer los candidatos
+
+Se mantiene el T90, primer cruce del 90 % de recuperación en el pulpejo desde el comienzo de la retirada del operador. La ventana de observación sigue siendo retrospectiva de 9,90 s. Por debajo de ocho segundos se emite una cifra solo al confirmar el cruce. A partir de ocho se busca confirmar recuperación prolongada. El momento de confirmación se registra por separado del tiempo atribuido.
+
+## Hipótesis y pruebas
+
+1. **420.** Anclar el desplazamiento relativo en segundos respecto de siete mediante supervisión absoluta. Conservar el contraste de las diferencias entre velocidades, además de la distribución de T90. Comparar los errores de ambos en 96 escenas de tres velocidades, incluidas las abstenciones, y comparar cuánto varían al cambiar la forma.
+2. **421.** En los errores conocidos de 418, evaluar señales intermedias mediante clasificadores lineales y sustituciones entre gemelos en cada capa. Analizar qué información basta para invertir el orden. Estos diagnósticos usan solo desarrollo y no se ofrecen como un método aplicable a un video aislado.
+3. **422.** Comparar una penalización temporal de orden del déficit y un observador local compartido para trece zonas. Cuatro combinaciones, mismas cuatro semillas y observaciones, misma regla de selección. No escoger la red según el examen.
+4. **423.** Estimar el riesgo de error común con una lectura espacial ajena a las redes, y comprobar qué añade o quita junto con la incertidumbre del tiempo. Repetir la decisión sin el experto y sin la lectura directa del ancla. Examinar discrepancias pequeñas entre modelos en las falsas alarmas.
+5. **424.** Examen y réplica independientes por mano con las mismas familias del simulador. En cada serie, seis manos por banda y veinte variantes por mano. Conservar los intentos fallidos y las coincidencias visuales. Comparar por toma, estratificar por cinética, movimiento, iluminación y compresión. Se dispone de una sola grabación por decisión. Las etiquetas, los gemelos, el códec, la mano y la cohorte se usan únicamente fuera de la inferencia.
+
+Desarrollo hasta 418 inclusive. Las 48 manos de la prueba principal y las doce adicionales de velocidad quedan fuera de ajuste y selección. Se registran las huellas del motor y los criterios antes de calcular sus predicciones. Se mantiene intacta la reserva 2.1.5. El remuestreo de 10.000 réplicas se hace por manos completas, con estratos de banda y serie en el examen principal. Los intervalos son descriptivos del simulador.
+## Criterio para proponer un reemplazo
+
+El criterio principal de tiempo se evalúa en 6 a menos de 8 s. Se presentan aparte 2 a menos de 6 s, 6 a menos de 7 s, 7 a menos de 8 s y 8 a 8,5 s. Para un acierto se exige error absoluto menor de 0,5 s y lado correcto. Desde los 8 s cuenta como útil confirmar que es prolongado después del cruce. Toda respuesta en un control o antes del cruce cuenta como falsa alarma. Se cuentan también confusiones entre ambos lados.
+
+Frente a la base experimental 376 y a los lectores 412 y 418 se exige mayor cobertura de cifras y más aciertos en el tramo principal, menor error medio absoluto y que el error en las cifras comunes no empeore. Se exigen más respuestas útiles totales, al menos un prolongado correcto y no perder prolongados correctos frente a ninguno de los tres. Se verifica por archivo y por serie si aparece alguna falsa alarma o confusión de lado nueva frente a cualquier referencia desde 334R. Si ocurre, el candidato queda en investigación. Se informa por separado el cambio frente a 400 y 406. No se ajustará a partir de los resultados de estos dos bancos nuevos.

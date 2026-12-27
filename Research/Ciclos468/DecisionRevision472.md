@@ -1,0 +1,5 @@
+# Revisión experimental antes de leer las 16 manos adicionales
+
+En el examen principal la ampliación causó un FP en un control sin blanqueamiento. El reloj regional y la red espacial aceptaron el mismo cambio, mientras el detector temporal 464 puntuó el cruce en 0,224. La barrera de 8 s también dejó fuera cuatro recuperaciones reales. Por tanto se retira esa ampliación en 472T y se prueba una alternativa 472R. Estas decisiones son retrospectivas sobre las primeras 48 manos.
+
+472T ejecuta la ablación ya prevista sin apertura. Nunca puede emitir en un archivo rechazado por 466S. 472R exige además para toda nueva cifra el acuerdo de los dos detectores históricos de cruce y compatibilidad del reloj regional con la estimación de 464. La frontera se decide con dos de tres votos correlacionados. El tiempo combina un 50 % del histórico 464 y dos aportes del 25 % de las nuevas observaciones. No se reajustan pesos ni se usa la etiqueta o codificación del video. En la tercera muestra se mantienen los mismos criterios de mejora. Los resultados se informarán aunque empeoren. No se modifica la selección del ensayo principal.

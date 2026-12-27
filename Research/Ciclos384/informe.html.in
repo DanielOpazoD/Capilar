@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 388 · Probabilidad de recuperación</title>
+<style>
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#173745;background:#f2f5f4;--teal:#006b62;--line:#d8e3e2}
+*{box-sizing:border-box}body{margin:0}main,header{max-width:1080px;padding:0 24px;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:17px;border-bottom:1px solid var(--line)}header strong{font-size:19px;color:var(--teal)}
+h1,h2,p{margin:0 0 .65em}h1{font-size:clamp(30px,5vw,49px);letter-spacing:-.045em;line-height:1.11;margin-top:12px}h2{font-size:23px;letter-spacing:-.025em}h3{font-size:16px;margin:22px 0 10px}p,small,footer,label{color:#445e69}small,footer{font-size:13px}section{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}main{padding-block:30px}em{font-size:12px;font-style:normal;letter-spacing:.15em;color:var(--teal);font-weight:750}
+select,button{padding:10px 12px;background:white;color:inherit;border:1px solid #b3c9cc;font:inherit;font-size:14px;border-radius:8px;max-width:100%;cursor:pointer}button:hover,select:hover{background:#edf7f5}select{font-weight:550}.ctrl{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;align-items:center}label{max-width:100%;display:grid;gap:4px;font-size:13px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:13px 0 18px}.cards div{border-radius:11px;background:#edf6f4;padding:15px}.cards b{display:block;font-size:26px;color:var(--teal);font-variant-numeric:tabular-nums}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 9px;border-bottom:1px solid #e1e9e9}td:first-child,th:first-child{text-align:left}th{color:#46606d;font-size:13px}:is(#table,#alerts) tbody tr:last-child{background:#e0f3ef;font-weight:650}
+.note{margin:14px 0;padding:13px 15px;border-left:4px solid #5283ac;background:#eff5fb;font-size:15px}.flag{background:#fff5e8;border-color:#c27917}.plot{width:100%;margin:10px 0}.plot svg{display:block;width:100%}.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}.key b:before{content:"";display:inline-block;width:18px;height:3px;background:currentColor;vertical-align:middle;margin-right:5px}footer{margin:24px 0}#clip{max-width:100%}
+@media(max-width:720px){main,header{padding-inline:14px}section{padding:14px}.cards{grid-template-columns:repeat(2,1fr)}.cards div{padding:10px}.cards b{font-size:21px}h2{font-size:20px}.ctrl>*{min-width:0}.scroll:before{content:'Desliza para ver todas las columnas →';font-size:12px;color:#456377}td:first-child,th:first-child{position:sticky;left:0;background:#fff}:is(#table,#alerts) tbody tr:last-child td:first-child{background:#e0f3ef}#clip{width:100%}}
+#pairedRows button[aria-pressed=true]{background:#00685f;color:white}#pairedRows table{min-width:0}#pairedRows td,#pairedRows th{padding:8px}#pairedRows button{padding:8px;font-size:14px}
+#reading{margin-top:12px}.lead{font-size:16px;line-height:1.5;border-left:4px solid var(--teal);padding:7px 12px;background:#e4f3f1}
+</style><header><strong>Capilar 388</strong><small>Laboratorio · Simulación</small></header>
+<main><em>CICLOS 384–388</em><h1>¿Cuánta señal queda en el video?</h1>
+<p>Explora cómo cambia el T90 al contrastar la recuperación con distintas condiciones de iluminación. Los tiempos parten de la retirada del operador.</p>
+<p class="lead" id="intro"></p>
+<section><h2>De la señal a la decisión</h2>
+<p>La red combina la probabilidad de cruce con la precisión temporal que espera lograr. Comprueba cómo se comportan los videos al agruparlos por esa estimación.</p>
+<div id="reliability"></div>
+<small>La barra verde muestra el porcentaje de respuestas candidatas que habrían acertado. La marca oscura muestra lo previsto. El cálculo incluye perfiles rechazados por el lector. Se admiten respuestas de categoría a partir de 8 s.</small>
+</section>
+<div class="ctrl"><label>Prueba<select id="bank"><option value="principal">Principal · 40 manos</option><option value="estres">Luz descendente · 100 manos</option><option value="examen">Primera serie · 20 manos</option><option value="replica">Segunda serie · 20 manos</option></select></label>
+<label>Duración simulada<select id="range"><option value="slow">Desde 6 s</option><option value="target">De 6 a menos de 8 s</option><option value="late">8 s o más</option><option value="fast">Menos de 6 s</option><option value="all">Todas</option></select></label></div>
+<section><h2>388 frente a 376</h2><div class="cards" id="cards"></div><div class="scroll" id="table"></div>
+<p class="note" id="common"></p><small>Un acierto exige haber alcanzado el 90 %, un error menor de 0,5 s y clasificar correctamente respecto a 8 s. Para ≥8 s se admite comunicar solo la categoría. El error medio incluye las cifras internas disponibles. Las abstenciones quedan en el denominador de cobertura. Las cuatro variantes usan el mismo lector con redes entrenadas de forma distinta. La última fila combina las 16 redes.</small></section>
+<section><h2>Seguridad en toda la prueba seleccionada</h2><div id="alerts" class="scroll"></div><div id="decision" class="note flag"></div>
+<small>Las alarmas nuevas se cuentan archivo por archivo frente a 376. Una alarma puede ser una lectura de control o una confirmación antes del T90. Los errores de categoría se cuentan aparte. El criterio para cambiar de modelo también exige seguridad frente a 334R, 364, 370R y 382.</small></section>
+<section><h2>¿Dónde se equivocó?</h2>
+<p>En la segunda serie, 10 de las 11 cifras lentas se adelantaron al menos medio segundo. El error medio al localizar la retirada fue de 0,003 s. Las dos manos con más errores aportaron ocho de las once cifras.</p>
+<div class="ctrl"><button id="miss">Revisar un final adelantado</button><button id="alarm">Ver un falso cruce</button></div></section>
+<section id="trajectory"><h2>Revisar una trayectoria</h2><p>Se incluyen todas las duraciones del banco seleccionado. La referencia del simulador permite examinar errores incluso cuando el lector se abstuvo.</p>
+<div class="ctrl"><select id="subset" aria-label="Filtrar por decisión"></select><button id="next">Siguiente →</button></div>
+<div class="ctrl"><select id="clip" aria-label="Elegir video"></select><button id="zoom" aria-pressed="true">Ver curva completa</button></div>
+<div class="note" id="summary"></div><div id="chart" class="plot"></div><div id="legend" class="key"></div>
+<p id="reading"></p><div id="distribution"></div><small>La curva programada comienza en la retirada real del simulador. Las redes usan la retirada estimada. El gráfico las alinea con la misma escala de tiempo desde la retirada simulada. Las curvas representan estimaciones de color y el lector integra además relojes y controles de calidad. El primer cruce visual de cada línea puede diferir de la decisión.</small></section>
+<section><h2 id="pairedTitle"></h2>
+<div class="scroll" id="pairedRows"></div><p class="note" id="pairedNote"></p>
+<small>Pulsa el botón de una fila para comparar las curvas. Cada lector analiza una sola película. Este contraste posterior usa los pares del simulador y no interviene en la decisión.</small></section>
+<section><em>385 · Ensayo de compresión</em><h2>¿Queda alguna diferencia visible?</h2>
+<p>En estas 40 manos de desarrollo, dos versiones del mismo estímulo se recuperan o se detienen. Cada barra indica cuántos fotogramas permiten distinguir las dos versiones al usar ese nivel de compresión.</p>
+<label>Elegir mano<select id="codec"></select></label>
+<div id="survival" style="margin:20px 0"></div>
+<div class="note" id="collision"></div>
+<small>Una diferencia de píxeles puede provenir del propio codificador. El número de cuadros diferentes por sí solo no indica si se puede medir el T90.</small></section>
+<section><em>386 · Piloto de captura</em><h2>¿Qué pasa si la luz cambia?</h2>
+<p>En las 13 zonas de un parche simulado se añadió la misma deriva de +0,10 niveles de rojo menos verde. Cambia la señal de la zona de referencia para ver si descontarla ayuda.</p>
+<label>Deriva en la referencia al segundo 8<select id="witness">
+<option value="0.0">0,00 · Sin cambio</option><option value="0.1">+0,10 · Igual que el parche</option>
+<option value="0.2">+0,20 · El doble</option><option value="-0.1">−0,10 · Sentido opuesto</option></select></label>
+<div id="driftTable" class="scroll"></div><div class="note" id="driftResult"></div>
+<small>Se usaron ocho recuperaciones y ocho controles de un patrón sintético inmóvil con fases conocidas en macOS. La prueba corresponde al lector elemental del perfil a 10 Hz. No evalúa la red de 388 ni el sensor del teléfono.</small>
+</section><footer>Investigación sobre 840 intentos de 140 manos simuladas · Uso local sin conexión · Sin validación clínica</footer></main>
+<script>
+const data=__REPORT__;
+const $=id=>document.getElementById(id), labels={base:'334R',principal:'364',revisada:'370R',anterior:'376',previa:'382',normal:'Común',doble:'Dos velocidades',pares:'Pares',ambos:'Ambos',final:'388'};
+const ids=Object.keys(labels),fmt=(x,k=2)=>x==null?'—':Number(x).toFixed(k).replace('.',','),sec=x=>x==null?'—':fmt(x)+' s',frac=(x,n)=>n?x+' / '+n:'—';
+const tab=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const card=(t,v,w)=>'<div><small>'+t+'</small><b>'+v+'</b><small>376 · '+w+'</small></div>';
+function report(){
+ const u=data.info.tables.all, v=u.final, b=u.anterior;
+ $('intro').textContent=(data.gate.passed?'Se cumplieron los criterios de investigación. ':'Se mantiene 376 como referencia experimental. ')+
+ 'En los 840 intentos, los aciertos puntuales pasaron de '+b.joint+' a '+v.joint+' y las falsas alarmas de '+b.fp+' a '+v.fp+'. Se lograron '+v.valid+' cifras en '+v.n+' recuperaciones. Los controles sin cruce se evalúan por separado.';
+ $('reliability').innerHTML=data.info.forecast.all.bins.map((q,i)=>{
+  const y=q.n?q.success/q.n:0;
+  return '<div style="display:grid;grid-template-columns:80px 1fr 76px;align-items:center;margin:13px 0"><small>'+i*20+'–'+(i+1)*20+' %</small><div style="position:relative;background:#e4edee;height:13px;border-radius:4px"><div style="height:100%;width:'+y*100+'%;background:#008575;border-radius:4px"></div>'+(q.n?'<div title="Previsto '+fmt(q.forecast*100,1)+' %" style="position:absolute;top:-4px;width:3px;height:21px;background:#153545;left:'+q.forecast*100+'%"></div>':'')+'</div><small style="text-align:right">'+frac(q.success,q.n)+'</small></div>';
+ }).join('');
+}
+function optics(){
+ const rows=data.codec.sort((a,b)=>a.changed.crf28-b.changed.crf28);
+ $('codec').replaceChildren(...rows.map((v,i)=>new Option('Mano '+v.seed+' · '+sec(v.target)+' o '+fmt(100*v.limit,1)+' %',i)));
+ function update(){
+  const c=rows[$('codec').selectedIndex].changed,w=Math.max(1,c.rgb,c.crf17,c.crf28);
+  $('survival').innerHTML=[['Antes de H.264',c.rgb],['CRF 17',c.crf17],['CRF 28',c.crf28]].map(([label,n])=>'<div style="display:grid;grid-template-columns:108px 1fr 40px;align-items:center;margin:10px 0"><small>'+label+'</small><div style="background:#dfeaec;border-radius:4px"><div style="height:14px;background:#008575;border-radius:4px;width:'+n/w*100+'%"></div></div><strong style="text-align:right">'+n+'</strong></div>').join('');
+  $('collision').textContent=c.crf28?'Las dos versiones aún tienen diferencias después de codificarse.':'Al decodificar con CRF 28, las dos películas son idénticas píxel a píxel. En esas imágenes el desenlace es indistinguible.';
+ }
+ function witness(){
+  const k=$('witness').value, d=data.camera.witness[k];
+  $('driftTable').innerHTML=tab(['Criterio','Aciertos de 8','Falsos cruces de 8'],[['Restar la referencia',d.naiveWithinHalf,d.naiveFP],['Considerar ±0,10',d.withinHalf,d.falseCross]]);
+  $('driftResult').textContent='Queda una deriva de '+fmt(.1-Number(k))+' niveles. '+(k==='-0.1'?'Supera el margen supuesto. Vuelven a aparecer falsas alarmas.':'El margen cubre la deriva. Se emitieron '+d.point+' cifras entre las ocho recuperaciones.');
+ }
+ $('codec').onchange=update;$('witness').onchange=witness;update();witness();
+}
+optics();
+report();
+function results(){
+ const b=data.tables[$('bank').value],s=b[$('range').value],v=s.final,o=s.anterior;
+ $('cards').innerHTML=card('Cifras',frac(v.valid,v.n),frac(o.valid,o.n))+card('Aciertos puntuales',frac(v.joint,v.n),frac(o.joint,o.n))+card('Error absoluto',sec(v.mae),sec(o.mae))+card('Reconoce ≥8 s',frac(v.long,v.prolonged),frac(o.long,o.prolonged));
+ $('table').innerHTML=tab(['Lector','Cobertura puntual','Aciertos','Error medio','Error ≥1 s','Respuestas correctas¹'],ids.map(i=>{const m=s[i];return [labels[i],m.n?fmt(100*m.valid/m.n,1)+' %':'—',m.joint,sec(m.mae),m.large,frac(m.useful,m.n)]}));
+ const c=b.common.anterior;
+ $('common').textContent='¹ Incluye categorías prolongadas correctas. '+(v.n?'':'Este banco no contiene recuperaciones del tramo elegido. ')+(c.n?'En las '+c.n+' cifras comunes desde 6 s, el error medio pasó de '+sec(c.errors[0])+' a '+sec(c.errors[1])+'. ':'') + 'Para ese tramo, el balance de aciertos puntuales fue +'+c.plus_joint+' y −'+c.minus_joint+'.';
+ $('alerts').innerHTML=tab(['Lector','FP en controles','Anticipados','≥8 s subestimados','<8 s sobreestimados'],ids.map(i=>{const m=b.all[i];return [labels[i],frac(m.controlFP,m.controls),m.early,m.under,m.over]}));
+ const t=b.safety.anterior;
+ $('decision').textContent='Frente a 376, las falsas alarmas nuevas suman '+t.plus_fp+' y los errores de categoría nuevos suman '+(t.plus_over+t.plus_under)+'. '+(data.gate.passed?'El conjunto de pruebas cumplió los criterios experimentales.':'El conjunto de pruebas no cumplió todos los criterios para cambiar de base.');
+}
+const types={'Rellenos lentos recuperados':r=>+r.T>=6&&r.final.useful&&!r.anterior.useful,'Rellenos lentos sin lectura':r=>+r.T>=6&&!r.final_side,'Cambios respecto a 376':r=>r.final_side!==r.anterior_side||r.final_t!==r.anterior_t,'Errores frente a alguna referencia':r=>r.inherited.length>0,'Lecturas nuevas':r=>r.final_side&&!r.anterior_side,'Alarmas nuevas frente a 376':r=>r.final.fp&&!r.anterior.fp,'Nuevos aciertos':r=>r.final.useful&&!r.anterior.useful,'Aciertos perdidos':r=>!r.final.useful&&r.anterior.useful,'Falsas alarmas':r=>r.final.fp,'Abstenciones por contradicción':r=>r.anterior_side&&!r.final_side,'Errores de categoría':r=>r.final.under||r.final.over,'Prolongados':r=>+r.T>=8,'Todos':()=>true};
+let bank=[],cases=[],zoom=true;
+function init(){
+ results();const mode=$('bank').value;
+ bank=data.items.filter(r=>mode==='principal'?r.tag!=='estres':r.tag===mode);
+ $('subset').replaceChildren(...Object.entries(types).flatMap(([k,f])=>{let n=bank.filter(f).length;return n?[new Option(k+' · '+n,k)]:[]}));
+ select()
+}
+function select(){
+ cases=bank.filter(types[$('subset').value]);
+ $('clip').replaceChildren(...cases.map((r,i)=>new Option((i+1)+' · Mano '+r.seed+' · '+r.light+' · '+(r.T?sec(r.T):r.case),i)));plot()
+}
+function compareMatched(r){
+ const stress=r.tag==='estres';
+ const g=bank.filter(q=>q.group[0]===r.group[0]&&q.group[1]===r.group[1]);
+ $('pairedTitle').textContent=stress?'Misma mano · completo y detenido':'Mismo tejido · cuatro iluminaciones';
+ $('pairedRows').innerHTML=tab([stress?'Referencia':'Luz','Prob. de cruce','382','388'],g.map((q,i)=>{
+   const name=stress?(q.T?sec(q.T):'Se detuvo al '+fmt(q.limit*100,1)+' %'):q.light;
+   return ['<button type="button" aria-pressed="'+(q===r)+'" data-match="'+i+'">'+name+'</button>',
+    +q.valid?fmt(100*q.conjunto_event,1)+' %':'—',view(q,'previa'),view(q,'final')]
+ }));
+ $('pairedRows').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   $('subset').value='Todos';select();$('clip').value=cases.indexOf(g[+b.dataset.match]);plot()
+ });
+ const same=g.some(q=>q!==r&&q.sha===r.sha);
+ $('pairedNote').textContent=(same?'Dos desenlaces generaron archivos idénticos. ':'')+(r.inherited.length?'Este intento tiene un error que no cometieron '+r.inherited.map(k=>labels[k]).join(', ')+'. ': '')+(stress?'En '+data.paired.stress.all.conjunto.higher+' de '+data.paired.stress.all.conjunto.n+' pares con dos perfiles se asignó más probabilidad al video recuperado. En '+data.paired.stress.all.final.usefulOnly+' de los 100 pares se acertó en la recuperación y se rechazó el control.':'De '+data.paired.n+' trayectorias lentas, '+data.paired.decisions.final_any+' obtuvieron respuesta en alguna luz y '+data.paired.decisions.final_four+' en las cuatro.');
+}
+const view=(r,k)=>r[k+'_side']==='1'?'≥8 s':r[k+'_side']==='0'?'incierto':r[k+'_t']?sec(r[k+'_t']):'sin lectura';
+function plot(){
+ const r=cases[+$('clip').value];if(!r)return;
+ compareMatched(r);
+ $('summary').textContent='Simulador · '+(r.T?sec(r.T):r.case==='detenida'?'detención al '+fmt(r.limit*100,1)+' %':'sin recuperación')+'   /   376 · '+view(r,'anterior')+'   /   382 · '+view(r,'previa')+'   /   388 · '+view(r,'final');
+ $('reading').textContent='Decisión de 388 · '+r.decision+'. Lectura anterior · '+r.reason+'.';
+ $('legend').replaceChildren();
+ $('distribution').replaceChildren();
+ if(!r.series){$('chart').textContent='Seguimiento insuficiente para interpretar la curva.';return}
+ const w=Math.max(288,$('chart').clientWidth),h=248,lo=zoom?75:0,from=zoom?6:.5,x=t=>39+(w-65)*(t-from)/(9.75-from),y=p=>12+(h-45)*(100-p)/(100-lo);
+ const desc={target:['Simulador','#142e42'],prior:['Red de 382','#9a5500'],central:['Reloj común','#00776a'],multi:['Conjunto de 388','#6353b8']};
+ let s='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Porcentaje recuperado según tiempo desde la retirada"><defs><clipPath id="box"><rect x="38" y="8" width="'+(w-60)+'" height="'+(h-38)+'"/></clipPath></defs>';
+ for(const p of zoom?[75,80,85,90,95,100]:[0,25,50,75,90,100])s+='<text x="0" y="'+(y(p)+4)+'" font-size="11" fill="#526674">'+p+'%</text><path d="M38 '+y(p)+' H'+(w-20)+'" stroke="'+(p===90?'#d37516':'#dce5e6')+'" stroke-dasharray="'+(p===90?'6 4':'0')+'"/>';
+ for(const t of zoom?[6,7,8,9,9.75]:[.5,2,4,6,8,9.75])s+='<text x="'+x(t)+'" y="236" font-size="11" text-anchor="middle" fill="#526674">'+String(t).replace('.',',')+' s</text>';
+ for(const [k,[title,color]] of Object.entries(desc)){
+ s+='<polyline clip-path="url(#box)" stroke-linejoin="round" fill="none" stroke="'+color+'" stroke-width="'+(k==='target'?3:2)+'" points="'+r.series[k].map((v,i)=>x(.5+i*.25+(k==='target'?0:r.origin-r.start))+','+y(v)).join(' ')+'"/>';
+ $('legend').innerHTML+='<b style="color:'+color+'">'+title+'</b>'
+ }
+ $('chart').innerHTML=s+'</svg>';
+ const p=+r.conjunto_event,stop=+r.conjunto_stop;
+ const hist=r.density.map((v,i)=>'<div title="'+sec(.5+i*.25)+' · '+fmt(v*100,1)+' %" style="width:2.45%;background:#00776a;border-radius:2px 2px 0 0;height:'+Math.max(1,v*88/Math.max(...r.density))+'px"></div>').join('');
+ $('distribution').innerHTML='<h3>Estimaciones del modelo</h3><small>El acierto es una estimación para la mejor respuesta candidata, antes de decidir si hay suficiente información para emitirla.</small><div class="cards">'+cell2('Prob. de acierto',+r.conjunto_utility)+cell2('Curva doble',+r.conjunto_double)+cell2('Alcanzó T90',p)+cell2('Se detuvo',stop)+cell2('Sin recuperación',Math.max(0,1-stop-p))+'</div><h3>Tiempo estimado si hubo cruce</h3><div style="display:flex;align-items:flex-end;justify-content:space-between">'+hist+'</div><div class="row"><small>0,50 s</small><small>5 s</small><small>9,75 s</small></div><p class="note">Intervalo central del modelo al 90 % · '+sec(r.conjunto_low)+' a '+sec(r.conjunto_high)+'. Esta distribución supone que hubo recuperación. Si el lector se abstiene, el intervalo no constituye una medición.</p>';
+ function cell2(t,v){return '<div><small>'+t+'</small><b>'+fmt(v*100,1)+' %</b></div>'}
+}
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Ver curva completa':'Ampliar el final';$('zoom').setAttribute('aria-pressed',zoom);plot()};
+$('bank').onchange=init;$('range').onchange=results;$('subset').onchange=select;$('clip').onchange=plot;$('next').onclick=()=>{$('clip').selectedIndex=($('clip').selectedIndex+1)%cases.length;plot()};function jump(id,tag,condition){
+ $(id).onclick=()=>{
+  $('bank').value=tag;init();$('subset').value='Todos';select();
+  const index=cases.findIndex(condition);
+  if(index>=0){$('clip').selectedIndex=index;zoom=true;$('zoom').setAttribute('aria-pressed','true');$('zoom').textContent='Ver curva completa';plot();$('trajectory').scrollIntoView({block:'start'})}
+ }
+}
+jump('miss','replica',r=>r.seed==='30402014'&&+r.T>7&&r.final_t);
+jump('alarm','estres',r=>r.final.fp);
+window.onresize=plot;init()
+</script></html>

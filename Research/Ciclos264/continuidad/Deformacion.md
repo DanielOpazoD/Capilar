@@ -1,0 +1,5 @@
+# Control adicional de realismo
+
+En las 24 manos de la extensión ocurrió algo poco plausible. La textura inicial pasó la verificación en todos los cuadros visibles y en ninguno de los ocultos. En clips reales se perdieron cientos de cuadros. El generador inicial conserva con demasiada exactitud una textura rígida. Para someter esa premisa a prueba se añaden 16 manos de otro bloque (267401–267416), cuatro secuencias por mano y los mismos criterios de posición y sustitución. El algoritmo de seguimiento permanece sin cambios.
+
+Durante la recuperación se deforma la imagen alrededor del punto real con una expansión local que se relaja de forma gradual, cizallamiento, desenfoque variable y ruido de lectura. La posición central no cambia por la deformación. Esta perturbación en el plano de la imagen sirve para probar si el resultado perfecto dependía de la rigidez. No representa una calibración anatómica. Se comparan la verificación estricta y el enlace comprobado. No se modificarán reglas ni se promoverá una ruta de T90 con estos datos.

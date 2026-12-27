@@ -1,0 +1,6119 @@
+{
+ "173": {
+  "all": {
+   "metrics": {
+    "origin": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 100,
+     "large": 5,
+     "hit": 82,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.028752363728292783,
+     "mae": 0.2772014942557671,
+     "fpKeys": [
+      "2ee21162d2765b7776e9e2c5"
+     ]
+    },
+    "base": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 103,
+     "large": 4,
+     "hit": 88,
+     "fp": 1,
+     "early": 0,
+     "bias": 0.05413703343782001,
+     "mae": 0.25824085798342516,
+     "fpKeys": [
+      "2ee21162d2765b7776e9e2c5"
+     ]
+    },
+    "prev": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 108,
+     "large": 4,
+     "hit": 94,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.02224791390008605,
+     "mae": 0.2518986670522852,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 112,
+     "large": 2,
+     "hit": 100,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.031373011540660294,
+     "mae": 0.2563936672124444,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 100,
+     "large": 1,
+     "hit": 86,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.08851567184911102,
+     "mae": 0.2385733279574619,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 97,
+     "large": 0,
+     "hit": 88,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.10112848498485483,
+     "mae": 0.2250535670302045,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 99,
+     "large": 0,
+     "hit": 90,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.09308786509957792,
+     "mae": 0.22650465051113672,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 97,
+     "large": 0,
+     "hit": 87,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.11369245413176178,
+     "mae": 0.2306982555949726,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 98,
+     "large": 0,
+     "hit": 89,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.07757261756222418,
+     "mae": 0.20933499799985522,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 99,
+     "large": 1,
+     "hit": 88,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.09685625331759347,
+     "mae": 0.23093685449757048,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 384,
+     "controls": 576,
+     "valid": 100,
+     "large": 0,
+     "hit": 92,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.05085087223669989,
+     "mae": 0.2266266164000797,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 100,
+     "mae": 0.24639298759683576,
+     "hit": 88,
+     "large": 1
+    },
+    "previous": {
+     "n": 100,
+     "mae": 0.2465757517133222,
+     "hit": 90,
+     "large": 1
+    },
+    "selected": {
+     "n": 100,
+     "mae": 0.2266266164000797,
+     "hit": 92,
+     "large": 0
+    },
+    "posterior": {
+     "n": 100,
+     "mae": 0.2524533450758816,
+     "hit": 83,
+     "large": 1
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 757,
+    "Evidencia insuficiente frente a controles": 73,
+    "Cruce confirmado por la ruta 154": 97,
+    "Sin seguimiento o duración insuficiente": 30,
+    "Cruce corroborado por el nuevo modelo": 3
+   },
+   "changes": {
+    "base": {
+     "lost": {
+      "n": 17,
+      "prior": {
+       "positive": 17,
+       "controls": 0,
+       "valid": 17,
+       "large": 2,
+       "hit": 14,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.04611611722932722,
+       "mae": 0.29701219339191415,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 17,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Sin señal persistente de cruce": 1,
+       "Evidencia insuficiente frente a controles": 16
+      }
+     },
+     "kept": {
+      "n": 86,
+      "prior": {
+       "positive": 86,
+       "controls": 0,
+       "valid": 86,
+       "large": 2,
+       "hit": 74,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.07395451670923284,
+       "mae": 0.25057675679802616,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 86,
+       "controls": 0,
+       "valid": 86,
+       "large": 0,
+       "hit": 80,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.050391429740912784,
+       "mae": 0.21859274136061066,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 84,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     },
+     "added": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 12,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0536731618536778,
+       "mae": 0.27597756307110355,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 13,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "last": {
+     "lost": {
+      "n": 20,
+      "prior": {
+       "positive": 20,
+       "controls": 0,
+       "valid": 20,
+       "large": 1,
+       "hit": 16,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.062280459746973736,
+       "mae": 0.349082477002754,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 20,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Sin señal persistente de cruce": 1,
+       "Evidencia insuficiente frente a controles": 19
+      }
+     },
+     "kept": {
+      "n": 92,
+      "prior": {
+       "positive": 92,
+       "controls": 0,
+       "valid": 92,
+       "large": 1,
+       "hit": 84,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.051732461820580736,
+       "mae": 0.23624392595368143,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 92,
+       "controls": 0,
+       "valid": 92,
+       "large": 0,
+       "hit": 85,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.05577132021919886,
+       "mae": 0.21714756798923454,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 90,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     },
+     "added": {
+      "n": 8,
+      "prior": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 8,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.005734279562038286,
+       "mae": 0.3356356731247986,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 7,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 95,
+      "prior": {
+       "positive": 95,
+       "controls": 0,
+       "valid": 95,
+       "large": 0,
+       "hit": 83,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.10019840839181716,
+       "mae": 0.22819979813259259,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 95,
+       "controls": 0,
+       "valid": 95,
+       "large": 0,
+       "hit": 88,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.04349894648641517,
+       "mae": 0.21685583536178155,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 94,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.19053746149210946,
+       "mae": 0.41227145612774346,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 3,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     },
+     "lost": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1334563224623057,
+       "mae": 0.4356703946299788,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 5
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 95,
+      "prior": {
+       "positive": 95,
+       "controls": 0,
+       "valid": 95,
+       "large": 0,
+       "hit": 86,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.09800545856816738,
+       "mae": 0.2245394897092086,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 95,
+       "controls": 0,
+       "valid": 95,
+       "large": 0,
+       "hit": 89,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.038229548094985695,
+       "mae": 0.2115864369703521,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 95
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 0,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.2906560309292695,
+       "mae": 0.5123900255649035,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2,
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     },
+     "lost": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24947223977750888,
+       "mae": 0.24947223977750888,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 2
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 97,
+      "prior": {
+       "positive": 97,
+       "controls": 0,
+       "valid": 97,
+       "large": 0,
+       "hit": 87,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.11369245413176178,
+       "mae": 0.2306982555949726,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 97,
+       "controls": 0,
+       "valid": 97,
+       "large": 0,
+       "hit": 91,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.031726516313758314,
+       "mae": 0.21293862369868594,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 97
+      }
+     },
+     "added": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.6692050470784775,
+       "mae": 0.6692050470784775,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 97,
+      "prior": {
+       "positive": 97,
+       "controls": 0,
+       "valid": 97,
+       "large": 0,
+       "hit": 88,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.0767777968024299,
+       "mae": 0.209898552296119,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 97,
+       "controls": 0,
+       "valid": 97,
+       "large": 0,
+       "hit": 91,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.031726516313758314,
+       "mae": 0.21293862369868594,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 97
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.15467023126227009,
+       "mae": 0.15467023126227009,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     },
+     "added": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.6692050470784775,
+       "mae": 0.6692050470784775,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 99,
+      "prior": {
+       "positive": 99,
+       "controls": 0,
+       "valid": 99,
+       "large": 1,
+       "hit": 88,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.09685625331759347,
+       "mae": 0.23093685449757048,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 99,
+       "controls": 0,
+       "valid": 99,
+       "large": 0,
+       "hit": 92,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.04203408631753943,
+       "mae": 0.2195853430482261,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 97,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.9237126782335845,
+       "mae": 0.9237126782335845,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.046875,
+      0.033854166666666664,
+      10000
+     ],
+     "yield": [
+      -0.028645833333333332,
+      0.052083333333333336,
+      10000
+     ],
+     "precision": [
+      -0.012064022933588214,
+      0.15307017543859658,
+      10000
+     ],
+     "mae": [
+      -0.09433161580235261,
+      0.023910565379898163,
+      10000
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.06510416666666667,
+      0.0026041666666666665,
+      10000
+     ],
+     "yield": [
+      -0.052083333333333336,
+      0.010416666666666666,
+      10000
+     ],
+     "precision": [
+      -0.01579163248564397,
+      0.07724380074610482,
+      10000
+     ],
+     "mae": [
+      -0.07666456769280389,
+      0.011519331683250367,
+      10000
+     ]
+    },
+    "reference": {
+     "coverage": [
+      -0.015625,
+      0.015625,
+      10000
+     ],
+     "yield": [
+      -0.0026041666666666665,
+      0.036458333333333336,
+      10000
+     ],
+     "precision": [
+      0.011761761761761802,
+      0.1123650239506373,
+      10000
+     ],
+     "mae": [
+      -0.049318231766662335,
+      0.024296205350274463,
+      10000
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      -0.0078125,
+      0.0234375,
+      10000
+     ],
+     "yield": [
+      -0.005208333333333333,
+      0.026041666666666668,
+      10000
+     ],
+     "precision": [
+      -0.031101148781171206,
+      0.0561979648473635,
+      10000
+     ],
+     "mae": [
+      -0.027076712704631883,
+      0.03385637644142728,
+      10000
+     ]
+    },
+    "prior154": {
+     "coverage": [
+      0.0,
+      0.018229166666666668,
+      10000
+     ],
+     "yield": [
+      0.0026041666666666665,
+      0.028645833333333332,
+      10000
+     ],
+     "precision": [
+      -0.028448275862068995,
+      0.07980177717019821,
+      10000
+     ],
+     "mae": [
+      -0.038114445247045076,
+      0.032454236080830534,
+      10000
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      -0.005208333333333333,
+      0.015625,
+      10000
+     ],
+     "yield": [
+      -0.0026041666666666665,
+      0.0234375,
+      10000
+     ],
+     "precision": [
+      -0.035769230769230775,
+      0.06671055518981783,
+      10000
+     ],
+     "mae": [
+      -0.009657614043336926,
+      0.048235997036960354,
+      10000
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      0.0,
+      0.0078125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0234375,
+      10000
+     ],
+     "precision": [
+      -0.012645249487354793,
+      0.08486842105263159,
+      10000
+     ],
+     "mae": [
+      -0.030405911414966125,
+      0.02215895175895871,
+      10000
+     ]
+    }
+   }
+  },
+  "middle": {
+   "metrics": {
+    "origin": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 10,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.10202760848752898,
+     "mae": 0.24118054889359933,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 10,
+     "large": 0,
+     "hit": 10,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.11899040571043348,
+     "mae": 0.2241713857924439,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 10,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1814180881726469,
+     "mae": 0.27460365575229784,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 10,
+     "large": 0,
+     "hit": 9,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.17269446861706275,
+     "mae": 0.3362360245622648,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 8,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.11564628750892825,
+     "mae": 0.3136227510907784,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 8,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.12411572294943907,
+     "mae": 0.3061865106435585,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 9,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1310954282386311,
+     "mae": 0.2929361284111817,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 9,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.09584424876269813,
+     "mae": 0.2921638523510498,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 9,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.12337658043484427,
+     "mae": 0.2973162733610878,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 9,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.12332067518813962,
+     "mae": 0.306755336069577,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 9,
+     "large": 0,
+     "hit": 8,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1891956201907577,
+     "mae": 0.2843344300018239,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 9,
+     "mae": 0.2921638523510498,
+     "hit": 8,
+     "large": 0
+    },
+    "previous": {
+     "n": 9,
+     "mae": 0.34770068446923275,
+     "hit": 8,
+     "large": 0
+    },
+    "selected": {
+     "n": 9,
+     "mae": 0.2843344300018239,
+     "hit": 8,
+     "large": 0
+    },
+    "posterior": {
+     "n": 9,
+     "mae": 0.2474765346405501,
+     "hit": 8,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "Cruce confirmado por la ruta 154": 9,
+    "Sin señal persistente de cruce": 40,
+    "Evidencia insuficiente frente a controles": 9,
+    "Sin seguimiento o duración insuficiente": 6
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 9,
+      "prior": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 9,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.14677252004982488,
+       "mae": 0.23451835939781665,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1891956201907577,
+       "mae": 0.2843344300018239,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 9
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.13104862334408907,
+       "mae": 0.13104862334408907,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 9,
+      "prior": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.21777764128557564,
+       "mae": 0.34770068446923275,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1891956201907577,
+       "mae": 0.2843344300018239,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 9
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.2330540853995533,
+       "mae": 0.2330540853995533,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    },
+    "reference": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.2375927125745072,
+       "mae": 0.2375927125745072,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     },
+     "kept": {
+      "n": 8,
+      "prior": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 8,
+       "large": 0,
+       "hit": 6,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.11564628750892825,
+       "mae": 0.3136227510907784,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 8,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.183145983642789,
+       "mae": 0.2901771446802385,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 8
+      }
+     }
+    },
+    "prior148": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.2375927125745072,
+       "mae": 0.2375927125745072,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     },
+     "kept": {
+      "n": 8,
+      "prior": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 8,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12411572294943907,
+       "mae": 0.3061865106435585,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 8,
+       "controls": 0,
+       "valid": 8,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.183145983642789,
+       "mae": 0.2901771446802385,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 8
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 9,
+      "prior": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09584424876269813,
+       "mae": 0.2921638523510498,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1891956201907577,
+       "mae": 0.2843344300018239,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 9
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 9,
+      "prior": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12337658043484427,
+       "mae": 0.2973162733610878,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1891956201907577,
+       "mae": 0.2843344300018239,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 9
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 9,
+      "prior": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12332067518813962,
+       "mae": 0.306755336069577,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 9,
+       "controls": 0,
+       "valid": 9,
+       "large": 0,
+       "hit": 8,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.1891956201907577,
+       "mae": 0.2843344300018239,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 9
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.046875,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.078125,
+      0.0,
+      10000
+     ],
+     "precision": [
+      -0.5,
+      0.0,
+      9992
+     ],
+     "mae": [
+      -0.00142416112719157,
+      0.1418968084330251,
+      9992
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.046875,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.046875,
+      0.0,
+      10000
+     ],
+     "precision": [
+      -0.0714285714285714,
+      0.0,
+      9992
+     ],
+     "mae": [
+      -0.09241302598954151,
+      -0.028442173936076287,
+      9992
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.078125,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.5,
+      9992
+     ],
+     "mae": [
+      -0.14180438727440947,
+      0.05164060329906134,
+      9992
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.08333333333333337,
+      9992
+     ],
+     "mae": [
+      -0.11451132617084969,
+      0.04442172332847616,
+      9992
+     ]
+    },
+    "prior154": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9992
+     ],
+     "mae": [
+      -0.17391110768456478,
+      0.07478279919598699,
+      9992
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9992
+     ],
+     "mae": [
+      -0.14181134625531322,
+      0.05787171624402826,
+      9992
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      9992
+     ],
+     "mae": [
+      -0.16204746029030026,
+      0.04736800773848454,
+      9992
+     ]
+    }
+   }
+  },
+  "tail": {
+   "metrics": {
+    "origin": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.15673647754293896,
+     "mae": 0.15673647754293896,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.2659034242599203,
+     "mae": 0.2659034242599203,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 3,
+     "large": 1,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.6489847783172363,
+     "mae": 0.6489847783172363,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 4,
+     "large": 1,
+     "hit": 3,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.6296613769771775,
+     "mae": 0.6296613769771775,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 2,
+     "large": 1,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.7114083963653557,
+     "mae": 0.7114083963653557,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.4068313281205356,
+     "mae": 0.4068313281205356,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.4314613522743951,
+     "mae": 0.4314613522743951,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.41429692281856134,
+     "mae": 0.41429692281856134,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.4465561512147911,
+     "mae": 0.4465561512147911,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 64,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.3167422740145778,
+     "mae": 0.3167422740145778,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 1,
+     "mae": 0.4314613522743951,
+     "hit": 1,
+     "large": 0
+    },
+    "previous": {
+     "n": 1,
+     "mae": 0.3612497080051824,
+     "hit": 1,
+     "large": 0
+    },
+    "selected": {
+     "n": 1,
+     "mae": 0.3167422740145778,
+     "hit": 1,
+     "large": 0
+    },
+    "posterior": {
+     "n": 1,
+     "mae": 0.3015524276704511,
+     "hit": 1,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 57,
+    "Evidencia insuficiente frente a controles": 6,
+    "Cruce confirmado por la ruta 154": 1
+   },
+   "changes": {
+    "base": {
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.23436740383491284,
+       "mae": 0.23436740383491284,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     },
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.2974394446849278,
+       "mae": 0.2974394446849278,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "last": {
+     "lost": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.7191319333011759,
+       "mae": 0.7191319333011759,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 3
+      }
+     },
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3612497080051824,
+       "mae": 0.3612497080051824,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "reference": {
+     "lost": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 1,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.7114083963653557,
+       "mae": 0.7114083963653557,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 2
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior148": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.4314613522743951,
+       "mae": 0.4314613522743951,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.41429692281856134,
+       "mae": 0.41429692281856134,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.4465561512147911,
+       "mae": 0.4465561512147911,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3167422740145778,
+       "mae": 0.3167422740145778,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.046875,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.046875,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6392
+     ],
+     "mae": [
+      0.05083884975465747,
+      0.05083884975465747,
+      6392
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.109375,
+      0.0,
+      10000
+     ],
+     "yield": [
+      -0.078125,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.5,
+      6392
+     ],
+     "mae": [
+      -0.635920442967095,
+      0.010082237041895592,
+      6392
+     ]
+    },
+    "reference": {
+     "coverage": [
+      -0.0625,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      -0.046875,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      0.0,
+      1.0,
+      5533
+     ],
+     "mae": [
+      -1.04797535574406,
+      0.25864311104250426,
+      5533
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.046875,
+      10000
+     ],
+     "precision": null,
+     "mae": null
+    },
+    "prior154": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6392
+     ],
+     "mae": [
+      -0.11471907825981731,
+      -0.11471907825981731,
+      6392
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6392
+     ],
+     "mae": [
+      -0.09755464880398357,
+      -0.09755464880398357,
+      6392
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6392
+     ],
+     "mae": [
+      -0.1298138772002133,
+      -0.1298138772002133,
+      6392
+     ]
+    }
+   }
+  },
+  "losses": []
+ },
+ "deriva": {
+  "all": {
+   "metrics": {
+    "origin": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 6,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.13004260584878047,
+     "mae": 0.2020161985868653,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.24463461275315332,
+     "mae": 0.26428982686264657,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.12088550144649764,
+     "mae": 0.16027624290740977,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.06827974431010185,
+     "mae": 0.18288661577076645,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 4,
+     "large": 0,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.03321337081272202,
+     "mae": 0.08258842836981439,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 5,
+     "large": 0,
+     "hit": 4,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.14303563722336374,
+     "mae": 0.15802226963414814,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 6,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.08878991972289743,
+     "mae": 0.171812757822765,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.05184171352661566,
+     "mae": 0.18102727775435262,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.02941384965311197,
+     "mae": 0.16456013658811738,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 7,
+     "large": 0,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.029114909673713614,
+     "mae": 0.18102161481726384,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 96,
+     "controls": 96,
+     "valid": 8,
+     "large": 1,
+     "hit": 7,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.24159470796330074,
+     "mae": 0.4120659287369628,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 8,
+     "mae": 0.41383658424972714,
+     "hit": 7,
+     "large": 1
+    },
+    "previous": {
+     "n": 8,
+     "mae": 0.4455303299881952,
+     "hit": 6,
+     "large": 1
+    },
+    "selected": {
+     "n": 8,
+     "mae": 0.4120659287369628,
+     "hit": 7,
+     "large": 1
+    },
+    "posterior": {
+     "n": 8,
+     "mae": 0.40400079056986715,
+     "hit": 7,
+     "large": 1
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 158,
+    "Evidencia insuficiente frente a controles": 18,
+    "Cruce confirmado por la ruta 154": 7,
+    "Cruce corroborado por el nuevo modelo": 1,
+    "Sin seguimiento o duración insuficiente": 8
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 7,
+      "prior": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 6,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24463461275315332,
+       "mae": 0.26428982686264657,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.007454348393989666,
+       "mae": 0.2022786007067463,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 7
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 1.8805772249484782,
+       "mae": 1.8805772249484782,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 7,
+      "prior": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 6,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.06827974431010185,
+       "mae": 0.18288661577076645,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.007454348393989666,
+       "mae": 0.2022786007067463,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 7
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 1.8805772249484782,
+       "mae": 1.8805772249484782,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "reference": {
+     "kept": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.03321337081272202,
+       "mae": 0.08258842836981439,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.006041842029467448,
+       "mae": 0.11364420822395638,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 4
+      }
+     },
+     "added": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 1,
+       "hit": 3,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.477147573897134,
+       "mae": 0.7104876492499692,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 3,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 0,
+       "hit": 4,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.14303563722336374,
+       "mae": 0.15802226963414814,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 0,
+       "hit": 5,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.08237797940920615,
+       "mae": 0.1684598723647973,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 5
+      }
+     },
+     "added": {
+      "n": 3,
+      "prior": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 3,
+       "controls": 0,
+       "valid": 3,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.5069559222201251,
+       "mae": 0.818076022690572,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 7,
+      "prior": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.05184171352661566,
+       "mae": 0.18102727775435262,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.007454348393989666,
+       "mae": 0.2022786007067463,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 7
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 1.8805772249484782,
+       "mae": 1.8805772249484782,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 7,
+      "prior": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.02941384965311197,
+       "mae": 0.16456013658811738,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.007454348393989666,
+       "mae": 0.2022786007067463,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 7
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 1.8805772249484782,
+       "mae": 1.8805772249484782,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 7,
+      "prior": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.029114909673713614,
+       "mae": 0.18102161481726384,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 7,
+       "controls": 0,
+       "valid": 7,
+       "large": 0,
+       "hit": 7,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.007454348393989666,
+       "mae": 0.2022786007067463,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 7
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 1,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 1.8805772249484782,
+       "mae": 1.8805772249484782,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "precision": [
+      -0.5,
+      0.33333333333333337,
+      9841
+     ],
+     "mae": [
+      -0.17889128476620383,
+      0.8691859260700466,
+      9841
+     ]
+    },
+    "last": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "precision": [
+      -0.5,
+      0.33333333333333337,
+      9841
+     ],
+     "mae": [
+      -0.046794519324981326,
+      0.8850586141440004,
+      9841
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.08333333333333333,
+      10000
+     ],
+     "precision": [
+      -0.4285714285714286,
+      0.0,
+      8711
+     ],
+     "mae": [
+      0.031055779854141985,
+      0.8441685220315741,
+      8711
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.07291666666666667,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.08333333333333333,
+      10000
+     ],
+     "precision": [
+      -0.4,
+      1.0,
+      9540
+     ],
+     "mae": [
+      -0.1601976868759995,
+      0.7987594748825114,
+      9540
+     ]
+    },
+    "prior154": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      -0.5,
+      0.0,
+      9841
+     ],
+     "mae": [
+      -0.01686021029171253,
+      0.7996737948488679,
+      9841
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      -0.5,
+      0.0,
+      9841
+     ],
+     "mae": [
+      0.015937156388117657,
+      0.8194529876879613,
+      9841
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      0.0,
+      0.03125,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      -0.5,
+      0.0,
+      9841
+     ],
+     "mae": [
+      0.0016071273307478595,
+      0.794292986943717,
+      9841
+     ]
+    }
+   }
+  },
+  "middle": {
+   "metrics": {
+    "origin": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.36387584522757077,
+     "mae": 0.36387584522757077,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.47071496271994295,
+     "mae": 0.47071496271994295,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.38075271123748733,
+     "mae": 0.38075271123748733,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.35099403753207836,
+     "mae": 0.35099403753207836,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.501544386134352,
+     "mae": 0.501544386134352,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.3305044952001954,
+     "mae": 0.3305044952001954,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.28405761284354547,
+     "mae": 0.28405761284354547,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.2239775249730931,
+     "mae": 0.2239775249730931,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.2581983061507729,
+     "mae": 0.2581983061507729,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 2,
+     "large": 0,
+     "hit": 2,
+     "fp": 0,
+     "early": 0,
+     "bias": 0.24734661067286412,
+     "mae": 0.24734661067286412,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 2,
+     "mae": 0.28405761284354547,
+     "hit": 2,
+     "large": 0
+    },
+    "previous": {
+     "n": 2,
+     "mae": 0.35099403753207836,
+     "hit": 1,
+     "large": 0
+    },
+    "selected": {
+     "n": 2,
+     "mae": 0.24734661067286412,
+     "hit": 2,
+     "large": 0
+    },
+    "posterior": {
+     "n": 2,
+     "mae": 0.10837698531819973,
+     "hit": 2,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 25,
+    "Evidencia insuficiente frente a controles": 5,
+    "Cruce confirmado por la ruta 154": 2
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.47071496271994295,
+       "mae": 0.47071496271994295,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24734661067286412,
+       "mae": 0.24734661067286412,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.35099403753207836,
+       "mae": 0.35099403753207836,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24734661067286412,
+       "mae": 0.24734661067286412,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2
+      }
+     }
+    },
+    "reference": {
+     "added": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24734661067286412,
+       "mae": 0.24734661067286412,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2
+      }
+     }
+    },
+    "prior148": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.501544386134352,
+       "mae": 0.501544386134352,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.38772252892816095,
+       "mae": 0.38772252892816095,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     },
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.10697069241756729,
+       "mae": 0.10697069241756729,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.28405761284354547,
+       "mae": 0.28405761284354547,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24734661067286412,
+       "mae": 0.24734661067286412,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.2239775249730931,
+       "mae": 0.2239775249730931,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24734661067286412,
+       "mae": 0.24734661067286412,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 2,
+      "prior": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.2581983061507729,
+       "mae": 0.2581983061507729,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 2,
+       "controls": 0,
+       "valid": 2,
+       "large": 0,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.24734661067286412,
+       "mae": 0.24734661067286412,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 2
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "precision": [
+      0.5,
+      0.5,
+      6390
+     ],
+     "mae": [
+      -0.22336835204707883,
+      -0.22336835204707883,
+      6390
+     ]
+    },
+    "last": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "precision": [
+      0.5,
+      0.5,
+      6390
+     ],
+     "mae": [
+      -0.10364742685921424,
+      -0.10364742685921424,
+      6390
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.1875,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.1875,
+      10000
+     ],
+     "precision": null,
+     "mae": null
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.1875,
+      10000
+     ],
+     "precision": [
+      1.0,
+      1.0,
+      6390
+     ],
+     "mae": [
+      -0.2541977754614879,
+      -0.2541977754614879,
+      6390
+     ]
+    },
+    "prior154": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6390
+     ],
+     "mae": [
+      -0.03671100217068135,
+      -0.03671100217068135,
+      6390
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6390
+     ],
+     "mae": [
+      0.02336908569977103,
+      0.02336908569977103,
+      6390
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6390
+     ],
+     "mae": [
+      -0.010851695477908763,
+      -0.010851695477908763,
+      6390
+     ]
+    }
+   }
+  },
+  "tail": {
+   "metrics": {
+    "origin": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1358284556754512,
+     "mae": 0.1358284556754512,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.0687932493832264,
+     "mae": 0.0687932493832264,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.0439043385939506,
+     "mae": 0.0439043385939506,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.28857007368307386,
+     "mae": 0.28857007368307386,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.2531133523225755,
+     "mae": 0.2531133523225755,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.3739548929782064,
+     "mae": 0.3739548929782064,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.3952385104383467,
+     "mae": 0.3952385104383467,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.40227695031571997,
+     "mae": 0.40227695031571997,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 32,
+     "controls": 0,
+     "valid": 1,
+     "large": 0,
+     "hit": 1,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.46668015070567037,
+     "mae": 0.46668015070567037,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 1,
+     "mae": 0.3739548929782064,
+     "hit": 1,
+     "large": 0
+    },
+    "previous": {
+     "n": 1,
+     "mae": 0.28857007368307386,
+     "hit": 1,
+     "large": 0
+    },
+    "selected": {
+     "n": 1,
+     "mae": 0.46668015070567037,
+     "hit": 1,
+     "large": 0
+    },
+    "posterior": {
+     "n": 1,
+     "mae": 0.3905440278717762,
+     "hit": 1,
+     "large": 0
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 26,
+    "Evidencia insuficiente frente a controles": 3,
+    "Cruce confirmado por la ruta 154": 1,
+    "Sin seguimiento o duración insuficiente": 2
+   },
+   "changes": {
+    "base": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0687932493832264,
+       "mae": 0.0687932493832264,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "last": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.28857007368307386,
+       "mae": 0.28857007368307386,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "reference": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior148": {
+     "added": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3739548929782064,
+       "mae": 0.3739548929782064,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.3952385104383467,
+       "mae": 0.3952385104383467,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.40227695031571997,
+       "mae": 0.40227695031571997,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.46668015070567037,
+       "mae": 0.46668015070567037,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6487
+     ],
+     "mae": [
+      0.397886901322444,
+      0.397886901322444,
+      6487
+     ]
+    },
+    "last": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6487
+     ],
+     "mae": [
+      0.1781100770225965,
+      0.1781100770225965,
+      6487
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "precision": null,
+     "mae": null
+    },
+    "prior148": {
+     "coverage": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.09375,
+      10000
+     ],
+     "precision": null,
+     "mae": null
+    },
+    "prior154": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6487
+     ],
+     "mae": [
+      0.09272525772746398,
+      0.09272525772746398,
+      6487
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6487
+     ],
+     "mae": [
+      0.07144164026732369,
+      0.07144164026732369,
+      6487
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "yield": [
+      0.0,
+      0.0,
+      10000
+     ],
+     "precision": [
+      0.0,
+      0.0,
+      6487
+     ],
+     "mae": [
+      0.0644032003899504,
+      0.0644032003899504,
+      6487
+     ]
+    }
+   }
+  },
+  "losses": [
+   {
+    "seed": 8200015,
+    "slot": 0,
+    "t": 5.254675660324214,
+    "observed": 7.135252885272692,
+    "reason": "Cruce corroborado por el nuevo modelo",
+    "false": false
+   }
+  ]
+ },
+ "estres": {
+  "all": {
+   "metrics": {
+    "origin": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 52,
+     "large": 1,
+     "hit": 44,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.040217726241393977,
+     "mae": 0.32956006050523456,
+     "fpKeys": [
+      "9809eb2d754d15c248988676"
+     ]
+    },
+    "base": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 61,
+     "large": 2,
+     "hit": 53,
+     "fp": 1,
+     "early": 0,
+     "bias": -0.022667975461798166,
+     "mae": 0.2832940356246145,
+     "fpKeys": [
+      "9809eb2d754d15c248988676"
+     ]
+    },
+    "prev": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 60,
+     "large": 1,
+     "hit": 50,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.10855344055899802,
+     "mae": 0.30763446913141657,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 71,
+     "large": 2,
+     "hit": 58,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.08622466207666063,
+     "mae": 0.3157452643801084,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 48,
+     "large": 1,
+     "hit": 42,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.10512397239251225,
+     "mae": 0.28788763826699565,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 48,
+     "large": 0,
+     "hit": 42,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.05943528806596136,
+     "mae": 0.26066578579783306,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 59,
+     "large": 1,
+     "hit": 49,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.047462445258440324,
+     "mae": 0.2798857500461409,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 57,
+     "large": 1,
+     "hit": 50,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.025204620841733857,
+     "mae": 0.24238900635212265,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 58,
+     "large": 1,
+     "hit": 52,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.05905390665989583,
+     "mae": 0.23660639126042315,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 59,
+     "large": 1,
+     "hit": 52,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.049586015113937024,
+     "mae": 0.2409882651261814,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 384,
+     "controls": 384,
+     "valid": 62,
+     "large": 2,
+     "hit": 52,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1256526012966998,
+     "mae": 0.2958962870099029,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 62,
+     "mae": 0.25838081385244016,
+     "hit": 52,
+     "large": 2
+    },
+    "previous": {
+     "n": 62,
+     "mae": 0.3207948243384122,
+     "hit": 52,
+     "large": 3
+    },
+    "selected": {
+     "n": 62,
+     "mae": 0.2958962870099029,
+     "hit": 52,
+     "large": 2
+    },
+    "posterior": {
+     "n": 62,
+     "mae": 0.322628955551115,
+     "hit": 48,
+     "large": 1
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 615,
+    "Evidencia insuficiente frente a controles": 91,
+    "Cruce confirmado por la ruta 154": 57,
+    "Cruce corroborado por el nuevo modelo": 5
+   },
+   "changes": {
+    "base": {
+     "lost": {
+      "n": 16,
+      "prior": {
+       "positive": 16,
+       "controls": 0,
+       "valid": 16,
+       "large": 2,
+       "hit": 13,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.085421879197565,
+       "mae": 0.40140554596263295,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 16,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Sin señal persistente de cruce": 4,
+       "Evidencia insuficiente frente a controles": 12
+      }
+     },
+     "kept": {
+      "n": 45,
+      "prior": {
+       "positive": 45,
+       "controls": 0,
+       "valid": 45,
+       "large": 0,
+       "hit": 40,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0003554763557477377,
+       "mae": 0.2412988319488746,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 45,
+       "controls": 0,
+       "valid": 45,
+       "large": 0,
+       "hit": 42,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.13774373390664874,
+       "mae": 0.23379825656062922,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 45
+      }
+     },
+     "added": {
+      "n": 17,
+      "prior": {
+       "positive": 17,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 17,
+       "controls": 0,
+       "valid": 17,
+       "large": 2,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09364666203507031,
+       "mae": 0.4602734264344508,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 12,
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     }
+    },
+    "last": {
+     "lost": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0753644172275839,
+       "mae": 0.354401237219633,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Sin señal persistente de cruce": 2,
+       "Evidencia insuficiente frente a controles": 12
+      }
+     },
+     "kept": {
+      "n": 57,
+      "prior": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 2,
+       "hit": 48,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.088892090636083,
+       "mae": 0.30625081491075146,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12467518614271682,
+       "mae": 0.27451455267613584,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.136795134052106,
+       "mae": 0.5396480584148471,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     }
+    },
+    "reference": {
+     "added": {
+      "n": 15,
+      "prior": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 15,
+       "large": 1,
+       "hit": 12,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.004199551758443872,
+       "mae": 0.28921465235204896,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 12,
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     },
+     "kept": {
+      "n": 47,
+      "prior": {
+       "positive": 47,
+       "controls": 0,
+       "valid": 47,
+       "large": 1,
+       "hit": 41,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.10324952473444662,
+       "mae": 0.28990177924455734,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 47,
+       "controls": 0,
+       "valid": 47,
+       "large": 1,
+       "hit": 40,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.16441421285146235,
+       "mae": 0.298028723602835,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 45,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.19322301232159678,
+       "mae": 0.19322301232159678,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    },
+    "prior148": {
+     "added": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 2,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09398826364470965,
+       "mae": 0.38948051329134525,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 11,
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     },
+     "kept": {
+      "n": 48,
+      "prior": {
+       "positive": 48,
+       "controls": 0,
+       "valid": 48,
+       "large": 0,
+       "hit": 42,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05943528806596136,
+       "mae": 0.26066578579783306,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 48,
+       "controls": 0,
+       "valid": 48,
+       "large": 0,
+       "hit": 42,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.13488803311186362,
+       "mae": 0.2686008876778155,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 46,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 57,
+      "prior": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.025204620841733857,
+       "mae": 0.24238900635212265,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12467518614271682,
+       "mae": 0.27451455267613584,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.136795134052106,
+       "mae": 0.5396480584148471,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 57,
+      "prior": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 51,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.06329944017507881,
+       "mae": 0.23754788051577205,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12467518614271682,
+       "mae": 0.27451455267613584,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.136795134052106,
+       "mae": 0.5396480584148471,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.18294150370553464,
+       "mae": 0.18294150370553464,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 58,
+      "prior": {
+       "positive": 58,
+       "controls": 0,
+       "valid": 58,
+       "large": 1,
+       "hit": 51,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05261639651484174,
+       "mae": 0.242967785108727,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 58,
+       "controls": 0,
+       "valid": 58,
+       "large": 1,
+       "hit": 51,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12721707226061837,
+       "mae": 0.2744730014400129,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     },
+     "added": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 1,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.10296777231988075,
+       "mae": 0.6065339277733071,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 4
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12617610613853625,
+       "mae": 0.12617610613853625,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.033854166666666664,
+      0.036458333333333336,
+      10000
+     ],
+     "yield": [
+      -0.033854166666666664,
+      0.028645833333333332,
+      10000
+     ],
+     "precision": [
+      -0.1484681853888452,
+      0.0838788870703765,
+      10000
+     ],
+     "mae": [
+      -0.08089912864204352,
+      0.09431520909156416,
+      10000
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.044270833333333336,
+      -0.0026041666666666665,
+      10000
+     ],
+     "yield": [
+      -0.033854166666666664,
+      0.0026041666666666665,
+      10000
+     ],
+     "precision": [
+      -0.058462294276590554,
+      0.10000000000000009,
+      10000
+     ],
+     "mae": [
+      -0.06938258078032056,
+      0.03405070409061128,
+      10000
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.015625,
+      0.059895833333333336,
+      10000
+     ],
+     "yield": [
+      0.005208333333333333,
+      0.049479166666666664,
+      10000
+     ],
+     "precision": [
+      -0.11581920903954801,
+      0.04024767801857587,
+      10000
+     ],
+     "mae": [
+      -0.04001146316630283,
+      0.04774722358487954,
+      10000
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.018229166666666668,
+      0.057291666666666664,
+      10000
+     ],
+     "yield": [
+      0.0078125,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      -0.11776061776061775,
+      0.03948279842992375,
+      10000
+     ],
+     "mae": [
+      -0.024420864981724466,
+      0.09669051602421078,
+      10000
+     ]
+    },
+    "prior154": {
+     "coverage": [
+      0.0026041666666666665,
+      0.026041666666666668,
+      10000
+     ],
+     "yield": [
+      -0.0078125,
+      0.018229166666666668,
+      10000
+     ],
+     "precision": [
+      -0.12689655172413794,
+      0.039468217698379715,
+      10000
+     ],
+     "mae": [
+      0.012051059424609739,
+      0.09821554680046812,
+      10000
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.0234375,
+      10000
+     ],
+     "yield": [
+      -0.013020833333333334,
+      0.013020833333333334,
+      10000
+     ],
+     "precision": [
+      -0.13802622498274664,
+      0.010606060606060619,
+      10000
+     ],
+     "mae": [
+      0.03111944736032496,
+      0.09091018955512192,
+      10000
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      -0.0026041666666666665,
+      0.018229166666666668,
+      10000
+     ],
+     "yield": [
+      -0.013020833333333334,
+      0.013020833333333334,
+      10000
+     ],
+     "precision": [
+      -0.13022941970310387,
+      0.034482758620689724,
+      10000
+     ],
+     "mae": [
+      0.019398408229201886,
+      0.09494773100464227,
+      10000
+     ]
+    }
+   }
+  },
+  "middle": {
+   "metrics": {
+    "origin": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 52,
+     "large": 1,
+     "hit": 44,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.040217726241393977,
+     "mae": 0.32956006050523456,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 61,
+     "large": 2,
+     "hit": 53,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.022667975461798166,
+     "mae": 0.2832940356246145,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 60,
+     "large": 1,
+     "hit": 50,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.10855344055899802,
+     "mae": 0.30763446913141657,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 71,
+     "large": 2,
+     "hit": 58,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.08622466207666063,
+     "mae": 0.3157452643801084,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 48,
+     "large": 1,
+     "hit": 42,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.10512397239251225,
+     "mae": 0.28788763826699565,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 48,
+     "large": 0,
+     "hit": 42,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.05943528806596136,
+     "mae": 0.26066578579783306,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 59,
+     "large": 1,
+     "hit": 49,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.047462445258440324,
+     "mae": 0.2798857500461409,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 57,
+     "large": 1,
+     "hit": 50,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.025204620841733857,
+     "mae": 0.24238900635212265,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 58,
+     "large": 1,
+     "hit": 52,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.05905390665989583,
+     "mae": 0.23660639126042315,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 59,
+     "large": 1,
+     "hit": 52,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.049586015113937024,
+     "mae": 0.2409882651261814,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 384,
+     "controls": 0,
+     "valid": 62,
+     "large": 2,
+     "hit": 52,
+     "fp": 0,
+     "early": 0,
+     "bias": -0.1256526012966998,
+     "mae": 0.2958962870099029,
+     "fpKeys": []
+    }
+   },
+   "clocks": {
+    "base": {
+     "n": 62,
+     "mae": 0.25838081385244016,
+     "hit": 52,
+     "large": 2
+    },
+    "previous": {
+     "n": 62,
+     "mae": 0.3207948243384122,
+     "hit": 52,
+     "large": 3
+    },
+    "selected": {
+     "n": 62,
+     "mae": 0.2958962870099029,
+     "hit": 52,
+     "large": 2
+    },
+    "posterior": {
+     "n": 62,
+     "mae": 0.322628955551115,
+     "hit": 48,
+     "large": 1
+    }
+   },
+   "reasons": {
+    "Sin señal persistente de cruce": 233,
+    "Evidencia insuficiente frente a controles": 89,
+    "Cruce confirmado por la ruta 154": 57,
+    "Cruce corroborado por el nuevo modelo": 5
+   },
+   "changes": {
+    "base": {
+     "lost": {
+      "n": 16,
+      "prior": {
+       "positive": 16,
+       "controls": 0,
+       "valid": 16,
+       "large": 2,
+       "hit": 13,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.085421879197565,
+       "mae": 0.40140554596263295,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 16,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Sin señal persistente de cruce": 4,
+       "Evidencia insuficiente frente a controles": 12
+      }
+     },
+     "kept": {
+      "n": 45,
+      "prior": {
+       "positive": 45,
+       "controls": 0,
+       "valid": 45,
+       "large": 0,
+       "hit": 40,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0003554763557477377,
+       "mae": 0.2412988319488746,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 45,
+       "controls": 0,
+       "valid": 45,
+       "large": 0,
+       "hit": 42,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.13774373390664874,
+       "mae": 0.23379825656062922,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 45
+      }
+     },
+     "added": {
+      "n": 17,
+      "prior": {
+       "positive": 17,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 17,
+       "controls": 0,
+       "valid": 17,
+       "large": 2,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09364666203507031,
+       "mae": 0.4602734264344508,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 12,
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     }
+    },
+    "last": {
+     "lost": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 0,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.0753644172275839,
+       "mae": 0.354401237219633,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Sin señal persistente de cruce": 2,
+       "Evidencia insuficiente frente a controles": 12
+      }
+     },
+     "kept": {
+      "n": 57,
+      "prior": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 2,
+       "hit": 48,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.088892090636083,
+       "mae": 0.30625081491075146,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12467518614271682,
+       "mae": 0.27451455267613584,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.136795134052106,
+       "mae": 0.5396480584148471,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     }
+    },
+    "reference": {
+     "added": {
+      "n": 15,
+      "prior": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 15,
+       "controls": 0,
+       "valid": 15,
+       "large": 1,
+       "hit": 12,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.004199551758443872,
+       "mae": 0.28921465235204896,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 12,
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     },
+     "kept": {
+      "n": 47,
+      "prior": {
+       "positive": 47,
+       "controls": 0,
+       "valid": 47,
+       "large": 1,
+       "hit": 41,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.10324952473444662,
+       "mae": 0.28990177924455734,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 47,
+       "controls": 0,
+       "valid": 47,
+       "large": 1,
+       "hit": 40,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.16441421285146235,
+       "mae": 0.298028723602835,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 45,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.19322301232159678,
+       "mae": 0.19322301232159678,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    },
+    "prior148": {
+     "added": {
+      "n": 14,
+      "prior": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 14,
+       "controls": 0,
+       "valid": 14,
+       "large": 2,
+       "hit": 10,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.09398826364470965,
+       "mae": 0.38948051329134525,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 11,
+       "Cruce corroborado por el nuevo modelo": 3
+      }
+     },
+     "kept": {
+      "n": 48,
+      "prior": {
+       "positive": 48,
+       "controls": 0,
+       "valid": 48,
+       "large": 0,
+       "hit": 42,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05943528806596136,
+       "mae": 0.26066578579783306,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 48,
+       "controls": 0,
+       "valid": 48,
+       "large": 0,
+       "hit": 42,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.13488803311186362,
+       "mae": 0.2686008876778155,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 46,
+       "Cruce corroborado por el nuevo modelo": 2
+      }
+     }
+    },
+    "prior154": {
+     "kept": {
+      "n": 57,
+      "prior": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.025204620841733857,
+       "mae": 0.24238900635212265,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12467518614271682,
+       "mae": 0.27451455267613584,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.136795134052106,
+       "mae": 0.5396480584148471,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     }
+    },
+    "prior160": {
+     "kept": {
+      "n": 57,
+      "prior": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 51,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.06329944017507881,
+       "mae": 0.23754788051577205,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 57,
+       "controls": 0,
+       "valid": 57,
+       "large": 1,
+       "hit": 50,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12467518614271682,
+       "mae": 0.27451455267613584,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57
+      }
+     },
+     "added": {
+      "n": 5,
+      "prior": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 5,
+       "controls": 0,
+       "valid": 5,
+       "large": 1,
+       "hit": 2,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.136795134052106,
+       "mae": 0.5396480584148471,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 5
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.18294150370553464,
+       "mae": 0.18294150370553464,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    },
+    "prior166": {
+     "kept": {
+      "n": 58,
+      "prior": {
+       "positive": 58,
+       "controls": 0,
+       "valid": 58,
+       "large": 1,
+       "hit": 51,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.05261639651484174,
+       "mae": 0.242967785108727,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 58,
+       "controls": 0,
+       "valid": 58,
+       "large": 1,
+       "hit": 51,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.12721707226061837,
+       "mae": 0.2744730014400129,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce confirmado por la ruta 154": 57,
+       "Cruce corroborado por el nuevo modelo": 1
+      }
+     },
+     "added": {
+      "n": 4,
+      "prior": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 4,
+       "controls": 0,
+       "valid": 4,
+       "large": 1,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": -0.10296777231988075,
+       "mae": 0.6065339277733071,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Cruce corroborado por el nuevo modelo": 4
+      }
+     },
+     "lost": {
+      "n": 1,
+      "prior": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 1,
+       "large": 0,
+       "hit": 1,
+       "fp": 0,
+       "early": 0,
+       "bias": 0.12617610613853625,
+       "mae": 0.12617610613853625,
+       "fpKeys": []
+      },
+      "now": {
+       "positive": 1,
+       "controls": 0,
+       "valid": 0,
+       "large": 0,
+       "hit": 0,
+       "fp": 0,
+       "early": 0,
+       "bias": null,
+       "mae": null,
+       "fpKeys": []
+      },
+      "reasons": {
+       "Evidencia insuficiente frente a controles": 1
+      }
+     }
+    }
+   },
+   "interval": {
+    "base": {
+     "coverage": [
+      -0.033854166666666664,
+      0.036458333333333336,
+      10000
+     ],
+     "yield": [
+      -0.033854166666666664,
+      0.028645833333333332,
+      10000
+     ],
+     "precision": [
+      -0.1484681853888452,
+      0.0838788870703765,
+      10000
+     ],
+     "mae": [
+      -0.08089912864204352,
+      0.09431520909156416,
+      10000
+     ]
+    },
+    "last": {
+     "coverage": [
+      -0.044270833333333336,
+      -0.0026041666666666665,
+      10000
+     ],
+     "yield": [
+      -0.033854166666666664,
+      0.0026041666666666665,
+      10000
+     ],
+     "precision": [
+      -0.058462294276590554,
+      0.10000000000000009,
+      10000
+     ],
+     "mae": [
+      -0.06938258078032056,
+      0.03405070409061128,
+      10000
+     ]
+    },
+    "reference": {
+     "coverage": [
+      0.015625,
+      0.059895833333333336,
+      10000
+     ],
+     "yield": [
+      0.005208333333333333,
+      0.049479166666666664,
+      10000
+     ],
+     "precision": [
+      -0.11581920903954801,
+      0.04024767801857587,
+      10000
+     ],
+     "mae": [
+      -0.04001146316630283,
+      0.04774722358487954,
+      10000
+     ]
+    },
+    "prior148": {
+     "coverage": [
+      0.018229166666666668,
+      0.057291666666666664,
+      10000
+     ],
+     "yield": [
+      0.0078125,
+      0.046875,
+      10000
+     ],
+     "precision": [
+      -0.11776061776061775,
+      0.03948279842992375,
+      10000
+     ],
+     "mae": [
+      -0.024420864981724466,
+      0.09669051602421078,
+      10000
+     ]
+    },
+    "prior154": {
+     "coverage": [
+      0.0026041666666666665,
+      0.026041666666666668,
+      10000
+     ],
+     "yield": [
+      -0.0078125,
+      0.018229166666666668,
+      10000
+     ],
+     "precision": [
+      -0.12689655172413794,
+      0.039468217698379715,
+      10000
+     ],
+     "mae": [
+      0.012051059424609739,
+      0.09821554680046812,
+      10000
+     ]
+    },
+    "prior160": {
+     "coverage": [
+      0.0,
+      0.0234375,
+      10000
+     ],
+     "yield": [
+      -0.013020833333333334,
+      0.013020833333333334,
+      10000
+     ],
+     "precision": [
+      -0.13802622498274664,
+      0.010606060606060619,
+      10000
+     ],
+     "mae": [
+      0.03111944736032496,
+      0.09091018955512192,
+      10000
+     ]
+    },
+    "prior166": {
+     "coverage": [
+      -0.0026041666666666665,
+      0.018229166666666668,
+      10000
+     ],
+     "yield": [
+      -0.013020833333333334,
+      0.013020833333333334,
+      10000
+     ],
+     "precision": [
+      -0.13022941970310387,
+      0.034482758620689724,
+      10000
+     ],
+     "mae": [
+      0.019398408229201886,
+      0.09494773100464227,
+      10000
+     ]
+    }
+   }
+  },
+  "tail": {
+   "metrics": {
+    "origin": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "base": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prev": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "last": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "reference": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior148": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "rescue": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior154": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior160": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "prior166": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    },
+    "event": {
+     "positive": 0,
+     "controls": 0,
+     "valid": 0,
+     "large": 0,
+     "hit": 0,
+     "fp": 0,
+     "early": 0,
+     "bias": null,
+     "mae": null,
+     "fpKeys": []
+    }
+   },
+   "clocks": {},
+   "reasons": {},
+   "changes": {
+    "base": {},
+    "last": {},
+    "reference": {},
+    "prior148": {},
+    "prior154": {},
+    "prior160": {},
+    "prior166": {}
+   },
+   "interval": {}
+  },
+  "losses": [
+   {
+    "seed": 8300021,
+    "slot": 0,
+    "t": 7.232501471062012,
+    "observed": 5.913898654394551,
+    "reason": "Cruce confirmado por la ruta 154",
+    "false": false
+   },
+   {
+    "seed": 8300085,
+    "slot": 2,
+    "t": 6.910502813439776,
+    "observed": 7.917635124346629,
+    "reason": "Cruce corroborado por el nuevo modelo",
+    "false": false
+   }
+  ]
+ }
+}

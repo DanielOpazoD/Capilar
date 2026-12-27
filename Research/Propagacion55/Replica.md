@@ -1,0 +1,5 @@
+# Réplica posterior de Capilar 55
+
+En los cinco exámenes, activar la misma política adicional en las redes temporales fue una comparación exploratoria. Se obtuvieron 632 válidas frente a 625 en el modelo con geometría nueva y 432 aciertos frente a 425. La prueba original que igualaba permisos de emisión tampoco mostró una ventaja del mapa en el tiempo. Ninguno de los dos cambios aumenta los falsos en ese panel.
+
+Repetir con 96 manos 1566001–1566096 y las 12 variantes del generador principal, antes de mirar los nuevos resultados. Congelar los mismos pesos, reglas y cortes. Comparar 54, 55 y el lector que prescinde de la nueva geometría en el tiempo y en la ampliación. Conservar el seguimiento anatómico previo en todos. Medir válidas, aciertos, error absoluto medio común y total, pérdidas y falsos nuevos individuales. Repetir recortes físicos de emisiones y esperas de 55. Informar por separado y mantener la política sellada en los cinco exámenes. Si aparece un falso nuevo, no promover ninguna ampliación afectada en el lector local. No cambiar pesos tras la réplica. Solo simulación.

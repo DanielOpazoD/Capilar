@@ -1,0 +1,136 @@
+"""Visor autónomo. Los ejemplos muestran conductas concretas, sin estimar su frecuencia."""
+
+import base64
+import json
+
+import cv2 as cv
+import numpy as np
+import torch
+from banco72 import fields
+from capas66 import sha
+from paquete71 import sensors
+from reposo69 import decode
+from textura71 import extract
+
+from bancos75 import HERE, HOME, NEW  # isort: skip
+from banco74 import series
+from base74 import read
+
+from evaluar75 import evaluate
+from inferir75 import predict
+from lector75 import Lector75
+
+OUT = HERE.parents[2] / "outputs" / "Capilar-75"
+
+
+def examples(rows):
+    choices = [
+        ("Nueva cifra acertada", lambda r: not r["event"] and r["75"]["hit"]),
+        (
+            "Corrección del tiempo",
+            lambda r: r["event"] and r["75"]["hit"] and not r["74B"]["hit"],
+        ),
+        ("Lectura con guante", lambda r: r["glove"] and r["75"]["hit"]),
+        ("Recuperación rápida", lambda r: r["T"] < 3 and r["75"]["hit"]),
+        ("Recuperación lenta", lambda r: r["T"] >= 6 and r["75"]["hit"]),
+        ("Un error de tiempo", lambda r: r["75"]["valid"] and not r["75"]["hit"]),
+        ("Se abstiene pese al cruce", lambda r: not r["new"] and r["d"]["vote"] > 1),
+        ("Falso positivo", lambda r: r["75"]["fp"] and not r["T"]),
+    ]
+    used = set()
+    for title, test in choices:
+        for j in range(0, len(rows), 6):
+            for pos in (j, j + 2):
+                a, b = rows[pos], rows[pos + 1]
+                assert a["T"] and a["seed"] == b["seed"] and b["T"] is None
+                if a["seed"] in used or not a["d"] or not b["d"]:
+                    continue
+                if test(b if title == "Falso positivo" else a):
+                    used.add(a["seed"])
+                    yield title, a, b
+                    break
+            else:
+                continue
+            break
+
+
+def film(reader, r):
+    folder = HOME / r["group"] / r["name"]
+    seed = r["seed"]
+    key = r["key"]
+    meta = next(m for m in read(folder / f"{seed}.json") if m["key"] == key)
+    p = folder / "clips" / (key + ".mp4")
+    assert sha(p) == meta["sha"]
+    conf, h, *_ = next(a for a in series(r["name"], seed) if a[0]["key"] == key)
+    truth = fields(h, conf, np.arange(-1, 301) / 30)[3][1:]
+    o = reader.observar(*decode(p))
+    obs = o["obs"]
+    raw, xy = extract(p, o["seg"], o["points"], diagnostic=True)
+    x = sensors(raw[None], obs["clean"], obs["vis"])
+    y, curve = predict(reader.models75, x, trace=True)
+    d = r["d"]
+    assert abs(np.median(np.median(y.reshape(11, 3, -1), 0), 0)[21] - d["t"]) < 0.03
+    return dict(
+        key=key,
+        video=base64.b64encode(p.read_bytes()).decode("ascii"),
+        T=meta["T"],
+        start=meta["start"],
+        offset=r["q"]["start"] - r["start"],
+        glove=meta["glove"],
+        xy=xy.round(3).tolist(),
+        ideal=np.round(100 * (1 - truth), 2).tolist(),
+        trace=np.round(100 * (1 - curve[0, :, 0].astype(float)), 2).tolist(),
+        before=r["74B"]["seconds"],
+        after=r["75"]["seconds"],
+        why=r["why"],
+        fp=r["75"]["fp"],
+        weights=d["weights"],
+        clocks=d["clock"],
+        mix=d["t"],
+        risk=d["error"],
+        trials=d["trials"],
+    )
+
+
+def main():
+    torch.set_num_threads(2)
+    cv.setNumThreads(1)
+    rows = [r for g in NEW for r in evaluate(g) if r["name"] in ("examen", "replica")]
+    reader = Lector75()
+    pairs = []
+    for title, a, b in examples(rows):
+        print(title, a["seed"], flush=True)
+        pairs.append(
+            dict(
+                title=title,
+                group=a["group"],
+                seed=a["seed"],
+                films=[film(reader, a), film(reader, b)],
+            )
+        )
+    assert len(pairs) >= 3
+    res = read(HERE / "Resultados.json")
+    from ejemplo75 import attachment
+
+    data = dict(
+        light=attachment(),
+        groups={k: res["groups"][k] for k in ("nuevas", *NEW)},
+        pairs=pairs,
+    )
+    dst = OUT / "Laboratorio-75.html"
+    OUT.mkdir(exist_ok=True, parents=True)
+    dst.write_text(
+        (HERE / "visor.html")
+        .read_text()
+        .replace(
+            "__DATOS__",
+            json.dumps(
+                data, allow_nan=False, ensure_ascii=False, separators=(",", ":")
+            ).replace("</", "<\\/"),
+        )
+    )
+    print(dst.stat().st_size)
+
+
+if __name__ == "__main__":
+    main()

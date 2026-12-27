@@ -1,0 +1,122 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 50 · Dónde se aplicó la presión</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f2f6f6;color:#122e3b;margin:0;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:18px 24px}h1,h2,p,figure{margin:0}
+header,.row,.title,.keys,.play{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.title{justify-content:space-between}
+header{border-bottom:1px solid #d5e1e6;padding-bottom:14px}header b{font-size:18px}
+header svg{background:#006c61;border-radius:9px;padding:5px}header span{color:#00685c;font-size:12px;padding:6px 10px;background:#e4f2ee;border-radius:6px;font-weight:600}
+h1{font-size:clamp(25px,3.1vw,34px);letter-spacing:-1.05px;line-height:1.15}h2{font-size:16px}
+.title{margin:20px 0 15px}.title p{color:#516676;margin-top:6px;font-size:14px}
+button,select,input{accent-color:#006e63;font:inherit;cursor:pointer;color:inherit}
+select,button{padding:9px 12px;border:1px solid #aec6cb;border-radius:8px;background:white;font-weight:550;font-size:14px}
+button:hover{border-color:#006e63}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4dbcae;outline-offset:3px}
+section,article{border:1px solid #d5e1e6;background:white;padding:18px;border-radius:16px}
+.keys{justify-content:center;gap:12px 20px}
+.keys label{cursor:pointer;display:flex;gap:4px;align-items:center;font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+figure h2{text-align:center;font-size:14px;margin-bottom:7px}
+canvas{width:100%;aspect-ratio:1.24;display:block;border-radius:10px;background:#1b343d}
+figcaption{color:#536976;font-size:13px;margin-top:7px;text-align:center}
+.keys i{font-style:normal;font-size:17px;font-weight:750;line-height:12px}i.truth{color:#183949}i.opt{color:#bc470c}i.anatomy{color:#007c71}
+.play{border-top:1px solid #e1eaed;padding-top:14px;flex-wrap:nowrap;gap:14px}.play input{min-width:48px;flex:1;margin:0}
+#play{background:#006c61;color:white;border-color:#006c61;min-width:106px}
+output{font-weight:650;width:56px;white-space:nowrap}
+.meta,footer{color:#536976;font-size:13px;margin:10px 2px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.st div{background:#eef4f6;border-radius:9px;padding:10px 14px;color:#536976;font-size:13px}
+.st div:last-child{background:#e7f5f0;color:#00685c}
+.st strong{display:block;font-size:24px;color:#132d3a}
+.st div:last-child strong{color:#00685c}
+article p{font-size:14px}
+footer{font-size:12px}small{display:block;margin-top:7px;color:#536976}
+@media(max-width:720px){main{padding:12px}.pair{grid-template-columns:1fr}section,article{padding:12px}.keys{gap:8px}.st{gap:5px}.st div{padding:7px;font-size:11px}.st strong{font-size:17px}select{width:100%}.play{gap:8px}.play button{padding:7px;font-size:13px;min-width:auto!important}header span{font-size:11px}.pair canvas{max-width:430px;margin:auto}}
+</style>
+</head><body><main>
+<header><b class="row"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 C12 18 8 6 17 6 H21" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>Capilar 50</b><span>Laboratorio · Simulación</span></header>
+<div class="title"><div><h1>¿Dónde se aplicó la presión?</h1><p>La misma mano, con tres posiciones de la huella sobre el pulpejo.</p></div>
+<select aria-label="Elegir ejemplo" id="which"><option value="0">01 · Presión sin guante</option><option value="1">02 · Tres dedos y guante</option><option value="2">03 · Mayor error lateral</option></select></div>
+<section>
+<div class="keys">
+<label><input type="checkbox" id="truth" checked><i class="truth">◎</i>Huella simulada</label>
+<label><input type="checkbox" id="old" checked><i class="anatomy">＋</i>Centro usado por el lector</label>
+<label><input type="checkbox" id="new" checked><i class="opt">◇</i>Centro por cambio de color</label>
+<label><input type="checkbox" id="box">Área de lectura</label>
+</div>
+<div class="pair" id="films"></div>
+<div class="play"><button id="play">Reproducir</button><output id="elapsed"></output><input type="range" aria-label="Tiempo desde la retirada" min=".85" max="9.5" step=".01" value="1.14" id="time"><button id="reset">Inicio</button></div>
+</section>
+<p id="meta" class="meta"></p>
+<article><h2>¿Cuánto se desplazó el centro de izquierda a derecha?</h2>
+<div class="st"><div>Huella simulada<strong id="actual"></strong></div><div>Estimación anatómica<strong id="estimate"></strong></div><div>Estimación por color<strong id="optical"></strong></div></div>
+<p>En 83 manos con tres tomas comparables, el centro anatómico apenas siguió el desplazamiento lateral. El centro calculado por color siguió una mediana del <b>86 %</b>. Esta segunda marca usa el video de forma retrospectiva y todavía no interviene en el T90.</p>
+<small>La línea blanca delimita la zona donde la intensidad del blanqueamiento simulado es al menos la mitad del máximo teórico. El círculo señala el centro programado. Las distancias se expresan en píxeles del mapa de 90 × 160. Un signo negativo indica movimiento en sentido contrario.</small>
+</article>
+<footer>Ejemplos seleccionados · El contorno y el centro reales se conocen solo en simulación · Sin validación clínica</footer>
+</main>
+<script>
+const cases=/*DATOS*/;
+const $=id=>document.getElementById(id),fmt=(v,k=2)=>v.toFixed(k).replace('.',','),current=()=>cases[+$('which').value];
+let timer=0;
+$('films').innerHTML=['Presión a la izquierda','Presión centrada','Presión a la derecha'].map((label,i)=>'<figure><h2>'+label+'</h2><video hidden muted playsinline preload="auto" id="v'+i+'"></video><canvas width="744" height="600" id="c'+i+'" aria-label="'+label+'"></canvas><figcaption id="caption'+i+'"></figcaption></figure>').join('');
+function draw(i){
+ const v=$('v'+i),c=current().clips[i],canvas=$('c'+i),ctx=canvas.getContext('2d');
+ if(v.readyState<2||v.seeking)return;
+ const sec=v.currentTime-c.start,near=c.timing.reduce((a,b)=>Math.abs(b[0]-sec)<Math.abs(a[0]-sec)?b:a);
+ const [t,x,y,dx,dy]=near,k=canvas.height/48;
+
+ ctx.fillStyle='#172d3b';ctx.fillRect(0,0,744,600);
+ ctx.drawImage(v,372-(c.axis[0]+.5)*k,(20-c.axis[1]-.5)*k,90*k,160*k);
+ ctx.save();ctx.translate(372-c.axis[0]*k,20*k-c.axis[1]*k);ctx.scale(k,k);
+ const point=(coord,col,type)=>{
+   ctx.beginPath();const [a,b]=coord;
+   if(type==='O')ctx.arc(a,b,1.16,0,2*Math.PI);
+   if(type==='+'){ctx.moveTo(a-1.52,b);ctx.lineTo(a+1.52,b);ctx.moveTo(a,b-1.52);ctx.lineTo(a,b+1.52)}
+   if(type==='D'){ctx.moveTo(a,b-1.72);ctx.lineTo(a+1.72,b);ctx.lineTo(a,b+1.72);ctx.lineTo(a-1.72,b);ctx.closePath()}
+   ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#122734';ctx.lineWidth=.76;ctx.stroke();
+   ctx.strokeStyle=col;ctx.lineWidth=.38;ctx.stroke();
+ };
+ const q=[c.spot[0]+dx,c.spot[1]+dy],o=[x+c.offset[0],y+c.offset[1]];
+ if($('truth').checked){
+  ctx.beginPath();c.edge.forEach(([a,b],j)=>j?ctx.lineTo(a+dx,b+dy):ctx.moveTo(a+dx,b+dy));ctx.closePath();
+  ctx.fillStyle='rgba(255,255,255,.08)';ctx.fill();ctx.strokeStyle='rgba(15,37,52,.7)';ctx.lineWidth=.42;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=.21;ctx.stroke();point(q,'#fff','O');
+ }
+ if($('box').checked){
+  ctx.save();ctx.translate(x,y);ctx.rotate(c.rot*Math.PI/180);ctx.lineWidth=.23;ctx.setLineDash([.65,.45]);ctx.strokeStyle='#6affed';ctx.strokeRect(-.51*c.r,-.48*c.r,1.02*c.r,.96*c.r);ctx.restore();
+ }
+ if($('old').checked)point([x,y],'#61ffef','+');
+ if($('new').checked)point(o,'#ffae4f','D');
+ ctx.restore();
+ $('caption'+i).textContent='Error de posición · '+fmt(Math.hypot(q[0]-x,q[1]-y),1)+' → '+fmt(Math.hypot(q[0]-o[0],q[1]-o[1]),1)+' px';
+}
+function render(){
+ const t=+$('time').value;
+ $('elapsed').textContent=fmt(t)+' s';
+ current().clips.forEach((q,i)=>{
+ const v=$('v'+i);
+ if(v.readyState>=1&&Math.abs(v.currentTime-q.start-t)>.001)v.currentTime=q.start+t;else draw(i);
+ });
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Reproducir'}
+function choose(){
+ stop();const r=current();$('time').value=1.14;
+ $('meta').textContent='Mano '+r.seed+' · '+r.fingers+' dedos · '+(r.glove?'Con':'Sin')+' guante · T90 simulado de '+fmt(r.T)+' s · Tiempo desde el comienzo de la retirada';
+ ['actual','estimate','optical'].forEach((k,i)=>$(k).textContent=fmt(r.score[i])+' px');
+ r.clips.forEach((c,i)=>{
+   const v=$('v'+i);v.onloadedmetadata=render;v.onseeked=()=>draw(i);v.onloadeddata=()=>draw(i);v.src=c.src;
+ });
+ render();
+}
+$('time').oninput=()=>{stop();render()};$('which').onchange=choose;
+for(const k of ['new','old','truth','box'])$(k).onchange=render;
+$('reset').onclick=()=>{stop();$('time').value=.85;render()};
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(+$('time').value>=9.5)$('time').value=.85;
+ $('play').textContent='Pausar';const t=+$('time').value,start=performance.now();
+ timer=setInterval(()=>{$('time').value=Math.min(9.5,t+(performance.now()-start)/1000);render();if(+$('time').value>=9.5)stop()},90);
+};choose();
+</script></body></html>

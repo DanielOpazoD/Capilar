@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 262 · El efecto del movimiento</title>
+<style>
+:root{--base:#132e3c;--ink:#113340;--muted:#506774;--teal:#006b60;--tint:#e2f5f0;--line:#d5e0e3;--orange:#9c4712;--paper:white;font-family:system-ui,-apple-system,sans-serif;font-size:16px;color:var(--ink);background:#f1f5f6}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.5}header,main,footer{max-width:1080px;margin:auto;padding:0 20px}
+header,.brand,.row,.legend,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{padding-block:19px;border-bottom:1px solid var(--line);font-size:.88rem}
+header svg{width:32px;height:32px} .brand{font-size:1.1rem;font-weight:730}.tag{background:#deeaee;padding:5px 9px;border-radius:5px;font-weight:570}
+main{padding-top:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:1.08;letter-spacing:-.045em;max-width:920px}
+h2{font-size:1.31rem;line-height:1.2;letter-spacing:-.025em}h3{font-size:1.01rem}
+.sub,.light,footer,small{color:var(--muted)}.sub{margin-top:10px;max-width:830px}.light,small,footer{font-size:.88rem}
+section{margin:20px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+select,button,input{font:inherit;min-width:0;max-width:100%;color:var(--base);accent-color:var(--teal)}
+select,button{padding:9px 12px;border:1px solid #b7c9ce;background:white;border-radius:8px;font-size:.94rem;font-weight:600}
+button{cursor:pointer}button:hover{background:var(--tint)}
+select:focus,button:focus,input:focus,summary:focus{outline:3px solid #e18d45;outline-offset:3px}
+.grid,.stats{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}.stats{grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.box{border-radius:9px;background:#f0f5f6;padding:12px 14px;min-width:0}
+.box:first-child{background:var(--tint)}.metric{font-size:1.64rem;font-weight:700;letter-spacing:-.04em;display:block;font-variant-numeric:tabular-nums}
+.lane{margin-top:18px;display:grid;grid-template-columns:42px 1fr 92px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.track{height:20px;display:flex;background:#e9eff1;border-radius:5px;overflow:hidden}.track i{display:block}
+.good{background:#007b6c}.bad{background:repeating-linear-gradient(120deg,#eaad6d 0,#eaad6d 5px,#c87932 5px,#c87932 7px)}.none{background:#e9eff1}
+.legend{gap:8px 22px;font-size:.84rem;color:var(--muted);margin:18px 0 8px}.key{gap:6px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px}.key i.base{border:2px solid #475d78;border-radius:50%}
+table{width:100%;border-collapse:collapse;font-size:.93rem;text-align:right;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:9px 5px}
+th{font-size:.84rem;color:var(--muted);font-weight:580}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border:0;font-weight:650}.note{background:#f4f7f8;padding:12px 14px;border-radius:8px;margin-top:13px;font-size:.91rem}
+.notice{border-left:4px solid var(--orange);padding:2px 15px;margin-top:18px;max-width:930px}
+p+p,h3+p{margin-top:7px}.shape{margin-top:18px}.sp{margin-top:26px}
+#diagram{width:100%;display:block;min-height:174px}#selector{width:100%;margin:10px 0}#live{margin-top:8px;font-size:.92rem}
+summary{cursor:pointer;font-weight:650}details+details{margin-top:14px}details p{margin-top:8px}a{color:var(--teal)}footer{padding-bottom:30px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:15px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:15px}header,main,footer{padding-inline:12px}.row{gap:9px}.lane{grid-template-columns:34px 1fr 78px;font-size:.88rem}td,th{font-size:.81rem;padding-inline:2px}.box{padding:10px}.metric{font-size:1.45rem} .legend{gap:6px 11px}select{width:100%}header{gap:5px} .tag{font-size:.74rem}}
+@media print{body{background:white}section{break-inside:avoid}button,input{display:none}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006b60"/><path d="M6 21 C16 21 11 10 21 10 L26 10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar 262</div>
+<span class="tag">Investigación · Simulación 263</span></header>
+<main>
+<h1>¿Cambia el tiempo al mover el dedo?</h1>
+<p class="sub">Medimos desde que el operador empieza a retirar el dedo hasta recuperar el 90 % del color simulado del pulpejo. La pregunta principal es cuánto acertamos cuando el relleno tarda entre 6 y menos de 8 segundos.</p>
+<div class="notice" id="decision"></div>
+<section>
+<div class="row"><h2>Resultados por video</h2><select id="bank" aria-label="Grupo de videos"></select></div>
+<p id="den" class="light" style="margin-top:9px"></p>
+<div id="stats" class="stats" aria-live="polite"></div>
+<div class="grid">
+<div><div id="bars"></div>
+<div class="legend"><span class="key"><i class="good"></i>Error &lt;0,50 s</span><span class="key"><i class="bad"></i>Error ≥0,50 s</span><span class="key"><i class="none"></i>Sin cifra válida</span></div>
+<p class="light">Las barras representan todas las recuperaciones de cada grupo. A la derecha se muestran aciertos sobre recuperaciones.</p></div>
+<div><table><thead><tr><th>Versión</th><th>Cifras</th><th>Precisión</th><th>MAE</th><th>≥1 s</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="light shape">La precisión se calcula entre cifras válidas. El MAE es el error absoluto medio. La última columna cuenta errores de un segundo o más.</p></div></div>
+<div id="paired" class="note"></div></section>
+<section><h2>Falsos positivos</h2><p class="light" style="margin-top:7px">Contamos cada cifra en un control o emitida antes de que el simulador alcance el 90 %. Revisamos las identidades para detectar falsos positivos nuevos aunque el total no cambie.</p>
+<table class="shape"><thead><tr><th>Banco</th><th>Controles</th><th>244</th><th>256</th><th>262</th><th>Nuevos¹</th></tr></thead><tbody id="safety"></tbody></table>
+<p class="light">¹ De 262 frente a 244. Los videos de una misma mano están relacionados. Un recuento de cero no garantiza riesgo cero.</p></section>
+<section>
+<div class="row"><h2>El falso positivo que bloqueó el cambio</h2><span class="tag">Archivo 215 · Misma mano</span></div>
+<p class="sub">Dos videos comparten el inicio. El primer píxel diferente aparece 7,40 s después de la retirada. Aquí ves la recuperación programada por el simulador, una referencia que el lector no conoce.</p>
+<div class="grid shape"><div>
+<svg id="twin" viewBox="0 0 412 205" style="width:100%;display:block" role="img" aria-label="El primer caso cruza el 90 %. El segundo se detiene por debajo del umbral."></svg>
+<div class="legend"><span class="key"><i class="good"></i>Recuperación</span><span class="key"><i class="bad"></i>Control detenido</span></div>
+<label for="moment">Segundos desde la retirada</label>
+<input type="range" id="moment" min="24" max="37" value="37" style="width:100%;margin:9px 0">
+<div id="current" class="light" aria-live="polite"></div>
+</div>
+<div>
+<table><thead><tr><th>Indicador</th><th>Recupera</th><th>Se detiene</th></tr></thead><tbody id="twinTable"></tbody></table>
+<p class="note">La segunda cifra es un falso positivo. Centro y anillo coincidieron en el error. La puntuación de cruce es una salida del modelo y no equivale a una probabilidad validada para una persona.</p>
+</div></div></section>
+<section><h2>Si exigimos el acuerdo de 256 y 262</h2>
+<p class="sub">Comparación exploratoria tras detectar el fallo del archivo. Solo se conserva el tiempo de 262 si ambos lectores emitieron una cifra. Se ganaron dos aciertos en el examen y ninguno en la confirmación. Los dos motores compartieron el mismo falso positivo del examen.</p>
+<table class="shape"><thead><tr><th>Grupo lento</th><th>Cifras</th><th>Aciertos</th><th>MAE</th><th>Nuevos FP¹</th></tr></thead><tbody id="secondary"></tbody></table>
+<p class="light">¹ En todo el banco frente a 244. Esta comprobación requiere un examen nuevo. <a href="Acuerdo.md">Ver el diseño</a></p>
+</section>
+<section><div class="row"><h2>Una mano, cuatro condiciones</h2><select id="group" aria-label="Experimento de movimiento"><option value="exam">Reto del examen</option><option value="confirm">Confirmación</option></select></div>
+<p class="sub">Estas cuatro escenas tienen el mismo T90. Comparamos dos relojes internos antes de decidir si hay evidencia suficiente para entregar una cifra. El reloj pareado aprendió con versiones de la misma mano quieta y en movimiento.</p>
+<div class="grid shape"><div>
+<div class="row"><strong id="who"></strong><button id="next" type="button">Otra mano →</button></div>
+<input id="selector" aria-label="Mano simulada" type="range" min="1" max="96" value="1">
+<div class="legend" style="margin-top:0"><span class="key"><i class="base"></i>Reloj base</span><span class="key"><i class="good"></i>Pareado</span><span>┊ T90 simulado</span></div>
+<svg id="diagram" role="img" aria-label="Errores con signo de los dos relojes en segundos, centrados en el T90 real del simulador"></svg>
+<p class="light">Izquierda indica adelanto. Derecha indica retraso. La línea vertical marca error cero.</p><div id="live" aria-live="polite"></div>
+</div><div><h3 id="nHands"></h3>
+<table class="shape"><thead><tr><th>Indicador</th><th>Base</th><th>Pareado</th></tr></thead><tbody id="motion"></tbody></table>
+<p id="motionText" class="note"></p>
+<p class="light shape">Cambiamos solo el movimiento en cada condición de luz. Los intervalos del 95 % reponderan manos completas. El T90 programado es la referencia técnica. Que los relojes internos se parezcan entre tomas no demuestra que acierten.</p>
+</div></div></section>
+<section>
+<details open><summary>Qué cambió en el iPhone</summary>
+<p>La captura distingue la variación de color entre centro y anillo de la diferencia entre dos referencias de la falange. Falta una toma real con señal anterior y posterior a la primera compresión. La prueba con 18 videos dorsales ya codificados mide el efecto de volver a codificar y de desplazar la imagen.</p>
+<p><a href="captura/README.md">Ver el ensayo de captura</a> · <a href="continuidad/README.md">Prueba de seguimiento</a></p></details>
+<details><summary>Cómo se interpreta una abstención</summary><p>La decisión se toma a los 9,9 s de la retirada estimada. Los tiempos aceptados desde 8 s se comunican como ≥8 s. Si falta evidencia, se deja sin cifra. Esto no demuestra que el relleno sea largo ni que se haya detenido.</p></details>
+<details><summary>Diseño del estudio y descargas</summary><p>Las 240 manos del examen y las 48 de confirmación son independientes entre bancos y proceden del mismo simulador. Ni estos datos ni el archivo histórico intervinieron en la elección de los parámetros de esta ronda. No hay validación clínica.</p>
+<p><a href="Protocolo.md">Protocolo</a> · <a href="Tomas.csv" download>2.304 videos en CSV</a> · <a href="Movimiento.csv" download>Relojes por mano</a> · <a href="Resultado.json" download>Resultados</a></p></details>
+</section></main>
+<footer>Capilar · Ciclos 258–262 · Herramienta experimental para el estudio del color del pulpejo.</footer>
+<script>
+const data=__JSON__;
+const el=k=>document.getElementById(k), text=(k,v)=>el(k).textContent=v;
+const fmt=(x,d=2)=>x==null?'—':x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>x==null?'—':fmt(100*x,2)+' %',sec=x=>x==null?'—':fmt(x,3)+' s';
+const interval=x=>'['+x.map(v=>fmt(v,3)).join(' a ')+'] s';
+const r=data.result, versions=['244','256','262'],row=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const names={t2:'6 a <8 s · Examen',extra:'6 a <8 s · Confirmación',total:'Todos los tiempos · Examen',t0:'Menos de 3 s',t1:'3 a <6 s',t3:'Desde 8 s',base:'Reto · Contraste base',alto:'Reto · Contraste alto',combined:'Lentos · Ambos bancos',oldSlow:'Lentos · Archivo',old:'Todos · Archivo'};
+for(const [k,v] of Object.entries(names))el('bank').add(new Option(v,k));
+text('decision',data.decision);
+function update(){
+const k=el('bank').value,d=r.sets[k],u=d['262'],b=d['244'];
+text('den',fmt(u.positive,0)+' recuperaciones en '+u.hands+' manos simuladas del grupo. Capilar 262 emitió una cifra válida en '+u.measuredHands+' manos.');
+el('stats').innerHTML=[['Cobertura',pct(u.coverage)],['Precisión',pct(u.precision)],['Error medio absoluto',sec(u.mae)],['Aciertos del total',pct(u.hit/u.positive)]].map(([title,v])=>'<div class="box"><small>'+title+'</small><span class="metric">'+v+'</span></div>').join('');
+el('compare').innerHTML=versions.map(m=>row([m,d[m].valid,pct(d[m].precision),sec(d[m].mae),d[m].large])).join('');
+el('bars').innerHTML=versions.map(m=>'<div class="lane"><b>'+m+'</b><div class="track"><i class="good" style="width:'+100*d[m].hit/u.positive+'%"></i><i class="bad" style="width:'+100*(d[m].valid-d[m].hit)/u.positive+'%"></i></div><b>'+d[m].hit+' / '+u.positive+'</b></div>').join('');
+const a=r.paired['244'][k];
+text('paired',a?'Frente a 244, se añadieron '+a.gained.valid+' cifras válidas con '+a.gained.hit+' aciertos y se retiraron '+a.lost.valid+' cifras válidas. En los casos comunes el MAE pasó de '+sec(a.prior.mae)+' a '+sec(a.now.mae)+'.':'La diferencia en aciertos frente a 244 fue de '+(u.hit-b.hit)+'.');
+}
+el('bank').onchange=update;update();
+el('safety').innerHTML=[['Examen','total'],['Confirmación','extra'],['Archivo','old']].map(([n,k])=>{const s=r.sets[k];return row([n,s['262'].controls,...versions.map(m=>s[m].fp),s['262'].false.filter(x=>!s['244'].false.includes(x)).length])}).join('');
+const arms=['Sin cambios','Luz','Movimiento','Ambos'];
+function chart(){
+const s=data.clocks[el('group').value],i=+el('selector').value-1,h=s.samples[i],o=el('diagram');
+text('who','Mano '+(i+1)+' de '+s.hands+' · T90 '+fmt(h.truth)+' s');
+const width=Math.max(o.clientWidth,270),height=204,axis=width-109,lim=Math.max(1,Math.ceil(2*Math.max(...h.base.concat(h.pair).map(v=>Math.abs(v-h.truth))))/2);
+o.setAttribute('viewBox','0 0 '+width+' '+height);o.style.height=height+'px';
+const x=v=>92+axis/2*(1+(v-h.truth)/lim);
+let g='<line x1="'+x(h.truth)+'" x2="'+x(h.truth)+'" y1="4" y2="171" stroke="#506774" stroke-dasharray="4 3"/>';
+for(let a=0;a<4;a++){
+ const y=23+a*42,b=x(h.base[a]),p=x(h.pair[a]);
+ g+='<text x="0" y="'+(y+4)+'" font-size="12" fill="#113340">'+arms[a]+'</text><line x1="'+b+'" x2="'+p+'" y1="'+(y-4)+'" y2="'+(y+4)+'" stroke="#92a7b0" stroke-width="2"/><circle cx="'+b+'" cy="'+(y-4)+'" r="5" fill="white" stroke="#475d78" stroke-width="2"/><rect x="'+(p-5)+'" y="'+(y-1)+'" width="10" height="10" rx="2" fill="#007b6c"/>';
+}
+for(const v of [-lim,0,lim])g+='<text x="'+x(h.truth+v)+'" y="190" text-anchor="middle" font-size="12" fill="#506774">'+(v===0?'0 s':fmt(v,1))+'</text>';
+o.innerHTML=g;
+text('live','Capilar 262 emitió una cifra en '+h.admitted.filter(Boolean).length+' de las cuatro escenas de esta mano.');
+}
+function motion(){
+const s=data.clocks[el('group').value],u=s.base,v=s.paired;
+el('selector').max=s.hands;el('selector').value=1;
+text('nHands','Comparación de '+s.hands+' de '+s.totalHands+' manos con las cuatro escenas');
+el('motion').innerHTML=[['Cambio al mover',sec(u.timing.abs),sec(v.timing.abs)],['Sesgo al mover',sec(u.timing.delta),sec(v.timing.delta)],['MAE del reloj',sec(u.totalError),sec(v.totalError)],['Aciertos de '+s.n,u.nHit,v.nHit]].map(row).join('');
+text('motionText','Diferencia en la variación absoluta por movimiento de '+sec(s.motionDiff)+' con intervalo '+interval(s.motionInterval)+'. Diferencia del MAE de '+sec(s.errorDiff)+' con intervalo '+interval(s.errorInterval)+'.');
+chart();}
+el('group').onchange=motion;el('selector').oninput=chart;el('next').onclick=()=>{const o=el('selector');o.value=+o.value%(+o.max)+1;chart()};window.addEventListener('resize',chart);motion();
+const twin=data.example;
+el('twinTable').innerHTML=[['T90 programado',sec(twin.truth),'Sin cruce'],['Puntaje 261',...twin.scores.map(pct)],['Margen G/R',...twin.optical.map(v=>fmt(v))],['Cifra 262',...twin.readings.map(sec)]].map(row).join('');
+function drawTwin(){
+ const i=+el('moment').value;
+ const x=j=>47+(j-24)*26.2,y=value=>178-(value-.75)*630;
+ let svg='';
+ for(const v of [.8,.85,.9,.95,1])svg+='<text fill="#506774" x="0" y="'+(y(v)+4)+'" font-size="12">'+Math.round(v*100)+' %</text><line x1="45" x2="395" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===.9?'#173849':'#e0e8ed')+'" stroke-dasharray="'+(v===.9?'5 3':'none')+'"/>';
+ for(let j=24;j<=36;j+=4)svg+='<text font-size="13" x="'+x(j)+'" y="200" fill="#506774" text-anchor="middle">'+fmt(twin.time[j],1)+' s</text>';
+ for(const [index,values] of twin.visible.entries()){
+  const color=index?'#ad540e':'#007b6c',points=values.map((v,j)=>x(j)+','+y(v)).slice(24).join(' ');
+  svg+='<polyline fill="none" points="'+points+'" stroke-width="3" stroke="'+color+'" stroke-dasharray="'+(index?'6 3':'none')+'"/>';
+  svg+='<circle cx="'+x(i)+'" cy="'+y(values[i])+'" r="5" stroke="white" stroke-width="1.2" fill="'+color+'"/>';
+ }
+ el('twin').innerHTML=svg+'<line x1="'+x(i)+'" x2="'+x(i)+'" y1="14" y2="180" stroke="#58727b" stroke-dasharray="2 3"/>';
+ text('current','A los '+fmt(twin.time[i])+' s la primera alcanza el '+fmt(100*twin.visible[0][i])+' % y el control el '+fmt(100*twin.visible[1][i])+' %.');
+}
+el('moment').oninput=drawTwin;drawTwin();
+el('secondary').innerHTML=[['Examen','trial'],['Confirmación','confirm'],['Ambos','combined'],['Archivo','archive']].map(([n,k])=>{
+ const d=data.agree[k].slow.both;
+ return row([n,d.valid+' / '+d.positive,d.hit,sec(d.mae),data.agree[k].all.both.new.length])}).join('');
+</script></body></html>

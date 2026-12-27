@@ -94,7 +94,20 @@ enum Decision {
       guard point == nil, trackFrom == nil else {
         throw Problem("Pulpejo requiere localización automática. No se admite forzar una zona.")
       }
-      return try Pulp.run(clip,url:url)
+      var result = try Pulp.run(clip,url:url)
+      // Las fuentes fuera de la cadencia estudiada conservan la pantalla anterior.
+      if let q = result.quality, (1.0/37...1.0/19).contains(q.frame),
+         let model = SourceRisk.bundled {
+        result.crossingEvidence = CrossingEvidence.evaluate(result)
+        let existing = model.review(result)?.accepted == true ||
+                       SourceRisk.crossingModel?.crossingSupported(result) == true
+        result.localConsensus = !existing && LocalConsensus.accepts(result)
+        result.halfSecondCandidate = existing || result.localConsensus
+      }
+      return result
+    }
+    guard !clip.traces.isEmpty else {
+      throw Problem("Vuelve a abrir el vídeo para preparar las rejillas de este método.")
     }
     let quality = try selection.get()
     guard quality.x.count == 44 else { throw Problem("Modelo de selección incompatible.") }
@@ -190,7 +203,7 @@ extension Measurement {
         : ["", "", "", ""]
       let suffix = [num(spread), String(zones), num(c.score), reference, valid ? "1" : "0", ncc]
       let row =
-        ["2.1.5", source, num(t[i])] + raw + [value, pct, label] + indicators + roi + suffix
+        ["2.1.16", source, num(t[i])] + raw + [value, pct, label] + indicators + roi + suffix
       text += (row + clock).joined(separator: ",") + "\n"
     }
     return text

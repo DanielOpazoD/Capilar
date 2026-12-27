@@ -1,0 +1,84 @@
+{
+  "cycle": 438,
+  "build": 0,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "a512e77c68648d6b682097870cc3340ccdb424ba830a291c6d7137d8cfe6cb38",
+    "model": "8157a8bc021ccd7d263264cb966300ab4b4243fc3f8194e6154717328685dd5f",
+    "input": "6b7165d320ca336c425a787adf8d998423d6839e19b2e108395b4fb0721f313d"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 98.016181,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 105.46318658394739,
+      "workerStartsFromRequest": [
+        27.928,
+        27.221
+      ],
+      "workerTrainingSeconds": [
+        63.172,
+        64.639
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 105.372145,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 126.7387093338184,
+      "workerStartsFromRequest": [
+        41.21,
+        41.416
+      ],
+      "workerTrainingSeconds": [
+        64.652,
+        65.967
+      ]
+    }
+  ],
+  "networks": 16,
+  "peak": 4,
+  "overlapSeconds": 51.72191405296326,
+  "presentations": 4608000,
+  "steps": 28800,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.1182499727364,
+  "usdWithWait": 0.13500218228658906,
+  "cumulativeWithWait": 0.13500218228658906,
+  "verified": true,
+  "buildTimes": {
+    "default": 0,
+    "fast": 0
+  },
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "usdPerSecond": 0.0002907,
+  "priorEstimateUSD": 36.46,
+  "seriesEstimateUSD": 36.59500218228659,
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 1,
+      "accounts": 1
+    }
+  }
+}

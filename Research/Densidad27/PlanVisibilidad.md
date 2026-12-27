@@ -1,0 +1,5 @@
+# ¿Qué cambia si el reflejo de la yema también es visible en la falange?
+
+Se añade esta prueba después de observar los resultados de 27 y 27B. Los estimadores y sus decisiones quedan fijos. Es una prueba explicativa sobre un banco distinto. En 120 escenas mantener el mismo foco de color de la yema y cambiar sólo la segunda fuente. Las tres condiciones son ausencia de luz adicional en la falange, franja del mismo color y cinética, y franja del mismo color con una cinética distinta. Repetir las tres condiciones sin relleno y con nuevos sorteos de ruido de sensor. La respuesta automática de cámara y el registro pueden cambiar. No se interpreta esta intervención como una medida aislada del algoritmo de corrección.
+
+Comparar 26C, 27 y 27B, reportar los rechazos, los aciertos y los falsos positivos. Medir la diferencia de tiempos en las señales con lectura en las tres condiciones para evitar que un cambio de cobertura se confunda con una mejora del error. Comparar la variación de las nueve zonas de control y la sensibilidad a la coincidencia de los tiempos de luz y sangre. Sin selección de métodos ni ajustes de umbrales en esta serie.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<title>Capilar · Comparación de motores</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#113344;font:16px/1.48 -apple-system,system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:28px}header{padding:26px 32px;border-radius:16px;background:#102d3c;color:white}
+small{font-size:12px;letter-spacing:.11em;font-weight:700;color:#71e1cb}h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.035em;margin:10px 0}
+header p{margin-bottom:0;max-width:72ch;opacity:.9}h2{font-size:19px;line-height:1.2;margin:0 0 10px}p{margin:6px 0}
+nav{display:flex;align-items:center;gap:12px;margin:22px 0;flex-wrap:wrap}select{font:inherit;font-weight:550;padding:9px 28px 9px 13px;border:1px solid #a5bdbb;border-radius:8px;color:#153847;background:white}
+label{font-weight:650}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section,.call{border-radius:14px;padding:20px 22px}
+section{background:white;border:1px solid #d4e4e2}section p,footer{font-size:14px;color:#415a65}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stats div{border-left:3px solid #158879;padding-left:14px;font-size:14px;color:#365760}.stats b{display:block;color:#133444;font:650 28px/1.2 ui-rounded,system-ui;font-variant-numeric:tabular-nums}
+.chart{margin:16px 0}.row{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;font-size:14px;margin:11px 0}
+.row b{text-align:right;font-variant-numeric:tabular-nums}.track{background:#edf2f5;border-radius:4px}.bar{height:15px;border-radius:4px;background:#5c7894}.sel .bar{background:#087967}.sel{color:#036356;font-weight:650}
+.call{background:#fff1d8;margin:16px 0 20px;color:#593d14}.call p{font-size:15px}.wide{margin-top:16px}
+footer{margin:20px 0}button{font:inherit;padding:7px 12px;border-radius:9px;border:1px solid #c3d3d3;color:#174256;background:none;cursor:pointer}
+@media(max-width:790px){main{padding:16px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}section{padding:17px}.row{font-size:13px;grid-template-columns:96px 1fr 62px}}
+</style>
+<main>
+<header><small>CAPILAR 2.1.7 &nbsp; / &nbsp; INVESTIGACIÓN TÉCNICA</small>
+<h1>¿Qué motor funciona mejor en cada vídeo?</h1>
+<p>El T90 principal sigue siendo el cruce observado desde la retirada. El selector compara métodos y puede abstenerse cuando la grabación es insuficiente.</p></header>
+<nav><label for="choice">Contexto</label>
+<select id="choice">
+<option value="total">Todos los vídeos nuevos</option>
+<optgroup label="Duración y tipo de registro">
+<option value="banco9">Grabación habitual</option><option value="registro_completo">Seguimiento completo</option><option value="registro_corte">Vídeo cortado en el T90 real</option>
+</optgroup><optgroup label="Iluminación">
+<option value="luz_fija">Luz fija</option><option value="luz_exposicion">Exposición variable</option><option value="luz_balance">Cambio de balance de blancos</option>
+</optgroup><optgroup label="Recuperación programada">
+<option value="familia_simple">Exponencial de una fase</option><option value="familia_mixta">Dos componentes</option><option value="familia_racional">Curva racional</option>
+</optgroup><optgroup label="Manos">
+<option value="guante">Con guante</option><option value="sin_guante">Sin guante</option><option value="varios_dedos">Varios dedos</option>
+</optgroup></select><button id="all">Ver total</button></nav>
+<div aria-live="polite">
+<div class="stats" id="stats"></div>
+<div class="grid">
+<section><h2>Elecciones del selector</h2><p id="rate"></p><div class="chart" id="engines"></div><p id="fp"></p></section>
+<section><h2>Error absoluto medio</h2><p id="paired"></p><div class="chart" id="chart"></div><p id="tri"></p></section>
+</div>
+<div class="call"><b>Cómo interpretar la comparación</b><p id="note"></p></div></div>
+<section><h2>Qué cambia entre los motores</h2>
+<p><b>Cruce observado.</b> Interpola el momento en que ha vuelto el 90 % del color visible.</p>
+<p><b>Asíntota libre.</b> Estima simultáneamente el color final y el tiempo a partir de la curva visible.</p>
+<p><b>Meseta fija.</b> Mide el nivel tardío y lo mantiene fijo durante el ajuste. Repite el análisis variando la ventana, la zona y los residuos.</p></section>
+<section class="wide"><h2>La diferencia depende de las escenas</h2>
+<p>En los 2.080 vídeos nuevos, las 56 selecciones positivas corresponden a 18 escenas. Al agrupar por escena, el error medio del selector menos el del ajuste libre fue de −0,008 s. Los percentiles 2,5 y 97,5 de 10.000 remuestreos fueron −0,024 y +0,007 s. La diferencia es compatible con cero.</p>
+<p>La prueba completa incluyó 780 controles negativos. Los tres falsos positivos previos se conservaron como intervalos. El selector se abstuvo en los tres. En los 450 vídeos cortados no se seleccionó ningún motor. Los subconjuntos del menú se superponen.</p></section>
+<footer>Simulaciones locales, sin validación clínica. Los intervalos experimentales pueden excluir el tiempo real. Los controles sin maniobra se cuentan aparte.</footer>
+</main>
+<script>
+const rows=@@DATA@@;
+const get=k=>document.getElementById(k);
+const fmt=v=>Number(v).toFixed(3).replace('.',',')+' s';
+function bars(data,time=false){
+ const limit=Math.max(...data.map(r=>+r[1]),0.00001);
+ return data.map(([name,v,sel])=>'<div class="row '+(sel?'sel':'')+'"><span>'+name+'</span><div class="track"><div class="bar" style="width:'+100*v/limit+'%"></div></div><b>'+(time?fmt(v):v)+'</b></div>').join('');
+}
+function update(){
+ const r=rows[get('choice').value];
+ get('stats').innerHTML=[[r.maniobras,'Maniobras'],[r.con_lectura,'Con lectura'],[r.puntuales,'Con cifra principal'],[r.selecciones,'Con contraste']].map(([n,l])=>'<div><b>'+n+'</b>'+l+'</div>').join('');
+ get('rate').textContent='Sin elección en '+r.sin_seleccion+' de '+r.con_lectura+' lecturas.';
+ get('engines').innerHTML=bars([['Cruce',r.cruce],['Asíntota libre',r.libre],['Meseta fija',r.fija]]);
+ get('fp').textContent=+r.controles?'Falsos positivos en '+r.controles+' controles, '+r.fp_original+' antes y '+r.fp_actual+' después.':'Este grupo no incluye controles.';
+ const trio=+r.tres_motores, pairs=+r.pares_libre;
+ get('paired').textContent=trio?'Los tres métodos sobre los mismos '+trio+' vídeos. Menos es mejor.':'No hay casos comparables con tres motores.';
+ get('chart').innerHTML=trio?bars([['Cruce',r.mae_cruce_trio_s],['Asíntota libre',r.mae_libre_trio_s],['Meseta fija',r.mae_fija_trio_s],['Selector',r.mae_seleccion_trio_s,true]],true):'';
+ get('tri').textContent=pairs?'En '+pairs+' casos con ajuste libre, el error del selector fue de '+fmt(r.mae_seleccion_pares_s)+' y el del ajuste libre de '+fmt(r.mae_libre_pares_s)+'.':'El selector no produjo una comparación en este contexto.';
+ get('note').textContent=pairs?'Hay '+r.escenas_pares+' escenas con pares. En '+r.errores_seleccion_pares_gt_05+' de '+pairs+' vídeos, el error del selector superó 0,5 s. Una selección de contraste no convierte un intervalo en una cifra principal.':'Abstenerse evita presentar una comparación sin apoyo suficiente. No implica que el error sea cero.';
+}
+get('choice').addEventListener('change',update);get('all').onclick=()=>{get('choice').value='total';update()};update();
+</script>
+</html>

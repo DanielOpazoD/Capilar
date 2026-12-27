@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 568 · Luz y recuperación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#162f42;font:15px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1132px;padding:0 26px 60px;margin:auto}
+header,nav,.flex,.time,.key{display:flex;align-items:center;gap:13px}header{height:72px;border-bottom:1px solid #d3e0e2;font-weight:720;letter-spacing:-.3px;font-size:19px}header b{display:flex;align-items:center;gap:10px}header span{margin-left:auto;font-size:13px;letter-spacing:0;font-weight:520;color:#456077}svg{display:block}h1,h2,p{margin:0}h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.45px;line-height:1.1;margin:25px 0 8px}h2{font-size:19px;letter-spacing:-.45px}p{color:#496273}nav{margin:19px 0 13px;flex-wrap:wrap}select,button{font:inherit;color:inherit;max-width:100%;cursor:pointer;border-radius:10px;padding:10px 12px;background:white;border:1px solid #c7d6dc}select{min-width:0;text-overflow:ellipsis}#group{flex:1}#sample{flex:1.26}button{font-weight:650}button:hover{border-color:#007b70}button:disabled{cursor:default;opacity:.38}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #307bce;outline-offset:2px}.main{background:#fff;border:1px solid #d3e0e3;border-radius:18px;padding:21px;box-shadow:0 3px 5px #04244203}.lead{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(235px,1fr);gap:24px}.chart{min-width:0}aside{background:#f2f7f6;border-radius:13px;padding:14px 15px;min-width:0}aside h2{font-size:16px}aside p,.note,small,footer{font-size:13px;color:#506878}.key{font-size:13px;color:#3f576c;gap:17px;min-height:24px;flex-wrap:wrap;margin:8px 0 2px}.key span:before{content:"";display:inline-block;width:16px;border-bottom:3px solid #007c71;margin-right:5px;vertical-align:middle}.key span:first-child:before{border-color:#ad5b1b}.key span:last-child:before{border-bottom:2px dashed #6e679f}#chart{width:100%;height:254px;cursor:crosshair}#map{margin:7px auto;width:100%;height:204px}#readout{font-size:14px;text-align:center;min-height:20px;margin-bottom:6px;font-weight:650}.time{margin:10px 0 0;font-weight:650}.time button{background:#006e65;color:white;border:none;width:104px;font-size:13px}.time input{flex:1;min-width:35px;accent-color:#00786d;cursor:pointer}.time output{width:59px;text-align:right}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:18px}.stats div{border:1px solid #d7e1e4;padding:12px 16px;border-radius:11px}.stats b{display:block;letter-spacing:-.45px;margin:2px 0;font-size:21px}.stats div:last-child{background:#edf7f5;border-color:#d2eae4}.stats div:last-child b{color:#00695f}.stats span{font-size:13px;color:#4c6272}#why{font-size:14px;padding-top:15px}.stats div.bad:last-child{background:#fff3e9;border-color:#ead8ca}.stats div.bad:last-child b{color:#993905}details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:#006e65;font-weight:620}details p{margin:9px 0}.main+section{margin-top:16px}section h2+p{font-size:14px;margin-top:6px}table{width:100%;border-collapse:collapse;margin:14px 0 8px}th,td{font-size:14px;padding:9px;text-align:right;border-bottom:1px solid #dce6e7}th{font-weight:580;color:#4c6577}td:first-child,th:first-child{text-align:left;padding-left:0}footer{padding:16px 0}.mapItem{cursor:pointer}.mapItem:focus{outline:none}.mapItem:focus .mark,.mapItem:hover .mark{stroke:#051b39;stroke-width:3}.flex{justify-content:space-between;flex-wrap:wrap;gap:6px}.label{font-weight:620;letter-spacing:.2px;font-size:12px;background:#e5efed;padding:4px 8px;border-radius:6px;color:#12625c}#swap{font-size:12px;padding:6px 9px;margin-top:10px}
+@media(max-width:780px){main{padding:0 14px 32px}nav{gap:7px}#group{flex-basis:100%}#sample{width:calc(100% - 106px);flex:auto}.main{padding:15px}.lead{display:flex;flex-direction:column;gap:17px}.chart{width:100%}aside{display:grid;grid-template-columns:minmax(114px,40%) 1fr;align-items:center;gap:3px 12px}#map{grid-column:1;grid-row:1/4;height:auto;margin:0;max-width:184px}#readout{text-align:left;margin:2px 0}aside h2,aside p,#readout{grid-column:2}#chart{height:225px}.stats{gap:6px}.stats div{padding:9px}.stats b{font-size:18px}.key{gap:8px}th,td{padding:7px 3px;font-size:13px}}
+@media(max-width:540px){header{height:58px;font-size:16px}header span{font-size:11px}header b{gap:6px}header svg{width:27px}.stats{grid-template-columns:1fr}.stats div{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:0 5px}.stats b{text-align:right;font-size:18px}.stats span{grid-column:1/3}.main{padding:13px 12px}.time{gap:6px}.time button{width:87px;padding:10px 5px}aside{padding:10px 8px}aside p,.note{font-size:12px}h1{margin-top:18px}#chart{height:206px}th,td{font-size:12px}th{overflow-wrap:anywhere}.key{font-size:12px}}
+</style>
+<main>
+<header><b><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#00776c"/><path d="M6 25 C18 25 11 11 23 11 H30" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar 568</b><span>Laboratorio · Señales sintéticas</span></header>
+<h1>¿Es el tejido o cambia la luz?</h1>
+<p>Explora los ocho segundos desde la retirada. Compara la señal central con la luz que registran los puntos exteriores.</p>
+<nav aria-label="Seleccionar toma"><select id="group" aria-label="Prueba"></select><select id="sample" aria-label="Escena"></select><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></nav>
+<div class="main">
+<div class="lead">
+<div class="chart"><div class="flex"><h2>Recuperación aparente</h2><span class="label" id="tag"></span></div>
+<div class="key"><span id="key1"></span><span id="key2"></span><span>90 %</span></div>
+<svg id="chart" aria-label="Curvas de retorno del color en porcentaje desde la retirada" role="img"></svg>
+<div class="time"><button id="play">Reproducir</button><input aria-label="Tiempo tras la retirada" id="clock" type="range" min="0" max="240" step="1" value="204"><output id="time"></output></div></div>
+<aside><h2 id="mapTitle"></h2><svg viewBox="-195 -195 390 390" id="map" aria-label="Mapa de las zonas medidas"></svg><div id="readout"></div><p>Selecciona un punto. El verde indica que bajó el contraste rojo/verde frente al reposo. El naranja indica que subió. El gris marca una ausencia.</p></aside>
+</div>
+<div class="stats"><div><small>Simulador</small><b id="truth"></b><span id="kind"></span></div><div><small id="k1"></small><b id="v1"></b><span id="r1"></span></div><div><small id="k2"></small><b id="v2"></b><span id="r2"></span></div></div>
+<p id="why"></p><button hidden id="swap">Ver el otro caso con la misma señal</button>
+<details><summary>Cómo leer esta escena</summary><p id="legend"></p><p>El mapa sigue la geometría inicial de las zonas. Muestra 22 × Δ log(R/G) en cada punto antes de corregir la luz. La vertical punteada marca el cruce programado cuando ocurre dentro de los ocho segundos. La vertical continua sigue el reloj. La curva se normaliza por el contraste inicial y puede rebasar el 100 %. Si falta contraste suficiente, se omite. Un cambio de color puede deberse al tejido, a la luz o al movimiento.</p><p>El reloj recorre datos ya registrados. Las tarjetas muestran el resultado final con ocho segundos de observación y una retirada programada a los cuatro segundos de video. Las cifras son diagnósticos ópticos del laboratorio.</p></details>
+</div>
+<section class="main"><h2>¿Cuántos aciertos se pueden usar?</h2><p>Se exige un error menor de 0,5 s. Las dos pruebas tienen condiciones diferentes y se evalúan por separado.</p>
+<table><thead><tr><th>Señal directa · Swift</th><th>Aciertos</th><th>Falsos positivos</th><th>Anticipaciones</th></tr></thead><tbody><tr><td>Solo centro</td><td>0 / 32</td><td>0 / 32</td><td>0 / 8</td></tr><tr><td>Con testigos</td><td><strong>2 / 32</strong></td><td>0 / 32</td><td>0 / 8</td></tr></tbody></table>
+<p class="note">La vía corregida dio tres cifras. Dos estuvieron dentro del margen y una se retrasó 0,60 s. Se conocía la retirada y se usó una sola textura con ocho perfiles de luz.</p>
+<table><thead><tr><th>Video automático</th><th>Error interno<br>6–8 s</th><th>Aciertos<br>6–8 s</th><th>Falsos positivos</th></tr></thead><tbody><tr><td>562R</td><td>0,794 s</td><td>0 / 192</td><td>0 / 768</td></tr><tr><td>568</td><td><strong>0,702 s</strong></td><td>0 / 192</td><td><strong>1 / 768</strong></td></tr></tbody></table>
+<p class="note">Prueba principal con 128 manos simuladas y tres formatos por toma. El error interno incluye estimaciones rechazadas. En otras 48 manos con inicio compartido, el candidato acertó 1 de 102 llegadas lentas y dio 0 cifras en 288 controles. Se conserva el lector anterior.</p>
+</section>
+<footer>Capilar 564–568 · Prueba de ingeniería. Las 144 escenas del visor son sintéticas. No hay validación clínica ni capturas de un iPhone físico en esta serie.</footer>
+</main>
+<script>
+const D=/*DATA*/, el=id=>document.getElementById(id), put=(k,v)=>el(k).textContent=v;
+const f=(v,n=2)=>v.toFixed(n).replace('.',','),sec=x=>x==null?'Sin cifra':f(x)+' s';
+const gs=['Dos pruebas de seguimiento','72 escenas con testigos','6 pares de cámara y MOV','32 pares de desarrollo','32 pares de transferencia'];
+const labels={llega:'Recuperación',pendiente:'Cruce posterior a 8 s',detenida:'Detención al 89,5 %',nula:'Sin blanqueamiento',local:'Imitación local',extendida:'Luz extendida',control:'Control',reflejo:'Solo iluminación'};
+const list=gs.map((g,i)=>D.cases.filter(q=>q.group===i));
+let row, pts, selected=6, pair, frame, start, t0, axis;
+const c=el('clock'), g=el('group'), s=el('sample'), svg=el('chart');
+gs.forEach((a,i)=>g.add(new Option(a,i)));
+function group(){stop();s.replaceChildren();list[g.value].forEach((a,i)=>s.add(new Option(a.label+(a.group?' · '+labels[a.kind]:'')+(a.kind==='llega'?' · '+f(a.ref,1)+' s':''),i)));load()}
+function load(){
+ stop();row=list[g.value][s.selectedIndex];const ring=row.group<2;
+ const keys=ring?['Sin corregir','Con testigos']:['Cámara directa','MOV H.264'];
+ put('tag',ring?'13 zonas + 8 testigos':'13 zonas · dos vías');
+ put('mapTitle',ring?'Centro y periferia':'Señal de cámara');put('truth',row.kind==='llega'?sec(row.ref):row.kind==='pendiente'?'Pendiente':'Sin T90');
+ put('kind',row.label==='89'?'Detención al 89 %':labels[row.kind]);
+ keys.forEach((k,j)=>{let n=j+1;put('key'+n,k);put('k'+n,k);put('v'+n,sec(row.out[j][0]));let b=row.out[j][0];
+ put('r'+n,b==null?(ring?row.out[j][1][0].toUpperCase()+row.out[j][1].slice(1):'Sin cruce confirmado'):row.kind==='llega'?'Error de '+sec(Math.abs(b-row.ref)):row.kind==='pendiente'?'Antes del cruce':'Falso positivo')});
+ el('prev').disabled=s.selectedIndex===0;el('next').disabled=s.selectedIndex===s.length-1;
+ const twin=row.group===1&&['1','8'].includes(row.label.split('-')[1])||row.group===4&&['t2-68','t2-reflejo'].includes(row.label);
+ el('swap').hidden=!twin;
+ if(twin)pair=row.group===1?(row.kind==='llega'?7:-7):(row.kind==='llega'?6:-6);
+ let msg=twin?'El simulador produjo los mismos datos con dos causas distintas. Alterna entre ellas y observa qué cambia en la referencia.':
+ row.group===0?(s.selectedIndex===0?'La luz oscila en las 21 zonas. Restar su componente compartido permite seguir el retorno del color central.':'El testigo superior pierde textura entre 6 y 6,5 s. A los 7 s cambia la exposición. La lectura se interrumpe para evitar un cruce inventado.'):
+ ring?'La periferia solo ayuda cuando la luz que recibe permite estimar la del centro. Un testigo puede incluir tejido comprimido.':'Las dos señales parten de los mismos cuadros. El cambio se calcula frente al reposo de la cámara. La compresión puede borrar cambios pequeños o introducir otros.';
+ el('v2').parentNode.classList.toggle('bad',row.out[1][0]!=null&&(row.kind!=='llega'||Math.abs(row.ref-row.out[1][0])>=.5));
+ if(!ring)msg+=' Las tarjetas muestran la primera regla, antes del filtro cromático.';
+ put('why',msg);
+ put('legend',ring?'La curva naranja promedia los cambios normalizados de las zonas con contraste. La verde resta antes un plano de luz estimado con los testigos. Se muestran los datos previos al suavizado. Los segmentos a ambos lados de una interrupción se dibujan por separado y el lector exige continuidad para dar una cifra.':'Cada vía usa la mediana de sus zonas de contraste suficiente, incluido el centro. Las series empiezan cuando se retira el dedo. El mapa muestra la vía directa.');
+ selected=6;map();draw()
+}
+function map(){
+ const m=el('map');m.innerHTML='<circle r="162" fill="white" stroke="#c1d4d8" stroke-width="2" stroke-dasharray="5 7"/><circle r="128" fill="#f3f7f7" stroke="#c7d9d9" stroke-width="1.8"/>';
+ pts=D.points.slice(0,row.rg[0].length).map(([x,y],i)=>{
+ const q=document.createElementNS('http://www.w3.org/2000/svg','g');q.setAttribute('class','mapItem');q.setAttribute('tabindex','0');q.setAttribute('role','button');q.setAttribute('aria-label',i<13?'Zona '+(i+1):'Testigo '+(i-12));q.setAttribute('transform','translate('+x+','+y+')');
+ q.innerHTML='<circle r="28" fill="transparent"/>'+(i<13?'<circle class="mark" r="21"/>':'<rect class="mark" x="-19" y="-19" width="38" height="38" rx="7"/>')+'<text font-size="21" font-weight="600" y="7" text-anchor="middle">'+(i<13?i+1:'T'+(i-12))+'</text>';
+ q.onclick=()=>{selected=i;redraw()};q.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();q.onclick()}};m.append(q);return q})
+}
+function draw(){
+ const w=svg.clientWidth,h=svg.clientHeight,l=38,r=w-13,b=h-28,a=14;
+ const vals=row.lines.flat().filter(x=>x!=null).map(x=>x/10);
+ const low=Math.floor(Math.min(0,...vals)/20)*20,hi=Math.max(110,Math.ceil(Math.max(...vals)/20)*20);
+ const X=i=>l+(r-l)*i/240,Y=v=>a+(b-a)*(hi-v)/(hi-low);axis={X,Y,l,r,a,b};
+ let z='';const line=(x,y,X,Y,c,d='')=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" fill="none" stroke="'+c+'" '+d+'/>';
+ const text=(x,y,t,anchor='end')=>'<text x="'+x+'" y="'+y+'" fill="#567183" font-size="11.5" text-anchor="'+anchor+'">'+t+'</text>';
+ const step=Math.ceil((hi-low)/120)*20;
+ for(let y=Math.ceil(low/step)*step;y<=hi;y+=step){z+=line(l,Y(y),r,Y(y),'#e1e9ed')+text(l-6,Y(y)+4,y+'%')}
+ for(let j=0;j<=8;j+=w<430?2:1)z+=text(X(j*30),b+19,j+' s','middle');
+ z+=line(l,Y(90),r,Y(90),'#6e679f','stroke-dasharray="5 5" stroke-width="1.6"');
+ if(row.kind==='llega')z+=line(X(row.ref*30),a,X(row.ref*30),b,'#96acb8','stroke-dasharray="3 3"');
+ for(let j=0;j<2;j++){
+  let d='',seen=false;
+  row.lines[j].forEach((v,i)=>{if(v==null){seen=false;return}d+=(seen?'L':'M')+X(i).toFixed(1)+' '+Y(v/10).toFixed(1);seen=true});
+  z+='<path d="'+d+'" stroke="'+(j?'#007c71':'#ad5b1b')+'" stroke-width="2.3" stroke-linejoin="round" fill="none"/>'}
+ if(!vals.length)z+=text((r+l)/2,Y(47),'Contraste inicial insuficiente','middle');
+ svg.innerHTML=z+'<g id="cursor"></g>';redraw()
+}
+function redraw(){
+ const i=Number(c.value),{X,Y,a,b}=axis;put('time',sec(i/30));
+ row.lines.forEach((ls,j)=>{const label=el('k'+(j+1)).textContent;put('key'+(j+1),label+' '+(ls[i]===null?'—':f(ls[i]/10,1)+' %'))});let z='<path d="M'+X(i)+' '+a+'V'+b+'" stroke="#24465c" stroke-width="1.2"/>';
+ row.lines.forEach((ls,j)=>{if(ls[i]!=null)z+='<circle cx="'+X(i)+'" cy="'+Y(ls[i]/10)+'" r="4" stroke="white" stroke-width="1.5" fill="'+(j?'#007c71':'#ad5b1b')+'"/>'});el('cursor').innerHTML=z;
+ pts.forEach((e,k)=>{const v=row.rg[i][k],u=Math.min(1,Math.abs(v||0)/900),color=v==null?'#ccd3d5':(v<0?'rgba(0,119,108,':'rgba(182,85,12,')+(.09+.86*u)+')';
+ const m=e.children[1];m.setAttribute('fill',color);m.setAttribute('stroke',k===selected?'#182f42':'#c3d1d6');m.setAttribute('stroke-width',k===selected?'4':'1.2');e.children[2].setAttribute('fill',u>.68?'white':'#142f42');e.setAttribute('aria-pressed',String(k===selected))});
+ const v=row.rg[i][selected];put('readout',(selected<13?'Zona '+(selected+1):'Testigo '+(selected-12))+' · '+(v==null?'Sin señal':f(v/1000,3)))
+}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=null;put('play','Reproducir')}
+function tick(t){c.value=Math.min(240,t0+Math.round((t-start)*.03));redraw();if(+c.value>=240)stop();else frame=requestAnimationFrame(tick)}
+el('play').onclick=()=>{if(frame)return stop();t0=+c.value>=239?0:Number(c.value);start=performance.now();put('play','Pausar');frame=requestAnimationFrame(tick)};
+function advance(n){s.selectedIndex+=n;load()}
+el('next').onclick=()=>advance(1);el('prev').onclick=()=>advance(-1);el('swap').onclick=()=>advance(pair);
+c.oninput=()=>{stop();redraw()};svg.onclick=e=>{stop();c.value=Math.round(240*(e.clientX-svg.getBoundingClientRect().left-axis.l)/(axis.r-axis.l));redraw()};
+g.onchange=group;s.onchange=load;group();window.addEventListener('resize',draw);
+</script></html>

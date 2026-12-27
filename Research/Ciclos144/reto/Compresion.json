@@ -1,0 +1,111 @@
+{
+  "seed": 6900052,
+  "slots": [
+    0,
+    1
+  ],
+  "sha": "8f79b7f4ff946ce2023eab3474802e435f6384d1db42b424cb541f00fd0607e8",
+  "shape": [
+    444,
+    256,
+    144,
+    3
+  ],
+  "withdrawalFrame": 143,
+  "fps": 30,
+  "keys": [
+    "cf574b796ffefea28a5e2b2c",
+    "260cae7a129702fb1b59aec6"
+  ],
+  "preSeconds": 1.3066666666666666,
+  "preFrames": 40,
+  "tissuePixels": 227,
+  "inputHashes": [
+    "4bd51e64db975c9204d3c223cbdd2f91610f9ad205561f8a0a33f12c55ec9aed",
+    "e953e189c0ecf9bf8a22eee6d3aaaac0fb77d09e11a5b5e050ae2255ff39ec5c"
+  ],
+  "inputComparison": {
+    "framesDifferent": 185,
+    "firstFrame": 258,
+    "firstSecondsAfterWithdrawal": 3.8333333333333335,
+    "priorToContactFramesDifferent": 0,
+    "priorToWithdrawalFramesDifferent": 0,
+    "pixelsDifferentAcrossFrames": 101418,
+    "maximumGap": 1,
+    "tissueFramesDifferent": 183
+  },
+  "variants": {
+    "crf27": {
+      "framesDifferent": 0,
+      "firstFrame": null,
+      "firstSecondsAfterWithdrawal": null,
+      "priorToContactFramesDifferent": 0,
+      "priorToWithdrawalFramesDifferent": 0,
+      "pixelsDifferentAcrossFrames": 0,
+      "maximumGap": 0,
+      "tissueFramesDifferent": 0,
+      "encoder": "libx264",
+      "pixelFormat": "yuv420p",
+      "crf": 27,
+      "hashes": [
+        "8f79b7f4ff946ce2023eab3474802e435f6384d1db42b424cb541f00fd0607e8",
+        "8f79b7f4ff946ce2023eab3474802e435f6384d1db42b424cb541f00fd0607e8"
+      ],
+      "preSourceMAE": 2.6637953016493054,
+      "tissuePreSourceMAE": 2.4137665198237888,
+      "tissuePreSourceBiasRGB": [
+        -0.11784140969162996,
+        -0.21916299559471367,
+        -0.6276431718061674
+      ]
+    },
+    "crf18": {
+      "framesDifferent": 181,
+      "firstFrame": 263,
+      "firstSecondsAfterWithdrawal": 4.0,
+      "priorToContactFramesDifferent": 0,
+      "priorToWithdrawalFramesDifferent": 0,
+      "pixelsDifferentAcrossFrames": 3769450,
+      "maximumGap": 17,
+      "tissueFramesDifferent": 180,
+      "encoder": "libx264",
+      "pixelFormat": "yuv420p",
+      "crf": 18,
+      "hashes": [
+        "b733e1ad4706299ea1248779d617bc5e3186e31bd3f1a928cb00928d04ed49fd",
+        "ac7a16222a4847720377c35a340e271a38174a0bd3d8e41e580255bf0b185574"
+      ],
+      "preSourceMAE": 2.4279681170428242,
+      "tissuePreSourceMAE": 2.1339941262848754,
+      "tissuePreSourceBiasRGB": [
+        -0.28744493392070486,
+        -0.4932819383259912,
+        -0.13909691629955948
+      ]
+    },
+    "rgb0": {
+      "framesDifferent": 185,
+      "firstFrame": 258,
+      "firstSecondsAfterWithdrawal": 3.8333333333333335,
+      "priorToContactFramesDifferent": 0,
+      "priorToWithdrawalFramesDifferent": 0,
+      "pixelsDifferentAcrossFrames": 101418,
+      "maximumGap": 1,
+      "tissueFramesDifferent": 183,
+      "encoder": "libx264rgb",
+      "pixelFormat": "rgb24",
+      "crf": 0,
+      "hashes": [
+        "ad2fb03498801f5fb56ac77c31d800a65a60e8199eee97b5a4b5a2d91485be30",
+        "78c8ec101c673e36f199ad791d040580810ffd5477e15c788a93c509c1872e3e"
+      ],
+      "preSourceMAE": 0.0,
+      "tissuePreSourceMAE": 0.0,
+      "tissuePreSourceBiasRGB": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

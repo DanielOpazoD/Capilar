@@ -1,0 +1,824 @@
+{
+  "raw": {
+    "net": {
+      "n": 629,
+      "pearson": 0.09883,
+      "interval": [
+        0.02369,
+        0.16955
+      ]
+    },
+    "unfiltered": {
+      "n": 629,
+      "pearson": 0.12318,
+      "interval": [
+        0.0473,
+        0.19564
+      ]
+    }
+  },
+  "old": {
+    "total": {
+      "n": 1008,
+      "read": 617,
+      "hits": 295,
+      "mae": 0.71794,
+      "p90": 1.67057,
+      "controls": 672,
+      "fp": 1
+    },
+    "delta": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "byCamera": {
+      "auto": {
+        "n": 168,
+        "read": 123,
+        "hits": 72,
+        "mae": 0.49472,
+        "p90": 0.88336,
+        "controls": 112,
+        "fp": 0
+      },
+      "calida": {
+        "n": 168,
+        "read": 122,
+        "hits": 62,
+        "mae": 0.76612,
+        "p90": 1.82706,
+        "controls": 112,
+        "fp": 1
+      },
+      "curva": {
+        "n": 168,
+        "read": 108,
+        "hits": 32,
+        "mae": 0.95662,
+        "p90": 1.94224,
+        "controls": 112,
+        "fp": 0
+      },
+      "desconocida": {
+        "n": 168,
+        "read": 52,
+        "hits": 22,
+        "mae": 0.81763,
+        "p90": 1.75696,
+        "controls": 112,
+        "fp": 0
+      },
+      "fija": {
+        "n": 168,
+        "read": 152,
+        "hits": 81,
+        "mae": 0.65426,
+        "p90": 1.63746,
+        "controls": 112,
+        "fp": 0
+      },
+      "variable": {
+        "n": 168,
+        "read": 60,
+        "hits": 26,
+        "mae": 0.72291,
+        "p90": 1.47598,
+        "controls": 112,
+        "fp": 0
+      }
+    },
+    "pairs": {
+      "n": 152,
+      "ordered": 133,
+      "cleanN": 178,
+      "median": 0.35816,
+      "mean": 0.53043,
+      "within": 64
+    },
+    "signed": -0.11062,
+    "slope": {
+      "n": 380,
+      "params": [
+        0.87452,
+        0.66368,
+        0.1247
+      ],
+      "interval": [
+        [
+          0.60886,
+          0.61398,
+          0.08054
+        ],
+        [
+          1.15064,
+          0.71329,
+          0.17008
+        ]
+      ]
+    },
+    "extraFP": [],
+    "shape": {
+      "False": {
+        "n": 70,
+        "ordered": 59,
+        "cleanN": 79,
+        "median": 0.43137,
+        "mean": 0.57258,
+        "within": 27
+      },
+      "True": {
+        "n": 82,
+        "ordered": 74,
+        "cleanN": 99,
+        "median": 0.32486,
+        "mean": 0.4968,
+        "within": 37
+      }
+    },
+    "middleControls": {
+      "n": 0,
+      "read": 0,
+      "hits": 0,
+      "mae": null,
+      "p90": null,
+      "controls": 383,
+      "fp": 1
+    }
+  },
+  "value": {
+    "total": {
+      "n": 1008,
+      "read": 617,
+      "hits": 338,
+      "mae": 0.58204,
+      "p90": 1.25133,
+      "controls": 672,
+      "fp": 1
+    },
+    "delta": [
+      [
+        1.587,
+        0.0
+      ],
+      [
+        6.944,
+        0.0
+      ]
+    ],
+    "byCamera": {
+      "auto": {
+        "n": 168,
+        "read": 123,
+        "hits": 84,
+        "mae": 0.42322,
+        "p90": 0.84092,
+        "controls": 112,
+        "fp": 0
+      },
+      "calida": {
+        "n": 168,
+        "read": 122,
+        "hits": 56,
+        "mae": 0.64015,
+        "p90": 1.331,
+        "controls": 112,
+        "fp": 1
+      },
+      "curva": {
+        "n": 168,
+        "read": 108,
+        "hits": 46,
+        "mae": 0.79483,
+        "p90": 1.69251,
+        "controls": 112,
+        "fp": 0
+      },
+      "desconocida": {
+        "n": 168,
+        "read": 52,
+        "hits": 24,
+        "mae": 0.60614,
+        "p90": 1.16016,
+        "controls": 112,
+        "fp": 0
+      },
+      "fija": {
+        "n": 168,
+        "read": 152,
+        "hits": 98,
+        "mae": 0.47619,
+        "p90": 0.9978,
+        "controls": 112,
+        "fp": 0
+      },
+      "variable": {
+        "n": 168,
+        "read": 60,
+        "hits": 30,
+        "mae": 0.6537,
+        "p90": 1.26789,
+        "controls": 112,
+        "fp": 0
+      }
+    },
+    "pairs": {
+      "n": 152,
+      "ordered": 140,
+      "cleanN": 178,
+      "median": 0.28187,
+      "mean": 0.43205,
+      "within": 69
+    },
+    "signed": 0.0542,
+    "slope": {
+      "n": 380,
+      "params": [
+        0.73513,
+        0.78909,
+        0.066
+      ],
+      "interval": [
+        [
+          0.49529,
+          0.74739,
+          0.0251
+        ],
+        [
+          0.99044,
+          0.82924,
+          0.10691
+        ]
+      ]
+    },
+    "extraFP": [],
+    "shape": {
+      "False": {
+        "n": 70,
+        "ordered": 64,
+        "cleanN": 79,
+        "median": 0.28168,
+        "mean": 0.46857,
+        "within": 33
+      },
+      "True": {
+        "n": 82,
+        "ordered": 76,
+        "cleanN": 99,
+        "median": 0.28206,
+        "mean": 0.40291,
+        "within": 36
+      }
+    },
+    "middleControls": {
+      "n": 0,
+      "read": 0,
+      "hits": 0,
+      "mae": null,
+      "p90": null,
+      "controls": 383,
+      "fp": 1
+    }
+  },
+  "candidate": {
+    "total": {
+      "n": 1008,
+      "read": 613,
+      "hits": 352,
+      "mae": 0.56641,
+      "p90": 1.30279,
+      "controls": 672,
+      "fp": 0
+    },
+    "delta": [
+      [
+        2.778,
+        -0.446
+      ],
+      [
+        8.433,
+        0.0
+      ]
+    ],
+    "byCamera": {
+      "auto": {
+        "n": 168,
+        "read": 123,
+        "hits": 89,
+        "mae": 0.40039,
+        "p90": 0.81576,
+        "controls": 112,
+        "fp": 0
+      },
+      "calida": {
+        "n": 168,
+        "read": 121,
+        "hits": 66,
+        "mae": 0.60856,
+        "p90": 1.20836,
+        "controls": 112,
+        "fp": 0
+      },
+      "curva": {
+        "n": 168,
+        "read": 107,
+        "hits": 51,
+        "mae": 0.78959,
+        "p90": 1.60798,
+        "controls": 112,
+        "fp": 0
+      },
+      "desconocida": {
+        "n": 168,
+        "read": 51,
+        "hits": 26,
+        "mae": 0.55948,
+        "p90": 1.01248,
+        "controls": 112,
+        "fp": 0
+      },
+      "fija": {
+        "n": 168,
+        "read": 151,
+        "hits": 90,
+        "mae": 0.47098,
+        "p90": 0.93509,
+        "controls": 112,
+        "fp": 0
+      },
+      "variable": {
+        "n": 168,
+        "read": 60,
+        "hits": 30,
+        "mae": 0.66985,
+        "p90": 1.49083,
+        "controls": 112,
+        "fp": 0
+      }
+    },
+    "pairs": {
+      "n": 149,
+      "ordered": 136,
+      "cleanN": 177,
+      "median": 0.28849,
+      "mean": 0.40795,
+      "within": 70
+    },
+    "signed": 0.01055,
+    "slope": {
+      "n": 376,
+      "params": [
+        0.69888,
+        0.7949,
+        0.0557
+      ],
+      "interval": [
+        [
+          0.46925,
+          0.75222,
+          0.01588
+        ],
+        [
+          0.94996,
+          0.83597,
+          0.09673
+        ]
+      ]
+    },
+    "extraFP": [],
+    "shape": {
+      "False": {
+        "n": 69,
+        "ordered": 62,
+        "cleanN": 79,
+        "median": 0.2375,
+        "mean": 0.43651,
+        "within": 35
+      },
+      "True": {
+        "n": 80,
+        "ordered": 74,
+        "cleanN": 98,
+        "median": 0.31004,
+        "mean": 0.38493,
+        "within": 35
+      }
+    },
+    "middleControls": {
+      "n": 0,
+      "read": 0,
+      "hits": 0,
+      "mae": null,
+      "p90": null,
+      "controls": 383,
+      "fp": 0
+    }
+  },
+  "dual": {
+    "total": {
+      "n": 1008,
+      "read": 669,
+      "hits": 382,
+      "mae": 0.56974,
+      "p90": 1.32132,
+      "controls": 672,
+      "fp": 0
+    },
+    "delta": [
+      [
+        5.556,
+        -0.446
+      ],
+      [
+        11.706,
+        0.0
+      ]
+    ],
+    "byCamera": {
+      "auto": {
+        "n": 168,
+        "read": 137,
+        "hits": 99,
+        "mae": 0.4016,
+        "p90": 0.81367,
+        "controls": 112,
+        "fp": 0
+      },
+      "calida": {
+        "n": 168,
+        "read": 141,
+        "hits": 76,
+        "mae": 0.6002,
+        "p90": 1.20836,
+        "controls": 112,
+        "fp": 0
+      },
+      "curva": {
+        "n": 168,
+        "read": 117,
+        "hits": 54,
+        "mae": 0.7991,
+        "p90": 1.60798,
+        "controls": 112,
+        "fp": 0
+      },
+      "desconocida": {
+        "n": 168,
+        "read": 54,
+        "hits": 27,
+        "mae": 0.59873,
+        "p90": 1.29906,
+        "controls": 112,
+        "fp": 0
+      },
+      "fija": {
+        "n": 168,
+        "read": 152,
+        "hits": 91,
+        "mae": 0.47112,
+        "p90": 0.93506,
+        "controls": 112,
+        "fp": 0
+      },
+      "variable": {
+        "n": 168,
+        "read": 68,
+        "hits": 35,
+        "mae": 0.64811,
+        "p90": 1.46301,
+        "controls": 112,
+        "fp": 0
+      }
+    },
+    "pairs": {
+      "n": 168,
+      "ordered": 153,
+      "cleanN": 200,
+      "median": 0.29599,
+      "mean": 0.41722,
+      "within": 78
+    },
+    "signed": 0.01056,
+    "slope": {
+      "n": 419,
+      "params": [
+        0.65545,
+        0.80042,
+        0.06231
+      ],
+      "interval": [
+        [
+          0.43631,
+          0.76097,
+          0.02319
+        ],
+        [
+          0.89396,
+          0.83888,
+          0.10267
+        ]
+      ]
+    },
+    "extraFP": [],
+    "shape": {
+      "False": {
+        "n": 79,
+        "ordered": 71,
+        "cleanN": 94,
+        "median": 0.26416,
+        "mean": 0.44952,
+        "within": 40
+      },
+      "True": {
+        "n": 89,
+        "ordered": 82,
+        "cleanN": 106,
+        "median": 0.31004,
+        "mean": 0.38858,
+        "within": 38
+      }
+    },
+    "middleControls": {
+      "n": 0,
+      "read": 0,
+      "hits": 0,
+      "mae": null,
+      "p90": null,
+      "controls": 383,
+      "fp": 0
+    }
+  },
+  "tone": {
+    "total": {
+      "n": 1008,
+      "read": 622,
+      "hits": 349,
+      "mae": 0.57449,
+      "p90": 1.26834,
+      "controls": 672,
+      "fp": 0
+    },
+    "delta": [
+      [
+        2.381,
+        -0.446
+      ],
+      [
+        8.237,
+        0.0
+      ]
+    ],
+    "byCamera": {
+      "auto": {
+        "n": 168,
+        "read": 123,
+        "hits": 84,
+        "mae": 0.41307,
+        "p90": 0.84501,
+        "controls": 112,
+        "fp": 0
+      },
+      "calida": {
+        "n": 168,
+        "read": 122,
+        "hits": 65,
+        "mae": 0.62081,
+        "p90": 1.2487,
+        "controls": 112,
+        "fp": 0
+      },
+      "curva": {
+        "n": 168,
+        "read": 107,
+        "hits": 50,
+        "mae": 0.77147,
+        "p90": 1.64133,
+        "controls": 112,
+        "fp": 0
+      },
+      "desconocida": {
+        "n": 168,
+        "read": 55,
+        "hits": 28,
+        "mae": 0.61835,
+        "p90": 1.28006,
+        "controls": 112,
+        "fp": 0
+      },
+      "fija": {
+        "n": 168,
+        "read": 151,
+        "hits": 87,
+        "mae": 0.49485,
+        "p90": 1.00595,
+        "controls": 112,
+        "fp": 0
+      },
+      "variable": {
+        "n": 168,
+        "read": 64,
+        "hits": 35,
+        "mae": 0.61733,
+        "p90": 1.45265,
+        "controls": 112,
+        "fp": 0
+      }
+    },
+    "pairs": {
+      "n": 154,
+      "ordered": 141,
+      "cleanN": 182,
+      "median": 0.30466,
+      "mean": 0.44304,
+      "within": 61
+    },
+    "signed": 0.01578,
+    "slope": {
+      "n": 383,
+      "params": [
+        0.67392,
+        0.79737,
+        0.06175
+      ],
+      "interval": [
+        [
+          0.44302,
+          0.75519,
+          0.02098
+        ],
+        [
+          0.92638,
+          0.83777,
+          0.10333
+        ]
+      ]
+    },
+    "extraFP": [],
+    "shape": {
+      "False": {
+        "n": 72,
+        "ordered": 65,
+        "cleanN": 82,
+        "median": 0.31043,
+        "mean": 0.50314,
+        "within": 28
+      },
+      "True": {
+        "n": 82,
+        "ordered": 76,
+        "cleanN": 100,
+        "median": 0.29466,
+        "mean": 0.39376,
+        "within": 33
+      }
+    },
+    "middleControls": {
+      "n": 0,
+      "read": 0,
+      "hits": 0,
+      "mae": null,
+      "p90": null,
+      "controls": 383,
+      "fp": 0
+    }
+  },
+  "safe": {
+    "total": {
+      "n": 1008,
+      "read": 563,
+      "hits": 324,
+      "mae": 0.56236,
+      "p90": 1.23431,
+      "controls": 672,
+      "fp": 0
+    },
+    "delta": [
+      [
+        -0.298,
+        -0.446
+      ],
+      [
+        5.952,
+        0.0
+      ]
+    ],
+    "byCamera": {
+      "auto": {
+        "n": 168,
+        "read": 116,
+        "hits": 80,
+        "mae": 0.41455,
+        "p90": 0.96138,
+        "controls": 112,
+        "fp": 0
+      },
+      "calida": {
+        "n": 168,
+        "read": 107,
+        "hits": 59,
+        "mae": 0.60448,
+        "p90": 1.22629,
+        "controls": 112,
+        "fp": 0
+      },
+      "curva": {
+        "n": 168,
+        "read": 97,
+        "hits": 48,
+        "mae": 0.73195,
+        "p90": 1.64133,
+        "controls": 112,
+        "fp": 0
+      },
+      "desconocida": {
+        "n": 168,
+        "read": 49,
+        "hits": 25,
+        "mae": 0.62996,
+        "p90": 1.34942,
+        "controls": 112,
+        "fp": 0
+      },
+      "fija": {
+        "n": 168,
+        "read": 135,
+        "hits": 80,
+        "mae": 0.48768,
+        "p90": 0.99335,
+        "controls": 112,
+        "fp": 0
+      },
+      "variable": {
+        "n": 168,
+        "read": 59,
+        "hits": 32,
+        "mae": 0.61247,
+        "p90": 1.44639,
+        "controls": 112,
+        "fp": 0
+      }
+    },
+    "pairs": {
+      "n": 129,
+      "ordered": 117,
+      "cleanN": 162,
+      "median": 0.28496,
+      "mean": 0.41959,
+      "within": 59
+    },
+    "signed": 0.01785,
+    "slope": {
+      "n": 332,
+      "params": [
+        0.65566,
+        0.8087,
+        0.05635
+      ],
+      "interval": [
+        [
+          0.41525,
+          0.76383,
+          0.01416
+        ],
+        [
+          0.92363,
+          0.85069,
+          0.09888
+        ]
+      ]
+    },
+    "extraFP": [],
+    "shape": {
+      "False": {
+        "n": 61,
+        "ordered": 55,
+        "cleanN": 73,
+        "median": 0.27915,
+        "mean": 0.47038,
+        "within": 28
+      },
+      "True": {
+        "n": 68,
+        "ordered": 62,
+        "cleanN": 89,
+        "median": 0.28538,
+        "mean": 0.37794,
+        "within": 31
+      }
+    },
+    "middleControls": {
+      "n": 0,
+      "read": 0,
+      "hits": 0,
+      "mae": null,
+      "p90": null,
+      "controls": 383,
+      "fp": 0
+    }
+  }
+}

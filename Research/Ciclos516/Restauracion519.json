@@ -1,0 +1,313 @@
+{
+  "units": "MAE de log-contraste frente a CRF0 tras spatial (recorte de entrada ±0,16).",
+  "support": "Mismo tiempo relativo y celda de la malla con referencia válida en ambas codificaciones.",
+  "sameOrigin": "Instantes de retirada estimados a menos de 1 μs de diferencia o iguales.",
+  "tail": "Muestras nominales a 8, 8,5, 9 y 9,5 segundos.",
+  "interpretation": "La posición de la malla puede variar entre codificaciones. La referencia es la toma sin pérdida. Esta prueba no valida el color físico ni el T90.",
+  "both": {
+    "all": {
+      "candidatePairs": 288,
+      "invalid": 0,
+      "pairs": 282,
+      "hands": 47,
+      "cellTimes": 128425,
+      "maeByPair": {
+        "observed": 0.01422667643804298,
+        "arm2": 0.012782295561163828,
+        "arm3": 0.012798606266950053,
+        "ensemble": 0.01279006879636332
+      },
+      "maeByCellTime": {
+        "observed": 0.014046366858390485,
+        "arm2": 0.012621745259997012,
+        "arm3": 0.012638372286562847,
+        "ensemble": 0.012629680407612224
+      },
+      "ensembleMinusObservedByHand": -0.001436607641679656,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.001568067817779348,
+        -0.001308658582294043
+      ]
+    },
+    "sameOrigin": {
+      "candidatePairs": 274,
+      "invalid": 0,
+      "pairs": 268,
+      "hands": 47,
+      "cellTimes": 121950,
+      "maeByPair": {
+        "observed": 0.013865295422773483,
+        "arm2": 0.01246822923029109,
+        "arm3": 0.012483246715551531,
+        "ensemble": 0.012475350130411674
+      },
+      "maeByCellTime": {
+        "observed": 0.013674210412649816,
+        "arm2": 0.012298134691880588,
+        "arm3": 0.012313470232930857,
+        "ensemble": 0.012305418516053978
+      },
+      "ensembleMinusObservedByHand": -0.0013734618641897017,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.0014938962504873702,
+        -0.0012516295867491375
+      ]
+    },
+    "tail": {
+      "candidatePairs": 288,
+      "invalid": 0,
+      "pairs": 282,
+      "hands": 47,
+      "cellTimes": 27650,
+      "maeByPair": {
+        "observed": 0.014929419429398046,
+        "arm2": 0.013457233204570878,
+        "arm3": 0.013471780469572798,
+        "ensemble": 0.013464188953261026
+      },
+      "maeByCellTime": {
+        "observed": 0.014810730948734571,
+        "arm2": 0.013353655674238378,
+        "arm3": 0.013367758711434308,
+        "ensemble": 0.013360393022477351
+      },
+      "ensembleMinusObservedByHand": -0.0014652304761370249,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.001602914113061562,
+        -0.0013313084124027
+      ]
+    },
+    "tailSameOrigin": {
+      "candidatePairs": 274,
+      "invalid": 0,
+      "pairs": 268,
+      "hands": 47,
+      "cellTimes": 26275,
+      "maeByPair": {
+        "observed": 0.014548456065469853,
+        "arm2": 0.013118665375911156,
+        "arm3": 0.013131829770226193,
+        "ensemble": 0.013124925094411787
+      },
+      "maeByCellTime": {
+        "observed": 0.014432892205609178,
+        "arm2": 0.013017387335648598,
+        "arm3": 0.013030177352834195,
+        "ensemble": 0.013023463983899428
+      },
+      "ensembleMinusObservedByHand": -0.0014054558937444984,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.0015327047349272128,
+        -0.0012768836511989543
+      ]
+    }
+  },
+  "crf18": {
+    "all": {
+      "candidatePairs": 144,
+      "invalid": 0,
+      "pairs": 141,
+      "hands": 47,
+      "cellTimes": 65900,
+      "maeByPair": {
+        "observed": 0.009932799950934807,
+        "arm2": 0.008923757571057012,
+        "arm3": 0.008935680629230317,
+        "ensemble": 0.008929367318120527
+      },
+      "maeByCellTime": {
+        "observed": 0.009948922621031666,
+        "arm2": 0.008939041033641097,
+        "arm3": 0.00895101273147709,
+        "ensemble": 0.008944676424222517
+      },
+      "ensembleMinusObservedByHand": -0.0010034326328142737,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.001104522731761761,
+        -0.0009030497867423242
+      ]
+    },
+    "sameOrigin": {
+      "candidatePairs": 142,
+      "invalid": 0,
+      "pairs": 139,
+      "hands": 47,
+      "cellTimes": 64950,
+      "maeByPair": {
+        "observed": 0.00987879043083473,
+        "arm2": 0.008878545751911486,
+        "arm3": 0.008890150447768154,
+        "ensemble": 0.008883996079784443
+      },
+      "maeByCellTime": {
+        "observed": 0.009894254999353213,
+        "arm2": 0.008893304450582921,
+        "arm3": 0.008904953228260697,
+        "ensemble": 0.008898778158474355
+      },
+      "ensembleMinusObservedByHand": -0.000995360866132717,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.0010934439825389835,
+        -0.0008978240558586128
+      ]
+    },
+    "tail": {
+      "candidatePairs": 144,
+      "invalid": 0,
+      "pairs": 141,
+      "hands": 47,
+      "cellTimes": 13950,
+      "maeByPair": {
+        "observed": 0.010554936995828365,
+        "arm2": 0.009487533723855713,
+        "arm3": 0.009501014782737582,
+        "ensemble": 0.009493972110068518
+      },
+      "maeByCellTime": {
+        "observed": 0.010535054576663325,
+        "arm2": 0.009468522236198231,
+        "arm3": 0.009481965420760987,
+        "ensemble": 0.009474943859803209
+      },
+      "ensembleMinusObservedByHand": -0.0010609648857598537,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.001166669670255147,
+        -0.0009560457894689955
+      ]
+    },
+    "tailSameOrigin": {
+      "candidatePairs": 142,
+      "invalid": 0,
+      "pairs": 139,
+      "hands": 47,
+      "cellTimes": 13750,
+      "maeByPair": {
+        "observed": 0.010498965797947568,
+        "arm2": 0.009440350263906522,
+        "arm3": 0.009453574411290515,
+        "ensemble": 0.009446665294068296
+      },
+      "maeByCellTime": {
+        "observed": 0.010478183585072336,
+        "arm2": 0.009420547516865486,
+        "arm3": 0.009433730436360293,
+        "ensemble": 0.009426844194897309
+      },
+      "ensembleMinusObservedByHand": -0.001053088643601593,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.0011578400764110086,
+        -0.0009493357034387646
+      ]
+    }
+  },
+  "crf28": {
+    "all": {
+      "candidatePairs": 144,
+      "invalid": 0,
+      "pairs": 141,
+      "hands": 47,
+      "cellTimes": 62525,
+      "maeByPair": {
+        "observed": 0.018520552925151156,
+        "arm2": 0.016640833551270627,
+        "arm3": 0.016661531904669763,
+        "ensemble": 0.016650770274606107
+      },
+      "maeByCellTime": {
+        "observed": 0.018364984615158942,
+        "arm2": 0.016503235999970695,
+        "arm3": 0.016524769642502886,
+        "ensemble": 0.016513595041844638
+      },
+      "ensembleMinusObservedByHand": -0.0018697826505450381,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.002050318766387596,
+        -0.0016965395460913522
+      ]
+    },
+    "sameOrigin": {
+      "candidatePairs": 132,
+      "invalid": 0,
+      "pairs": 129,
+      "hands": 43,
+      "cellTimes": 57000,
+      "maeByPair": {
+        "observed": 0.018160831809436166,
+        "arm2": 0.016336182745754366,
+        "arm3": 0.0163548775777367,
+        "ensemble": 0.016345103719847216
+      },
+      "maeByCellTime": {
+        "observed": 0.017981370133590472,
+        "arm2": 0.01617784915104345,
+        "arm3": 0.016197385661936584,
+        "ensemble": 0.016187195555085496
+      },
+      "ensembleMinusObservedByHand": -0.0018157280895889447,
+      "handsImproved": 43,
+      "bootstrap95ByHand": [
+        -0.0019850463985240973,
+        -0.0016486696868266628
+      ]
+    },
+    "tail": {
+      "candidatePairs": 144,
+      "invalid": 0,
+      "pairs": 141,
+      "hands": 47,
+      "cellTimes": 13700,
+      "maeByPair": {
+        "observed": 0.019303901862967723,
+        "arm2": 0.01742693268528607,
+        "arm3": 0.017442546156408015,
+        "ensemble": 0.01743440579645354
+      },
+      "maeByCellTime": {
+        "observed": 0.01916443061226698,
+        "arm2": 0.017309685707863176,
+        "arm3": 0.017324460638798736,
+        "ensemble": 0.01731674454213458
+      },
+      "ensembleMinusObservedByHand": -0.0018694960665141967,
+      "handsImproved": 47,
+      "bootstrap95ByHand": [
+        -0.0020647271448091527,
+        -0.0016787617734310399
+      ]
+    },
+    "tailSameOrigin": {
+      "candidatePairs": 132,
+      "invalid": 0,
+      "pairs": 129,
+      "hands": 43,
+      "cellTimes": 12525,
+      "maeByPair": {
+        "observed": 0.018911860307218694,
+        "arm2": 0.01708212119427275,
+        "arm3": 0.017095221203497976,
+        "ensemble": 0.017088321313386567
+      },
+      "maeByCellTime": {
+        "observed": 0.018774388695220474,
+        "arm2": 0.016966013883214868,
+        "arm3": 0.01697837257052011,
+        "ensemble": 0.01697184898180593
+      },
+      "ensembleMinusObservedByHand": -0.0018235389938321314,
+      "handsImproved": 43,
+      "bootstrap95ByHand": [
+        -0.002010581423292403,
+        -0.0016417809088716006
+      ]
+    }
+  }
+}

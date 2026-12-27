@@ -1,0 +1,5 @@
+# Comparación secundaria del reloj
+
+Conservar las decisiones de 71 y estudiar solo los tiempos que ya calculó en las cohortes de 72 y 73. Repetir el experimento en la confirmación independiente de 73B. Antes de abrir estos datos se definen tres columnas. La primera es el resultado anterior. La segunda es la mediana de los dos relojes de las 33 redes, trasladada al inicio que usó la medición original. La tercera toma el punto medio con un cambio máximo de medio segundo en cada sentido, sin mirar las etiquetas. Mantener el tiempo anterior si es inferior a 5,5 s, no hay registro o la nueva estimación queda fuera de los diez segundos.
+
+La hipótesis es que una segunda lectura de la ventana completa aporta precisión cuando el acceso previo es correcto. Estimar el error absoluto y los aciertos solo para decisiones válidas. Conservar los falsos positivos y el denominador original. Es un análisis retrospectivo de precisión condicional. El tiempo de emisión de 71 puede ser anterior al último cuadro necesario para el nuevo reloj. No usar el análisis como simulación de una decisión en vivo ni como criterio de promoción de 73B.

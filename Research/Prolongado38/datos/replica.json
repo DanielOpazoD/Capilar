@@ -1,0 +1,689 @@
+{
+  "hands": 240,
+  "cuts": 1440,
+  "safety": {
+    "all": {
+      "tested": {
+        "cuts": 929,
+        "files": 480,
+        "hands": 240
+      },
+      "37": {
+        "cuts": 1,
+        "files": 1,
+        "hands": 1,
+        "added": 0
+      },
+      "38": {
+        "cuts": 1,
+        "files": 1,
+        "hands": 1,
+        "added": 0
+      },
+      "confirmado": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      }
+    },
+    "antes": {
+      "tested": {
+        "cuts": 240,
+        "files": 240,
+        "hands": 240
+      },
+      "37": {
+        "cuts": 1,
+        "files": 1,
+        "hands": 1,
+        "added": 0
+      },
+      "38": {
+        "cuts": 1,
+        "files": 1,
+        "hands": 1,
+        "added": 0
+      },
+      "confirmado": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      }
+    },
+    "incompleto": {
+      "tested": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0
+      },
+      "37": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      },
+      "38": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      },
+      "confirmado": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      }
+    },
+    "control": {
+      "tested": {
+        "cuts": 689,
+        "files": 240,
+        "hands": 240
+      },
+      "37": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      },
+      "38": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      },
+      "confirmado": {
+        "cuts": 0,
+        "files": 0,
+        "hands": 0,
+        "added": 0
+      }
+    },
+    "events": [
+      {
+        "bank": "replica",
+        "group": 1050168,
+        "flag": "antes",
+        "label": "antes",
+        "T": 17.927267997892624,
+        "duration": 15.208333333333336,
+        "37": 10.966513952946638,
+        "38": 14.950000190734864,
+        "confirmado": null
+      }
+    ]
+  },
+  "t90": {
+    "pooled": {
+      "37": {
+        "measured": 22,
+        "n": 240,
+        "clips": 22,
+        "hits": 3,
+        "hit_clips": 3,
+        "coverage": 0.09166666666666666,
+        "accuracy": 0.13636363636363635,
+        "mae": 2.6005060039449144,
+        "bias": -2.6005060039449144,
+        "median": 2.4179864014889425,
+        "p90": 4.908633467412998,
+        "over1": 18,
+        "early": 19,
+        "late": 0
+      },
+      "38": {
+        "measured": 22,
+        "n": 240,
+        "clips": 22,
+        "hits": 6,
+        "hit_clips": 6,
+        "coverage": 0.09166666666666666,
+        "accuracy": 0.2727272727272727,
+        "mae": 0.8492042872722778,
+        "bias": -0.6412704106042318,
+        "median": 0.647426021794101,
+        "p90": 1.526153232308392,
+        "over1": 6,
+        "early": 13,
+        "late": 3
+      },
+      "confirmado": {
+        "measured": 11,
+        "n": 240,
+        "clips": 11,
+        "hits": 3,
+        "hit_clips": 3,
+        "coverage": 0.04583333333333333,
+        "accuracy": 0.2727272727272727,
+        "mae": 1.0097707705873205,
+        "bias": -0.95184641901897,
+        "median": 0.8663105772997959,
+        "p90": 2.396888291037639,
+        "over1": 4,
+        "early": 8,
+        "late": 0
+      }
+    },
+    "paired": {
+      "mae": {
+        "delta": -1.751301716672636,
+        "ci95": [
+          -2.400345083758311,
+          -1.150547218948498
+        ],
+        "replicates": 5000
+      },
+      "accuracy_pp": {
+        "delta": 13.636363636363637,
+        "ci95": [
+          -5.555555555555555,
+          33.333333333333336
+        ],
+        "replicates": 5000
+      },
+      "hits_per100": {
+        "delta": 1.25,
+        "ci95": [
+          -0.4166666666666667,
+          3.3333333333333335
+        ],
+        "replicates": 5000
+      },
+      "smaller": 20,
+      "equal": 1,
+      "hands": 240,
+      "with_number": 22
+    },
+    "absent": 0,
+    "by_group": {
+      "10": {
+        "37": {
+          "measured": 8,
+          "n": 60,
+          "clips": 8,
+          "hits": 3,
+          "hit_clips": 3,
+          "coverage": 0.13333333333333333,
+          "accuracy": 0.375,
+          "mae": 0.9489183741451062,
+          "bias": -0.9489183741451062,
+          "median": 1.0563505246323208,
+          "p90": 1.4047848094598547,
+          "over1": 4,
+          "early": 5,
+          "late": 0
+        },
+        "38": {
+          "measured": 8,
+          "n": 60,
+          "clips": 8,
+          "hits": 4,
+          "hit_clips": 4,
+          "coverage": 0.13333333333333333,
+          "accuracy": 0.5,
+          "mae": 0.6091766197685808,
+          "bias": -0.33760830100939887,
+          "median": 0.4100854332896269,
+          "p90": 1.239110104419776,
+          "over1": 2,
+          "early": 3,
+          "late": 1
+        },
+        "confirmado": {
+          "measured": 4,
+          "n": 60,
+          "clips": 4,
+          "hits": 2,
+          "hit_clips": 2,
+          "coverage": 0.06666666666666667,
+          "accuracy": 0.5,
+          "mae": 0.749201039982291,
+          "bias": -0.5899090731693275,
+          "median": 0.7147025798327977,
+          "p90": 1.4101619422599203,
+          "over1": 2,
+          "early": 2,
+          "late": 0
+        }
+      },
+      "12": {
+        "37": {
+          "measured": 6,
+          "n": 60,
+          "clips": 6,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.1,
+          "accuracy": 0.0,
+          "mae": 2.466173269491656,
+          "bias": -2.466173269491656,
+          "median": 2.4179864014889425,
+          "p90": 2.9816765036521513,
+          "over1": 6,
+          "early": 6,
+          "late": 0
+        },
+        "38": {
+          "measured": 6,
+          "n": 60,
+          "clips": 6,
+          "hits": 2,
+          "hit_clips": 2,
+          "coverage": 0.1,
+          "accuracy": 0.3333333333333333,
+          "mae": 0.8731763074420797,
+          "bias": -0.6930488892649915,
+          "median": 0.5873085921694763,
+          "p90": 1.6387058542259698,
+          "over1": 1,
+          "early": 3,
+          "late": 1
+        },
+        "confirmado": {
+          "measured": 4,
+          "n": 60,
+          "clips": 4,
+          "hits": 1,
+          "hit_clips": 1,
+          "coverage": 0.06666666666666667,
+          "accuracy": 0.25,
+          "mae": 1.057786037771013,
+          "bias": -1.057786037771013,
+          "median": 0.7573791736109943,
+          "p90": 1.9419788289506377,
+          "over1": 1,
+          "early": 3,
+          "late": 0
+        }
+      },
+      "14": {
+        "37": {
+          "measured": 6,
+          "n": 60,
+          "clips": 6,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.1,
+          "accuracy": 0.0,
+          "mae": 3.939461879870398,
+          "bias": -3.939461879870398,
+          "median": 3.646930225604901,
+          "p90": 4.804580910527477,
+          "over1": 6,
+          "early": 6,
+          "late": 0
+        },
+        "38": {
+          "measured": 6,
+          "n": 60,
+          "clips": 6,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.1,
+          "accuracy": 0.0,
+          "mae": 1.093142092172615,
+          "bias": -0.8729363875791103,
+          "median": 0.8179646204434228,
+          "p90": 1.877583135557784,
+          "over1": 2,
+          "early": 5,
+          "late": 1
+        },
+        "confirmado": {
+          "measured": 3,
+          "n": 60,
+          "clips": 3,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.05,
+          "accuracy": 0.0,
+          "mae": 1.2931767218157695,
+          "bias": -1.2931767218157695,
+          "median": 0.8663105772997959,
+          "p90": 2.1781258441757596,
+          "over1": 1,
+          "early": 3,
+          "late": 0
+        }
+      },
+      "16": {
+        "37": {
+          "measured": 2,
+          "n": 60,
+          "clips": 2,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.03333333333333333,
+          "accuracy": 0.0,
+          "mae": 5.5929870987274715,
+          "bias": -5.5929870987274715,
+          "median": 5.5929870987274715,
+          "p90": 5.595154241209203,
+          "over1": 2,
+          "early": 2,
+          "late": 0
+        },
+        "38": {
+          "measured": 2,
+          "n": 60,
+          "clips": 2,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.03333333333333333,
+          "accuracy": 0.0,
+          "mae": 1.0055854820766497,
+          "bias": -1.0055854820766497,
+          "median": 1.0055854820766497,
+          "p90": 1.3334970462742608,
+          "over1": 1,
+          "early": 2,
+          "late": 0
+        },
+        "confirmado": {
+          "measured": 0,
+          "n": 60,
+          "clips": 0,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "mae": null,
+          "bias": null,
+          "median": null,
+          "p90": null,
+          "over1": 0,
+          "early": 0,
+          "late": 0
+        }
+      }
+    }
+  },
+  "t99": {
+    "pooled": {
+      "37": {
+        "measured": 18,
+        "n": 209,
+        "clips": 18,
+        "hits": 2,
+        "hit_clips": 2,
+        "coverage": 0.0861244019138756,
+        "accuracy": 0.1111111111111111,
+        "mae": 1.6211722554711925,
+        "bias": -1.6211722554711925,
+        "median": 1.4215923502162147,
+        "p90": 3.0071615161247807,
+        "over1": 12,
+        "early": 16,
+        "late": 0
+      },
+      "38": {
+        "measured": 18,
+        "n": 209,
+        "clips": 18,
+        "hits": 7,
+        "hit_clips": 7,
+        "coverage": 0.0861244019138756,
+        "accuracy": 0.3888888888888889,
+        "mae": 1.0341870611679038,
+        "bias": -0.1587704099774007,
+        "median": 0.7622402824098549,
+        "p90": 2.1548795179546927,
+        "over1": 8,
+        "early": 6,
+        "late": 5
+      },
+      "confirmado": {
+        "measured": 18,
+        "n": 209,
+        "clips": 18,
+        "hits": 7,
+        "hit_clips": 7,
+        "coverage": 0.0861244019138756,
+        "accuracy": 0.3888888888888889,
+        "mae": 1.0341870611679038,
+        "bias": -0.1587704099774007,
+        "median": 0.7622402824098549,
+        "p90": 2.1548795179546927,
+        "over1": 8,
+        "early": 6,
+        "late": 5
+      }
+    },
+    "paired": {
+      "mae": {
+        "delta": -0.5869851943032884,
+        "ci95": [
+          -1.0996670404758904,
+          -0.10046499223011546
+        ],
+        "replicates": 5000
+      },
+      "accuracy_pp": {
+        "delta": 27.77777777777778,
+        "ci95": [
+          -4.352766798418971,
+          57.142857142857146
+        ],
+        "replicates": 5000
+      },
+      "hits_per100": {
+        "delta": 2.3923444976076556,
+        "ci95": [
+          -0.4784688995215311,
+          5.2631578947368425
+        ],
+        "replicates": 5000
+      },
+      "smaller": 14,
+      "equal": 1,
+      "hands": 209,
+      "with_number": 18
+    },
+    "absent": 31,
+    "by_group": {
+      "10": {
+        "37": {
+          "measured": 9,
+          "n": 60,
+          "clips": 9,
+          "hits": 1,
+          "hit_clips": 1,
+          "coverage": 0.15,
+          "accuracy": 0.1111111111111111,
+          "mae": 1.1227719210792646,
+          "bias": -1.1227719210792646,
+          "median": 0.9470637524441159,
+          "p90": 1.8995660427634964,
+          "over1": 4,
+          "early": 8,
+          "late": 0
+        },
+        "38": {
+          "measured": 9,
+          "n": 60,
+          "clips": 9,
+          "hits": 3,
+          "hit_clips": 3,
+          "coverage": 0.15,
+          "accuracy": 0.3333333333333333,
+          "mae": 1.1258369608664376,
+          "bias": -0.32033993943290284,
+          "median": 1.254753717370729,
+          "p90": 2.1241504663653377,
+          "over1": 5,
+          "early": 4,
+          "late": 2
+        },
+        "confirmado": {
+          "measured": 9,
+          "n": 60,
+          "clips": 9,
+          "hits": 3,
+          "hit_clips": 3,
+          "coverage": 0.15,
+          "accuracy": 0.3333333333333333,
+          "mae": 1.1258369608664376,
+          "bias": -0.32033993943290284,
+          "median": 1.254753717370729,
+          "p90": 2.1241504663653377,
+          "over1": 5,
+          "early": 4,
+          "late": 2
+        }
+      },
+      "12": {
+        "37": {
+          "measured": 7,
+          "n": 59,
+          "clips": 7,
+          "hits": 1,
+          "hit_clips": 1,
+          "coverage": 0.11864406779661017,
+          "accuracy": 0.14285714285714285,
+          "mae": 2.1107397590774353,
+          "bias": -2.1107397590774353,
+          "median": 2.3104882265879407,
+          "p90": 3.4147018487706444,
+          "over1": 6,
+          "early": 6,
+          "late": 0
+        },
+        "38": {
+          "measured": 7,
+          "n": 59,
+          "clips": 7,
+          "hits": 3,
+          "hit_clips": 3,
+          "coverage": 0.11864406779661017,
+          "accuracy": 0.42857142857142855,
+          "mae": 1.0259113456407345,
+          "bias": -0.18232327977661075,
+          "median": 0.6905662290832986,
+          "p90": 2.0328305356908247,
+          "over1": 3,
+          "early": 2,
+          "late": 2
+        },
+        "confirmado": {
+          "measured": 7,
+          "n": 59,
+          "clips": 7,
+          "hits": 3,
+          "hit_clips": 3,
+          "coverage": 0.11864406779661017,
+          "accuracy": 0.42857142857142855,
+          "mae": 1.0259113456407345,
+          "bias": -0.18232327977661075,
+          "median": 0.6905662290832986,
+          "p90": 2.0328305356908247,
+          "over1": 3,
+          "early": 2,
+          "late": 2
+        }
+      },
+      "14": {
+        "37": {
+          "measured": 2,
+          "n": 50,
+          "clips": 2,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.04,
+          "accuracy": 0.0,
+          "mae": 2.1504874976130166,
+          "bias": -2.1504874976130166,
+          "median": 2.1504874976130166,
+          "p90": 2.440501246496284,
+          "over1": 2,
+          "early": 2,
+          "late": 0
+        },
+        "38": {
+          "measured": 2,
+          "n": 50,
+          "clips": 2,
+          "hits": 1,
+          "hit_clips": 1,
+          "coverage": 0.04,
+          "accuracy": 0.5,
+          "mae": 0.6507275168695941,
+          "bias": 0.6507275168695941,
+          "median": 0.6507275168695941,
+          "p90": 0.7972769719630477,
+          "over1": 0,
+          "early": 0,
+          "late": 1
+        },
+        "confirmado": {
+          "measured": 2,
+          "n": 50,
+          "clips": 2,
+          "hits": 1,
+          "hit_clips": 1,
+          "coverage": 0.04,
+          "accuracy": 0.5,
+          "mae": 0.6507275168695941,
+          "bias": 0.6507275168695941,
+          "median": 0.6507275168695941,
+          "p90": 0.7972769719630477,
+          "over1": 0,
+          "early": 0,
+          "late": 1
+        }
+      },
+      "16": {
+        "37": {
+          "measured": 0,
+          "n": 40,
+          "clips": 0,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "mae": null,
+          "bias": null,
+          "median": null,
+          "p90": null,
+          "over1": 0,
+          "early": 0,
+          "late": 0
+        },
+        "38": {
+          "measured": 0,
+          "n": 40,
+          "clips": 0,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "mae": null,
+          "bias": null,
+          "median": null,
+          "p90": null,
+          "over1": 0,
+          "early": 0,
+          "late": 0
+        },
+        "confirmado": {
+          "measured": 0,
+          "n": 40,
+          "clips": 0,
+          "hits": 0,
+          "hit_clips": 0,
+          "coverage": 0.0,
+          "accuracy": null,
+          "mae": null,
+          "bias": null,
+          "median": null,
+          "p90": null,
+          "over1": 0,
+          "early": 0,
+          "late": 0
+        }
+      }
+    }
+  }
+}

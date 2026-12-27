@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 75 · Cuatro relojes para una recuperación</title>
+<style>
+*{box-sizing:border-box}body{--ink:#122f3a;--muted:#516b74;--sea:#00746c;--amber:#ac4e29;--line:#d6e3e4;color:var(--ink);font-family:system-ui,-apple-system,sans-serif;font-size:14px;margin:0;background:#f3f6f5;font-variant-numeric:tabular-nums}main{max-width:1080px;padding:0 24px 42px;margin:auto}header,.line,.spread,.ctrl,.toggle{display:flex;align-items:center;gap:12px}header,.spread{justify-content:space-between}header{height:64px;border-bottom:1px solid var(--line);font-size:16px}header strong{display:flex;align-items:center;gap:9px}header svg{width:29px}h1{font-size:clamp(26px,3vw,35px);line-height:1.12;letter-spacing:-1.25px;margin:0 0 7px}h2{font-size:17px;letter-spacing:-.3px;margin:0}small,.note,p{color:var(--muted);line-height:1.5}p{margin:0}header span{font-size:12px;color:var(--sea);font-weight:650}button,select{border:1px solid #becfd3;background:#fff;padding:10px 12px;border-radius:9px;cursor:pointer;font:inherit;font-weight:570;color:inherit;max-width:100%}button:hover,select:hover{border-color:var(--sea)}button[aria-pressed=true],.primary{background:var(--sea);color:white;border-color:var(--sea)}.primary{min-width:82px}.hero{margin:24px 0 18px;flex-wrap:wrap}.toggle{gap:0;background:#edf3f2;border-radius:9px;padding:3px}.toggle button{border:0;padding:7px 11px}.toggle button:not([aria-pressed=true]){background:transparent}.card{border-radius:16px;background:white;border:1px solid var(--line);padding:20px}.paper{display:grid;gap:20px;grid-template-columns:minmax(190px,24%) 1fr}.view{position:relative;overflow:hidden;background:#102a35;display:flex;justify-content:center;align-items:center;border-radius:12px;height:327px}.view>div{height:100%;position:relative;aspect-ratio:9/16}#zones,video{width:100%;height:100%;display:block;position:absolute;inset:0}#zones{pointer-events:none}#stamp{position:absolute;left:10px;bottom:10px;font-size:12px;background:#102934da;border-radius:6px;padding:6px 9px;color:white}#source{margin:9px 0 0;font-size:12px}.ctrl{gap:9px;flex-wrap:wrap}.ctrl input{min-width:72px;flex:1;accent-color:var(--sea);cursor:pointer}.ctrl button{padding:7px 9px}.intro{align-items:start}.side{min-width:0}#curve{width:100%;display:block;overflow:visible}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}.legend span:before{content:"";display:inline-block;width:16px;vertical-align:middle;border-top:3px solid #00746c;margin-right:5px}.legend span:nth-child(2):before{border-color:#ad5727;border-top-style:dashed}.legend span:last-child:before{border-color:#7c9198;border-top-width:1px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 9px}.numbers div{background:#f1f6f6;border-radius:10px;padding:10px 14px;color:var(--muted);font-size:12px}.numbers b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.5px;margin-top:4px}.numbers div:last-child{background:#e4f3ef}.numbers div:last-child b{color:#00685e}.foot{padding-top:12px;border-top:1px solid var(--line);margin-top:12px}.tab{margin-bottom:16px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.columns .card{min-width:0}.columns p{font-size:13px}.key{margin:9px 0 11px}table{border-collapse:collapse;font-size:13px;width:100%;margin:10px 0 12px}th,td{border-bottom:1px solid #e2ebeb;padding:9px 0 9px 7px;text-align:right}th{font-size:12px;color:#47616a;font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:0}.bar{display:inline-block;min-width:42px;width:60%;height:7px;vertical-align:middle;background:#e7efef;border-radius:5px;overflow:hidden;margin-right:5px}.bar i{display:block;background:#0b857b;height:100%;border-radius:5px}.good{color:var(--sea);font-weight:650}.warn{color:var(--amber);font-weight:650}footer{margin:18px 0}label{font-size:12px;display:inline-flex;align-items:center;gap:6px}label input{accent-color:var(--sea)}select{font-size:13px}#group{padding:7px}#comment{font-size:13px;min-height:22px}#explain{margin-top:8px}
+@media(max-width:780px){.columns{grid-template-columns:1fr}.card{padding:15px}.paper{grid-template-columns:1fr;gap:15px}.view{height:236px}.intro,.tab{flex-wrap:wrap}.numbers b{font-size:16px}.numbers div{padding:9px 8px}main{padding:0 13px 24px}.note,body{font-size:13px}#curve{margin:5px 0}.bar{width:45%;min-width:20px}header span{font-size:11px}.legend{gap:9px;font-size:11px}h2{font-size:16px}.columns .spread{flex-wrap:wrap}th,td{font-size:12px}.ctrl button{font-size:12px}.ctrl{gap:6px}.primary{min-width:70px}}
+#luz{margin-top:14px}#luz video{position:relative;width:100%;object-fit:contain;background:#112c37;border-radius:10px;height:298px}#luz h2{margin-bottom:10px}#luz h3{margin-top:4px}#luz td{padding:5px 0}#luz .paper{align-items:center}#luz p{font-size:13px}#luz small{display:block;margin-top:8px}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#00746c"/><path d="M6 22C17 22 12 10 21 10H26" stroke="white" fill="none" stroke-width="3"/></svg> Capilar 75</strong><span>Laboratorio · Simulación</span></header>
+<div class="spread hero"><div><h1>¿En qué reloj confiar?</h1><p>Compara dos videos de la misma mano. Solo uno alcanza el 90 %.</p></div><select id="pick" aria-label="Ejemplo"></select></div>
+<section class="card">
+<div class="spread tab"><div class="toggle"><button id="a" aria-pressed="true">Con recuperación</button><button id="b" aria-pressed="false">Detención</button></div><label><input type="checkbox" id="show" checked>Ver las 13 zonas</label></div>
+<div class="paper"><div><div class="view"><div><video id="clip" playsinline muted preload="auto"></video><svg id="zones" viewBox="0 0 48 80" preserveAspectRatio="none" aria-hidden="true"></svg></div><span id="stamp"></span></div><p id="source"></p></div>
+<div class="side"><div class="spread intro"><h2>Recuperación del color</h2><strong id="at"></strong></div>
+<div class="legend"><span>Reconstrucción</span><span>Simulador</span><span>90 %</span></div>
+<svg id="curve" viewBox="0 0 650 194" role="img" aria-label="Porcentaje recuperado durante los diez segundos desde la retirada"></svg>
+<div class="ctrl"><button id="play" class="primary">Reproducir</button><button id="prev" aria-label="Retroceder 0,25 s">−</button><input type="range" id="scrub" min="-1.5" max="9.89" step=".01" aria-label="Segundos desde la retirada"><button id="next" aria-label="Avanzar 0,25 s">+</button><button id="zero">Retirada</button></div>
+<div class="numbers"><div>T90 simulado<b id="truth"></b></div><div>Capilar 74B<b id="old"></b></div><div>Capilar 75<b id="current"></b></div></div>
+<p id="comment"></p></div></div>
+<p class="foot note">Las cifras corresponden al análisis completo. El control de tiempo recorre la grabación desde 1,5 s antes de la retirada. El 90 % se refiere a la recuperación del color del tejido comprimido.</p>
+</section>
+<div class="columns"><section class="card"><h2>Cómo se combinan los relojes</h2><p class="key">Promedio del peso que asignan las tres familias de redes.</p><table><thead><tr><th>Reloj</th><th>Tiempo</th><th>Peso</th><th>Error previsto</th></tr></thead><tbody id="votes"></tbody></table><p id="explain"></p></section>
+<section class="card"><div class="spread"><h2>Pruebas nuevas</h2><select id="group" aria-label="Conjunto de prueba"><option value="nuevas">Conjunto</option><option value="prueba75">Principal</option><option value="replica75">Réplica</option></select></div>
+<table><thead><tr><th>Resultado</th><th>74B</th><th>75</th></tr></thead><tbody id="results"></tbody></table><p id="summary"></p></section></div>
+<section class="card" id="luz">
+<h2>Prueba adicional · ¿Por qué se rechazó una cifra acertada?</h2>
+<div class="paper"><div><video id="lightclip" controls playsinline muted preload="auto" aria-label="Toma de control del ensayo adicional"></video><small id="lightseed"></small></div>
+<div><p id="lightstory"></p>
+<table><thead><tr><th>Luz que se intenta retirar</th><th>Mezcla</th><th>Cambio absoluto</th></tr></thead><tbody id="stress"></tbody></table>
+<p id="lightconclusion"></p><small>La grabación se mantiene igual. Solo se modifican las señales de color extraídas. Son seis ensayos de sensibilidad sobre el mismo video.</small></div></div></section>
+<footer><small>Los ejemplos se seleccionaron para mostrar aciertos y errores. Las tasas se calculan con todas las tomas de cada prueba. Las alteraciones de luz reutilizan controles y se cuentan por separado. Modelo experimental sin validación clínica.</small></footer>
+</main>
+<script>
+const data=__DATOS__;
+const $=s=>document.getElementById(s), V=$('clip'), fmt=(x,p=2)=>Number(x).toFixed(p).replace('.',','), sec=x=>x==null?'Sin cifra':fmt(x)+' s', rate=x=>fmt(x*100,1)+' %';
+let pair=0,arm=0,film,elapsed=2;
+const names=['Rápido','Intermedio','Lento','General'];
+function result(){
+ const g=data.groups[$('group').value],r=g.ordinarios,b=r['74B'],c=r['75'];
+ function line(k,a,b){return '<tr><td>'+k+'</td><td>'+a+'</td><td>'+b+'</td></tr>'}
+ $('results').innerHTML=line('Cifras válidas',b.valid+' / '+b.crossings,c.valid+' / '+c.crossings)+line('Cobertura',rate(b.coverage),rate(c.coverage))+line('Aciertos < 0,50 s',b.hit,c.hit)+line('Error medio absoluto',fmt(b.mae,3)+' s',fmt(c.mae,3)+' s')+line('Falsos en controles',b.false_control+' / '+b.controls,c.false_control+' / '+c.controls)+line('Emisiones prematuras',b.early,c.early);
+ $('summary').textContent='Falsos nuevos en tomas ordinarias, con luz temprana y con luz tardía, respectivamente, '+[r,g.temprana,g.reto].map(x=>x.newFP.length).join(', ')+'. Las pruebas de luz incluyen '+(g.temprana['75'].total+g.reto['75'].total)+' variantes.';
+}
+function axes(){
+ const X=t=>38+59.2*t,Y=p=>162-Math.min(118,Math.max(-7,p))*1.21;
+ let s='';const size=innerWidth<680?18:13;
+ for(let k=0;k<=100;k+=30){
+   s+='<line x1="38" x2="630" y1="'+Y(k)+'" y2="'+Y(k)+'" stroke="'+(k==90?'#8395a0':'#e3eeee')+'"/><text x="30" text-anchor="end" y="'+(Y(k)+4)+'">'+k+'</text>';
+ }
+ for(let k=0;k<=10;k+=2) s+='<text x="'+X(k)+'" y="189" text-anchor="middle">'+k+' s</text>';
+ function path(a,start,step,style){return '<path d="'+a.map((p,i)=>(i?'L':'M')+X(start+i*step).toFixed(2)+' '+Y(p).toFixed(2)).join(' ')+'" fill="none" '+style+'/>'}
+ s+=path(film.ideal,0,1/30,'stroke="#ad5727" stroke-width="2.7" stroke-dasharray="6 5"');
+ s+=path(film.trace,.5+film.offset,.25,'stroke="#00746c" stroke-width="3.2" stroke-linejoin="round"');
+ if(film.T)s+='<circle cx="'+X(film.T)+'" cy="'+Y(90)+'" r="4.7" stroke="white" stroke-width="1.5" fill="#aa4c23"/>';
+ s+='<path id="cursor" stroke="#102f3b" stroke-width="1.6" d="M0 12V168"/>';
+ $('curve').innerHTML='<g font-size="'+size+'" fill="#58717c">'+s+'</g>';
+}
+function draw(t){
+ elapsed=Math.max(-1.5,Math.min(9.89,t));$('scrub').value=elapsed;
+ $('stamp').textContent=elapsed<0?sec(-elapsed)+' antes':sec(elapsed)+' después';
+ $('cursor').setAttribute('transform','translate('+(38+59.2*Math.max(0,elapsed))+',0)');
+ let k=Math.round((elapsed-.5-film.offset)*4);
+ $('at').textContent=k>=0&&k<38?fmt(film.trace[k],1)+' %':'';
+ $('zones').innerHTML=$('show').checked&&k>=0&&k<38?film.xy[k].map(([x,y],j)=>'<circle r="'+(j==0?0.97:.61)+'" cx="'+x+'" cy="'+y+'" stroke="#132631" stroke-width=".22" fill="'+(j==0?'#ffd360':'#53ead4')+'"/>').join(''):'';
+}
+function jump(t){V.pause();draw(t);V.currentTime=film.start+elapsed}
+function change(a,initial=false){
+ V.pause();arm=a;
+ $('a').setAttribute('aria-pressed',a===0);$('b').setAttribute('aria-pressed',a===1);
+ const p=data.pairs[pair];film=p.films[arm];
+ const t=initial?Math.min(9.6,p.films[0].T+.4):elapsed;
+ $('truth').textContent=film.T?sec(film.T):'Sin cruce';
+ $('old').textContent=sec(film.before);$('current').textContent=sec(film.after);
+ $('comment').className=film.fp?'warn':'';
+ $('comment').textContent=film.fp?'Falso positivo. Se emitió una cifra sin cruce observado.':film.after!=null?('Error absoluto de '+sec(Math.abs(film.after-film.T))+'. '+(film.before==null?'74B se había abstenido.':film.why==='lectura conservada'?'Se conserva la lectura de 74B.':'Esta cifra revisa la anterior.')):('Sin medición por '+film.why+'.');
+ $('source').textContent=(p.group==='prueba75'?'Prueba principal':'Réplica')+' · Mano '+p.seed+' · '+(film.glove?'Con guante':'Sin guante');
+ $('votes').innerHTML=names.map((n,i)=>'<tr><td>'+n+'</td><td>'+sec(film.clocks[i])+'</td><td><span class="bar"><i style="width:'+film.weights[i]*100+'%"></i></span>'+fmt(100*film.weights[i],0)+' %</td><td>'+sec(film.risk[i])+'</td></tr>').join('');
+ $('explain').textContent='La mezcla propone '+sec(film.mix)+' desde la retirada detectada. Los pesos indican preferencia entre relojes si hubo cruce. El filtro de seguridad decide por separado si se puede informar un tiempo.';
+ axes();draw(t);V.onloadedmetadata=()=>jump(t);V.src='data:video/mp4;base64,'+film.video;V.load();
+}
+function tick(){if(V.paused)return;draw(V.currentTime-film.start);if(elapsed>=9.88)V.pause();else requestAnimationFrame(tick)}
+$('pick').innerHTML=data.pairs.map((p,i)=>'<option value="'+i+'">'+(i+1)+' · '+p.title+'</option>').join('');
+$('pick').onchange=e=>{pair=Number(e.target.value);change(data.pairs[pair].title==='Falso positivo'?1:0,true)};
+$('a').onclick=()=>change(0);$('b').onclick=()=>change(1);$('group').onchange=result;
+$('show').onchange=()=>draw(elapsed);$('scrub').oninput=e=>jump(Number(e.target.value));
+$('prev').onclick=()=>jump(elapsed-.25);$('next').onclick=()=>jump(elapsed+.25);$('zero').onclick=()=>jump(0);
+$('play').onclick=()=>{if(!V.paused)return V.pause();if(elapsed>=9.87)jump(-1.5);V.play()};
+V.onplay=()=>{$('play').textContent='Pausa';tick()};V.onpause=()=>{$('play').textContent='Reproducir'};
+const L=data.light;const LC=$('lightclip');
+LC.onloadedmetadata=()=>LC.currentTime=Math.max(0,L.start-1.5);
+LC.src='data:video/mp4;base64,'+L.video;
+LC.onplay=()=>V.pause();V.addEventListener('play',()=>LC.pause());
+$('lightseed').textContent='Mano '+L.seed+' · Video original';
+$('lightstory').textContent='El tiempo del simulador fue '+sec(L.T)+'. Capilar 74B se abstuvo. La versión 75B estimó '+sec(L.reading)+', con un error de '+sec(Math.abs(L.reading-L.T))+'. La versión 75C comprobó si la mezcla se mantenía al descontar posibles cambios de luz.';
+const lamps=['Rampa temprana','Rampa intermedia','Rampa tardía','Pulso verde temprano','Pulso verde intermedio','Pulso verde tardío'];
+$('stress').innerHTML=L.tests.map((x,j)=>'<tr class="'+(Math.abs(x-L.reading)>=.50?'warn':'')+'"><td>'+lamps[j]+'</td><td>'+sec(x)+'</td><td>'+sec(Math.abs(x-L.reading))+'</td></tr>').join('');
+$('lightconclusion').textContent='El pulso verde intermedio desplazó la mezcla '+sec(Math.abs(L.tests[4]-L.reading))+'. El cambio superó el límite de 0,50 s y 75C se abstuvo. En las pruebas anteriores este filtro bloqueó los seis falsos nuevos de 75B.';
+window.onresize=()=>{axes();draw(elapsed)};result();change(0,true);
+</script></html>

@@ -1,0 +1,1298 @@
+{
+  "sha256": {
+    "Evaluacion520.jsonl": "8708a0ef42fb1d39c9b95fa7c568545810e7d3737c1a0015f6b9ff82b49c7019",
+    "Auditoria520.json": "e4bb7e4c83a61a6b7a0d9e7e4275206c021ce1bea5b2a0e01bbfda8214c315e7",
+    "Zonas520.npz": "fce10988b7ae761c56f476348bf231b69d7a4ddd1b3aeea0adec17cdeabf7666"
+  },
+  "notes": [
+    "Solo diagnóstico del reloj de zonas. Una hipótesis condicional carece por sí sola de valor de decisión.",
+    "Cada diferencia resta la segunda magnitud de la primera. Tiempos en segundos y aciertos con error absoluto menor de 0,5 s.",
+    "Las zonas simuladas se cuentan una vez por mano. Las mediciones ópticas y las comparaciones pareadas se cuentan por codificación.",
+    "La mediana de 13 conserva los cruces posteriores a 10 s como censura. La óptica usa solo celdas con ajuste, incluidas extrapolaciones más allá de 9,5 s.",
+    "Las mallas difieren espacialmente. Solo se comparan resúmenes y los controles carecen de T90 global."
+  ],
+  "llega": {
+    "all": {
+      "hands": 48,
+      "files": 144,
+      "modelClock": 118,
+      "modelConfirmed": 61,
+      "noFit": 21,
+      "fitWithoutClock": 5,
+      "fittedCells": 2716,
+      "excludedCells": 884,
+      "beyond95": 367,
+      "beyond10": 184,
+      "clockVsMedian25": {
+        "n": 118,
+        "hands": 47,
+        "mae": 0.18017032794419424,
+        "bias": -0.008803661378177896,
+        "hits": 110
+      },
+      "clockVsWeighted25": {
+        "n": 118,
+        "hands": 47,
+        "mae": 0.1940445543634413,
+        "bias": -0.023933627322064943,
+        "hits": 110
+      },
+      "censoredCells13": 64,
+      "censoredMedian13": 0,
+      "censoredWeighted13": 0,
+      "median25VsMedian13": {
+        "n": 123,
+        "hands": 47,
+        "mae": 0.6128063339235529,
+        "bias": 0.14573528741571326,
+        "hits": 69
+      },
+      "weighted25VsWeighted13": {
+        "n": 123,
+        "hands": 47,
+        "mae": 0.7027917291253347,
+        "bias": 0.23129320984592006,
+        "hits": 57
+      },
+      "vsGlobal": {
+        "clock": {
+          "n": 118,
+          "hands": 47,
+          "mae": 0.5070354550261253,
+          "bias": 0.045682591065891925,
+          "hits": 72
+        },
+        "confirmed": {
+          "n": 61,
+          "hands": 41,
+          "mae": 0.4077631993792243,
+          "bias": -0.10439844603332481,
+          "hits": 42
+        },
+        "median13": {
+          "n": 48,
+          "hands": 48,
+          "mae": 0.2916666666666667,
+          "bias": -0.04305555555555557,
+          "hits": 40
+        },
+        "weighted13": {
+          "n": 48,
+          "hands": 48,
+          "mae": 0.31597222222222215,
+          "bias": -0.10624999999999996,
+          "hits": 36
+        },
+        "median25": {
+          "n": 123,
+          "hands": 47,
+          "mae": 0.6431397023788102,
+          "bias": 0.1311011410742499,
+          "hits": 65
+        },
+        "weighted25": {
+          "n": 123,
+          "hands": 47,
+          "mae": 0.6672830725941806,
+          "bias": 0.14619835889741056,
+          "hits": 62
+        }
+      },
+      "pairedVsGlobal": {
+        "clock": {
+          "n": 118,
+          "hands": 47,
+          "mae": 0.5070354550261253,
+          "bias": 0.045682591065891925,
+          "hits": 72
+        },
+        "median13": {
+          "n": 118,
+          "hands": 47,
+          "mae": 0.28079096045197743,
+          "bias": -0.023163841807909636,
+          "hits": 97
+        },
+        "median25": {
+          "n": 118,
+          "hands": 47,
+          "mae": 0.5882213629564506,
+          "bias": 0.05448625244406983,
+          "hits": 65
+        }
+      },
+      "clockVsMedian13": {
+        "n": 118,
+        "hands": 47,
+        "mae": 0.5300961387322201,
+        "bias": 0.06884643287380157,
+        "hits": 74
+      },
+      "clockVsWeighted13": {
+        "n": 118,
+        "hands": 47,
+        "mae": 0.5660368103008692,
+        "bias": 0.1295808961506377,
+        "hits": 65
+      }
+    },
+    "byCrf": {
+      "0": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 46,
+        "modelConfirmed": 38,
+        "noFit": 2,
+        "fitWithoutClock": 0,
+        "fittedCells": 1147,
+        "excludedCells": 53,
+        "beyond95": 81,
+        "beyond10": 32,
+        "clockVsMedian25": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.1339555683300271,
+          "bias": 0.004347571236510726,
+          "hits": 46
+        },
+        "clockVsWeighted25": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.13884613140878233,
+          "bias": 0.0076203512405430265,
+          "hits": 46
+        },
+        "censoredCells13": 64,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.3535439387468574,
+          "bias": -0.0772356198796938,
+          "hits": 33
+        },
+        "weighted25VsWeighted13": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.427726897376056,
+          "bias": -0.00949390713010295,
+          "hits": 29
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.3313169649697222,
+            "bias": -0.09825036748376278,
+            "hits": 34
+          },
+          "confirmed": {
+            "n": 38,
+            "hands": 38,
+            "mae": 0.3210488844682678,
+            "bias": -0.08788160316867416,
+            "hits": 28
+          },
+          "median13": {
+            "n": 48,
+            "hands": 48,
+            "mae": 0.2916666666666667,
+            "bias": -0.04305555555555557,
+            "hits": 40
+          },
+          "weighted13": {
+            "n": 48,
+            "hands": 48,
+            "mae": 0.31597222222222215,
+            "bias": -0.10624999999999996,
+            "hits": 36
+          },
+          "median25": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.38265884027687413,
+            "bias": -0.10259793872027352,
+            "hits": 32
+          },
+          "weighted25": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.4009871561460884,
+            "bias": -0.10587071872430581,
+            "hits": 31
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.3313169649697222,
+            "bias": -0.09825036748376278,
+            "hits": 34
+          },
+          "median13": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.28478260869565214,
+            "bias": -0.025362318840579715,
+            "hits": 38
+          },
+          "median25": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.38265884027687413,
+            "bias": -0.10259793872027352,
+            "hits": 32
+          }
+        },
+        "clockVsMedian13": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.3728842202303785,
+          "bias": -0.07288804864318306,
+          "hits": 36
+        },
+        "clockVsWeighted13": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.41610552640222404,
+          "bias": -0.0018735558895599234,
+          "hits": 32
+        }
+      },
+      "18": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 45,
+        "modelConfirmed": 21,
+        "noFit": 2,
+        "fitWithoutClock": 1,
+        "fittedCells": 1029,
+        "excludedCells": 171,
+        "beyond95": 154,
+        "beyond10": 74,
+        "clockVsMedian25": {
+          "n": 45,
+          "hands": 45,
+          "mae": 0.1639869399108806,
+          "bias": -0.02833427619412001,
+          "hits": 43
+        },
+        "clockVsWeighted25": {
+          "n": 45,
+          "hands": 45,
+          "mae": 0.20165436151828825,
+          "bias": -0.06604413752772614,
+          "hits": 43
+        },
+        "censoredCells13": 64,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.5099568342592932,
+          "bias": 0.09358260616607961,
+          "hits": 27
+        },
+        "weighted25VsWeighted13": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.597030648774333,
+          "bias": 0.20076254297794066,
+          "hits": 21
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 45,
+            "hands": 45,
+            "mae": 0.4583990272132668,
+            "bias": 0.01560116491258058,
+            "hits": 32
+          },
+          "confirmed": {
+            "n": 21,
+            "hands": 21,
+            "mae": 0.45983253174078387,
+            "bias": -0.0005519000876736851,
+            "hits": 14
+          },
+          "median13": {
+            "n": 48,
+            "hands": 48,
+            "mae": 0.2916666666666667,
+            "bias": -0.04305555555555557,
+            "hits": 40
+          },
+          "weighted13": {
+            "n": 48,
+            "hands": 48,
+            "mae": 0.31597222222222215,
+            "bias": -0.10624999999999996,
+            "hits": 36
+          },
+          "median25": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.5148492730190589,
+            "bias": 0.06894492500665929,
+            "hits": 29
+          },
+          "weighted25": {
+            "n": 46,
+            "hands": 46,
+            "mae": 0.5538185945123517,
+            "bias": 0.1058350067460566,
+            "hits": 26
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 45,
+            "hands": 45,
+            "mae": 0.4583990272132668,
+            "bias": 0.01560116491258058,
+            "hits": 32
+          },
+          "median13": {
+            "n": 45,
+            "hands": 45,
+            "mae": 0.2807407407407407,
+            "bias": -0.01555555555555558,
+            "hits": 37
+          },
+          "median25": {
+            "n": 45,
+            "hands": 45,
+            "mae": 0.49974877463048684,
+            "bias": 0.043935441106700585,
+            "hits": 29
+          }
+        },
+        "clockVsMedian13": {
+          "n": 45,
+          "hands": 45,
+          "mae": 0.48426250605502213,
+          "bias": 0.03115672046813616,
+          "hits": 28
+        },
+        "clockVsWeighted13": {
+          "n": 45,
+          "hands": 45,
+          "mae": 0.4958183852096718,
+          "bias": 0.11189746120887684,
+          "hits": 26
+        }
+      },
+      "28": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 27,
+        "modelConfirmed": 2,
+        "noFit": 17,
+        "fitWithoutClock": 4,
+        "fittedCells": 540,
+        "excludedCells": 660,
+        "beyond95": 132,
+        "beyond10": 78,
+        "clockVsMedian25": {
+          "n": 27,
+          "hands": 27,
+          "mae": 0.2858788984534832,
+          "bias": 0.0013415596011450148,
+          "hits": 21
+        },
+        "clockVsWeighted25": {
+          "n": 27,
+          "hands": 27,
+          "mae": 0.2754033000651524,
+          "bias": -0.007508073789665411,
+          "hits": 21
+        },
+        "censoredCells13": 64,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 31,
+          "hands": 31,
+          "mae": 1.1501336617520665,
+          "bias": 0.553983192998677,
+          "hits": 9
+        },
+        "weighted25VsWeighted13": {
+          "n": 31,
+          "hands": 31,
+          "mae": 1.2678882438547834,
+          "bias": 0.633893792324117,
+          "hits": 7
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 27,
+            "hands": 27,
+            "mae": 0.8874684103658723,
+            "bias": 0.3410374158874892,
+            "hits": 6
+          },
+          "confirmed": {
+            "n": 2,
+            "hands": 2,
+            "mae": 1.5086071928910236,
+            "bias": -1.5086071928910236,
+            "hits": 0
+          },
+          "median13": {
+            "n": 48,
+            "hands": 48,
+            "mae": 0.2916666666666667,
+            "bias": -0.04305555555555557,
+            "hits": 40
+          },
+          "weighted13": {
+            "n": 48,
+            "hands": 48,
+            "mae": 0.31597222222222215,
+            "bias": -0.10624999999999996,
+            "hits": 36
+          },
+          "median25": {
+            "n": 31,
+            "hands": 31,
+            "mae": 1.2200261348703456,
+            "bias": 0.5701122252567415,
+            "hits": 4
+          },
+          "weighted25": {
+            "n": 31,
+            "hands": 31,
+            "mae": 1.2307984967353545,
+            "bias": 0.5801303514639019,
+            "hits": 5
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 27,
+            "hands": 27,
+            "mae": 0.8874684103658723,
+            "bias": 0.3410374158874892,
+            "hits": 6
+          },
+          "median13": {
+            "n": 27,
+            "hands": 27,
+            "mae": 0.274074074074074,
+            "bias": -0.03209876543209885,
+            "hits": 22
+          },
+          "median25": {
+            "n": 27,
+            "hands": 27,
+            "mae": 1.0858933080649271,
+            "bias": 0.3396958562863442,
+            "hits": 4
+          }
+        },
+        "clockVsMedian13": {
+          "n": 27,
+          "hands": 27,
+          "mae": 0.8743280543455024,
+          "bias": 0.3731361813195882,
+          "hits": 10
+        },
+        "clockVsWeighted13": {
+          "n": 27,
+          "hands": 27,
+          "mae": 0.9385060024653711,
+          "bias": 0.38301272452946455,
+          "hits": 7
+        }
+      }
+    },
+    "byGlobalBand": {
+      "7a8": {
+        "hands": 18,
+        "files": 54,
+        "modelClock": 43,
+        "modelConfirmed": 23,
+        "noFit": 10,
+        "fitWithoutClock": 1,
+        "fittedCells": 983,
+        "excludedCells": 367,
+        "beyond95": 87,
+        "beyond10": 49,
+        "clockVsMedian25": {
+          "n": 43,
+          "hands": 17,
+          "mae": 0.17368555866309807,
+          "bias": -0.011963103684463777,
+          "hits": 42
+        },
+        "clockVsWeighted25": {
+          "n": 43,
+          "hands": 17,
+          "mae": 0.2040355932820769,
+          "bias": -0.02568356914605304,
+          "hits": 40
+        },
+        "censoredCells13": 10,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 44,
+          "hands": 17,
+          "mae": 0.5956862469174115,
+          "bias": 0.14256076539899445,
+          "hits": 25
+        },
+        "weighted25VsWeighted13": {
+          "n": 44,
+          "hands": 17,
+          "mae": 0.6939418105290153,
+          "bias": 0.2220005567146085,
+          "hits": 19
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 43,
+            "hands": 17,
+            "mae": 0.5593167385570027,
+            "bias": 0.00479627938660845,
+            "hits": 25
+          },
+          "confirmed": {
+            "n": 23,
+            "hands": 16,
+            "mae": 0.47307779535881084,
+            "bias": -0.07082412202475173,
+            "hits": 15
+          },
+          "median13": {
+            "n": 18,
+            "hands": 18,
+            "mae": 0.34074074074074073,
+            "bias": -0.09259259259259266,
+            "hits": 15
+          },
+          "weighted13": {
+            "n": 18,
+            "hands": 18,
+            "mae": 0.30740740740740735,
+            "bias": -0.16296296296296292,
+            "hits": 15
+          },
+          "median25": {
+            "n": 44,
+            "hands": 17,
+            "mae": 0.6687182670215044,
+            "bias": 0.08119712903535801,
+            "hits": 21
+          },
+          "weighted25": {
+            "n": 44,
+            "hands": 17,
+            "mae": 0.7158478251203486,
+            "bias": 0.095485405199457,
+            "hits": 19
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 43,
+            "hands": 17,
+            "mae": 0.5593167385570027,
+            "bias": 0.00479627938660845,
+            "hits": 25
+          },
+          "median13": {
+            "n": 43,
+            "hands": 17,
+            "mae": 0.34651162790697665,
+            "bias": -0.0705426356589148,
+            "hits": 34
+          },
+          "median25": {
+            "n": 43,
+            "hands": 17,
+            "mae": 0.6179438033359663,
+            "bias": 0.016759383071072227,
+            "hits": 21
+          }
+        },
+        "clockVsMedian13": {
+          "n": 43,
+          "hands": 17,
+          "mae": 0.5751298698531788,
+          "bias": 0.07533891504552326,
+          "hits": 26
+        },
+        "clockVsWeighted13": {
+          "n": 43,
+          "hands": 17,
+          "mae": 0.5562513074880724,
+          "bias": 0.14200558171218983,
+          "hits": 24
+        }
+      },
+      "8a8.5": {
+        "hands": 18,
+        "files": 54,
+        "modelClock": 46,
+        "modelConfirmed": 22,
+        "noFit": 5,
+        "fitWithoutClock": 3,
+        "fittedCells": 1048,
+        "excludedCells": 302,
+        "beyond95": 199,
+        "beyond10": 97,
+        "clockVsMedian25": {
+          "n": 46,
+          "hands": 18,
+          "mae": 0.2097975022892741,
+          "bias": -0.004204470608889307,
+          "hits": 41
+        },
+        "clockVsWeighted25": {
+          "n": 46,
+          "hands": 18,
+          "mae": 0.21725806579632853,
+          "bias": -0.02761341316638481,
+          "hits": 43
+        },
+        "censoredCells13": 38,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 49,
+          "hands": 18,
+          "mae": 0.6624169004706976,
+          "bias": 0.04766712904486866,
+          "hits": 24
+        },
+        "weighted25VsWeighted13": {
+          "n": 49,
+          "hands": 18,
+          "mae": 0.8307958165817116,
+          "bias": 0.2757568371838389,
+          "hits": 17
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 46,
+            "hands": 18,
+            "mae": 0.468604015424073,
+            "bias": 0.017230717770904645,
+            "hits": 27
+          },
+          "confirmed": {
+            "n": 22,
+            "hands": 15,
+            "mae": 0.4413255254587565,
+            "bias": -0.14097710831669633,
+            "hits": 13
+          },
+          "median13": {
+            "n": 18,
+            "hands": 18,
+            "mae": 0.29629629629629634,
+            "bias": 0.07037037037037042,
+            "hits": 14
+          },
+          "weighted13": {
+            "n": 18,
+            "hands": 18,
+            "mae": 0.4000000000000001,
+            "bias": -0.12592592592592597,
+            "hits": 11
+          },
+          "median25": {
+            "n": 49,
+            "hands": 18,
+            "mae": 0.6856282367689227,
+            "bias": 0.13542223108568505,
+            "hits": 24
+          },
+          "weighted25": {
+            "n": 49,
+            "hands": 18,
+            "mae": 0.6988358216895478,
+            "bias": 0.15806976235390685,
+            "hits": 23
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 46,
+            "hands": 18,
+            "mae": 0.468604015424073,
+            "bias": 0.017230717770904645,
+            "hits": 27
+          },
+          "median13": {
+            "n": 46,
+            "hands": 18,
+            "mae": 0.27826086956521745,
+            "bias": 0.0710144927536232,
+            "hits": 36
+          },
+          "median25": {
+            "n": 46,
+            "hands": 18,
+            "mae": 0.6075241944336774,
+            "bias": 0.021435188379793954,
+            "hits": 24
+          }
+        },
+        "clockVsMedian13": {
+          "n": 46,
+          "hands": 18,
+          "mae": 0.50441879518362,
+          "bias": -0.05378377498271856,
+          "hits": 28
+        },
+        "clockVsWeighted13": {
+          "n": 46,
+          "hands": 18,
+          "mae": 0.6611067206036966,
+          "bias": 0.12375245690133951,
+          "hits": 20
+        }
+      },
+      "antes7": {
+        "hands": 6,
+        "files": 18,
+        "modelClock": 17,
+        "modelConfirmed": 10,
+        "noFit": 1,
+        "fitWithoutClock": 0,
+        "fittedCells": 386,
+        "excludedCells": 64,
+        "beyond95": 12,
+        "beyond10": 3,
+        "clockVsMedian25": {
+          "n": 17,
+          "hands": 6,
+          "mae": 0.15282869160957743,
+          "bias": -0.0036240480769452288,
+          "hits": 15
+        },
+        "clockVsWeighted25": {
+          "n": 17,
+          "hands": 6,
+          "mae": 0.160541112837489,
+          "bias": -0.002753683170098654,
+          "hits": 15
+        },
+        "censoredCells13": 0,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 17,
+          "hands": 6,
+          "mae": 0.614436092979359,
+          "bias": 0.49766338291389106,
+          "hits": 11
+        },
+        "weighted25VsWeighted13": {
+          "n": 17,
+          "hands": 6,
+          "mae": 0.596597107772722,
+          "bias": 0.36738125330116195,
+          "hits": 11
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 17,
+            "hands": 6,
+            "mae": 0.527828524044709,
+            "bias": 0.4665883544447889,
+            "hits": 11
+          },
+          "confirmed": {
+            "n": 10,
+            "hands": 6,
+            "mae": 0.16278998709346984,
+            "bias": 0.05977370468409364,
+            "hits": 9
+          },
+          "median13": {
+            "n": 6,
+            "hands": 6,
+            "mae": 0.12222222222222223,
+            "bias": -0.022222222222222292,
+            "hits": 6
+          },
+          "weighted13": {
+            "n": 6,
+            "hands": 6,
+            "mae": 0.10000000000000009,
+            "bias": 0.10000000000000009,
+            "hits": 6
+          },
+          "median25": {
+            "n": 17,
+            "hands": 6,
+            "mae": 0.5792603352467162,
+            "bias": 0.47021240252173413,
+            "hits": 11
+          },
+          "weighted25": {
+            "n": 17,
+            "hands": 6,
+            "mae": 0.5925939856427686,
+            "bias": 0.4693420376148876,
+            "hits": 11
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 17,
+            "hands": 6,
+            "mae": 0.527828524044709,
+            "bias": 0.4665883544447889,
+            "hits": 11
+          },
+          "median13": {
+            "n": 17,
+            "hands": 6,
+            "mae": 0.1254901960784314,
+            "bias": -0.02745098039215692,
+            "hits": 17
+          },
+          "median25": {
+            "n": 17,
+            "hands": 6,
+            "mae": 0.5792603352467162,
+            "bias": 0.47021240252173413,
+            "hits": 11
+          }
+        },
+        "clockVsMedian13": {
+          "n": 17,
+          "hands": 6,
+          "mae": 0.5661310666233981,
+          "bias": 0.4940393348369458,
+          "hits": 12
+        },
+        "clockVsWeighted13": {
+          "n": 17,
+          "hands": 6,
+          "mae": 0.5136498412586292,
+          "bias": 0.3646275701310633,
+          "hits": 12
+        }
+      },
+      "despues8.5": {
+        "hands": 6,
+        "files": 18,
+        "modelClock": 12,
+        "modelConfirmed": 6,
+        "noFit": 5,
+        "fitWithoutClock": 1,
+        "fittedCells": 299,
+        "excludedCells": 151,
+        "beyond95": 69,
+        "beyond10": 35,
+        "clockVsMedian25": {
+          "n": 12,
+          "hands": 6,
+          "mae": 0.128570567686023,
+          "bias": -0.022450343239672692,
+          "hits": 12
+        },
+        "clockVsWeighted25": {
+          "n": 12,
+          "hands": 6,
+          "mae": 0.11672141324069522,
+          "bias": -0.03356207759816702,
+          "hits": 12
+        },
+        "censoredCells13": 16,
+        "censoredMedian13": 0,
+        "censoredWeighted13": 0,
+        "median25VsMedian13": {
+          "n": 13,
+          "hands": 6,
+          "mae": 0.4816263465013545,
+          "bias": 0.06590768014171282,
+          "hits": 9
+        },
+        "weighted25VsWeighted13": {
+          "n": 13,
+          "hands": 6,
+          "mae": 0.389138244192258,
+          "bias": -0.08280969327095934,
+          "hits": 10
+        },
+        "vsGlobal": {
+          "clock": {
+            "n": 12,
+            "hands": 6,
+            "mae": 0.4375578597386876,
+            "bias": -0.29502577590599505,
+            "hits": 9
+          },
+          "confirmed": {
+            "n": 6,
+            "hands": 4,
+            "mae": 0.4426174063087818,
+            "bias": -0.3725985108895233,
+            "hits": 5
+          },
+          "median13": {
+            "n": 6,
+            "hands": 6,
+            "mae": 0.2999999999999998,
+            "bias": -0.25555555555555554,
+            "hits": 5
+          },
+          "weighted13": {
+            "n": 6,
+            "hands": 6,
+            "mae": 0.3055555555555551,
+            "bias": -0.08333333333333304,
+            "hits": 4
+          },
+          "median25": {
+            "n": 13,
+            "hands": 6,
+            "mae": 0.4799515648289277,
+            "bias": -0.15973334549931284,
+            "hits": 9
+          },
+          "weighted25": {
+            "n": 13,
+            "hands": 6,
+            "mae": 0.4816508157749219,
+            "bias": -0.14947635993762576,
+            "hits": 9
+          }
+        },
+        "pairedVsGlobal": {
+          "clock": {
+            "n": 12,
+            "hands": 6,
+            "mae": 0.4375578597386876,
+            "bias": -0.29502577590599505,
+            "hits": 9
+          },
+          "median13": {
+            "n": 12,
+            "hands": 6,
+            "mae": 0.27499999999999974,
+            "bias": -0.20833333333333334,
+            "hits": 10
+          },
+          "median25": {
+            "n": 12,
+            "hands": 6,
+            "mae": 0.42041655352260493,
+            "bias": -0.27257543266632234,
+            "hits": 9
+          }
+        },
+        "clockVsMedian13": {
+          "n": 12,
+          "hands": 6,
+          "mae": 0.4161056046392497,
+          "bias": -0.08669244257266169,
+          "hits": 8
+        },
+        "clockVsWeighted13": {
+          "n": 12,
+          "hands": 6,
+          "mae": 0.310881745362392,
+          "bias": -0.22558133146155082,
+          "hits": 9
+        }
+      }
+    }
+  },
+  "detenida": {
+    "all": {
+      "hands": 48,
+      "files": 144,
+      "modelClock": 118,
+      "modelConfirmed": 5,
+      "noFit": 21,
+      "fitWithoutClock": 5,
+      "fittedCells": 2708,
+      "excludedCells": 892,
+      "beyond95": 402,
+      "beyond10": 201,
+      "clockVsMedian25": {
+        "n": 118,
+        "hands": 47,
+        "mae": 0.19283655075406125,
+        "bias": -0.04107515048542272,
+        "hits": 111
+      },
+      "clockVsWeighted25": {
+        "n": 118,
+        "hands": 47,
+        "mae": 0.2052150838779848,
+        "bias": -0.0468040217254992,
+        "hits": 110
+      },
+      "censoredCells13": 342,
+      "censoredMedian13": 37,
+      "censoredWeighted13": 32,
+      "median25VsMedian13": {
+        "n": 24,
+        "hands": 11,
+        "mae": 0.8095544697336085,
+        "bias": 0.3601948230015704,
+        "hits": 9
+      },
+      "weighted25VsWeighted13": {
+        "n": 40,
+        "hands": 16,
+        "mae": 0.9470670828205818,
+        "bias": 0.6520026568006084,
+        "hits": 12
+      }
+    },
+    "byCrf": {
+      "0": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 46,
+        "modelConfirmed": 1,
+        "noFit": 2,
+        "fitWithoutClock": 0,
+        "fittedCells": 1146,
+        "excludedCells": 54,
+        "beyond95": 97,
+        "beyond10": 37,
+        "clockVsMedian25": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.15451654740505177,
+          "bias": -0.020505121706081767,
+          "hits": 46
+        },
+        "clockVsWeighted25": {
+          "n": 46,
+          "hands": 46,
+          "mae": 0.1635778715982598,
+          "bias": 0.0021909347644589014,
+          "hits": 45
+        },
+        "censoredCells13": 342,
+        "censoredMedian13": 37,
+        "censoredWeighted13": 32,
+        "median25VsMedian13": {
+          "n": 10,
+          "hands": 10,
+          "mae": 0.4065029160915003,
+          "bias": 0.29715374034291775,
+          "hits": 6
+        },
+        "weighted25VsWeighted13": {
+          "n": 16,
+          "hands": 16,
+          "mae": 0.4999601453486381,
+          "bias": 0.4411626961956937,
+          "hits": 9
+        }
+      },
+      "18": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 45,
+        "modelConfirmed": 3,
+        "noFit": 2,
+        "fitWithoutClock": 1,
+        "fittedCells": 1021,
+        "excludedCells": 179,
+        "beyond95": 165,
+        "beyond10": 81,
+        "clockVsMedian25": {
+          "n": 45,
+          "hands": 45,
+          "mae": 0.1914876323623224,
+          "bias": -0.06347338811784493,
+          "hits": 44
+        },
+        "clockVsWeighted25": {
+          "n": 45,
+          "hands": 45,
+          "mae": 0.2088263572457913,
+          "bias": -0.08380051249634794,
+          "hits": 43
+        },
+        "censoredCells13": 342,
+        "censoredMedian13": 37,
+        "censoredWeighted13": 32,
+        "median25VsMedian13": {
+          "n": 10,
+          "hands": 10,
+          "mae": 0.7231374601100304,
+          "bias": 0.15572361538070573,
+          "hits": 3
+        },
+        "weighted25VsWeighted13": {
+          "n": 15,
+          "hands": 15,
+          "mae": 0.9385692287935984,
+          "bias": 0.4317442395839633,
+          "hits": 2
+        }
+      },
+      "28": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 27,
+        "modelConfirmed": 1,
+        "noFit": 17,
+        "fitWithoutClock": 4,
+        "fittedCells": 541,
+        "excludedCells": 659,
+        "beyond95": 140,
+        "beyond10": 83,
+        "clockVsMedian25": {
+          "n": 27,
+          "hands": 27,
+          "mae": 0.26037067970527183,
+          "bias": -0.038789988648040646,
+          "hits": 21
+        },
+        "clockVsWeighted25": {
+          "n": 27,
+          "hands": 27,
+          "mae": 0.2701337677045055,
+          "bias": -0.06861609260882802,
+          "hits": 22
+        },
+        "censoredCells13": 342,
+        "censoredMedian13": 37,
+        "censoredWeighted13": 32,
+        "median25VsMedian13": {
+          "n": 4,
+          "hands": 4,
+          "mae": 2.033225877897824,
+          "bias": 1.0289755487003638,
+          "hits": 0
+        },
+        "weighted25VsWeighted13": {
+          "n": 9,
+          "hands": 9,
+          "mae": 1.7560869505934544,
+          "bias": 1.3939266154593097,
+          "hits": 1
+        }
+      }
+    },
+    "byGlobalBand": {}
+  },
+  "nula": {
+    "all": {
+      "hands": 48,
+      "files": 144,
+      "modelClock": 0,
+      "modelConfirmed": 0,
+      "noFit": 144,
+      "fitWithoutClock": 0,
+      "fittedCells": 0,
+      "excludedCells": 3600,
+      "beyond95": 0,
+      "beyond10": 0,
+      "clockVsMedian25": {
+        "n": 0,
+        "hands": 0,
+        "mae": null,
+        "bias": null,
+        "hits": 0
+      },
+      "clockVsWeighted25": {
+        "n": 0,
+        "hands": 0,
+        "mae": null,
+        "bias": null,
+        "hits": 0
+      }
+    },
+    "byCrf": {
+      "0": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 0,
+        "modelConfirmed": 0,
+        "noFit": 48,
+        "fitWithoutClock": 0,
+        "fittedCells": 0,
+        "excludedCells": 1200,
+        "beyond95": 0,
+        "beyond10": 0,
+        "clockVsMedian25": {
+          "n": 0,
+          "hands": 0,
+          "mae": null,
+          "bias": null,
+          "hits": 0
+        },
+        "clockVsWeighted25": {
+          "n": 0,
+          "hands": 0,
+          "mae": null,
+          "bias": null,
+          "hits": 0
+        }
+      },
+      "18": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 0,
+        "modelConfirmed": 0,
+        "noFit": 48,
+        "fitWithoutClock": 0,
+        "fittedCells": 0,
+        "excludedCells": 1200,
+        "beyond95": 0,
+        "beyond10": 0,
+        "clockVsMedian25": {
+          "n": 0,
+          "hands": 0,
+          "mae": null,
+          "bias": null,
+          "hits": 0
+        },
+        "clockVsWeighted25": {
+          "n": 0,
+          "hands": 0,
+          "mae": null,
+          "bias": null,
+          "hits": 0
+        }
+      },
+      "28": {
+        "hands": 48,
+        "files": 48,
+        "modelClock": 0,
+        "modelConfirmed": 0,
+        "noFit": 48,
+        "fitWithoutClock": 0,
+        "fittedCells": 0,
+        "excludedCells": 1200,
+        "beyond95": 0,
+        "beyond10": 0,
+        "clockVsMedian25": {
+          "n": 0,
+          "hands": 0,
+          "mae": null,
+          "bias": null,
+          "hits": 0
+        },
+        "clockVsWeighted25": {
+          "n": 0,
+          "hands": 0,
+          "mae": null,
+          "bias": null,
+          "hits": 0
+        }
+      }
+    },
+    "byGlobalBand": {}
+  }
+}

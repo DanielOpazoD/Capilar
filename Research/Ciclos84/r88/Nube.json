@@ -1,0 +1,46 @@
+{
+  "cycle": 88,
+  "build": 0.0,
+  "sharedImageDigest": "sha256:6e5af64f535bf9b523e2c4918aa9da4cc5af1ac4a70f060e3af8e40ac6bf46a8",
+  "sources": {
+    "program": "dde18ccf3d7732905c14d9eb5d6707c08837055297da2884cefd0384e0a2a4f2",
+    "model": "6d2cd4d05470520e7eaecbb85d93fe805f2e3f4db822bbb87a4a70a2f03e539d",
+    "input": "4d8e7e8679032bad92c498844cea8c1b4bbf91ad26949dcd4c2d774c030dc6da"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 142.717046,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 149.283093374921
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 3,
+      "seconds": 138.69148,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 188.04392233281396
+    }
+  ],
+  "networks": 12,
+  "peak": 5,
+  "overlapSeconds": 5.103986501693726,
+  "presentations": 3456000,
+  "steps": 36000,
+  "gpu": {
+    "NVIDIA L4": 6
+  },
+  "usdByRun": 0.24541637552460002,
+  "usdWithWait": 0.2941828903987157,
+  "cumulativeWithWait": 1.2617513326661571,
+  "verified": true
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 394 · Qué borra el códec</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f3;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#173448}
+main{max-width:990px;margin:auto;padding:26px 20px}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c5d9da;padding-bottom:16px}a,b{color:#006e64}a{font-weight:600}h1{font-size:clamp(25px,4vw,36px);margin:26px 0 8px;line-height:1.15}
+p{margin:6px 0 12px;color:#486073}section{padding:20px;background:white;border-radius:18px;border:1px solid #cfdfdf;box-shadow:0 5px 15px #18404406}button,select{cursor:pointer;font:inherit;font-weight:600;border:1px solid #b1caca;padding:9px 14px;color:#174455;background:white;border-radius:10px}
+button[aria-pressed=true]{background:#00695f;color:white;border-color:#00695f}
+nav{margin:20px 0 15px}#msg{padding:10px 14px;background:#edf5f3;border-radius:10px;margin-bottom:16px}
+.panes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+figure{margin:0;min-width:0}figcaption{font-weight:650;margin-bottom:6px;text-align:center}canvas{width:100%;display:block;max-height:340px;object-fit:contain;background:#0d2331;border-radius:12px}
+strong{font-size:20px;display:block;text-align:center;font-variant-numeric:tabular-nums;margin-top:6px}output{font-weight:650;font-size:21px;min-width:70px}
+#time{width:100%;accent-color:#007469;margin:5px 0;height:25px;cursor:pointer}
+hr{border:0;border-top:1px solid #d9e5e5;margin:16px 0}footer{font-size:14px;margin:14px 4px}small{color:#486073;font-size:14px}
+@media(max-width:600px){main{padding:16px 10px}section{padding:12px}.panes{gap:6px}figcaption{font-size:13px}strong{font-size:16px}button,select{font-size:14px;padding:9px}
+nav{display:grid;grid-template-columns:1fr 1fr}body{font-size:15px}.row{gap:6px}figure canvas{border-radius:6px}}
+</style>
+<main>
+<header><b>Capilar 394 · Experimento de compresión</b><a href="Capilar394.html">Ver evaluación →</a></header>
+<h1>¿Queda alguna diferencia en la imagen?</h1>
+<p>La misma mano simulada tiene dos desenlaces. En uno, la recuperación llega al 90 % a los 7,37 s. En el otro se detiene al 89 %. Cambia la compresión y compara los mismos instantes.</p>
+<nav aria-label="Nivel de compresión"><button id="weak" aria-pressed="false">Menor · CRF 18</button><button id="heavy" aria-pressed="true">Mayor · CRF 28</button><label>Amplificar diferencias <select id="gain"><option>1</option><option>4</option><option selected>16</option><option>64</option></select> ×</label></nav>
+<section>
+<div id="msg" aria-live="polite"></div>
+<div class="panes">
+<figure><figcaption>Cruza el 90 %</figcaption><canvas width="144" height="256" id="a" aria-label="Cuadro de la recuperación"></canvas><strong id="pa"></strong></figure>
+<figure><figcaption>Se detiene</figcaption><canvas width="144" height="256" id="b" aria-label="Cuadro de la detención"></canvas><strong id="pb"></strong></figure>
+<figure><figcaption>Diferencia</figcaption><canvas width="144" height="256" id="diff" aria-label="Diferencia absoluta entre cuadros"></canvas><strong id="ratio"></strong></figure>
+</div>
+<small>Los dos primeros porcentajes indican la recuperación programada, interpolada entre ventanas. El tercero es la fracción de píxeles RGB distintos. El negro en el tercer cuadro indica igualdad.</small>
+<hr><div class="row"><label for="time">Desde la retirada</label><output id="now"></output><div><button id="cross">Ir al T90</button> <button id="last">Último cuadro</button></div></div>
+<input id="time" type="range" min="0" max="19" value="19" step="1" aria-label="Instante tras la retirada">
+<div class="row"><small>0,50 s</small><small>20 cuadros seleccionados</small><small>9,73 s</small></div>
+</section>
+<footer><p id="sweep"></p><p>La selección incluye el único par con archivos idénticos entre 384 pares. Los cuadros se decodificaron de los MP4 y se guardaron sin pérdida. El mapa amplifica toda diferencia, incluida la introducida por el propio códec. Su brillo no mide perfusión. Ensayo técnico sin validación clínica.</p></footer>
+</main>
+<script>
+const bank=__SAMPLES__, $=id=>document.getElementById(id);
+let crf=28, rev=0;
+const fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
+function percentage(d,t){const i=(t-.5)*4, j=Math.floor(i);return fmt(100*(1-(d[j]+(d[Math.min(37,j+1)]-d[j])*(i-j))),1)+' %'}
+async function draw(){
+ const ticket=++rev,k=+$('time').value,t=bank.frames[k]/30, f=bank.series[crf+'llega'],g=bank.series[crf+'detenida'];
+ const data=await Promise.all([f,g].map(async x=>{const img=new Image();img.src='data:image/png;base64,'+(x.frames||f.frames)[k];await img.decode();return img}));
+ if(ticket!==rev)return;
+ const [a,b]=data.map((img,i)=>{const c=$(i?'b':'a').getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0);return c.getImageData(0,0,144,256).data});
+ const ctx=$('diff').getContext('2d'),v=ctx.createImageData(144,256),gain=+$('gain').value;
+ let count=0;
+ for(let i=0;i<a.length;i+=4){
+  const x=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));
+  if(x) count++;
+  v.data[i]=v.data[i+1]=v.data[i+2]=x*gain;v.data[i+3]=255
+ }
+ ctx.putImageData(v,0,0);
+ $('weak').setAttribute('aria-pressed',crf===18);$('heavy').setAttribute('aria-pressed',crf===28);
+ $('msg').textContent=f.sha===g.sha?'Los dos MP4 son idénticos byte por byte. Ningún lector puede distinguirlos con esta entrada.':count?'Los MP4 son distintos. En este cuadro cambiaron '+count.toLocaleString('es-CL')+' de 36.864 píxeles.':'Los MP4 son distintos pero en este instante los cuadros RGB coinciden.';
+ $('pa').textContent=percentage(f.target,t);$('pb').textContent=percentage(g.target,t);$('ratio').textContent=fmt(100*count/36864)+' %';$('now').textContent=fmt(t)+' s';
+ $('sweep').textContent='En el banco completo, con este nivel de compresión, '+bank[crf][0]+' de '+bank[crf][1]+' pares no mostraron diferencias en los planos de imagen decodificados desde el inicio hasta completar los primeros 15 cuadros desde el cruce.';
+ document.body.dataset.test=[crf,k,count].join(',');
+}
+$('weak').onclick=()=>{crf=18;draw()};$('heavy').onclick=()=>{crf=28;draw()};
+$('time').oninput=$('gain').onchange=draw;
+$('cross').onclick=()=>{$('time').value=9;draw()};$('last').onclick=()=>{$('time').value=19;draw()};draw();
+</script></html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 208 · La frontera del 90 %</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#112f40;font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:18px 28px 40px;margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #cedcde;padding:2px 0 16px;margin-bottom:24px}nav b{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.6px}.tag{font-size:13px;font-weight:600;background:#e3edf0;color:#38576a;border-radius:6px;padding:6px 12px}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.16;letter-spacing:-1.35px;margin:0 0 7px}h2{font-size:20px;letter-spacing:-.55px;margin:0}h3{font-size:16px;margin:0}p,small{color:#476577;margin:6px 0 12px}small{display:block;font-size:13px}section{background:white;border:1px solid #d9e3e5;border-radius:16px;padding:22px;margin:16px 0}
+select,button{font:inherit;font-weight:600;border:1px solid #c3d3d9;background:white;color:#193f50;padding:9px 12px;border-radius:8px;max-width:100%;cursor:pointer}button:hover,button:focus{background:#e9f5f1}button[aria-pressed=true]{color:white;background:#006c61;border-color:#006c61}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.cards div{padding:15px;background:#f1f5f7;border-radius:10px}.cards div:first-child{background:#e5f4ef;color:#00665d}.cards b{font-size:27px;display:block;letter-spacing:-.7px}.cards small{margin:0}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #e3eaed}th{color:#476677;font-size:13px}th:first-child,td:first-child{text-align:left}.active{background:#e8f5f1;font-weight:650}.scroll{overflow-x:auto}.note{background:#f1f6f7;padding:10px 14px;margin:13px 0 0;border-radius:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);gap:18px;align-items:center}.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#496475;margin-top:10px}.key span:before{display:inline-block;content:'';width:22px;border-top:3px solid var(--c);vertical-align:middle;margin-right:6px}.key span:last-child:before{border-top-style:dashed}
+#chart{display:block;width:100%;margin-top:10px}.details{background:#f5f8f9;padding:16px;border-radius:10px}.details b{font-size:23px;letter-spacing:-.5px;display:block}.details small{margin:10px 0 0}.details hr{height:1px;background:#d3e1e4;border:0;margin:12px 0}.rail{display:flex;gap:10px;align-items:center;margin:6px 0}input{accent-color:#006c61;min-width:0;flex:1}#pair{font-size:14px;min-width:76px;text-align:center}a{color:#00675e}summary{font-weight:600;cursor:pointer}details{margin-top:12px}footer{color:#536d7b;font-size:13px}
+@media(max-width:750px){main{padding:12px}section{padding:14px}.grid{grid-template-columns:minmax(0,1fr);gap:6px}.cards{grid-template-columns:repeat(2,1fr)}.cards div{padding:11px}.cards b{font-size:22px}nav b{font-size:17px}.tag{font-size:11px}select{width:100%}.rail button{padding:6px 10px}.details b{font-size:20px}.key{gap:8px;font-size:12px}th,td{font-size:12px}}
+#bias{margin:14px 0}.biasrow{display:grid;grid-template-columns:111px 1fr 75px 55px;align-items:center;gap:10px;line-height:1.25;min-height:27px;font-size:14px}.biasrow div{height:22px;position:relative;background:linear-gradient(90deg,#f4f7f8 49.8%,#77909b 49.8%,#77909b 50.2%,#f4f7f8 50.2%)}.biasrow i{display:block;position:absolute;height:12px;top:5px;border-radius:3px}.biasrow span{text-align:right}@media(max-width:600px){.biasrow{grid-template-columns:75px 1fr 51px 28px;font-size:11px;gap:5px}}.metric{display:grid;grid-template-columns:minmax(175px,1fr) 1.75fr 76px;align-items:center;gap:16px;margin:13px 0;font-size:14px}.metric div{background:#edf2f4;border-radius:5px;height:15px}.metric i{display:block;border-radius:5px;height:100%;background:#237f76}.metric:last-child i{background:#446585}.metric b{text-align:right}@media(max-width:640px){.metric{grid-template-columns:1fr 65px;gap:5px}.metric div{grid-area:2/1/3/3}}
+</style>
+<main>
+<nav><b><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#006c61"/><path d="M7 25C19 25 12 11 23 11H29" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>Capilar 208</b><span class="tag">Examen 209 · Simulación</span></nav>
+<h1>¿Se recuperó el 90 % del color?</h1>
+<p>El T90 es el tiempo que tarda el color en recuperar el 90 % de su amplitud desde que el operador empieza a retirar el dedo.</p>
+<section>
+<header><h2>Mediciones por escenario</h2>
+<select id="bank" aria-label="Escenario">
+<option value="total">Examen completo · 240 manos</option><option value="principal">Grupo principal</option><option value="deriva">Deriva de iluminación</option><option value="estres">Reto lento · 6 a menos de 8 s</option><option value="base">Reto lento · Contraste base</option><option value="alto">Reto lento · Contraste aumentado</option><option value="t0">Recuperaciones de menos de 3 s</option><option value="t1">De 3 a menos de 6 s</option><option value="t2">De 6 a menos de 8 s</option><option value="t3">Desde 8 s</option><option value="frontera">Frontera · 64 manos nuevas</option><option value="p85">Control al 85 %</option><option value="p885">Control al 88,5 %</option><option value="p898">Control al 89,8 %</option><option value="regresion">Regresión · Examen 185</option><option value="historico">Histórico · Examen 203</option>
+</select></header>
+<div class="cards" id="cards" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Versión</th><th>Medidas</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio¹</th><th>Error ≥1 s</th><th>Falsos positivos</th></tr></thead><tbody id="table"></tbody></table></div>
+<small>¹ Error absoluto medio. Un acierto exige menos de 0,50 s de error. La cobertura usa todas las recuperaciones y la precisión solo las medidas válidas. Cuenta como falso positivo informar un cruce en un control o anunciarlo antes de que ocurra.</small>
+<div class="note" id="change"></div>
+<details><summary>¿Se cumplieron los objetivos del examen?</summary><p id="decision"></p><p id="compare"></p></details>
+</section>
+<section>
+<header><h2>¿Cuánto hay que esperar para distinguir las imágenes?</h2>
+<select id="wait" aria-label="Tiempo adicional tras el T90"><option value="0">En el T90</option><option value="1">+ 0,125 s</option><option value="2">+ 0,25 s</option><option value="3" selected>+ 0,5 s</option><option value="4">+ 1 s</option><option value="5">+ 2 s</option><option value="6">Hasta el final</option></select></header>
+<p>En 42 de 64 manos, todos los cuadros hasta el T90 fueron idénticos a los del control detenido al 89,8 %. Explora qué cambia cuando la cámara sigue grabando.</p>
+<div id="levels" aria-live="polite"></div>
+<small>Las barras cuentan manos en las que la recuperación se distingue de los tres controles emparejados. La primera muestra el máximo que permitirían los píxeles con cero falsos. Las dos siguientes exigen cambios de dos niveles en rojo menos verde durante tres cuadros seguidos. La última cuenta las manos con cuatro perfiles en que el modelo 200 asignó la puntuación más alta al video correcto. Es una comparación de laboratorio y no mide sensibilidad.</small>
+<details open><summary>¿Qué cambió al comprimir el video?</summary>
+<p>Las mismas 64 manos frente a la detención al 89,8 %. El plazo es el elegido arriba. Una variación pequeña puede desaparecer o extenderse a varios píxeles al codificar.</p>
+<div class="scroll"><table><thead><tr><th>Etapa de la imagen</th><th>Algún cambio</th><th>Cambio sostenido en 64 píxeles o más</th></tr></thead><tbody id="coding"></tbody></table></div>
+<small>El criterio de cambio sostenido usa rojo menos verde. Los tres cuadros requieren la misma cantidad mínima de píxeles, que pueden cambiar de posición. Es una comparación de toda la imagen. Un cambio grande en el MP4 puede provenir del códec.</small></details>
+</section>
+<section>
+<header><h2>¿Qué cambia si se detiene el relleno?</h2>
+<select id="law" aria-label="Nivel de detención"><option value="1">Detención al 85 %</option><option value="2">Detención al 88,5 %</option><option value="3" selected>Detención al 89,8 %</option></select></header>
+<p>Dos videos de la misma mano. En uno se alcanza el 90 % y en el otro la recuperación se detiene antes. Elige el nivel de detención y mueve el deslizador para recorrer las 64 manos.</p>
+<div class="line"><button id="red" aria-pressed="true">Color reconstruido</button><button id="prefix" aria-pressed="false">Probabilidad de cruce</button></div>
+<div class="grid">
+<div><div class="key"><span style="--c:#006c61">Con cruce</span><span style="--c:#bd5718">Detenido</span><span style="--c:#607587">T90 del simulador</span></div>
+<svg id="chart" role="img" aria-label="Curvas del modelo después de la retirada"></svg>
+<div class="rail"><button id="prev" aria-label="Anterior">−</button><input type="range" min="0" max="63" value="1" aria-label="Mano" id="slider"><span id="pair"></span><button id="next" aria-label="Siguiente">+</button></div>
+</div><div id="info" class="details" aria-live="polite"></div></div>
+<small id="explain"></small><small>La probabilidad de cruce y el porcentaje de color recuperado son magnitudes distintas. La regla de admisión incorpora más información que estas curvas. Una traza ausente indica que no hubo perfil utilizable.</small>
+<details><summary>¿Qué cubren las franjas de color?</summary><p id="uncertainty"></p></details>
+</section>
+<section>
+<header><h2>¿Qué aportó cada componente?</h2><select id="stage" aria-label="Prueba de componentes"><option value="estres">Reto lento</option><option value="total">Examen completo</option><option value="base">Contraste base</option><option value="alto">Contraste aumentado</option><option value="frontera">Frontera</option></select></header>
+<p>Comparación de las redes antes de decidir si se entrega una medición. Se calcula el tiempo suponiendo que hubo cruce en todas las recuperaciones con perfil.</p>
+<div class="scroll"><table><thead><tr><th>Modelo</th><th>Aciertos de tiempo</th><th>Error absoluto</th><th>Sesgo 6–6,25 s</th><th>Sesgo 7,75–8 s</th><th>Brier</th></tr></thead><tbody id="arms"></tbody></table></div>
+<small>El sesgo negativo indica adelanto. El índice de Brier mide el error cuadrático de la probabilidad de cruce e incluye controles. Cuanto menor sea, mejor. Cada fila de entrenamiento combina dos réplicas.</small>
+</section>
+<footer>Investigación con videos simulados · Sin validación clínica · <a href="README.md">Informe</a> · <a href="Tomas.csv" download>Descargar las 1.920 tomas principales</a></footer></main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id);
+const fmt=(v,d=2)=>v==null?'—':v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),pct=v=>v==null?'—':fmt(v*100,1)+' %',sec=v=>v==null?'—':fmt(v,3)+' s';
+function line(cells,on=false){return '<tr class="'+(on?'active':'')+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>'}
+function render(){
+ const q=data.sets[$('bank').value],x=q['208'],z=q['202'];
+ $('cards').innerHTML=[['Cobertura 208',pct(x.coverage)],['Aciertos de '+x.valid+' medidas',x.valid?x.hit:'—'],['Precisión 208',pct(x.precision)],['Falsos positivos',x.fp]].map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+ $('table').innerHTML=['178','182','190','196','202','208'].map(k=>{const a=q[k];return line([k,a.positive?a.valid+' / '+a.positive:'—',pct(a.coverage),a.hit,pct(a.precision),sec(a.mae),a.large,a.fp],k==='208')}).join('');
+ $('change').textContent=x.hands+' manos · '+x.positive+' recuperaciones · '+x.controls+' controles. Capilar 208 midió al menos una recuperación en '+x.measuredHands+' manos. El 202 obtuvo '+z.hit+' aciertos y el 208 obtuvo '+x.hit+'.';
+ $('decision').textContent=(data.promote?'Se cumplieron':'No se cumplieron')+' todos los criterios del protocolo. El análisis principal usa 1.920 videos nuevos. La prueba de frontera y los bancos históricos se examinan por separado.';
+ const m=data.matched['202'];
+ $('compare').textContent='Frente al 202, se incorporaron '+m.gained.valid+' medidas con '+m.gained.hit+' aciertos y se retiraron '+m.lost.valid+' medidas que incluían '+m.lost.hit+' aciertos.';
+}
+let mode='red';
+function chart(){
+ const i=+$('slider').value,j=i*4,rows=[data.rows[j],data.rows[j+(+$('law').value)]];
+ $('pair').textContent=(i+1)+' / 64';
+ for(const k of ['red','prefix'])$(k).setAttribute('aria-pressed',mode===k);
+ const svg=$('chart'),w=Math.max(270,svg.clientWidth),h=241,X=x=>38+x*(w-49)/10,Y=y=>12+(1.1-y)*168;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ let s='<g font-size="11" fill="#486272">';
+ for(const y of [0,.25,.5,.75,.9,1])s+='<text x="33" text-anchor="end" y="'+(Y(y)+4)+'">'+Math.round(y*100)+'%</text><path d="M38 '+Y(y)+' H'+(w-10)+'" stroke="#dee7e9"/>';
+ for(let x=0;x<=10;x+=2)s+='<text text-anchor="middle" x="'+X(x)+'" y="226">'+x+' s</text>';
+ if(mode==='red')s+='<path stroke="#597386" stroke-dasharray="2 4" d="M38 '+Y(.9)+'H'+(w-10)+'"/>';
+ s+='<path stroke="#607587" stroke-dasharray="5 3" d="M'+X(rows[0].T)+' 12V204"/>';
+ if(mode==='red')rows.forEach((r,n)=>{
+  if(!r.band.length)return;
+  const edge=k=>r.band.map((b,j)=>X(8.75+.25*j)+','+Y(Math.max(-.05,Math.min(1.1,b[k]))));
+  s+='<polygon points="'+edge(0).concat(edge(1).reverse()).join(' ')+'" fill="'+(n?'#bd5718':'#006c61')+'" fill-opacity=".16"/>';
+ });
+ rows.forEach((r,n)=>{if(r.c[mode])s+='<polyline points="'+r.c[mode].map((v,j)=>X(.5+j*.25)+','+Y(Math.min(1.1,Math.max(-.05,v)))).join(' ')+'" fill="none" stroke="'+(n?'#bd5718':'#006c61')+'" stroke-width="2.6" stroke-opacity=".84" stroke-linejoin="round"/>'});
+ svg.innerHTML=s+'</g>';
+ $('info').innerHTML='<small>Simulador · Mano '+(i+1)+'</small><b>T90 de '+fmt(rows[0].T)+' s</b><hr>'+rows.map((r,n)=>{const t=r.date;return '<small>'+ '208' +' · '+(n?'Detenido':'Con cruce')+'</small><b>'+(t==null?(r.c[mode]?'Sin cifra':'Sin perfil'):t>=8?'≥8 s':fmt(t)+' s')+'</b>'}).join('');
+ $('explain').textContent=mode==='red'?'La línea horizontal marca el 90 % del color. Las franjas muestran incertidumbre sobre las cinco últimas ventanas. Se muestra la reconstrucción mediana promedio de las ocho redes, con escala gráfica de −5 a 110 %.':'La altura indica la probabilidad acumulada estimada de que ya haya ocurrido el cruce. Ambas vistas usan el video completo.';
+}
+function arms(){
+ const g=data.arms[$('stage').value];
+ const names={base:'Referencias fijas',zonas:'Espacial adaptativo',coste:'Coste de detención',ambos:'Adaptativo + coste',promedio:'Promedio de redes'};
+ $('arms').innerHTML=Object.entries(names).map(([k,v])=>{const a=g[k];return line([v,a.hits+' / '+a.positive,sec(a.conditionalMAE),sec(a.bands[0].bias),sec(a.bands[7].bias),fmt(a.brier,4)],k==='promedio')}).join('');
+}
+$('bank').onchange=render;$('stage').onchange=arms;$('law').onchange=chart;$('slider').oninput=chart;
+for(const id of ['red','prefix'])$(id).onclick=()=>{mode=id;chart()};
+for(const [id,delta] of [['prev',-1],['next',1]])$(id).onclick=()=>{$('slider').value=(+$('slider').value+delta+64)%64;chart()};
+function latency(){
+ const j=+$('wait').value, d=data.pixels, r=data.rank;
+ $('coding').innerHTML=['float','rgb8','mp4'].map((k,i)=>line([['Antes del redondeo','RGB de 8 bits','MP4 decodificado'][i],...data.stages[k][j].map(n=>n+' / 64')],i===2)).join('');
+ $('levels').innerHTML=[['Al menos un píxel distinto',d.pixel[j],64],['Cambio en 16 píxeles o más',d.rg16[j],64],['Cambio en 64 píxeles o más',d.rg64[j],64],['Mayor puntuación en el cruce real',r.higher[j],r.complete]].map(([name,v,n])=>'<div class="metric"><span>'+name+'</span><div><i style="width:'+100*v/n+'%"></i></div><b>'+v+' / '+n+'</b></div>').join('');
+}
+$('wait').onchange=latency;latency();const tail=data.tail;
+$('uncertainty').textContent='Se ajustó la anchura en otra campaña con una meta del 90 % de manos. En el examen principal, las franjas incluyeron los cinco valores finales de color de todas las tomas evaluables en '+tail.coveredHands+' de '+tail.hands+' manos ('+pct(tail.coveredHands/tail.hands)+'). La anchura media fue de '+fmt(tail.width*100,1)+' puntos de color. La cobertura puede cambiar en la frontera. Estos límites no cuantifican el error de la fecha del T90.';
+window.onresize=chart;render();arms();chart();
+</script></html>

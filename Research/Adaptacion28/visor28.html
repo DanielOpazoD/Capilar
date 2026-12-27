@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar · Laboratorio 28</title>
+<style>
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#163e40;background:#f4f4ed;--teal:#007469;--line:#d5ded6;--slate:#4c6566;--red:#b44329}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:24px 24px 50px}header,.row,.tools,nav,.clock{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:0 0 14px;border-bottom:1px solid #b5c8c0}.mark{font-size:21px;letter-spacing:-.6px;font-weight:750;display:flex;align-items:center;gap:10px}
+.mark i{background:var(--teal);width:26px;height:26px;border-radius:50% 50% 50% 6px;transform:rotate(135deg);box-shadow:inset -7px 6px #75cbb4}
+.eyebrow{letter-spacing:1.8px;text-transform:uppercase;font-weight:650;font-size:11px;color:var(--slate)}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.4px;line-height:1.15;margin:22px 0 7px}p,small{color:var(--slate)}.intro{font-size:16px;margin-bottom:22px}
+h2{font-size:22px;letter-spacing:-.5px}.block{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px 21px;margin-bottom:19px}
+button,select{font:inherit;font-size:14px;color:inherit;font-weight:550;cursor:pointer;border-radius:7px;background:#fff;border:1px solid #bbceca;min-height:36px;padding:6px 10px;max-width:100%}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true],#play{background:var(--teal);color:#fff;border-color:var(--teal)}nav{gap:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:640px;font-size:14px}.scroll{overflow:auto;padding:9px 0 6px}
+td,th{text-align:right;padding:7px 12px;border-bottom:1px solid #e3e8e3;white-space:nowrap}th{font-size:12px;font-weight:550;color:var(--slate)}
+td:first-child,th:first-child{text-align:left}.now{color:#00655b;font-weight:650;background:#e5f6ef}.right{color:var(--teal)}.wrong{color:var(--red)}
+#effect{margin-top:7px;font-weight:550;font-size:14px}.hint{font-size:13px;margin:5px 0;color:var(--slate)}
+.tools{gap:5px}.tools button{width:36px;font-size:18px;padding:2px}.info{margin:8px 0 14px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:13px 14px 11px;background:#f9faf7}
+article select{width:100%;margin-bottom:10px}.unit{display:grid;grid-template-columns:minmax(96px,33%) 1fr;align-items:center;gap:16px}
+video{width:100%;border-radius:9px;background:#122d2d;aspect-ratio:9/16;display:block;object-fit:contain}.hero{font-size:30px;font-weight:650;letter-spacing:-.9px;line-height:1.26;font-variant-numeric:tabular-nums}
+.reading{font-variant-numeric:tabular-nums;font-size:13px}.reading .row{margin-top:7px;gap:6px;border-top:1px solid var(--line);padding-top:6px}.track{height:5px;background:#dce6df;border-radius:6px;overflow:hidden;margin:4px 0}
+.track b{display:block;height:100%;background:#288679}.track.orange b{background:#ce7340}.clock{margin-top:14px}input[type=range]{flex:1;min-width:100px;accent-color:var(--teal)}output{font-variant-numeric:tabular-nums;min-width:110px;text-align:right}
+summary{cursor:pointer;font-weight:600}details{margin-top:12px}details p{margin:9px 0;font-size:14px}#protocol{font-size:13px;margin-top:12px}
+@media(max-width:820px){.compare{grid-template-columns:1fr}.unit{grid-template-columns:minmax(98px,26%) 1fr}main{padding:14px 10px}.block{padding:15px 12px}nav button{font-size:12px;padding:5px 8px}.intro{font-size:14px}.clock{gap:6px}.hero{font-size:24px}}
+</style></head><body>
+<main>
+<header><div class="mark"><i></i>Capilar <span class="eyebrow">Laboratorio 28</span></div><div class="eyebrow">Simulación · Sin validación clínica</div></header>
+<h1>¿Cuándo ayuda la luz de la falange?</h1>
+<p class="intro">Compara siete bancos simulados y reproduce las 180 escenas del ensayo final.</p>
+<section class="block"><div class="row"><h2>Rendimiento del conteo</h2>
+<select id="scope" aria-label="Grupo de videos"><option value="final">Ensayo final · 1.440 videos</option>
+<option value="pooled">Siete bancos · 9.516 videos</option><optgroup label="T90 simulado en los siete bancos">
+<option value="0–3">Menos de 3 segundos</option><option value="3–4">3 a menos de 4 segundos</option>
+<option value="4–5">4 a menos de 5 segundos</option><option value="5–6">5 a menos de 6 segundos</option>
+<option value="6+">6 segundos o más</option></optgroup></select>
+<nav id="sets" aria-label="Señales analizadas"><button data-set="total">Todas</button><button data-set="withFlash">Con destello</button><button data-set="withoutFlash">Sin destello</button></nav></div>
+<div class="scroll"><table><thead><tr><th>Lectura</th><th>Leídos</th><th>Error medio</th><th>Aciertos &lt; 0,50 s</th><th>Falsos positivos</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<div id="effect"></div>
+<p class="hint" id="denominator"></p>
+<p class="hint">El error absoluto medio incluye solo lecturas emitidas. Los aciertos se comparan con todas las señales, incluidas las rechazadas.</p>
+</section>
+<section class="block"><div class="row"><h2>Ensayo final · Dos videos de una escena</h2><div class="tools"><button id="back" aria-label="Escena anterior">‹</button><select id="scene" aria-label="Escena"></select><button id="next" aria-label="Escena siguiente">›</button></div></div>
+<p class="info" id="info"></p>
+<div class="compare">
+<article><select id="left" aria-label="Primera variante"></select><div class="unit"><video id="a" playsinline muted preload="auto"></video><div class="reading" id="aResult"></div></div></article>
+<article><select id="right" aria-label="Segunda variante"></select><div class="unit"><video id="b" playsinline muted preload="auto"></video><div class="reading" id="bResult"></div></div></article>
+</div>
+<div class="clock"><button id="play">Reproducir</button><button id="release">Ir a retirada</button><input aria-label="Posición en ambos videos" id="position" type="range" min="0" max="17" step=".005" value="0"><output id="elapsed"></output></div>
+<p id="protocol">La cifra grande corresponde a 28D. A y B identifican dos momentos posibles del destello. La primera letra corresponde al pulpejo y la segunda a la falange. El reloj comienza con la retirada del operador. El T90 simulado marca el 90 % de recuperación. Los controles no tienen T90. Los tiempos del reproductor usan la retirada del simulador. El modelo la estima desde el video.</p>
+<details><summary>Cómo interpretar la comparación</summary>
+<p>El índice de coincidencia estima si los cambios de luz siguen el mismo ritmo en la falange y el pulpejo. El índice de destello estima si aparece un aumento breve del brillo. Ninguno mide la probabilidad de que el T90 sea correcto.</p>
+<p>27 es el lector de referencia. 28B pondera el lector del pulpejo y el asistido por la falange. 28C incorpora la coincidencia de los destellos. 28D también corrige los aumentos breves de brillo antes de contar. El filtro estricto retira lecturas de señal dudosa.</p>
+<p>La lista de escenas incluye todas las grabaciones, ordenadas por número. La vista inicial es la primera escena que tiene ambas lecturas. Los recuentos de la tabla son independientes del reproductor.</p>
+</details></section>
+<footer class="hint">Investigación local · Diciembre de 2026 · Datos sintéticos · Las tolerancias son criterios técnicos del proyecto.</footer>
+</main>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('dataset').textContent);
+const names={AA:'Destellos simultáneos · A y A',AB:'Destellos separados · A y B',BA:'Destellos separados · B y A',BB:'Destellos simultáneos · B y B',continuo:'Luz continua, sin destello',limpio:'Sin foco añadido',AA_n:'Control sin relleno · A y A',AB_n:'Control sin relleno · A y B'};
+const labels={combined:'27 · Referencia',context:'28B · Luz local',transient:'28C · Coincidencia',clean:'28D · Corrección por video',strictD:'28D · Filtro estricto'};
+const num=(x,n=2)=>x.toFixed(n).replace('.',','), time=x=>x==null?'Sin lectura':num(x)+' s', percent=x=>x==null?'—':num(x*100,0)+' %';
+function summary(key){
+ const scope=$('scope').value, final=scope==='final',pooled=scope==='pooled';
+ const block=final?data.results[key]:data.summary,base=final?data.results.total.total:data.summary.total;
+ const source=final||pooled?block.total:data.summary.duration[scope];
+ $('sets').style.display=final?'flex':'none';
+ document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===key)));
+ $('metrics').innerHTML=Object.entries(labels).map(([name,label])=>{
+ const v=source[name],f=base[name];
+ return '<tr class="'+(name==='clean'?'now':'')+'"><td>'+label+'</td><td>'+v.read+' / '+v.n+' · '+percent(v.read/v.n)+'</td><td>'+num(v.mae,3)+' s</td><td>'+v.hits+' / '+v.n+' · '+percent(v.hits/v.n)+'</td><td>'+f.fp+' / '+f.controls+'</td></tr>'}).join('');
+ if(final||pooled){
+  const d=block.change[final?'transient':'combined'],[lo,hi]=d.maeCI;
+  $('effect').textContent='Cambio del error de 28D frente a '+(final?'28C':'27')+' de '+(d.delta>0?'+':'')+num(d.delta,3)+' s. Intervalo del 95 % por escena de '+num(lo,3)+' a '+num(hi,3)+' s.';
+ }else{
+  const delta=source.clean.hits-source.combined.hits;
+  $('effect').textContent='En este grupo, 28D obtuvo '+Math.abs(delta)+' aciertos '+(delta>=0?'más':'menos')+' que 27.';
+ }
+ $('denominator').textContent=final?'Se muestran los 360 controles completos del ensayo final.':'Comparación retrospectiva. Los falsos positivos se calculan sobre los 2.868 controles de los siete bancos. Los controles no tienen T90.';
+}
+$('scope').value='final';
+$('scope').onchange=()=>summary('total');
+function bar(label,x,css=''){return '<div class="row">'+label+'<strong>'+percent(x)+'</strong></div><div class="track '+css+'"><b style="width:'+100*(x||0)+'%"></b></div>'}
+function render(s,v){
+ const err=v.clean==null?null:Math.abs(v.clean-s.t90),bad=v.clean!=null&&(v.control||err>=.5);
+ const note=v.control?(v.clean==null?'Control rechazado':'Falso positivo'):err==null?'El lector se abstuvo':'Error de '+time(err);
+ return '<div class="eyebrow">'+(v.control?'Control sin relleno':'T90 simulado · '+time(s.t90))+'</div><div class="hero '+(bad?'wrong':'right')+'">'+time(v.clean)+'</div><strong>'+note+'</strong><div class="row">Antes de corregir <b>'+time(v.transient)+'</b></div>'+bar('Coincidencia de luz',v.sharedC)+bar('Destello',v.flash,'orange')+'<div class="row">Filtro estricto <b>'+time(v.strictD)+'</b></div>';
+}
+const a=$('a'),b=$('b'),slider=$('position'); let s, run=0;
+const options=Object.entries(names).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+$('scene').innerHTML=data.cases.map((v,i)=>'<option value="'+i+'">Escena '+v.index+' de '+data.cases.length+'</option>').join('');
+$('left').innerHTML=options;$('right').innerHTML=options;$('left').value='AA';$('right').value='AB';
+function clock(t){slider.value=t;$('elapsed').textContent=(t>=s.onset?'+':'')+time(t-s.onset)}
+function seek(t){for(const v of [a,b])v.currentTime=t;clock(t)}
+function pause(){run++;a.pause();b.pause();$('play').textContent='Reproducir'}
+function show(i){
+ pause();const n=data.cases.length;i=(i+n)%n;$('scene').value=String(i);s=data.cases[i];
+ $('info').textContent='Cámara '+({auto:'automática',fija:'fija',calida:'cálida',desconocida:'desconocida',variable:'variable',curva:'de respuesta curva'}[s.camera]||s.camera)+(s.shifted?' modificada':'')+' · '+(s.glove?'Con guante':'Sin guante')+' · '+(s.neighbor?'Varios dedos':'Sin dedo vecino');
+ slider.max=s.onset+14.9;
+ for(const [id,k] of [['a','left'],['b','right']]){
+ const v=s.videos[$(k).value],el=$(id);
+ el.onloadedmetadata=()=>{el.currentTime=Number(slider.value)};
+ el.src='data:video/mp4;base64,'+v.base64; $(id+'Result').innerHTML=render(s,v)}
+ clock(s.onset+.55)
+}
+function tick(token){if(token!==run)return;if(a.ended||b.ended){pause();return}if(Math.abs(a.currentTime-b.currentTime)>.08)b.currentTime=a.currentTime;clock(a.currentTime);requestAnimationFrame(()=>tick(token))}
+$('play').onclick=async()=>{if(!a.paused){pause();return}if(a.ended||b.ended)seek(0);const token=++run;try{await Promise.all([a.play(),b.play()]);if(token!==run)return;$('play').textContent='Pausa';tick(token)}catch(e){if(token===run){pause();$('elapsed').textContent='Error de video'}}};
+slider.oninput=()=>{pause();seek(+slider.value)};$('release').onclick=()=>{pause();seek(s.onset)};
+for(const k of ['scene','left','right'])$(k).onchange=()=>show(+$('scene').value);
+$('next').onclick=()=>show(+$('scene').value+1);$('back').onclick=()=>show(+$('scene').value-1);
+document.querySelectorAll('[data-set]').forEach(el=>el.onclick=()=>summary(el.dataset.set));
+summary('total');show(Math.max(0,data.cases.findIndex(c=>c.videos.AA.clean!=null&&c.videos.AB.clean!=null)));
+</script></body></html>

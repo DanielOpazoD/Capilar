@@ -1,0 +1,244 @@
+import AVFoundation
+import Foundation
+
+/// Prueba de transferencia. No importa pesos ni emplea predicciones del lector.
+@main struct Banco580 {
+  typealias Check = DirectChecks
+  typealias V = SIMD3<Double>
+  struct Trial: Codable {
+    let profile: Int
+    let kind: String
+    let d: Double
+    let lamp, rest: Bool
+    let lag: Double
+    let file: String
+    let releaseUS: Int
+  }
+
+  // Permutación reproducible, tanto para ordenar perfiles como para no codificar
+  // en el nombre o la posición si una captura corresponde al control de un par.
+  static func permute(_ x: UInt64) -> UInt64 {
+    var q = x &+ 0x9e37_79b9_7f4a_7c15
+    q = (q ^ (q >> 30)) &* 0xbf58_476d_1ce4_e5b9
+    q = (q ^ (q >> 27)) &* 0x94d0_49bb_1331_11eb
+    return q ^ (q >> 31)
+  }
+
+  static func run(_ trial: Trial, _ output: URL) throws {
+    let id = trial.profile - 58000
+    let kind = trial.kind
+    let take = DirectSignal564.Take(sensors: true)
+    func draw(_ key: Int) -> Double {
+      Double(permute(UInt64(58_000_000 + 128 * id + key)) >> 11) / 9_007_199_254_740_992
+    }
+    let a = draw(0) * 2 * .pi
+    let b = draw(1) * 2 * .pi
+    let f = trial.lamp ? 0.63 + 0.21 * draw(2) : 1.0
+    let amplitude = 0.032 + 0.042 * draw(3)
+    let tint = V(0.11 + 0.28 * draw(4), 1, 0.5 + 0.65 * draw(5))
+    let angular = trial.rest ? 0.002 + draw(6) * 0.006 : 0.070 + draw(6) * 0.065
+    let gamma = 0.72 + 1.03 * draw(7)
+    let mix = 0.25 + 0.4 * draw(8)
+    let scale = 0.55 + 0.45 * draw(9)
+    let rate = 2.6 + 1.95 * draw(10)
+    let ceiling = 0.877 + 0.022 * draw(11)
+    let phase = 0.7 + 2.1 * draw(12)
+    let hotspot = draw(13) < 0.48 ? 0.0 : 0.0025 + 0.004 * draw(14)
+    let slope = 0.16 + draw(15) * 0.21
+    let slide = 1 + Int(draw(16) * 3)
+    let offsetX = 8 * ((id * 7 + 3) % 11 - 5)
+    let offsetY = 8 * ((id * 3 + 4) % 9 - 4)
+    let pre = trial.lamp ? 31 : 0
+    let points = DirectCapture.locations + DirectCapture.ring568
+
+    // Dos contribuciones positivas con velocidades diferentes, normalizadas en z=1.
+    // El desfase local es impar en la coordenada material, con media cero sobre 13 zonas.
+    func level(_ time: Double) -> Double {
+      let z = max(0, time) / trial.d
+      let exponent = (1 - mix) * pow(z, gamma) + mix * pow(z, 2.15 - gamma * 0.45)
+      return 1 - pow(10.0, -exponent)
+    }
+    let coordinate = points.map { (Double($0.x) * cos(a) + Double($0.y) * sin(a)) / 108 }
+    try Check.check(abs(coordinate.prefix(13).reduce(0, +)) < 1e-12, "Desfase neto")
+    try Check.check(abs(level(trial.d) - 0.9) < 1e-12, "Reloj del simulador")
+    func tilt(_ t: Double) -> Double {
+      let recovery = kind == "giro" ? scale * min(1, max(0, (t + 1.83) / 1.53)) * (1 - level(t)) : 0
+      return angular * (sin(rate * t + b) + 0.18 * cos(1.7 * t + a)) + recovery
+    }
+    func roll(_ t: Double) -> Double {
+      angular * (0.84 * sin((rate + 1.12) * t + a) - 0.12 * cos(2.17 * t + b))
+    }
+    func site(_ k: Int, _ t: Double) -> (V, V) {
+      let u = Double(points[k].x) / 162
+      let v = Double(points[k].y) / 162
+      let axis = coordinate[k]
+      let common = (0.008 * sin(t * phase + b) + 0.002 * cos(t * 0.7 + a)) * (1 + slope * axis)
+      let spectral = 0.0028 * sin(phase * t * 1.3 + a) * (1 + 0.18 * v - 0.16 * u)
+      let distance = u - 0.48 * cos(phase * t + b)
+      let spot = hotspot * exp(-2.7 * (distance * distance + (v + 0.18) * (v + 0.18)))
+      var light = V(repeating: common)
+      light += V(0.77, -0.41, 0.16) * spectral
+      light += V(0.32, 1, 0.43) * spot
+      light *= f
+      let depth = amplitude * (1 + 0.19 * (u * sin(b) + v * cos(b)))
+      if k < 13 {
+        light += tint * (depth * f * (tilt(t) + 0.19 * roll(t)) / scale)
+      }
+      var additive = V.zero
+      if t >= 0 {
+        let full = level(t)
+        let halted = kind == "detenida" || kind == "deriva"
+        let y = halted ? min(full, ceiling) : full
+        let local = y + trial.lag * axis * y * (1 - y)
+        if kind == "neutra" {
+          let wave: Double = sin(1.08 * t + b) * (1.0 - exp(-t * 1.8))
+          light += V(repeating: f * 0.022 * wave)
+        }
+        if k < 13 {
+          switch kind {
+          case "nula", "giro":
+            break
+          case "sombra":
+            // Una sombra coloreada se retira lateralmente en sincronía con el operador.
+            let shift = sin(0.84 * t + b) * 0.36
+            let lobe = exp(-1.65 * ((u - shift) * (u - shift) + (v + 0.1) * (v + 0.1)))
+            let spectralMix = tint * 0.84 + V(0.17, 1, 0.66) * 0.16
+            let shade: Double = f * depth * (1.0 - y) * (0.62 + 0.52 * lobe)
+            light += spectralMix * shade
+          case "aditiva":
+            additive = V(167, 133, 67) * tint * (depth * f * (1 - local))
+          case "deriva":
+            let delta = f * depth * (0.925 - ceiling) * min(1, t / 7.5)
+            light += tint * (depth * (1 - local) - delta)
+          case "llega", "contaminada", "neutra", "pendiente", "detenida", "copia":
+            // En la copia, la misma modulación física se atribuye a un filtro local
+            // sobre un tejido invariable. Ninguna etiqueta se agrega al JSON de señal.
+            light += tint * (depth * (1 - local))
+          default: preconditionFailure("Caso desconocido")
+          }
+        } else if kind == "contaminada" && (k + id) % 8 < 3 {
+          light += tint * (depth * 0.29 * (1 - y))
+        }
+      }
+      return (V(exp(light.x), exp(light.y), exp(light.z)), additive)
+    }
+
+    // Variar la textura de partida por perfil. Usamos el desplazamiento de la
+    // propia escena, que traslada el patrón, pero no los tiempos ni las etiquetas.
+    for i in -pre...420 {
+      try autoreleasepool {
+        let t = Double(i - 120) / 30
+        let dx =
+          i < 120 ? 0 : 4 * (slide + (trial.rest ? 0 : Int((0.97 * sin(1.1 * t + a)).rounded())))
+        let dy = i < 120 ? 0 : 4 * ((id % 3) - 1)
+        let hidden = (60..<120).contains(i)
+        let sample = try Check.scene(
+          i + pre, dx: dx + offsetX, dy: dy + offsetY, flat: hidden, greenLoss: 0)
+        if !hidden {
+          guard let image = CMSampleBufferGetImageBuffer(sample),
+            CVPixelBufferLockBaseAddress(image, []) == 0
+          else { throw Check.Failure.fixture }
+          defer { CVPixelBufferUnlockBaseAddress(image, []) }
+          guard let p = CVPixelBufferGetBaseAddress(image)?.assumingMemoryBound(to: UInt8.self)
+          else { throw Check.Failure.fixture }
+          let stride = CVPixelBufferGetBytesPerRow(image)
+          if i < 0 {
+            for y in 710..<1210 {
+              var pixel = p.advanced(by: y * stride + 4 * 290)
+              for _ in 290..<790 {
+                for c in 0..<3 { pixel[c] = UInt8((Double(pixel[c]) * f).rounded()) }
+                pixel += 4
+              }
+            }
+          } else {
+            for (k, point) in points.enumerated() {
+              let x = 540 + dx + point.x
+              let y = 960 + dy + point.y
+              let (gain, add) = site(k, t)
+              for yy in y - 23...y + 23 {
+                var pixel = p.advanced(by: yy * stride + 4 * (x - 23))
+                for xx in x - 23...x + 23 {
+                  // Dithering dependiente del material. Igual ruido de cuantización en todos los controles del perfil.
+                  let rank =
+                    (((xx - dx) % 27 + 27 * ((yy - dy) % 27)) * 173 + 31 * k + 59 * id + 11
+                      * (i % 23)) % 729
+                  for c in 0..<3 {
+                    let quantile = (Double((rank + c * 143) % 729) + 0.5) / 729
+                    let value = Double(pixel[2 - c]) * gain[c] + add[c]
+                    pixel[2 - c] = UInt8(clamping: Int(floor(value + quantile)))
+                  }
+                  pixel += 4
+                }
+              }
+            }
+          }
+        }
+        let lag = 0.0041 * sin(6.4 * t + b)
+        let stamp = t + lag
+        let h = 1.0 / 60
+        let angleRates = [
+          tilt(stamp + h) - tilt(stamp - h), roll(stamp + h) - roll(stamp - h), 0.0,
+        ]
+        let rates = angleRates.map { $0 * 30 * Double.pi / 180 }
+        let spin = DirectSignal564.Spin570(rates, offset: lag)
+        let passed = try take.push(
+          sample, camera: Check.settings(), spin: spin, meteringEV: 0,
+          torch: trial.lamp && i >= 0 ? 0.08 : 0)
+        try Check.check(passed, "Límite de captura")
+        if i == -1 { try take.separateLight() }
+      }
+    }
+    let signal = try take.finish()
+    try Check.check(
+      signal.frames.count == 421 && signal.frames[120].cameraUS == trial.releaseUS, "Tiempos")
+    // Preservar en laboratorio incluso los rechazos completos de referencia.
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.sortedKeys]
+    let data = try signal.readyCount > 0 ? signal.data() : encoder.encode(signal)
+    try data.write(to: output.appendingPathComponent(trial.file), options: .withoutOverwriting)
+  }
+
+  static func main() throws {
+    let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+    let worker = Int(CommandLine.arguments[2])!
+    let times = [
+      1.37, 2.23, 1.84, 2.67, 2.94, 3.55, 3.17, 3.83, 4.24, 4.74, 4.49, 4.97, 5.33, 5.85, 5.19,
+      5.68,
+      6.14, 6.35, 6.27, 6.49, 7.13, 6.63, 7.41, 6.88, 7.72, 7.55, 7.64, 7.82, 7.93, 7.99, 7.85,
+      7.96,
+    ]
+    var plan = [Trial]()
+    for id in times.indices {
+      let block = id / 4
+      let m = (id + block) % 4
+      let lamp = m >= 2
+      let rest = m % 2 == 0
+      let lag = Double((m + block) % 4) * 0.19
+      var labels = [
+        "llega", "neutra", "contaminada", "nula", "detenida", "deriva", "sombra", "aditiva", "giro",
+        "pendiente",
+      ]
+      if (id % 4) == ((block / 4) + block * 2) % 4 { labels.append("copia") }
+      for (j, kind) in labels.enumerated() {
+        let token = String(permute(UInt64(580000 + id * 16 + j)), radix: 16)
+        let time = kind == "pendiente" ? 8.21 + 0.038 * Double((id * 19) % 32) : times[id]
+        plan.append(
+          Trial(
+            profile: 58000 + id, kind: kind, d: time, lamp: lamp, rest: rest, lag: lag,
+            file: token + ".json", releaseUS: 4_000_000))
+      }
+    }
+    plan.sort { $0.file < $1.file }
+    if worker == 0 {
+      let encoder = JSONEncoder()
+      encoder.outputFormatting = [.sortedKeys, .prettyPrinted]
+      try encoder.encode(plan).write(
+        to: root.appendingPathComponent("pruebas.json"), options: .withoutOverwriting)
+    }
+    for (j, trial) in plan.enumerated() where j % 4 == worker {
+      try run(trial, root)
+      print(trial.file)
+      fflush(stdout)
+    }
+  }
+}

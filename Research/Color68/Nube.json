@@ -1,0 +1,37 @@
+{
+  "restored": true,
+  "region": "us-central1",
+  "accelerator": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "tasks": 3,
+  "maxTaskSeconds": 900,
+  "retries": 0,
+  "vCPUPerTask": 20,
+  "GiBPerTask": 80,
+  "perSecondUSD": 0.0008852199999999999,
+  "computeEstimateUSD": 0.7454456695896793,
+  "training": {
+    "parts": {
+      "entrena": {
+        "hands": 672,
+        "films": 5376,
+        "missing": 0
+      },
+      "verifica": {
+        "hands": 80,
+        "films": 640,
+        "missing": 0
+      }
+    },
+    "sha256": "4079d60d7c69d5b37d9f3f7c39d2e4617dda924572dac835f422c21fe747cf78",
+    "bytes": 115435931
+  },
+  "build": 564.910586,
+  "stages": [
+    {
+      "phase": "gpu",
+      "jobs": 3,
+      "seconds": 151.903789,
+      "client": 259.42877137498
+    }
+  ]
+}

@@ -23,8 +23,12 @@ fi
 mkdir -p "$work"/{build,actual}
 (cd "$work/build";unzip -q "$file";shasum -a 256 -c "$manifest" >huellas.log)
 for group in "${groups[@]}";do cp "$labels/$group.csv" "$work/build";done
-(cd "$work";export PYTHONPATH="$root/Research/Pulp";BENCH="$root/build/Pulp.app/Contents/MacOS/Pulp" DEST="$work/actual" THREADS="${THREADS:-4}" python3 "$root/Research/Pulp/runner.py" "${groups[@]}")
+(cd "$work";export PYTHONPATH="$root/Research/Pulp";CAPILAR_REFERENCE_215=1 BENCH="$root/build/Pulp.app/Contents/MacOS/Pulp" DEST="$work/actual" THREADS="${THREADS:-4}" python3 "$root/Research/Pulp/runner.py" "${groups[@]}")
 if [[ "$1" == '--reserva' ]];then
+ # Verificar cada predicción, incluidos los rechazos y las coordenadas.
+ for group in "${groups[@]}"; do
+  cmp "$work/actual/$group.jsonl" "$base/reserva215/$group.jsonl"
+ done
  python3 Research/Segmenta/resumen.py "$work/actual" "$labels" "$labels"
  for part in cambios resumen; do cmp "$work/actual/reserva-$part.csv" "$base/reserva215/reserva-$part.csv";done
 else

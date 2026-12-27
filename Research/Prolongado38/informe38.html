@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 38 · Rellenos prolongados</title>
+<style>
+:root{color-scheme:light;--ink:#182f40;--dim:#536677;--paper:#f5f6f2;--line:#d9e2de;--mint:#d9efe6;--green:#00765c;--rust:#ab5133}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1010px,94%);margin:0 auto;padding:22px 0 36px}
+header,.filters,.brand,.choices,.legend,.row{display:flex;align-items:center;gap:10px}
+header,.filters,.row{justify-content:space-between}
+header{border-bottom:1px solid #cbd7d4;padding-bottom:15px}
+.brand{font-size:18px;font-weight:740;letter-spacing:-.55px}
+.kicker,header span{font-size:11px;font-weight:680;letter-spacing:1.4px;text-transform:uppercase}
+header span{color:var(--dim);text-align:right}
+.brand b{color:var(--green);margin-left:-6px}
+h1,h2,h3,p{margin:0;line-height:1.25}
+h1{font-size:clamp(28px,4.1vw,42px);letter-spacing:-1.45px;margin:22px 0 7px}
+h2{font-size:23px;letter-spacing:-.65px}
+h3{font-size:17px;letter-spacing:-.3px}
+p,footer{color:var(--dim);line-height:1.5}
+.intro{max-width:860px;font-size:16px}
+.filters{align-items:flex-start;flex-wrap:wrap;gap:14px 24px;margin:22px 0 13px}
+.choices{margin-top:6px;background:#e5ebe7;border:1px solid #dfe6e1;border-radius:11px;padding:4px;gap:2px}
+button{appearance:none;cursor:pointer;border:0;border-radius:7px;font:inherit;font-weight:580;font-size:14px;color:var(--ink);background:transparent;padding:8px 15px;white-space:nowrap}
+button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 1px 3px #0001}
+button:hover:not([aria-pressed=true]){background:white}
+button:focus-visible,summary:focus-visible{outline:3px solid #a86720;outline-offset:2px}
+#context{font-size:14px;margin-bottom:14px}
+section{background:white;border:1px solid var(--line);border-radius:17px;padding:21px 24px;margin:13px 0;box-shadow:0 2px 3px #21363103}
+.topline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#delta{padding:5px 11px;background:var(--mint);color:#00543f;font-weight:650;border-radius:20px;font-size:14px}
+#delta.up{background:#fae7de;color:#854426}
+#lead{margin:7px 0 17px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{padding:12px 14px;background:#fafbf9;border:1px solid #e7ebe7;border-radius:11px}
+article:last-child{background:#f6fbf9;border-color:#cee6df}
+.row b{font-size:14px;font-weight:610}
+.plot{display:block;width:100%;margin:3px 0 0}
+.plot text{font:12px -apple-system,BlinkMacSystemFont,sans-serif;fill:#405565}
+.plot circle{opacity:.72}
+.plot circle:hover{stroke:#102232;stroke-width:2;opacity:1}
+.legend{flex-wrap:wrap;font-size:13px;color:var(--dim);gap:5px 18px;margin:12px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;background:var(--green);border-radius:50%;margin-right:5px}
+.legend span:last-child i{background:var(--rust)}
+label,.kicker{color:#3e5565}
+table{border-collapse:collapse;width:100%;margin-top:13px;text-align:right;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid #e4ebe7}
+th{font-weight:620}
+thead{font-size:13px;color:var(--dim);line-height:1.3}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child>*{border:0}
+.current{background:#e9f5ef;color:#075b48}
+#accuracy tr>td:last-child{font-weight:650}
+.note{font-size:13px;line-height:1.5;margin-top:9px}
+#safetyLead{margin-top:7px}
+details{padding-top:12px;border-top:1px solid var(--line);margin-top:12px}
+summary{font-weight:620;cursor:pointer}
+details p{margin:8px 0}
+footer{display:flex;gap:12px;justify-content:space-between;font-size:13px;margin:16px 2px}
+footer b{color:var(--ink)}
+@media(max-width:805px){
+ .filters>div{width:100%}.choices button{flex:1}.filters{gap:9px}
+ .charts{gap:9px}article{padding:10px}section{padding:18px}
+}
+@media(max-width:665px){
+ main{width:93%;padding-top:14px}.brand{font-size:17px}header span{max-width:155px;font-size:10px}
+ h1{letter-spacing:-.9px;line-height:1.1}h2{font-size:20px}.intro{font-size:15px}
+ section{padding:15px 12px}.charts{grid-template-columns:1fr}
+ .choices{padding:3px;gap:0}button{padding:9px 3px;font-size:13px}
+ table{font-size:13px}thead{font-size:11px}td,th{padding:8px 3px}
+ .wide{display:none}footer{display:block}.legend{font-size:12px}
+}
+@media(max-width:380px){.choices button,table{font-size:11px}thead{font-size:10px}}
+@media print{body{background:white}main{padding:0;width:100%}section{break-inside:avoid}.choices button:not([aria-pressed=true]){display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#153442"/><path d="M6 21C10 21 9 10 16 10H24" stroke="#81e2be" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle cx="16" cy="10" r="2.8" fill="#fff"/></svg>Capilar <b>38</b></div>
+<span>Laboratorio de video · Simulación</span>
+</header>
+<h1>Rellenos de más de 10 segundos</h1>
+<p class="intro">Medimos el T90 desde que el operador empieza a retirar el dedo hasta que el pulpejo recupera el 90 % del color. Cambia el momento en que termina la grabación para ver cómo afecta al error.</p>
+<div class="filters">
+<div><div class="kicker" id="from">Contar el margen desde</div>
+<div class="choices" id="reference" role="group" aria-labelledby="from"><button data-key="t90">T90 · 90 %</button><button data-key="t99">T99 · 99 %</button></div></div>
+<div><div class="kicker" id="extra">Segundos adicionales de video</div>
+<div class="choices" id="seconds" role="group" aria-labelledby="extra">
+<button data-key="todos">Los tres</button><button data-key="1">1 s</button><button data-key="3">3 s</button><button data-key="4.5">4,5 s</button><button data-key="aleatorio">Aleatorio</button></div></div>
+</div>
+<p id="context"></p>
+<section aria-labelledby="headline">
+<div aria-live="polite" aria-atomic="true">
+<div class="topline"><h2 id="headline"></h2><span id="delta"></span></div>
+<p id="lead"></p>
+</div>
+<div class="charts" id="charts"></div>
+<div class="legend"><span><i></i>Acierto con error menor de 0,50 s</span><span><i></i>Error de 0,50 s o más</span></div>
+<p class="note">Cada punto representa una cifra. Los puntos debajo de cero indican que el programa se adelantó. La franja verde marca el objetivo.</p>
+<table aria-label="Cobertura y errores" id="accuracy">
+<thead><tr><th>Lector</th><th>Cifras /<br>cortes</th><th class="wide">Cobertura</th><th>Aciertos /<br>cifras</th><th class="wide">Error de<br>1 s o más</th><th>Error medio<br>absoluto</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<p id="trade" class="note"></p><p id="uncertainty" class="note"></p>
+</section>
+<section aria-labelledby="security">
+<h2 id="security">Falsos positivos</h2>
+<p id="safetyLead"></p>
+<table aria-label="Falsas alarmas según tipo de corte">
+<thead><tr><th>Prueba</th><th>Cortes</th><th>37</th><th>38</th><th>38 con<br>confirmación</th></tr></thead>
+<tbody id="safety"></tbody>
+</table>
+<p class="note" id="safetyFoot"></p>
+<details><summary>¿Qué aporta combinar tres estimaciones?</summary>
+<p>En el examen principal, Capilar 38 combinó una red que analiza la parte visible del video, otra que sigue la evolución del color y el lector anterior con el tiempo comprimido. Las filas usan exactamente las mismas 147 cifras tras el T90 y 182 tras el T99. Un error menor es mejor.</p>
+<table aria-label="Comparación de métodos en todos los márgenes fijos"><thead><tr><th>Método</th><th>Error medio<br>tras T90</th><th>Aciertos<br>tras T90</th><th>Error medio<br>tras T99</th><th>Aciertos<br>tras T99</th></tr></thead><tbody id="alternatives"></tbody></table>
+<p>El lector con tiempo comprimido obtuvo menos error cuando el video terminó poco después del T90. Tras el T99, la combinación acertó en dos cortes más. No hay un ganador en todas las pruebas.</p>
+</details>
+<details><summary>¿Cambia la cifra al alargar el archivo?</summary>
+<p>Otra prueba usó 300 videos nuevos con tres cortes fijos por video. Esta tabla reúne las 240 manos con T90 mayor de 10 s. El tiempo de grabación se cuenta desde la retirada, independientemente de cuándo se recupere el color.</p>
+<table aria-label="Comparación con duraciones fijas"><thead><tr><th>Corte</th><th>Cifras</th><th>Error de 37</th><th>Error de 38</th><th>Error con tiempo comprimido</th></tr></thead><tbody id="fixed"></tbody></table>
+<p id="drift"></p>
+</details>
+<details><summary>Cómo interpretar el experimento</summary>
+<p>Los datos se generaron con un simulador. El examen principal usó 320 manos con rellenos de 10 a 16 s y otras 80 para poner a prueba los reflejos y los videos incompletos. La réplica usó 240 manos nuevas con rellenos de 10 a 18 s y un margen aleatorio entre 0,5 y 4,99 s. Los controles conservan la luz y el movimiento sin recuperación del pulpejo objetivo.</p>
+<p>El T99 aproxima el regreso al color de reposo en el simulador. Terminar el video después del T99 permite observar más que terminarlo poco después del T90. Las dos pruebas estiman el T90. Se excluyen los cortes que superan el límite de 40 s por archivo.</p>
+<p>Capilar 38 corrige las cifras aceptadas por Capilar 37. La opción de confirmación puede descartar la cifra cuando el cambio de color parece seguir en curso. La cobertura indica cuántos cortes evaluables recibieron una cifra. Se mide el error solo en esas cifras.</p>
+<p>En el examen principal la mejora tiene límites. En el intervalo de más de 8 a 10 s el error aumentó de 0,485 a 0,654 s. Al pasar de 3 a 4,5 s extra tras T90, la mediana del cambio de la estimación pasó de 0,144 a 0,305 s en 42 pares. La sensibilidad a la duración del video sigue pendiente.</p>
+</details>
+</section>
+<footer><b>Experimento sin validación clínica</b><span>Estos resultados no justifican acortar la grabación ni activar la parada automática.</span></footer>
+<noscript>Activa JavaScript para explorar el informe local.</noscript>
+</main>
+<script>
+"use strict";
+const data=__DATOS__;
+const el=id=>document.getElementById(id);
+const fmt=(v,n=0)=>v==null?"—":v.toLocaleString("es-CL",{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=v=>v==null?"—":fmt(100*v,1)+" %";
+const sec=v=>v==null?"—":fmt(v,3)+" s";
+const cell=v=>"<td>"+v+"</td>";
+let ref="t90", margin="todos";
+function plot(values,which,m,rep){
+ const name=which===1?"Capilar 37":"Capilar 38";
+ const x=t=>44+(t-10)*342/(rep?8:6), y=v=>23+(4-v)*14;
+ const text=(a,b,msg,anchor="middle")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'">'+msg+'</text>';
+ const line=(a,b,c,d,ink="#dde5e1")=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+ink+'"/>';
+ let s='<svg xmlns="http://www.w3.org/2000/svg" class="plot" viewBox="0 0 410 214" role="img" aria-label="'+name+' con '+m.early+' lecturas adelantadas al menos medio segundo y '+m.late+' tardías">';
+ s+='<rect x="44" y="'+y(.5)+'" width="342" height="14" fill="#c3e7d9"/>';
+ for(const tick of [-6,-4,-2,0,2,4]){
+    s+=line(44,y(tick),386,y(tick),tick===0?"#639180":"#dce4e0");
+    s+=text(36,y(tick)+4,(tick>0?"+":"")+tick,"end");
+ }
+ for(let v=10;v<=(rep?18:16);v+=2){
+    s+=line(x(v),y(4),x(v),y(-6.5),"#dce4e0");
+    s+=text(x(v),185,v+" s");
+ }
+ s+=text(5,11,"Error (s)","start")+text(216,207,"T90 del simulador");
+ for(const row of values){
+    const t=row[0],d=row[which]-t;
+    const col=Math.abs(d)<.50?"#00765c":"#af4d27";
+    s+='<circle cx="'+x(t)+'" cy="'+y(d)+'" r="3.25" fill="'+col+'"><title>T90 '+fmt(t,2)+' s · lectura '+fmt(row[which],2)+' s · error '+fmt(d,2)+' s</title></circle>';
+ }
+ return '<article><div class="row"><h3>'+name+'</h3><b>Aciertos · '+fmt(m.hits)+' de '+fmt(m.measured)+'</b></div>'+s+'</svg></article>';
+}
+function draw(){
+ const rep=margin==="aleatorio", all=margin==="todos";
+ const s=(rep?data.extra:data.main)[ref];
+ const key=ref+"_"+margin;
+ const measures=(rep||all)?s.pooled:s.windows[key];
+ const a=measures["37"],b=measures["38"],c=measures.confirmado;
+ const pairs=all?Object.keys(s.windows).flatMap(k=>data.pairs[k]):data.pairs[key];
+ const anchor=ref.toUpperCase();
+ const missing=(rep?240:320)*(all?3:1)-b.n;
+ const desc=rep?"Réplica con 240 manos nuevas y un margen aleatorio de 0,5 a 4,99 s":all?
+    "Examen de 320 manos con cortes a 1, 3 y 4,5 s":"Examen de 320 manos con un corte a "+margin.replace(".",",")+" s";
+ el("context").textContent=desc+" del "+anchor+". "+(ref==="t99"?"El T99 aproxima el regreso al color de reposo. ":"")+
+    (missing?fmt(missing)+" cortes superaron los 40 s del archivo y quedaron fuera.":"");
+ const improves=b.mae<a.mae;
+ el("headline").textContent="El error medio "+(improves?"bajó":"subió")+" de "+fmt(a.mae,3)+" a "+sec(b.mae);
+ el("delta").textContent=pct(Math.abs(1-b.mae/a.mae))+(improves?" menos":" más");
+ el("delta").classList.toggle("up",!improves);
+ el("lead").textContent="Los dos lectores midieron los mismos "+b.measured+" de "+b.n+" cortes ("+pct(b.coverage)+"). Los aciertos pasaron de "+a.hits+" a "+b.hits+".";
+ el("charts").innerHTML=plot(pairs,1,a,rep)+plot(pairs,2,b,rep);
+ el("metrics").innerHTML=[a,b,c].map((v,i)=>'<tr class="'+(i===1?"current":"")+'"><th scope="row">'+["37","38","38 con confirmación"][i]+'</th>'+
+    cell(v.measured+" / "+v.n)+'<td class="wide">'+pct(v.coverage)+'</td>'+cell(v.hits+" / "+v.measured)+
+    '<td class="wide">'+v.over1+'</td>'+cell(sec(v.mae))+'</tr>').join("");
+ const lost=b.hits-c.hits,missingFigures=b.measured-c.measured;
+ let trade="La confirmación descarta "+missingFigures+(missingFigures===1?" cifra":" cifras")+", "+(lost===1?"incluido un acierto.":"incluidos "+lost+" aciertos.");
+ if(c.measured===b.measured)trade="La confirmación adicional conserva todas las cifras de este grupo.";
+ else if(!lost)trade="La confirmación descarta "+missingFigures+(missingFigures===1?" cifra":" cifras")+" y conserva todos los aciertos.";
+ el("trade").textContent="En el total de cortes disponibles, Capilar 38 acertó en "+b.hits+" de "+b.n+" ("+pct(b.hits/b.n)+"). "+trade;
+ const ci=s.paired.mae.ci95;
+ el("uncertainty").textContent=all||rep?
+    "Reducción del error medio entre "+fmt(-ci[1],3)+" y "+fmt(-ci[0],3)+" s (intervalo del 95 % al remuestrear por mano). "+
+    (all?"Los cortes medidos corresponden a "+b.clips+" manos distintas.":"En el tramo de 16 a 18 s se midieron "+s.by_group["16"]["38"].measured+" de "+s.by_group["16"]["38"].n+" cortes y se registraron "+s.by_group["16"]["38"].hits+" aciertos.") :
+    "Capilar 38 se adelantó al menos 0,50 s en "+b.early+" de las "+b.measured+" cifras. En "+b.late+" se retrasó al menos 0,50 s.";
+ for (const [group,current] of [["reference",ref],["seconds",margin]]){
+    for (const button of el(group).children)button.setAttribute("aria-pressed",button.dataset.key===current?"true":"false");
+ }
+}
+function safety(){
+ const fixed=data.horizons;
+ el("fixed").innerHTML=Object.entries(fixed.main).map(([time,m])=>'<tr><th scope="row">'+time+' s</th>'+cell(m["38"].measured+" / "+m["38"].n)+["37","38","comprimido"].map(k=>cell(sec(m[k].mae))).join("")+'</tr>').join("");
+ const d=fixed.still["27"]["38"];
+ el("drift").textContent="En una prueba separada se repitió el último dato de color después del T99, manteniendo fija la admisión de 37. Al extender la señal de 27 a 35 s, Capilar 38 cambió su estimación al menos medio segundo en "+d.above_half+" de "+d.n+" casos. La cifra sigue dependiendo de cuánto dura el archivo.";
+ el("alternatives").innerHTML=[["37","Capilar 37"],["fijo_suma","Ajuste fijo"],["fraccion","Fracción visible"],["fase","Fase del color"],["comprimido","Tiempo comprimido"],["38","Capilar 38"]].map(([arm,title])=>{
+    const a=data.main.t90.pooled[arm],b=data.main.t99.pooled[arm];
+    return '<tr class="'+(arm==="38"?"current":"")+'"><th scope="row">'+title+'</th>'+cell(sec(a.mae))+cell(a.hits)+cell(sec(b.mae))+cell(b.hits)+'</tr>';
+ }).join("");
+ const tests=[data.safety,data.extra.safety];
+ const sum=(key,arm)=>tests.reduce((n,v)=>n+v[key][arm].cuts,0);
+ const total=sum("all","tested"),n=sum("all","38"),c=sum("all","confirmado");
+ el("safetyLead").textContent="En el examen y la réplica, ambas versiones dieron las mismas "+n+" lecturas prematuras. Con confirmación quedaron "+c+" en "+fmt(total)+" cortes sin un cruce observable.";
+ el("safety").innerHTML=[["control","Sin relleno"],["incompleto","Relleno incompleto"],["antes","Corte anterior al T90"],["all","Total"]].map(([key,title])=>
+    '<tr class="'+(key==="all"?"current":"")+'"><th scope="row">'+title+'</th>'+
+    ["tested","37","38","confirmado"].map(arm=>cell(fmt(sum(key,arm)))).join("")+'</tr>').join("");
+ el("safetyFoot").textContent="Totales de las dos pruebas, para todos los márgenes. Un video puede aportar varios cortes. El lector conserva los criterios de admisión de 37. El resultado observado en las simulaciones no garantiza cero falsas alarmas en nuevas grabaciones.";
+}
+for (const id of ["reference","seconds"]){
+ el(id).addEventListener("click",event=>{
+    if(!event.target.matches("button"))return;
+    if(id==="reference")ref=event.target.dataset.key; else margin=event.target.dataset.key;
+    draw();
+ });
+}
+safety();
+draw();
+</script>
+</body>
+</html>

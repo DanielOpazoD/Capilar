@@ -1,0 +1,48 @@
+# Entrenamiento privado de Capilar 146
+
+La réplica reproduce el entrenamiento de un ciclo. Las pruebas clínicas y la elección de un modelo quedan fuera de este procedimiento. El banco sintético se genera localmente. Contiene 6968 perfiles de entrenamiento y 480 de verificación. Cada perfil incluye 38 ventanas de 244 características y un vector de 1526 etiquetas. Mantener separados los datos de evaluación y los de entrenamiento.
+
+El banco se copió sin modificaciones del ciclo 140. Se entrenan doce redes, tres por familia, con lotes de 96 perfiles y un máximo de 3.000 pasos. La primera validación ocurre después del primer paso y luego se repite cada cien pasos. Hay un control adicional de tiempo cada veinte pasos para finalizar en torno a los 175 segundos por red. Cada tarea entrena dos redes. El arranque y la preparación de datos se contabilizan aparte del tiempo de cada red. Los pesos seleccionados corresponden al primer mínimo de pérdida de verificación registrado.
+
+## Comprobar sin conexión
+
+Desde esta carpeta, usar Python 3.11 o posterior y NumPy. La verificación usa las huellas SHA-256 de los tres archivos de entrada en `huellas.json`. También se descartan coincidencias exactas de las observaciones entre entrenamiento y verificación. Esto no excluye parecidos parciales ni demuestra independencia entre manos. Si se reconstruye el banco se requiere el mismo archivo binario, incluidos el orden de serialización y la compresión.
+
+```sh
+K=146
+BASE="../../../build/ciclos144/$K"
+python3 -B repetir.py "$K" --banco "$BASE/banco$K.npz"
+python3 -B repetir.py "$K" --banco "$BASE/banco$K.npz" --verificar "$BASE/gpu"
+```
+
+La segunda orden comprueba doce pares de pesos y fichas, los índices asignados a las seis tareas, el origen declarado de cada red y sus pesos finitos. Las huellas sirven para detectar cambios accidentales en archivos de origen conocido. Diferencias de controladores, kernels o tiempos de cómputo pueden afectar al resultado.
+
+## Ejecutar una réplica de pago
+
+Usar un proyecto propio de Google Cloud con facturación y permisos para Cloud Run Jobs, Cloud Storage, Artifact Registry y una identidad de ejecución temporal sin claves. Revisar previamente cuotas para tres L4 en us-east4 y tres en us-central1. Comprobar las [tarifas de Cloud Run](https://cloud.google.com/run/pricing) y la [compilación](https://cloud.google.com/build/pricing) antes de empezar. La réplica no establece límites monetarios en Google Cloud.
+
+1. Construir una imagen privada Linux AMD64 en un repositorio de Artifact Registry en us-central1. Usar como único archivo del contexto el Dockerfile adjunto. Usar el digest SHA-256 de la imagen publicada. El Dockerfile fija las versiones de las tres dependencias directas. Conservar el digest para distinguir recompilaciones.
+2. Crear un bucket vacío y exclusivo por ciclo en el mismo proyecto, con acceso uniforme y prevención de acceso público. Conceder a la identidad temporal `roles/storage.objectViewer` solo sobre ese bucket y `roles/storage.objectCreator` condicionado al prefijo de salida `projects/_/buckets/BUCKET/objects/resultado/`. La identidad que despliega necesita usar la identidad temporal, administrar los trabajos, listar buckets del proyecto y leer y escribir en el bucket del ciclo.
+3. Autenticar la CLI gcloud con el perfil del proyecto. Definir localmente PROJECT, WORKER, IMAGE_DIGEST y BUCKET. WORKER es la cuenta de servicio de ejecución, IMAGE_DIGEST debe terminar en `@sha256:…` y BUCKET se indica sin `gs://`. Elegir una salida nueva.
+
+```sh
+python3 -B repetir.py "$K" --banco "$BASE/banco$K.npz" \
+  --proyecto "$PROJECT" --cuenta "$WORKER" --imagen "$IMAGE_DIGEST" \
+  --bucket "$BUCKET" --salida "$BASE/replica" --ejecutar
+```
+
+La opción `--ejecutar` envía solamente `redK.py`, `entrenarK.py` y `bancoK.npz` a `programa/`. El montaje en la tarea es de solo lectura. Los dos trabajos se solicitan en paralelo, cada uno con tres tareas, cero reintentos y un máximo de 900 segundos por tarea. Cada tarea usa una L4, 4 vCPU y 16 GiB. Con grupo g ∈ {0, 1} y tarea t ∈ {0, 1, 2} se entrenan los índices 3g + t y 3g + t + 6, en ese orden. Las seis solicitudes pueden arrancar en momentos distintos.
+
+## Retirar los recursos
+
+El programa intenta retirar cada trabajo en cuanto termina y descarga las doce fichas y sus pesos. Tras una interrupción, comprobar los nombres impresos en ambas regiones y cerrar los trabajos de esa réplica que sigan activos. Una vez verificadas las descargas, retirar los objetos de `programa/` y `resultado/`, el bucket temporal y sus permisos. Al finalizar la serie, retirar la imagen, el repositorio y las identidades creadas exclusivamente para el ensayo. Comparar los permisos y servicios con el inventario previo. Conservar localmente los informes de ejecución y los pesos. La estimación de cómputo excluye almacenamiento, tráfico, impuestos y descuentos.
+
+## Auditar esta ronda sin GPU ni credenciales
+
+Ejecutar `python3 -B auditar.py` dentro de esta carpeta. El programa contrasta el código, el manifiesto de los bancos y los pesos con las fichas de cada red. Comprueba los límites de compilación y de entrenamiento a partir de las duraciones registradas. Detecta pesos duplicados, controles de validación omitidos y discrepancias entre las horas de inicio y los retrasos declarados para las tres tareas de cada región. Verifica el número de pasos y de ejemplos procesados, estima el solapamiento de las tareas a partir de sus intervalos de entrenamiento y recalcula los costes registrados. Comprueba la coherencia local de los informes de cierre. No consulta la infraestructura o la facturación.
+
+## Cómo se estimó el coste
+
+El entrenamiento usa seis tareas con una L4 cada una. Los límites de cómputo se calculan con 900 s por tarea, cero reintentos y una compilación de 1200 s como máximo. Se toman las [tarifas de referencia de Cloud Run](https://cloud.google.com/run/pricing) de 0,0001867 USD por segundo de L4 sin redundancia zonal, 0,000018 por vCPU y 0,000002 por GiB. Para 4 vCPU y 16 GiB por tarea, se obtienen 0,0002907 USD por segundo. Para [Cloud Build](https://cloud.google.com/build/pricing) se consideran 0,006 USD por minuto de compilación. El límite teórico sobre estos tiempos de cómputo suma 1,68978 USD. No incluye cobros por almacenamiento, arranque, transferencia, impuestos, descuentos ni créditos.
+
+La primera estimación de ejecución usa la duración de cada grupo regional comunicada por Google Cloud para las tres tareas de ese grupo. La segunda usa el tiempo completo de espera del cliente para cada grupo y también suma la compilación. Ambas son aproximaciones. Esta ronda se planificó con un máximo de 6 USD dentro de un presupuesto acumulado de 100 USD. La simultaneidad se estima desde el inicio de la primera red hasta el final de la segunda en cada tarea, incluidas las pausas intermedias. Las presentaciones se cuentan con repeticiones de los perfiles sintéticos. El acumulado se contrasta contra el cierre de los ciclos 138–142 cuando está disponible el archivo contiguo `Research/Ciclos138/Nube.json`.

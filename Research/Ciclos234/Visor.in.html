@@ -1,0 +1,58 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src file:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Capilar 238 · Seguimiento local</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f7;margin:0;font:16px/1.45 system-ui;color:#17384a}main{display:grid;grid-template-columns:minmax(245px,360px) minmax(0,1fr);gap:28px;max-width:1000px;margin:4vh auto;padding:20px;align-items:center}figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:#0e2936}video{aspect-ratio:9/16;display:block;width:100%}figure svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}h1{line-height:1.1;letter-spacing:-.046em;font-size:clamp(27px,4vw,40px);margin:8px 0 18px}h2{font-size:17px;margin:0}small,output{display:block;color:#426172;font-weight:550;font-size:14px}button{font:inherit;font-weight:600;font-size:14px;border:1px solid #c0d4d9;border-radius:9px;background:white;padding:10px 12px;cursor:pointer;color:#0a4e58}button:first-child{background:#006a62;color:white}nav,.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}input{width:100%;accent-color:#006a62}section{background:white;padding:17px;border:1px solid #d9e2e4;border-radius:15px;margin:14px 0}.chips span{font-weight:600;font-size:14px;background:#e2f4ef;color:#026458;padding:6px 9px;border-radius:7px}.chips span+span{color:#905000;background:#fff1da}#graph{width:100%;display:block}p{margin:10px 0 15px}#time{font-variant-numeric:tabular-nums}label{display:block;margin:6px 0;font-size:14px}label input{width:auto}
+@media(max-width:700px){main{grid-template-columns:1fr;gap:12px;margin:0;padding:14px}figure{width:min(60vw,30vh);margin:auto}nav{gap:5px}button{padding:9px}section{padding:10px}}
+select{font:inherit;max-width:100%;padding:5px;border:1px solid #bdcfd8;color:#12384a;background:white;border-radius:7px} #value{display:block;font-weight:600;color:#006c65;margin:3px 0} #explain{font-size:15px} h1{font-size:clamp(24px,3.3vw,34px)}</style><main><figure><video playsinline muted preload="auto" src="@@SOURCE@@"></video><svg viewBox="0 0 288 512"><g id="points"></g></svg></figure>
+<article><small>CAPILAR 234–238 · REVISIÓN PRIVADA</small><h1>¿Qué canales conservan el color?</h1>
+<p id="explain"></p>
+<nav><button id="play">Reproducir</button><button id="release">Retirada</button><button id="focus">Ver puntos</button><button id="last">Último cuadro</button></nav>
+<input id="range" type="range" min="0" step="0.001" aria-label="Tiempo de video"><output id="time"></output>
+<div class="chips"><span id="tip"></span><span id="shaft"></span></div>
+<label><input type="checkbox" id="dots" checked> Mostrar posiciones estimadas</label>
+<section><select id="mode" aria-label="Señales"><option value="sat">Rojo cerca del límite</option><option value="color">Verde y rojo</option><option value="gb">Verde y azul</option><option value="light">Asimetría de luz en el borde</option></select>
+<small id="legend"></small><output id="value"></output>
+<svg id="graph" viewBox="0 0 480 155" aria-label="Diferencia cromática por segundo posterior a la retirada"></svg>
+<small>Segundos desde la retirada estimada. Los cambios de color se comparan con «Ver puntos», elegido por sus canales disponibles. Los huecos indican datos insuficientes.</small></section>
+<small>Solo para investigación. Un punto visible puede haber cambiado de tejido. Sin referencia de reposo. Ninguna curva permite deducir por sí sola el T90.</small></article>
+</main><script>
+const D=@@DATA@@,q=id=>document.getElementById(id),v=document.querySelector('video'),s=q('range'),f=(n,d=3)=>n.toFixed(d).replace('.',','),rows=D.samples;
+const dx=Math.max(.1,rows.at(-1).t-D.t),X=t=>59+400*(t-D.t)/dx;
+const active=()=>({light:['asymmetry'],gb:['gb','corrected'],color:['raw','contrast'],sat:['saturated']})[q('mode').value];
+function plot(){
+let light=q('mode').value==='light',keys=active(),all=rows.flatMap(r=>keys.map(k=>r[k])).filter(Number.isFinite);
+let low=Math.min(0,...all),high=Math.max(.001,...all),Y=n=>122-103*(n-low)/(high-low),svg='';
+q('legend').innerHTML=light?'Asimetría de luz en verde y azul. El círculo blanco marca el lado con mayor aumento estimado.':'<b style="color:#006b62">Pulpejo</b> · <b style="color:#8351a9">Pulpejo menos falange</b> · Cambio de log (verde / rojo)';
+if(q('mode').value==='sat')q('legend').textContent='Puntos del pulpejo con rojo en 254 o 255 de 255. Se marcan en rosa. Puede perderse parte de la variación.';
+if(q('mode').value==='gb')q('legend').innerHTML=q('legend').innerHTML.replace('rojo','azul');
+for(let i=0;i<3;i++){let n=low+(high-low)*i/2,y=Y(n);svg+='<text x="1" y="'+(y+4)+'" fill="#4e6b79" font-size="12">'+f(n,q('mode').value==='sat'?1:3)+'</text><path d="M59 '+y+'h400" stroke="#dde6e8"/>'}
+for(let j=0;j<=4;j++){svg+='<text x="'+(59+100*j)+'" y="147" text-anchor="middle" font-size="12" fill="#4e6b79">'+f(dx*j/4,2)+'</text>'}
+keys.forEach((key,i)=>{let pen=false,line='';for(const r of rows){const ok=Number.isFinite(r[key]);if(ok)line+=(pen?'L':'M')+X(r.t)+' '+Y(r[key])+' ';pen=ok}svg+='<path stroke="'+(i?'#8351a9':'#007468')+'" stroke-width="2.5" fill="none" d="'+line+'"/>'});
+q('graph').innerHTML=svg+'<path stroke="#b86505" stroke-width="2" d="M0 10V126" id="line"/>';
+}
+plot();q('mode').onchange=()=>{plot();show()};
+q('explain').textContent='La retirada candidata comienza en el segundo '+f(D.t)+' del video. Los puntos verdes siguen el pulpejo y los amarillos, la falange.';
+function show(){
+let t=v.currentTime;s.value=t;
+let r=rows.reduce((a,b)=>Math.abs(t-a.t)<Math.abs(t-b.t)?a:b);
+let xy=Math.abs(r.t-t)<.055?r.xy:[];
+q('time').textContent='Video '+f(t)+' s · '+(Math.abs(t-D.t)<.0005?'Retirada estimada':t<D.t?'Antes de la retirada':f(t-D.t)+' s después');
+q('points').innerHTML=q('dots').checked?xy.map((p,i)=>p?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.4" fill="'+(i<13?'#61ffcd':'#ffc45d')+'" stroke="#102936" stroke-width="1.15"/>':'').join(''):'';
+let l=q('mode').value==='light';
+let z=x=>Number.isFinite(x)?f(x,3):'—';
+q('value').textContent=!xy.length?'Sin seguimiento en este cuadro':l?'Asimetría '+z(r.asymmetry):'Directo '+z(r[active()[0]])+' · Con corrección '+z(r[active()[1]]);
+if(q('mode').value==='sat'&&xy.length){
+ q('value').textContent=r.saturated+' de '+xy.slice(0,13).filter(Boolean).length+' puntos cerca del límite rojo';
+ if(q('dots').checked)for(const i of r.clipped){let p=xy[i];q('points').innerHTML+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.1" fill="#fc5d93" stroke="#561429" stroke-width="1.2"/>'}
+}
+if(l&&q('dots').checked&&r.asymmetry>.001&&xy[r.direction]){let p=xy[r.direction];q('points').innerHTML+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="8" fill="none" stroke="white" stroke-width="2"/>'}
+q('tip').textContent='Pulpejo '+xy.slice(0,13).filter(Boolean).length+' / 13';q('shaft').textContent='Falange '+xy.slice(13).filter(Boolean).length+' / 5';
+q('line').setAttribute('transform','translate('+Math.min(459,Math.max(59,X(t)))+',0)');q('play').textContent=v.paused?'Reproducir':'Pausar';
+}
+function seek(t){v.pause();v.currentTime=t;show()}
+q('dots').onchange=show;q('play').onclick=()=>v.paused?v.play():v.pause();q('release').onclick=()=>seek(D.t);q('focus').onclick=()=>seek(D.reference);q('last').onclick=()=>seek(rows.at(-1).t);s.oninput=()=>seek(+s.value);
+v.onloadedmetadata=()=>{s.max=v.duration;seek(D.reference)};v.onseeked=v.ontimeupdate=v.onplay=v.onpause=show;
+v.onerror=()=>q('time').textContent='Vuelve a abrir el visor manteniendo el archivo original en su ubicación.';
+function step(){if(!v.paused)show();requestAnimationFrame(step)}step()
+</script></html>

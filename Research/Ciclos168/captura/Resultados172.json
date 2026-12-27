@@ -1,0 +1,164 @@
+{
+  "lector": 172,
+  "sintetico": true,
+  "preparacion_sha256": "04438d91b8c28bba9e61989e9d8e503a9f1a6b2bd04e1892e9f59521c42e355b",
+  "sello_sha256": "8765461013ace324c1560b75b8321574af8b405a835eb1381bfe1647db8ad879",
+  "rutas": {
+    "directo": {
+      "archivo": "Directo.mov",
+      "direct": true
+    },
+    "decodificado": {
+      "archivo": "Decodificado.mov",
+      "direct": false
+    }
+  },
+  "resumen": {
+    "parejas": 5,
+    "cuadros_por_rama": 2894,
+    "decisiones_concordantes": 5,
+    "pares_con_dos_cifras": 1,
+    "directo": {
+      "confirmaciones": 1,
+      "cifras": 1,
+      "controles_confirmados": []
+    },
+    "decodificado": {
+      "confirmaciones": 1,
+      "cifras": 1,
+      "controles_confirmados": []
+    }
+  },
+  "tomas": [
+    {
+      "toma": "ejemplo",
+      "cuadros": 527,
+      "control": false,
+      "directo": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin señal persistente de cruce"
+      },
+      "decodificado": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin señal persistente de cruce"
+      },
+      "misma_decision": true,
+      "delta_mov_menos_directo_s": null,
+      "delta_onset_s": null,
+      "delta_at_s": null
+    },
+    {
+      "toma": "Destello",
+      "cuadros": 421,
+      "control": true,
+      "directo": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin seguimiento o duración insuficiente"
+      },
+      "decodificado": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin seguimiento o duración insuficiente"
+      },
+      "misma_decision": true,
+      "delta_mov_menos_directo_s": null,
+      "delta_onset_s": null,
+      "delta_at_s": null
+    },
+    {
+      "toma": "Lento",
+      "cuadros": 938,
+      "control": false,
+      "directo": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin señal persistente de cruce"
+      },
+      "decodificado": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin señal persistente de cruce"
+      },
+      "misma_decision": true,
+      "delta_mov_menos_directo_s": null,
+      "delta_onset_s": null,
+      "delta_at_s": null
+    },
+    {
+      "toma": "completa",
+      "cuadros": 504,
+      "control": false,
+      "directo": {
+        "confirmado": true,
+        "estado": "puntual",
+        "t90_s": 5.437346094496342,
+        "onset_s": 6.766667,
+        "at_s": 16.666667,
+        "motivo": "T90 de 5,44 s",
+        "error_absoluto_s": 0.9432062457609902,
+        "error_menor_de_medio_segundo": false
+      },
+      "decodificado": {
+        "confirmado": true,
+        "estado": "puntual",
+        "t90_s": 5.499450976910322,
+        "onset_s": 6.766667,
+        "at_s": 16.666667,
+        "motivo": "T90 de 5,50 s",
+        "error_absoluto_s": 0.8811013633470104,
+        "error_menor_de_medio_segundo": false
+      },
+      "misma_decision": true,
+      "delta_mov_menos_directo_s": 0.062105,
+      "delta_onset_s": 0.0,
+      "delta_at_s": 0.0,
+      "referencia_simulada_s": 6.380552340257332
+    },
+    {
+      "toma": "brusca",
+      "cuadros": 504,
+      "control": true,
+      "directo": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin señal persistente de cruce"
+      },
+      "decodificado": {
+        "confirmado": false,
+        "estado": "sin_confirmar",
+        "t90_s": null,
+        "onset_s": null,
+        "at_s": null,
+        "motivo": "Sin señal persistente de cruce"
+      },
+      "misma_decision": true,
+      "delta_mov_menos_directo_s": null,
+      "delta_onset_s": null,
+      "delta_at_s": null
+    }
+  ]
+}

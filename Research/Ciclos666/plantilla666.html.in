@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 666 · El color que engaña al reloj</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#132c39;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1050px;margin:auto;padding:28px 22px}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #cbd6d5;padding-bottom:12px;font-size:14px}h1{font-size:clamp(28px,4vw,43px);line-height:1.1;letter-spacing:-.04em;margin:27px 0 9px}p{margin:8px 0 15px;max-width:80ch}button{background:white;border:1px solid #c3d1d3;cursor:pointer;border-radius:9px;color:inherit;padding:12px 5px;font:inherit;font-weight:590;min-height:48px}button[aria-pressed=true]{background:#005d59;color:white;border-color:#005d59}button:focus-visible{outline:3px solid #da9731;outline-offset:2px}.group,.plots{display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}.plots{grid-template-columns:1fr 1fr;margin-top:13px}article{background:white;border:1px solid #dbe4e2;border-radius:14px;padding:18px;min-width:0}svg{width:100%;display:block}h2{font-size:17px;margin:0 0 5px}small,footer{color:#48616d;font-size:14px}.teal{color:#00685e}.red{color:#a53c18}.readings{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:start}.readings strong{display:block;font-size:24px;line-height:1.25;font-variant-numeric:tabular-nums}.readings div{flex:1;min-width:135px}.readings p{margin:0;flex-basis:100%}footer{margin-top:18px}.leg{margin:14px 0 6px;display:flex;gap:15px;flex-wrap:wrap;font-size:14px;font-weight:600}.rule{margin-top:10px;border-left:5px solid #00685e}.question{font-weight:650;margin:21px 0 8px} @media(max-width:710px){.plots{grid-template-columns:1fr}.group{grid-template-columns:1fr 1fr}main{padding:16px 12px}article{padding:13px}header{font-size:12px}.leg{gap:5px 12px}.readings strong{font-size:21px}}
+</style>
+<main>
+<header><b class="teal">CAPILAR 666</b><span>Experimento simulado · Lector 663C</span></header>
+<h1>Un reloj puede acertar los segundos<br>y equivocarse de fenómeno.</h1>
+<p>En la primera escena el tejido recupera el 90 % del color a los 7,12 s. En la segunda, la recuperación se detiene antes. Una luz local compensa el color que falta.</p>
+<p class="question">¿Cuánto se parece la luz al cambio del tejido?</p>
+<div class="group" role="group" aria-label="Semejanza de la compensación óptica">
+<button>Menos</button><button>Simulación original</button><button>Casi idéntica</button><button>Idéntica</button></div>
+<div class="leg"><span class="teal">━━ Recuperación completa</span><span class="red">┄┄ Recuperación detenida con luz</span></div>
+<div class="plots">
+<article><h2>Lo que ocurre en el tejido</h2><small>Recuperación programada (%)</small><svg role="img" aria-label="Solo una curva supera el 90 por ciento" viewBox="0 0 430 216" id="tissue"></svg></article>
+<article><h2>Lo que ve la cámara</h2><small>Contraste rojo/verde medio de las 13 zonas</small><svg role="img" aria-label="Señales observadas tras cambiar la luz" viewBox="0 0 430 216" id="camera"></svg></article>
+</div>
+<article class="readings rule" aria-live="polite"><div>Tiempo de la llegada<strong id="time" class="teal"></strong></div><div>Tiempo en el control<strong id="bad"></strong></div><div>Alarmas en 512 controles<strong id="alarms" class="red"></strong></div><p id="verdict"></p></article>
+<footer>Las líneas corresponden a un ejemplo elegido para mostrar el error. El recuento incluye 512 familias nuevas. Los cuatro escenarios usan las mismas familias. El eje horizontal indica los segundos desde la retirada. El contraste es 22 × Δlog(R/G). En la opción «Idéntica» también coinciden las demás señales del lector. Este ensayo no estima la frecuencia clínica de estas condiciones.</footer>
+</main>
+<script>
+const data=/*EXPERIMENTO*/;
+const by=id=>document.getElementById(id), buttons=[...document.querySelectorAll("button")];
+const fmt=t=>t.toFixed(2).replace(".",",")+" s";
+function chart(id,a,b,min,max,marks){
+ const x=i=>48+3.62*i,y=v=>183-163*(v-min)/(max-min);
+ let s="";
+ for(const v of marks){
+  const q=y(v);s+='<path stroke="'+(v===90?'#627788':'#dee6e6')+'" stroke-dasharray="'+(v===90?'4 3':'none')+'" d="M48 '+q+'H410"/><text x="41" y="'+(q+4)+'" text-anchor="end">'+v.toLocaleString("es")+'</text>'
+ }
+ for(let i=0;i<=100;i+=20)s+='<text x="'+x(i)+'" y="207" text-anchor="middle">'+(i/10)+' s</text>';
+ for(const [ls,color,dash] of [[a,"#007f74","none"],[b,"#ba451d","6 4"]])s+='<polyline fill="none" stroke-linejoin="round" stroke-width="2.7" stroke="'+color+'" stroke-dasharray="'+dash+'" points="'+ls.map((v,i)=>x(i)+","+y(v)).join(" ")+'"/>';
+ by(id).innerHTML='<g fill="#455d68" font-size="13">'+s+'</g>';
+}
+const all=[...data.obs,...data.cases.flatMap(k=>k.obs)],lo=Math.floor(Math.min(...all)*2)/2,hi=Math.ceil(Math.max(...all)*2)/2;
+function change(i){
+ const c=data.cases[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ chart("camera",data.obs,c.obs,lo,hi,Array.from({length:5},(_,i)=>lo+i*(hi-lo)/4));
+ by("time").textContent=fmt(data.t);by("alarms").textContent=c.fp+" / 512";
+ by("bad").textContent=c.control===null?"Sin cifra":fmt(c.control);by("bad").className=c.control===null?"teal":"red";
+ by("verdict").textContent=c.factor===0?"Las entradas son idénticas en todos los pares. Cada vez que el lector da una cifra a la llegada, también se la asigna al control.":c.control===null?"En esta pareja el lector se abstiene correctamente en la segunda escena. El recuento muestra los errores de todo el experimento.":"El lector informa un tiempo en la segunda escena aunque nunca hubo cruce del 90 %. La proximidad de ambos tiempos oculta el error.";
+}
+buttons.forEach((b,i)=>b.onclick=()=>change(i));chart("tissue",data.full,data.partial,0,100,[0,25,50,75,90,100]);change(2);
+</script></html>

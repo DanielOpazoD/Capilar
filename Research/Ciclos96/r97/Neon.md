@@ -1,0 +1,5 @@
+En 96 el error neto baja a 1,19, pero `event` iguala a `base` (57, 51, 0,316, 0; lentos 6) y el orden cae a 32/47 en falsa recuperación (error 1,266). La métrica RGB isotrópica oculta sesgo en absorción, y las convoluciones temporales confunden deriva cromática lenta con llenado.
+
+Dejar la temporalidad al reloj es acertado. Al modelo sin memoria exíjanle: RGB lineal con rechazo especular previo al logaritmo (linealiza luz multiplicativa, no brillo aditivo); log-razones cromáticas corregidas robustamente con campo espacial suave desde falange, anillo e intermedias externas, anulando sombreado y tono compartido sin borrar el pulpejo (el reloj resuelve el desfase anatómico estático); e invariancia: escalar RGB igual en centro y referencias debe dar cambio nulo en el eje hemoglobínico.
+
+**Prueba 97:** en los 480 videos (mismo reloj y `strictGlobal`), enfrenten 96 temporal contra el modelo sin memoria, con y sin pérdida de invariancia cromática en déficit. Éxito: condición 9 ≥40/47 sin caer en 8, cobertura >57, lentos ≥6, 0 falsos, ≥51 aciertos <0,5 s y MAE ≤0,316.

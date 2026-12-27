@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 627 · De dónde viene el color</title>
+<style>
+:root{--ink:#132e40;--dim:#4b6473;--teal:#006e61;--violet:#64549a;--warm:#ae521c;--rule:#d6e2e4;--bg:#eff5f4;--mint:#e6f4f0}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1172px;padding:0 24px 30px;margin:auto}
+header,.row,.brand,.switch,.legend,.scrub,.tag{display:flex;align-items:center;gap:12px}
+header,.row{justify-content:space-between;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid var(--rule);color:var(--teal);font-size:19px;font-weight:720}
+.brand{gap:9px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.14;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:22px 0 9px;font-size:clamp(30px,4vw,43px)}
+h2{font-size:23px}h3{font-size:18px}
+p,small,footer,figcaption,dt{color:var(--dim)}
+small,figcaption,dt{font-size:13px}
+.intro{max-width:910px;text-wrap:pretty}
+section{padding:22px;background:white;border-radius:18px;border:1px solid var(--rule);margin:20px 0}
+label,small{font-weight:590}
+label{font-size:14px;color:var(--dim)}
+select,input,summary,.switch label{cursor:pointer}
+select{background:white;font:inherit;font-size:14px;font-weight:600;border:1px solid #b9cccf;padding:9px 12px;color:var(--ink);min-width:0;max-width:100%;border-radius:9px}
+select:focus-visible,summary:focus-visible,input:focus-visible,.switch label:has(:focus-visible){outline:3px solid #2688ad;outline-offset:3px}
+#ejemplo{width:375px}
+#contexto{margin:9px 0 14px;font-size:14px}
+.duo,.panels,.values{display:grid;gap:18px;grid-template-columns:minmax(0,1.55fr) minmax(275px,1fr);align-items:center}
+.duo{gap:30px}
+.duo>*,.panels>*{min-width:0}
+.values,.panels{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.values{gap:3px;margin-top:5px}
+.values>div:nth-child(2){text-align:center}
+.values>div:last-child{text-align:right}
+dd{font-size:18px;font-weight:650;line-height:1.25}
+.plot{width:100%;height:144px;overflow:visible;display:block;touch-action:pan-y;cursor:crosshair}
+#observado{height:176px}
+.axis{fill:var(--dim);font-size:11px}
+.tag{--color:var(--ink);gap:6px;color:var(--color);font-size:13px;font-weight:640}
+.tag:before{content:"";width:18px;display:block;border-top:3px solid currentColor}
+.tag.dash:before{border-top-style:dashed}
+.net{color:var(--warm)}
+.ref{color:var(--teal)}
+.adapt{color:var(--violet)}
+.scrub{gap:8px;margin-top:6px}
+.scrub input{accent-color:var(--teal);margin:0;flex:1;min-width:0;height:30px}
+output{color:var(--teal);font-weight:720;font-size:18px;min-width:59px;text-align:right}
+.snapshot,.card{background:#f8fbfb;border:1px solid #dbe7e8;border-radius:13px;padding:14px}
+.card{background:#fff}
+.card p{font-size:13px;line-height:1.35;margin:5px 0 9px;min-height:2.7em}
+.card .row{gap:5px}
+.stamp{color:var(--dim);font-size:13px;font-weight:580}
+.switch{gap:4px;margin:12px 0;padding:4px;border-radius:11px;background:#e2ecec}
+.switch label{position:relative;flex:1;text-align:center;padding:7px 4px;border-radius:8px;font-weight:630;white-space:nowrap}
+.switch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.switch label:has(input:checked){background:var(--teal);color:white}
+.snapshot dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.snapshot dd{font-size:24px}
+.hint{margin-top:12px;font-size:13px}
+.recap{margin:22px 0 12px}
+.legend{gap:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:13px}
+td,th{padding:8px 10px;text-align:right;line-height:1.32;border-bottom:1px solid var(--rule)}
+th{font-size:14px;font-weight:590;color:var(--dim)}
+thead th{font-weight:670;color:var(--ink)}
+th[scope=row]{text-align:left}
+thead tr:first-child th{text-align:center}
+thead tr:first-child th:first-child{text-align:left}
+thead th[colspan]{border-left:1px solid var(--rule)}
+tbody td{width:18%}
+tbody td:nth-child(odd){background:#eff5f4;color:#005d54;font-weight:670}
+.note{font-size:14px;padding:12px 14px;margin-top:15px;color:var(--ink);background:var(--mint);border-radius:9px}
+details{font-size:14px;margin-top:14px}summary{font-weight:640;color:var(--teal)}details p{margin-top:8px}
+footer,#scope{font-size:14px}#scope{margin-top:10px}
+@media(max-width:950px){
+.panels{gap:7px}.card{padding:10px}.card p{min-height:4em}
+dd{font-size:16px}dt{font-size:12px}.duo{gap:14px}
+}
+@media(max-width:810px){
+main{padding:0 14px 24px}
+header{font-size:17px;padding:15px 0}header small{font-size:12px}
+section{padding:16px 13px;border-radius:14px;margin:16px 0}
+h1{margin-top:20px}h2{font-size:21px}.intro{font-size:15px}
+.duo,.panels{display:grid;grid-template-columns:1fr;gap:12px}
+.snapshot,.card{padding:12px}
+.card p{min-height:0}
+#ejemplo{width:100%}
+td,th{font-size:13px;padding:8px 5px}
+.snapshot dl{margin-top:8px}
+.snapshot dd{font-size:21px}.snapshot dt{font-size:13px}
+.values dd{font-size:18px}
+}
+@media(max-width:440px){
+header small{max-width:98px;text-align:right;font-size:11px}
+.legend,.row{gap:9px}.tag,.scrub label{font-size:12px}
+#observado{height:150px}.plot{height:135px}
+.tag:before{width:13px}
+.switch label{font-size:13px}
+.snapshot dl{gap:8px}.snapshot dd{font-size:19px}
+#ejemplo{padding:9px 6px;font-size:13px}
+td,th{padding:8px 2px;font-size:clamp(11px,3.15vw,13px)}
+.values dd{font-size:16px}.values dt{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 29 29"><rect width="29" height="29" rx="8" fill="#006d61"/><path d="M5 19c10 0 5-10 15-10h4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Capilar 627–628</span><small>Laboratorio · Simulación</small></header>
+<h1>¿Qué parte del color viene del tejido?</h1>
+<p class="intro">El mismo pulpejo puede verse distinto si la cámara ajusta el color de cada zona. Compara lo que programó el simulador con lo que la red logró separar a partir de una sola versión.</p>
+<section>
+<div class="row"><h2>Una toma, dos versiones</h2><select id="ejemplo" aria-label="Ejemplo simulado"></select></div>
+<p id="contexto"></p>
+<div class="duo">
+<figure>
+<div class="row"><figcaption>Contraste medio en 13 zonas</figcaption><div class="legend"><span class="tag">Ordinaria</span><span class="tag adapt dash">Con ajuste</span></div></div>
+<svg id="observado" class="plot" role="img" aria-label="Contraste observado en ambas versiones a lo largo de diez segundos"></svg>
+<div class="scrub"><label for="tiempo">Tras la retirada</label><input type="range" min="0" max="100" value="50" step="1" id="tiempo"><output id="reloj" for="tiempo"></output></div>
+</figure>
+<div class="snapshot">
+<h3>Versión que analiza la red</h3>
+<div class="switch" role="radiogroup" aria-label="Procesamiento de cámara">
+<label><input type="radio" id="normal" name="camara" value="normal">Ordinaria</label>
+<label><input type="radio" id="adaptada" name="camara" value="adaptada" checked>Con ajuste</label>
+</div>
+<dl><div><dt>Observado</dt><dd id="medido"></dd></div><div><dt>Suma de la red</dt><dd id="suma"></dd></div></dl>
+<p class="hint">La suma puede coincidir aunque la red atribuya al tejido un cambio causado por la luz. Revisa cada componente por separado.</p>
+</div>
+</div>
+<div class="row recap"><h2 id="title"></h2><div class="legend"><span class="tag ref">Referencia simulada</span><span class="tag net dash">Red</span></div></div>
+<div class="panels" id="panels"></div>
+<p class="hint">Las tres gráficas usan escalas verticales propias. Pulsa cualquier curva para mover el tiempo en todas a la vez. Al cambiar de cámara, las referencias de tejido y entorno permanecen fijas.</p>
+<details><summary>Qué representan las curvas</summary>
+<p>Cada punto muestra el promedio de 22 × Δlog(R/G) en las 13 zonas centrales respecto al reposo. R y G son las intensidades roja y verde. Cero equivale al contraste de reposo. Un valor negativo indica que la relación entre rojo y verde disminuyó. Esta escala mide color, no segundos ni porcentaje de relleno.</p>
+<p>El simulador calcula el tejido bajo luz constante. El entorno es lo que queda al restar ese tejido de la observación ordinaria. Incluye luz, movimiento, brillo, respuesta de cámara y ruido. Combina efectos que pueden interactuar entre sí, por lo que no mide iluminación pura.</p>
+<p>El procesador representa el cambio adicional al activar el ajuste local de color en la simulación. En la versión ordinaria su referencia es cero por definición. Este ensayo no establece cómo se comporta un iPhone real.</p>
+</details>
+</section>
+<section>
+<h2>Error medio en todo el examen óptico</h2>
+<p id="scope"></p>
+<table aria-label="Error absoluto medio por componente y cámara"><thead><tr><th rowspan="2" scope="col">Componente</th><th colspan="2" scope="colgroup">Ordinaria</th><th colspan="2" scope="colgroup">Con ajuste</th></tr><tr><th scope="col">Simple</th><th scope="col">Red</th><th scope="col">Simple</th><th scope="col">Red</th></tr></thead><tbody id="datos"></tbody></table>
+<p id="impacto" class="note"></p>
+<details><summary>Cómo se compara la red</summary>
+<p>El método simple atribuye al tejido todo el contraste observado y asigna cero al entorno y al procesador. El error absoluto medio se calcula sobre los 101 instantes de cada toma y se promedia entre las tomas. Cuanto menor sea, mejor se aproxima al componente programado.</p>
+<p>La comparación entre versiones empareja cada escena consigo misma. La señal del tejido debería conservarse al cambiar el procesador. Una estimación constante también podría pasar esa prueba, por lo que conviene mirar además el error frente al tejido simulado.</p>
+</details>
+</section>
+<footer>Los ejemplos se eligieron para ilustrar mecanismos y no estiman su frecuencia. Prueba de laboratorio sin validación clínica. La posición del tejido y el inicio de la retirada están definidos de antemano.</footer>
+</main>
+<script>
+"use strict";
+const {ejemplos,metricas}=/*DATOS627*/;
+const by=id=>document.getElementById(id);
+const put=(id,v)=>{by(id).textContent=v};
+const fmt=(v,k=3)=>Number.isFinite(v)?(Math.abs(v)<.5*10**(-k)?0:v).toLocaleString("es-CL",{minimumFractionDigits:k,maximumFractionDigits:k}):"—";
+const cases={
+ llega:["Recuperación completa","El tejido alcanza el 90 % de recuperación dentro de los primeros ocho segundos."],
+ pendiente:["Recuperación lenta","A los ocho segundos, el tejido aún no ha alcanzado el 90 %."],
+ mixta:["Recuperación parcial y luz","Un cambio de luz disimula parte del contraste residual del tejido."],
+ detenida:["Recuperación parcial","La recuperación se detiene antes de alcanzar el 90 %."],
+ sombra:["Sombra","La sombra se retira sin que haya recuperación en el tejido."],
+ reflejo:["Reflejo","Un brillo cambia el aspecto de la piel sin recuperación del tejido."],
+ extendida:["Cambio de luz","La iluminación cambia sobre una zona amplia mientras el tejido mantiene su color."],
+ giro:["Giro del dedo","El dedo cambia de orientación sin recuperación del tejido."]
+};
+const parts=[
+ ["tejido","Tejido","Color que tendría el pulpejo bajo luz constante."],
+ ["entorno","Entorno","Efecto conjunto de luz, movimiento, reflejos, cámara y ruido."],
+ ["procesador","Procesador","Cambio adicional por el ajuste local de la cámara simulada."]
+];
+const keys=["normal","adaptada"];
+const state=()=>({s:ejemplos[Number(by("ejemplo").value)],cam:by("normal").checked?"normal":"adaptada",t:Number(by("tiempo").value)});
+ejemplos.forEach((s,i)=>{
+ const name=s.nombre||cases[s.caso]?.[0]||s.caso;
+ by("ejemplo").add(new Option(String(i+1).padStart(2,"0")+" · "+name,i));
+});
+for(const [id,label,subtitle] of parts){
+ const card=document.createElement("article");
+ card.className="card";
+ card.innerHTML='<div class="row"><h3>'+label+'</h3><span class="stamp"></span></div><p>'+subtitle+'</p><svg class="plot" role="img" id="'+id+'" aria-label="'+label+' en la simulación y en la red"></svg><dl class="values"><div><dt>Referencia</dt><dd class="ref" id="'+id+'T"></dd></div><div><dt>Red</dt><dd class="net" id="'+id+'M"></dd></div><div><dt>Error absoluto</dt><dd id="'+id+'E"></dd></div></dl>';
+ by("panels").append(card);
+}
+function trace(id,series,range,t,colors){
+ const svg=by(id),width=svg.clientWidth,height=svg.clientHeight;
+ const a=47,b=width-10,c=13,d=height-23;
+ const lo=Math.min(0,...range),hi=Math.max(0,...range);
+ const span=Math.max(hi-lo,.01),k=span<.1?3:2;
+ const pad=span*.08,x=i=>a+(b-a)*i/100,y=v=>c+(d-c)*(hi+pad-v)/(hi-lo+2*pad);
+ const label=(x,y,str,align)=>'<text class="axis" x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+str+'</text>';
+ const line=(x,y,u,v,color,stroke)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+stroke+'"/>';
+ let view="";
+ const nodes=[lo,hi];
+ if(hi-lo>.002)nodes.push((hi+lo)/2);
+ for(const v of new Set(nodes)){
+  view+=line(a,y(v),b,y(v),"#d7e3e4",1)+label(a-6,y(v)+4,fmt(v,k),"end");
+ }
+ if(lo<0&&hi>0)view+=line(a,y(0),b,y(0),"#afc4c8",1);
+ for(const i of [0,20,40,60,80,100])view+=label(x(i),height-4,i/10+" s",i===0?"start":i===100?"end":"middle");
+ view+=line(x(t),c,x(t),d,"#526f82",1);
+ series.forEach((v,j)=>{
+  const points=v.map((value,i)=>x(i).toFixed(1)+","+y(value).toFixed(2)).join(" ");
+  view+='<polyline points="'+points+'" stroke="'+colors[j]+'" fill="none" stroke-width="'+(j?2.1:2.6)+'" stroke-linejoin="round" stroke-dasharray="'+(j?"5 4":"none")+'"/>';
+ });
+ series.forEach((v,j)=>{
+  view+='<circle cx="'+x(t)+'" cy="'+y(v[t])+'" r="'+(j?3.2:5.1)+'" stroke="white" stroke-width="1.2" fill="'+colors[j]+'"/>';
+ });
+ svg.innerHTML=view;
+}
+function refresh(){
+ const {s,cam,t}=state(),reading=s[cam],actual=reading.objetivo[t],estimate=reading.modelo[t];
+ const time=fmt(t/10,1)+" s";
+ const note=s.seleccion
+  ? "Capilar 627 indicó "+fmt(reading.tiempo627,2)+" s. La recuperación simulada llegó como máximo al "+fmt(100*Math.max(...s.curva),1)+" %. La regla 629 se abstuvo. "+s.seleccion
+  : (cases[s.caso]?.[1]||"Ejemplo del simulador.");
+ put("contexto","Toma "+s.id+" · "+note+" A los "+time+" la recuperación programada es "+fmt(100*s.curva[t],1)+" %.");
+ put("title","Tres componentes · "+(cam==="normal"?"Ordinaria":"Con ajuste"));
+ put("reloj",time);by("tiempo").setAttribute("aria-valuetext",time);
+ document.querySelectorAll(".stamp").forEach(el=>el.textContent=time);
+ put("medido",fmt(reading.observado[t]));
+ put("suma",fmt(estimate.reduce((a,b)=>a+b,0)));
+ const seen=keys.map(key=>s[key].observado);
+ trace("observado",seen,seen.flat(),t,["#132e40","#64549a"]);
+ parts.forEach(([id],i)=>{
+  const curves=k=>["objetivo","modelo"].map(src=>s[k][src].map(v=>v[i]));
+  trace(id,curves(cam),keys.flatMap(k=>curves(k).flat()),t,["#006e61","#ae521c"]);
+  put(id+"T",fmt(actual[i]));put(id+"M",fmt(estimate[i]));put(id+"E",fmt(Math.abs(actual[i]-estimate[i])));
+ });
+}
+for(const svg of document.querySelectorAll(".plot")){
+ const select=e=>{
+  const box=svg.getBoundingClientRect();
+  const value=Math.round(100*(e.clientX-box.left-47)/(box.width-57));
+  by("tiempo").value=String(Math.min(100,Math.max(0,value)));refresh();
+ };
+ svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);select(e)});
+ svg.addEventListener("pointermove",e=>{if(svg.hasPointerCapture(e.pointerId))select(e)});
+}
+by("tiempo").addEventListener("input",refresh);
+for(const id of ["ejemplo",...keys])by(id).addEventListener("change",refresh);
+window.addEventListener("resize",refresh);
+put("scope",fmt(metricas.pares,0)+" pares de tomas de "+fmt(metricas.familias,0)+(metricas.familias===1?" familia.":" familias.")+" Cada escena se evalúa en ambas versiones. Las cifras expresan error absoluto medio de contraste, en unidades de 22 × Δlog(R/G).");
+for(const [id,name] of parts){
+ const row=document.createElement("tr");
+ const vals=keys.flatMap(k=>["trivial","modelo"].map(reader=>metricas[reader][k].mae[id]));
+ row.innerHTML='<th scope="row">'+name+"</th>"+vals.map(v=>"<td>"+fmt(v,4)+"</td>").join("");
+ by("datos").append(row);
+}
+put("impacto","Al activar el ajuste local, el tejido simulado permanece idéntico. La variación absoluta media del tejido estimado es "+fmt(metricas.modelo.cambio.maeCambio.tejido,4)+" con la red y "+fmt(metricas.trivial.cambio.maeCambio.tejido,4)+" con el método simple.");
+refresh();
+</script>
+</body>
+</html>

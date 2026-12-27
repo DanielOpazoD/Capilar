@@ -1,0 +1,534 @@
+{
+  "collisions": [
+    {
+      "sha": "bcc3424199465b737701ca8dcb7ddb061f6484ef69b78ef2b72cdab1545f4049",
+      "seed": 31017014,
+      "goal": 7.833333333333333,
+      "stop": 0.89,
+      "level": 28,
+      "decision": null
+    },
+    {
+      "sha": "9f4699947415e8ef4545fc39bb1d11bcd5fd176f91319b96ef62a377736c3403",
+      "seed": 31018009,
+      "goal": 7.7,
+      "stop": 0.895,
+      "level": 28,
+      "decision": null
+    },
+    {
+      "sha": "d69657dee5fbd3aed91eb32ca53a518bff24c8f6666df8e792becfc3b056d954",
+      "seed": 31018019,
+      "goal": 8.2,
+      "stop": 0.89,
+      "level": 28,
+      "decision": null
+    }
+  ],
+  "changesOrErrors": [
+    {
+      "key": "c4319b0c7580d411afe11775",
+      "seed": 31017008,
+      "case": "llega",
+      "T": 8.1,
+      "limit": null,
+      "crf": 0,
+      "tag": "examen",
+      "pair": "b9797399353480854c916646",
+      "448": {
+        "side": -1,
+        "t": 7.744338301041184,
+        "at": 15.333333396911621
+      },
+      "454": {
+        "t": 7.796156291461302,
+        "side": -1,
+        "at": 15.333333396911621
+      },
+      "reason": "reloj corregido",
+      "before": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "emitted": 1,
+        "wrong": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "emitted": 1,
+        "wrong": 1
+      }
+    },
+    {
+      "key": "cd3bf3b6771ae401f3ebcb0e",
+      "seed": 31017012,
+      "case": "detenida",
+      "T": null,
+      "limit": 0.895,
+      "crf": 28,
+      "tag": "examen",
+      "pair": "95bd4912d104518841b76433",
+      "448": {
+        "side": -1,
+        "t": 5.362480183524362,
+        "at": 15.200000190734864
+      },
+      "454": {
+        "t": 5.18467020190528,
+        "side": -1,
+        "at": 15.200000190734864
+      },
+      "reason": "reloj corregido",
+      "before": {
+        "eligible": 0,
+        "positive": 0,
+        "control": 1,
+        "prolonged": 0,
+        "emitted": 1,
+        "fp": 1,
+        "detenida": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 0,
+        "control": 1,
+        "prolonged": 0,
+        "emitted": 1,
+        "fp": 1,
+        "detenida": 1
+      }
+    },
+    {
+      "key": "2f2ff1d1745c85fceba7d8ec",
+      "seed": 31017022,
+      "case": "llega",
+      "T": 7.433333333333334,
+      "limit": null,
+      "crf": 28,
+      "tag": "examen",
+      "pair": "0c92a626e4283eb275ac0fbe",
+      "448": {
+        "side": -1,
+        "t": 6.9997744605454955,
+        "at": 14.666666889190674
+      },
+      "454": {
+        "t": 6.916408696402089,
+        "side": -1,
+        "at": 14.666666889190674
+      },
+      "reason": "reloj corregido",
+      "before": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "point": 1,
+        "error": 0.4335588727878381,
+        "bias": -0.4335588727878381,
+        "hit": 1,
+        "useful": 1
+      },
+      "after": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "point": 1,
+        "error": 0.5169246369312441,
+        "bias": -0.5169246369312441,
+        "hit": 0,
+        "useful": 0
+      }
+    },
+    {
+      "key": "40a8c7e4809c7dce35242e04",
+      "seed": 31017024,
+      "case": "llega",
+      "T": 7.633333333333334,
+      "limit": null,
+      "crf": 28,
+      "tag": "examen",
+      "pair": "f4b5f9d6874ec539c62da467",
+      "448": {
+        "side": 1,
+        "at": 21.83333339691162,
+        "t": null
+      },
+      "454": {
+        "side": 1,
+        "at": 21.83333339691162,
+        "t": null
+      },
+      "reason": "prolongado previo",
+      "before": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "wrong": 1,
+        "useful": 0
+      },
+      "after": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "wrong": 1,
+        "useful": 0
+      }
+    },
+    {
+      "key": "d3feb540ddb063753e112650",
+      "seed": 31018007,
+      "case": "llega",
+      "T": 8.066666666666666,
+      "limit": null,
+      "crf": 0,
+      "tag": "replica",
+      "pair": "5b4d4a96731d3a1ff3764d65",
+      "448": null,
+      "454": {
+        "t": 7.424586587870936,
+        "side": -1,
+        "at": 16.666666889190672
+      },
+      "reason": "cruce corroborado",
+      "before": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "abstain": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "emitted": 1,
+        "wrong": 1
+      }
+    },
+    {
+      "key": "c01941d0f10c4a4bab98b702",
+      "seed": 31018008,
+      "case": "detenida",
+      "T": null,
+      "limit": 0.88,
+      "crf": 28,
+      "tag": "replica",
+      "pair": "e20ff9e0cb7e21f9e35c213e",
+      "448": {
+        "t": 2.803072184716261,
+        "side": -1,
+        "at": 13.066666746139527
+      },
+      "454": {
+        "t": 2.6647360606043877,
+        "side": -1,
+        "at": 13.066666746139527
+      },
+      "reason": "reloj corregido",
+      "before": {
+        "eligible": 0,
+        "positive": 0,
+        "control": 1,
+        "prolonged": 0,
+        "emitted": 1,
+        "fp": 1,
+        "detenida": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 0,
+        "control": 1,
+        "prolonged": 0,
+        "emitted": 1,
+        "fp": 1,
+        "detenida": 1
+      }
+    },
+    {
+      "key": "4f3fc529e0426c4cd7dba279",
+      "seed": 31018015,
+      "case": "detenida",
+      "T": null,
+      "limit": 0.895,
+      "crf": 0,
+      "tag": "replica",
+      "pair": "11e8564c2aa57041e1f20ba0",
+      "448": {
+        "side": -1,
+        "t": 5.667589316502211,
+        "at": 13.733333253860474
+      },
+      "454": {
+        "t": 5.697366848420045,
+        "side": -1,
+        "at": 13.733333253860474
+      },
+      "reason": "reloj corregido",
+      "before": {
+        "eligible": 0,
+        "positive": 0,
+        "control": 1,
+        "prolonged": 0,
+        "emitted": 1,
+        "fp": 1,
+        "detenida": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 0,
+        "control": 1,
+        "prolonged": 0,
+        "emitted": 1,
+        "fp": 1,
+        "detenida": 1
+      }
+    },
+    {
+      "key": "4095c73d83682c442356ee61",
+      "seed": 31018016,
+      "case": "llega",
+      "T": 7.0,
+      "limit": null,
+      "crf": 18,
+      "tag": "replica",
+      "pair": "038edd1302f714079758cc3f",
+      "448": {
+        "side": -1,
+        "t": 7.299576273419325,
+        "at": 15.266666793823243
+      },
+      "454": null,
+      "reason": "riesgo de prolongaci\u00f3n",
+      "before": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "point": 1,
+        "error": 0.2995762734193246,
+        "bias": 0.2995762734193246,
+        "hit": 1,
+        "useful": 1
+      },
+      "after": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "abstain": 1
+      }
+    },
+    {
+      "key": "9ddc52dcb9c9b129a9287fc0",
+      "seed": 31018016,
+      "case": "llega",
+      "T": 7.0,
+      "limit": null,
+      "crf": 28,
+      "tag": "replica",
+      "pair": "038edd1302f714079758cc3f",
+      "448": {
+        "side": -1,
+        "t": 7.1342238996551615,
+        "at": 15.266666793823243
+      },
+      "454": null,
+      "reason": "riesgo de prolongaci\u00f3n",
+      "before": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "point": 1,
+        "error": 0.13422389965516146,
+        "bias": 0.13422389965516146,
+        "hit": 1,
+        "useful": 1
+      },
+      "after": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "abstain": 1
+      }
+    },
+    {
+      "key": "176ca19e4cf36aa6661cddde",
+      "seed": 31018017,
+      "case": "llega",
+      "T": 8.0,
+      "limit": null,
+      "crf": 0,
+      "tag": "replica",
+      "pair": "096bf5fbdc9c504a9901c5fa",
+      "448": {
+        "side": -1,
+        "t": 7.52129266190216,
+        "at": 16.4
+      },
+      "454": null,
+      "reason": "riesgo de prolongaci\u00f3n",
+      "before": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "emitted": 1,
+        "wrong": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "abstain": 1
+      }
+    },
+    {
+      "key": "4c827d2e2c87423ff74ecc3b",
+      "seed": 31018017,
+      "case": "llega",
+      "T": 8.0,
+      "limit": null,
+      "crf": 18,
+      "tag": "replica",
+      "pair": "096bf5fbdc9c504a9901c5fa",
+      "448": {
+        "side": -1,
+        "t": 7.575693588705809,
+        "at": 16.4
+      },
+      "454": {
+        "t": 7.682094705008767,
+        "side": -1,
+        "at": 16.4
+      },
+      "reason": "reloj corregido",
+      "before": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "emitted": 1,
+        "wrong": 1
+      },
+      "after": {
+        "eligible": 0,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 1,
+        "emitted": 1,
+        "wrong": 1
+      }
+    },
+    {
+      "key": "262df1b534350d5eac1389b6",
+      "seed": 31018018,
+      "case": "llega",
+      "T": 7.8,
+      "limit": null,
+      "crf": 0,
+      "tag": "replica",
+      "pair": "f342d9f2ad9d8c00d0f49394",
+      "448": {
+        "side": -1,
+        "t": 7.804146259523906,
+        "at": 21.700000190734862
+      },
+      "454": null,
+      "reason": "riesgo de prolongaci\u00f3n",
+      "before": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "point": 1,
+        "error": 0.004146259523905904,
+        "bias": 0.004146259523905904,
+        "hit": 1,
+        "useful": 1
+      },
+      "after": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "abstain": 1
+      }
+    },
+    {
+      "key": "fde37a42581939bb1b432585",
+      "seed": 31018018,
+      "case": "llega",
+      "T": 7.8,
+      "limit": null,
+      "crf": 28,
+      "tag": "replica",
+      "pair": "f342d9f2ad9d8c00d0f49394",
+      "448": {
+        "side": -1,
+        "t": 7.735041790596167,
+        "at": 21.700000190734862
+      },
+      "454": null,
+      "reason": "riesgo de prolongaci\u00f3n",
+      "before": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "emitted": 1,
+        "point": 1,
+        "error": 0.06495820940383279,
+        "bias": -0.06495820940383279,
+        "hit": 1,
+        "useful": 1
+      },
+      "after": {
+        "eligible": 1,
+        "positive": 1,
+        "control": 0,
+        "prolonged": 0,
+        "abstain": 1
+      }
+    }
+  ],
+  "reasons": {
+    "0": {
+      "reloj corregido": 17,
+      "frontera incierta": 1,
+      "avance incierto": 11,
+      "riesgo de prolongaci\u00f3n": 1
+    },
+    "18": {
+      "reloj corregido": 13,
+      "frontera incierta": 2,
+      "avance incierto": 13,
+      "registro insuficiente": 1,
+      "riesgo de prolongaci\u00f3n": 1
+    },
+    "28": {
+      "sin ampliaci\u00f3n por compresi\u00f3n": 19,
+      "reloj corregido": 8,
+      "prolongado previo": 1,
+      "riesgo de prolongaci\u00f3n": 2
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 2.1.8 · Seguimiento del color</title>
+<style>
+:root{--ink:#173443;--muted:#516b77;--teal:#056d62;--navy:#23495c;--aqua:#a4f5de;--paper:#f2f6f6;--line:#dbe6e6;--amber:#9d5718}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main,header>div{max-width:1070px;margin:auto;padding:28px 28px 4px}
+header{background:#123542;color:white}header>div{padding-block:32px 42px}
+.brand,.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.brand{color:var(--aqua);display:flex;align-items:center;gap:12px}.brand svg{width:55px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,45px);line-height:1.12;letter-spacing:-.035em;max-width:780px;margin:18px 0 13px}
+h2{font-size:23px;letter-spacing:-.025em;line-height:1.26;margin:3px 0 8px}h3{font-size:16px}
+header p{color:#d1e8ed;max-width:800px}p{max-width:870px}p+p{margin-top:8px}
+section{background:white;border:1px solid var(--line);border-radius:17px;padding:25px;margin-bottom:20px;overflow:hidden}
+.eyebrow{color:var(--teal)}.muted,small{font-size:14px;color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.tile{background:#f0f6f5;border-radius:12px;padding:16px}.tile strong{display:block;font-weight:650;font-size:29px;letter-spacing:-.035em;margin:3px 0;color:var(--teal)}
+select{font:inherit;font-size:15px;color:var(--ink);background:white;border:1px solid #9db8bf;border-radius:8px;padding:8px 14px;max-width:100%;margin-left:8px}
+label{display:block;font-weight:600;margin:14px 0}
+select:focus-visible,summary:focus-visible{outline:3px solid #ca732d;outline-offset:3px}
+.key{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0;color:var(--muted);font-size:14px}
+.key b{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--navy);margin-right:5px}
+.key b.new,.bar.new{background:var(--teal)}
+.line{display:grid;grid-template-columns:85px minmax(90px,1fr) 97px;align-items:center;gap:9px;margin:9px 0}
+.line span:last-child{text-align:right;font-weight:620;font-size:15px}.bar{background:var(--navy);border-radius:4px;height:14px}.track{background:#e9f0ef;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.chart{border-top:1px solid var(--line);padding:14px 0 8px}
+.note{color:#78400f;background:#fff3e5;padding:14px 16px;border-radius:10px;font-size:14px;margin-top:14px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px;margin:12px 0}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child{font-weight:600}
+summary{cursor:pointer;font-weight:600;margin-top:16px}li{margin:6px 0}
+footer{padding:5px 4px 30px;color:var(--muted);font-size:13px}.contrast{color:var(--teal);font-weight:650}
+@media(max-width:710px){main,header>div{padding-inline:13px}section{padding:17px}.tiles,.grid{grid-template-columns:1fr;gap:8px}.tile{padding:12px}.tile strong{font-size:25px}select{display:block;margin:6px 0;width:100%}.line{grid-template-columns:70px 1fr 90px}h2{font-size:21px}}
+@media print{body{background:white}header{color:var(--ink);background:white}header p,.brand{color:var(--ink)}section{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head><body>
+<header><div>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 60 26" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"><path d="M2 21H11L15 4C21 4 21 10 28 15S39 21 58 21"/></svg>Capilar 2.1.8 · Laboratorio de vídeo</div>
+<h1>Cómo cambia el T90 con la calidad de la grabación</h1>
+<p>Pruebas de ingeniería con vídeos sintéticos. El reloj parte del primer movimiento de retirada y mide el retorno al 90 % del color visible del pulpejo. Sin validación clínica.</p>
+</div></header>
+<main>
+<section><div class="eyebrow">01 &nbsp; Prueba independiente</div><h2>La misma escena en diez duraciones</h2>
+<p class="muted">80 escenas completas, 160 vídeos cortados y 600 controles. Cada grabación completa continúa 24,1 s tras la retirada. Los intervalos cuentan como lecturas.</p>
+<div id="summary" class="tiles"></div>
+<p id="caution" class="note"></p>
+<p id="safety" class="muted"></p>
+<div class="scroll" id="bands"></div>
+<p class="muted">El error absoluto medio (EAM) se calcula en segundos sobre los cruces internos disponibles. El sesgo es el cruce menos el tiempo de referencia. Un sesgo positivo indica un cruce tardío.</p>
+<details><summary>Principales motivos de rechazo</summary><ol id="reasons"></ol></details>
+</section>
+<section><div class="eyebrow">02 &nbsp; Prueba emparejada</div><h2>Mismos fotogramas de origen, dos codificaciones</h2>
+<p>Se generaron dos archivos desde las imágenes originales de cada escena. La segunda codificación conserva más detalle y acorta la distancia entre fotogramas clave. Ambos archivos se analizan con 2.1.8.</p>
+<label for="choice">Duración simulada<select id="choice"></select></label>
+<div class="key"><span><b></b>Habitual</span><span><b class="new"></b>Mayor detalle</span></div>
+<div id="matched" aria-live="polite"></div>
+<p class="note">En los 300 controles pareados hubo un falso positivo con la codificación habitual y ninguno con mayor detalle. Esta prueba cambia dos parámetros a la vez. El efecto observado en simulaciones no garantiza una mejora en grabaciones reales. Una nueva compresión no recupera información perdida.</p>
+</section>
+<section><div class="eyebrow">03 &nbsp; Interpretación</div><h2>Qué ocurre cerca de un tiempo de referencia</h2>
+<p class="muted">Los cortes son solo ejemplos de evaluación técnica. Para los intervalos se requiere que ambos extremos queden del mismo lado. El cruce interno incluye cálculos que la app oculta como cifra puntual.</p>
+<label for="limit">Corte de prueba<select id="limit"><option value="3">3 segundos</option><option value="2">2 segundos</option></select></label>
+<div id="classify" aria-live="polite"></div>
+<p class="muted">La sensibilidad y la especificidad describen solo los casos clasificados. Los rechazos y los intervalos que atraviesan el corte figuran como indeterminados. Una raya indica que falta denominador.</p>
+</section>
+<section><div class="eyebrow">04 &nbsp; Comparación entre motores</div><h2>Error y cobertura entre las 800 maniobras</h2>
+<div id="risk" class="scroll"></div>
+<p class="muted">Compare el resultado seleccionado con el cruce de esos mismos vídeos. La selección es experimental. El resto de las filas puede corresponder a vídeos diferentes.</p>
+</section>
+<section><div class="eyebrow">05 &nbsp; Prueba independiente de señal</div><h2>Cuando el ajuste crece al ver más vídeo</h2>
+<p>En 7.200 señales se contrastó el ajuste al 55 %, 77,5 % y 100 % de la duración visible. El aviso exige que las cuatro zonas respalden el cambio. Se evalúa por separado de la detección del dedo.</p>
+<div class="scroll" id="signals"></div>
+<p class="muted">Detectados se refiere a cruces adelantados al menos 0,30 s. El denominador incluye los casos que no admitieron la comprobación. Los avisos también pueden aparecer sin ese adelanto.</p>
+<p class="note">Con cambios de iluminación, el control a menudo impide comparar ventanas. La ausencia de aviso no garantiza que el T90 sea correcto.</p>
+</section>
+<footer>Capilar · 14 de diciembre de 2026 · Datos agregados de simulaciones. Este informe funciona sin conexión y no contiene vídeos ni datos personales.</footer>
+</main>
+<script>
+const data=@@DATOS@@
+const byId=id=>document.getElementById(id)
+const print=(key,html)=>{byId(key).innerHTML=html}
+const num=(x,d=2)=>x===''?'—':Number(x).toFixed(d).replace('.',',')
+const pct=x=>x===''?'—':num(100*x,1)+' %'
+const span=(a,b)=>a+' / '+b
+const table=(header,body)=>'<table><thead><tr>'+header.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const tile=(k,x,h)=>'<div class="tile"><small>'+k+'</small><strong>'+x+'</strong><small>'+h+'</small></div>'
+const recent=r=>r.lote==='prueba'&&r.version==='2.1.8'
+const complete=r=>r.registro==='completo'
+const full=data.tramos.filter(r=>recent(r)&&complete(r))
+const baseline=data.tramos.filter(r=>r.lote==='prueba'&&r.version==='2.1.7'&&complete(r))
+const now=full[0],before=baseline[0]
+const neg=data.controles.find(r=>recent(r)&&r.grupo==='todos')
+const oldneg=data.controles.find(r=>r.lote==='prueba'&&r.version==='2.1.7'&&r.grupo==='todos')
+const cut=data.tramos.find(r=>recent(r)&&r.registro==='corte')
+print('summary',tile('Con lectura',span(now.lecturas,now.total),'Antes '+before.lecturas+' · '+pct(now.cobertura)+' actual')+tile('Con cifra puntual',now.puntuales,'Antes '+before.puntuales+' · '+(now.lecturas-now.puntuales)+' solo intervalo')+tile('Falsos positivos',span(neg.fp,neg.n),'Antes '+oldneg.fp+' · límite superior '+pct(neg.superior95)))
+print('caution',now.puntuales_fuera+' de '+now.puntuales+' cifras puntuales superaron el margen de 0,15 s o el 5 %, el mayor de ambos. El tiempo simulado quedó fuera del intervalo en '+(now.lecturas-now.intervalos_cubren)+' de '+now.lecturas+' lecturas.')
+print('safety','En los '+cut.total+' vídeos cortados hubo '+cut.lecturas+' lecturas y '+cut.puntuales+' cifras puntuales. El límite superior en controles es binomial unilateral al 95 %.')
+print('bands',table(['T90 (s)','Total','Antes','Ahora','Puntuales','Sesgo (s)','EAM (s)'],full.slice(1).map((r,i)=>[r.tramo,r.total,baseline[i+1].lecturas,r.lecturas,r.puntuales,num(r.sesgo_s),num(r.mae_s)])))
+const reasons={}
+for(let r of data.motivos.filter(recent))reasons[r.motivo]=(reasons[r.motivo]||0)+Number(r.n)
+print('reasons',Object.entries(reasons).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([k,v])=>'<li><b>'+v+'</b> · '+k+'</li>').join(''))
+const pairs=data.codificacion.filter(r=>recent(r)&&complete(r))
+print('choice',pairs.map((r,i)=>'<option value="'+i+'">'+(i===0?'Todas las duraciones':r.tramo+' s')+'</option>').join(''))
+const bar=(label,v,max,txt,style)=>'<div class="line"><span>'+label+'</span><div class="track"><div class="bar '+style+'" style="width:'+Math.min(100,100*v/max)+'%"></div></div><span>'+txt+'</span></div>'
+function matched(){
+ const r=pairs[Number(byId('choice').value)]
+ const peak=Math.max(0.1,Number(r.mae_habitual_s),Number(r.mae_detalle_s))
+ const value=v=>v===''?'—':num(v)+' s'
+ print('matched','<div class="grid"><div class="chart"><h3>Lecturas entre '+r.total+' vídeos</h3>'+bar('Habitual',r.habitual,r.total,span(r.habitual,r.total),'')+bar('Detalle',r.detalle,r.total,span(r.detalle,r.total),'new')+'</div><div class="chart"><h3>EAM en los '+r.pares+' pares medibles</h3>'+bar('Habitual',r.mae_habitual_s,peak,value(r.mae_habitual_s),'')+bar('Detalle',r.mae_detalle_s,peak,value(r.mae_detalle_s),'new')+'</div></div><p class="muted">Con mayor detalle se ganaron '+r.nuevas+' lecturas y se perdieron '+r.perdidas+'. Los pares proceden de '+r.escenas+' escenas.</p><p class="muted">De las '+r.total+' maniobras, el cruce interno quedó dentro del margen en '+r.dentro_habitual+' con codificación habitual y en '+r.dentro_detalle+' con mayor detalle. Los rechazos no cuentan como aciertos.</p>')
+}
+function classify(){
+ const rows=data.cortes.filter(r=>recent(r)&&r.corte_s===byId('limit').value)
+ const titles=['Cruce interno','Intervalo completo','Solo puntuales']
+ print('classify','<p class="contrast">'+rows[0].lentos+' tiempos iguales o mayores al corte y '+rows[0].rapidos+' inferiores.</p><div class="scroll">'+table(['Método','Clasificados','Por debajo por error','Indeterminados','Sens.','Esp.'],rows.map((r,i)=>[titles[i],800-r.sin_lentos-r.sin_rapidos,r.fn,Number(r.sin_lentos)+Number(r.sin_rapidos),pct(r.sensibilidad_clasificados),pct(r.especificidad_clasificados)]))+'</div>')
+}
+const names=['Cruce interno','Asíntota libre','Meseta fija','Selección','Cruce en los mismos casos','Libre en los elegibles','Solo cifras puntuales']
+print('risk',table(['Resultado','Casos','Cobertura','EAM (s)','Error > 0,5 s'],data.riesgo.filter(r=>recent(r)&&r.familia==='todas').map((r,i)=>[names[i],r.n,pct(r.cobertura),num(r.mae_s),r.gt05])))
+const family={simple:'Simple',mixta:'Dos fases',potencia:'Potencia'}
+print('signals',table(['Señal','Luz','Con cruce','Evaluables','Avisos','Detectados'],data.senales.filter(r=>r.variante==='cuatro'&&r.luz!=='todas').map(r=>[family[r.familia],r.luz,r.cruces,r.evaluables,r.avisos,span(r.detecta_030,r.subestima_030)])))
+byId('choice').onchange=matched
+byId('limit').onchange=classify
+matched();classify()
+</script></body></html>

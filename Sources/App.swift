@@ -12,6 +12,30 @@ private func fmt(_ n: Double) -> String {
   String(format: "%.2f", n).replacingOccurrences(of: ".", with: ",")
 }
 
+private extension PointLimit {
+  var label:String {
+    switch self {
+    case .duration: return "Falta tiempo tras la retirada"
+    case .plateau: return "El color final aún no se estabiliza"
+    case .rest: return "El color final difiere del reposo"
+    case .fit: return "El ajuste de la curva es incierto"
+    case .disagreement: return "El cruce y el ajuste dan tiempos distintos"
+    case .variability: return "El cruce varía al repetir el cálculo"
+    case .alternative: return "Se necesitó una segunda referencia final"
+    case .repeated: return "Se repiten valores de color cerca del cruce"
+    case .spatial: return "El contraste varía entre zonas"
+    case .growing: return "El ajuste aumenta al incluir más vídeo"
+    case .optical: return "Varía la luz en la piel vecina"
+    case .missingReview: return "Falta una comprobación de la señal"
+    case .axis: return "El eje solo se distingue por contraste local"
+    case .spectrum: return "Se necesitó verificar el reflejo en cuatro zonas"
+    case .exposureSupport: return "Se necesitó compensar la exposición"
+    case .possibleGlare: return "Posible reflejo en varias zonas. Repite con luz difusa."
+    case .gradual: return "La retirada prolongó la oclusión"
+    }
+  }
+}
+
 @MainActor final class Study: ObservableObject {
   @Published var finger = true
   @Published var lightLevel = ReflectionLevel.pulp
@@ -118,11 +142,12 @@ private func fmt(_ n: Double) -> String {
     guard file.isFileURL else { return }
     clear()
     let id = ticket
+    let preparingPulp = pad
     url = file
     progress = 0
     worker = Task.detached(priority: .userInitiated) { [weak self] in
       do {
-        let clip = try Reader.read(file) { p in
+        let clip = try Reader.read(file, preparingPulp: preparingPulp) { p in
           Task { @MainActor [weak self] in
             if self?.ticket == id && self?.progress != nil { self?.progress = p }
           }
@@ -184,6 +209,8 @@ private func fmt(_ n: Double) -> String {
   }
   func calculate(_ point: CGPoint?, trackFrom: Double? = nil) {
     guard let clip, let url, !hiding, !(blind && point != nil) else { return }
+    // Un cambio a General o Contacto requiere sus propias rejillas.
+    if !pad && clip.traces.isEmpty { load(url); return }
     selecting = false
     customStart = trackFrom != nil
     calculation?.cancel()
@@ -337,16 +364,27 @@ struct Curve: View {
         ).font(
           .system(size: 16, weight: .semibold))
         Spacer()
-        Text(m.pulp != nil ? "Banda azul · 4 zonas   /   Tiempo en s" : m.contact ? "Desde la reaparición · segundos" : "Desde la liberación · segundos")
+        Text(m.pulp != nil ? "Azul · 4 zonas    Ámbar · intervalo (s)" : m.contact ? "Desde la reaparición · segundos" : "Desde la liberación · segundos")
           .foregroundStyle(mute)
       }
       GeometryReader { geo in
         let w = geo.size.width - 62
         let h = geo.size.height - 28
-        let duration = min(m.t.last! - m.clockStart, m.clockDuration * 1.32 + 0.3)
+        let duration = m.pulp != nil ? m.t.last! - m.clockStart : min(m.t.last! - m.clockStart, m.clockDuration * 1.32 + 0.3)
         let x: (Double) -> Double = { 40 + w * $0 / duration }
         let y: (Double) -> Double = { h * (1.1 - max(-0.08, min(1.1, $0 / 100))) / 1.18 }
         ZStack(alignment: .topLeading) {
+          if let q=m.quality {
+            let left=x(q.crossing.lower)
+            let right=x(min(duration,q.crossing.upper))
+            Rectangle().fill(Color.orange.opacity(0.15)).frame(width:max(0,right-left),height:h)
+              .offset(x:left)
+            if let t=q.stableFrom {
+              Rectangle().fill(teal.opacity(0.09)).frame(width:max(0,x(duration)-x(t)),height:h)
+                .offset(x:x(t))
+              Rectangle().fill(teal.opacity(0.65)).frame(width:1,height:h).offset(x:x(t))
+            }
+          }
           if m.pulp != nil, m.release > m.clockStart {
             let ww = max(0,x(m.release-m.clockStart)-40)
             Rectangle().fill(mute.opacity(0.10)).frame(width:ww,height:h).offset(x:40)
@@ -398,11 +436,12 @@ struct Content: View {
   @State var showBare = true
   @State var hover = false
   @State var guide = false
+  @State var comparing = false
   var header: some View {
     HStack(spacing: 11) {
       Image(systemName: "waveform.path.ecg.rectangle.fill").font(.system(size: 31)).foregroundStyle(
         teal)
-      Text("Capilar 2.1.5").font(.system(size: 23, weight: .bold, design: .rounded))
+      Text("Capilar 2.1.16").font(.system(size: 23, weight: .bold, design: .rounded))
       Divider().frame(height: 19).padding(.horizontal, 4)
       Picker("Modo", selection: $s.finger) {
         Text("Dedo sobre dedo").tag(true)
@@ -443,7 +482,7 @@ struct Content: View {
       VStack(spacing: 9) {
         Text("Tiempo de relleno capilar").font(.system(size: 30, weight: .semibold))
         Text(
-          s.pad ? "Muestra la huella y el primer pliegue. Separa los dedos sobre un fondo liso." : s.finger
+          s.pad ? "Muestra la huella y el pliegue. Graba 1–2 s de reposo y al menos 10 s tras soltar." : s.finger
             ? "Arrastra un video del dedo en reposo, la presión del operador y la retirada."
             : "Arrastra una toma fija con reposo, compresión y retorno del color."
         ).font(.system(size: 16))
@@ -494,10 +533,10 @@ struct Content: View {
         Array(
           [
             "Pulpejo analiza la cara de la huella. Puedes grabar en horizontal o vertical. Muestra la punta y el primer pliegue con los dedos separados. Usa un fondo liso que contraste con la piel.",
-            "Mantén la cámara quieta. Usa luz difusa y exposición fija. Evita los destellos en la piel. El dedo del operador puede estar descubierto o llevar guante. El pulpejo examinado debe quedar descubierto.",
-            "Incluye la retirada completa y varios segundos posteriores al retorno. Si es posible, graba también el color en reposo. El cálculo no exige una duración concreta de presión.",
-            "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. La franja gris precede al pico. La banda azul muestra el rango de cuatro zonas y la línea verde, el retorno conjunto.",
-            "El círculo verde sigue el pulpejo. El azul señala el control de luz. Descarta la lectura si cambia el sitio. El modo Pulpejo evita el marcado manual y no cambia de método al rechazar una toma.",
+            "Deja el pulpejo descubierto 1–2 s antes de la presión de tu protocolo. El operador puede llevar guante. Usa luz difusa y, si puedes, fija la exposición y el balance de blancos.",
+            "Tras soltar, graba al menos 10 s sin mover el dedo ni la cámara. Si a los 5 s sigue pálido, graba al menos 15 s tras soltar. Máximo total de 40 s. Parar pronto puede acortar el T90.",
+            "El reloj empieza al detectar la retirada y termina al 90 % del cambio de color. El inicio del movimiento puede diferir del cese de presión. Gris indica el tramo hasta el pico, azul las cuatro zonas, ámbar el intervalo técnico y el fondo verde la meseta observada.",
+            "El círculo verde sigue el pulpejo y el azul controla la luz. Descarta la lectura si cambia el sitio. Usa el archivo original de la cámara. Al comprimirlo se pueden repetir colores y alterar el tiempo. En Motores puedes revisar el cruce.",
             "En lectura ciega marca el pulpejo, el inicio de la retirada y el retorno visual antes de comparar. Los métodos anteriores conservan su propio inicio de medición.",
           ].enumerated()), id: \.offset
       ) { i, v in
@@ -667,7 +706,9 @@ struct Content: View {
       Text("Lectura visual").font(.headline)
       if let d = s.review.duration {
         Text(fmt(d) + " s").font(.headline.monospacedDigit())
-        if let m = s.result {
+        if s.result?.pulp != nil {
+          Text("T90 experimental disponible en Motores").foregroundStyle(mute)
+        } else if let m = s.result {
           Text("Diferencia del T90   " + fmt(m.clockDuration - d) + " s").foregroundStyle(mute)
         }
       } else {
@@ -695,16 +736,362 @@ struct Content: View {
     }
     return nil
   }
+  private func interval(_ band:TimeBand) -> String {
+    fmt(band.lower)+"–"+fmt(band.upper)+" s"
+  }
+  private func motorRow(_ title:String, _ detail:String, _ value:String, active:Bool) -> some View {
+    HStack(spacing:10) {
+      RoundedRectangle(cornerRadius:2).fill(active ? teal : mute.opacity(0.22)).frame(width:4,height:33)
+      VStack(alignment:.leading,spacing:3) {
+        Text(title).font(.system(size:13,weight:.semibold))
+        Text(detail).foregroundStyle(mute).font(.system(size:11))
+      }
+      Spacer(minLength:4)
+      Text(value).monospacedDigit().bold().foregroundStyle(active ? teal : ink)
+    }.accessibilityElement(children:.combine)
+  }
+
+  private func curveCard(_ check:CurveEvidence) -> some View {
+    let note:String
+    switch check.status {
+    case .support: note="El cruce coincide con los modelos que mejor predicen los bloques ocultos. Esta comprobación es experimental. Se conserva el intervalo."
+    case .unstable: note="Los tiempos, el tramo oculto o el color final impiden confirmar el cruce. Se conserva el intervalo."
+    case .optics: note="La luz, el reposo o las diferencias entre zonas limitan la comparación. Prueba con luz fija y el archivo original."
+    case .unclear: note="Los modelos de cola prolongada no muestran una ventaja suficiente para respaldar el cruce."
+    }
+    return VStack(alignment:.leading,spacing:6) {
+      Label("Forma de la recuperación",systemImage:"waveform.path.ecg").font(.headline)
+      Text("Menor error en bloques · "+check.family).bold()
+      Text("Error al predecir los bloques  "+fmt(100*check.rms)+" %")
+      Text("Error al predecir el final  "+fmt(100*check.late)+" %")
+      Text("Errores respecto a la amplitud del cambio de color.").font(.caption).foregroundStyle(mute)
+      Text(note).font(.callout)
+    }.frame(maxWidth:.infinity,alignment:.leading).fixedSize(horizontal:false,vertical:true)
+      .padding(11).background(paper,in:RoundedRectangle(cornerRadius:10))
+  }
+
+  private func colorSummary(_ value:ColorEnvelope.Output, _ m:Measurement) -> some View {
+    VStack(alignment:.leading,spacing:7) {
+      if value.light {
+        Label("Evolución del color · Posible reflejo fijo",systemImage:"sun.max").font(.headline)
+        Text("El modelo detectó cambios a lo largo del video parecidos a los de un reflejo. Este aviso puede aparecer aunque ninguna zona lo indique por separado.")
+      }
+      if let lo=value.lo,let hi=value.hi {
+        Text("Puede haber reflejos sin aviso. Un rango estrecho también puede dejar fuera el tiempo real.")
+          .font(.callout.bold()).fixedSize(horizontal:false,vertical:true)
+        DisclosureGroup {
+          VStack(alignment:.leading,spacing:6) {
+            Text(fmt(floor(100*lo)/100)+"–"+fmt(ceil(100*hi)/100)+" s")
+              .font(.title3.monospacedDigit().weight(.semibold))
+            Text("Estimación del error a partir de videos simulados. El T90 y su intervalo original se conservan.")
+              .font(.callout)
+            HStack {
+              Button("Límite inferior") {comparing=false;s.seek(m.clockStart+lo)}
+              if let end=m.t.last,m.clockStart+hi<=end {
+                Button("Límite superior") {comparing=false;s.seek(m.clockStart+hi)}
+              }
+            }.buttonStyle(.plain).foregroundStyle(teal).bold()
+          }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,5)
+        } label: {
+          Text("Rango experimental").font(.headline)
+        }.tint(teal)
+      }
+    }.fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,alignment:.leading)
+      .padding(11).background(paper,in:RoundedRectangle(cornerRadius:10))
+  }
+
+  func comparisonDetails(_ q:RecoveryQuality) -> some View {
+    let review=s.result?.motorReview
+    let engine=review?.engine ?? MotorReview.Engine.none
+    return VStack(alignment:.leading,spacing:11) {
+      VStack(alignment:.leading,spacing:4) {
+        Text("T90 desde la retirada").font(.system(size:19,weight:.bold,design:.rounded))
+        Text("El reloj comienza al retirar el dedo. El cruce es el momento en que el color recorre el 90 % del camino desde la máxima palidez visible hasta el color final estimado.").font(.callout).foregroundStyle(mute)
+      }
+      if let d=review,d.lightConflict,let local=d.endpoint,let result=s.result {
+        VStack(alignment:.leading,spacing:6) {
+          Label("Posible retraso por la luz",systemImage:"sun.max").font(.headline)
+          Text("El canal verde cruza antes y cambia el color de la piel vecina. Revisa ambos momentos y repite con exposición fija.")
+          HStack {
+            Button("Ver verde") {comparing=false;s.seek(result.clockStart+local.green)}
+            Button("Ver cruce") {comparing=false;s.seek(result.end)}
+          }.buttonStyle(.plain).foregroundStyle(teal).bold()
+        }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
+          .fixedSize(horizontal:false,vertical:true).background(Color.orange.opacity(0.12),in:RoundedRectangle(cornerRadius:10))
+      } else if let d=review,d.follow.state == .variable,q.reportPoint {
+        VStack(alignment:.leading,spacing:5) {
+          Label("Cambió la piel de control",systemImage:"sun.max").font(.headline)
+          Text(d.follow.state.title)
+          if q.restDifference == nil {
+            Text("Falta una referencia de reposo. Antes de presionar, muestra el pulpejo descubierto durante 1 a 2 s.")
+          }
+        }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
+          .fixedSize(horizontal:false,vertical:true).background(Color.orange.opacity(0.12),in:RoundedRectangle(cornerRadius:10))
+      } else if let d=review {
+        VStack(alignment:.leading,spacing:5) {
+          Text(engine == .none ? "Sin selección" : "Contraste · "+engine.title)
+            .font(.headline).foregroundStyle(ink)
+          Text(d.context == .confirmed ? "El cruce y el ajuste coinciden. La exactitud del tiempo sigue sin comprobarse." : d.context.message)
+        }.padding(12).frame(maxWidth:.infinity,alignment:.leading)
+          .background(engine == .none ? Color.orange.opacity(0.12) : teal.opacity(0.09),
+                      in:RoundedRectangle(cornerRadius:10))
+      }
+      if let finger=q.identity {
+        VStack(alignment:.leading,spacing:4) {
+          Text("Seguimiento del pulpejo").font(.headline)
+          Text(finger.linked ? "La posición coincide con la falange visible antes de la presión." :
+                               "Se siguió la punta desde el final. Falta un enlace claro con el reposo.")
+          if finger.neighbors>0 {
+            Text("Dedos vecinos al final  "+String(finger.neighbors))
+            if !finger.allChecked {Text("El vídeo no permite comprobar todos los dedos vecinos.")}
+          }
+        }.font(.callout).foregroundStyle(ink).fixedSize(horizontal:false,vertical:true)
+      }
+      if let votes=q.glareVotes {
+        Text(q.glareWarning
+          ? "Posible reflejo en \(votes) de 4 zonas. La luz puede imitar la recuperación. Repite con luz difusa."
+          : "Control por zonas · \(votes) de 4 con patrón de reflejo")
+          .font(.callout).foregroundStyle(q.glareWarning ? Color(red:0.60,green:0.27,blue:0.03) : mute)
+          .fixedSize(horizontal:false,vertical:true)
+      }
+      if let accepted=s.result?.halfSecondCandidate {
+        DisclosureGroup("Revisión experimental · 0,50 s") {
+          VStack(alignment:.leading,spacing:6) {
+            Text(accepted ? "T90 observado de "+fmt(q.crossing.value)+" s"
+                          : "Esta revisión solo admite el intervalo de "+fmt(q.crossing.lower)+"–"+fmt(q.crossing.upper)+" s")
+              .font(.headline.monospacedDigit())
+            if s.result?.localConsensus == true {
+              Text(LocalConsensus.explanation).font(.callout).fixedSize(horizontal:false,vertical:true)
+            } else if let evidence = s.result?.crossingEvidence {
+              Text(evidence.explanation).font(.callout).fixedSize(horizontal:false,vertical:true)
+            }
+            Text("Un reflejo puede simular una recuperación aunque las zonas coincidan. El objetivo de error inferior a 0,50 s se evaluó en simulaciones. Se desconoce el error de esta toma y se conserva el resultado principal.")
+          }.frame(maxWidth:.infinity,alignment:.leading).padding(.top,6)
+        }.tint(teal).fixedSize(horizontal:false,vertical:true).padding(11)
+          .background(paper,in:RoundedRectangle(cornerRadius:10))
+      }
+      if let m=s.result,let support=m.pointSupport {
+        VStack(alignment:.leading,spacing:6) {
+          Label(q.reportPoint ? "Cifra con revisión adicional" : "Comprobación experimental",
+                systemImage:"waveform.path.ecg").font(.headline)
+          Text(support.reason=="color_repetido" ?
+            "Algunos cuadros repiten el color. El modelo comparó la pausa con los cambios del verde y de las cuatro zonas." :
+            "La curva ajustada y el cruce difieren. El modelo revisó el color de las cuatro zonas, la retirada y la estabilidad.")
+          if !q.reportPoint {
+            DisclosureGroup("Ver cruce de investigación") {
+              Text(fmt(q.crossing.value)+" s · Se mantiene el intervalo como resultado principal.")
+                .frame(maxWidth:.infinity,alignment:.leading)
+            }.tint(teal)
+          }
+          Text("Entrenado con simulaciones. La precisión individual sigue sin comprobarse.").bold()
+        }.fixedSize(horizontal:false,vertical:true).padding(11).background(paper,in:RoundedRectangle(cornerRadius:10))
+      }
+      if !q.reportPoint && !q.limitations.isEmpty {
+        VStack(alignment:.leading,spacing:3) {
+          Text("Por qué se muestra un intervalo").font(.headline)
+          if let d=review,q.limitations.contains(.duration) {
+            Text("Hay "+fmt(d.followUp)+" s desde la retirada. El análisis necesitaba al menos "+fmt(d.needed)+" s para comprobar el final.")
+            Text("En la próxima toma graba 1–2 s antes de presionar y 10 s tras soltar. Si el color aún cambia a los 5 s, continúa hasta los 15 s.")
+          }
+          ForEach(q.limitations,id:\.rawValue) { limit in
+            Text("• "+limit.label).font(.callout).fixedSize(horizontal:false,vertical:true)
+          }
+        }.foregroundStyle(ink)
+      }
+      motorRow("Cruce observado","Referencia principal",q.reportPoint ? fmt(q.crossing.value)+" s" :
+          interval(q.crossing),active:engine == .crossing)
+      if q.reportPoint {Text("Rango del cruce  "+interval(q.crossing)).foregroundStyle(mute)}
+      if let m=s.result,let value=m.colorEstimate,value.light || value.lo != nil {
+        colorSummary(value,m)
+      }
+      if let shape=review?.curve {curveCard(shape)}
+      if q.reportPoint,!q.glareWarning,let updated=review?.refresh,let m=s.result {
+        // Mostrar la diferencia de las dos cifras visibles. El CSV conserva
+        // la diferencia calculada antes del redondeo.
+        let shift=((updated.value*100).rounded()-(q.crossing.value*100).rounded())/100
+        VStack(alignment:.leading,spacing:6) {
+          HStack {
+            Text("T90 entre cambios").font(.headline)
+            Spacer()
+            Text(fmt(updated.value)+" s").monospacedDigit().bold()
+          }
+          Text(shift==0 ? "Estimación experimental · Misma centésima" :
+                 "Estimación experimental · "+fmt(abs(shift))+(shift<0 ? " s antes" : " s después"))
+            .font(.callout).foregroundStyle(teal)
+          Text("Se interpoló el color de píxeles repetidos en \(updated.zones) de 4 zonas. Una pausa real puede parecer una repetición.")
+            .font(.caption).foregroundStyle(mute)
+          HStack(spacing:16) {
+            Button {comparing=false;s.seek(m.end)} label: {
+              Label("Ver observado",systemImage:"play.circle")
+            }
+            Button {comparing=false;s.seek(m.clockStart+updated.value)} label: {
+              Label("Ver estimación",systemImage:"play.circle")
+            }
+          }.buttonStyle(.plain).font(.callout.bold()).foregroundStyle(teal)
+        }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
+          .fixedSize(horizontal:false,vertical:true)
+          .background(paper,in:RoundedRectangle(cornerRadius:10))
+      }
+      if let f=q.fitted {
+        motorRow("Asíntota libre","Estima el color final",interval(f),active:engine == .free)
+      } else {
+        motorRow("Asíntota libre","Estima el color final","Sin ajuste",active:false)
+      }
+      if let a=review?.anchor {
+        motorRow("Meseta fija","Sensibilidad del cálculo",fmt(a.lower)+"–"+fmt(a.upper)+" s",
+                 active:engine == .anchored)
+      } else {
+        motorRow("Meseta fija","Necesita un final estable","Sin ajuste",active:false)
+      }
+      Divider()
+      if let d=review {
+        VStack(alignment:.leading,spacing:5) {
+          Text("Seguimiento tras soltar  "+fmt(d.followUp)+" s").bold()
+          if d.followUp+q.frame<d.needed && d.context != .short {
+            Text("También falta seguimiento. Graba 10–15 s tras soltar con el dedo y la cámara quietos.")
+          }
+          if d.follow.state == .variable {
+            Text("Variación del control  "+fmt(100*d.follow.opticalRange)+" % de la amplitud del pulpejo.")
+          }
+        }
+        VStack(alignment:.leading,spacing:5) {
+          HStack {
+            Image(systemName:"rectangle.stack")
+            Text("Tramo final").bold()
+            Spacer()
+            Text(d.follow.state == .unstable ? "Revisar" :
+                 d.follow.state == .consistent ? "Comparado" : "Sin comprobar")
+              .font(.caption.bold())
+          }
+          Text(d.follow.state.title)
+          if let spatial=d.spatial,spatial.sparse {
+            Text("Las cuatro zonas repitieron su color respecto al cuadro previo durante el "+fmt(100*spatial.repeated)+" % de la segunda mitad del trayecto al cruce. La racha más larga duró "+fmt(spatial.longest)+" s.")
+          }
+          if d.spatial?.state == .uneven && d.context != .uneven && d.context != .sectorAgreement {
+            Text("También se observó una diferencia de contraste entre zonas.")
+          }
+        }.padding(11).frame(maxWidth:.infinity,alignment:.leading)
+         .background(paper,in:RoundedRectangle(cornerRadius:10))
+        if let e=d.endpoint {
+          VStack(alignment:.leading,spacing:5) {
+            Label("Color cerca del 90 %",systemImage:"waveform.path").font(.headline)
+            if d.localStatus == .conflict {
+              Text("Discrepancia extrema. El color se repite y los canales se apartan del cruce. Comprueba el archivo original.").bold()
+            } else if d.localStatus == .limited {
+              Text("El control local no pudo confirmar el cruce. La compresión puede alterar el color.")
+            } else {
+              Text("El control local coincide con el cruce. Esto no garantiza la exactitud.")
+            }
+            Text("Mayor pausa de color  "+fmt(e.pause)+" s")
+            Text("Cambios antes y desde el cruce  \(e.before) y \(e.after)")
+            Text("Diferencia con el verde  "+fmt(abs(e.green-e.observed))+" s")
+            Text("Diferencia con la luminosidad  "+fmt(abs(e.luma-e.observed))+" s")
+            Text("Diferencia con el tramo inicial  "+fmt(abs(e.early-e.observed))+" s")
+            Text("Las diferencias se miden respecto al cruce observado. Los canales comparten imagen y pueden equivocarse juntos.")
+              .font(.caption).foregroundStyle(mute)
+          }.fixedSize(horizontal:false,vertical:true).padding(11).frame(maxWidth:.infinity,alignment:.leading)
+            .background(paper,in:RoundedRectangle(cornerRadius:10))
+        }
+        if let check=d.temporal {
+          VStack(alignment:.leading,spacing:5) {
+            Text("Cruce por bloques de tiempo").bold()
+            Text(check.supported ? "Los bloques respaldan el cruce observado." :
+              d.context == .endpointAgreement ? "Los bloques por sí solos no bastan. Se usó la comprobación local de color." :
+              "Los cambios entre bloques superan el margen técnico.")
+            Text("Mayor pausa de color  "+fmt(check.run)+" s")
+            Text("Variación al quitar cuadros  "+fmt(check.sampling)+" s")
+            Text("Variación entre zonas  "+fmt(check.sectors)+" s")
+            Text("Variación en el canal verde  "+fmt(check.green)+" s")
+            Text("Suma de control  "+fmt(check.total)+" s  ·  Margen  "+fmt(check.tolerance)+" s")
+            Text("La suma incluye el muestreo y la diferencia con el ajuste. No es un intervalo de confianza.")
+              .font(.caption)
+          }.fixedSize(horizontal:false,vertical:true)
+        }
+        if let diff=d.disagreement {
+          Text("Diferencia entre ajustes  "+fmt(diff)+" s")
+        }
+      }
+      if let r=q.restDifference {
+        Text("Diferencia con el reposo  "+fmt(100*abs(r))+" %")
+      } else {Text("Sin reposo comparable antes de la presión.")}
+      if let slope=q.slope {Text("Pendiente final  "+fmt(100*slope)+" %/s")}
+      if let f=q.fitted,engine == .free {
+        Text("Estimación experimental del ajuste libre  "+fmt(f.value)+" s")
+      } else if let a=review?.anchor,engine == .anchored {
+        Text("Estimación experimental con meseta fija  "+fmt(a.value)+" s")
+      }
+      Text("El CSV conserva los cálculos para revisión. Los rangos describen la sensibilidad del análisis y pueden excluir el tiempo real.")
+        .font(.system(size:12)).foregroundStyle(mute)
+    }.font(.system(size:13)).foregroundStyle(ink)
+      .frame(width:345,alignment:.leading).fixedSize(horizontal:false,vertical:true)
+      .padding(20).background(.white)
+  }
   func info(_ clip: Clip) -> some View {
-    VStack(alignment: .leading, spacing: 10) {
-      if let m=s.result,let detail=m.pulp,let span=m.shot {
-        Text("Pulpejo · desde la retirada").font(.headline).foregroundStyle(mint)
-        Text(fmt(m.clockDuration)+" s").font(.system(size:43,weight:.semibold,design:.rounded)).monospacedDigit()
+    VStack(alignment: .leading, spacing: s.result?.pulp != nil ? 7 : 10) {
+      if let m=s.result,let detail=m.pulp,let span=m.shot,let q=m.quality {
+        Text("Pulpejo · T90 desde la retirada").font(.headline).foregroundStyle(mint)
+        Text(m.pulpWindow.title ?? (q.state == .changing ? "Meseta no alcanzada" :
+             q.state == .uncertain ? "Meseta sin confirmar" :
+             q.reportPoint ? "Meseta observada" : "Precisión limitada"))
+          .font(.system(size:21,weight:.semibold,design:.rounded)).foregroundStyle(.yellow)
+          .lineLimit(1).minimumScaleFactor(0.8)
+        if q.glareWarning && m.colorEstimate?.light == true {
+          Text("Ambos controles detectan un posible reflejo. La cifra puede ser falsa. Repite con luz difusa.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.glareWarning {
+          Text("Posible reflejo. Repite con luz difusa.\nSolo para investigación.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if m.colorEstimate?.light == true {
+          Text("Posible reflejo fijo. Revisa el color en Ver T90 y motores.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if let note = m.pulpWindow.note {
+          Text(note).font(.callout).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.pointSupport != nil {
+          Text("Cifra con revisión adicional en simulaciones. Revisa el intervalo y los motores.")
+            .font(.callout).foregroundStyle(.yellow).fixedSize(horizontal:false,vertical:true)
+        } else if m.motorReview?.lightConflict == true {
+          Text("Posible retraso por la luz.\nFija la exposición y repite la toma.").font(.callout.bold())
+            .foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.motorReview?.follow.state == .variable {
+          Text("Cambió la piel de control.\nRepite la toma con luz fija.").font(.callout.bold())
+            .foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.motorReview?.localStatus == .conflict {
+          Text("Discrepancia extrema de color.\nSolo para investigación.")
+            .font(.callout.bold()).foregroundStyle(.orange).fixedSize(horizontal:false,vertical:true)
+        } else if q.reportPoint && m.motorReview?.localStatus == .limited {
+          Text("Cruce sin confirmación local.\nRevisa el original. Solo investigación.")
+            .font(.callout).foregroundStyle(.yellow).fixedSize(horizontal:false,vertical:true)
+        } else {
+          Text("El tiempo y su intervalo pueden ser imprecisos. Solo para investigación.")
+            .font(.callout).fixedSize(horizontal:false,vertical:true)
+        }
+        Button {comparing.toggle()} label: {
+          Label("Ver T90 y motores",systemImage:"waveform.path.ecg")
+            .frame(maxWidth:.infinity)
+        }.buttonStyle(.borderedProminent).tint(teal).controlSize(.large)
+         .popover(isPresented:$comparing) {
+           ViewThatFits(in:.vertical) {
+             comparisonDetails(q)
+             ScrollView {comparisonDetails(q)}
+           }.frame(width:385).frame(maxHeight:610)
+         }
+        Divider().background(.white.opacity(0.35))
+        Text("Posiciones en el vídeo · no son duraciones").font(.callout.bold()).foregroundStyle(mint)
+        if let start=q.stableFrom {
+          Button {s.seek(m.clockStart+start)} label: {
+            HStack {
+              Text("Color estable desde")
+              Spacer()
+              Text(fmt(m.clockStart+start)+" s").monospacedDigit()
+              Image(systemName:"arrow.up.right.circle")
+            }.foregroundStyle(mint)
+          }.buttonStyle(.plain)
+        }
         let moments=[m.clockStart,m.t[span.lowerBound],m.release,m.end]
         ForEach(0..<4,id: \.self) { i in
           Button {s.seek(moments[i])} label: {
             HStack {
-              Text(["Inicio de retirada","Pulpejo despejado","Pico visible","Retorno al 90 %"][i])
+              Text(["Inicio de retirada","Pulpejo despejado","Pico visible","Cruce observado (90 %)"][i])
               Spacer()
               Text(fmt(moments[i])+" s").monospacedDigit()
               Image(systemName:"arrow.up.right.circle").foregroundStyle(mint)
@@ -715,7 +1102,13 @@ struct Content: View {
         Text("Verde · pulpejo     Azul · control").font(.callout.bold()).foregroundStyle(mint)
         Text((detail.chromatic ? "4 zonas · G/R y verde · " : "4 cuadrantes · dispersión ")+fmt(m.spread)+" s").font(.callout)
           .help("Mediana de las diferencias absolutas entre el cruce del 90 % de cada zona y el cruce conjunto. El retorno se interpola entre dos cuadros visibles.")
-        Text((detail.flags.contains("apertura_segmentada") ? "La red confirmó el despeje. " : detail.flags.contains("mitades_segmentadas") ? "Se contrastaron lados opuestos. " : "")+(detail.hasRest ? "" : "Sin reposo inicial visible. ")+(detail.flags.contains("rojo_al_limite") ? "Rojo cerca del límite. " : "")+"El inicio del movimiento puede preceder al cese de presión.").font(.callout).foregroundStyle(.white.opacity(0.86)).fixedSize(horizontal:false,vertical:true)
+        Text((detail.flags.contains("rojo_al_limite") ? "Rojo al límite. " : "") +
+          (q.reportPoint && m.motorReview?.localStatus == .conflict ? "El color se repite y los canales difieren. No interpretes la cifra sin revisar la grabación." :
+           m.motorReview?.lightConflict == true ? "Revisa el verde y el cruce en Ver T90 y motores. Solo para investigación." :
+           m.motorReview?.follow.state == .variable && q.reportPoint ? "Revisa la zona azul antes de interpretar la cifra. Solo para investigación." :
+           m.motorReview?.context == .confirmed ? "El color se estabilizó. Comprueba que el círculo verde siga el mismo pulpejo." :
+           m.motorReview?.context.message ?? "La retirada puede preceder al cese de presión."))
+          .font(.callout).foregroundStyle(.white.opacity(0.86)).fixedSize(horizontal:false,vertical:true)
         Spacer(minLength:0)
         Button {s.export()} label: {
           Label("Exportar curva CSV",systemImage:"square.and.arrow.up").frame(maxWidth:.infinity)
@@ -988,7 +1381,7 @@ struct Content: View {
 @main struct CapilarApp: App {
   @StateObject var study = Study()
   var body: some Scene {
-    Window("Capilar 2.1.5", id: "main") {
+    Window("Capilar 2.1.16", id: "main") {
       Content(s: study).onOpenURL { study.load($0) }.onDisappear { study.clear() }
     }.defaultSize(width: 1040, height: 810).windowResizability(.contentMinSize)
       .commands {

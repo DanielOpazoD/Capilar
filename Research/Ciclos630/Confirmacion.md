@@ -1,0 +1,3 @@
+# Confirmación externa a la selección de reglas, dentro del mismo simulador
+
+En e630 y f630 ganó 633A entre los admisibles. 633B dio una cifra nueva en el control 8700155.6 con deriva de iluminación y se excluye. Antes de cambiar el lector se contrasta únicamente 633A con 629 en otras 1.536 familias h635, desde la semilla 9.300.000. Se mantiene el mismo generador, los tres escenarios pareados y el criterio fijado en 633. Se requiere superar a 629 en U2 promedio y pasar cada veto. Si falla, se conserva 629. No se hacen ajustes ni se prueban otros candidatos con h635. Se publican resultados separados.

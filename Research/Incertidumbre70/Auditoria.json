@@ -1,0 +1,92 @@
+{
+  "rows": 10656,
+  "unique": true,
+  "controls": 7296,
+  "newFP": 0,
+  "unchanged": 376,
+  "proposals": {
+    "357c74935722273d9bf54fe1": {
+      "center": 0.6069202077698914,
+      "shift": -8.881784197001252e-16,
+      "glove": true,
+      "fingers": 3,
+      "group": "examen",
+      "law": "pausa",
+      "added": false,
+      "pressure": 3.0
+    },
+    "8145a8bef3d50d30b5bd908f": {
+      "center": 1.0220511198419475,
+      "shift": -0.033333333333333215,
+      "glove": true,
+      "fingers": 2,
+      "group": "replica",
+      "law": "pausa",
+      "added": true,
+      "pressure": 10.0
+    },
+    "a55edcae6d9e3844edeceeb7": {
+      "center": 0.44843691793794027,
+      "shift": 0.0,
+      "glove": false,
+      "fingers": 2,
+      "group": "replica",
+      "law": "simple",
+      "added": false,
+      "pressure": 3.0
+    },
+    "5e1d54c99bcea90ce103b015": {
+      "center": 0.7691394880475603,
+      "shift": -4.440892098500626e-16,
+      "glove": false,
+      "fingers": 2,
+      "group": "replica",
+      "law": "simple",
+      "added": false,
+      "pressure": 1.5
+    }
+  },
+  "quality": {
+    "examen": {
+      "center": {
+        "n": 953,
+        "median": 0.8666596216582723,
+        "p95": 1.9598506637632236,
+        "max": 33.0317784064539
+      },
+      "moreThan5px": 15,
+      "start": {
+        "n": 953,
+        "median": 0.0,
+        "p95": 0.03333333333333366,
+        "max": 0.03333333333333499
+      },
+      "reasons": {
+        "tejido perdido": 1,
+        "previo gemelo": 1,
+        "reposo oculto": 6,
+        "previo activo": 1
+      }
+    },
+    "replica": {
+      "center": {
+        "n": 944,
+        "median": 0.9625146699263556,
+        "p95": 2.1113528014606664,
+        "max": 17.814446591937045
+      },
+      "moreThan5px": 7,
+      "start": {
+        "n": 944,
+        "median": 0.0,
+        "p95": 0.03333333333333366,
+        "max": 0.03333333333333499
+      },
+      "reasons": {
+        "previo gemelo": 1,
+        "retirada discordante": 11,
+        "tejido perdido": 5
+      }
+    }
+  }
+}

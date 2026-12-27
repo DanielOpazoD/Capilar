@@ -1,0 +1,2 @@
+# Segunda prueba, definida después de conocer el primer examen
+Se conservan exactamente los cortes de las variantes estricta y sensible selladas antes de la primera prueba. En 64 manos nuevas (31084001–032 y 31085001–032) se vuelve a medir todo. Para la ventana de 1,7–2,2 s se ensaya conservar cada cifra del lector corto 532 y añadir la variante sensible únicamente al abstenerse aquel. No se admite un solo falso positivo ni anticipo adicional. No sumar los resultados de ambos exámenes como si esta hipótesis se hubiera decidido antes del primero.

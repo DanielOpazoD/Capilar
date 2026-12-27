@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Capilar · Revisión local del movimiento</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#102f41;font:17px/1.48 system-ui}main{max-width:930px;margin:4vh auto;padding:20px;display:grid;grid-template-columns:minmax(240px,345px) 1fr;gap:36px}article{align-self:center}h1{font-size:clamp(1.85rem,4vw,2.7rem);line-height:1.08;letter-spacing:-.05em;margin:.4em 0}small,output{font-weight:650;color:#006861}figure{position:relative;margin:0;align-self:center;background:#173949;border-radius:17px;overflow:hidden}video{width:100%;display:block;aspect-ratio:9/16}svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}button{font:inherit;font-size:.88em;font-weight:600;padding:9px 12px;border-radius:8px;color:#124151;background:white;border:1px solid #bfd3d6;cursor:pointer}button[aria-pressed=true]{background:#026d62;color:white}nav{display:flex;flex-wrap:wrap;gap:6px}input{width:100%;accent-color:#006861}aside{padding:13px 17px;background:white;border-radius:12px;font-size:.9em}aside p{margin:.4em 0}.legend{font-size:.9em;display:flex;gap:15px;margin:.8em 0}b{font-variant-numeric:tabular-nums}
+@media(max-width:680px){main{display:flex;flex-direction:column;margin:0;gap:10px}figure{width:min(57vw,32vh)}article{width:100%}h1{font-size:1.6rem}p{font-size:15px}}
+</style><main><figure><video muted playsinline preload="auto" src="@@SOURCE@@"></video><svg viewBox="0 0 48 80" preserveAspectRatio="none"><g id="dots" visibility="hidden" stroke="#08263c" stroke-width=".28"><circle r="1.05" fill="#5ef6cb"/><rect width="1.8" height="1.8" fill="#ffbc4a"/></g></svg></figure>
+<article><small>CAPILAR 222 · REVISIÓN LOCAL</small><h1>¿Dónde aparece el pulpejo?</h1>
+<p id="intro"></p>
+<nav><button>Antes</button><button>Movimiento</button><button>Comparar centros</button><button id="play">Reproducir</button></nav>
+<p><input type="range" min="0" value="0" step=".001" aria-label="Instante de la grabación"><output></output></p>
+<div class="legend"><span><b style="color:#007368">●</b> Contorno y posición</span><span><b style="color:#b06400">■</b> Rastreador</span></div>
+<aside><b id="state"></b><p id="diag"></p><p>Los puntos representan dos estimaciones sobre la misma ventana. Solo aparecen entre 0,50 y 0,70 s después del movimiento. No siguen el dedo fuera de ese intervalo.</p></aside>
+<p><small>Uso de investigación · Sin cálculo de T90</small></p></article></main>
+<script>
+const D=@@VALUES@@,q=s=>document.querySelector(s),v=q('video'),s=q('input'),dots=q('#dots'),buttons=document.querySelectorAll('button'),times=[Math.max(0,D.start-.23),D.start,D.start+.58];
+const fmt=n=>n.toFixed(3).replace('.',',');
+q('#intro').textContent='El detector propone un movimiento a los '+fmt(D.start)+' s del video. Esa marca indica dónde revisar la retirada. El tiempo de relleno empieza a contar desde la retirada.';
+q('#state').textContent=D.supported?'Posible retirada con apoyo anatómico':'Identidad del pulpejo sin confirmar';
+q('#diag').textContent='Distancia entre centros de '+fmt(Math.hypot(D.shape[0]-D.model[0],D.shape[1]-D.model[1]))+' píxeles en la cuadrícula de 48 × 80. Dispersión del rastreador de '+fmt(D.spread)+' píxeles.';
+q('circle').setAttribute('cx',D.shape[0]+.5);q('circle').setAttribute('cy',D.shape[1]+.5);q('rect').setAttribute('x',D.model[0]-.4);q('rect').setAttribute('y',D.model[1]-.4);
+function show(){const t=v.currentTime;s.value=t;dots.setAttribute('visibility',t-D.start>=.50&&t-D.start<=.70?'visible':'hidden');q('output').textContent=fmt(t)+' s de '+fmt(v.duration)+' s';times.forEach((u,i)=>buttons[i].setAttribute('aria-pressed',Math.abs(u-t)<.012));q('#play').textContent=v.paused?'Reproducir':'Pausar'}
+function seek(t){v.pause();v.currentTime=t;show()}
+times.forEach((u,i)=>buttons[i].onclick=()=>seek(u));q('#play').onclick=()=>v.paused?v.play():v.pause();s.oninput=()=>seek(+s.value);
+v.onloadedmetadata=()=>{s.max=v.duration;seek(times[2])};v.ontimeupdate=v.onpause=v.onplay=show;v.onerror=()=>q('output').textContent='Abre este archivo con el video original en su ubicación inicial.';
+</script></html>

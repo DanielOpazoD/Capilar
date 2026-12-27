@@ -1,0 +1,106 @@
+{
+  "sources": {
+    "Plan.md": "1bd0105d6294a5fa616a425da99480e08dd421715c575d133d594741eb6961b8",
+    "Contrastes.md": "6c5ab7fd60973f1bbb04da46bf53c04d8bdbb066cba5a935524a3649b24101bb",
+    "RevisionB.md": "7b087e2a2630c30da72d2f2dd2b1ab1052d5a5dfb1cd9d3c170350c1dbd4fe5b",
+    "PoliticaA.json": "8f69d4c3fae9ce7599577cb7d14ca040fdafea779188e36142b346f054b6dc0b",
+    "seguridad70.py": "0886e49d537f3bfb74acbef2751d53d230273698510856ad60f7322f5172b892",
+    "pruebas70.py": "79bddf581a56778e3a5077019920c9db364df5b36019c1370e07f278041e893a",
+    "banco70.py": "1936d0bd7bee721fd553d235c5bce84b793d0926ee3cee2c2ad082ae845ad571",
+    "referencia70.py": "1c3ce65baeec94dd86e3c599aad70232ffdbd35a7d435fb4827a5c17d356fda0",
+    "extraer70.py": "55e7bb90fc278de4a86dbcdbd1cd1481158effc70a54cff657c6598d016c0bb6",
+    "entrenar70.py": "782bdc99673a9d77d978a0311d0f90c0ecab7f276944df6addfd779bf5ae0515",
+    "red70.py": "0e7f9762f58a2d60f51bfe956009308feca3b6a3f9ff6a5e836afa3f6d80de8b",
+    "paquete70.py": "0442790946878886419edbac9e457a78e0f4f8eed2106abd14f01f8e7e77d264",
+    "Entrenamiento.json": "33bcc8d9463a704315e9d1581dc4a3c21c2214a587bfa9a9eecc7ad779eed7f1",
+    "inferir70.py": "a295bd94138b310be03a957264533a89e6f7448d2d67db1b1c1020ce039c3daa",
+    "lotes70.py": "aed1cc88fa5f942e9c4a8ea4bc84a1dd187a24249a7f72b8fbc6e42a3ff76e71",
+    "bandas70.py": "010f3415a20e62fb42ff8a818424fa5aef29965b527ac9d1c109bdd09f5fab96",
+    "politica70.py": "ef565c0b263255b8866c51b28bc33dcca83d5adf6eb5de0dc75ff7308f97ae94",
+    "calibrar70.py": "dae33cbaa2fd092dc1680a3395aaf4442950d16f15b0a24d4fa05e95fbb748be",
+    "lector70.py": "d36052a436d642406b4fc06b961a2d133907956c4901d7927804066f151b2365",
+    "evaluar70.py": "4d1b724bb57a712b250ced4814dd1acf772cb25d7924478015a085f500dca529",
+    "margen70.py": "7391052ec85f91eae83cc88ea582a6061765f9882643324c932450ffeaff4e05",
+    "pesos/color0.npz": "abc69622b2f32ae70612a2d38a2bb672eec20e1fc461a0691dbb370558e7e547",
+    "pesos/color1.npz": "35ef4eaccb4a665438aef1bbddc08fbd26f09a50b6f1f790b79e8df4665d763e",
+    "pesos/color2.npz": "6af9714164ff738ccdda36baf7394508115966205725c1df6bf9f21d26c5a9cb"
+  },
+  "active": false,
+  "enabled": false,
+  "maximum": 2.0072677969932555,
+  "threshold": 2.25,
+  "calibration": {
+    "d": {
+      "hands": 144,
+      "fixed": 0.10420441130797067,
+      "double": 1.513859438103093,
+      "upper": 1.3613715881766937,
+      "count": 864
+    },
+    "g": {
+      "hands": 144,
+      "fixed": 1.8672058582305908,
+      "double": 1.4567174023816574,
+      "upper": 1.2839287144949878,
+      "count": 864
+    },
+    "t": {
+      "hands": 144,
+      "fixed": 1.9966519562663887,
+      "double": 1.1293278829297593,
+      "upper": 0.9680088620348042,
+      "count": 288
+    }
+  },
+  "tier": {
+    "d": {
+      "hands": 20,
+      "fixed": 0.0716288797557354,
+      "double": 0.9130909029500514,
+      "upper": 0.7231986288897325,
+      "count": 36
+    },
+    "g": {
+      "hands": 20,
+      "fixed": 1.6391002337137859,
+      "double": 1.6181682336918917,
+      "upper": 1.6181682336918917,
+      "count": 36
+    },
+    "t": {
+      "hands": 20,
+      "fixed": 1.2123655440223455,
+      "double": 0.9685481237030145,
+      "upper": 0.7397451166984135,
+      "count": 28
+    }
+  },
+  "fallback": false,
+  "checks": {
+    "69-ajuste": {
+      "valid": 3,
+      "hit": 3,
+      "fp": 0
+    },
+    "verifica": {
+      "valid": 3,
+      "hit": 3,
+      "fp": 0
+    },
+    "calibra": {
+      "valid": 5,
+      "hit": 4,
+      "fp": 0
+    },
+    "69-limites": {
+      "valid": 1,
+      "hit": 1,
+      "fp": 0
+    },
+    "seguro": {
+      "valid": 7,
+      "hit": 5,
+      "fp": 1
+    }
+  }
+}

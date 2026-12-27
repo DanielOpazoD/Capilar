@@ -1,0 +1,79 @@
+{
+ "n": 480,
+ "nWithT90": 192,
+ "nearSamples": 2768,
+ "particles": 1387,
+ "verification": {
+  "prior": {
+   "brierHorizon": 0.2404000006675723,
+   "rankedProbabilityScore": 0.15146624589179425,
+   "pIfCrossed": 0.42000001668930054,
+   "pIfAbsent": 0.42000001668930054
+  },
+  "withoutBias": {
+   "brierHorizon": 0.18587486951711918,
+   "rankedProbabilityScore": 0.1064116763170237,
+   "pIfCrossed": 0.74659341619163,
+   "pIfAbsent": 0.2497334162782939
+  },
+  "permuted": {
+   "brierHorizon": 0.3509793436731815,
+   "rankedProbabilityScore": 0.24253882196803156,
+   "pIfCrossed": 0.43189743116957563,
+   "pIfAbsent": 0.4310767331546141
+  },
+  "prefix": {
+   "0.5": {
+    "brierHorizon": 0.22288459259239587,
+    "rankedProbabilityScore": 0.14552845979148724,
+    "pIfCrossed": 0.4491598419845104,
+    "pIfAbsent": 0.37728755320939755
+   },
+   "2.0": {
+    "brierHorizon": 0.21155959915352723,
+    "rankedProbabilityScore": 0.11561506571499086,
+    "pIfCrossed": 0.47638912320447463,
+    "pIfAbsent": 0.36947308615263963
+   },
+   "4.0": {
+    "brierHorizon": 0.1858791804003483,
+    "rankedProbabilityScore": 0.08836268829977713,
+    "pIfCrossed": 0.5487869601462686,
+    "pIfAbsent": 0.332727306522429
+   },
+   "6.0": {
+    "brierHorizon": 0.17149726817284752,
+    "rankedProbabilityScore": 0.0801193539700666,
+    "pIfCrossed": 0.6182945607265916,
+    "pIfAbsent": 0.324428479704592
+   },
+   "8.0": {
+    "brierHorizon": 0.15258406336594113,
+    "rankedProbabilityScore": 0.0742662924140599,
+    "pIfCrossed": 0.6557250581871349,
+    "pIfAbsent": 0.2929770080890093
+   },
+   "9.75": {
+    "brierHorizon": 0.14384470684977455,
+    "rankedProbabilityScore": 0.07562875741796278,
+    "pIfCrossed": 0.6908157271988343,
+    "pIfAbsent": 0.2584645358017749
+   }
+  }
+ },
+ "rawDeficit": {
+  "mae": 0.07098089158535004,
+  "near": 0.04672892764210701
+ },
+ "filteredDeficit": {
+  "mae": 0.06396191567182541,
+  "near": 0.03115233965218067
+ },
+ "effectiveParticlesQuantiles": [
+  1.1769048333168037,
+  39.19900321960449,
+  169.53792266845704
+ ],
+ "trainingBankSha256": "78a61e508d0b31c83f478db114901e01b7cbdd30ca0be5d20869eec9150a163c",
+ "opticsSha256": "d8102636ac1cd0b80a0fd80727321f6cc20f8ba11043b3309ab726e15c08d504"
+}

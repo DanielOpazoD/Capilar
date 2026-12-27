@@ -1,0 +1,85 @@
+{
+  "cycle": 324,
+  "build": 0,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "e57777c3e627973e84209763c8300d8ac09da60ee6b52d7c5c1da2b24425af04",
+    "model": "c3d8bca5d29808cfdf5713eb4ab965234308a504629f66286d037cb89ef90505",
+    "input": "c90972fd2618c0f23591fe7cc8a5b8fff26e483f1b41475fb592781ce0398f19"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 298.040727,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 305.47214554203674,
+      "workerStartsFromRequest": [
+        29.083,
+        29.278
+      ],
+      "workerTrainingSeconds": [
+        262.874,
+        261.997
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 396.714092,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 410.622599999886,
+      "workerStartsFromRequest": [
+        39.577,
+        122.464
+      ],
+      "workerTrainingSeconds": [
+        264.39,
+        270.314
+      ]
+    }
+  ],
+  "networks": 8,
+  "peak": 4,
+  "overlapSeconds": 169.51096153259277,
+  "presentations": 3072000,
+  "steps": 24000,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.40393045176660003,
+  "usdWithWait": 0.4163374850580739,
+  "cumulativeWithWait": 0.4163374850580739,
+  "verified": true,
+  "buildTimes": {
+    "default": 0,
+    "fast": 0
+  },
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 1,
+      "accounts": 1
+    }
+  },
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "priorEstimateUSD": 31.74901283250496,
+  "seriesEstimateUSD": 32.16535031756303,
+  "usdPerSecond": 0.0002907,
+  "quartetPresentations": 192000
+}

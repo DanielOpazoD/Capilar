@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 148 · El efecto de la iluminación</title>
+<style>
+:root{--ink:#102f3c;--muted:#46616d;--teal:#006d62;--line:#d2e1e2;--mist:#f0f6f6;--amber:#a34415}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#f2f6f6;margin:0;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:20px 30px 28px}
+header,.brand,.flex,nav,.bar,.switch,.metrics,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.flex{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{font-size:18px;font-weight:720;letter-spacing:-.55px}
+.brand svg{border-radius:9px;background:var(--teal)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.8vw,40px);letter-spacing:-1.55px;line-height:1.13;margin:22px 0 8px}
+h2{font-size:21px;letter-spacing:-.65px;line-height:1.25}
+h3{font-size:15px;letter-spacing:-.2px}
+p,small,label,footer{color:var(--muted)}
+small,.small,label,footer{font-size:13px}
+small{display:block}
+strong,b{font-weight:680}
+a{color:var(--teal);text-underline-offset:3px}
+button,select{max-width:100%;background:white;border:1px solid #b9ced1;border-radius:9px;padding:9px 13px;font:610 14px system-ui;color:inherit;cursor:pointer}
+button:hover,select:hover{background:#eef8f7}
+button[aria-pressed=true],#run{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #42a4b1;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}
+input{accent-color:var(--teal)}
+nav{gap:5px;margin:20px 0 14px}
+nav button{flex:1}
+section{border:1px solid var(--line);background:white;border-radius:15px;padding:21px 23px;margin:14px 0}
+section>p{margin:9px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.metrics>div{background:white;border:1px solid var(--line);border-radius:11px;padding:11px 15px}
+.metrics b{display:block;font-size:26px;letter-spacing:-.8px;font-weight:695;line-height:1.3}
+.metrics>div:first-child{background:#e2f3ef;border-color:#c2e3db}
+.metrics .risk{background:#fff2e5}
+#sample{margin:9px 0 0}
+.work{display:grid;grid-template-columns:310px minmax(0,1fr);gap:23px;margin:17px 0 10px;align-items:center}
+.media{display:grid;gap:10px}
+.media button{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:12px;text-align:left;padding:7px;border-radius:12px;font-weight:500}
+.media button[aria-pressed=true]{background:#eff9f6;border-color:var(--teal);color:inherit;box-shadow:inset 0 0 0 1px var(--teal)}
+video{width:100%;height:142px;display:block;object-fit:contain;background:#132e3a;border-radius:7px;pointer-events:none}
+.media .letter{display:inline-flex;justify-content:center;align-items:center;width:22px;height:22px;font-weight:690;border-radius:6px;background:#e6eef0;margin-right:5px}
+.media [aria-pressed=true] .letter{background:var(--teal);color:white}
+.media b{display:block;font-size:15px;line-height:1.22;letter-spacing:-.3px;margin:6px 0}
+.media small{font-size:12px}
+.media .diff{display:block;font-size:21px;line-height:1.26;letter-spacing:-.7px;margin-top:10px}
+#meta{margin-top:4px}
+#pair{min-width:270px}
+#chart{display:block;width:100%;height:205px;cursor:crosshair;user-select:none;touch-action:pan-y;margin-top:4px}
+.switch{gap:7px}
+.switch select,.switch button{font-size:13px;padding:7px 9px}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.legend button{min-width:0;text-align:left;font:570 13px system-ui;padding:6px 8px;color:var(--muted);background:var(--mist);border:1px solid transparent;border-radius:7px}
+.legend button[aria-pressed=false]{opacity:.56;background:white;border-color:var(--line);text-decoration:line-through}
+.legend button:hover{border-color:#98b8b9}
+.legend b{color:var(--ink);display:block;font-size:17px;letter-spacing:-.35px}
+.legend i{display:inline-block;width:15px;border-top:3px solid var(--key);vertical-align:middle;margin-right:4px}
+.legend button:last-child i{border-top-style:dashed}
+#observed{margin-top:6px}
+.bar{background:var(--mist);gap:7px;padding:10px;border-radius:10px}
+.bar #run{width:111px}
+#seek{flex:1;min-width:95px;cursor:pointer;margin:0 4px;height:30px}
+#t{min-width:65px;font-weight:660;text-align:center}
+details{margin:12px 0 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+details p{margin:8px 0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.split article{border:1px solid var(--line);padding:14px;border-radius:10px}
+.split .flex{gap:4px;margin-top:7px;font-size:14px}
+.split small{margin-top:8px}
+.split strong{font-size:16px}
+.split .flex:last-of-type{border-top:1px solid var(--line);padding-top:9px;font-weight:700}
+.good{color:var(--teal)}
+.bad{color:var(--amber)}
+.scroll{overflow:auto;overscroll-behavior-x:contain;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
+th,td{padding:10px 9px;border-bottom:1px solid #e0ebec;white-space:nowrap}
+th{color:var(--muted);font-weight:580}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+#totals tr:last-child{font-weight:690;color:var(--teal)}
+#bins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:13px 0}
+#bins article{padding:12px 13px;border-radius:10px;background:var(--mist)}
+#bins .flex{margin-top:8px;font-size:13px}
+.track{display:flex;overflow:hidden;height:9px;background:#d8e4e8;border-radius:3px;margin:4px 0}
+.track i{background:var(--teal)}.track i+i{background:#d98236}
+#gapResult{margin:9px 0 0;font-size:14px}
+footer{margin-top:16px}
+@media(max-width:960px){
+ .work{grid-template-columns:251px minmax(0,1fr);gap:15px}.media button{grid-template-columns:87px minmax(0,1fr);gap:8px}
+ main{padding:16px 18px}section{padding:17px}.legend button{padding:5px 6px;font-size:12px}
+ .legend i{width:10px}.legend b{font-size:15px}.media b{font-size:14px}
+}
+@media(max-width:820px){
+ .work{grid-template-columns:minmax(0,1fr)}.media{grid-template-columns:1fr 1fr}.media button{grid-template-columns:98px minmax(0,1fr)}
+ .metrics b{font-size:23px}.metrics>div{padding:10px 12px}nav button{padding:10px 6px}
+ #bins{grid-template-columns:repeat(2,1fr)}#seek{order:-1;flex-basis:100%}
+}
+@media(max-width:630px){
+ main{padding:13px 10px}header{gap:5px}section{padding:14px}
+ h1{font-size:29px}h2{font-size:19px}small{font-size:12px}
+ .metrics{grid-template-columns:repeat(2,1fr);gap:6px}.metrics b{font-size:22px}
+ .metrics>div{padding:9px}.media{gap:7px}.media button{display:block;padding:6px}
+ video{height:132px}.media small{font-size:11.5px}.media b{font-size:13px}.media .diff{font-size:18px;margin-top:4px}
+ .media .letter{height:18px;width:18px;font-size:12px}
+ .legend{grid-template-columns:repeat(3,1fr);gap:4px}.legend button{padding:4px}.legend b{font-size:14px}
+ .work{gap:10px;margin-top:11px}#pair{min-width:0;width:100%}
+ button,select{font-size:13px;padding:9px 7px}nav button{padding:7px 3px;min-height:50px}
+ #chart{height:177px}.split{grid-template-columns:1fr}.split article{padding:10px}
+ .bar{gap:5px;padding:7px}.bar button{font-size:12px;padding:8px 5px}.bar #run{width:85px}
+ #t{min-width:46px;font-size:13px}#bins{gap:6px}#bins article{padding:9px}
+ #bins .flex{font-size:12px;gap:2px}#bins h3{font-size:14px}
+}
+@media(max-width:930px){
+ .scroll,.scroll table,.scroll tbody{display:block}
+ .scroll thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .scroll tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding:10px 0 13px;border-bottom:1px solid var(--line)}
+ .scroll tr:first-child{padding-top:0}
+ .scroll td{display:block;border-bottom:none;text-align:left;padding:0;font-size:15px;font-weight:610;white-space:normal}
+ .scroll td:first-child{grid-column:1/-1;font-size:16px;letter-spacing:-.35px}
+ #totals td:first-child::before{content:"Capilar "}
+ #totals tr:last-child{background:#edf8f5;padding:10px;border-radius:8px}
+ .scroll td:not(:first-child)::before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:500;display:block}
+}
+@media(min-width:530px) and (max-width:930px){
+ #totals tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path d="M5 25h6c6 0 5-15 13-15h7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>Capilar · 144–148</div>
+ <small>Videos simulados · Investigación sin validación clínica</small>
+</header>
+<h1>¿Cuánto cambia la lectura con la luz?</h1>
+<p>Compara cuatro reconstrucciones del color del pulpejo durante los 10 segundos que siguen al inicio de la retirada.</p>
+<nav id="banks" aria-label="Banco de evaluación"></nav>
+<div id="tiles" class="metrics" aria-label="Resultados de Capilar 148 en el banco completo"></div>
+<small id="sample"></small>
+
+<section>
+ <div class="flex">
+  <div><h2>Dos tomas de la misma mano</h2><small id="meta"></small></div>
+  <select id="pair" aria-label="Pareja de videos"></select>
+ </div>
+ <p id="identical" hidden><strong>El archivo de video es idéntico.</strong> En A el simulador cruzó el 90 % a los 6,01 s. En B se detuvo al 88,1 %. La compresión borró una diferencia máxima de un nivel de color sobre 255. Alterna A y B para comprobar qué cambia en la curva del simulador y qué puede observar el lector.</p>
+ <div class="work">
+  <div class="media" id="films" aria-label="Elige una toma para ver sus curvas"></div>
+  <div>
+   <div class="flex">
+    <h3 id="active"></h3>
+    <div class="switch">
+     <select id="mode" aria-label="Señal óptica">
+      <option value="recover">Recuperación</option>
+      <option value="deficit">Déficit restante</option>
+     </select>
+     <button id="zoom" aria-pressed="false">Ampliar el umbral</button>
+    </div>
+   </div>
+   <svg id="chart" role="img" aria-label="Señal estimada por cada red y trayectoria simulada"></svg>
+   <div id="legend" class="legend" aria-label="Mostrar u ocultar curvas"></div>
+   <small id="observed"></small>
+  </div>
+ </div>
+ <div class="bar">
+  <button id="run">Reproducir</button>
+  <input id="seek" type="range" min="0" max="300" value="0" step="1" aria-label="Fotograma desde la retirada simulada">
+  <output id="t" for="seek"></output>
+  <button id="jump">Ir al T90</button><button id="end">Ver final</button>
+ </div>
+ <details>
+  <summary>Cómo explorar las curvas</summary>
+  <p>Pulsa una toma para verla en el gráfico. Los dos videos avanzan juntos desde la retirada simulada. Puedes pulsar el gráfico para mover el cursor y las etiquetas para ocultar o recuperar curvas.</p>
+  <p>Las redes usan el mismo tejido. Una estima la iluminación desde el contorno del pulpejo (halo), otra desde la falange, otra desde el propio tejido sin referencia externa y la última dispone de ambas referencias. El desacuerdo expresa la diferencia absoluta entre halo y falange en puntos porcentuales. Pueden coincidir y equivocarse a la vez.</p>
+  <p>La recuperación equivale al 100 % menos el déficit de color. El umbral corresponde al 90 % de recuperación o 10 % de déficit. Puede haber valores fuera de 0–100 %. El botón «Ir al T90» avanza al primer fotograma en el cruce simulado o después de él. El círculo blanco señala ese cruce. El gráfico sitúa cada muestra en el centro de su ventana de 0,25 s. Los números usan la última ventana completa. La trayectoria simulada se reserva para evaluar el resultado.</p>
+ </details>
+</section>
+<section>
+ <h2>¿Se confirmó el cruce?</h2>
+ <div id="decisions" class="split"></div>
+ <small style="margin-top:11px">Se cuenta desde la retirada estimada. Para fechar el T90, el 148 exige evidencia de recuperación sostenida. Desde 8 s el lector agrupa la cifra entre 8 y 10 s. Los errores se calculan con el tiempo interno sin redondear.</small>
+</section>
+<section>
+ <div class="flex">
+  <h2>Resultado en el banco completo</h2>
+  <select id="band" aria-label="Tramo de T90 simulado">
+   <option value="all">Todas las duraciones</option>
+   <option value="slow">De 6 a menos de 8 s</option>
+   <option value="tail">Desde 8 s</option>
+  </select>
+ </div>
+ <div class="scroll">
+  <table><thead><tr><th>Lector</th><th>Cifras / cruces</th><th>Cobertura</th><th>Aciertos / cifras</th><th>Precisión</th><th>Error absoluto medio</th><th>Errores ≥1 s</th><th>Falsos del banco</th></tr></thead><tbody id="totals"></tbody></table>
+ </div>
+ <small id="safety"></small>
+ <details><summary>Cómo se cuentan los resultados</summary>
+  <p>La cobertura divide las cifras válidas por todas las recuperaciones simuladas, incluidas las tomas sin seguimiento. La precisión divide los aciertos con error absoluto menor de medio segundo por las cifras válidas. El error se calcula entre esas cifras. Son falsos los anuncios en controles o antes del cruce simulado. Las duraciones filtran las recuperaciones, mientras que el recuento de falsos conserva todo el banco.</p>
+  <p>Las parejas se escogieron para ilustrar aciertos, discrepancias y errores. Los resultados de las tablas usan todos los videos del banco indicado. <a id="csv" download>Descargar lecturas en CSV</a></p>
+ </details>
+</section>
+<section>
+ <h2>Rellenos lentos por medio segundo</h2>
+ <div id="bins"></div>
+ <small>Los números muestran aciertos, cifras válidas y recuperaciones simuladas. Las barras indican aciertos en verde, errores de al menos medio segundo en naranja y ausencia de cifra válida en gris.</small>
+</section>
+<section>
+ <div class="flex">
+  <h2>Error del color al final de la toma</h2>
+  <select id="subset" aria-label="Grupo para comparar las referencias"></select>
+ </div>
+ <div class="scroll">
+  <table><thead><tr><th>Referencia</th><th>Error absoluto medio</th><th>Incertidumbre estimada media</th></tr></thead><tbody id="levels"></tbody></table>
+ </div>
+ <p id="gapResult"></p>
+ <small>Promedio por video de las tres últimas ventanas, incluidos los rechazos con seguimiento y blanqueamiento. Cada rama estima su incertidumbre durante el entrenamiento. Esta escala no constituye un intervalo de confianza. El objetivo es el color simulado de cada ventana.</small>
+</section>
+<section id="replica">
+ <h2>Réplica independiente · 148-R</h2>
+ <p>En otras 96 manos, el 148-R conservó las 55 cifras del 148 y añadió ocho. Cada botón abre una toma desde la retirada. Los valores incluyen el error absoluto respecto al tiempo del simulador.</p>
+ <div id="more" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:9px"></div>
+ <p>El error medio de las 63 lecturas fue 0,195 s frente a 0,188 s con 148. Ambos dejaron los 384 controles sin cifra. Esta réplica usa casos nuevos y una regla posterior al examen general.</p>
+ <small>En la prueba adicional con deriva de luz aplicada a los datos del examen original, el 148 aceptó un control. El 148-R conserva las emisiones del 148 y no corrige ese riesgo. <a href="r148r/Resultado.json">Resultados de la réplica</a></small>
+</section>
+<footer>Investigación · <a href="README.md">Informe</a> · <a href="r149/Dictamen.json">Dictamen</a></footer>
+</main>
+<script>
+'use strict';
+const report=__DATA__;
+const $=id=>document.getElementById(id);
+const keys=['Halo','Falange','Tejido','Ambas','Simulado'];
+const colors=['#006d62','#b5490a','#7853ac','#166daa','#192f41'];
+const groupNames={all:'Todas las tomas evaluables',slow:'De 6 a menos de 8 s',controls:'Controles'};
+const letter=i=>i?'B':'A';
+const fmt=(v,n=2)=>v==null?'—':v.toFixed(n).replace('.',',');
+const pct=(v,n=1)=>v==null?'—':fmt(100*v,n)+' %';
+const ratio=(a,b)=>b?pct(a/b):'—';
+const sec=t=>t==null?'—':fmt(t)+' s';
+const points=v=>v==null?'—':fmt(100*v,1)+' pp';
+function cells(rows, columns) {
+ const headers=$(rows).closest('table').querySelectorAll('th');
+ return '<tr>'+columns.map((v,i)=>'<td data-label="'+headers[i].textContent+'">'+v+'</td>').join('')+'</tr>';
+}
+const span=(v,c)=>'<span class="'+c+'">'+v+'</span>';
+const labelTime=v=>v>=8?'8–10 s':sec(v);
+const text=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let bank,clips,side=0,frame=0,animation=null,geom,zoom=false;
+const visible=keys.map(()=>true);
+const timeAt=(r,j)=>.5+.25*j+r.shift;
+function recent(r){
+ let i=-1;
+ while(i<37&&timeAt(r,i+1)+.125<=frame/30+1e-7)i++;
+ return i;
+}
+function summary(){
+ const a=bank.bands.all.at(-1),v=bank.new[2];
+ const tile=(label,num,detail,warn=false)=>'<div class="'+(warn?'risk':'')+'"><small>'+label+'</small><b>'+num+'</b><small>'+detail+'</small></div>';
+ $('tiles').innerHTML=tile('Cobertura del 148',ratio(a.valid,a.positive),a.valid+' de '+a.positive+' cruces')+
+  tile('Precisión',ratio(a.hit,a.valid),a.hit+' de '+a.valid+' cifras')+
+  tile('Error absoluto medio',a.mae==null?'—':fmt(a.mae,3)+' s','En cifras válidas')+
+  tile('Falsos positivos',a.fp,v+' nuevos frente al 142',a.fp>0);
+ $('sample').textContent=bank.n+' videos simulados · '+bank.hands+' manos · '+a.controls+' controles · '+bank.missing+' sin seguimiento';
+ $('safety').textContent='Falsos del 148 que no emitió cada lector anterior. '+bank.new.map((v,j)=>v+' frente al '+report.readers[j]).join(' · ')+'.';
+ $('csv').href=bank.csv;
+ $('bins').innerHTML=bank.bins.map((rows,i)=>{
+   const lo=6+.5*i;
+   return '<article><h3>'+fmt(lo,1)+' a &lt;'+fmt(lo+.5,1)+' s</h3>'+rows.map((r,j)=>{
+     const bar=r.positive?'<div class="track"><i style="width:'+100*r.hit/r.positive+'%"></i><i style="width:'+100*(r.valid-r.hit)/r.positive+'%"></i></div>':'';
+     return '<div class="flex"><b>'+report.readers[j]+'</b><span>'+(r.positive?r.hit+' / '+r.valid+' / '+r.positive:'Sin casos')+'</span></div>'+bar;
+   }).join('')+'</article>';
+ }).join('');
+ $('subset').innerHTML=Object.keys(bank.groups).map(k=>'<option value="'+k+'">'+groupNames[k]+'</option>').join('');
+ $('band').value='all';
+ table(); optical();
+}
+function table(){
+ $('totals').innerHTML=bank.bands[$('band').value].map((r,i)=>{
+   const columns=[report.readers[i],r.valid+' / '+r.positive,ratio(r.valid,r.positive),r.hit+' / '+r.valid,ratio(r.hit,r.valid),r.mae==null?'—':fmt(r.mae,3)+' s',r.large,bank.bands.all[i].fp];
+   return cells('totals',columns);
+ }).join('');
+}
+function optical(){
+ const v=bank.groups[$('subset').value];
+ $('levels').innerHTML=v.mae.map((value,i)=>cells('levels',[['Halo','Falange','Tejido sin referencia externa','Ambas referencias'][i],points(value),points(v.uncertainty[i])])).join('');
+ $('gapResult').textContent='Diferencia absoluta media entre halo y falange de '+fmt(100*v.gap,2)+' puntos porcentuales (pp) en '+v.n+' videos.';
+}
+function results(){
+ const explain=r=>{
+   if(r.state==='silent')return span('Sin cifra','');
+   const a=labelTime(r.value);
+   if(r.state==='early')return span(a+' · Anuncio prematuro','bad');
+   if(r.state==='false')return span(a+' · Falso positivo','bad');
+   return span(a+' · Error '+fmt(r.error,3)+' s',r.state==='hit'?'good':'bad');
+ };
+ $('decisions').innerHTML=clips.map((r,i)=>{
+  const value=r.blank?'Sin blanqueamiento':r.ref==null?'Sin cruce':sec(r.ref);
+  return '<article><h3>'+letter(i)+' · '+r.name+'</h3><div class="flex">T90 simulado<strong>'+value+'</strong></div>'+
+   r.readings.map((x,j)=>'<div class="flex">Capilar '+report.readers[j]+explain(x)+'</div>').join('')+
+   '<small>'+text(r.reason)+'</small></article>';
+ }).join('');
+}
+function valueAt(v){
+ return $('mode').value==='recover'?1-v:v;
+}
+function draw(){
+ if(!clips)return;
+ const svg=$('chart'),w=svg.clientWidth,h=svg.clientHeight;
+ if(w<100)return;
+ const r=clips[side],raw=[...r.deficit,r.target];
+ const recovery=$('mode').value==='recover';
+ const T=recovery ? .9 : .1;
+ $('active').textContent='Toma '+letter(side)+' · '+r.name;
+ $('jump').disabled=r.ref==null;
+ $('jump').title=r.ref==null?'La toma no tiene cruce simulado':'Ir al cruce simulado de la toma '+letter(side);
+ const series=raw.map(a=>a?.map(valueAt));
+ if(!series.some((a,i)=>a&&visible[i]))visible[0]=true;
+ const values=series.flat().filter(Number.isFinite);
+ const step=zoom ? .1 : .25;
+ const hi=zoom?T+.15:Math.max(1,Math.ceil(Math.max(...values)*4-1e-6)/4);
+ const lo=zoom?T-.15:Math.min(0,Math.floor(Math.min(...values)*4+1e-6)/4);
+ const left=46,right=w-18,top=13,bottom=h-24;
+ const X=t=>left+(right-left)*t/10;
+ const Y=v=>top+(bottom-top)*(hi-v)/(hi-lo);
+ geom={left,right,X,Y,lo,hi};
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const line=(x,y,a,b,stroke='#dce8e9',attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+stroke+'" '+attr+'/>';
+ const label=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" fill="#46616d" font-size="11" text-anchor="'+align+'">'+t+'</text>';
+ let art='<defs><clipPath id="plot"><rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bottom-top)+'"/></clipPath></defs>';
+ for(let y=lo;y<=hi+.0001;y+=step){
+   art+=line(left,Y(y),right,Y(y))+label(left-7,Y(y)+4,Math.round(100*y)+' %','end');
+ }
+ for(let x=0;x<=10;x+=2)art+=label(X(x),h-5,x+' s');
+ art+=line(left,Y(T),right,Y(T),'#8d7352','stroke-dasharray="4 4"');
+ const markX=right-43,markY=Y(T)+(recovery&&!zoom?5:-18);
+ art+='<g clip-path="url(#plot)">';
+ for(const i of [2,3,0,1,4]){
+   if(!series[i]||!visible[i])continue;
+   const points=series[i].map((v,j)=>X(timeAt(r,j))+','+Y(v)).join(' ');
+   art+='<polyline class="trace" points="'+points+'" fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===2||i===3?1.8:2.4)+'" stroke-linecap="round" stroke-linejoin="round" '+(i===4?'stroke-dasharray="7 5"':'')+'/>';
+ }
+ art+='</g>';
+ art+='<rect x="'+markX+'" y="'+markY+'" width="42" height="16" rx="4" fill="#f6efe4"/>'+label(markX+21,markY+12,pct(T,0));
+ if(r.ref!=null&&visible[4])art+='<circle cx="'+X(r.ref)+'" cy="'+Y(T)+'" fill="white" stroke="#192f41" stroke-width="1.8" r="5"/>';
+ art+=line(0,top,0,bottom,'#213e4d','id="cursor" stroke-width="1.4"');
+ art+=series.map((a,i)=>'<circle id="dot'+i+'" fill="'+colors[i]+'" stroke="white" stroke-width="1.5" r="4.3"/>').join('');
+ svg.innerHTML=art;
+ document.querySelectorAll('#legend button').forEach((button,i)=>{
+   button.setAttribute('aria-pressed',String(visible[i]&&!!series[i]));
+   button.disabled=!series[i];
+ });
+ update();
+}
+function update(){
+ if(!geom)return;
+ const {X,Y,lo,hi}=geom;
+ const r=clips[side],i=recent(r);
+ const now=frame/30;
+ for(const k of ['x1','x2'])$('cursor').setAttribute(k,X(now));
+ clips.forEach((c,k)=>{
+   const n=recent(c);
+   $('delta'+k).textContent=n<0?'—':points(Math.abs(c.deficit[0][n]-c.deficit[1][n]));
+ });
+ for(const [k,a] of [...r.deficit,r.target].entries()){
+   const v=a&&i>=0?valueAt(a[i]):null;
+   const dot=$('dot'+k);
+   $('val'+k).textContent=pct(v);
+   const shown=v!=null&&visible[k]&&v>=lo&&v<=hi;
+   dot.setAttribute('visibility',shown?'visible':'hidden');
+   if(shown){
+     dot.setAttribute('cx',X(timeAt(r,i)));
+     dot.setAttribute('cy',Y(v));
+   }
+ }
+ $('observed').textContent=(i<0?'Esperando la primera ventana':('Muestra de '+sec(timeAt(r,i))+' · Ventana hasta '+sec(timeAt(r,i)+.125)))+(r.blank?' · Sin trayectoria de recuperación':'');
+}
+function pause(){
+ cancelAnimationFrame(animation);animation=null;
+ $('run').textContent='Reproducir';
+}
+function seek(f){
+ frame=Math.max(0,Math.min(300,Math.round(f)));
+ $('seek').value=frame;
+ $('seek').setAttribute('aria-valuetext',sec(frame/30)+' desde la retirada');
+ $('t').textContent=sec(frame/30);
+ document.querySelectorAll('#films video').forEach((v,i)=>{
+   if(v.readyState>=1)v.currentTime=clips[i].zero+frame/30;
+ });
+ update();
+}
+function focusClip(i){
+ side=i;
+ document.querySelectorAll('#films button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+ draw();
+}
+function pair(){
+ pause();geom=null;
+ clips=bank.scenes[+$('pair').value].clips;
+ $('identical').hidden=clips[0].seed!==6900052||clips[0].target===null||bank.scenes[+$('pair').value].name!=='Mismo MP4, dos desenlaces';
+ const first=clips[0];
+ $('meta').textContent='Mano '+first.seed+' · '+(first.glove?'Con guante':'Sin guante')+' · Elige A o B para ver sus curvas';
+ $('films').innerHTML=clips.map((r,j)=>
+  '<button aria-label="Ver curvas de '+letter(j)+' · '+r.name+'"><video preload="auto" muted playsinline aria-hidden="true" src="'+r.file+'"></video>'+
+  '<span><b><span class="letter">'+letter(j)+'</span>'+r.name+'</b><strong class="diff" id="delta'+j+'"></strong><small>Desacuerdo entre halo y falange</small></span></button>'
+ ).join('');
+ document.querySelectorAll('#films button').forEach((btn,i)=>{
+  btn.onclick=()=>focusClip(i);
+  const v=btn.querySelector('video');
+  v.onloadedmetadata=()=>{v.currentTime=clips[i].zero+frame/30};
+ });
+ results();
+ seek(first.ref==null?300:Math.ceil(30*first.ref));
+ focusClip(0);
+}
+function choose(i){
+ bank=report.tests[i];
+ document.querySelectorAll('nav button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+ $('pair').innerHTML=bank.scenes.map((s,j)=>'<option value="'+j+'">'+String(j+1).padStart(2,'0')+' · '+s.name+'</option>').join('');
+ summary();pair();
+}
+$('banks').innerHTML=report.tests.map(d=>'<button>'+d.label+'</button>').join('');
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>choose(i));
+$('legend').innerHTML=keys.map((name,i)=>'<button style="--key:'+colors[i]+'" aria-label="Mostrar '+name+'"><i></i>'+name+'<b id="val'+i+'"></b></button>').join('');
+document.querySelectorAll('#legend button').forEach((btn,i)=>{
+ btn.onclick=()=>{
+   if(visible[i]&&visible.filter((v,j)=>v&&!(j===4&&clips[side].blank)).length===1)return;
+   visible[i]=!visible[i];draw();
+ };
+});
+$('mode').onchange=draw;
+$('zoom').onclick=()=>{
+ zoom=!zoom;
+ $('zoom').setAttribute('aria-pressed',String(zoom));
+ $('zoom').textContent=zoom?'Escala completa':'Ampliar el umbral';
+ draw();
+};
+$('pair').onchange=pair;
+$('band').onchange=table;
+$('subset').onchange=optical;
+$('seek').oninput=()=>{pause();seek(+$('seek').value)};
+$('jump').onclick=()=>{pause();seek(Math.ceil(30*clips[side].ref))};
+$('end').onclick=()=>{pause();seek(300)};
+$('chart').onclick=e=>{
+ pause();
+ const {left,right}=geom;
+ seek(300*(e.clientX-$('chart').getBoundingClientRect().left-left)/(right-left));
+};
+$('run').onclick=()=>{
+ if(animation!==null)return pause();
+ if(frame===300)seek(0);
+ const start=performance.now(),first=frame;
+ $('run').textContent='Pausar';
+ function tick(t){
+   const k=first+Math.floor(.03*(t-start));
+   if(k!==frame)seek(k);
+   if(k>=300)return pause();
+   animation=requestAnimationFrame(tick);
+ }
+ animation=requestAnimationFrame(tick);
+};
+choose(0);
+new ResizeObserver(draw).observe($('chart'));
+document.getElementById("more").innerHTML=report.rescues.map((r,i)=>{
+ const num=v=>v.toFixed(3).replace(".",",");
+ const condition=["Sin intervención","Foco","Movimiento","Ambos"][r.slot/2];
+ return '<article><a style="font-weight:650" href="'+r.path+'#t='+r.start+'" target="_blank">▶ Toma '+(i+1)+' · '+condition+'</a><small>Mano '+r.hand+'</small><p>Simulado '+num(r.truth)+' s<br>Lectura '+num(r.t)+' s<br><b>Error '+num(Math.abs(r.truth-r.t))+' s</b></p></article>'
+}).join('');
+</script>
+</body>
+</html>

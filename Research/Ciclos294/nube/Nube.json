@@ -1,0 +1,94 @@
+{
+  "cycle": 294,
+  "build": 2060.988151,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "4850c89162d9ed2a34249690bbe1eae7d27f28df1102119e9c8ceedf881f3400",
+    "model": "5fdb44e666aee725c3d19e4248ed628c85d77fb009124944d37f2c6af8f12512",
+    "input": "60f5e72fef74f073880de64d09586d5677955d9fb8e443b6427d5b56b4ea290d"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 128.02503,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 264.6562729580328,
+      "workerStartsFromRequest": [
+        156.445,
+        159.238
+      ],
+      "workerTrainingSeconds": [
+        92.781,
+        92.256
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 195.658719,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 359.3054077923298,
+      "workerStartsFromRequest": [
+        213.326,
+        245.325
+      ],
+      "workerTrainingSeconds": [
+        89.678,
+        99.677
+      ]
+    }
+  ],
+  "networks": 8,
+  "peak": 4,
+  "overlapSeconds": 4.678503751754761,
+  "presentations": 2457600,
+  "steps": 25600,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.5287153238886,
+  "usdWithWait": 0.7032969134082608,
+  "verified": true,
+  "buildTimes": {
+    "default": 1220.820794,
+    "fast": 840.167357
+  },
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "extraArtifactRole": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 2,
+      "registry": 1,
+      "accounts": 2
+    }
+  },
+  "priorEstimateUSD": 30.225888649556865,
+  "seriesEstimateUSD": 30.929185562965124,
+  "buildOutcome": [
+    "TIMEOUT",
+    "CANCELLED"
+  ],
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "usdPerMinute": {
+    "e2-medium-conservative": 0.006,
+    "e2-highcpu-8": 0.0156,
+    "L4and4CPU16GiB": 0.017442000000000003
+  },
+  "roundWithWait": 0.7032969134082608
+}

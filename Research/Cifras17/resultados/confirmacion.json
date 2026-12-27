@@ -1,0 +1,6201 @@
+{
+  "decision": {
+    "modo": "comparacion",
+    "vias": {
+      "cruce_y_ajuste": {
+        "n": 7,
+        "aciertos": 7,
+        "ic95": [
+          0.5903836027749966,
+          1.0
+        ],
+        "vetos": 0,
+        "series": [
+          "largas",
+          "lenta",
+          "prueba"
+        ],
+        "replicada": true,
+        "admitida": true
+      },
+      "color_repetido": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "vetos": 0,
+        "series": [
+          "largas",
+          "lenta"
+        ],
+        "replicada": true,
+        "admitida": true
+      }
+    },
+    "criterios": {
+      "inicial": true,
+      "confirmacion": false,
+      "aumento_general": false,
+      "error_general": true,
+      "error_total": true,
+      "controles_y_cortes": true
+    },
+    "comparacion_larga": true,
+    "cero_puntos_absolutos": false
+  },
+  "paridad_swift": {
+    "prueba": 200,
+    "replica": 230,
+    "cierre": 196,
+    "largas": 200,
+    "campo_a": 194,
+    "campo_b": 217,
+    "guia": 265,
+    "lenta": 194,
+    "breve": 38,
+    "prolongada": 59,
+    "reposo": 71
+  },
+  "resultados": {
+    "inicial": {
+      "completos": 1680,
+      "lecturas": 715,
+      "antes": {
+        "n": 75,
+        "aciertos": 65,
+        "ic95": [
+          0.7684335581029383,
+          0.9341661663210497
+        ],
+        "eam": 0.22746377849066957,
+        "mediana": 0.1560023074122272
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 75,
+        "aciertos": 65,
+        "ic95": [
+          0.7684335581029383,
+          0.9341661663210497
+        ],
+        "eam": 0.22746377849066957,
+        "mediana": 0.1560023074122272
+      },
+      "control": {
+        "n": 840,
+        "lecturas": 4,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 280,
+        "lecturas": 107,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "confirmacion": {
+      "completos": 1200,
+      "lecturas": 527,
+      "antes": {
+        "n": 58,
+        "aciertos": 46,
+        "ic95": [
+          0.6664823652145677,
+          0.8882645783960563
+        ],
+        "eam": 0.2476030365989362,
+        "mediana": 0.14546303694660745
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 58,
+        "aciertos": 46,
+        "ic95": [
+          0.6664823652145677,
+          0.8882645783960563
+        ],
+        "eam": 0.2476030365989362,
+        "mediana": 0.14546303694660745
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 75,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "todas": {
+      "completos": 2880,
+      "lecturas": 1242,
+      "antes": {
+        "n": 133,
+        "aciertos": 111,
+        "ic95": [
+          0.7603412097772168,
+          0.8933367607306972
+        ],
+        "eam": 0.23624631210179337,
+        "mediana": 0.15041255120417407
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 133,
+        "aciertos": 111,
+        "ic95": [
+          0.7603412097772168,
+          0.8933367607306972
+        ],
+        "eam": 0.23624631210179337,
+        "mediana": 0.15041255120417407
+      },
+      "control": {
+        "n": 1440,
+        "lecturas": 7,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 480,
+        "lecturas": 182,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales": {
+      "completos": 2400,
+      "lecturas": 901,
+      "antes": {
+        "n": 66,
+        "aciertos": 52,
+        "ic95": [
+          0.6697885403521799,
+          0.8788980677448571
+        ],
+        "eam": 0.28031124824811376,
+        "mediana": 0.10961812859259168
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 66,
+        "aciertos": 52,
+        "ic95": [
+          0.6697885403521799,
+          0.8788980677448571
+        ],
+        "eam": 0.28031124824811376,
+        "mediana": 0.10961812859259168
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 400,
+        "lecturas": 131,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_iniciales": {
+      "completos": 1440,
+      "lecturas": 541,
+      "antes": {
+        "n": 36,
+        "aciertos": 30,
+        "ic95": [
+          0.671884067957082,
+          0.9362798663916143
+        ],
+        "eam": 0.26767462952714693,
+        "mediana": 0.11701866448705767
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 36,
+        "aciertos": 30,
+        "ic95": [
+          0.671884067957082,
+          0.9362798663916143
+        ],
+        "eam": 0.26767462952714693,
+        "mediana": 0.11701866448705767
+      },
+      "control": {
+        "n": 720,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 240,
+        "lecturas": 82,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_confirmacion": {
+      "completos": 960,
+      "lecturas": 360,
+      "antes": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "control": {
+        "n": 480,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 160,
+        "lecturas": 49,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "ambas_largas": {
+      "completos": 480,
+      "lecturas": 341,
+      "antes": {
+        "n": 67,
+        "aciertos": 59,
+        "ic95": [
+          0.7782148615600573,
+          0.947015194056839
+        ],
+        "eam": 0.19283906156959713,
+        "mediana": 0.16861743873207757
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 59,
+        "ic95": [
+          0.7782148615600573,
+          0.947015194056839
+        ],
+        "eam": 0.19283906156959713,
+        "mediana": 0.16861743873207757
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 51,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prueba": {
+      "completos": 480,
+      "lecturas": 169,
+      "antes": {
+        "n": 15,
+        "aciertos": 12,
+        "ic95": [
+          0.5191088661931469,
+          0.9566879948941633
+        ],
+        "eam": 0.3020049581908702,
+        "mediana": 0.09454290530526155
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 15,
+        "aciertos": 12,
+        "ic95": [
+          0.5191088661931469,
+          0.9566879948941633
+        ],
+        "eam": 0.3020049581908702,
+        "mediana": 0.09454290530526155
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "replica": {
+      "completos": 480,
+      "lecturas": 201,
+      "antes": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "cierre": {
+      "completos": 480,
+      "lecturas": 171,
+      "antes": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "largas": {
+      "completos": 240,
+      "lecturas": 174,
+      "antes": {
+        "n": 39,
+        "aciertos": 35,
+        "ic95": [
+          0.7577902730493822,
+          0.9713398948739037
+        ],
+        "eam": 0.19034606984161354,
+        "mediana": 0.15688422971941218
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 39,
+        "aciertos": 35,
+        "ic95": [
+          0.7577902730493822,
+          0.9713398948739037
+        ],
+        "eam": 0.19034606984161354,
+        "mediana": 0.15688422971941218
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_a": {
+      "completos": 480,
+      "lecturas": 168,
+      "antes": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_b": {
+      "completos": 480,
+      "lecturas": 192,
+      "antes": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guia": {
+      "completos": 480,
+      "lecturas": 229,
+      "antes": {
+        "n": 27,
+        "aciertos": 23,
+        "ic95": [
+          0.6626891359757556,
+          0.9581126035262327
+        ],
+        "eam": 0.14849009554909448,
+        "mediana": 0.10742324738077169
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 27,
+        "aciertos": 23,
+        "ic95": [
+          0.6626891359757556,
+          0.9581126035262327
+        ],
+        "eam": 0.14849009554909448,
+        "mediana": 0.10742324738077169
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 34,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "lenta": {
+      "completos": 240,
+      "lecturas": 167,
+      "antes": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.19631144290500285,
+        "mediana": 0.17325620851162515
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.19631144290500285,
+        "mediana": 0.17325620851162515
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 26,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 32,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve_rapidas": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada": {
+      "completos": 96,
+      "lecturas": 59,
+      "antes": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada_rapidas": {
+      "completos": 64,
+      "lecturas": 35,
+      "antes": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo": {
+      "completos": 96,
+      "lecturas": 70,
+      "antes": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo_rapidas": {
+      "completos": 64,
+      "lecturas": 43,
+      "antes": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guante": {
+      "completos": 1200,
+      "lecturas": 422,
+      "antes": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 63,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_guante": {
+      "completos": 1200,
+      "lecturas": 479,
+      "antes": {
+        "n": 36,
+        "aciertos": 29,
+        "ic95": [
+          0.6397519838249747,
+          0.9180563602347911
+        ],
+        "eam": 0.3105184596612236,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 36,
+        "aciertos": 29,
+        "ic95": [
+          0.6397519838249747,
+          0.9180563602347911
+        ],
+        "eam": 0.3105184596612236,
+        "mediana": 0.12257534151973459
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 68,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "varios": {
+      "completos": 1200,
+      "lecturas": 440,
+      "antes": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 64,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_varios": {
+      "completos": 1200,
+      "lecturas": 461,
+      "antes": {
+        "n": 34,
+        "aciertos": 28,
+        "ic95": [
+          0.6546848689318661,
+          0.9323593473172429
+        ],
+        "eam": 0.24257919746303844,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 34,
+        "aciertos": 28,
+        "ic95": [
+          0.6546848689318661,
+          0.9323593473172429
+        ],
+        "eam": 0.24257919746303844,
+        "mediana": 0.12257534151973459
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 67,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t0": {
+      "completos": 240,
+      "lecturas": 49,
+      "antes": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t1": {
+      "completos": 240,
+      "lecturas": 58,
+      "antes": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t2": {
+      "completos": 240,
+      "lecturas": 88,
+      "antes": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t3": {
+      "completos": 240,
+      "lecturas": 83,
+      "antes": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t4": {
+      "completos": 240,
+      "lecturas": 106,
+      "antes": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t5": {
+      "completos": 240,
+      "lecturas": 101,
+      "antes": {
+        "n": 8,
+        "aciertos": 8,
+        "ic95": [
+          0.6305833524471807,
+          1.0
+        ],
+        "eam": 0.12116356563965247,
+        "mediana": 0.11671145611727951
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 8,
+        "ic95": [
+          0.6305833524471807,
+          1.0
+        ],
+        "eam": 0.12116356563965247,
+        "mediana": 0.11671145611727951
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t6": {
+      "completos": 240,
+      "lecturas": 98,
+      "antes": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t7": {
+      "completos": 240,
+      "lecturas": 93,
+      "antes": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t8": {
+      "completos": 240,
+      "lecturas": 103,
+      "antes": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t9": {
+      "completos": 240,
+      "lecturas": 122,
+      "antes": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "historico": {
+      "completos": 960,
+      "lecturas": 332,
+      "antes": {
+        "n": 24,
+        "aciertos": 18,
+        "ic95": [
+          0.5328871975773307,
+          0.902269590525467
+        ],
+        "eam": 0.1611301973052019,
+        "mediana": 0.10042359091452358
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 24,
+        "aciertos": 18,
+        "ic95": [
+          0.5328871975773307,
+          0.902269590525467
+        ],
+        "eam": 0.1611301973052019,
+        "mediana": 0.10042359091452358
+      },
+      "control": {
+        "n": 480,
+        "lecturas": 4,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 160,
+        "lecturas": 53,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    }
+  },
+  "combinacion": {
+    "inicial": {
+      "completos": 1680,
+      "lecturas": 715,
+      "antes": {
+        "n": 75,
+        "aciertos": 65,
+        "ic95": [
+          0.7684335581029383,
+          0.9341661663210497
+        ],
+        "eam": 0.22746377849066957,
+        "mediana": 0.1560023074122272
+      },
+      "nuevas": {
+        "n": 11,
+        "aciertos": 11,
+        "ic95": [
+          0.7150858470818455,
+          1.0
+        ],
+        "eam": 0.1737475653647553,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 86,
+        "aciertos": 76,
+        "ic95": [
+          0.7965375500762619,
+          0.9428088826017758
+        ],
+        "eam": 0.2205931000675875,
+        "mediana": 0.1564432685658197
+      },
+      "control": {
+        "n": 840,
+        "lecturas": 4,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 280,
+        "lecturas": 107,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "confirmacion": {
+      "completos": 1200,
+      "lecturas": 527,
+      "antes": {
+        "n": 58,
+        "aciertos": 46,
+        "ic95": [
+          0.6664823652145677,
+          0.8882645783960563
+        ],
+        "eam": 0.2476030365989362,
+        "mediana": 0.14546303694660745
+      },
+      "nuevas": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1297107402074065,
+        "mediana": 0.08556656967456533
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 55,
+        "ic95": [
+          0.7080365718274182,
+          0.903880600409147
+        ],
+        "eam": 0.2317667579791785,
+        "mediana": 0.1369996089947414
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 75,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "todas": {
+      "completos": 2880,
+      "lecturas": 1242,
+      "antes": {
+        "n": 133,
+        "aciertos": 111,
+        "ic95": [
+          0.7603412097772168,
+          0.8933367607306972
+        ],
+        "eam": 0.23624631210179337,
+        "mediana": 0.15041255120417407
+      },
+      "nuevas": {
+        "n": 20,
+        "aciertos": 20,
+        "ic95": [
+          0.8315665290169146,
+          1.0
+        ],
+        "eam": 0.15393099404394833,
+        "mediana": 0.1329568044481766
+      },
+      "despues": {
+        "n": 153,
+        "aciertos": 131,
+        "ic95": [
+          0.790429299139289,
+          0.9076406893556086
+        ],
+        "eam": 0.22548613980665022,
+        "mediana": 0.14051352268904083
+      },
+      "control": {
+        "n": 1440,
+        "lecturas": 7,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 480,
+        "lecturas": 182,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales": {
+      "completos": 2400,
+      "lecturas": 901,
+      "antes": {
+        "n": 66,
+        "aciertos": 52,
+        "ic95": [
+          0.6697885403521799,
+          0.8788980677448571
+        ],
+        "eam": 0.28031124824811376,
+        "mediana": 0.10961812859259168
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 53,
+        "ic95": [
+          0.6743366512085203,
+          0.8807881685953768
+        ],
+        "eam": 0.2785499649394721,
+        "mediana": 0.1097458934672777
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 400,
+        "lecturas": 131,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_iniciales": {
+      "completos": 1440,
+      "lecturas": 541,
+      "antes": {
+        "n": 36,
+        "aciertos": 30,
+        "ic95": [
+          0.671884067957082,
+          0.9362798663916143
+        ],
+        "eam": 0.26767462952714693,
+        "mediana": 0.11701866448705767
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 31,
+        "ic95": [
+          0.6798629241323288,
+          0.9380742786666036
+        ],
+        "eam": 0.2648268089066597,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 720,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 240,
+        "lecturas": 82,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_confirmacion": {
+      "completos": 960,
+      "lecturas": 360,
+      "antes": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "control": {
+        "n": 480,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 160,
+        "lecturas": 49,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "ambas_largas": {
+      "completos": 480,
+      "lecturas": 341,
+      "antes": {
+        "n": 67,
+        "aciertos": 59,
+        "ic95": [
+          0.7782148615600573,
+          0.947015194056839
+        ],
+        "eam": 0.19283906156959713,
+        "mediana": 0.16861743873207757
+      },
+      "nuevas": {
+        "n": 19,
+        "aciertos": 19,
+        "ic95": [
+          0.8235330881930346,
+          1.0
+        ],
+        "eam": 0.15349024285841298,
+        "mediana": 0.13126127985012914
+      },
+      "despues": {
+        "n": 86,
+        "aciertos": 78,
+        "ic95": [
+          0.8249107859703174,
+          0.9589781407261813
+        ],
+        "eam": 0.18414571790084713,
+        "mediana": 0.1564432685658197
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 51,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prueba": {
+      "completos": 480,
+      "lecturas": 169,
+      "antes": {
+        "n": 15,
+        "aciertos": 12,
+        "ic95": [
+          0.5191088661931469,
+          0.9566879948941633
+        ],
+        "eam": 0.3020049581908702,
+        "mediana": 0.09454290530526155
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 16,
+        "aciertos": 13,
+        "ic95": [
+          0.5435434537683883,
+          0.9595262660940541
+        ],
+        "eam": 0.2932737274645108,
+        "mediana": 0.128424085937191
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "replica": {
+      "completos": 480,
+      "lecturas": 201,
+      "antes": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "cierre": {
+      "completos": 480,
+      "lecturas": 171,
+      "antes": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "largas": {
+      "completos": 240,
+      "lecturas": 174,
+      "antes": {
+        "n": 39,
+        "aciertos": 35,
+        "ic95": [
+          0.7577902730493822,
+          0.9713398948739037
+        ],
+        "eam": 0.19034606984161354,
+        "mediana": 0.15688422971941218
+      },
+      "nuevas": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.1748917952443188,
+        "mediana": 0.1519650068394225
+      },
+      "despues": {
+        "n": 49,
+        "aciertos": 45,
+        "ic95": [
+          0.80398581652111,
+          0.9773091193569268
+        ],
+        "eam": 0.1871921362503289,
+        "mediana": 0.15688422971941218
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_a": {
+      "completos": 480,
+      "lecturas": 168,
+      "antes": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_b": {
+      "completos": 480,
+      "lecturas": 192,
+      "antes": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guia": {
+      "completos": 480,
+      "lecturas": 229,
+      "antes": {
+        "n": 27,
+        "aciertos": 23,
+        "ic95": [
+          0.6626891359757556,
+          0.9581126035262327
+        ],
+        "eam": 0.14849009554909448,
+        "mediana": 0.10742324738077169
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.029177719784348355,
+        "mediana": 0.029177719784348355
+      },
+      "despues": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.14422893927178213,
+        "mediana": 0.10314900860272291
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 34,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "lenta": {
+      "completos": 240,
+      "lecturas": 167,
+      "antes": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.19631144290500285,
+        "mediana": 0.17325620851162515
+      },
+      "nuevas": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1297107402074065,
+        "mediana": 0.08556656967456533
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 33,
+        "ic95": [
+          0.7458240639225211,
+          0.9697480349312504
+        ],
+        "eam": 0.1801112719785605,
+        "mediana": 0.15372658305375708
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 26,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 32,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve_rapidas": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada": {
+      "completos": 96,
+      "lecturas": 59,
+      "antes": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada_rapidas": {
+      "completos": 64,
+      "lecturas": 35,
+      "antes": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo": {
+      "completos": 96,
+      "lecturas": 70,
+      "antes": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo_rapidas": {
+      "completos": 64,
+      "lecturas": 43,
+      "antes": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guante": {
+      "completos": 1200,
+      "lecturas": 422,
+      "antes": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 63,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_guante": {
+      "completos": 1200,
+      "lecturas": 479,
+      "antes": {
+        "n": 36,
+        "aciertos": 29,
+        "ic95": [
+          0.6397519838249747,
+          0.9180563602347911
+        ],
+        "eam": 0.3105184596612236,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 30,
+        "ic95": [
+          0.6484476216307459,
+          0.9203788791471231
+        ],
+        "eam": 0.30651269768576134,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 68,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "varios": {
+      "completos": 1200,
+      "lecturas": 440,
+      "antes": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 64,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_varios": {
+      "completos": 1200,
+      "lecturas": 461,
+      "antes": {
+        "n": 34,
+        "aciertos": 28,
+        "ic95": [
+          0.6546848689318661,
+          0.9323593473172429
+        ],
+        "eam": 0.24257919746303844,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 35,
+        "aciertos": 29,
+        "ic95": [
+          0.6635016999818029,
+          0.9343781988437493
+        ],
+        "eam": 0.24028565658035506,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 67,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t0": {
+      "completos": 240,
+      "lecturas": 49,
+      "antes": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t1": {
+      "completos": 240,
+      "lecturas": 58,
+      "antes": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t2": {
+      "completos": 240,
+      "lecturas": 88,
+      "antes": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t3": {
+      "completos": 240,
+      "lecturas": 83,
+      "antes": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t4": {
+      "completos": 240,
+      "lecturas": 106,
+      "antes": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t5": {
+      "completos": 240,
+      "lecturas": 101,
+      "antes": {
+        "n": 8,
+        "aciertos": 8,
+        "ic95": [
+          0.6305833524471807,
+          1.0
+        ],
+        "eam": 0.12116356563965247,
+        "mediana": 0.11671145611727951
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1257348657429267,
+        "mediana": 0.16230526656912048
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t6": {
+      "completos": 240,
+      "lecturas": 98,
+      "antes": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t7": {
+      "completos": 240,
+      "lecturas": 93,
+      "antes": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t8": {
+      "completos": 240,
+      "lecturas": 103,
+      "antes": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t9": {
+      "completos": 240,
+      "lecturas": 122,
+      "antes": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    }
+  },
+  "comparacion_larga": {
+    "inicial": {
+      "completos": 1680,
+      "lecturas": 715,
+      "antes": {
+        "n": 75,
+        "aciertos": 65,
+        "ic95": [
+          0.7684335581029383,
+          0.9341661663210497
+        ],
+        "eam": 0.22746377849066957,
+        "mediana": 0.1560023074122272
+      },
+      "nuevas": {
+        "n": 11,
+        "aciertos": 11,
+        "ic95": [
+          0.7150858470818455,
+          1.0
+        ],
+        "eam": 0.1737475653647553,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 86,
+        "aciertos": 76,
+        "ic95": [
+          0.7965375500762619,
+          0.9428088826017758
+        ],
+        "eam": 0.2205931000675875,
+        "mediana": 0.1564432685658197
+      },
+      "control": {
+        "n": 840,
+        "lecturas": 4,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 280,
+        "lecturas": 107,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "confirmacion": {
+      "completos": 1200,
+      "lecturas": 527,
+      "antes": {
+        "n": 58,
+        "aciertos": 46,
+        "ic95": [
+          0.6664823652145677,
+          0.8882645783960563
+        ],
+        "eam": 0.2476030365989362,
+        "mediana": 0.14546303694660745
+      },
+      "nuevas": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1297107402074065,
+        "mediana": 0.08556656967456533
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 55,
+        "ic95": [
+          0.7080365718274182,
+          0.903880600409147
+        ],
+        "eam": 0.2317667579791785,
+        "mediana": 0.1369996089947414
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 75,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "todas": {
+      "completos": 2880,
+      "lecturas": 1242,
+      "antes": {
+        "n": 133,
+        "aciertos": 111,
+        "ic95": [
+          0.7603412097772168,
+          0.8933367607306972
+        ],
+        "eam": 0.23624631210179337,
+        "mediana": 0.15041255120417407
+      },
+      "nuevas": {
+        "n": 20,
+        "aciertos": 20,
+        "ic95": [
+          0.8315665290169146,
+          1.0
+        ],
+        "eam": 0.15393099404394833,
+        "mediana": 0.1329568044481766
+      },
+      "despues": {
+        "n": 153,
+        "aciertos": 131,
+        "ic95": [
+          0.790429299139289,
+          0.9076406893556086
+        ],
+        "eam": 0.22548613980665022,
+        "mediana": 0.14051352268904083
+      },
+      "control": {
+        "n": 1440,
+        "lecturas": 7,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 480,
+        "lecturas": 182,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales": {
+      "completos": 2400,
+      "lecturas": 901,
+      "antes": {
+        "n": 66,
+        "aciertos": 52,
+        "ic95": [
+          0.6697885403521799,
+          0.8788980677448571
+        ],
+        "eam": 0.28031124824811376,
+        "mediana": 0.10961812859259168
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 53,
+        "ic95": [
+          0.6743366512085203,
+          0.8807881685953768
+        ],
+        "eam": 0.2785499649394721,
+        "mediana": 0.1097458934672777
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 400,
+        "lecturas": 131,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_iniciales": {
+      "completos": 1440,
+      "lecturas": 541,
+      "antes": {
+        "n": 36,
+        "aciertos": 30,
+        "ic95": [
+          0.671884067957082,
+          0.9362798663916143
+        ],
+        "eam": 0.26767462952714693,
+        "mediana": 0.11701866448705767
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 31,
+        "ic95": [
+          0.6798629241323288,
+          0.9380742786666036
+        ],
+        "eam": 0.2648268089066597,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 720,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 240,
+        "lecturas": 82,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_confirmacion": {
+      "completos": 960,
+      "lecturas": 360,
+      "antes": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "control": {
+        "n": 480,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 160,
+        "lecturas": 49,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "ambas_largas": {
+      "completos": 480,
+      "lecturas": 341,
+      "antes": {
+        "n": 67,
+        "aciertos": 59,
+        "ic95": [
+          0.7782148615600573,
+          0.947015194056839
+        ],
+        "eam": 0.19283906156959713,
+        "mediana": 0.16861743873207757
+      },
+      "nuevas": {
+        "n": 19,
+        "aciertos": 19,
+        "ic95": [
+          0.8235330881930346,
+          1.0
+        ],
+        "eam": 0.15349024285841298,
+        "mediana": 0.13126127985012914
+      },
+      "despues": {
+        "n": 86,
+        "aciertos": 78,
+        "ic95": [
+          0.8249107859703174,
+          0.9589781407261813
+        ],
+        "eam": 0.18414571790084713,
+        "mediana": 0.1564432685658197
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 51,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prueba": {
+      "completos": 480,
+      "lecturas": 169,
+      "antes": {
+        "n": 15,
+        "aciertos": 12,
+        "ic95": [
+          0.5191088661931469,
+          0.9566879948941633
+        ],
+        "eam": 0.3020049581908702,
+        "mediana": 0.09454290530526155
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 16,
+        "aciertos": 13,
+        "ic95": [
+          0.5435434537683883,
+          0.9595262660940541
+        ],
+        "eam": 0.2932737274645108,
+        "mediana": 0.128424085937191
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "replica": {
+      "completos": 480,
+      "lecturas": 201,
+      "antes": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "cierre": {
+      "completos": 480,
+      "lecturas": 171,
+      "antes": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "largas": {
+      "completos": 240,
+      "lecturas": 174,
+      "antes": {
+        "n": 39,
+        "aciertos": 35,
+        "ic95": [
+          0.7577902730493822,
+          0.9713398948739037
+        ],
+        "eam": 0.19034606984161354,
+        "mediana": 0.15688422971941218
+      },
+      "nuevas": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.1748917952443188,
+        "mediana": 0.1519650068394225
+      },
+      "despues": {
+        "n": 49,
+        "aciertos": 45,
+        "ic95": [
+          0.80398581652111,
+          0.9773091193569268
+        ],
+        "eam": 0.1871921362503289,
+        "mediana": 0.15688422971941218
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_a": {
+      "completos": 480,
+      "lecturas": 168,
+      "antes": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_b": {
+      "completos": 480,
+      "lecturas": 192,
+      "antes": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guia": {
+      "completos": 480,
+      "lecturas": 229,
+      "antes": {
+        "n": 27,
+        "aciertos": 23,
+        "ic95": [
+          0.6626891359757556,
+          0.9581126035262327
+        ],
+        "eam": 0.14849009554909448,
+        "mediana": 0.10742324738077169
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.029177719784348355,
+        "mediana": 0.029177719784348355
+      },
+      "despues": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.14422893927178213,
+        "mediana": 0.10314900860272291
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 34,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "lenta": {
+      "completos": 240,
+      "lecturas": 167,
+      "antes": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.19631144290500285,
+        "mediana": 0.17325620851162515
+      },
+      "nuevas": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1297107402074065,
+        "mediana": 0.08556656967456533
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 33,
+        "ic95": [
+          0.7458240639225211,
+          0.9697480349312504
+        ],
+        "eam": 0.1801112719785605,
+        "mediana": 0.15372658305375708
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 26,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 32,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve_rapidas": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada": {
+      "completos": 96,
+      "lecturas": 59,
+      "antes": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada_rapidas": {
+      "completos": 64,
+      "lecturas": 35,
+      "antes": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo": {
+      "completos": 96,
+      "lecturas": 70,
+      "antes": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo_rapidas": {
+      "completos": 64,
+      "lecturas": 43,
+      "antes": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guante": {
+      "completos": 1200,
+      "lecturas": 422,
+      "antes": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 63,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_guante": {
+      "completos": 1200,
+      "lecturas": 479,
+      "antes": {
+        "n": 36,
+        "aciertos": 29,
+        "ic95": [
+          0.6397519838249747,
+          0.9180563602347911
+        ],
+        "eam": 0.3105184596612236,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 30,
+        "ic95": [
+          0.6484476216307459,
+          0.9203788791471231
+        ],
+        "eam": 0.30651269768576134,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 68,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "varios": {
+      "completos": 1200,
+      "lecturas": 440,
+      "antes": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 64,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_varios": {
+      "completos": 1200,
+      "lecturas": 461,
+      "antes": {
+        "n": 34,
+        "aciertos": 28,
+        "ic95": [
+          0.6546848689318661,
+          0.9323593473172429
+        ],
+        "eam": 0.24257919746303844,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 35,
+        "aciertos": 29,
+        "ic95": [
+          0.6635016999818029,
+          0.9343781988437493
+        ],
+        "eam": 0.24028565658035506,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 67,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t0": {
+      "completos": 240,
+      "lecturas": 49,
+      "antes": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t1": {
+      "completos": 240,
+      "lecturas": 58,
+      "antes": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t2": {
+      "completos": 240,
+      "lecturas": 88,
+      "antes": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t3": {
+      "completos": 240,
+      "lecturas": 83,
+      "antes": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t4": {
+      "completos": 240,
+      "lecturas": 106,
+      "antes": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t5": {
+      "completos": 240,
+      "lecturas": 101,
+      "antes": {
+        "n": 8,
+        "aciertos": 8,
+        "ic95": [
+          0.6305833524471807,
+          1.0
+        ],
+        "eam": 0.12116356563965247,
+        "mediana": 0.11671145611727951
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1257348657429267,
+        "mediana": 0.16230526656912048
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t6": {
+      "completos": 240,
+      "lecturas": 98,
+      "antes": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t7": {
+      "completos": 240,
+      "lecturas": 93,
+      "antes": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t8": {
+      "completos": 240,
+      "lecturas": 103,
+      "antes": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t9": {
+      "completos": 240,
+      "lecturas": 122,
+      "antes": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    }
+  },
+  "propuestas": {
+    "inicial": {
+      "completos": 1680,
+      "lecturas": 715,
+      "antes": {
+        "n": 75,
+        "aciertos": 65,
+        "ic95": [
+          0.7684335581029383,
+          0.9341661663210497
+        ],
+        "eam": 0.22746377849066957,
+        "mediana": 0.1560023074122272
+      },
+      "nuevas": {
+        "n": 11,
+        "aciertos": 11,
+        "ic95": [
+          0.7150858470818455,
+          1.0
+        ],
+        "eam": 0.1737475653647553,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 86,
+        "aciertos": 76,
+        "ic95": [
+          0.7965375500762619,
+          0.9428088826017758
+        ],
+        "eam": 0.2205931000675875,
+        "mediana": 0.1564432685658197
+      },
+      "control": {
+        "n": 840,
+        "lecturas": 4,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 280,
+        "lecturas": 107,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "confirmacion": {
+      "completos": 1200,
+      "lecturas": 527,
+      "antes": {
+        "n": 58,
+        "aciertos": 46,
+        "ic95": [
+          0.6664823652145677,
+          0.8882645783960563
+        ],
+        "eam": 0.2476030365989362,
+        "mediana": 0.14546303694660745
+      },
+      "nuevas": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1297107402074065,
+        "mediana": 0.08556656967456533
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 55,
+        "ic95": [
+          0.7080365718274182,
+          0.903880600409147
+        ],
+        "eam": 0.2317667579791785,
+        "mediana": 0.1369996089947414
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 75,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "todas": {
+      "completos": 2880,
+      "lecturas": 1242,
+      "antes": {
+        "n": 133,
+        "aciertos": 111,
+        "ic95": [
+          0.7603412097772168,
+          0.8933367607306972
+        ],
+        "eam": 0.23624631210179337,
+        "mediana": 0.15041255120417407
+      },
+      "nuevas": {
+        "n": 20,
+        "aciertos": 20,
+        "ic95": [
+          0.8315665290169146,
+          1.0
+        ],
+        "eam": 0.15393099404394833,
+        "mediana": 0.1329568044481766
+      },
+      "despues": {
+        "n": 153,
+        "aciertos": 131,
+        "ic95": [
+          0.790429299139289,
+          0.9076406893556086
+        ],
+        "eam": 0.22548613980665022,
+        "mediana": 0.14051352268904083
+      },
+      "control": {
+        "n": 1440,
+        "lecturas": 7,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 480,
+        "lecturas": 182,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales": {
+      "completos": 2400,
+      "lecturas": 901,
+      "antes": {
+        "n": 66,
+        "aciertos": 52,
+        "ic95": [
+          0.6697885403521799,
+          0.8788980677448571
+        ],
+        "eam": 0.28031124824811376,
+        "mediana": 0.10961812859259168
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 67,
+        "aciertos": 53,
+        "ic95": [
+          0.6743366512085203,
+          0.8807881685953768
+        ],
+        "eam": 0.2785499649394721,
+        "mediana": 0.1097458934672777
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 400,
+        "lecturas": 131,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_iniciales": {
+      "completos": 1440,
+      "lecturas": 541,
+      "antes": {
+        "n": 36,
+        "aciertos": 30,
+        "ic95": [
+          0.671884067957082,
+          0.9362798663916143
+        ],
+        "eam": 0.26767462952714693,
+        "mediana": 0.11701866448705767
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 31,
+        "ic95": [
+          0.6798629241323288,
+          0.9380742786666036
+        ],
+        "eam": 0.2648268089066597,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 720,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 240,
+        "lecturas": 82,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "generales_confirmacion": {
+      "completos": 960,
+      "lecturas": 360,
+      "antes": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 22,
+        "ic95": [
+          0.5411063486052486,
+          0.8772051901276452
+        ],
+        "eam": 0.295475190713274,
+        "mediana": 0.0978103408588441
+      },
+      "control": {
+        "n": 480,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 160,
+        "lecturas": 49,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "ambas_largas": {
+      "completos": 480,
+      "lecturas": 341,
+      "antes": {
+        "n": 67,
+        "aciertos": 59,
+        "ic95": [
+          0.7782148615600573,
+          0.947015194056839
+        ],
+        "eam": 0.19283906156959713,
+        "mediana": 0.16861743873207757
+      },
+      "nuevas": {
+        "n": 19,
+        "aciertos": 19,
+        "ic95": [
+          0.8235330881930346,
+          1.0
+        ],
+        "eam": 0.15349024285841298,
+        "mediana": 0.13126127985012914
+      },
+      "despues": {
+        "n": 86,
+        "aciertos": 78,
+        "ic95": [
+          0.8249107859703174,
+          0.9589781407261813
+        ],
+        "eam": 0.18414571790084713,
+        "mediana": 0.1564432685658197
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 51,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prueba": {
+      "completos": 480,
+      "lecturas": 169,
+      "antes": {
+        "n": 15,
+        "aciertos": 12,
+        "ic95": [
+          0.5191088661931469,
+          0.9566879948941633
+        ],
+        "eam": 0.3020049581908702,
+        "mediana": 0.09454290530526155
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 16,
+        "aciertos": 13,
+        "ic95": [
+          0.5435434537683883,
+          0.9595262660940541
+        ],
+        "eam": 0.2932737274645108,
+        "mediana": 0.128424085937191
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "replica": {
+      "completos": 480,
+      "lecturas": 201,
+      "antes": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 13,
+        "ic95": [
+          0.752947361999529,
+          1.0
+        ],
+        "eam": 0.16024330270753687,
+        "mediana": 0.10949036371790566
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 29,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "cierre": {
+      "completos": 480,
+      "lecturas": 171,
+      "antes": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 5,
+        "ic95": [
+          0.2448632163665516,
+          0.9147665858627464
+        ],
+        "eam": 0.3778811693645322,
+        "mediana": 0.1458687248464745
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "largas": {
+      "completos": 240,
+      "lecturas": 174,
+      "antes": {
+        "n": 39,
+        "aciertos": 35,
+        "ic95": [
+          0.7577902730493822,
+          0.9713398948739037
+        ],
+        "eam": 0.19034606984161354,
+        "mediana": 0.15688422971941218
+      },
+      "nuevas": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.1748917952443188,
+        "mediana": 0.1519650068394225
+      },
+      "despues": {
+        "n": 49,
+        "aciertos": 45,
+        "ic95": [
+          0.80398581652111,
+          0.9773091193569268
+        ],
+        "eam": 0.1871921362503289,
+        "mediana": 0.15688422971941218
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_a": {
+      "completos": 480,
+      "lecturas": 168,
+      "antes": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 17,
+        "aciertos": 12,
+        "ic95": [
+          0.4404172812456628,
+          0.89686448562968
+        ],
+        "eam": 0.3651384267536602,
+        "mediana": 0.0858747882504105
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 25,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "campo_b": {
+      "completos": 480,
+      "lecturas": 192,
+      "antes": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 13,
+        "aciertos": 10,
+        "ic95": [
+          0.461868460765959,
+          0.9496189265088485
+        ],
+        "eam": 0.20437711281430743,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 24,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guia": {
+      "completos": 480,
+      "lecturas": 229,
+      "antes": {
+        "n": 27,
+        "aciertos": 23,
+        "ic95": [
+          0.6626891359757556,
+          0.9581126035262327
+        ],
+        "eam": 0.14849009554909448,
+        "mediana": 0.10742324738077169
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.029177719784348355,
+        "mediana": 0.029177719784348355
+      },
+      "despues": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.14422893927178213,
+        "mediana": 0.10314900860272291
+      },
+      "control": {
+        "n": 240,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 80,
+        "lecturas": 34,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "lenta": {
+      "completos": 240,
+      "lecturas": 167,
+      "antes": {
+        "n": 28,
+        "aciertos": 24,
+        "ic95": [
+          0.6733473306842047,
+          0.9596643692029087
+        ],
+        "eam": 0.19631144290500285,
+        "mediana": 0.17325620851162515
+      },
+      "nuevas": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1297107402074065,
+        "mediana": 0.08556656967456533
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 33,
+        "ic95": [
+          0.7458240639225211,
+          0.9697480349312504
+        ],
+        "eam": 0.1801112719785605,
+        "mediana": 0.15372658305375708
+      },
+      "control": {
+        "n": 120,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 40,
+        "lecturas": 26,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 32,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "breve_rapidas": {
+      "completos": 64,
+      "lecturas": 36,
+      "antes": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada": {
+      "completos": 96,
+      "lecturas": 59,
+      "antes": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 12,
+        "aciertos": 12,
+        "ic95": [
+          0.7353515306029488,
+          1.0
+        ],
+        "eam": 0.07708748717294636,
+        "mediana": 0.06940564150980366
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "prolongada_rapidas": {
+      "completos": 64,
+      "lecturas": 35,
+      "antes": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.06546496686552636,
+        "mediana": 0.05464378734468922
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo": {
+      "completos": 96,
+      "lecturas": 70,
+      "antes": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 14,
+        "aciertos": 14,
+        "ic95": [
+          0.7683642383498834,
+          1.0
+        ],
+        "eam": 0.07043292933509755,
+        "mediana": 0.05531155868895776
+      },
+      "control": {
+        "n": 24,
+        "lecturas": 1,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "reposo_rapidas": {
+      "completos": 64,
+      "lecturas": 43,
+      "antes": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 10,
+        "ic95": [
+          0.6915028921812392,
+          1.0
+        ],
+        "eam": 0.05942165363725203,
+        "mediana": 0.05399712867944817
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "guante": {
+      "completos": 1200,
+      "lecturas": 422,
+      "antes": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 30,
+        "aciertos": 23,
+        "ic95": [
+          0.5771634770217805,
+          0.9006621350419802
+        ],
+        "eam": 0.24406259455238202,
+        "mediana": 0.09768257598415808
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 2,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 63,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_guante": {
+      "completos": 1200,
+      "lecturas": 479,
+      "antes": {
+        "n": 36,
+        "aciertos": 29,
+        "ic95": [
+          0.6397519838249747,
+          0.9180563602347911
+        ],
+        "eam": 0.3105184596612236,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 37,
+        "aciertos": 30,
+        "ic95": [
+          0.6484476216307459,
+          0.9203788791471231
+        ],
+        "eam": 0.30651269768576134,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 600,
+        "lecturas": 3,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 68,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "varios": {
+      "completos": 1200,
+      "lecturas": 440,
+      "antes": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 32,
+        "aciertos": 24,
+        "ic95": [
+          0.5659506250777573,
+          0.8853839948974118
+        ],
+        "eam": 0.32040155220725636,
+        "mediana": 0.07377527215168533
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 64,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "sin_varios": {
+      "completos": 1200,
+      "lecturas": 461,
+      "antes": {
+        "n": 34,
+        "aciertos": 28,
+        "ic95": [
+          0.6546848689318661,
+          0.9323593473172429
+        ],
+        "eam": 0.24257919746303844,
+        "mediana": 0.12257534151973459
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 35,
+        "aciertos": 29,
+        "ic95": [
+          0.6635016999818029,
+          0.9343781988437493
+        ],
+        "eam": 0.24028565658035506,
+        "mediana": 0.12454696525620967
+      },
+      "control": {
+        "n": 1200,
+        "lecturas": 5,
+        "puntuales_antes": 1,
+        "puntuales_despues": 1
+      },
+      "corte": {
+        "n": 200,
+        "lecturas": 67,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t0": {
+      "completos": 240,
+      "lecturas": 49,
+      "antes": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 5,
+        "aciertos": 3,
+        "ic95": [
+          0.14663279963467313,
+          0.9472550494736831
+        ],
+        "eam": 0.445528655953077,
+        "mediana": 0.08527293374564215
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t1": {
+      "completos": 240,
+      "lecturas": 58,
+      "antes": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 6,
+        "ic95": [
+          0.4212768029568048,
+          0.9963897031380994
+        ],
+        "eam": 0.07126731825568257,
+        "mediana": 0.048283771855863744
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t2": {
+      "completos": 240,
+      "lecturas": 88,
+      "antes": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 4,
+        "aciertos": 3,
+        "ic95": [
+          0.19412044968324338,
+          0.9936905367902902
+        ],
+        "eam": 0.08331012574767127,
+        "mediana": 0.06917923929481029
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t3": {
+      "completos": 240,
+      "lecturas": 83,
+      "antes": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 2,
+        "aciertos": 2,
+        "ic95": [
+          0.15811388300841897,
+          1.0
+        ],
+        "eam": 0.05149633905362094,
+        "mediana": 0.05149633905362094
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t4": {
+      "completos": 240,
+      "lecturas": 106,
+      "antes": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 8,
+        "aciertos": 7,
+        "ic95": [
+          0.47349032912479344,
+          0.9968402764687481
+        ],
+        "eam": 0.10187819151239175,
+        "mediana": 0.06670370830613903
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t5": {
+      "completos": 240,
+      "lecturas": 101,
+      "antes": {
+        "n": 8,
+        "aciertos": 8,
+        "ic95": [
+          0.6305833524471807,
+          1.0
+        ],
+        "eam": 0.12116356563965247,
+        "mediana": 0.11671145611727951
+      },
+      "nuevas": {
+        "n": 1,
+        "aciertos": 1,
+        "ic95": [
+          0.025,
+          1.0
+        ],
+        "eam": 0.16230526656912048,
+        "mediana": 0.16230526656912048
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 9,
+        "ic95": [
+          0.6637328831200572,
+          1.0
+        ],
+        "eam": 0.1257348657429267,
+        "mediana": 0.16230526656912048
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t6": {
+      "completos": 240,
+      "lecturas": 98,
+      "antes": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 7,
+        "aciertos": 5,
+        "ic95": [
+          0.2904208637373427,
+          0.9633074338239145
+        ],
+        "eam": 0.19050183891326,
+        "mediana": 0.13484702920356728
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t7": {
+      "completos": 240,
+      "lecturas": 93,
+      "antes": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 6,
+        "aciertos": 5,
+        "ic95": [
+          0.35876542100232517,
+          0.9957892554855106
+        ],
+        "eam": 0.2967613033412282,
+        "mediana": 0.13854545856985556
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t8": {
+      "completos": 240,
+      "lecturas": 103,
+      "antes": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 10,
+        "aciertos": 8,
+        "ic95": [
+          0.4439045376923585,
+          0.9747892736731666
+        ],
+        "eam": 0.45461727227414095,
+        "mediana": 0.27767663984447655
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    },
+    "t9": {
+      "completos": 240,
+      "lecturas": 122,
+      "antes": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "nuevas": {
+        "n": 0,
+        "aciertos": 0,
+        "ic95": null,
+        "eam": null,
+        "mediana": null
+      },
+      "despues": {
+        "n": 9,
+        "aciertos": 5,
+        "ic95": [
+          0.212008506778868,
+          0.8630043377348335
+        ],
+        "eam": 0.6548008025916076,
+        "mediana": 0.4802905500736756
+      },
+      "control": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      },
+      "corte": {
+        "n": 0,
+        "lecturas": 0,
+        "puntuales_antes": 0,
+        "puntuales_despues": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Capilar 66 · Mapas del pulpejo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--ink:#17313a;--sub:#46616a;--teal:#016c60;--line:#dae6e5;--bg:#f1f5f4;--pale:#edf6f3;--rust:#a74a21}
+*{box-sizing:border-box}body{font:15px/1.48 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;margin:0;background:var(--bg);color:var(--ink)}
+main{max-width:1130px;margin:auto;padding:22px 30px 34px}header,nav,.flex,.brand,.tabs,.keys{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.flex{justify-content:space-between}header{border-bottom:1px solid #cddcda;padding-bottom:14px;margin-bottom:24px}
+.brand{font-size:19px;font-weight:680;letter-spacing:-.6px}.badge{font-size:12px;color:#315664;background:#dfeae9;padding:6px 11px;border-radius:7px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.15;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(28px,3.5vw,39px)}h2{font-size:25px;margin:6px 0 10px}
+p{color:var(--sub);text-wrap:pretty}.lead{margin:9px 0 19px}section{background:white;padding:21px;border:1px solid var(--line);border-radius:16px;margin:16px 0}
+a{color:var(--teal);text-underline-offset:4px}button,select{font:inherit;color:var(--ink);font-weight:560;padding:8px 13px;max-width:100%;background:white;cursor:pointer;border:1px solid #b4cacc;border-radius:8px;min-height:40px}
+button:hover,select:hover{background:var(--pale)}button.active,.primary{background:var(--teal);border-color:var(--teal);color:white}.primary{min-width:125px}.primary:hover{background:#04564d}
+.tabs{margin:15px 0 18px;gap:6px}.tabs button{font-size:14px;flex:1;min-height:40px;padding:7px 9px}
+.splits{display:grid;grid-template-columns:1.35fr 1fr;gap:23px;align-items:center}.views{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+figure{margin:0;min-width:0}canvas{border-radius:9px;display:block;width:100%;height:auto;background:#152b32}figcaption{font-size:13px;font-weight:650;margin:0 0 6px;letter-spacing:-.15px}
+.note{background:var(--pale);padding:14px 16px;border-radius:10px}.note b{font-size:21px;display:block;color:#015f55;margin-bottom:5px;line-height:1.2}
+.mini,small,footer{color:var(--sub);font-size:13px}#explanation{min-height:3em}#plot{width:100%;display:block}.keys{gap:12px;font-size:12px;color:var(--sub);margin:12px 0 0}.keys span:before{content:'';display:inline-block;background:var(--c);width:17px;height:3px;margin:0 5px 3px 0}
+#slider{width:100%;height:20px;margin:6px 0 8px;accent-color:var(--teal);cursor:pointer}.buttons{gap:6px;display:flex;flex-wrap:wrap}output{color:var(--teal);font-weight:600}
+.foot{margin-top:13px;border-top:1px solid var(--line);padding-top:13px}.kicker{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--teal);font-weight:650}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}.grid p{margin:11px 0 12px}.bar{display:grid;grid-template-columns:88px 1fr 46px;align-items:center;gap:12px;margin-top:12px;font-size:14px}.bar b{text-align:right}.rail{height:10px;background:#edf3f2;border-radius:4px;overflow:hidden}.rail i{background:var(--teal);display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:590;background:#f4f7f6}td:last-child{font-weight:620}
+[hidden]{display:none!important}#message{margin-top:10px}body.local .views.blocked{grid-template-columns:1fr;max-width:185px;margin:auto}
+@media(max-width:900px){main{padding:15px 16px}section{padding:16px}.splits,body.local .splits,.grid{grid-template-columns:1fr;gap:14px}.views{max-width:580px;margin:auto}.tabs button{flex:unset}.tabs{margin:12px 0}.tabs button{font-size:13px}#plot{max-width:520px;margin:auto}}
+@media(max-width:540px){main{padding:15px 11px}header{gap:6px;margin-bottom:17px}.brand{font-size:17px;gap:7px}.badge{font-size:11px}nav{display:none}section{padding:13px}.tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}.tabs button{grid-column:span 3;padding:6px 1px;font-size:clamp(11px,3.3vw,13px)}.tabs button:nth-child(n+5){grid-column:span 4}.views{gap:6px}figcaption{font-size:11px;letter-spacing:-.23px}button,select{font-size:13px;padding:8px}.primary{min-width:104px}.flex{gap:7px}.note b{font-size:18px}.note{padding:12px}.mini{font-size:12px}h2{font-size:22px}table{font-size:13px}.buttons{gap:5px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006e61"/><path d="M7 24 C14 24 12 12 21 12 H29" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Capilar 66</div>
+<nav><a href="#lab">Mapas</a><a id="jump" href="#scores">Resultados</a></nav><span id="badge" class="badge">Investigación · Video simulado</span></header>
+<h1>¿Qué cambia cuando vuelve el color?</h1>
+<p class="lead" id="lead">Elige una capa para ver qué detecta la red y compárala con la señal que generó el simulador.</p>
+<section id="warning" hidden style="border-color:#d8bba3;background:#fff8ee"><b style="color:#904019">Inicio posiblemente cubierto · Sin referencia fiable</b>
+<p>La red que analiza cada imagen detectó una posible oclusión en el inicio. La red temporal puede intercambiar el dedo del operador y la piel que queda descubierta. Los mapas están ocultos por precaución.</p>
+<button style="margin-top:11px" id="inspect">Inspeccionar mapas no fiables</button></section>
+<section id="lab"><div class="flex"><select id="case" aria-label="Maniobra"></select><span class="mini" id="info"></span></div>
+<div id="tabs" class="tabs" aria-label="Capa analizada"></div>
+<div class="splits"><div class="views">
+<figure><figcaption>Imagen</figcaption><canvas id="original" width="180" height="320"></canvas></figure>
+<figure><figcaption>Red temporal</figcaption><canvas id="model" width="180" height="320"></canvas></figure>
+<figure id="ground"><figcaption id="comparison">Simulador</figcaption><canvas id="target" width="180" height="320"></canvas></figure></div>
+<div><div class="note"><b id="title"></b><p id="explanation" class="mini"></p></div>
+<div class="keys"><span style="--c:#007366">Actividad estimada</span><span id="key" style="--c:#b6561c">Simulada</span></div>
+<svg id="plot" viewBox="0 0 405 164" role="img" aria-label="Cambio de color reciente a lo largo del video"></svg>
+<p class="mini" id="how"></p></div></div>
+<div class="foot"><div class="flex"><strong id="phase"></strong><output id="clock"></output></div>
+<input type="range" min="0" step="1" id="slider" aria-label="Muestra temporal">
+<div class="flex"><div class="buttons"><button id="play" class="primary">Reproducir</button><button id="initial">Inicio</button><button id="press">Presión</button><button id="release">Retirada</button><button hidden id="decision">Decisión</button><button id="end">Final</button></div><small id="index"></small></div></div>
+<p class="mini" id="message"></p>
+</section>
+<section id="scores"><div class="flex"><span class="kicker">Evaluación en manos nuevas</span><select id="study" aria-label="Grupo de evaluación"><option value="examen">Examen principal</option><option value="camara">Cámara estable con otra exposición</option></select></div>
+<div class="grid"><div><h2>Separación de las capas</h2><p id="sample"></p>
+<div id="bars"></div><p class="mini">El coeficiente Dice mide cuánto coinciden las zonas estimadas y las simuladas. Un valor de 1 corresponde a coincidencia total. Las capas pueden superponerse.</p></div>
+<div><h2>Decisiones del lector</h2><p>La red puede retirar una cifra dudosa. Si la conserva, mantiene el inicio, el T90 y el momento de emisión.</p>
+<table><thead><tr><th>Medida</th><th>Antes</th><th>Con red</th></tr></thead><tbody id="data"></tbody></table>
+<p id="verdict" class="note"></p><p class="mini">El error absoluto medio usa las cifras válidas. Los aciertos exigen un error menor de 0,5 s. Una cifra en un control sin cruce es un falso positivo.</p></div></div></section>
+<footer>Capilar 66 · Uso experimental. Sin validación clínica. Este visor funciona en el equipo sin enviar imágenes a internet.</footer></main>
+<script>
+const {cases,report}=/*DATA*/;
+const $=id=>document.getElementById(id), fmt=(n,p=2)=>Number(n).toFixed(p).replace('.',',');
+const local=report===null;
+const blocked=local&&cases[0].suspect;
+const names=['Tejido','Operador','Sombra','Reflejo','Huella','Déficit','Relleno'];
+const channels=['tejido','operador','sombra','reflejo','huella','deficit','relleno'];
+const tones=[[61,207,174],[255,175,60],[145,143,250],[255,240,102],[86,206,253],[226,143,242],[255,92,87]];
+const explanation=['Piel visible de los dedos de la persona examinada, incluidos los dedos vecinos.','Dedo que presiona, incluida la uña o el guante. El tejido oculto no se puede observar.','Atenuación de la luz proyectada por el operador sobre los dedos.','Luz reflejada en la superficie del tejido que puede ocultar el cambio de color.','Superficie del pulpejo que estuvo sometida a presión. Se evalúa al quedar descubierta.','Blanqueamiento que todavía queda dentro de la huella. Puede persistir aunque el color deje de cambiar.','Cambio local de color en los últimos 0,5 s. Al detenerse la recuperación puede caer a cero antes de alcanzar el 90 %.'];
+const labels={rapido:'Rápido',medio:'Intermedio',lento:'Lento con reflejo',nulo:'Sin blanqueamiento',detenido:'Detenido al 89,5 %',contacto:'Detenido con sombra',local:'Video local'};
+let s,idx=0,ch=6,timer=null,imgs=[],estimated,truth,version=0;
+const decode=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
+if(local){document.body.className='local';for(const id of ['scores','jump','case','release','press'])$(id).hidden=true;
+$('comparison').textContent='Una imagen';$('key').textContent='Una imagen';$('badge').textContent='Investigación · Video local';$('lead').textContent='Compara la red que usa la secuencia con la que analiza cada imagen por separado. Ambas se entrenaron en simulaciones y pueden equivocarse.';}
+cases.forEach((c,i)=>$('case').add(new Option((i+1)+' · '+(c.review?(c.held?'Falso positivo evitado':'Falso positivo persistente'):labels[c.kind]),i)));
+names.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>{ch=i;show(idx)};$('tabs').append(b)});
+function graph(){
+ const xs=s.times,y1=s.signal,y2=s.known,hi=Math.ceil(Math.max(5,...y1,...(y2||[]))/5)*5;
+ const xx=t=>35+353*(t-xs[0])/(xs.at(-1)-xs[0]), yy=x=>131-110*x/hi;
+ let g='';
+ for(let v of [0,hi/2,hi])g+='<path d="M35 '+yy(v)+'H388" stroke="#dce6e5"/><text x="27" y="'+(yy(v)+4)+'" font-size="11" fill="#4b6269" text-anchor="end">'+fmt(v,v%1?1:0)+'</text>';
+ for(let j=Math.ceil(xs[0]);j<=xs.at(-1)+.0001;j++){if(j%2&&xs.at(-1)>4)continue;g+='<text x="'+xx(j)+'" y="152" font-size="12" fill="#4b6269" text-anchor="middle">'+j+' s</text>'}
+ const path=(series,color,dash)=>'<polyline points="'+series.map((v,j)=>[xx(xs[j]),yy(v)].join(',')).filter((v,j)=>local||xs[j]>=s.release).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'"/>';
+ if(y2)g+=path(y2,'#b6561c','5 3');
+ g+=path(y1,'#006d61','none');
+ if(!local)g+='<path d="M'+xx(0)+' 15 V131" stroke="#8ca7a1" stroke-dasharray="3 3"/>';
+ $('plot').innerHTML=g+'<path id="cursor" d="M0 14V132" stroke="#1a3940" stroke-width="1.6"/>';
+ s.xx=xx;
+}
+function draw(canvas,img,mask){
+ const c=canvas.getContext('2d');
+ c.drawImage(img,0,0,180,320);
+ if(!mask)return;
+ if(ch>=4&&!local&&s.times[idx]<s.release){c.fillStyle='#112d36a0';c.fillRect(0,0,180,320);c.fillStyle='white';c.textAlign='center';c.font='600 15px system-ui';c.fillText('Sin evaluar',90,160);return}
+ c.fillStyle='#091d2580';c.fillRect(0,0,180,320);
+ const map=document.createElement('canvas');map.width=24;map.height=40;
+ const ctx=map.getContext('2d'),data=ctx.createImageData(24,40),v=data.data;
+ for(let i=0;i<960;i++){const j=i*4,u=mask[(7*idx+ch)*960+i];v.set(tones[ch],j);v[j+3]=Math.min(231,u*[1,1,3,2,1.5,3,9][ch]);}
+ ctx.putImageData(data,0,0);c.drawImage(map,0,0,180,320);
+}
+function privacy(){
+ const hide=blocked&&$('tabs').hidden;
+ $('model').parentElement.hidden=hide; $('ground').hidden=hide;document.querySelector('.views').classList.toggle('blocked',hide);
+ $('plot').hidden=hide;document.querySelector('.keys').hidden=hide;
+ if(hide){
+   $('title').textContent='Repetir con el pulpejo descubierto al inicio';
+   $('explanation').textContent='Graba 1 a 2 segundos de reposo antes de comprimir y mantén el dedo y la cámara quietos después de retirar la presión.';
+   $('how').textContent='Este diagnóstico técnico no calcula un tiempo de relleno.';
+ }else if(blocked){
+   $('title').textContent+=' · No fiable';
+   $('how').textContent='Inspección del posible fallo. Elige Operador y avanza para comprobar si las redes coinciden durante la retirada.';
+ }
+}
+if(blocked){
+ $('warning').hidden=false;$('tabs').hidden=true;
+ $('inspect').onclick=()=>{$('tabs').hidden=!$('tabs').hidden;$('inspect').textContent=$('tabs').hidden?'Inspeccionar mapas no fiables':'Ocultar mapas no fiables';show(idx)};
+ ch=1;
+}
+function show(k){
+ idx=Math.max(0,Math.min(Number(k),s.times.length-1));$('slider').value=idx;
+ const sec=s.times[idx];$('cursor').setAttribute('transform','translate('+s.xx(sec)+' 0)');
+ $('clock').textContent=fmt(sec)+' s'+(local?' de video':sec<0?' respecto a la retirada':' desde la retirada');
+ $('index').textContent='Muestra '+(idx+1)+' de '+s.times.length;
+ $('phase').textContent=local?'Tiempo de grabación':sec< -2.06?'Reposo':sec< -1.67?'Aproximación':sec<0?'Presión':sec<s.release?'Retirada':'Pulpejo descubierto';
+ $('title').textContent=names[ch];$('explanation').textContent=explanation[ch];
+ [...$('tabs').children].forEach((b,j)=>{b.classList.toggle('active',ch===j);b.setAttribute('aria-pressed',ch===j)});
+ privacy();
+ const im=imgs[idx];
+ if(im?.naturalWidth){draw($('original'),im);draw($('model'),im,estimated);if(truth)draw($('target'),im,truth)}
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function choose(){
+ stop();const n=++version;
+ s=cases[Number($('case').value)];estimated=decode(s.pred);truth=decode(local?s.still:s.truth);
+ $('slider').max=s.times.length-1;
+ $('info').textContent=local?'Sin referencia anatómica externa':(s.glove?'Con guante':'Sin guante')+' · '+(s.T?'T90 simulado '+fmt(s.T)+' s':'Sin cruce del 90 %');
+ $('how').textContent='Actividad en las 12 celdas de mayor cambio, en unidades relativas. '+(local?'El reloj empieza al abrir el video.':'El reloj marca cero al iniciarse la retirada.');
+ const time=x=>x==null?'sin cifra':fmt(x)+' s';
+ $('message').textContent=local?'El visor muestra hasta 16 segundos desde el inicio. Una toma que empieza con la presión ya aplicada carece de una referencia de reposo fiable. No se calcula un T90 humano.':'Lector previo, '+time(s.before)+'. Con la regla experimental, '+time(s.after)+'. Las capas se muestran cuatro veces por segundo. Los ejemplos se seleccionaron por condición, sin consultar el resultado.';
+ $('decision').hidden=!s.review;
+ if(s.review){
+   ch=5;
+   const cut=report.policy.above;
+   $('message').textContent='Ejemplo elegido por su resultado. El simulador se detuvo al 89,5 %. El lector dio '+time(s.before)+'. El índice de duda fue '+fmt(s.risk,3)+' frente al límite de '+fmt(cut,3)+'. '+(s.held?'La red retiró la cifra.':'La red mantuvo la cifra errónea.')+' «Decisión» lleva a la última imagen disponible al decidir.';
+ }
+ graph();
+ imgs=s.frames.map((f,j)=>{const im=new Image();im.onload=()=>{if(n===version&&idx===j)show(j)};im.src='data:image/jpeg;base64,'+f;return im});
+ if(s.review)seekDecision();else show(local?0:Math.max(0,s.times.findIndex(t=>t>=.8)));
+}
+function seekDecision(){seek(s.times.findLastIndex(t=>t<=s.decision+1e-6))}
+$('decision').onclick=seekDecision;
+function seek(k){stop();show(k)}
+$('slider').oninput=e=>seek(e.target.value);$('case').onchange=choose;
+$('initial').onclick=()=>seek(0);$('end').onclick=()=>seek(s.times.length-1);
+$('press').onclick=()=>{ch=2;seek(s.times.findIndex(t=>t>=-.75))};
+$('release').onclick=()=>{ch=1;seek(s.times.findIndex(t=>t>=0))};
+$('play').onclick=()=>{if(timer){stop();return}if(idx===s.times.length-1)show(0);$('play').textContent='Pausar';timer=setInterval(()=>{if(idx===s.times.length-1){stop();return}show(idx+1)},250)};
+function render(){
+ let item=report[$('study').value],a=item.reader.total.base,b=item.reader.total.red,d=item.maps.conjunto;
+ $('sample').textContent=item.reader.hands+' manos simuladas y '+a.total+' videos. Cada mano aparece en seis trayectorias o condiciones distintas.';
+ $('bars').innerHTML=channels.map((k,i)=>'<div class="bar"><span>'+names[i]+'</span><div class="rail"><i style="width:'+(d.channels[k].dice*100)+'%"></i></div><b>'+fmt(d.channels[k].dice)+'</b></div>').join('');
+ $('data').innerHTML=[['Cifras válidas',r=>r.valid+'/'+r.crossings],['Aciertos',r=>r.hit+'/'+r.crossings],['Error medio',r=>fmt(r.mae,3)+' s'],['Falsos positivos',r=>r.false_control+'/'+r.controls],['Anticipaciones',r=>r.early]].map(([k,f])=>'<tr><td>'+k+'</td><td>'+f(a)+'</td><td>'+f(b)+'</td></tr>').join('');
+ $('verdict').textContent=item.reader.pass?'El filtro evitó tres errores en esta serie. En la otra cámara perdió un acierto y se conserva el lector previo.':'Esta serie no cumplió todos los criterios para recomendar la regla. El lector de referencia se conserva.';
+}
+$('study').onchange=render;if(!local)render();choose();
+</script></body></html>

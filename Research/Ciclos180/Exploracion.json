@@ -1,0 +1,340 @@
+{
+  "ranking": {
+    "reto": {
+      "base": {
+        "pairs": 192,
+        "events": {
+          "n": 192,
+          "over90": 51,
+          "counts": [
+            3,
+            14,
+            10,
+            9,
+            7,
+            10,
+            17,
+            30,
+            41,
+            51
+          ]
+        },
+        "stops": {
+          "n": 192,
+          "over90": 4,
+          "counts": [
+            51,
+            40,
+            27,
+            15,
+            16,
+            14,
+            6,
+            11,
+            8,
+            4
+          ]
+        },
+        "auc": 0.8477918836805556,
+        "compared": 192,
+        "higher": 176,
+        "equal": 0,
+        "lower": 16,
+        "median": 0.3682999908924103
+      },
+      "alto": {
+        "pairs": 192,
+        "events": {
+          "n": 192,
+          "over90": 132,
+          "counts": [
+            1,
+            4,
+            3,
+            5,
+            11,
+            8,
+            4,
+            12,
+            12,
+            132
+          ]
+        },
+        "stops": {
+          "n": 192,
+          "over90": 3,
+          "counts": [
+            138,
+            14,
+            10,
+            7,
+            10,
+            7,
+            3,
+            0,
+            0,
+            3
+          ]
+        },
+        "auc": 0.9764811197916666,
+        "compared": 192,
+        "higher": 189,
+        "equal": 0,
+        "lower": 3,
+        "median": 0.9072145521640778
+      }
+    },
+    "pareado": {
+      "base": {
+        "pairs": 48,
+        "events": {
+          "n": 48,
+          "over90": 13,
+          "counts": [
+            2,
+            3,
+            8,
+            1,
+            5,
+            3,
+            3,
+            6,
+            4,
+            13
+          ]
+        },
+        "stops": {
+          "n": 48,
+          "over90": 0,
+          "counts": [
+            15,
+            7,
+            11,
+            3,
+            4,
+            1,
+            5,
+            2,
+            0,
+            0
+          ]
+        },
+        "auc": 0.8244357638888888,
+        "compared": 48,
+        "higher": 41,
+        "equal": 1,
+        "lower": 6,
+        "median": 0.24856078624725342
+      },
+      "alto": {
+        "pairs": 48,
+        "events": {
+          "n": 47,
+          "over90": 33,
+          "counts": [
+            2,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            2,
+            4,
+            33
+          ]
+        },
+        "stops": {
+          "n": 47,
+          "over90": 0,
+          "counts": [
+            39,
+            2,
+            0,
+            2,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "auc": 0.9692168401991852,
+        "compared": 47,
+        "higher": 45,
+        "equal": 0,
+        "lower": 2,
+        "median": 0.9066164493560791
+      }
+    }
+  },
+  "bands": {
+    "0-3": {
+      "178": {
+        "total": 112,
+        "positive": 112,
+        "controls": 0,
+        "valid": 50,
+        "precision": 0.92,
+        "hit": 46,
+        "coverage": 0.44642857142857145,
+        "mae": 0.22324429879180585,
+        "large": 1,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 56,
+        "measuredHands": 29
+      },
+      "184": {
+        "total": 112,
+        "positive": 112,
+        "controls": 0,
+        "valid": 53,
+        "precision": 0.9245283018867925,
+        "hit": 49,
+        "coverage": 0.4732142857142857,
+        "mae": 0.2153105558488377,
+        "large": 1,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 56,
+        "measuredHands": 30
+      }
+    },
+    "3-6": {
+      "178": {
+        "total": 176,
+        "positive": 176,
+        "controls": 0,
+        "valid": 43,
+        "precision": 0.8837209302325582,
+        "hit": 38,
+        "coverage": 0.24431818181818182,
+        "mae": 0.2420093205685955,
+        "large": 1,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 74,
+        "measuredHands": 21
+      },
+      "184": {
+        "total": 176,
+        "positive": 176,
+        "controls": 0,
+        "valid": 46,
+        "precision": 0.8913043478260869,
+        "hit": 41,
+        "coverage": 0.26136363636363635,
+        "mae": 0.23182616097817094,
+        "large": 1,
+        "early": 2,
+        "fp": 0,
+        "false": [],
+        "hands": 74,
+        "measuredHands": 23
+      }
+    },
+    "6-8": {
+      "178": {
+        "total": 480,
+        "positive": 480,
+        "controls": 0,
+        "valid": 64,
+        "precision": 0.875,
+        "hit": 56,
+        "coverage": 0.13333333333333333,
+        "mae": 0.26142537960525536,
+        "large": 4,
+        "early": 6,
+        "fp": 0,
+        "false": [],
+        "hands": 144,
+        "measuredHands": 25
+      },
+      "184": {
+        "total": 480,
+        "positive": 480,
+        "controls": 0,
+        "valid": 67,
+        "precision": 0.8507462686567164,
+        "hit": 57,
+        "coverage": 0.13958333333333334,
+        "mae": 0.27148504636801357,
+        "large": 3,
+        "early": 7,
+        "fp": 0,
+        "false": [],
+        "hands": 144,
+        "measuredHands": 28
+      }
+    },
+    "8-10.01": {
+      "178": {
+        "total": 96,
+        "positive": 96,
+        "controls": 0,
+        "valid": 2,
+        "precision": 1.0,
+        "hit": 2,
+        "coverage": 0.020833333333333332,
+        "mae": 0.04345152278161102,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 48,
+        "measuredHands": 2
+      },
+      "184": {
+        "total": 96,
+        "positive": 96,
+        "controls": 0,
+        "valid": 2,
+        "precision": 1.0,
+        "hit": 2,
+        "coverage": 0.020833333333333332,
+        "mae": 0.049511545927654055,
+        "large": 0,
+        "early": 0,
+        "fp": 0,
+        "false": [],
+        "hands": 48,
+        "measuredHands": 2
+      }
+    }
+  },
+  "changes": [
+    {
+      "key": "6fbd27e22aa2022860332ec2",
+      "bank": "173",
+      "t": 6.401407497029735,
+      "before": 7.415575059647087,
+      "after": 7.366000800364826
+    },
+    {
+      "key": "66efd471a810cb38b6a4fa00",
+      "bank": "173",
+      "t": 3.4185730858681542,
+      "before": 2.928335720759081,
+      "after": 2.914471658560848
+    },
+    {
+      "key": "ffa07c80c480717c98a4f5aa",
+      "bank": "173",
+      "t": 3.4185730858681542,
+      "before": 2.9040893643263987,
+      "after": 2.928404182682515
+    },
+    {
+      "key": "c9d438f9447cf6c710d97d1c",
+      "bank": "estres",
+      "t": 6.987174279620942,
+      "before": 7.464407786591939,
+      "after": 7.498486290977883
+    }
+  ]
+}

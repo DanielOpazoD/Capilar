@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Capilar 454 · Antes y después de comprimir</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6f5;color:#133547;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1040px;margin:auto;padding:24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbdcda;padding-bottom:16px}strong{color:#07645e}header b{font-size:21px}h1,h2{letter-spacing:-.04em;line-height:1.15;margin:.45em 0}h1{font-size:clamp(28px,4vw,44px)}h2{font-size:24px}p{margin:.6em 0;color:#46616c}
+section{background:white;border:1px solid #d4e0e0;border-radius:19px;margin:20px 0;padding:22px}small,.note{color:#516870;font-size:14px}select{max-width:100%;padding:11px 28px 11px 12px;font:inherit;color:inherit;border:1px solid #a9c1c2;background:#f7fbfa;border-radius:8px}
+svg{display:block;width:100%;height:auto;margin:12px 0}table{width:100%;border-collapse:collapse;min-width:610px;text-align:right;font-size:15px}th,td{padding:11px 9px;border-bottom:1px solid #d9e5e3}th:first-child,td:first-child{text-align:left}th{font-weight:500;font-size:14px;color:#4b6067}tbody tr.highlight{background:#e6f4f0;font-weight:650}.table{overflow:auto;margin:12px 0}
+.metric{flex:1;background:#f1f6f5;padding:13px;border-radius:12px;min-width:145px}.metric b{display:block;font-size:24px}.orange{color:#a14d20}.green{color:#006c65}footer{padding:0 4px 20px;color:#4b6771}
+@media(max-width:600px){main{padding:12px}section{padding:13px}.metric{min-width:106px;padding:10px}.metric b{font-size:18px}svg{min-width:500px}.plot{overflow:auto}}
+</style></head><body><main>
+<header><b>Capilar <strong>450–454</strong></b><small>Investigación · Datos simulados</small></header>
+<h1>¿Qué se pierde al guardar el video?</h1>
+<p>Compara el cambio de color antes y después del codificador. Luego revisa si el lector acierta el T90 cuando también tiene que identificar el tejido y detectar la retirada.</p>
+<p><strong>Decisión · Conservar 448 como referencia.</strong> En 90 videos lentos, 454 acertó 20 frente a 25 de 448. Ambos emitieron en los mismos tres controles. La aplicación conserva su motor actual.</p><section><div class="row"><h2>01 &nbsp; El mismo cambio en dos señales</h2>
+<select id="ramp" aria-label="Rampa del ensayo"><option>Rampa de 6,0 s</option><option selected>Rampa de 7,5 s</option><option>Rampa de 8,5 s</option><option>Detención al 89 %</option></select></div>
+<div class="row" style="margin-top:14px"><div class="metric green">Antes de codificar<b id="cam"></b></div><div class="metric orange">MOV guardado<b id="mov"></b></div></div>
+<div class="plot"><svg id="chart" viewBox="0 0 840 245" role="img" aria-label="Comparación de la caída del verde sobre el cambio programado de ocho niveles"></svg></div>
+<p class="note">Rampa sintética procesada con H.264 en Mac. Se conoce la región central, el inicio y la amplitud. La línea horizontal marca el 90 % del cambio de ocho niveles de verde. La sonda exige seis cuadros seguidos y marca el primero. Esta prueba aísla el códec y no evalúa el lector.</p></section>
+<section><h2>02 &nbsp; Lectura automática de 48 manos nuevas</h2>
+<p>Cada escena aparece tres veces. Las tres copias comparten mano, movimiento y tiempo programado.</p>
+<div class="row"><select id="source" aria-label="Formato"><option value="all">Comparar formatos con 454</option><option value="crf0">RGB sin pérdida</option><option value="crf18">H.264 · CRF 18</option><option value="crf28">H.264 · CRF 28</option><option value="total">Tres formatos juntos</option></select>
+<select id="band" aria-label="Duración programada"><option value="_lentos">6 a menos de 8 s</option><option value="_seis">6 a menos de 7 s</option><option value="_siete">7 a menos de 8 s</option><option value="">Todos los tiempos</option></select></div>
+<div class="table"><table><thead><tr><th id="mode">Formato</th><th>Cifras</th><th>Cobertura</th><th>Aciertos</th><th>Error medio</th><th>FP en controles</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="delta"></p><p class="note">Acierto significa error absoluto menor de 0,5 s entre los casos elegibles. La cobertura es la proporción que recibió una cifra del lado correcto de 8 s. El error medio solo incluye esas cifras. Los falsos positivos (FP) en controles se muestran siempre para el formato completo, porque los controles carecen de T90.</p></section>
+VISOR450<footer>El RGB conserva los píxeles del simulador. La captura física del iPhone sigue pendiente. Ninguna de estas comparaciones constituye validación clínica.</footer>
+</main><script>
+const ramps=DATA450, groups=DATA454, $=s=>document.getElementById(s), num=(v,n=2)=>v.toFixed(n).replace('.',',');
+function plot(){
+const data=ramps[$('ramp').selectedIndex],X=i=>56+75*i/30,Y=v=>210-v*1.67;
+let g='';
+for(let k=0;k<=10;k+=2)g+='<text x="'+X(30*k)+'" y="236" text-anchor="middle">'+k+' s</text>';
+for(let p of [0,25,50,75,90,100])g+='<text x="49" y="'+(Y(p)+4)+'" text-anchor="end">'+p+' %</text><path d="M56 '+Y(p)+'H806" stroke="'+(p===90?'#536775':'#dce7e5')+'" stroke-dasharray="'+(p===90?'5 4':'0')+'"/>';
+for(let j of [1,0]){
+const v=data[j].map(x=>x*100/(729*8)),color=j?'#be6024':'#007971';
+g+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" points="'+v.map((y,i)=>X(i)+','+Y(y)).join(' ')+'"/>';
+const t=v.findIndex((x,k)=>k<=294&&v.slice(k,k+6).every(y=>y>=90));
+if(t>=0)g+='<path d="M'+X(t)+' 210V'+Y(v[t])+'" stroke="'+color+'" stroke-dasharray="3 3"/><circle cx="'+X(t)+'" cy="'+Y(v[t])+'" r="5" fill="'+color+'"/>';
+$(j?'mov':'cam').textContent=t<0?'Sin cruce':num(t/30,1)+' s';
+}
+$('chart').innerHTML='<g fill="#3c5965" font-size="13">'+g+'</g>'}
+function table(){
+let p=$('source').value,b=$('band').value,all=p==='all',rows=all?[['RGB sin pérdida','crf0','454'],['CRF 18','crf18','454'],['CRF 28','crf28','454']]:['376','448','454'].map(m=>['Capilar '+m,p,m]);
+$('mode').textContent=all?'Formato':'Lector';
+$('body').innerHTML=rows.map(([name,g,m])=>{const a=groups[g+b][m],s=groups[g][m];return (all||m!=='448'?'<tr>':'<tr class="highlight">')+[name,a.point+'/'+a.eligible,num(100*a.point/a.eligible,1)+' %',a.hit+'/'+a.eligible,a.mae===null?'—':num(a.mae,3)+' s',s.fp+'/'+s.control].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
+const a=groups[(all?'total':p)]['454'];
+$('delta').textContent=(all?'En los tres formatos juntos':'En toda esta selección de formatos')+', 454 tuvo '+a.wrong+' errores de lado de 8 s. Frente a 448 hubo '+a.new_wrong+' errores nuevos de lado y '+a.new_fp+' falsas alarmas nuevas por archivo.'}
+$('ramp').onchange=plot;$('source').onchange=$('band').onchange=table;plot();table();
+SCRIPT450</script></body></html>

@@ -1,0 +1,9 @@
+# 607 · Revisión posterior a 606
+
+El examen de 606 encontró que 521 de las 608 falsas alarmas en sus tres series principales eran recuperaciones parciales con compensación óptica. En Swift subieron los aciertos y también las alarmas de 17 a 23. En la nueva óptica las alarmas pasaron de 11 a 18. Estos datos motivan una segunda prueba. Todas las series de 606 se consideran retrospectivas para 607.
+
+Se aprende a comparar la recuperación completa con la compensada mediante tres nuevas redes y una pérdida de orden durante el entrenamiento, junto con la clasificación individual. Cada miembro se procesa por separado. La función de orden utiliza exclusivamente las escenas «llega» y «mixta» en las 9.216 familias de entrenamiento. Se excluyen las copias de causa contradictoria del ordenamiento. Durante la evaluación no hay acceso al otro vídeo ni al diagnóstico. Se conservan el reloj, las redes de fase y los pesos del experto de 606.
+
+La regla primaria suma al puntaje de 606 la mitad de la diferencia entre el apoyo del comparador y 0,65. Se fija como umbral 0,58, con 0,64 para la variante selectiva. Son decisiones de ingeniería tras explorar la sensibilidad en desarrollo, Swift y las series ya abiertas. Estas puntuaciones no son probabilidades calibradas. Se contrastará también el mismo corte sin el nuevo comparador para distinguir el efecto del umbral.
+
+Evaluación prospectiva de ingeniería en nuevas familias sin inspeccionar sus predicciones durante la selección. 1.536 del generador principal, 1.024 de dos fuentes, 384 de pares con copias ópticas y 128 perfiles Swift. Seguimos los criterios de 602. Comparar 600, 606, 606S, 607, 607S y 588B donde hay dos luces. Mantener separadas las pruebas de imposibilidad y las tasas condicionadas a cada captura. La segunda serie Swift es la principal prueba de transferencia al extractor. No hay personas, vídeos reales ni ensayos de uso clínico.

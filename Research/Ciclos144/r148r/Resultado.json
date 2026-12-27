@@ -1,0 +1,435 @@
+{
+ "criteria": {
+  "gain": true,
+  "hits": true,
+  "accuracy": true,
+  "mae": false,
+  "safety": true
+ },
+ "success": false,
+ "new": {
+  "origin": [],
+  "base": [],
+  "prev": [],
+  "last": [],
+  "reference": [],
+  "event": []
+ },
+ "metrics": {
+  "origin": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 48,
+   "large": 0,
+   "hit": 44,
+   "fp": 0,
+   "early": 0,
+   "bias": 0.04462195448465386,
+   "mae": 0.2218475528259577,
+   "fpKeys": []
+  },
+  "base": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 53,
+   "large": 0,
+   "hit": 49,
+   "fp": 0,
+   "early": 0,
+   "bias": 0.06591923905359562,
+   "mae": 0.19283766729492602,
+   "fpKeys": []
+  },
+  "prev": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 58,
+   "large": 0,
+   "hit": 56,
+   "fp": 0,
+   "early": 0,
+   "bias": -0.005396577437101638,
+   "mae": 0.18079111875634513,
+   "fpKeys": []
+  },
+  "last": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 78,
+   "large": 1,
+   "hit": 73,
+   "fp": 0,
+   "early": 0,
+   "bias": 0.03185228406737107,
+   "mae": 0.20858156431651054,
+   "fpKeys": []
+  },
+  "reference": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 57,
+   "large": 1,
+   "hit": 52,
+   "fp": 0,
+   "early": 0,
+   "bias": -0.02170689965503202,
+   "mae": 0.23073291954501562,
+   "fpKeys": []
+  },
+  "event": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 55,
+   "large": 0,
+   "hit": 53,
+   "fp": 0,
+   "early": 0,
+   "bias": 0.03779394702697371,
+   "mae": 0.1880878520276798,
+   "fpKeys": []
+  },
+  "extra": {
+   "positive": 384,
+   "controls": 384,
+   "valid": 63,
+   "large": 0,
+   "hit": 61,
+   "fp": 0,
+   "early": 0,
+   "bias": 0.04448547766155702,
+   "mae": 0.1945607942898953,
+   "fpKeys": []
+  }
+ },
+ "additional": {
+  "positive": 8,
+  "controls": 0,
+  "valid": 8,
+  "large": 0,
+  "hit": 8,
+  "fp": 0,
+  "early": 0,
+  "bias": 0.09048975077431731,
+  "mae": 0.2390622723426271,
+  "fpKeys": []
+ },
+ "additionalHands": 6,
+ "interval": {
+  "base": {
+   "coverage": [
+    -0.020833333333333332,
+    0.07552083333333333,
+    10000
+   ],
+   "yield": [
+    -0.010416666666666666,
+    0.07552083333333333,
+    10000
+   ],
+   "precision": [
+    -0.045454545454545414,
+    0.14088050314465406,
+    10000
+   ],
+   "mae": [
+    -0.06228304262830847,
+    0.06724250679295007,
+    10000
+   ]
+  },
+  "last": {
+   "coverage": [
+    -0.07291666666666667,
+    -0.0078125,
+    10000
+   ],
+   "yield": [
+    -0.0625,
+    -0.0026041666666666665,
+    10000
+   ],
+   "precision": [
+    -0.004886461626904204,
+    0.07967836257309935,
+    10000
+   ],
+   "mae": [
+    -0.055766225252108864,
+    0.023710522098317977,
+    10000
+   ]
+  },
+  "event": {
+   "coverage": [
+    0.005208333333333333,
+    0.0390625,
+    10000
+   ],
+   "yield": [
+    0.005208333333333333,
+    0.0390625,
+    10000
+   ],
+   "precision": [
+    0.0,
+    0.016210739614994862,
+    10000
+   ],
+   "mae": [
+    -0.0059182557980435035,
+    0.022311555198925,
+    10000
+   ]
+  }
+ },
+ "condition": {
+  "clean": {
+   "base": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 21,
+    "large": 0,
+    "hit": 20,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.07818928068087937,
+    "mae": 0.1993968764824612,
+    "fpKeys": []
+   },
+   "last": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 25,
+    "large": 0,
+    "hit": 24,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.08765255845194275,
+    "mae": 0.20516538348969596,
+    "fpKeys": []
+   },
+   "reference": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 12,
+    "large": 0,
+    "hit": 12,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.03906714137778285,
+    "mae": 0.18335562050573126,
+    "fpKeys": []
+   },
+   "event": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 12,
+    "large": 0,
+    "hit": 12,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.10452343231635323,
+    "mae": 0.18204548281627445,
+    "fpKeys": []
+   },
+   "extra": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 17,
+    "large": 0,
+    "hit": 17,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.12616666888819505,
+    "mae": 0.22810195089651633,
+    "fpKeys": []
+   }
+  },
+  "light": {
+   "base": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 5,
+    "large": 0,
+    "hit": 5,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.06120397937580737,
+    "mae": 0.20384230500934475,
+    "fpKeys": []
+   },
+   "last": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 11,
+    "large": 0,
+    "hit": 10,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.11095340549088957,
+    "mae": 0.2500285913661001,
+    "fpKeys": []
+   },
+   "reference": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 11,
+    "large": 0,
+    "hit": 9,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.16399400125658514,
+    "mae": 0.2978439598324325,
+    "fpKeys": []
+   },
+   "event": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 11,
+    "large": 0,
+    "hit": 10,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.148382924382751,
+    "mae": 0.2872933390500435,
+    "fpKeys": []
+   },
+   "extra": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 11,
+    "large": 0,
+    "hit": 10,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.148382924382751,
+    "mae": 0.2872933390500435,
+    "fpKeys": []
+   }
+  },
+  "move": {
+   "base": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 24,
+    "large": 0,
+    "hit": 22,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.04330058436213428,
+    "mae": 0.17724787218123716,
+    "fpKeys": []
+   },
+   "last": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 32,
+    "large": 1,
+    "hit": 30,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.07394139586790194,
+    "mae": 0.19305963200263787,
+    "fpKeys": []
+   },
+   "reference": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 23,
+    "large": 1,
+    "hit": 21,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.1831292475689697,
+    "mae": 0.2520373323634855,
+    "fpKeys": []
+   },
+   "event": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 22,
+    "large": 0,
+    "hit": 21,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.09185552443574375,
+    "mae": 0.16875173245056388,
+    "fpKeys": []
+   },
+   "extra": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 24,
+    "large": 0,
+    "hit": 23,
+    "fp": 0,
+    "early": 0,
+    "bias": -0.09224141790784994,
+    "mae": 0.1627296085881017,
+    "fpKeys": []
+   }
+  },
+  "both": {
+   "base": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 3,
+    "large": 0,
+    "hit": 2,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.16883695132394708,
+    "mae": 0.2533005010343257,
+    "fpKeys": []
+   },
+   "last": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 10,
+    "large": 0,
+    "hit": 9,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.14388014033294513,
+    "mae": 0.22120047003339086,
+    "fpKeys": []
+   },
+   "reference": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 11,
+    "large": 0,
+    "hit": 10,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.06381270030851342,
+    "mae": 0.1707606150436538,
+    "fpKeys": []
+   },
+   "event": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 10,
+    "large": 0,
+    "hit": 10,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.1212995268063417,
+    "mae": 0.12875212242642115,
+    "fpKeys": []
+   },
+   "extra": {
+    "positive": 96,
+    "controls": 96,
+    "valid": 11,
+    "large": 0,
+    "hit": 11,
+    "fp": 0,
+    "early": 0,
+    "bias": 0.11266668937790128,
+    "mae": 0.11944177630524623,
+    "fpKeys": []
+   }
+  }
+ }
+}

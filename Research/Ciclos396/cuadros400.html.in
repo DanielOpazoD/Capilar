@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 400 · Comparación de cuadros</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f7;color:#183747;font:16px/1.45 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:22px}header,.bar{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}a,h4{color:#086f68}h1{letter-spacing:-.04em;line-height:1.08;font-size:clamp(25px,5vw,40px);margin:17px 0 10px}p{margin:8px 0}header{padding-bottom:16px;border-bottom:1px solid #d3dfe1}h4{font-size:12px;letter-spacing:.11em;margin:22px 0 0}section{padding:20px;background:white;border:1px solid #dbe5e6;border-radius:16px;margin:18px 0}select,button{font:inherit;color:inherit;background:white;border:1px solid #b0c8ca;border-radius:9px;padding:8px;cursor:pointer;max-width:100%}button:hover{background:#edf7f6}button:disabled{opacity:.45}b,output{font-variant-numeric:tabular-nums}output{color:#006f68;font-weight:700}small{color:#526b78;display:block;font-size:14px}article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;margin:18px 0}canvas{display:block;margin:8px auto;width:min(100%,174px);height:auto;image-rendering:pixelated;border-radius:8px;background:#0d2431}input{flex:1;min-width:80px;accent-color:#006f68}.rail{display:flex;gap:12px;margin:12px 0 16px}.note{background:#e7f5f3;padding:14px;border-radius:10px}h3{font-size:16px;margin:0}#meta{margin-top:10px}
+@media(max-width:620px){main,section{padding:12px}article{gap:7px}h3,b,small{font-size:12px}button,select{font-size:14px}header a{font-size:13px}.bar{gap:8px}#samples{width:100%}}
+</style>
+<main>
+<header><b>Capilar 400</b><a href="Capilar400.html">Volver al laboratorio ↗</a></header>
+<h4>5 PAREJAS SIMULADAS · 30 CUADROS POR SEGUNDO</h4>
+<h1>¿Qué cambia al llegar al 90 %?</h1>
+<p>Compara la recuperación con una detención en la misma mano. La tercera imagen amplifica las diferencias entre las dos películas.</p>
+<section>
+<div class="bar"><select id="samples" aria-label="Caso"></select><output id="time"></output></div>
+<small id="meta"></small>
+<article>
+<div><h3>Recuperación</h3><canvas width="144" height="256"></canvas><b id="a"></b><small id="pa"></small></div>
+<div><h3>Detención</h3><canvas width="144" height="256"></canvas><b id="b"></b><small id="pb"></small></div>
+<div><h3>Diferencia ×16</h3><canvas width="144" height="256"></canvas><b id="diff"></b><small>píxeles distintos</small></div>
+</article>
+<div class="rail"><button id="back" aria-label="Anterior">←</button><input type="range" id="slider" min="0" aria-label="Cuadro seleccionado"><button id="next" aria-label="Siguiente">→</button></div>
+<div class="bar"><button id="cross">Ir al T90 real</button><button id="first">Primera diferencia YUV</button><button id="end">Ir a 9,90 s</button></div>
+<p class="note" id="desc"></p>
+<small>El reloj parte de la retirada. Los tiempos de Capilar y las probabilidades de evento usan toda la ventana, incluso cuando eliges un cuadro anterior. El cursor recorre una selección de cuadros. El porcentaje corresponde a diferencias RGB distintas de cero en el cuadro mostrado. La primera diferencia se busca en todos los cuadros YUV. Una conversión a RGB puede ocultar diferencias pequeñas.</small>
+</section>
+<small>Casos seleccionados después de la evaluación. Las diferencias también reflejan la codificación H.264. El mapa compara dos películas simuladas y no mide perfusión en una grabación individual. Uso exclusivo de investigación.</small>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), el=$('samples'), bar=$('slider'), ctx=Array.from(document.querySelectorAll('canvas'),c=>c.getContext('2d',{willReadFrequently:true})), fmt=(v,n=2)=>Number(v).toFixed(n).replace('.',',')
+let item,rev=0
+data.forEach((d,i)=>el.add(new Option((i+1)+' · '+d.title,i)))
+function choose(){
+ item=data[+el.value];bar.max=item.indices.length-1
+ $('desc').textContent=item.desc
+ $('meta').textContent='Mano '+item.seed+' · T90 de '+fmt(item.T)+' s · Detención al '+fmt(item.limit*100,1)+' % · CRF '+item.crf+' · '+(item.motion?'Con movimiento adicional':'Sin movimiento adicional')
+ $('first').disabled=item.sameMovie
+ item.items.forEach((a,i)=>{let k=i?'b':'a';$(k).textContent=a.final_t?fmt(a.final_t)+' s':a.final_side==='1'?'≥8 s':'Sin cifra';$('p'+k).textContent='Evento '+fmt(a.conjunto_event*100,1)+' %'})
+ jump(297)
+}
+function jump(frame){bar.value=item.indices.indexOf(frame);draw()}
+async function draw(){
+ const version=++rev,k=+bar.value
+ $('time').textContent=fmt(item.indices[k]/30)+' s desde la retirada'
+ $('back').disabled=!k;$('next').disabled=k==+bar.max
+ const imgs=await Promise.all(item.items.map(async v=>{const im=new Image();im.src='data:image/png;base64,'+v.frames[k];await im.decode();return im}))
+ if(version!==rev)return
+ const w=imgs[0].naturalWidth,h=imgs[0].naturalHeight;ctx.forEach(c=>{c.canvas.width=w;c.canvas.height=h})
+ const [x,y]=imgs.map((im,j)=>{ctx[j].drawImage(im,0,0);return ctx[j].getImageData(0,0,w,h).data})
+ let n=0;const f=ctx[2].createImageData(w,h)
+ for(let i=0;i<x.length;i+=4){
+ let d=0;for(let j=i;j<i+3;j++){d=Math.max(d,Math.abs(x[j]-y[j]))}
+ if(d)n++
+ f.data[i]=16*d;f.data[i+1]=12*d;f.data[i+2]=5*d;f.data[i+3]=255
+ }
+ ctx[2].putImageData(f,0,0)
+ $('diff').textContent=fmt(n/w/h*100)+' %'
+ document.body.dataset.drawn=el.value+'-'+k
+}
+el.onchange=choose;bar.oninput=draw
+$('back').onclick=()=>{bar.stepDown();draw()};$('next').onclick=()=>{bar.stepUp();draw()}
+$('cross').onclick=()=>jump(Math.round(item.T*30));$('first').onclick=()=>jump(item.firstDifferentFrame);$('end').onclick=()=>jump(297)
+choose()
+</script></html>

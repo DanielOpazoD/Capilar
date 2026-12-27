@@ -1,0 +1,161 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Capilar 27 · Densidad óptica</title>
+<style>
+:root{--ink:#142e37;--sub:#49616a;--line:#d7e0df;--a:#006c63;--b:#ae541c;--p:#f6f7f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--p);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:22px 32px 64px}
+header,.nav,.transport,.legend,.head,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{padding:0 0 14px;border-bottom:1px solid var(--line);font-size:13px}
+header b{font:650 15px ui-monospace,monospace;letter-spacing:.08em}
+header strong{color:var(--a)}
+h1,h2,p{margin:0}
+h1{font:500 clamp(32px,4.6vw,49px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:22px 0 10px}
+p,small{color:var(--sub)}
+small{font-size:13px}
+h2{font-size:19px;letter-spacing:-.02em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);background:#11373e;color:white;border-radius:14px;margin:18px 0 20px;padding:16px 0}
+.cards div{padding:0 20px;border-left:1px solid #42606a}
+.cards div:first-child{border:none}
+.cards b{display:block;font-size:25px;letter-spacing:-.035em;margin:3px 0}
+.cards small{color:#cbe4df}
+select,button{font:inherit;font-size:14px;min-height:36px;border:1px solid #c0cfcc;border-radius:9px;background:white;padding:6px 12px;cursor:pointer;color:inherit}
+button:hover,select:hover{border-color:var(--a)}
+:focus-visible{outline:3px solid #c46629;outline-offset:2px}
+#play{background:var(--a);color:white;min-width:108px}
+#nav{flex-wrap:wrap;gap:8px}
+.row{gap:6px}
+#info{font-size:14px;margin:9px 0}
+.panel{display:grid;grid-template-columns:225px minmax(0,1fr);gap:28px;padding:18px 22px 18px 18px;border:1px solid var(--line);border-radius:16px;background:white}
+.stage{position:relative;aspect-ratio:9/16;align-self:center}
+video,#map{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}
+video{background:#24363c}
+#map{pointer-events:none}
+.head{align-items:baseline}
+.body{align-self:center;min-width:0}
+.legend{margin:8px 0 14px;justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;font-size:13px}
+.dot:before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #24464766}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 18px}
+.metrics div{border-top:1px solid var(--line);padding-top:8px}
+.metrics b{font-size:23px;display:block}
+.metrics div:last-child b{color:var(--a)}
+#plot{display:block;width:100%;height:auto;margin-top:4px}
+#readout{background:#e8f3ef;padding:9px 11px;border-left:3px solid #288674;margin-top:8px;font-size:14px}
+#null{color:var(--sub);padding:32px 0}
+.transport{margin-top:12px}
+input[type=range]{accent-color:var(--a);min-width:40px;flex:1}
+input[type=checkbox]{accent-color:var(--a)}
+output{font-weight:650;min-width:62px;text-align:right}
+section{margin-top:19px;border-top:1px solid var(--line);padding-top:16px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:9px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:var(--sub)}
+.wrap{overflow:auto;margin:10px 0 13px}
+label{font-size:14px}
+#clarity{margin-top:10px;font-size:14px}
+@media(max-width:855px){.cards{grid-template-columns:1fr 1fr;gap:15px 0}.cards div:nth-child(3){border:0}.panel{grid-template-columns:30% minmax(0,1fr);gap:16px;padding:14px}.head{flex-wrap:wrap;gap:4px}.metrics{grid-template-columns:1fr 1fr;gap:5px}.metrics small{font-size:12px}}
+@media(max-width:640px){main{padding:13px}header{flex-wrap:wrap;gap:4px}.panel{display:flex;flex-direction:column}.stage{width:175px}.body{width:100%}.cards div{padding:0 11px}.cards b{font-size:20px}.cards small{font-size:12px}.row{flex-wrap:wrap}.transport{gap:6px}#play{min-width:87px}select,button{font-size:13px;padding:6px 8px}.metrics b{font-size:20px}}
+</style></head><body><main>
+<header><b>CAPILAR / 27</b><strong id="bank"></strong><small>Simulación · Sin validación clínica</small></header>
+<h1>¿Relleno o reflejo?</h1>
+<p>Las flechas comparan Capilar 27 antes y después del filtro de luz. Cambia la escena, la iluminación o el filtro para comprobar dónde se equivoca.</p>
+<div class="cards" id="cards"></div>
+<div class="nav" id="nav"><div class="row"><button id="prev" aria-label="Escena anterior">←</button><select id="scene" aria-label="Escena"></select><button id="next" aria-label="Escena siguiente">→</button></div>
+<select id="variant" aria-label="Versión del video"></select>
+<select id="filter" aria-label="Filtro de luz"><option value="safe">27B · Filtro principal</option><option value="strict">Filtro estricto</option></select>
+<label><input type="checkbox" id="visible" checked> Mostrar zonas</label></div>
+<p id="info"></p>
+<div class="panel">
+<div class="stage"><video muted playsinline preload="auto" id="video"></video>
+<svg viewBox="0 0 90 160" id="map" aria-label="Ubicación de los parches de color"><g id="markers"></g></svg></div>
+<div class="body"><div class="head"><h2>Seguimiento del dedo</h2><small id="caption"></small></div>
+<div class="legend"><span class="dot" style="--c:#56f5d2">Pulpejo · 25</span><span class="dot" style="--c:#ffcb5d">Referencia · 18</span><span class="dot" style="--c:#c7c6ff">Comprobación · 9</span></div>
+<div id="numbers" class="metrics"></div>
+<div class="head"><h2>Variación de la zona de comprobación</h2><small>Unidades logarítmicas</small></div>
+<div class="legend"><span style="color:var(--b)">━ Antes de corregir</span><span style="color:var(--a)">━ Después de corregir</span></div>
+<div id="chart"></div><div id="readout"></div>
+</div></div>
+<div class="transport"><button id="play">Reproducir</button><button id="zero">0 s</button><input type="range" id="clock" min="-1.5" max="14.85" step="0.01" value=".64" aria-label="Tiempo desde la retirada"><output id="time"></output></div>
+<p id="clarity">El tiempo cero marca la retirada simulada del operador. Los puntos aparecen al comenzar el seguimiento. La gráfica muestra la variación residual en nueve zonas reservadas. Una curva más baja indica menos variación en esos testigos y no garantiza una lectura correcta del relleno.</p>
+<section><h2 id="details"></h2><p id="explain"></p>
+<div class="wrap"><table><thead><tr><th>Iluminación</th><th>Lecturas / señales</th><th>Aciertos</th><th>Error medio</th><th>Falsos positivos</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="notes"></p></section>
+</main><script>
+'use strict';
+const d=/*DATA*/;
+const $=s=>document.getElementById(s),clock=$('clock'),v=$('video'),S=d.scenes,M=d.stats;
+const f=(x,n=2)=>x==null?'—':x.toFixed(n).replace('.',','),sec=(x,n=2)=>x==null?'—':f(x,n)+' s';
+const variants={foco:'Luz de color sobre la yema',nulo:'Control · Solo luz de color',ab:'Relleno A · Reflejo B',ba:'Relleno B · Reflejo A',limpio:'Sin foco añadido',igual:'Misma duración',ceroA:'Control · Reflejo A',ceroB:'Control · Reflejo B',ceroLocal:'Control · Foco estrecho',falange:'Luz sobre la falange',punta:'Luz sobre el pulpejo',nuloLimpio:'Control · Sin foco',nuloFalange:'Control · Luz en falange',nuloPunta:'Control · Luz en pulpejo'};
+const cameras={fija:'fija',auto:'automática',calida:'cálida',variable:'con balance variable',desconocida:'con mezcla de canales',curva:'con curva de luminancia'};
+const test=d.split==='examen',lab=d.split==='interferencia',a=M.total.dual,b=M.total.combined;
+const filter=$('filter');
+filter.value='safe';
+$('bank').textContent=test?'Examen de densidad óptica':lab?'Interferencia en las referencias':'Reto de luz localizada';
+const card=(title,num,desc)=>'<div><small>'+title+'</small><b>'+num+'</b><small>'+desc+'</small></div>';
+$('details').textContent='Resultados de las '+S.length+' escenas';
+function summary(){
+ const strict=filter.value==='strict',method=strict?'estricto':'cauto',name=strict?'Estricto':'27B',c=M.total[method];
+ const delta=(x,y)=>x+' → '+y;
+ $('cards').innerHTML=card('Aciertos con error < 0,50 s',delta(b.hits,c.hits),'Sobre '+b.n+' señales')+card('Error medio absoluto',delta(f(b.mae,3),sec(c.mae,3)),'Capilar 27 → '+name)+card('Lecturas de señales',delta(b.read,c.read),delta(f(100*b.read/b.n,1)+' %',f(100*c.read/b.n,1)+' %'))+card('Falsos positivos',delta(b.fp,c.fp),'Sobre '+b.controls+' controles');
+ $('explain').textContent='Las flechas comparan Capilar 27 con el filtro seleccionado. El objetivo es el T90 de la fracción de sangre simulada. La raya indica una abstención o una métrica que no corresponde.';
+ $('rows').innerHTML=d.names.map(k=>{let r=M.variant[k],s=r.combined,z=r[method];return '<tr>'+[variants[k],z.n?delta(s.read,z.read)+' / '+z.n:'—',z.n?delta(s.hits,z.hits):'—',z.read?delta(f(s.mae,3),sec(z.mae,3)):'—',z.controls?delta(s.fp,z.fp)+' / '+z.controls:'—'].map(x=>'<td>'+x+'</td>').join('')+'</tr>'}).join('');
+ $('notes').textContent=(test||lab?'La evaluación de 27B es retrospectiva en este conjunto. ':'Este conjunto se reservó para probar 27B. ')+
+ 'Con las mismas '+a.read+' lecturas, el cambio de 26C a 27 llevó los aciertos de '+a.hits+' a '+b.hits+' y el error medio de '+f(a.mae,3)+' a '+sec(b.mae,3)+'. La variación mediana en las nueve zonas de comprobación pasó de '+f(M.witness.initial,3)+' a '+f(M.witness.projected,3)+' unidades en '+M.witness.n+' videos con seguimiento.';
+}
+summary();
+S.forEach((s,i)=>$('scene').add(new Option('Escena '+String(i+1).padStart(2,'0')+' / '+S.length,i)));
+d.names.forEach((n,i)=>$('variant').add(new Option(variants[n],i)));
+let scene,movie,running=false,handle=0,seq=0;
+function dots(){
+ if(!movie.points)return '';
+ const r=movie.r,[angle,dx,dy]=movie.pose;
+ const circle=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r=".82" fill="'+c+'" stroke="#0b2c32" stroke-width=".26"/>';
+ let p='',q='';
+ for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)p+=circle(i*.255*r,j*.24*r,'#56f5d2');
+ for(let i=-4;i<=4;i++)for(let j of [1.36,1.79,2.62])q+=circle(i*.19*r,j*r,j>2?'#c7c6ff':'#ffcb5d');
+ return '<g transform="translate('+dx*r+','+dy*r+') rotate('+angle+')">'+p+'</g><g transform="rotate('+angle+')">'+q+'</g>';
+}
+function chart(){
+ let P=movie.points;if(!P)return '<p id="null">No hay seguimiento continuo suficiente para dibujar las zonas.</p>';
+ const h=Math.max(.03,...P.flatMap(r=>[r[3],r[4]]))*1.05;
+ const line=(k,col)=>'<path d="'+P.map((r,i)=>(i?'L':'M')+f2(43+40*r[0])+','+f2(112-101*r[k]/h)).join('')+'" fill="none" stroke="'+col+'" stroke-width="2"/>';
+ function f2(x){return x.toFixed(2)}
+ return '<svg viewBox="0 0 657 137" id="plot" role="img" aria-label="Variación antes y después de corregir"><path d="M43 11H643M43 61H643M43 112H643M43 11V112M243 11V112M443 11V112M643 11V112" stroke="#dbe3e4" fill="none"/>'+line(3,'#ae541c')+line(4,'#007568')+'<path id="needle" d="M0 8V113" stroke="#142e37" stroke-width="1.5"/><g font-size="12" fill="#49616a"><text x="0" y="15">'+f(h,3)+'</text><text x="0" y="65">'+f(h/2,3)+'</text><text x="22" y="115">0</text><text x="40" y="131">0</text><text x="239" y="131">5</text><text x="436" y="131">10</text><text x="622" y="131">15 s</text></g></svg>';
+}
+function draw(t){
+ clock.value=t;$('time').textContent=sec(t);
+ let p=movie.points,layer=$('markers');
+ if(!p){layer.style.display='none';return}
+ let i=0;while(i<p.length-1&&p[i+1][0]<=t)i++;
+ let u=p[i],n=p[Math.min(p.length-1,i+1)],w=(t-u[0])/Math.max(.001,n[0]-u[0]);
+ layer.style.display=$('visible').checked&&t>=p[0][0]&&t<=p[p.length-1][0]&&n[0]-u[0]<.3?'':'none';
+ layer.setAttribute('transform','translate('+(u[1]+w*(n[1]-u[1]))+','+(u[2]+w*(n[2]-u[2]))+')');
+ $('needle').setAttribute('transform','translate('+(43+40*Math.max(0,t))+',0)');
+}
+function stop(){running=false;seq++;v.pause();cancelAnimationFrame(handle);$('play').textContent='Reproducir'}
+function seek(){let t=+clock.value;if(v.readyState>=1)v.currentTime=movie.onset+t;draw(t)}
+function tick(){if(!running)return;let t=v.currentTime-movie.onset;draw(Math.min(14.85,t));if(t>=14.85||v.ended){stop();return}handle=requestAnimationFrame(tick)}
+function rebuild(){
+ stop();scene=S[+$('scene').value];movie=scene.movies[+$('variant').value];
+ $('info').textContent='Cámara '+cameras[scene.camera]+'  ·  '+scene.fps+' fps  ·  '+(scene.glove?'Con guante':'Sin guante')+'  ·  '+(scene.neighbor?'Con dedo vecino':'Un dedo del sujeto');
+ $('caption').textContent=movie.gloss==null?'Sin reflejo variable':'Duración del reflejo '+sec(movie.gloss);
+ const metric=(label,n)=>'<div><small>'+label+'</small><b>'+n+'</b></div>';
+ $('numbers').innerHTML=metric('T90 simulado',movie.real==null?'Sin señal':sec(movie.real))+metric('Capilar 26C',sec(movie.old))+metric('Capilar 27',sec(movie.new))+metric(filter.value==='strict'?'Estricto':'Capilar 27B',sec(movie[filter.value]));
+ $('markers').innerHTML=dots();$('chart').innerHTML=chart();
+ let r=movie.rms;
+ const kept=movie[filter.value];
+ $('readout').textContent=movie.real==null?(movie.new==null?'Control sin recuperación. Ambos se abstienen.':kept==null?'Falso positivo de 27 evitado por el filtro.':'Falso positivo. Los dos lectores emitieron una cifra sin recuperación simulada.'):movie.new==null?'Ambos se abstienen en esta señal.':(kept==null?'El filtro retira esta lectura. ':'El filtro conserva esta lectura. ')+'Error absoluto de Capilar 27 de '+sec(Math.abs(movie.real-movie.new),3)+'.';
+ if(r&&r[0]!=null)$('readout').textContent+=' Variación del testigo de '+f(r[0],3)+' a '+f(r[2],3)+'.';
+ v.onloadedmetadata=seek;v.src=movie.src;draw(+clock.value);
+}
+$('scene').onchange=$('variant').onchange=rebuild;
+function step(delta){$('scene').value=(+$('scene').value+delta+S.length)%S.length;rebuild()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('visible').onchange=()=>draw(+clock.value);clock.oninput=()=>{stop();seek()};$('zero').onclick=()=>{stop();clock.value=0;seek()};
+$('play').onclick=async()=>{if(running){stop();return}if(+clock.value>=14.8){clock.value=0;seek()}const id=++seq;running=true;$('play').textContent='Pausa';try{await v.play();if(seq===id)tick()}catch(e){if(seq===id)stop()}};
+filter.onchange=()=>{summary();rebuild()};
+$('variant').value=test?0:1;
+$('scene').value=Math.max(0,S.findIndex(s=>!test&&!lab?s.movies[1].new!=null&&s.movies[1].safe==null:s.neighbor&&s.glove&&s.movies[+$('variant').value].new!=null));
+rebuild();
+</script></body></html>

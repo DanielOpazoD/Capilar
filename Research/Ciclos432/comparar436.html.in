@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Capilar · Dos pruebas del T90</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f5;color:#122f42;font:16px/1.5 system-ui,sans-serif}main,nav{width:min(1060px,94%);margin:auto}header{background:#fff;border-bottom:1px solid #d1dfde}nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:15px 0}nav strong{letter-spacing:-.5px;font-size:20px}a,.k{color:#07685e;font-weight:650}nav a{font-size:14px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-1.7px;margin:10px 0}h2{font-size:1.27rem;line-height:1.2;margin:0 0 10px}.k{font-size:12px;letter-spacing:1.6px;text-transform:uppercase}section{margin:18px 0;background:white;border:1px solid #d4e4e2;border-radius:16px;padding:clamp(14px,3vw,28px)}p{margin:6px 0 14px;max-width:80ch}small,footer,p{color:#415e6d}small{display:block;line-height:1.5}button,select{cursor:pointer;border:1px solid #a7bfc5;color:inherit;font:inherit;font-size:.92rem;border-radius:9px;background:#fff;padding:10px 12px}button[aria-pressed=true]{background:#006f66;color:white;border-color:#006f66}button:focus-visible,select:focus-visible{outline:3px solid #c06e07}label{font-size:.87rem;display:grid;gap:5px;font-weight:600}#controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 12px}.buttons{display:flex;gap:5px;flex-wrap:wrap}#rows{font-variant-numeric:tabular-nums;margin:14px 0}.row{padding:13px 5px;display:grid;grid-template-columns:70px 1fr repeat(4,100px);gap:12px;align-items:center;border-top:1px solid #e3ebed}.row b{font-size:1.12rem}.candidate{background:#f0f9f6}.bar{background:#edf3f4;height:13px;border-radius:4px;margin:5px 0;overflow:hidden}.bar i{background:#91c4bc;display:block;height:100%}.bar em{display:block;background:#006f66;height:100%}.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 4px 0 2px}.items{display:grid;grid-template-columns:1fr 1fr;gap:26px}.call{background:#f6f1e6;padding:15px;color:#604014;border-radius:10px;margin-bottom:15px}.num{font-size:2rem;font-weight:700;color:#006f66}footer{padding:0 0 35px;font-size:.88rem}select{max-width:100%}
+@media(max-width:850px){.row{grid-template-columns:repeat(4,1fr);gap:10px}.row>strong{grid-column:span 1}.track{grid-column:span 3}.row small{font-size:.72rem}.row b{font-size:1rem}}@media(max-width:570px){.items{grid-template-columns:1fr;gap:8px}body{font-size:.93rem}.row{grid-template-columns:repeat(2,1fr)}.track,.row>strong{grid-column:span 2}.buttons button{font-size:.82rem}nav{gap:3px}.row{padding:14px 6px}.k{font-size:10px}}
+</style>
+<header><nav><strong>Capilar · 432–436</strong><a href="Capilar436.html">Ver las 960 curvas del primer banco ↗</a></nav></header>
+<main>
+<div class="k" style="margin-top:30px">Simulación · 96 manos · 1.920 videos</div>
+<h1>¿Qué lecturas podemos recuperar?</h1>
+<p>Dos pruebas con manos diferentes. El primer banco puso a prueba 436. Tras analizar sus fallos, fijamos 436R y lo evaluamos por primera vez en el segundo banco.</p>
+<div id="controls">
+<div class="buttons"><button aria-pressed="true">1 · Prueba inicial</button><button aria-pressed="false">2 · Confirmación</button></div>
+<label>Tiempo simulado<select id="band"><option value="target">6 a menos de 8 s</option><option value="six">6 a menos de 7 s</option><option value="seven">7 a menos de 8 s</option><option value="fast">Menos de 6 s</option><option value="late">8 a 8,5 s</option></select></label>
+<label>Serie<select id="group"><option value="both">Ambas series</option><option value="examen">Examen</option><option value="replica">Réplica</option></select></label>
+</div>
+<section aria-live="polite">
+<h2 id="heading"></h2><div id="delta" class="call"></div>
+<small><i class="key" style="background:#006f66"></i>Acierto <i class="key" style="background:#91c4bc"></i>Respuesta incorrecta <i class="key" style="background:#edf3f4"></i>Sin respuesta</small>
+<div id="rows"></div>
+<small id="notes"></small>
+</section>
+<section><h2>¿Por qué se perdieron tres aciertos en la primera prueba?</h2>
+<div class="items"><div><div class="num">1 descarte</div><p>La alerta de compresión retiró una cifra correcta. En 436R puede impedir una corrección, pero conserva la lectura anterior.</p></div><div><div class="num">2 correcciones</div><p>El ajuste desplazó dos tiempos fuera del margen de medio segundo. La revisión pide que otro modelo corrobore el cambio a menos de 0,15 s.</p></div></div>
+<small>En 123 de las 154 abstenciones lentas había algún reloj interno a menos de medio segundo del tiempo simulado. Solo se puede identificar ese reloj consultando la referencia. Esta cuenta retrospectiva no representa la cobertura alcanzable.</small></section>
+<footer>Uso de investigación. Las 20 tomas de una misma mano están relacionadas. El tiempo se cuenta desde el inicio de la retirada hasta el 90 % de recuperación. La decisión usa hasta 9,90 s de observación. Sin validación clínica.</footer>
+</main>
+<script>
+const data=__RESULTS__, $=id=>document.getElementById(id), buttons=[...document.querySelectorAll("button")];
+let study=0;
+const fmt=(v,n)=>v.toFixed(n).replace(".",","), diff=n=>n>0?"+"+n:String(n);
+function show(){
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===study)));
+ const group=$("group").value,band=$("band").value,late=band==="late",arr=data[study][group][band],name=study?"436R":"436",a=arr[name],b=arr["430"],n=group==="both"?576:288;
+ $("heading").textContent=a[0]+" recuperaciones · "+(group==="both"?"48":"24")+" manos en la serie completa";
+ $("delta").textContent=name+" frente a 430 en la banda elegida. Respuestas "+diff(a[1]-b[1])+" · Aciertos "+diff(a[2]-b[2])+". Cambio en toda la serie · falsos positivos "+diff(a[4]-b[4])+" · prolongados subestimados "+diff(a[5]-b[5])+".";
+ $("rows").innerHTML=Object.entries(arr).map(([key,[total,answer,hits,error,fp,under,useful]])=>
+ '<div class="row '+(key===name?'candidate':'')+'"><strong>'+key+'</strong><div class="track"><b>'+hits+' de '+total+'</b> · '+fmt(100*hits/total,1)+' %<div class="bar"><i style="width:'+100*answer/total+'%"><em style="width:'+(answer?100*hits/answer:0)+'%"></em></i></div><small>'+answer+' respuestas · '+(total-answer)+' abstenciones</small></div><div><small>Error medio</small><b>'+(error===null?'—':fmt(error,3)+' s')+'</b></div><div><small>FP globales</small><b>'+fp+' / '+n+'</b></div><div><small>≥8 como &lt;8</small><b>'+under+' / '+n/6+'</b></div><div><small>Útiles totales</small><b>'+useful+' / '+n*2/3+'</b></div></div>').join("");
+ $("notes").textContent=(late?"Desde 8 s solo se acierta al confirmar una recuperación prolongada.":"Un acierto exige error absoluto menor de 0,5 s y lado correcto del corte. El error medio solo se calcula entre las cifras emitidas.")+" Las últimas tres columnas abarcan todas las duraciones de la serie. FP cuenta respuestas en controles. Las diferencias del recuadro son cambios respecto a 430, no totales.";
+}
+buttons.forEach((b,i)=>b.onclick=()=>{study=i;show()});$("band").onchange=$("group").onchange=show;show()
+</script></html>

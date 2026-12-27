@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capilar 545 · El área que medimos</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#123544;font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:22px}header,.row,.pair,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}header{font-size:18px;font-weight:700;border-bottom:1px solid #c9d6d6;padding-bottom:15px}small,footer{font-size:14px;color:#546975}
+h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.045em;line-height:1.1;margin:24px 0 9px}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 12px}p{margin:7px 0 13px;max-width:85ch}
+article,section{background:white;border:1px solid #d9e4df;border-radius:16px;padding:22px;margin:18px 0}article{display:grid;grid-template-columns:36% 1fr;gap:26px}canvas{display:block;width:100%;aspect-ratio:1;max-width:350px;border-radius:10px;margin:auto}button{border:1px solid #bad0cd;cursor:pointer;padding:9px 11px;font:600 14px system-ui;border-radius:8px;color:#164353;background:#fff}button[aria-pressed=true]{background:#006c60;color:#fff;border-color:#006c60}nav{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}.legend{justify-content:flex-start;font-size:13px;margin:10px 0}.legend i{width:12px;height:12px;display:inline-block;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.row{margin-top:14px}b{font-variant-numeric:tabular-nums}.row b{font-size:19px}.track{height:12px;border-radius:4px;background:#edf2f2;margin:6px 0 8px;overflow:hidden}.track span{display:block;height:100%;background:#00786b}.note{background:#edf6f3;color:#15524e;padding:12px;border-radius:10px;font-size:15px;margin-top:15px}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px 6px;border-bottom:1px solid #e1e9e7}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#3f5c66}tbody tr:last-child{font-weight:600}.tables{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:14px}h3{font-size:17px;margin:6px 0 4px}summary{cursor:pointer;font-weight:600}details{margin:18px 0;font-size:15px}
+@media(max-width:780px){.tables,article{display:block}article,section{padding:14px}main{padding:14px}th,td{padding:9px 3px;font-size:13px}article h2{margin-top:16px}h3{margin-top:20px}.legend{font-size:12px}header{font-size:16px}button{font-size:13px;padding:9px}}
+</style><main><header><span>Capilar &nbsp;·&nbsp; 545</span><small>Simulación &nbsp;/&nbsp; 160 manos en dos bancos de evaluación</small></header>
+<h1>¿Cuánto del pulpejo observamos?</h1><p>Compara la malla de 25 zonas con otras distribuciones. Los cuadrados representan los parches de medición y el verde muestra la huella de presión que programó el simulador.</p>
+<article><div><canvas id="map" width="720" height="720" aria-label="Parches de la malla sobre la huella de presión simulada"></canvas>
+<div class="legend"><span><i style="background:#08766c"></i>Núcleo</span><span><i style="background:#92d8bd"></i>Periferia</span><span><i style="background:#f29832"></i>Muestreo</span></div>
+<small>Primera mano del examen, 0,60 s tras el inicio detectado de retirada. Las zonas pueden solaparse.</small></div>
+<div><h2>Elige la distribución</h2><nav id="options"></nav>
+<div id="stats" aria-live="polite"></div>
+<small>Promedios de las 864 tomas del primer banco. El dibujo muestra una de ellas.</small></div></article>
+<section><h2>¿Se midió mejor el tiempo?</h2>
+<p>Se conserva el reloj de 544 y se cambia la forma de recoger el color. Para acertar debe seguirse el tejido comprimido y el error debe ser menor de 0,5 s.</p><div class="tables" id="results"></div>
+<small>FP es el número de cifras emitidas en controles sin cruce. Cada mano aporta nueve tomas relacionadas. El error medio absoluto solo se calcula entre las cifras con T90 visible. La ventana posterior es de 1,7 a 2,2 s.</small>
+<details><summary>Qué aprendimos de los gradientes</summary>
+<p>En 185 recuperaciones visibles con señales comparables, un modelo auxiliar con diferencias espaciales tuvo un error medio de 0,226 s al forzarlo a responder. Con las posiciones mezcladas logró 0,221 s. Este control impide concluir que el orden radial explique la diferencia. No son las cifras que emite el lector con sus filtros.</p>
+<p>En curvas de prueba con un retraso impuesto, el estimador distinguió si el centro o el borde cambiaba antes. En las manos simuladas la recuperación combina 13 curvas locales que no tienen por qué disponerse en anillos.</p></details>
+</section><footer>Investigación técnica. Sin validación clínica. Este panel no contiene imágenes personales.</footer></main>
+<script>
+const d=__PAYLOAD__,eg=d.eg,$=id=>document.getElementById(id), names={centro:'Un punto',C25:'25 originales',A25:'25 separados',C81:'81 centrales',A169:'169 amplios',huella:'Huella estimada'},fmt=(v,n=1)=>v==null?'—':v.toFixed(n).replace('.',',');
+const map=$('map').getContext('2d'),bg=document.createElement('canvas');bg.width=bg.height=240;
+const b=bg.getContext('2d'),pal=['#08766c','#92d8bd','#dce7e4','#9faeb6','#263d47'];
+for(let i=0;i<eg.mask.length;i++){b.fillStyle=pal[Number(eg.mask[i])];b.fillRect(i%240,Math.floor(i/240),1,1)}
+const tips={centro:'Un parche puede tener mucho contraste y dejar casi toda la huella sin observar.',C25:'La malla original deja franjas entre parches. Parte del centro y del borde queda sin observar.',A25:'Separar las mismas 25 zonas abre huecos y desplaza muestras fuera de la huella.',C81:'Con el mismo alcance que la malla original, se rellenan los huecos entre los centros.',A169:'La malla amplia recupera casi toda la huella, pero también incorpora piel sin presión y fondo.',huella:'Se seleccionan zonas por su aspecto y por el movimiento del operador. La máscara verdadera solo se usa para evaluar.'};
+function choose(k){
+ map.drawImage(bg,0,0,720,720);map.fillStyle='#ffaf3840';map.strokeStyle='#d56900';map.lineWidth=2;
+ for(const j of eg.areas[k]){let [x,y]=eg.uv[j];x=360+288*x;y=360+288*y;map.fillRect(x-31.68,y-31.68,63.36,63.36);map.strokeRect(x-31.68,y-31.68,63.36,63.36);map.fillStyle='#fff9dc';map.beginPath();map.arc(x,y,4.5,0,Math.PI*2);map.fill();map.stroke();map.fillStyle='#ffaf3840'}
+ for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',String(k===el.value));
+ let r=d.metrics.area[k], bars=[['Huella incluida',r.foot],['Núcleo incluido',r.core],['Parte de lo muestreado que pertenece a la huella',r.purity]];
+ $('stats').innerHTML=bars.map(([title,v])=>'<div class="row"><span>'+title+'</span><b>'+fmt(v*100)+' %</b></div><div class="track"><span style="width:'+100*v+'%"></span></div>').join('')+'<p class="note">'+tips[k]+'</p>';
+}
+for(const [key,label] of Object.entries(names)){let el=document.createElement('button');el.textContent=label;el.value=key;el.onclick=()=>choose(key);$('options').append(el)}
+for(const [key,r] of Object.entries(d.rep)){
+ $('results').innerHTML+='<div><h3>'+(key==='inicial'?'Exploración':'Réplica')+' · '+r.hands+' manos</h3><table><thead><tr><th>Malla</th><th>Aciertos</th><th>Error</th><th>FP</th></tr></thead><tbody>'+['C25','C81','huella'].map(k=>'<tr><td>'+names[k]+'</td><td>'+r[k].correct+'/'+r.visible+'</td><td>'+fmt(r[k].mae,3)+' s</td><td>'+r[k].fp+'/'+r.controls+'</td></tr>').join('')+'</tbody></table></div>'
+}choose('huella')
+</script></html>

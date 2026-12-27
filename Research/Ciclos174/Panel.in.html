@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 178 · Evidencia y pronóstico</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#142f40;font:16px/1.45 system-ui,-apple-system,sans-serif}main{max-width:1040px;margin:auto;padding:22px}nav,header,.flex,.ticks{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{border-bottom:1px solid #cfdddd;padding:0 0 16px;font-size:14px;font-weight:650;color:#04675f}nav b{font-size:19px;letter-spacing:-.5px;color:#142f40}h1{font-size:clamp(27px,4vw,37px);line-height:1.08;letter-spacing:-1.1px;margin:25px 0 8px}h2{font-size:20px;letter-spacing:-.4px;margin:0}p{color:#476171;margin:6px 0 14px}section{padding:22px;border:1px solid #d5e1e3;border-radius:17px;background:white;margin:16px 0}label,small,.ticks,footer,.mini{color:#475e6d;font-size:14px}select,button{font:inherit;border:1px solid #bacdd1;padding:8px 12px;color:inherit;background:white;border-radius:8px}select{max-width:100%}button{cursor:pointer}button:hover{background:#e0efed}button:focus-visible,select:focus-visible{outline:2px solid #086d62}#track{width:100%;height:160px;display:block}#risk{height:128px;width:100%;display:block}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 10px}.card{border-radius:10px;background:#f0f5f6;padding:12px 14px}.card strong{font-size:24px;display:block;letter-spacing:-.4px}#now,.green{color:#006b60}#now{min-width:74px;font-size:18px;font-weight:700}.card:first-child{background:#e8f5f1}.dark{color:#234c77}.orange{color:#985018}.plot{background:linear-gradient(transparent 49.5%,#dae6e8 49.5%,#dae6e8 50.5%,transparent 50.5%);border-top:1px solid #dbe4e7;border-bottom:1px solid #dbe4e7;margin-top:17px}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:16px;font-weight:600}.ticks{font-size:12px;margin-top:3px}input{accent-color:#006b60;width:100%;min-width:0;cursor:pointer}.scrub{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;margin:14px 0}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}.grid p{font-size:14px}table{font-size:14px;border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:10px 6px;border-bottom:1px solid #e4ebee}th:first-child,td:first-child{text-align:left}tr:last-child td{background:#eaf6f2;font-weight:650}table caption{text-align:left;color:#4c6373;padding:8px 0 4px}.scroll{overflow:auto}.note{background:#f5f7f7;padding:12px;border-radius:8px;font-size:14px}summary{color:#006b60;cursor:pointer}footer{padding-bottom:20px}#wait{font-size:15px}a{color:#076e61}
+@media(max-width:750px){main{padding:13px}section{padding:14px}.grid{grid-template-columns:1fr;gap:12px}.cards{gap:5px}.card{padding:9px}.card strong{font-size:19px}.mini{font-size:12px}.scrub{gap:5px}.scrub button{padding:8px}select{width:100%}nav{font-size:12px}td,th{padding:8px 5px;font-size:13px}#track{height:130px}}
+</style>
+<main>
+<nav><b>Capilar 178</b><span>Examen 179 · Simulación</span></nav>
+<h1>¿Qué cambia al seguir observando?</h1>
+<p>Avanza por una toma para separar la predicción de un cruce futuro de la evidencia de que ya ocurrió.</p>
+<section><header><h2>Recuperación del color</h2><select id="demo" aria-label="Ejemplo"></select></header>
+<div class="cards">
+<div class="card"><span class="mini">Ya cruzó</span><strong id="past" class="green"></strong></div>
+<div class="card"><span class="mini">Cruzaría después</span><strong id="next" class="dark"></strong></div>
+<div class="card"><span class="mini">Sin cruce hasta 9,75 s</span><strong id="absent" class="orange"></strong></div>
+</div>
+<p class="mini">Probabilidades de la mezcla en el centro de la ventana. Las estimaciones usan descriptores de una toma ya registrada.</p>
+<div class="legend"><span class="green">● Cruce acumulado por fecha</span><span class="dark">┊ Momento observado</span><span class="orange">┊ Referencia simulada</span></div>
+<div class="plot"><svg id="track" role="img" aria-label="Probabilidad acumulada del T90 por fecha, de cero a cien por ciento"></svg></div>
+<div class="ticks"><span>0 s</span><span>2 s</span><span>4 s</span><span>6 s</span><span>8 s</span><span>10 s</span></div>
+<div class="scrub"><button aria-label="Retroceder" id="prev">−</button><input aria-label="Centro de la ventana" type="range" id="t" min="0" max="37" value="20"><button aria-label="Avanzar" id="plus">+</button><output id="now"></output></div>
+<div class="note" id="wait"></div>
+<p id="final"></p>
+<details><summary>Cómo interpretar este ejemplo</summary><p>La curva representa la probabilidad acumulada de que el T90 ocurra antes de cada fecha, con la información disponible hasta la ventana elegida. No es la fracción de color recuperado. Cada ventana termina 0,125 s después de su centro. La lectura final usa además el seguimiento anatómico y los relojes históricos al cerrar la toma. La estimación de espera se evalúa por separado.</p><p>Selección ilustrativa por tipo de resultado. La tabla inferior incluye las 240 manos y conserva los fallos de seguimiento.</p></details></section>
+<section><header><h2>Resultados por escenario</h2><select id="bank" aria-label="Escenario"><option value="total">Todas las manos</option><option value="173">Banco principal</option><option value="deriva">Deriva de luz</option><option value="estres">Reto de 6 a &lt;8 s</option></select></header><div class="scroll"><table><caption id="cap"></caption>
+<thead><tr><th>Versión</th><th>Cifras</th><th>Cobertura</th><th>Aciertos</th><th>Precisión</th><th>Error medio</th><th>≥1 s</th><th>Falsos</th></tr></thead><tbody id="table"></tbody></table></div><p class="mini">El acierto exige error absoluto inferior a 0,50 s. La precisión se calcula sobre cifras válidas. La cobertura incluye todas las recuperaciones en su denominador.</p></section>
+<section><h2>Dos desenlaces, exactamente el mismo video</h2>
+<p>En una pareja del reto lento, el simulador programó un cruce a los 6,54 s y una detención. La cámara simulada produjo dos archivos idénticos, byte por byte. Capilar se abstuvo en ambos. Se evitó un falso y se perdió una medición.</p>
+<div class="cards"><div class="card"><span class="mini">Parejas de prueba</span><strong>384</strong></div><div class="card"><span class="mini">Mismos píxeles al T90</span><strong>37</strong></div><div class="card"><span class="mini">Mismas señales al T90</span><strong>85</strong></div></div>
+<small>Se comparó toda la historia disponible hasta la referencia. En 9 parejas las 66 variables continuaban idénticas medio segundo después.</small></section>
+<section class="grid"><div><h2>¿Cuánto aporta la imagen?</h2><p>Error de probabilidad de cruce por instante, escala de Brier. Cuanto más bajo, mejor. Se incluyen todos los perfiles disponibles.</p>
+<div class="legend"><span class="orange">● Reloj</span><span class="dark">● Calidad</span><span class="green">● Mezcla</span></div>
+<div class="plot"><svg id="risk" role="img" aria-label="Evolución del error de probabilidad por instante"></svg></div><div class="ticks"><span>0,50 s</span><span>9,75 s</span></div></div>
+<div><table><caption>Promedio de las 38 ventanas · todos los escenarios</caption><thead><tr><th>Información</th><th>Cruce</th><th>Fecha</th></tr></thead><tbody id="score"></tbody></table><small>Fecha resume el error de toda la distribución acumulada (RPS).</small></div></section>
+<footer>Solo investigación · Resultados sintéticos sin validación clínica. <a href="README.md">Informe</a></footer></main>
+<script>
+const data=DATOS_AQUI;
+const el=x=>document.getElementById(x),num=(x,n=2)=>x.toFixed(n).replace('.',','),pct=x=>num(Math.min(1,Math.max(0,x))*100,1)+' %',avg=a=>a.reduce((v,b)=>v+b,0)/a.length;
+const green='#087a6d',dark='#234c77',orange='#b55f20';
+function line(values,x,y,col,dash=''){return '<polyline stroke="'+col+'" fill="none" stroke-width="2.6" stroke-dasharray="'+dash+'" vector-effect="non-scaling-stroke" points="'+values.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/>'}
+function mark(x,color){return '<line x1="'+x+'" x2="'+x+'" y1="0" y2="100" stroke="'+color+'" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>'}
+for(const k of ['track','risk']){el(k).setAttribute('viewBox','0 0 500 100');el(k).setAttribute('preserveAspectRatio','none')}
+const sec=x=>x===null?'Sin cruce':x>=8?'≥8 s':num(x)+' s',read=x=>x?sec(x.t90):'Sin cifra';
+el('demo').innerHTML=data.cases.map((c,i)=>'<option value="'+i+'">'+c.name+'</option>').join('');
+function render(){
+ let c=data.cases[+el('demo').value],i=+el('t').value,t=.5+i*.25,p=c.dist[i],sum=0,curve=p.slice(0,-1).map(x=>sum+=x);
+ el('now').value=num(t)+' s';el('past').textContent=pct(curve[i]);el('next').textContent=pct(sum-curve[i]);el('absent').textContent=pct(p[38]);
+ el('track').innerHTML=mark(t*50,dark)+(c.T?mark(c.T*50,orange):'')+line([0,...curve,sum],j=>j===0?0:j===39?500:25+(j-1)*12.5,v=>99-98*v,green);
+ el('wait').textContent=i>=36?'Queda menos de medio segundo de observaciones.':('Espera simulada de 0,50 s · '+(c.ask[i]?'Se anticipa una ganancia superior al costo.':'El beneficio previsto no supera el costo. No autoriza emitir una cifra.')+' Ganancia estimada de '+num(c.gain[i],3)+' puntos antes de descontar 0,010.');
+ el('final').textContent='Referencia · '+sec(c.T)+'     /     Capilar 172 · '+read(c.old)+'     /     Capilar 178 · '+read(c.event)+' ('+c.reason+')';
+}
+function table(){let s=data.results.banks[el('bank').value];el('cap').textContent=s[178].positive+' recuperaciones y '+s[178].controls+' controles';
+el('table').innerHTML=Object.entries(s).map(([k,q])=>'<tr>'+[k,q.valid,pct(q.coverage),q.hit,pct(q.precision),num(q.mae,3)+' s',q.large,q.fp].map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')}
+el('bank').onchange=table;el('t').oninput=el('demo').onchange=render;for(const [id,d] of [['prev',-1],['plus',1]])el(id).onclick=()=>{el('t').value=+el('t').value+d;render()};
+const scores=data.scores,colors={reloj:orange,calidad:dark,mezcla:green};el('score').innerHTML=Object.keys(scores).map((k,i)=>'<tr><td>'+['Solo reloj','Calidad','Red','Filtro físico','Mezcla'][i]+'</td><td>'+num(avg(scores[k].cruce),4)+'</td><td>'+num(avg(scores[k].orden),4)+'</td></tr>').join('');
+el('risk').innerHTML=Object.entries(colors).map(([k,v])=>line(scores[k].cruce,i=>i*500/37,x=>99-300*x,v,k==='calidad'?'5 3':'')).join('');render();table();
+</script></html>

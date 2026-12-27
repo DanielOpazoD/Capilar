@@ -1,0 +1,914 @@
+{
+  "transitions": {
+    "all": {
+      "counts": {
+        "common": 73,
+        "common_412_valid": 73,
+        "common_412_joint": 42,
+        "common_412_useful": 42,
+        "common_412_under": 8,
+        "common_412_over": 0,
+        "common_412_long": 0,
+        "common_418_valid": 73,
+        "common_418_joint": 43,
+        "common_418_useful": 43,
+        "common_418_under": 8,
+        "common_418_over": 0,
+        "common_418_long": 0,
+        "other": 308,
+        "other_412_valid": 0,
+        "other_412_joint": 0,
+        "other_412_useful": 0,
+        "other_412_under": 0,
+        "other_412_over": 0,
+        "other_412_long": 0,
+        "other_418_valid": 0,
+        "other_418_joint": 0,
+        "other_418_useful": 0,
+        "other_418_under": 0,
+        "other_418_over": 0,
+        "other_418_long": 0,
+        "new": 2,
+        "new_412_valid": 0,
+        "new_412_joint": 0,
+        "new_412_useful": 0,
+        "new_412_under": 0,
+        "new_412_over": 0,
+        "new_412_long": 0,
+        "new_418_valid": 2,
+        "new_418_joint": 1,
+        "new_418_useful": 1,
+        "new_418_under": 0,
+        "new_418_over": 0,
+        "new_418_long": 0,
+        "new_gain": 1,
+        "removed": 1,
+        "removed_412_valid": 1,
+        "removed_412_joint": 1,
+        "removed_412_useful": 1,
+        "removed_412_under": 0,
+        "removed_412_over": 0,
+        "removed_412_long": 0,
+        "removed_418_valid": 0,
+        "removed_418_joint": 0,
+        "removed_418_useful": 0,
+        "removed_418_under": 0,
+        "removed_418_over": 0,
+        "removed_418_long": 0,
+        "removed_loss": 1,
+        "common_gain": 1
+      },
+      "hands": {
+        "new_gain": 1,
+        "removed_loss": 1,
+        "common_gain": 1
+      }
+    },
+    "fast": {
+      "counts": {
+        "common": 30,
+        "common_412_valid": 30,
+        "common_412_joint": 22,
+        "common_412_useful": 22,
+        "common_412_under": 0,
+        "common_412_over": 0,
+        "common_412_long": 0,
+        "common_418_valid": 30,
+        "common_418_joint": 23,
+        "common_418_useful": 23,
+        "common_418_under": 0,
+        "common_418_over": 0,
+        "common_418_long": 0,
+        "other": 65,
+        "other_412_valid": 0,
+        "other_412_joint": 0,
+        "other_412_useful": 0,
+        "other_412_under": 0,
+        "other_412_over": 0,
+        "other_412_long": 0,
+        "other_418_valid": 0,
+        "other_418_joint": 0,
+        "other_418_useful": 0,
+        "other_418_under": 0,
+        "other_418_over": 0,
+        "other_418_long": 0,
+        "new": 1,
+        "new_412_valid": 0,
+        "new_412_joint": 0,
+        "new_412_useful": 0,
+        "new_412_under": 0,
+        "new_412_over": 0,
+        "new_412_long": 0,
+        "new_418_valid": 1,
+        "new_418_joint": 0,
+        "new_418_useful": 0,
+        "new_418_under": 0,
+        "new_418_over": 0,
+        "new_418_long": 0,
+        "common_gain": 1
+      },
+      "hands": {
+        "common_gain": 1
+      }
+    },
+    "slow": {
+      "counts": {
+        "other": 155,
+        "other_412_valid": 0,
+        "other_412_joint": 0,
+        "other_412_useful": 0,
+        "other_412_under": 0,
+        "other_412_over": 0,
+        "other_412_long": 0,
+        "other_418_valid": 0,
+        "other_418_joint": 0,
+        "other_418_useful": 0,
+        "other_418_under": 0,
+        "other_418_over": 0,
+        "other_418_long": 0,
+        "common": 35,
+        "common_412_valid": 35,
+        "common_412_joint": 20,
+        "common_412_useful": 20,
+        "common_412_under": 0,
+        "common_412_over": 0,
+        "common_412_long": 0,
+        "common_418_valid": 35,
+        "common_418_joint": 20,
+        "common_418_useful": 20,
+        "common_418_under": 0,
+        "common_418_over": 0,
+        "common_418_long": 0,
+        "new": 1,
+        "new_412_valid": 0,
+        "new_412_joint": 0,
+        "new_412_useful": 0,
+        "new_412_under": 0,
+        "new_412_over": 0,
+        "new_412_long": 0,
+        "new_418_valid": 1,
+        "new_418_joint": 1,
+        "new_418_useful": 1,
+        "new_418_under": 0,
+        "new_418_over": 0,
+        "new_418_long": 0,
+        "new_gain": 1,
+        "removed": 1,
+        "removed_412_valid": 1,
+        "removed_412_joint": 1,
+        "removed_412_useful": 1,
+        "removed_412_under": 0,
+        "removed_412_over": 0,
+        "removed_412_long": 0,
+        "removed_418_valid": 0,
+        "removed_418_joint": 0,
+        "removed_418_useful": 0,
+        "removed_418_under": 0,
+        "removed_418_over": 0,
+        "removed_418_long": 0,
+        "removed_loss": 1
+      },
+      "hands": {
+        "new_gain": 1,
+        "removed_loss": 1
+      }
+    },
+    "six": {
+      "counts": {
+        "other": 62,
+        "other_412_valid": 0,
+        "other_412_joint": 0,
+        "other_412_useful": 0,
+        "other_412_under": 0,
+        "other_412_over": 0,
+        "other_412_long": 0,
+        "other_418_valid": 0,
+        "other_418_joint": 0,
+        "other_418_useful": 0,
+        "other_418_under": 0,
+        "other_418_over": 0,
+        "other_418_long": 0,
+        "common": 32,
+        "common_412_valid": 32,
+        "common_412_joint": 18,
+        "common_412_useful": 18,
+        "common_412_under": 0,
+        "common_412_over": 0,
+        "common_412_long": 0,
+        "common_418_valid": 32,
+        "common_418_joint": 18,
+        "common_418_useful": 18,
+        "common_418_under": 0,
+        "common_418_over": 0,
+        "common_418_long": 0,
+        "new": 1,
+        "new_412_valid": 0,
+        "new_412_joint": 0,
+        "new_412_useful": 0,
+        "new_412_under": 0,
+        "new_412_over": 0,
+        "new_412_long": 0,
+        "new_418_valid": 1,
+        "new_418_joint": 1,
+        "new_418_useful": 1,
+        "new_418_under": 0,
+        "new_418_over": 0,
+        "new_418_long": 0,
+        "new_gain": 1,
+        "removed": 1,
+        "removed_412_valid": 1,
+        "removed_412_joint": 1,
+        "removed_412_useful": 1,
+        "removed_412_under": 0,
+        "removed_412_over": 0,
+        "removed_412_long": 0,
+        "removed_418_valid": 0,
+        "removed_418_joint": 0,
+        "removed_418_useful": 0,
+        "removed_418_under": 0,
+        "removed_418_over": 0,
+        "removed_418_long": 0,
+        "removed_loss": 1
+      },
+      "hands": {
+        "new_gain": 1,
+        "removed_loss": 1
+      }
+    },
+    "seven": {
+      "counts": {
+        "other": 93,
+        "other_412_valid": 0,
+        "other_412_joint": 0,
+        "other_412_useful": 0,
+        "other_412_under": 0,
+        "other_412_over": 0,
+        "other_412_long": 0,
+        "other_418_valid": 0,
+        "other_418_joint": 0,
+        "other_418_useful": 0,
+        "other_418_under": 0,
+        "other_418_over": 0,
+        "other_418_long": 0,
+        "common": 3,
+        "common_412_valid": 3,
+        "common_412_joint": 2,
+        "common_412_useful": 2,
+        "common_412_under": 0,
+        "common_412_over": 0,
+        "common_412_long": 0,
+        "common_418_valid": 3,
+        "common_418_joint": 2,
+        "common_418_useful": 2,
+        "common_418_under": 0,
+        "common_418_over": 0,
+        "common_418_long": 0
+      },
+      "hands": {}
+    },
+    "late": {
+      "counts": {
+        "other": 88,
+        "other_412_valid": 0,
+        "other_412_joint": 0,
+        "other_412_useful": 0,
+        "other_412_under": 0,
+        "other_412_over": 0,
+        "other_412_long": 0,
+        "other_418_valid": 0,
+        "other_418_joint": 0,
+        "other_418_useful": 0,
+        "other_418_under": 0,
+        "other_418_over": 0,
+        "other_418_long": 0,
+        "common": 8,
+        "common_412_valid": 8,
+        "common_412_joint": 0,
+        "common_412_useful": 0,
+        "common_412_under": 8,
+        "common_412_over": 0,
+        "common_412_long": 0,
+        "common_418_valid": 8,
+        "common_418_joint": 0,
+        "common_418_useful": 0,
+        "common_418_under": 8,
+        "common_418_over": 0,
+        "common_418_long": 0
+      },
+      "hands": {}
+    }
+  },
+  "pairs": {
+    "todas": {
+      "rival": {
+        "n": 380,
+        "ties": 2,
+        "ordered": 0.9289473684210526,
+        "brier": 0.17201723373511824
+      },
+      "conjunto_event": {
+        "n": 380,
+        "ties": 2,
+        "ordered": 0.9236842105263158,
+        "brier": 0.1689644681019278
+      },
+      "separado_event": {
+        "n": 380,
+        "ties": 2,
+        "ordered": 0.9210526315789473,
+        "brier": 0.16904795288175034
+      },
+      "forma_event": {
+        "n": 380,
+        "ties": 2,
+        "ordered": 0.9236842105263158,
+        "brier": 0.1698474129937099
+      },
+      "residuo_event": {
+        "n": 380,
+        "ties": 2,
+        "ordered": 0.9210526315789473,
+        "brier": 0.16904381334235566
+      },
+      "ambos_event": {
+        "n": 380,
+        "ties": 2,
+        "ordered": 0.9236842105263158,
+        "brier": 0.16998847839378864
+      }
+    },
+    "7a8": {
+      "rival": {
+        "n": 96,
+        "ties": 0,
+        "ordered": 0.9270833333333334,
+        "brier": 0.2025231977242963
+      },
+      "conjunto_event": {
+        "n": 96,
+        "ties": 0,
+        "ordered": 0.8958333333333334,
+        "brier": 0.2017657283789169
+      },
+      "separado_event": {
+        "n": 96,
+        "ties": 0,
+        "ordered": 0.8854166666666666,
+        "brier": 0.2028425202008073
+      },
+      "forma_event": {
+        "n": 96,
+        "ties": 0,
+        "ordered": 0.8958333333333334,
+        "brier": 0.2001613890846079
+      },
+      "residuo_event": {
+        "n": 96,
+        "ties": 0,
+        "ordered": 0.8958333333333334,
+        "brier": 0.20259207312156802
+      },
+      "ambos_event": {
+        "n": 96,
+        "ties": 0,
+        "ordered": 0.8958333333333334,
+        "brier": 0.2034698015154143
+      }
+    },
+    "8a8.5": {
+      "rival": {
+        "n": 96,
+        "ties": 2,
+        "ordered": 0.8645833333333334,
+        "brier": 0.21778723050523982
+      },
+      "conjunto_event": {
+        "n": 96,
+        "ties": 2,
+        "ordered": 0.8958333333333334,
+        "brier": 0.22140384434060764
+      },
+      "separado_event": {
+        "n": 96,
+        "ties": 2,
+        "ordered": 0.8854166666666666,
+        "brier": 0.22068154532836445
+      },
+      "forma_event": {
+        "n": 96,
+        "ties": 2,
+        "ordered": 0.8958333333333334,
+        "brier": 0.22423718463715017
+      },
+      "residuo_event": {
+        "n": 96,
+        "ties": 2,
+        "ordered": 0.8854166666666666,
+        "brier": 0.2218166866540794
+      },
+      "ambos_event": {
+        "n": 96,
+        "ties": 2,
+        "ordered": 0.8958333333333334,
+        "brier": 0.22110854398541427
+      }
+    },
+    "18": {
+      "rival": {
+        "n": 192,
+        "ties": 0,
+        "ordered": 0.9791666666666666,
+        "brier": 0.13981250455708508
+      },
+      "conjunto_event": {
+        "n": 192,
+        "ties": 0,
+        "ordered": 0.9739583333333334,
+        "brier": 0.12992521433406204
+      },
+      "separado_event": {
+        "n": 192,
+        "ties": 0,
+        "ordered": 0.9739583333333334,
+        "brier": 0.1307968935958263
+      },
+      "forma_event": {
+        "n": 192,
+        "ties": 0,
+        "ordered": 0.9739583333333334,
+        "brier": 0.13027089942031145
+      },
+      "residuo_event": {
+        "n": 192,
+        "ties": 0,
+        "ordered": 0.9739583333333334,
+        "brier": 0.13025851842536518
+      },
+      "ambos_event": {
+        "n": 192,
+        "ties": 0,
+        "ordered": 0.9739583333333334,
+        "brier": 0.13051577374412893
+      }
+    },
+    "28": {
+      "rival": {
+        "n": 188,
+        "ties": 2,
+        "ordered": 0.8776595744680851,
+        "brier": 0.20490716991693927
+      },
+      "conjunto_event": {
+        "n": 188,
+        "ties": 2,
+        "ordered": 0.8723404255319149,
+        "brier": 0.2088343442903865
+      },
+      "separado_event": {
+        "n": 188,
+        "ties": 2,
+        "ordered": 0.8670212765957447,
+        "brier": 0.2081128644929068
+      },
+      "forma_event": {
+        "n": 188,
+        "ties": 2,
+        "ordered": 0.8723404255319149,
+        "brier": 0.21026598004739336
+      },
+      "residuo_event": {
+        "n": 188,
+        "ties": 2,
+        "ordered": 0.8670212765957447,
+        "brier": 0.20865432730013317
+      },
+      "ambos_event": {
+        "n": 188,
+        "ties": 2,
+        "ordered": 0.8723404255319149,
+        "brier": 0.21030102782322826
+      }
+    }
+  },
+  "bands": {
+    "0": {
+      "abstentions": 65,
+      "why": {
+        "detenci\u00f3n compatible": 51,
+        "inestabilidad \u00f3ptica": 1,
+        "desacuerdo entre lecturas": 5,
+        "p\u00e9rdida de se\u00f1al": 4,
+        "sin seguimiento": 4
+      },
+      "latent": {
+        "priorMedian": {
+          "n": 92,
+          "mae": 0.9382389723160981,
+          "bias": 0.8811558370839796
+        },
+        "median412": {
+          "n": 92,
+          "mae": 1.0692242169791208,
+          "bias": 1.03552747836583
+        },
+        "conjunto_median": {
+          "n": 92,
+          "mae": 1.3605078370983785,
+          "bias": 1.3535048213494922
+        },
+        "forma_median": {
+          "n": 92,
+          "mae": 1.5446153992877103,
+          "bias": 1.5433977220677542
+        },
+        "residuo_median": {
+          "n": 92,
+          "mae": 1.229654383587619,
+          "bias": 1.2030750552784186
+        },
+        "ambos_median": {
+          "n": 92,
+          "mae": 1.5748307219402828,
+          "bias": 1.5748307219402828
+        },
+        "separado_median": {
+          "n": 92,
+          "mae": 1.1701854936390752,
+          "bias": 1.1333416587306895
+        }
+      }
+    },
+    "1": {
+      "abstentions": 63,
+      "why": {
+        "detenci\u00f3n compatible": 43,
+        "desacuerdo entre lecturas": 6,
+        "lado incierto": 1,
+        "inestabilidad \u00f3ptica": 11,
+        "p\u00e9rdida de se\u00f1al y cruce d\u00e9bil": 1,
+        "p\u00e9rdida de se\u00f1al": 1
+      },
+      "latent": {
+        "priorMedian": {
+          "n": 96,
+          "mae": 0.7462798240836216,
+          "bias": 0.7206410397407964
+        },
+        "median412": {
+          "n": 96,
+          "mae": 0.6369627245540218,
+          "bias": 0.5114431640120021
+        },
+        "conjunto_median": {
+          "n": 96,
+          "mae": 0.6646849315284328,
+          "bias": 0.6127598586630097
+        },
+        "forma_median": {
+          "n": 96,
+          "mae": 0.7065268861781364,
+          "bias": 0.6793531942986871
+        },
+        "residuo_median": {
+          "n": 96,
+          "mae": 0.6384006369938517,
+          "bias": 0.5586761362745011
+        },
+        "ambos_median": {
+          "n": 96,
+          "mae": 0.7824580966037264,
+          "bias": 0.7607083562204385
+        },
+        "separado_median": {
+          "n": 96,
+          "mae": 0.58080277453429,
+          "bias": 0.4705196030652162
+        }
+      }
+    },
+    "2": {
+      "abstentions": 93,
+      "why": {
+        "residuo compatible con detenci\u00f3n": 4,
+        "detenci\u00f3n compatible": 77,
+        "inestabilidad \u00f3ptica": 11,
+        "p\u00e9rdida de se\u00f1al": 1
+      },
+      "latent": {
+        "priorMedian": {
+          "n": 96,
+          "mae": 0.5459795313956699,
+          "bias": 0.33644777231598927
+        },
+        "median412": {
+          "n": 96,
+          "mae": 0.5518835146881421,
+          "bias": 0.27405472684789883
+        },
+        "conjunto_median": {
+          "n": 96,
+          "mae": 0.4463098356312129,
+          "bias": 0.26180786112424664
+        },
+        "forma_median": {
+          "n": 96,
+          "mae": 0.45219040712901953,
+          "bias": 0.2570096427688618
+        },
+        "residuo_median": {
+          "n": 96,
+          "mae": 0.44405361863278586,
+          "bias": 0.25959762381563795
+        },
+        "ambos_median": {
+          "n": 96,
+          "mae": 0.4786125022457767,
+          "bias": 0.33118973582842265
+        },
+        "separado_median": {
+          "n": 96,
+          "mae": 0.427119161994862,
+          "bias": 0.19869185701712966
+        }
+      }
+    },
+    "3": {
+      "abstentions": 88,
+      "why": {
+        "detenci\u00f3n compatible": 62,
+        "inestabilidad \u00f3ptica": 17,
+        "lado incierto": 2,
+        "p\u00e9rdida de se\u00f1al": 3,
+        "desacuerdo entre lecturas": 2,
+        "residuo compatible con detenci\u00f3n": 2
+      },
+      "latent": {
+        "priorMedian": {
+          "n": 96,
+          "mae": 0.46180511304774924,
+          "bias": -0.34612253442671803
+        },
+        "median412": {
+          "n": 96,
+          "mae": 0.4387723970377467,
+          "bias": -0.3521736385517326
+        },
+        "conjunto_median": {
+          "n": 96,
+          "mae": 0.4535378473433401,
+          "bias": -0.43206494415317614
+        },
+        "forma_median": {
+          "n": 96,
+          "mae": 0.47058314084337755,
+          "bias": -0.4501786445549257
+        },
+        "residuo_median": {
+          "n": 96,
+          "mae": 0.45398711841883643,
+          "bias": -0.43117688242507235
+        },
+        "ambos_median": {
+          "n": 96,
+          "mae": 0.39124453908977735,
+          "bias": -0.3674048312402416
+        },
+        "separado_median": {
+          "n": 96,
+          "mae": 0.5024715711471285,
+          "bias": -0.4824708464607433
+        }
+      }
+    }
+  },
+  "residual": {
+    "llega_18": {
+      "prior": {
+        "8": {
+          "n": 156,
+          "mae": 1.307760121021541,
+          "bias": 0.8106920539686805,
+          "opposite": 37
+        },
+        "9.75": {
+          "n": 132,
+          "mae": 1.448030850917791,
+          "bias": 1.1449524276475,
+          "opposite": 7
+        }
+      },
+      "multi": {
+        "8": {
+          "n": 156,
+          "mae": 1.3263604460053078,
+          "bias": 0.6060352662266556,
+          "opposite": 42
+        },
+        "9.75": {
+          "n": 132,
+          "mae": 1.5054815911748562,
+          "bias": 1.0482277162960083,
+          "opposite": 6
+        }
+      },
+      "gapTrace": {
+        "8": {
+          "n": 156,
+          "mae": 1.3161790154139796,
+          "bias": 0.785829678974708,
+          "opposite": 44
+        },
+        "9.75": {
+          "n": 132,
+          "mae": 1.7292922078833888,
+          "bias": 1.5579188334192575,
+          "opposite": 8
+        }
+      }
+    },
+    "llega_28": {
+      "prior": {
+        "8": {
+          "n": 156,
+          "mae": 1.8243764102116866,
+          "bias": 1.0786118440913617,
+          "opposite": 51
+        },
+        "9.75": {
+          "n": 132,
+          "mae": 1.843165535124884,
+          "bias": 1.4069111668449243,
+          "opposite": 8
+        }
+      },
+      "multi": {
+        "8": {
+          "n": 156,
+          "mae": 1.8121355648827684,
+          "bias": 0.7652974359767281,
+          "opposite": 58
+        },
+        "9.75": {
+          "n": 132,
+          "mae": 1.7816091033760977,
+          "bias": 1.1189674513154362,
+          "opposite": 10
+        }
+      },
+      "gapTrace": {
+        "8": {
+          "n": 156,
+          "mae": 1.7494506863499883,
+          "bias": 0.9750971006045961,
+          "opposite": 59
+        },
+        "9.75": {
+          "n": 132,
+          "mae": 1.9178138061941394,
+          "bias": 1.597843860852567,
+          "opposite": 9
+        }
+      }
+    },
+    "detenida_18": {
+      "prior": {
+        "8": {
+          "n": 192,
+          "mae": 1.4210501695107365,
+          "bias": -0.23107568953087684,
+          "opposite": 56
+        },
+        "9.75": {
+          "n": 192,
+          "mae": 2.219172721002057,
+          "bias": -0.8694125200767306,
+          "opposite": 102
+        }
+      },
+      "multi": {
+        "8": {
+          "n": 192,
+          "mae": 1.403228178726329,
+          "bias": -0.4064248042312914,
+          "opposite": 58
+        },
+        "9.75": {
+          "n": 192,
+          "mae": 2.274995554750785,
+          "bias": -0.9518374536962563,
+          "opposite": 98
+        }
+      },
+      "gapTrace": {
+        "8": {
+          "n": 192,
+          "mae": 0.9839958808792005,
+          "bias": -0.3870167741875375,
+          "opposite": 40
+        },
+        "9.75": {
+          "n": 192,
+          "mae": 1.5141337127948644,
+          "bias": -1.0875542095028023,
+          "opposite": 89
+        }
+      }
+    },
+    "detenida_28": {
+      "prior": {
+        "8": {
+          "n": 188,
+          "mae": 1.5465617729297414,
+          "bias": -0.5625397864734949,
+          "opposite": 73
+        },
+        "9.75": {
+          "n": 188,
+          "mae": 2.512179827213565,
+          "bias": -1.5275608513018795,
+          "opposite": 118
+        }
+      },
+      "multi": {
+        "8": {
+          "n": 188,
+          "mae": 1.747087148470635,
+          "bias": -0.8948606876028106,
+          "opposite": 99
+        },
+        "9.75": {
+          "n": 188,
+          "mae": 2.808597860816727,
+          "bias": -1.8702294979189984,
+          "opposite": 120
+        }
+      },
+      "gapTrace": {
+        "8": {
+          "n": 188,
+          "mae": 1.263355191406221,
+          "bias": -0.792306030500129,
+          "opposite": 71
+        },
+        "9.75": {
+          "n": 188,
+          "mae": 2.09266486196962,
+          "bias": -1.7902139181169647,
+          "opposite": 113
+        }
+      }
+    }
+  },
+  "loss": {
+    "all": {
+      "pairs": 380,
+      "lost": 71,
+      "brier": 0.129924097676905,
+      "constant": 0.15193213296398891,
+      "auc": 0.7410319522311865,
+      "fpLost": 0,
+      "answersLost": 12
+    },
+    "18": {
+      "pairs": 192,
+      "lost": 11,
+      "brier": 0.0531851022813351,
+      "constant": 0.05400933159722222,
+      "auc": 0.7119537920642893,
+      "fpLost": 0,
+      "answersLost": 4
+    },
+    "28": {
+      "pairs": 188,
+      "lost": 60,
+      "brier": 0.20829583765535942,
+      "constant": 0.21729289271163424,
+      "auc": 0.6723958333333333,
+      "fpLost": 0,
+      "answersLost": 8
+    }
+  },
+  "coding": {
+    "anterior": {
+      "useful18": 36,
+      "useful28": 18,
+      "both": 12,
+      "common": 22,
+      "meanDelta": 0.5471730514781017
+    },
+    "prev412": {
+      "useful18": 32,
+      "useful28": 11,
+      "both": 7,
+      "common": 17,
+      "meanDelta": 0.30640472595314305
+    },
+    "final": {
+      "useful18": 33,
+      "useful28": 11,
+      "both": 7,
+      "common": 17,
+      "meanDelta": 0.30640472595314305
+    }
+  }
+}

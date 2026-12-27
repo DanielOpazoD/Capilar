@@ -1,0 +1,7 @@
+# Elección previa a la apertura
+
+La corrección candidata combina a partes iguales el tiempo anterior y el tiempo de la ruta calibrada con la predicción de su error firmado por árboles. Se incluye la representación de 27 redes. Ajuste del peso en 227 cifras de calibración, penalizando el error medio y la fracción fuera del margen. Se conserva el valor si se sale del horizonte o si la discrepancia supera 1,5 s.
+
+Para las abstenciones se ensayó en el histórico la confianza conjunta del segundo nivel y el conjunto neuronal. Solo una recuperación de calibración superaba al peor control con el margen prefijado. Se exploraron, por separado, filtros adicionales de estabilidad, juez óptico, gradiente, contraste y dispersión. Se eligió solicitar gradiente ≥1 y voto mínimo ≥1 bajo cambios de luz antes de recalibrar el mismo margen de 0,10. Lo cumplieron 42 candidatos negativos históricos, incluidos 15 de calibración, y quedaron cinco recuperaciones adicionales en calibración, cuatro dentro del margen. Estos recuentos están sujetos a selección y son demasiado pequeños para certificar una tasa baja. El umbral de confianza se define sobre los controles que podrían dar una emisión nueva. Un control que ya tenía una emisión no puede adquirir otra. Si no hay controles, se cierra la vía.
+
+Solo esta configuración se evaluará como principal. Ambas pruebas permanecen sin abrir hasta Sello.json. Las alternativas son descriptivas. No promover si falla cualquiera de los criterios del plan.

@@ -1,0 +1,18 @@
+# Decisión de 53 antes de puntuar los exámenes
+
+T90 óptico, origen, referencia 52, controles y criterios en [Plan.md](Plan.md). La cifra de 52 se compara sobre el mismo video, con la misma trayectoria. Si 52 carece de mapa o usa otro origen, se respeta su decisión y la comparación se hace por separado. Para los placebos también se prueba el control de imágenes distintas incluido en su lector local.
+
+## Cómo se decide
+
+1. Se compara el reloj de 52 con los de recuperación continua y reanudada, la red temporal, el modelo espacial, la medición local, el bosque, dos ajustes de forma con asíntota libre y la nueva red de fase. Esta última localiza el cruce en 46 posiciones del tramo visible y aprende las pausas. Las etiquetas de cruce y tiempo del simulador solo se usan para entrenar y evaluar.
+2. Árboles de regresión aprenden el error y el acierto suavizado de cada reloj. Un segundo modelo estima la distribución del error respecto a 52. Cada reloj recibe un peso según el error y el riesgo de exceder medio segundo que implicaría esa distribución. En pausas probables aumenta el peso de la red de fase. La propuesta puntual se limita al tiempo ya observado. El reposo interviene solo en los permisos de emisión.
+3. La espera se entrena con predicciones generadas dejando fuera manos completas. El objetivo combina la ganancia esperada de la próxima visita, la posibilidad de rescatar un fallo y la calidad actual. Se conserva la primera petición de espera de 52. También se aplaza si la ganancia es al menos 0,11 o el rescate alcanza 0,16. La utilidad aprendida es un sustituto de la del consenso definitivo. Los índices son puntuaciones sin calibración clínica.
+4. Una respuesta intermedia requiere cuadros nuevos, apoyo óptico, reposo compatible, acuerdo temporal y baja utilidad de esperar. Como propuso Neon, se contrasta la cromaticidad en cuatro sectores del tejido. Una reanudación tras reposo frágil necesita una ganancia concordante frente al ruido. Se excluye la actividad reciente. El control final hereda el de 52 con veto adicional por falta de adquisición o debilidad simultánea de dos señales. El filtro de imágenes nuevas es necesario pero no garantiza perfusión.
+5. Para rescatar una abstención sin propuesta previa se exige llegar al control de 9,8–10 s, alta calidad inicial, el doble veto de reposo, apoyo del modelo de cierre, contraste, acuerdo y seguimiento válido. Un posible cruce futuro nunca abre una cifra. Los umbrales exactos y el orden de los filtros están en [candidato53.py](candidato53.py).
+6. Se auditan por separado el cambio de segundos manteniendo la selección de 52, el cambio de espera y la ampliación. Comparar en todos los bancos por identidad de video. Si aparece un falso nuevo, reportarlo incluso si disminuyera el total.
+
+## Qué se descartó en desarrollo
+
+El primer modelo de confianza con corrección directa obtuvo 0,524 s en los 86 casos mapeados del piloto, frente a 0,514 s de 52. La red de fase sola obtuvo 0,489 s. La primera política completa produjo 112 cifras válidas y 72 aciertos, pero solo uno de los seis cierres intermedios acertó. Se añadió el mínimo de 0,50 de confianza actual antes de responder en estas visitas. Se mantuvieron 112 cifras con 73 aciertos y tres cierres intermedios. La estimación de confianza por visita necesita el examen independiente.
+
+Las consultas técnicas de Fable 5.2 y Gemini Neon motivaron la prueba de mesetas cercanas, el veto tras esperar, el brillo local, los cuatro sectores y la reevaluación intermedia. Se conserva el reloj de 52 como referencia. La política aprende con el tiempo visible y carece de una garantía matemática de cero falsos. El ejercicio estudia simulaciones y no determina la utilidad clínica.

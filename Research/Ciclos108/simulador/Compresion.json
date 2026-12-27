@@ -1,0 +1,142 @@
+[
+ {
+  "seed": 5000007,
+  "slots": [
+   0,
+   1
+  ],
+  "sha": "0cbce79fb9bd176317c159d5efd82cde98ffb8ab631fea9b117f4386e9c5bd25",
+  "frames": 462,
+  "width": 144,
+  "height": 256,
+  "originalCommand": [
+   "ffmpeg",
+   "-nostdin",
+   "-v",
+   "error",
+   "-y",
+   "-f",
+   "rawvideo",
+   "-pixel_format",
+   "rgb24",
+   "-s",
+   "144x256",
+   "-r",
+   "30",
+   "-i",
+   "pipe:0",
+   "-an",
+   "-c:v",
+   "libx264",
+   "-threads",
+   "1",
+   "-preset",
+   "veryfast",
+   "-crf",
+   "27",
+   "-pix_fmt",
+   "yuv420p",
+   "-tune",
+   "zerolatency",
+   "-x264-params",
+   "bframes=0:rc-lookahead=0:mbtree=0:scenecut=0"
+  ],
+  "sourceHashes": [
+   "cf33897863e35aa7ed9bc21f77fa7814bcf4e403349c0f9e63547600d4b9b4e6",
+   "dcb553ca8c80e74bdef61a59f308d1e416e172e4d4737dbb8c671524587d19b1"
+  ],
+  "sourceRGB": {
+   "differentFrames": 21,
+   "differentPixels": 4797,
+   "distinctPositions": 1468,
+   "firstFrame": 441,
+   "peakChannelGap": 1
+  },
+  "variants": [
+   {
+    "codec": "libx264",
+    "pixelFormat": "yuv420p",
+    "crf": 18,
+    "sha256": [
+     "123d656279db5864011f53895c21711d116e3320502b234563393ac063074d36",
+     "063aac5071e97b75a7bc90a075e0ffbce0228a113fafa4d83bec43c0c071816d"
+    ],
+    "differentFrames": 19,
+    "differentPixels": 9141,
+    "distinctPositions": 2048,
+    "firstFrame": 443,
+    "peakChannelGap": 11
+   },
+   {
+    "codec": "libx264",
+    "pixelFormat": "yuv420p",
+    "crf": 23,
+    "sha256": [
+     "0c2787188c67884a728856fef9229e6b410107b475af7e0a1a028d5ecd4efa10",
+     "bb85d4cbdc090c66d3dd02fd29d3597617e3ca2e4cf33a7deeedf96cd632705c"
+    ],
+    "differentFrames": 10,
+    "differentPixels": 3121,
+    "distinctPositions": 392,
+    "firstFrame": 452,
+    "peakChannelGap": 3
+   },
+   {
+    "codec": "libx264",
+    "pixelFormat": "yuv420p",
+    "crf": 27,
+    "sha256": [
+     "0cbce79fb9bd176317c159d5efd82cde98ffb8ab631fea9b117f4386e9c5bd25",
+     "0cbce79fb9bd176317c159d5efd82cde98ffb8ab631fea9b117f4386e9c5bd25"
+    ],
+    "differentFrames": 0,
+    "differentPixels": 0,
+    "distinctPositions": 0,
+    "firstFrame": null,
+    "peakChannelGap": 0
+   },
+   {
+    "codec": "libx264",
+    "pixelFormat": "yuv420p",
+    "crf": 32,
+    "sha256": [
+     "d8df029031eb60951e818bd0a307b5869bd7f234097ea860ce80b4737f625f35",
+     "d8df029031eb60951e818bd0a307b5869bd7f234097ea860ce80b4737f625f35"
+    ],
+    "differentFrames": 0,
+    "differentPixels": 0,
+    "distinctPositions": 0,
+    "firstFrame": null,
+    "peakChannelGap": 0
+   },
+   {
+    "codec": "libx264",
+    "pixelFormat": "yuv420p",
+    "crf": 0,
+    "sha256": [
+     "9f501e6b25dfc0384174ccfa6718da08194718b3cf63681b6d6150ea48ff1fc1",
+     "ff7401d340780b9915e0ff5cede561a030b332211ba2fa288cad2e437b721733"
+    ],
+    "differentFrames": 20,
+    "differentPixels": 3490,
+    "distinctPositions": 1419,
+    "firstFrame": 442,
+    "peakChannelGap": 4
+   },
+   {
+    "codec": "libx264rgb",
+    "pixelFormat": "rgb24",
+    "crf": 0,
+    "sha256": [
+     "7aac63575182fe1e7e69e1c2ae4b1cb6406c01588c6e4a75b965b1d9b7b76ce0",
+     "eac9bf4871aa65e29fc43dde8b37ee7d6f37c3f77586c037abf083026dd1bbb9"
+    ],
+    "differentFrames": 21,
+    "differentPixels": 4797,
+    "distinctPositions": 1468,
+    "firstFrame": 441,
+    "peakChannelGap": 1
+   }
+  ]
+ }
+]

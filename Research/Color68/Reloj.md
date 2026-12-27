@@ -1,0 +1,9 @@
+# Prueba de independencia del reloj antes de abrir los exámenes
+
+Ambos revisores detectaron que el generador puede anunciar la retirada al comenzar el giro y el reflejo dinámico. En las manos de entrenamiento se encontraron además cuatro pares con distinto T90 programado pero bytes idénticos en el video. Un algoritmo que solo recibe imágenes debe contestar igual a ambos. Se conservan esos ejemplos.
+
+Incorporar 48 manos de semillas 2510001 a 2510048, ajenas al aprendizaje y al ajuste. Hacer actuar el giro y la fuente especular desde el primer fotograma con reloj de cámara. La variación de ganancia será exógena e independiente del pulpejo. Desactivar la ganancia automática, el pulso del balance, el vecino y los cambios de posición ligados a la retirada. Conservar el rebote mecánico y la oclusión del simulador. Incluir una variante con una luz blanca local que se extingue gradualmente. Cada mano repite una trayectoria lenta y otra cuyo T90 es el 80 % del primero. Cada una tiene un gemelo detenido al 89,5 %. Añadir un control nulo y uno todavía activo. Informar aciertos de ambas velocidades en la misma mano, diferencias de tiempo, errores por condición y falsos positivos.
+
+Los controles de esta prueba y de las 16 combinaciones ópticas actuarán también como veto. La vía nueva se probará sola en todas sus secuencias, incluso si el lector anterior hubiese entregado una cifra. No atribuir las métricas de esta auditoría al lector combinado. No reajustar a partir de ellas.
+
+Verificar en el estudio factorial que repetir una variante con mano recién creada produce el mismo hash del MP4 que después de las variantes anteriores. Separar el efecto de variar las coordenadas ópticas del de extrapolar la forma temporal. En particular, evaluar si el color predicho cambia cuando se modifica solo el pasado anterior a su ventana y si distingue los pares al cierre. Si no hay familias donde se midan bien ambas velocidades, informar esa falta de evidencia.

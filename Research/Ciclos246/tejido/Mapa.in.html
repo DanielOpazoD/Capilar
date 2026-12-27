@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src file:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Capilar 248 · Continuidad del pulpejo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16333f;background:#f1f5f5;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;padding:20px 24px;margin:auto}
+header,.line,.buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.line{justify-content:space-between}
+header{border-bottom:1px solid #d2dfdf;padding-bottom:14px}header b{letter-spacing:.01em;font-size:17px}
+header em{font-size:22px;font-weight:bold;display:inline-block;background:#00685e;color:white;border-radius:10px;padding:0 8px;margin-right:6px}
+h1{font-size:clamp(24px,3vw,35px);line-height:1.16;margin:18px 0 6px;letter-spacing:-.025em}h2{font-size:17px;margin:0}
+p{margin:6px 0;color:#415f6c}small{color:#4a6471;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(215px,29%) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+article,section{min-width:0}section{background:white;padding:17px;border-radius:16px;border:1px solid #d5dfdf;margin-bottom:12px}
+figure{aspect-ratio:9/16;margin:0;position:relative;background:#19313b;border-radius:16px;overflow:hidden}
+video,#dots{position:absolute;inset:0;width:100%;height:100%}#dots{pointer-events:none}
+#fail{position:absolute;left:0;bottom:0;background:#143443;color:#fff;padding:12px}
+select,button{font:inherit;font-weight:570;color:inherit;background:white;border:1px solid #b9cece;border-radius:8px;cursor:pointer;padding:7px 10px;max-width:100%}
+button:hover{border-color:#00786e}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1284c0;outline-offset:2px}
+.buttons{margin-top:9px;gap:6px}#play{background:#006d63;color:white;border-color:#006d63}
+#seek{width:100%;margin:13px 0 5px;accent-color:#00756a}#time{display:block;font-size:14px;font-weight:600}
+.mix{display:grid;grid-template-columns:minmax(210px,46%) minmax(0,1fr);gap:20px;margin:16px 0 4px;align-items:center}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:276px;min-width:205px;margin:0 auto}
+#grid span{display:grid;place-items:center;aspect-ratio:1;font-size:13px;border-radius:7px;font-weight:630}
+#grid span:nth-child(13){border:2px solid #152e3b;box-shadow:inset 0 0 0 2px white}
+.empty{background:repeating-linear-gradient(135deg,#eff3f4 0 4px,#e6edef 4px 8px);color:#607782}
+.on{background:#067469;color:#fff}.off{background:#fce4bf;color:#774300}.extra{background:#d7e9fc;color:#14487c}
+.chip{display:inline-block;border-radius:7px;padding:5px 10px;font-size:14px;font-weight:bold}
+#decision{font-size:22px;letter-spacing:-.02em;margin:10px 0 5px}
+#summary{font-size:13px;color:#476575}#blocks{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}
+#blocks strong{padding:8px;text-align:center;background:#f0f5f6;border-radius:6px;font-size:13px}
+#blocks strong.pass{background:#e4f5ee;color:#00645d}
+#levels{width:100%;display:block;margin:10px 0 4px}
+#matrix{display:grid;grid-template-columns:128px minmax(0,1fr) 49px;align-items:center;gap:6px 10px;margin:14px 0 8px}
+#matrix label,#matrix b{font-size:13px}
+.track{display:flex;gap:1px;position:relative;height:21px;cursor:crosshair}.track i{flex:1;background:#ecf1f1}.track .ok{background:#067469}.track .reject{background:#f4cb88}.track .now{outline:2px solid #132d3b;outline-offset:0}
+footer{border-top:1px solid #d0dddd;margin-top:15px;padding-top:10px;font-size:14px}
+@media(max-width:855px){.layout{grid-template-columns:minmax(185px,35%) 1fr}.mix{grid-template-columns:1fr;gap:12px}#grid{max-width:235px}#matrix{grid-template-columns:99px 1fr 42px;gap:5px 6px}.track{gap:0}#matrix b,#matrix label{font-size:12px}}
+@media(max-width:640px){main{padding:14px}.layout{grid-template-columns:1fr}.buttons{justify-content:center}figure{width:min(56vw,28vh);margin:auto}section{padding:13px}header small{font-size:12px}.track{height:22px}#time{text-align:center}}
+</style></head>
+<body><main>
+<header><b><em>∿</em> Capilar 248</b><small>Investigación · Revisión privada sin conexión</small></header>
+<h1>¿Seguimos viendo el centro del pulpejo?</h1>
+<p>Compara qué zonas conservan su textura y qué cuadros admite cada método. Una pérdida de coincidencia puede deberse al movimiento, el brillo o una oclusión.</p>
+<div class="layout">
+<article><figure><video muted playsinline preload="auto" src="@@MEDIA@@" id="movie"></video><svg id="dots"></svg>
+<div hidden id="fail">El navegador no pudo abrir la grabación local. Puedes seguir explorando el mapa.</div></figure>
+<nav class="buttons"><button id="play">Reproducir</button><button id="prev" aria-label="Anterior">−</button><button id="next" aria-label="Siguiente">+</button><button id="last">Último</button></nav>
+<input id="seek" type="range" min="0" value="0" step="1" aria-label="Cuadro"><output id="time"></output>
+<nav class="buttons"><button id="release">Retirada</button><button id="ref">Referencia</button></nav>
+</article>
+<article>
+<section>
+<div class="line"><h2>25 zonas de piel</h2>
+<select id="mode" aria-label="Método de seguimiento"><option value="2">Textura estricta</option><option value="1">Cuatro cuadrantes</option><option value="3">Recuperar puntos</option><option value="4">Cuadro vecino</option></select></div>
+<div class="mix">
+<div><div id="grid"></div><p><small>Coincidencia con la textura de referencia. El centro tiene borde oscuro.</small></p></div>
+<div><span class="chip" id="status"></span><h2 id="decision"></h2><p id="reason"></p><div id="blocks"></div><div id="summary"></div></div>
+</div>
+<div class="line"><small>🟢 Con apoyo</small><small>🟠 Fuera de la regla</small><small>🔵 Punto recuperado</small><small>— Sin flujo</small></div>
+</section>
+<section>
+<div class="line"><h2>Continuidad del registro</h2><small>Cuadros admitidos</small></div>
+<div id="matrix"></div><small>Verde si admite el cuadro. Ámbar si se abstiene. La franja gris corresponde a la retirada. Pulsa una barra para revisar el instante.</small>
+<svg id="levels" viewBox="0 0 640 123" role="img" aria-label="Correlación de la textura central con la imagen de referencia"></svg>
+<p><small>La curva muestra la correlación del centro con la imagen de referencia. La línea discontinua marca 0,76, uno de los requisitos de la prueba estricta.</small></p>
+</section>
+</article></div>
+<footer><strong>Qué se puede concluir</strong>
+<p id="foot"></p>
+<p>La prueba estricta exige correspondencia en el centro, en su entorno y en los cuatro cuadrantes. Cada cuadrante contiene cuatro zonas exteriores. El ensayo con vecinos compara la textura con otro cuadro ya aceptado y vuelve a verificar el ancla original. Solo se estudia identidad del tejido. Sin reposo documentado, estas curvas no permiten inferir un porcentaje de recuperación ni un T90 clínico.</p>
+</footer>
+</main><script>
+'use strict';
+const data=@@DATA@@,rows=data.rows,q=id=>document.getElementById(id),film=q('movie'),seek=q('seek'),end=rows.length-1;
+const labels=['Mapa 241','Cuadrantes','Estricta','Con rescate','Con vecino'],num=(n,k=2)=>n==null?'—':n.toFixed(k).replace('.',',').replace('-','−');
+const anchor=rows.findIndex(r=>Math.abs(r.t-data.ref)<.0001),nVisible=rows.filter(r=>r.visible).length;
+let idx=anchor,mode=2,timer=0;
+const el=(tag,name)=>{let v=document.createElement(tag);if(name)v.className=name;return v};
+const cells=[];for(let i=0;i<25;i++){let v=el('span');q('grid').appendChild(v);cells.push(v)}
+const tracks=[];
+labels.forEach((name,n)=>{
+ let title=el('label');title.textContent=name;
+ let bar=el('div','track');bar.title=name;
+ rows.forEach((r,i)=>{let v=el('i',r.visible?(r.admit[n]?'ok':'reject'):'');v.title=num(r.t-data.release,3)+' s';bar.appendChild(v)});
+ bar.onclick=e=>{const b=bar.getBoundingClientRect();go(Math.floor((e.clientX-b.left)*rows.length/b.width))};
+ let counter=el('b');counter.textContent=rows.filter(r=>r.admit[n]).length+' / '+nVisible;
+ tracks.push(bar);q('matrix').append(title,bar,counter)
+});
+function chart(){
+ const x=i=>53+565*i/end,y=v=>10+72*(1-v);
+ let a='',path='',gap=true;
+ for(const n of [0,.76,1])a+='<text x="46" y="'+(y(n)+5)+'" text-anchor="end" font-size="14" fill="#506774">'+num(n)+'</text><path stroke="'+(n===.76?'#b97217':'#d9e3e6')+'" stroke-dasharray="'+(n===.76?'4 4':'none')+'" d="M53 '+y(n)+' H618"/>';
+ rows.forEach((r,i)=>{if(r.corr==null){gap=true;return}path+=(gap?'M':'L')+x(i)+' '+y(Math.max(0,r.corr))+' ';gap=false});
+ for(const i of [0,Math.round(end/2),end])a+='<text x="'+x(i)+'" y="111" font-size="15" text-anchor="middle" fill="#506774">'+num(rows[i].t-data.release)+' s</text>';
+ q('levels').innerHTML=a+'<path stroke="#006e66" stroke-width="2.2" fill="none" d="'+path+'"/><path stroke="#17364b" stroke-width="1.8" d="M'+x(idx)+' 8 V88"/>'
+}
+function update(i,seekMovie=true){
+ idx=Math.max(0,Math.min(end,i));seek.value=idx;
+ let r=rows[idx],ok=r.admit[mode],active=k=>r.points[k]&&r.points[k][3+mode];
+ if(seekMovie&&film.readyState)film.currentTime=r.t;
+ tracks.forEach(bar=>{bar.querySelectorAll('.now').forEach(v=>v.classList.remove('now'));bar.children[idx].classList.add('now')});
+ q('time').textContent=num(r.t-data.release,3)+' s desde la retirada';
+ q('status').className='chip '+(ok?'on':'off');
+ q('status').textContent=!r.visible?'En retirada':ok?'Cuadro admitido':'En espera';
+ const counts=data.zones.slice(0,4).map(quad=>quad.filter(active).length);
+ q('blocks').innerHTML=counts.map((n,i)=>'<strong class="'+(n>=(mode===1?1:2)?'pass':'')+'">'+['Arriba izq.','Arriba der.','Abajo izq.','Abajo der.'][i]+' · '+n+'/4</strong>').join('');
+ q('decision').textContent=r.counts[mode]+' de 25 zonas';
+ q('summary').textContent='Centro · '+num(r.corr)+' de correlación';
+ q('reason').textContent=!r.visible?'Se excluyen los primeros 0,42 s por posible oclusión.':ok?(mode===4&&r.neighbor?'El relieve coincide con un cuadro vecino y conserva apoyo en el ancla inicial.':mode===1?'Hay al menos una zona en cada cuadrante. Esta regla no exige comprobar el centro.':'La textura del centro y de los cuatro cuadrantes supera la prueba.'):(mode===1?'Falta apoyo en algún cuadrante.':mode===4?'Sin apoyo suficiente contra la referencia o el vecino.':(r.corr==null||r.corr<=.76||!r.center[mode]?'El centro no supera la comprobación de textura.':counts.some(n=>n<2)?'Algún cuadrante tiene menos de dos zonas con apoyo.':'Falta continuidad en el núcleo o en el conjunto del mapa.'));
+ let svg='';
+ cells.forEach((v,k)=>{let p=r.points[k],extra=p&&!p[3]&&active(k),on=active(k);v.textContent=p?num(p[2]):'—';v.className=!p?'empty':extra?'extra':on?'on':'off';
+ if(p){let fill=extra?'#70b7ff':on?'#10b7a2':'#f5a841';svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k===12?18:12)+'" fill="'+fill+'" stroke="'+(k===12?'#142a34':'white')+'" stroke-width="'+(k===12?6:3)+'"/>'}});
+ q('dots').innerHTML=svg;chart()
+}
+function pause(){clearInterval(timer);timer=0;q('play').textContent='Reproducir'}
+function go(i){pause();update(i)}
+seek.max=end;seek.oninput=()=>go(+seek.value);
+q('next').onclick=()=>go(idx+1);q('prev').onclick=()=>go(idx-1);
+q('ref').onclick=()=>go(anchor);q('release').onclick=()=>go(0);q('last').onclick=()=>go(end);
+q('mode').onchange=e=>{mode=+e.target.value;update(idx,false)};
+q('play').onclick=()=>{if(timer){pause();return}if(idx===end)update(0);q('play').textContent='Pausa';timer=setInterval(()=>{if(idx===end){pause();return}if(!film.seeking)update(idx+1)},120)};
+q('foot').textContent='La retirada se estimó a los '+num(data.release,3)+' s de la grabación. El cuadro de referencia se tomó '+num(data.ref-data.release)+' s después. El visor avanza a cámara lenta y muestra el tiempo original.';
+film.onerror=()=>q('fail').hidden=false;if(film.error)q('fail').hidden=false;
+film.onloadedmetadata=()=>film.currentTime=rows[idx].t;
+q('dots').setAttribute('viewBox','0 0 '+data.w+' '+data.h);
+update(anchor);
+</script></body></html>

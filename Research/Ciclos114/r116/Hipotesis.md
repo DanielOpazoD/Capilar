@@ -1,0 +1,5 @@
+# 116 · Luz por canal y referencias de contraste
+
+Se comparan dos factores en diseño 2 × 2 con tres réplicas. En la rama fija se promedian halo y falange. La rama adaptativa elige por ventana y por canal una mezcla de halo, falange y referencia estática. Tiene en cuenta la calidad de registro y dispersión, cuatro contrastes opuestos de la corona de tejido y la diferencia entre corona y centro. Los últimos pueden contener perfusión real. No se consideran testigos independientes de la fisiología.
+
+En la segunda mitad de las redes se añade durante el entrenamiento deriva aleatoria a una de las dos referencias o se atenúa un canal. La intervención no depende de la etiqueta. La representación común sigue el grafo anatómico del 110. Cada familia tiene tres réplicas con las mismas semillas iniciales. La rama fija computa pero no utiliza los pesos adaptativos. Se comparan voto final, error de la fecha directa y comportamiento al intervenir en una sola referencia. No se confundirá un cambio del voto con una cifra emitida.

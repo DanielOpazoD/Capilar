@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar 220 · Cuándo confiar en una medición</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f5f5;color:#153549;font:16px/1.5 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}main{width:min(1090px,95%);margin:0 auto;padding:20px 0 50px}header,.row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #ccd9de;padding:4px 0 18px}strong,header b{font-weight:730}header b{font-size:21px}header b:before{content:'∿';font-size:22px;color:white;background:#00776c;border-radius:8px;padding:1px 8px;margin-right:9px}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;line-height:1.1;margin:26px 0 8px}h2{font-size:20px;letter-spacing:-.025em;margin:4px 0 10px}p{margin:6px 0 14px;color:#436073}section{background:white;border:1px solid #d6e3e6;border-radius:18px;margin-top:17px;padding:20px}small,.note,footer{font-size:14px;color:#486478}small{display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.grid div{background:#f1f6f7;border-radius:11px;padding:13px}.grid b{display:block;font-size:25px;font-weight:730;line-height:1.45}.grid div:first-child{background:#e1f5f1;color:#006d61}select,button{border:1px solid #bbd0d6;color:#14354a;background:#fff;border-radius:9px;font:600 15px system-ui;padding:10px 12px;max-width:100%;cursor:pointer}button:hover{background:#eef6f6}button:disabled{opacity:.55;cursor:default}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:11px 12px}th{font-weight:600;background:#f1f5f7}td{border-bottom:1px solid #e1e9ed}td:first-child,th:first-child{text-align:left}tbody tr:last-child td{background:#e8f6f3;font-weight:650}.scroll{overflow:auto;margin:12px 0}.note{margin:12px 0 0}.call{background:#f9f1e2;color:#804a18;padding:12px 15px;border-radius:10px;margin-top:14px}.track{background:#eaf0f1;border-radius:9px;overflow:hidden;display:flex;height:16px}.track i{background:#00766d}.track u{background:#e0a144}.line{display:grid;grid-template-columns:100px 1fr 95px;align-items:center;gap:10px;font-size:14px;margin-top:14px}.line span:last-child{text-align:right}.time{position:relative;margin:28px 15px 22px;height:120px;background:repeating-linear-gradient(90deg,#d9e2e6 0,#d9e2e6 1px,transparent 1px,transparent 10%);border-right:1px solid #d9e2e6}.mark{position:absolute;transform:translateX(-50%);border-radius:50%;width:13px;height:13px}.scale{position:absolute;top:100%;font-size:12px;transform:translateX(-50%)}a{color:#006c65;font-weight:600}footer{margin:18px 4px}output{display:block}.label{background:#dce9ed;color:#304f63;font-size:13px;padding:5px 9px;border-radius:7px}.buttons{display:flex;gap:8px;align-items:center}details{margin-top:15px}summary{cursor:pointer;font-weight:650}#marks{height:auto}.timeline{display:grid;grid-template-columns:90px 1fr 84px;align-items:center;column-gap:6px;font-size:14px}.timeline>span{line-height:36px}.timeline>span:last-child{text-align:right}#decision{margin-top:14px}#case{overflow-wrap:anywhere} @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.grid div{padding:9px}.grid b{font-size:22px}section{padding:14px}main{width:94%}select{width:100%}.line{grid-template-columns:70px 1fr 72px;gap:7px;font-size:13px}th,td{padding:8px}small{font-size:13px}.timeline{grid-template-columns:68px 1fr 64px;font-size:12px}header b{font-size:17px}.label{font-size:11px}body{font-size:15px}}
+</style>
+<main>
+<header><b>Capilar 220</b><span class="label">Examen 221 · Investigación</span></header>
+<h1>¿Cuándo confiar en una medición?</h1>
+<p>La simulación permite comprobar si el pulpejo alcanzó el 90 % y cuánto tardó desde la retirada.</p>
+<section>
+<div class="row"><h2>Capilar 214 frente al 220</h2><select id="bank" aria-label="Conjunto de videos"></select></div>
+<output id="overview"></output>
+<div id="gain"></div>
+<small>Verde indica aciertos con error &lt;0,50 s. Amarillo indica errores mayores o iguales. El gris incluye las recuperaciones que quedaron sin cifra válida.</small>
+<p class="note">La cobertura se calcula sobre todas las recuperaciones. La precisión temporal se calcula entre mediciones válidas. Cada cifra en un control o anunciada antes del cruce cuenta como falso positivo.</p>
+<details><summary>Decisión del protocolo completo</summary><div id="decision"></div></details>
+</section>
+<section><div class="row"><h2>Revisar casos de la serie elegida</h2><select id="filter" aria-label="Casos por revisar"></select></div>
+<div class="row"><span id="case" class="note"></span><div class="buttons"><button id="prev" aria-label="Anterior">←</button><span id="index"></span><button id="next" aria-label="Siguiente">→</button></div></div>
+<output id="detail"></output>
+<small>Las marcas son fechas estimadas de cruce en segundos, no instantes de confirmación. Aquí se conserva el número interno aunque el lector agrupe las cifras desde los 8 s.</small>
+</section>
+<section><h2>¿Cuánto hay que seguir grabando?</h2>
+<p>Rama progresiva independiente. Elige el tiempo de observación disponible tras la retirada estimada y compara los cierres acumulados en 768 videos simulados.</p>
+<div class="row"><label for="range">Tiempo disponible</label><strong id="deadline"></strong></div>
+<input style="width:100%;accent-color:#00776d" id="range" type="range" min="0" max="5" step="1" value="5"><output id="timing"></output>
+<small id="negative"></small></section>
+<section><h2>Cuando la grabación comienza con el dedo cubierto</h2><p id="motion"></p><p id="real"></p><small>Las tomas públicas permiten evaluar compatibilidad. Carecemos de un T90 independiente para comprobar el error real.</small></section>
+<footer><a href="README.md">Informe</a> · <a href="Tomas.csv">Tabla de videos</a> · <a href="Cierres.csv">Cierres</a> · <a href="Protocolo.md">Protocolo</a><p>Resultados experimentales en simulación. Sin validación clínica.</p></footer>
+</main><script>
+const D=__DATA__;
+const $=id=>document.getElementById(id),fmt=(v,d=1)=>v==null?'—':Number(v).toFixed(d).replace('.',','),pct=(n,d)=>d?fmt(n*100/d)+' %':'—',n=(g,f)=>g.filter(f).length;
+const labels={total:'221 · Examen principal',frontera:'221 · Compresión original',fina:'221 · Compresión baja',fuerte:'221 · Compresión alta',185:'185 · Regresión',203:'203 · Regresión',209:'209 · Regresión',215:'215 · Regresión','215frontera':'215 · Original','215fina':'215 · Baja','215fuerte':'215 · Alta'};
+const valid=(r,k)=>r[k]!=null&&!r[k+3],hit=(r,k)=>valid(r,k)&&Math.abs(r[k]-r[1])<.5;
+function stats(g,k){
+const pos=n(g,r=>r[1]!=null),v=g.filter(r=>valid(r,k)),h=n(v,r=>hit(r,k)),fp=n(g,r=>r[k+3]);
+return {pos,v:v.length,h,fp,mae:v.length?v.reduce((a,r)=>a+Math.abs(r[k]-r[1]),0)/v.length:null}
+}
+let G=[],F=[],idx=0;
+const filters={'Cambios de decisión':r=>!!r[2]!==!!r[3],'Nuevas cifras':r=>!r[2]&&r[3],'Cifras retiradas':r=>r[2]&&!r[3],'Falsos positivos':r=>r[5]||r[6],'Errores ≥0,50 s':r=>valid(r,3)&&!hit(r,3),'Todos los videos':r=>true};
+function detail(){
+let r=F[idx];$('prev').disabled=idx===0;$('next').disabled=idx+1>=F.length;
+$('index').textContent=F.length?(idx+1)+' / '+F.length:'0 / 0';
+$('case').textContent=r?'Toma '+r[0]+' · '+r[4]:'Sin casos en esta selección';
+$('detail').innerHTML=r?['Simulado','214','220'].map((name,i)=>{
+let t=r[i+1],bad=i>0&&r[i+4],color=bad?'#aa3b1e':['#253f57','#5681b7','#00776d'][i];
+return '<div class="timeline"><span>'+name+'</span><div style="height:6px;background:#e9f0f2;position:relative">'+(t===null?'':'<i class="mark" style="top:-4px;left:'+t*10+'%;background:'+color+'"></i>')+'</div><span style="color:'+color+'">'+(t==null?(i?'Sin cifra':'Sin cruce'):fmt(t,3)+' s')+'</span></div>'}).join('')+(r[6]||r[5]?'<p class="call">Falso positivo en '+[r[5]?'214':'',r[6]?'220':''].filter(Boolean).join(' y ')+'.</p>':''):'';
+}
+function select(){F=G.filter(filters[$('filter').value]);idx=0;detail()}
+function table(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function overview(){
+G=D.series[$('bank').value];let a=stats(G,2),b=stats(G,3);
+$('overview').innerHTML='<div class="grid">'+[['Cobertura 220',pct(b.v,b.pos)],['Aciertos 220',b.h+' / '+b.v],['Precisión 220',pct(b.h,b.v)],['Falsos positivos',b.fp]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'+table(['Lector','Cifras válidas','Cobertura','Aciertos','Precisión','Error medio','Falsos'],[a,b].map((v,i)=>[i?220:214,v.v,pct(v.v,v.pos),v.h,pct(v.h,v.v),fmt(v.mae,4)+' s',v.fp]))+'<p class="note">'+G.length+' videos · '+b.pos+' recuperaciones · '+(G.length-b.pos)+' controles. El 220 añade '+n(G,r=>!r[2]&&valid(r,3))+' medidas válidas y pierde '+n(G,r=>valid(r,2)&&!r[3])+'.</p>';
+$('gain').innerHTML='<h2>Aciertos del 220 por duración</h2>'+[[0,3,'<3 s'],[3,6,'3 a <6 s'],[6,8,'6 a <8 s'],[8,11,'≥8 s']].map(([l,u,name])=>{let v=stats(G.filter(r=>r[1]!=null&&r[1]>=l&&r[1]<u),3);return '<div class="line"><span>'+name+'</span><div class="track"><i style="width:'+100*v.h/(v.pos||1)+'%"></i><u style="width:'+100*(v.v-v.h)/(v.pos||1)+'%"></u></div><span>'+v.h+' / '+v.pos+'</span></div>'}).join('')+'<br>';
+$('filter').innerHTML='';for(const [k,f] of Object.entries(filters))$('filter').add(new Option(k+' · '+n(G,f),k));$('filter').selectedIndex=Object.values(filters).findIndex(f=>G.some(f));select()
+}
+function timing(){
+let i=+$('range').value,r=D.timing;$('deadline').textContent=[3,5,7,8,9,10][i]+' s';
+$('timing').innerHTML=table(['Lector','Cifras válidas hasta entonces','Cobertura','Falsos a 10 s'],['211','219'].map(k=>[k,r[k].by[i],pct(r[k].by[i],r[k].positive),r[k].fp]));
+$('negative').textContent='Sustitución experimental del pulpejo por referencias de iluminación. El 219 emitió '+r.negative[0]+' y '+r.negative[1]+' cifras en '+r.profile+' perfiles por referencia.'
+}
+const names={zero:'Cero falsos positivos en todos los bancos',coverage:'Más cifras',hit:'Más aciertos',precision:'Conservar precisión',mae:'Conservar error medio',large:'Sin más errores grandes',rescue:'Sin errores grandes en rescates',fast:'Conservar aciertos rápidos',slow:'Conservar aciertos de 6 a 8 s'};
+$('decision').innerHTML=Object.entries(D.criteria).map(([k,v])=>'<div style="color:'+(v?'#00776d':'#94411c')+'">'+(v?'Cumple':'Pendiente')+' · '+names[k]+'</div>').join('');
+const m=D.motion;$('motion').textContent='En '+m.original.total+' recortes simulados, el detector encontró movimiento en '+m.original.visible+' y obtuvo apoyo anatómico en '+m.original.supported+'. Al invertir los mismos recortes, '+m.reverse.supported+' también recibieron apoyo. Esta prueba no emite un T90.';
+const p=D.public.total;$('real').textContent='En '+p.n+' archivos públicos previos, '+(p.reason['con trayectoria']||0)+' permitieron seguir el tejido con el lector progresivo. '+(p.reason['formato vertical']||0)+' no cumplían el formato vertical.';
+for(const k of Object.keys(D.series))$('bank').add(new Option(labels[k],k));$('bank').value='total';$('bank').onchange=overview;$('filter').onchange=select;$('prev').onclick=()=>{idx--;detail()};$('next').onclick=()=>{idx++;detail()};$('range').oninput=timing;overview();timing()
+</script></html>

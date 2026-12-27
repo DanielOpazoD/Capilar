@@ -1,0 +1,7 @@
+# 612R · Confirmación en nuevas familias
+
+La primera prueba pasó la condición de cero alarmas nuevas. En las 16.384 señales adicionales, el lector 612 admitió la recuperación parcial 6402955.6. El simulador terminó en 81,75 %. El reloj ajustado dio 5,918 s y tres estimadores coincidieron entre 5,89 y 5,95 s. El promedio final de las salidas de curva y proyección fue de 97,65 % y 97,54 %. La confianza entre redes no descarta una equivocación compartida.
+
+La revisión 612R solo modifica los rescates de abstenciones. Para aceptarlos, las medias de ambas estimaciones en los últimos 11 puntos, de 9 a 10 s, deben quedar a menos de dos puntos del reposo. Se mantiene el T90 y no se usa ese instante tardío como tiempo de llegada. Ambas estimaciones se obtienen del mismo video. La condición puede excluir llegadas auténticas. Es una regla de ingeniería elegida tras ver el fallo. Las dos primeras pruebas se vuelven retrospectivas para la revisión.
+
+Se congela antes de aplicar el lector a las cuatro series de confirmar612.py. Se duplican los ensayos de dos fuentes hasta 2.048 familias y se incluyen 1.536 principales, 384 copias y 64 perfiles Swift inéditos. Conservar pérdidas, controles y anticipaciones. Para proponer 612R se exigen cero falsas alarmas y anticipaciones nuevas respecto de 607 en la confirmación y en las series abiertas, más aciertos y cobertura agregada, menor error medido y en casos comunes en la nueva confirmación. Si falla el rescate, evaluar 611S sin rescates frente a continuar con 607. No ajustar en la confirmación.

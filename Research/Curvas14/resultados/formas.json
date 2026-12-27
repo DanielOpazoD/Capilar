@@ -1,0 +1,1082 @@
+{
+  "altas_correctas": 3,
+  "bajas_correctas": 0,
+  "errores_base": [
+    {
+      "alerta_luz": true,
+      "alta": false,
+      "ambas": false,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "minima_compresion",
+      "baja": true,
+      "canales": true,
+      "escena": "basal",
+      "familia": "mixta",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0149",
+      "lectura": true,
+      "luz": "exposicion",
+      "operador": "blanco",
+      "propuesta": null,
+      "proteccion": false,
+      "referencia": 2.987996507379768,
+      "t90": 3.0,
+      "tipo": "completo",
+      "valor": 4.702373435605452
+    },
+    {
+      "alerta_luz": false,
+      "alta": false,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "alta",
+      "baja": false,
+      "canales": true,
+      "escena": "tres_dedos",
+      "familia": "simple",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0206",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "gris",
+      "propuesta": null,
+      "proteccion": true,
+      "referencia": 3.97315672989975,
+      "t90": 4.0,
+      "tipo": "completo",
+      "valor": 4.172838439497872
+    },
+    {
+      "alerta_luz": true,
+      "alta": false,
+      "ambas": false,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "minima_compresion",
+      "baja": true,
+      "canales": true,
+      "escena": "basal",
+      "familia": "simple",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0475",
+      "lectura": true,
+      "luz": "exposicion",
+      "operador": "blanco",
+      "propuesta": null,
+      "proteccion": false,
+      "referencia": 2.987996507379768,
+      "t90": 3.0,
+      "tipo": "completo",
+      "valor": 4.253129946574574
+    }
+  ],
+  "errores_nuevos": 0,
+  "errores_retirados": 2,
+  "fp": [],
+  "globales": {
+    "ambas": {
+      "cifras": 7,
+      "completas": 512,
+      "controles": 0,
+      "cortes": 0,
+      "cortes_cifra": 0,
+      "eam": 0.07846180047185904,
+      "en_margen": 6,
+      "fp": 0,
+      "fp_cifra": 0,
+      "fuera": 1,
+      "intervalos": 190,
+      "lecturas": 197,
+      "rechazos": 315,
+      "sesgo": 0.07846180047185904
+    },
+    "ampliacion": {
+      "cifras": 9,
+      "completas": 512,
+      "controles": 0,
+      "cortes": 0,
+      "cortes_cifra": 0,
+      "eam": 0.39147106539371973,
+      "en_margen": 6,
+      "fp": 0,
+      "fp_cifra": 0,
+      "fuera": 3,
+      "intervalos": 188,
+      "lecturas": 197,
+      "rechazos": 315,
+      "sesgo": 0.39147106539371973
+    },
+    "antes": {
+      "cifras": 6,
+      "completas": 512,
+      "controles": 0,
+      "cortes": 0,
+      "cortes_cifra": 0,
+      "eam": 0.5666358782163737,
+      "en_margen": 3,
+      "fp": 0,
+      "fp_cifra": 0,
+      "fuera": 3,
+      "intervalos": 191,
+      "lecturas": 197,
+      "rechazos": 315,
+      "sesgo": 0.5666358782163737
+    },
+    "proteccion": {
+      "cifras": 4,
+      "completas": 512,
+      "controles": 0,
+      "cortes": 0,
+      "cortes_cifra": 0,
+      "eam": 0.10645207101444443,
+      "en_margen": 3,
+      "fp": 0,
+      "fp_cifra": 0,
+      "fuera": 1,
+      "intervalos": 193,
+      "lecturas": 197,
+      "rechazos": 315,
+      "sesgo": 0.10645207101444443
+    }
+  },
+  "grupos": {
+    "3–<4 s": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 0.06039822220046065,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 42,
+        "lecturas": 44,
+        "rechazos": 84,
+        "sesgo": 0.06039822220046065
+      },
+      "ampliacion": {
+        "cifras": 4,
+        "completas": 128,
+        "eam": 0.7737008574103464,
+        "en_margen": 2,
+        "fuera": 2,
+        "intervalos": 40,
+        "lecturas": 44,
+        "rechazos": 84,
+        "sesgo": 0.7737008574103464
+      },
+      "antes": {
+        "cifras": 3,
+        "completas": 128,
+        "eam": 1.0189984410754358,
+        "en_margen": 1,
+        "fuera": 2,
+        "intervalos": 41,
+        "lecturas": 44,
+        "rechazos": 84,
+        "sesgo": 1.0189984410754358
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 128,
+        "eam": 0.08298833798584271,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 43,
+        "lecturas": 44,
+        "rechazos": 84,
+        "sesgo": 0.08298833798584271
+      }
+    },
+    "4–<5 s": {
+      "ambas": {
+        "cifras": 4,
+        "completas": 128,
+        "eam": 0.08886195522906237,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 46,
+        "lecturas": 50,
+        "rechazos": 78,
+        "sesgo": 0.08886195522906237
+      },
+      "ampliacion": {
+        "cifras": 4,
+        "completas": 128,
+        "eam": 0.08886195522906237,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 46,
+        "lecturas": 50,
+        "rechazos": 78,
+        "sesgo": 0.08886195522906237
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 0.13491580404304626,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 48,
+        "lecturas": 50,
+        "rechazos": 78,
+        "sesgo": 0.13491580404304626
+      },
+      "proteccion": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 0.13491580404304626,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 48,
+        "lecturas": 50,
+        "rechazos": 78,
+        "sesgo": 0.13491580404304626
+      }
+    },
+    "5–<6 s": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 128,
+        "eam": 0.07298833798584248,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 48,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": 0.07298833798584248
+      },
+      "ampliacion": {
+        "cifras": 1,
+        "completas": 128,
+        "eam": 0.07298833798584248,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 48,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": 0.07298833798584248
+      },
+      "antes": {
+        "cifras": 1,
+        "completas": 128,
+        "eam": 0.07298833798584248,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 48,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": 0.07298833798584248
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 128,
+        "eam": 0.07298833798584248,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 48,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": 0.07298833798584248
+      }
+    },
+    "6–<7 s": {
+      "ambas": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 54,
+        "lecturas": 54,
+        "rechazos": 74,
+        "sesgo": null
+      },
+      "ampliacion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 54,
+        "lecturas": 54,
+        "rechazos": 74,
+        "sesgo": null
+      },
+      "antes": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 54,
+        "lecturas": 54,
+        "rechazos": 74,
+        "sesgo": null
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 54,
+        "lecturas": 54,
+        "rechazos": 74,
+        "sesgo": null
+      }
+    },
+    "alta": {
+      "ambas": {
+        "cifras": 7,
+        "completas": 256,
+        "eam": 0.07846180047185904,
+        "en_margen": 6,
+        "fuera": 1,
+        "intervalos": 101,
+        "lecturas": 108,
+        "rechazos": 148,
+        "sesgo": 0.07846180047185904
+      },
+      "ampliacion": {
+        "cifras": 7,
+        "completas": 256,
+        "eam": 0.07846180047185904,
+        "en_margen": 6,
+        "fuera": 1,
+        "intervalos": 101,
+        "lecturas": 108,
+        "rechazos": 148,
+        "sesgo": 0.07846180047185904
+      },
+      "antes": {
+        "cifras": 4,
+        "completas": 256,
+        "eam": 0.10645207101444443,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 104,
+        "lecturas": 108,
+        "rechazos": 148,
+        "sesgo": 0.10645207101444443
+      },
+      "proteccion": {
+        "cifras": 4,
+        "completas": 256,
+        "eam": 0.10645207101444443,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 104,
+        "lecturas": 108,
+        "rechazos": 148,
+        "sesgo": 0.10645207101444443
+      }
+    },
+    "balance": {
+      "ambas": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 29,
+        "lecturas": 29,
+        "rechazos": 99,
+        "sesgo": null
+      },
+      "ampliacion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 29,
+        "lecturas": 29,
+        "rechazos": 99,
+        "sesgo": null
+      },
+      "antes": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 29,
+        "lecturas": 29,
+        "rechazos": 99,
+        "sesgo": null
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 29,
+        "lecturas": 29,
+        "rechazos": 99,
+        "sesgo": null
+      }
+    },
+    "exposicion": {
+      "ambas": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 49,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": null
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 1.4870034926202322,
+        "en_margen": 0,
+        "fuera": 2,
+        "intervalos": 47,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": 1.4870034926202322
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 1.4870034926202322,
+        "en_margen": 0,
+        "fuera": 2,
+        "intervalos": 47,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": 1.4870034926202322
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 49,
+        "lecturas": 49,
+        "rechazos": 79,
+        "sesgo": null
+      }
+    },
+    "fija": {
+      "ambas": {
+        "cifras": 7,
+        "completas": 256,
+        "eam": 0.07846180047185904,
+        "en_margen": 6,
+        "fuera": 1,
+        "intervalos": 112,
+        "lecturas": 119,
+        "rechazos": 137,
+        "sesgo": 0.07846180047185904
+      },
+      "ampliacion": {
+        "cifras": 7,
+        "completas": 256,
+        "eam": 0.07846180047185904,
+        "en_margen": 6,
+        "fuera": 1,
+        "intervalos": 112,
+        "lecturas": 119,
+        "rechazos": 137,
+        "sesgo": 0.07846180047185904
+      },
+      "antes": {
+        "cifras": 4,
+        "completas": 256,
+        "eam": 0.10645207101444443,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 115,
+        "lecturas": 119,
+        "rechazos": 137,
+        "sesgo": 0.10645207101444443
+      },
+      "proteccion": {
+        "cifras": 4,
+        "completas": 256,
+        "eam": 0.10645207101444443,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 115,
+        "lecturas": 119,
+        "rechazos": 137,
+        "sesgo": 0.10645207101444443
+      }
+    },
+    "guante": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 256,
+        "eam": 0.19684327010025005,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 105,
+        "lecturas": 106,
+        "rechazos": 150,
+        "sesgo": 0.19684327010025005
+      },
+      "ampliacion": {
+        "cifras": 3,
+        "completas": 256,
+        "eam": 1.0569500851135716,
+        "en_margen": 0,
+        "fuera": 3,
+        "intervalos": 103,
+        "lecturas": 106,
+        "rechazos": 150,
+        "sesgo": 1.0569500851135716
+      },
+      "antes": {
+        "cifras": 3,
+        "completas": 256,
+        "eam": 1.0569500851135716,
+        "en_margen": 0,
+        "fuera": 3,
+        "intervalos": 103,
+        "lecturas": 106,
+        "rechazos": 150,
+        "sesgo": 1.0569500851135716
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 256,
+        "eam": 0.19684327010025005,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 105,
+        "lecturas": 106,
+        "rechazos": 150,
+        "sesgo": 0.19684327010025005
+      }
+    },
+    "habitual": {
+      "ambas": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 36,
+        "lecturas": 36,
+        "rechazos": 92,
+        "sesgo": null
+      },
+      "ampliacion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 36,
+        "lecturas": 36,
+        "rechazos": 92,
+        "sesgo": null
+      },
+      "antes": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 36,
+        "lecturas": 36,
+        "rechazos": 92,
+        "sesgo": null
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 36,
+        "lecturas": 36,
+        "rechazos": 92,
+        "sesgo": null
+      }
+    },
+    "minima_compresion": {
+      "ambas": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 53,
+        "lecturas": 53,
+        "rechazos": 75,
+        "sesgo": null
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 1.4870034926202322,
+        "en_margen": 0,
+        "fuera": 2,
+        "intervalos": 51,
+        "lecturas": 53,
+        "rechazos": 75,
+        "sesgo": 1.4870034926202322
+      },
+      "antes": {
+        "cifras": 2,
+        "completas": 128,
+        "eam": 1.4870034926202322,
+        "en_margen": 0,
+        "fuera": 2,
+        "intervalos": 51,
+        "lecturas": 53,
+        "rechazos": 75,
+        "sesgo": 1.4870034926202322
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 128,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 53,
+        "lecturas": 53,
+        "rechazos": 75,
+        "sesgo": null
+      }
+    },
+    "mixta": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 192,
+        "eam": 0.05780810641507861,
+        "en_margen": 1,
+        "fuera": 0,
+        "intervalos": 64,
+        "lecturas": 65,
+        "rechazos": 127,
+        "sesgo": 0.05780810641507861
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 192,
+        "eam": 0.8849057995176555,
+        "en_margen": 1,
+        "fuera": 1,
+        "intervalos": 63,
+        "lecturas": 65,
+        "rechazos": 127,
+        "sesgo": 0.8849057995176555
+      },
+      "antes": {
+        "cifras": 1,
+        "completas": 192,
+        "eam": 1.7120034926202323,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 64,
+        "lecturas": 65,
+        "rechazos": 127,
+        "sesgo": 1.7120034926202323
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 192,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 65,
+        "lecturas": 65,
+        "rechazos": 127,
+        "sesgo": null
+      }
+    },
+    "potencia": {
+      "ambas": {
+        "cifras": 2,
+        "completas": 192,
+        "eam": 0.032808106415078475,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 69,
+        "lecturas": 71,
+        "rechazos": 121,
+        "sesgo": 0.032808106415078475
+      },
+      "ampliacion": {
+        "cifras": 2,
+        "completas": 192,
+        "eam": 0.032808106415078475,
+        "en_margen": 2,
+        "fuera": 0,
+        "intervalos": 69,
+        "lecturas": 71,
+        "rechazos": 121,
+        "sesgo": 0.032808106415078475
+      },
+      "antes": {
+        "cifras": 0,
+        "completas": 192,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 71,
+        "lecturas": 71,
+        "rechazos": 121,
+        "sesgo": null
+      },
+      "proteccion": {
+        "cifras": 0,
+        "completas": 192,
+        "eam": null,
+        "en_margen": 0,
+        "fuera": 0,
+        "intervalos": 71,
+        "lecturas": 71,
+        "rechazos": 121,
+        "sesgo": null
+      }
+    },
+    "simple": {
+      "ambas": {
+        "cifras": 4,
+        "completas": 128,
+        "eam": 0.10645207101444443,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 57,
+        "lecturas": 61,
+        "rechazos": 67,
+        "sesgo": 0.10645207101444443
+      },
+      "ampliacion": {
+        "cifras": 5,
+        "completas": 128,
+        "eam": 0.33756235533560197,
+        "en_margen": 3,
+        "fuera": 2,
+        "intervalos": 56,
+        "lecturas": 61,
+        "rechazos": 67,
+        "sesgo": 0.33756235533560197
+      },
+      "antes": {
+        "cifras": 5,
+        "completas": 128,
+        "eam": 0.33756235533560197,
+        "en_margen": 3,
+        "fuera": 2,
+        "intervalos": 56,
+        "lecturas": 61,
+        "rechazos": 67,
+        "sesgo": 0.33756235533560197
+      },
+      "proteccion": {
+        "cifras": 4,
+        "completas": 128,
+        "eam": 0.10645207101444443,
+        "en_margen": 3,
+        "fuera": 1,
+        "intervalos": 57,
+        "lecturas": 61,
+        "rechazos": 67,
+        "sesgo": 0.10645207101444443
+      }
+    },
+    "sin_guante": {
+      "ambas": {
+        "cifras": 6,
+        "completas": 256,
+        "eam": 0.05873155553379387,
+        "en_margen": 6,
+        "fuera": 0,
+        "intervalos": 85,
+        "lecturas": 91,
+        "rechazos": 165,
+        "sesgo": 0.05873155553379387
+      },
+      "ampliacion": {
+        "cifras": 6,
+        "completas": 256,
+        "eam": 0.05873155553379387,
+        "en_margen": 6,
+        "fuera": 0,
+        "intervalos": 85,
+        "lecturas": 91,
+        "rechazos": 165,
+        "sesgo": 0.05873155553379387
+      },
+      "antes": {
+        "cifras": 3,
+        "completas": 256,
+        "eam": 0.07632167131917589,
+        "en_margen": 3,
+        "fuera": 0,
+        "intervalos": 88,
+        "lecturas": 91,
+        "rechazos": 165,
+        "sesgo": 0.07632167131917589
+      },
+      "proteccion": {
+        "cifras": 3,
+        "completas": 256,
+        "eam": 0.07632167131917589,
+        "en_margen": 3,
+        "fuera": 0,
+        "intervalos": 88,
+        "lecturas": 91,
+        "rechazos": 165,
+        "sesgo": 0.07632167131917589
+      }
+    },
+    "sin_vecinos": {
+      "ambas": {
+        "cifras": 6,
+        "completas": 256,
+        "eam": 0.05873155553379387,
+        "en_margen": 6,
+        "fuera": 0,
+        "intervalos": 80,
+        "lecturas": 86,
+        "rechazos": 170,
+        "sesgo": 0.05873155553379387
+      },
+      "ampliacion": {
+        "cifras": 8,
+        "completas": 256,
+        "eam": 0.41579953980540346,
+        "en_margen": 6,
+        "fuera": 2,
+        "intervalos": 78,
+        "lecturas": 86,
+        "rechazos": 170,
+        "sesgo": 0.41579953980540346
+      },
+      "antes": {
+        "cifras": 5,
+        "completas": 256,
+        "eam": 0.6405943998395984,
+        "en_margen": 3,
+        "fuera": 2,
+        "intervalos": 81,
+        "lecturas": 86,
+        "rechazos": 170,
+        "sesgo": 0.6405943998395984
+      },
+      "proteccion": {
+        "cifras": 3,
+        "completas": 256,
+        "eam": 0.07632167131917589,
+        "en_margen": 3,
+        "fuera": 0,
+        "intervalos": 83,
+        "lecturas": 86,
+        "rechazos": 170,
+        "sesgo": 0.07632167131917589
+      }
+    },
+    "vecinos": {
+      "ambas": {
+        "cifras": 1,
+        "completas": 256,
+        "eam": 0.19684327010025005,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 110,
+        "lecturas": 111,
+        "rechazos": 145,
+        "sesgo": 0.19684327010025005
+      },
+      "ampliacion": {
+        "cifras": 1,
+        "completas": 256,
+        "eam": 0.19684327010025005,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 110,
+        "lecturas": 111,
+        "rechazos": 145,
+        "sesgo": 0.19684327010025005
+      },
+      "antes": {
+        "cifras": 1,
+        "completas": 256,
+        "eam": 0.19684327010025005,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 110,
+        "lecturas": 111,
+        "rechazos": 145,
+        "sesgo": 0.19684327010025005
+      },
+      "proteccion": {
+        "cifras": 1,
+        "completas": 256,
+        "eam": 0.19684327010025005,
+        "en_margen": 0,
+        "fuera": 1,
+        "intervalos": 110,
+        "lecturas": 111,
+        "rechazos": 145,
+        "sesgo": 0.19684327010025005
+      }
+    }
+  },
+  "luz_por_registro": {
+    "completas": {
+      "alertas": 4,
+      "con_canales": 11,
+      "total": 512
+    },
+    "controles": {
+      "alertas": 0,
+      "con_canales": 0,
+      "total": 0
+    },
+    "cortes": {
+      "alertas": 0,
+      "con_canales": 0,
+      "total": 0
+    }
+  },
+  "revisadas": {
+    "apoyo_experimental": 3,
+    "control_optico_insuficiente": 2,
+    "tiempo_inestable": 7,
+    "ventaja_insuficiente": 20
+  },
+  "serie": "formas",
+  "sha256": {
+    "base/formas.jsonl": "1c3119611306fcec30fe00e650c0eb68b4848efb571266d23098952f588355de",
+    "build/formas.csv": "bb95e9d4f505b7cac7c4761cdbb67c3ab6348f1705908f0f0e9868718039a53e",
+    "test/formas.jsonl": "b9a9e7e95bde2f3edeac04aa063fd23beff70404e48cae173a36d30303faa10c"
+  },
+  "transiciones": [
+    {
+      "alerta_luz": false,
+      "alta": true,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": false,
+      "archivo": "alta",
+      "baja": false,
+      "canales": false,
+      "escena": "oscuro",
+      "familia": "mixta",
+      "familia_ajuste": "Potencia",
+      "fuera": false,
+      "id": "0002",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "sin_guante",
+      "propuesta": "apoyo_experimental",
+      "proteccion": false,
+      "referencia": 3.9821918935849214,
+      "t90": 4.0,
+      "tipo": "completo",
+      "valor": 4.036294072090316
+    },
+    {
+      "alerta_luz": false,
+      "alta": true,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": false,
+      "archivo": "alta",
+      "baja": false,
+      "canales": false,
+      "escena": "oscuro",
+      "familia": "potencia",
+      "familia_ajuste": "Potencia",
+      "fuera": false,
+      "id": "0023",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "sin_guante",
+      "propuesta": "apoyo_experimental",
+      "proteccion": false,
+      "referencia": 3.9821918935849214,
+      "t90": 4.0,
+      "tipo": "completo",
+      "valor": 4.0136406855939715
+    },
+    {
+      "alerta_luz": false,
+      "alta": true,
+      "ambas": true,
+      "ampliacion": true,
+      "antes": false,
+      "archivo": "alta",
+      "baja": false,
+      "canales": false,
+      "escena": "oscuro",
+      "familia": "potencia",
+      "familia_ajuste": "Potencia",
+      "fuera": false,
+      "id": "0134",
+      "lectura": true,
+      "luz": "fija",
+      "operador": "sin_guante",
+      "propuesta": "apoyo_experimental",
+      "proteccion": false,
+      "referencia": 2.9821918935849214,
+      "t90": 3.0,
+      "tipo": "completo",
+      "valor": 3.021113829849709
+    },
+    {
+      "alerta_luz": true,
+      "alta": false,
+      "ambas": false,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "minima_compresion",
+      "baja": true,
+      "canales": true,
+      "escena": "basal",
+      "familia": "mixta",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0149",
+      "lectura": true,
+      "luz": "exposicion",
+      "operador": "blanco",
+      "propuesta": null,
+      "proteccion": false,
+      "referencia": 2.987996507379768,
+      "t90": 3.0,
+      "tipo": "completo",
+      "valor": 4.702373435605452
+    },
+    {
+      "alerta_luz": true,
+      "alta": false,
+      "ambas": false,
+      "ampliacion": true,
+      "antes": true,
+      "archivo": "minima_compresion",
+      "baja": true,
+      "canales": true,
+      "escena": "basal",
+      "familia": "simple",
+      "familia_ajuste": null,
+      "fuera": true,
+      "id": "0475",
+      "lectura": true,
+      "luz": "exposicion",
+      "operador": "blanco",
+      "propuesta": null,
+      "proteccion": false,
+      "referencia": 2.987996507379768,
+      "t90": 3.0,
+      "tipo": "completo",
+      "valor": 4.253129946574574
+    }
+  ]
+}

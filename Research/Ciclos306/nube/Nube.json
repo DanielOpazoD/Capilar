@@ -1,0 +1,83 @@
+{
+  "cycle": 306,
+  "build": 0,
+  "sharedImageDigest": "sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "sources": {
+    "program": "b4a85c2745208acda93fcbc76dc6e3aa9c1f6e07b189bc3d5701b0147f7294cd",
+    "model": "7b4c7b11d9eae8e5991c871b63e0995889eab13ffbc23b6c8054377a1b905e12",
+    "input": "cd1d97176374619d743ac9f16a0ab634644f8357e31eb3857c6fedab4394ca37"
+  },
+  "stages": [
+    {
+      "phase": 0,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 108.572673,
+      "region": "us-east4",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 118.57246491732076,
+      "workerStartsFromRequest": [
+        33.137,
+        33.15
+      ],
+      "workerTrainingSeconds": [
+        66.044,
+        72.144
+      ]
+    },
+    {
+      "phase": 1,
+      "round": 1,
+      "jobs": 2,
+      "seconds": 145.50112,
+      "region": "us-central1",
+      "gpu": "nvidia-l4",
+      "cpu": 4,
+      "mem": 16,
+      "client": 161.30574779119343,
+      "workerStartsFromRequest": [
+        61.621,
+        72.125
+      ],
+      "workerTrainingSeconds": [
+        75.509,
+        77.389
+      ]
+    }
+  ],
+  "networks": 8,
+  "peak": 4,
+  "overlapSeconds": 27.787474155426025,
+  "presentations": 2252800,
+  "steps": 17600,
+  "gpu": {
+    "NVIDIA L4": 4
+  },
+  "usdByRun": 0.1477185032502,
+  "usdWithWait": 0.16272119286873016,
+  "verified": true,
+  "buildTimes": {
+    "default": 0,
+    "fast": 0
+  },
+  "restoration": {
+    "beforeServices": 37,
+    "afterServices": 37,
+    "serviceDelta": 0,
+    "beforeRoles": 4,
+    "afterRoles": 4,
+    "roleDelta": 0,
+    "pilotBuckets": 0,
+    "removed": {
+      "jobs": 2,
+      "buckets": 1,
+      "accounts": 1
+    }
+  },
+  "priorEstimateUSD": 31.102484565504025,
+  "seriesEstimateUSD": 31.265205758372755,
+  "trainingImage": "us-docker.pkg.dev/vertex-ai/training/pytorch-gpu.2-4.py310@sha256:db53e742b58d126fae7ca6fdb62997d71acdb1e0d13df5e267fa633f9c2fc40f",
+  "usdPerSecond": 0.0002907
+}

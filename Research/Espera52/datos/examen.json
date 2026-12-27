@@ -1,0 +1,559 @@
+{
+ "seal": "c82c18b980b1e700a06fbac617155ed156219c5b30bf38934121561d3ba2c40b",
+ "hands": 192,
+ "distinct": 2304,
+ "summary": {
+  "51": {
+   "n": 2304,
+   "yes": 1536,
+   "ok": 349,
+   "fp": 21,
+   "early": 8,
+   "silent": 1934,
+   "hits": 213,
+   "mae": 0.6178298028068201,
+   "bias": -0.18099284587976064,
+   "latency": 3.15919276852998,
+   "errors3": 1,
+   "windows": {
+    "1": [
+     9,
+     0
+    ],
+    "3": [
+     149,
+     78
+    ],
+    "4.5": [
+     282,
+     172
+    ],
+    "5": [
+     311,
+     195
+    ],
+    "10": [
+     349,
+     213
+    ]
+   },
+   "neg_fp": 13
+  },
+  "relojes": {
+   "n": 2304,
+   "yes": 1536,
+   "ok": 348,
+   "fp": 21,
+   "early": 8,
+   "silent": 1935,
+   "hits": 232,
+   "mae": 0.5503692875582132,
+   "bias": -0.10426952572545614,
+   "latency": 3.1584397176830237,
+   "errors3": 2,
+   "windows": {
+    "1": [
+     9,
+     0
+    ],
+    "3": [
+     149,
+     88
+    ],
+    "4.5": [
+     282,
+     189
+    ],
+    "5": [
+     311,
+     212
+    ],
+    "10": [
+     348,
+     232
+    ]
+   },
+   "neg_fp": 13
+  },
+  "espera": {
+   "n": 2304,
+   "yes": 1536,
+   "ok": 352,
+   "fp": 3,
+   "early": 0,
+   "silent": 1949,
+   "hits": 232,
+   "mae": 0.5639276006083261,
+   "bias": -0.13446851662869053,
+   "latency": 3.596664236643036,
+   "errors3": 3,
+   "windows": {
+    "1": [
+     4,
+     0
+    ],
+    "3": [
+     115,
+     74
+    ],
+    "4.5": [
+     236,
+     160
+    ],
+    "5": [
+     263,
+     181
+    ],
+    "10": [
+     352,
+     232
+    ]
+   },
+   "neg_fp": 3
+  },
+  "52": {
+   "n": 2304,
+   "yes": 1536,
+   "ok": 380,
+   "fp": 3,
+   "early": 0,
+   "silent": 1921,
+   "hits": 246,
+   "mae": 0.5671555112563416,
+   "bias": -0.10161565378938628,
+   "latency": 3.699653462366948,
+   "errors3": 3,
+   "windows": {
+    "1": [
+     4,
+     0
+    ],
+    "3": [
+     116,
+     75
+    ],
+    "4.5": [
+     241,
+     162
+    ],
+    "5": [
+     276,
+     189
+    ],
+    "10": [
+     380,
+     246
+    ]
+   },
+   "neg_fp": 3
+  }
+ },
+ "differences": {
+  "common": 346,
+  "maes": [
+   0.6193715282778548,
+   0.5248882546623704
+  ],
+  "mae_ci": [
+   -0.13813077675258476,
+   -0.055149936876374345
+  ],
+  "delta": {
+   "confirmadas": {
+    "change": 31,
+    "ci": [
+     18.0,
+     45.0
+    ]
+   },
+   "aciertos": {
+    "change": 33,
+    "ci": [
+     19.0,
+     47.0
+    ]
+   },
+   "rapidas": {
+    "change": -35,
+    "ci": [
+     -58.0,
+     -13.0
+    ]
+   },
+   "aciertos_rapidos": {
+    "change": -6,
+    "ci": [
+     -20.0,
+     8.024999999999636
+    ]
+   },
+   "negativas": {
+    "change": -10,
+    "ci": [
+     -16.0,
+     -4.0
+    ]
+   },
+   "prematuras": {
+    "change": -8,
+    "ci": [
+     -14.0,
+     -3.0
+    ]
+   }
+  },
+  "gained": 34,
+  "lost": 3,
+  "newfp": 0,
+  "avoided": 18
+ },
+ "mae_ci": [
+  -0.10713500418775915,
+  0.003769579513454036
+ ],
+ "meets": true,
+ "hit_gains": 40,
+ "hit_losses": 7,
+ "waiting": {
+  "n": 102,
+  "second": 102,
+  "extra": 3.1000000000000005,
+  "reasons": {
+   "posible pausa": 51,
+   "reposo frágil": 46,
+   "relojes discordantes": 5
+  },
+  "summary": {
+   "51": {
+    "n": 102,
+    "yes": 90,
+    "ok": 82,
+    "fp": 20,
+    "early": 8,
+    "silent": 0,
+    "hits": 30,
+    "mae": 1.0730044226968665,
+    "bias": -0.587524555010806,
+    "latency": 3.1945737747142258,
+    "errors3": 1,
+    "windows": {
+     "1": [
+      5,
+      0
+     ],
+     "3": [
+      38,
+      7
+     ],
+     "4.5": [
+      65,
+      22
+     ],
+     "5": [
+      69,
+      26
+     ],
+     "10": [
+      82,
+      30
+     ]
+    },
+    "neg_fp": 12
+   },
+   "relojes": {
+    "n": 102,
+    "yes": 90,
+    "ok": 82,
+    "fp": 20,
+    "early": 8,
+    "silent": 0,
+    "hits": 42,
+    "mae": 0.85726850813888,
+    "bias": -0.21932349406781643,
+    "latency": 3.1945737747142258,
+    "errors3": 2,
+    "windows": {
+     "1": [
+      5,
+      0
+     ],
+     "3": [
+      38,
+      14
+     ],
+     "4.5": [
+      65,
+      34
+     ],
+     "5": [
+      69,
+      37
+     ],
+     "10": [
+      82,
+      42
+     ]
+    },
+    "neg_fp": 12
+   },
+   "52": {
+    "n": 102,
+    "yes": 90,
+    "ok": 86,
+    "fp": 2,
+    "early": 0,
+    "silent": 14,
+    "hits": 42,
+    "mae": 0.8984886164100085,
+    "bias": -0.33757731877210784,
+    "latency": 6.0060299161937705,
+    "errors3": 3,
+    "windows": {
+     "1": [
+      0,
+      0
+     ],
+     "3": [
+      4,
+      0
+     ],
+     "4.5": [
+      19,
+      5
+     ],
+     "5": [
+      21,
+      6
+     ],
+     "10": [
+      86,
+      42
+     ]
+    },
+    "neg_fp": 2
+   }
+  }
+ },
+ "additions": {
+  "52": {
+   "n": 28,
+   "yes": 28,
+   "ok": 28,
+   "fp": 0,
+   "early": 0,
+   "silent": 0,
+   "hits": 14,
+   "mae": 0.6077349594028225,
+   "bias": 0.3113917647618672,
+   "latency": 5.238231925722096,
+   "errors3": 0,
+   "windows": {
+    "1": [
+     0,
+     0
+    ],
+    "3": [
+     1,
+     1
+    ],
+    "4.5": [
+     5,
+     2
+    ],
+    "5": [
+     13,
+     8
+    ],
+    "10": [
+     28,
+     14
+    ]
+   },
+   "neg_fp": 0
+  }
+ },
+ "branches": {
+  "directa": 229,
+  "abstención": 760,
+  "51": 1187,
+  "aplazada": 88,
+  "espera": 12,
+  "adicional": 28
+ },
+ "reasons": {
+  "veto de reposo": 76,
+  "huella inestable": 185,
+  "borde": 37,
+  "sin fecha": 214,
+  "comprobación anterior": 256,
+  "huella": 22,
+  "registro": 248,
+  "sin apoyo previo": 90,
+  "falta plazo o reposo": 4,
+  "saturación": 11,
+  "desacuerdo entre familias": 2,
+  "estado incompatible con el cierre": 3,
+  "sin confirmación tras esperar": 2,
+  "señal insuficiente": 5,
+  "fase no confirmada": 1
+ },
+ "confusion": {
+  "continua": {
+   "continua": 408,
+   "incierta": 150,
+   "reanuda": 13,
+   "sin cierre": 13,
+   "artefacto": 3
+  },
+  "reanuda": {
+   "incierta": 79,
+   "continua": 87,
+   "reanuda": 30,
+   "artefacto": 3,
+   "sin cierre": 2
+  },
+  "sin cierre": {
+   "continua": 102,
+   "incierta": 63,
+   "sin cierre": 27,
+   "artefacto": 3,
+   "reanuda": 2
+  },
+  "activa": {
+   "activa": 42,
+   "continua": 17,
+   "incierta": 27,
+   "artefacto": 1,
+   "reanuda": 1
+  },
+  "artefacto": {
+   "artefacto": 37,
+   "incierta": 13
+  }
+ },
+ "identical": {
+  "total": 192,
+  "long": 185,
+  "identical": 185,
+  "answers": 0,
+  "waits": 2,
+  "premature_pairs": [],
+  "separated": {
+   "51": 30,
+   "52": 41
+  },
+  "correct": {
+   "51": 3,
+   "52": 18
+  }
+ },
+ "location": {
+  "n": 2112,
+  "maps": 1073,
+  "anatomia": {
+   "near25": 225,
+   "always": 1073,
+   "med": {
+    "relative": 0.4003188182729002,
+    "drift": 0.03114213316367062,
+    "grid_drift": 0.03318448639882963,
+    "end": 0.40205534534433757,
+    "p95": 0.4206326434275183
+   },
+   "avg": {
+    "target": 0.9988388596338805,
+    "neighbor": 0.00015923959954983956,
+    "grid_half": 0.7262099294033459,
+    "center_half": 0.8033110643299914
+   }
+  },
+  "optico": {
+   "near25": 848,
+   "always": 1073,
+   "med": {
+    "relative": 0.13128317229995787,
+    "drift": 0.02867413361683367,
+    "grid_drift": 0.03063753734554293,
+    "end": 0.13073356581939163,
+    "p95": 0.14909975241678977
+   },
+   "avg": {
+    "target": 0.9976739970765226,
+    "neighbor": 2.8327247696286582e-05,
+    "grid_half": 0.953660534488371,
+    "center_half": 0.9783445413393532
+   }
+  },
+  "traslacion": 0.04356601802199594,
+  "ajuste": 0.9424581792875265,
+  "ocultas": 28,
+  "visibles": 93546
+ },
+ "closed_location": {
+  "n": 380,
+  "maps": 349,
+  "anatomia": {
+   "near25": 105,
+   "always": 349,
+   "med": {
+    "relative": 0.3267424020348725,
+    "drift": 0.0276848548778141,
+    "grid_drift": 0.02969255757068047,
+    "end": 0.33060003946533345,
+    "p95": 0.354740591488566
+   },
+   "avg": {
+    "target": 0.9996727826044762,
+    "neighbor": 0.0,
+    "grid_half": 0.834212069733832,
+    "center_half": 0.9128712286199704
+   }
+  },
+  "optico": {
+   "near25": 323,
+   "always": 349,
+   "med": {
+    "relative": 0.09247744385471855,
+    "drift": 0.026141425416047297,
+    "grid_drift": 0.02763617295423544,
+    "end": 0.09221346844234331,
+    "p95": 0.11247104625473267
+   },
+   "avg": {
+    "target": 0.9990246470950156,
+    "neighbor": 0.0,
+    "grid_half": 0.9892380112686512,
+    "center_half": 0.9959516304697064
+   }
+  },
+  "traslacion": 0.040385018295209206,
+  "ajuste": 0.9614177996451698,
+  "ocultas": 16,
+  "visibles": 26304
+ },
+ "confirmed": 383,
+ "delayed": 102,
+ "false_cases": [
+  {
+   "key": "e6bc935f7ff44e1e25fa8ed6",
+   "group": "parcial",
+   "prior": true,
+   "state": "continua",
+   "branch": "aplazada"
+  },
+  {
+   "key": "9c22e6165650f78b9a023012",
+   "group": "parcial",
+   "prior": true,
+   "state": "sin mapa",
+   "branch": "51"
+  },
+  {
+   "key": "b47667fd8a1d5c38e5812af9",
+   "group": "parcial",
+   "prior": true,
+   "state": "continua",
+   "branch": "aplazada"
+  }
+ ]
+}

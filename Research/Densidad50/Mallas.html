@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 50 · Medir con más puntos</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#142e3e;--muted:#506776;--paper:#fff;--bg:#f3f7f7;--green:#006e63;--accent:#007b6b;--wash:#eaf5f1;--pale:#e5ecef;--line:#d5e2e5;--warn:#ad451c;--soft:#eff4f7;background:var(--bg);color:var(--ink);margin:0;font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:18px 24px}
+header,.row,.between,.choices,.compare,.scale,.labels{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.between,.compare,.labels{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:18px;letter-spacing:-.3px}
+header svg{background:#006e63;border-radius:9px;padding:5px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(24px,3.1vw,35px);letter-spacing:-.04em;line-height:1.15}h2{font-size:17px;letter-spacing:-.02em}
+h3{font-size:14px;font-weight:600}
+header span,.chip{background:var(--wash);color:var(--green);padding:6px 10px;border-radius:7px;font-size:12px;letter-spacing:0;font-weight:600}
+.intro{margin:21px 0 16px}.intro p{margin-top:6px;font-size:14px;color:var(--muted)}
+input,button,select{font:inherit;color:inherit;accent-color:var(--green);cursor:pointer}
+select,button{font-weight:550;padding:9px 13px;background:var(--paper);border-radius:8px;border:1px solid #b5c9ce;font-size:14px;min-height:38px;max-width:100%}
+button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2aa89c;outline-offset:3px}
+#case{min-width:265px}section,details{padding:18px;border-radius:15px;background:var(--paper);border:1px solid var(--line)}
+main>div.grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:14px}
+.views{display:grid;grid-template-columns:34% minmax(0,1fr);gap:12px;margin:13px 0}
+canvas{display:block;width:100%;border-radius:10px;background:#182931}
+#film{aspect-ratio:9/16}#zoom{aspect-ratio:1.07}
+figcaption,.sub,small,footer{font-size:12px;color:var(--muted)}figcaption{margin-top:6px;text-align:center}
+.choices{background:var(--soft);border-radius:9px;padding:4px;gap:3px;flex-wrap:nowrap;margin-top:13px}
+.choices button{border:none;flex:1;padding:6px 5px;min-height:32px;font-size:13px;background:transparent}
+[aria-pressed="true"],#play{background:#006e63!important;color:white}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) 57px;gap:10px;align-items:center}
+.controls input{width:100%;margin:0}.controls button{min-width:96px}
+output{text-align:right;font-weight:600;white-space:nowrap}
+.labels{font-size:12px;margin:12px 0 0;color:var(--muted)}
+.labels b{color:var(--ink);font-size:14px}
+.scale{align-items:center;margin:16px 0 4px;justify-content:space-between}
+.scale span{color:var(--muted);font-size:12px}
+.line{display:grid;grid-template-columns:58px minmax(0,1fr) 74px;align-items:center;gap:10px;margin:0;padding:12px 8px;font-size:14px;border-radius:8px}
+.line.focus{background:var(--wash);color:var(--green);font-weight:650}
+.line strong{text-align:right}.track{height:10px;background:var(--pale);border-radius:3px}.track div{height:100%;background:#89aab7;border-radius:3px}
+.focus .track div{background:var(--accent)}.stat{background:var(--soft);border-radius:10px;margin-top:12px;padding:12px 14px;font-size:14px}
+#sample{margin-top:12px;font-size:13px;color:var(--muted)}
+.comparison{margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.compare{margin-top:13px}.compare>div{flex:1;min-width:78px}
+.compare b{font-size:20px;display:block}label{font-size:13px;color:var(--muted)}
+.good{color:var(--green)}.bad{color:var(--warn)}
+.note{border-left:3px solid var(--green);padding-left:18px;align-self:center}
+.note p{font-size:14px;margin-top:5px}
+details{font-size:14px}details p{margin:10px 0;color:var(--muted)}summary{cursor:pointer;font-weight:600}
+footer{padding:14px 1px}#cohort{font-size:13px;padding:7px 9px}#cadence button{white-space:nowrap}
+@media(max-width:920px){main{padding:15px}section{padding:13px}.views{align-items:center}#cohort{width:100%}.line{padding:9px 5px}.compare{gap:6px}.compare b{font-size:17px}}
+@media(max-width:740px){main{padding:12px}main>div.grid,.comparison{grid-template-columns:1fr}.views{align-items:start}.comparison{gap:14px}.note{padding-left:12px}.intro{margin-top:14px}#case{width:100%;min-width:0}.choices button{padding:5px 2px}.choices{gap:2px}.line{padding:10px 6px}header span{font-size:11px}header{font-size:16px}.controls{gap:8px}.controls button{font-size:13px;min-width:78px;padding:7px 9px}h2{font-size:16px}.labels{justify-content:center}.compare b{font-size:16px}.compare>div{min-width:69px}label{font-size:12px}#cadence button{font-size:12px}}
+@media(prefers-color-scheme:dark){body{--paper:#142631;--ink:#e5f2f4;--muted:#b8ccd5;--bg:#0d1c25;--line:#354c59;--soft:#1d3442;--green:#70ded0;--wash:#123c3a;--warn:#ffae86;--accent:#35b9a6;--pale:#263e4c}select,button{border-color:var(--line)}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="row"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 C12 18 8 6 17 6 H21" stroke="white" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>Capilar 50</b><span>Laboratorio · Simulación</span></header>
+<div class="between intro"><div><h1>¿Cuánta información añade cada punto?</h1><p>Cambia la malla sobre el mismo tejido y compara el error de los relojes.</p></div>
+<select id="case" aria-label="Elegir toma"></select></div>
+<div class="grid">
+<section>
+<div class="between"><h2>Zona de medición</h2><span id="resolution" class="chip"></span></div>
+<div id="sizes" class="choices" role="group" aria-label="Puntos por malla"></div>
+<div class="views">
+<figure><canvas id="film" width="450" height="800" aria-label="Video con pulpejo en verde y referencias en amarillo"></canvas><figcaption>153 referencias en amarillo</figcaption></figure>
+<figure><canvas id="zoom" width="642" height="600" aria-label="Ampliación del pulpejo y sus posiciones de lectura"></canvas><figcaption id="explain"></figcaption></figure>
+</div>
+<div class="controls"><button id="play">Reproducir</button><input id="time" type="range" min="0" aria-label="Cuadro observado"><output id="at"></output></div>
+<div class="labels"><span id="meta"></span><label><input id="show" type="checkbox" checked> Mostrar puntos</label></div>
+<video id="video" playsinline muted preload="auto" hidden></video>
+</section>
+<section>
+<div class="between"><h2>Error medio del reloj</h2><select id="cohort" aria-label="Cohorte analizada">
+<option value="todos">Todos los cruces</option><option value="sin_reflejo">Sin reflejo añadido</option><option value="reflejo">Con reflejo</option>
+<option value="108">108 px de ancho</option><option value="144">144 px de ancho</option><option value="216">216 px de ancho</option>
+</select></div>
+<div id="cadence" class="choices" role="group" aria-label="Frecuencia temporal"></div>
+<div class="scale"><h3>Posiciones</h3><span>Menos segundos es mejor</span></div>
+<div id="bars"></div>
+<div class="stat" id="summary"></div>
+<p id="sample">Las sondas estiman un tiempo en todos los cruces con mapa, incluso si el lector se habría abstenido. La escala parte de cero. Esta prueba aísla el efecto del muestreo.</p>
+</section>
+</div>
+<section class="comparison">
+<div><h2>Decisión del lector en esta toma</h2><div class="compare" id="values"></div></div>
+<div class="note"><h3 id="title"></h3><p id="note"></p></div>
+</section>
+<details><summary>Cómo se hizo la comparación</summary>
+<p>En 144 manos simuladas se generaron 1.152 videos. En 720 hubo un cruce y en 634 de ellos hubo mapa apto para estas sondas. Las 15 se entrenaron por separado con los mismos datos de otras manos. El grupo de la derecha es independiente del ejemplo seleccionado.</p>
+<p>La cámara y la trayectoria se mantienen fijas al cambiar de malla. El recuento de píxeles usa la posición más cercana a cada punto. La lectura real interpola los colores y puede mezclar píxeles vecinos. Los puntos sobre el video se dibujan solo en cuadros admitidos. El reloj comienza al iniciarse la retirada del operador.</p>
+<p>El lector 50 conserva la respuesta disponible de 49 y ensaya un consenso entre seis relojes en casos ambiguos. Sus decisiones no cambian al mover los controles de este gráfico. Añadió 19 mediciones, 13 de ellas con error absoluto inferior a 0,50 s. Los seis errores nuevos ocurrieron aun con relojes que coincidían entre sí. Ambos lectores emitieron los mismos dos falsos positivos.</p>
+</details>
+<footer class="between"><span>Ocho ejemplos ilustrativos · Datos de los primeros 10 s</span><span>Investigación sin validación clínica</span></footer>
+</main>
+<script>
+const {cases,stats}=/*DATOS*/;
+const $=k=>document.getElementById(k),v=$('video'),fmt=(n,k=2)=>n.toFixed(k).replace('.',','),sec=n=>fmt(n)+' s';
+const sides=[3,5,9,17,33],counts=['9','25','81','289','1.089'],sample=()=>cases[+$('case').value];
+let density=3,rate=2,timer=0;
+function graph(){
+ const d=stats[$('cohort').value],i=rate*5+density;
+ $('bars').innerHTML=counts.map((n,j)=>{
+  let val=d.mae[5*rate+j];
+  return '<div class="line '+(j===density?'focus':'')+'"><span>'+n+'</span><div class="track"><div style="width:'+val*50+'%"></div></div><strong>'+fmt(val,3)+' s</strong></div>';
+ }).join('');
+ $('summary').innerHTML='Con <b>'+counts[density]+' posiciones</b>, el error fue menor de 0,50 s en <b>'+d.hits[i]+' de '+d.n+'</b> cruces con mapa.';
+}
+function draw(){
+ if(v.readyState<2||v.seeking)return;
+ const c=sample(),[t,dx,dy]=c.offset[+$('time').value],w=v.videoWidth,h=v.videoHeight;
+ const pos=([x,y])=>[(x+dx+.5)*w/90,(y+dy+.5)*h/160];
+ const [cx,cy]=pos(c.points[544]),[ax,ay]=pos(c.points[0]),[bx,by]=pos(c.points[32]);
+ const width=1.43*Math.hypot(bx-ax,by-ay),height=width/1.07;
+ const indices=[],step=32/(sides[density]-1),pixels=new Set();
+ for(let y=0;y<=32;y+=step)for(let x=0;x<=32;x+=step){
+  let j=33*y+x;indices.push(j);
+  const [xx,yy]=pos(c.points[j]);pixels.add(Math.floor(xx)+w*Math.floor(yy));
+ }
+ $('explain').textContent=counts[density]+' posiciones · '+pixels.size.toLocaleString('es-CL')+' píxeles distintos';
+ for(const id of ['film','zoom']){
+  const canvas=$(id),ctx=canvas.getContext('2d'),wide=id==='film';
+  const x0=wide?0:cx-width/2,y0=wide?0:cy-height/2;
+  const sx=canvas.width/(wide?w:width),sy=canvas.height/(wide?h:height);
+  ctx.imageSmoothingEnabled=wide;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(v,-x0*sx,-y0*sy,w*sx,h*sy);
+  if(!$('show').checked)continue;
+  const mark=(j,r,col)=>{
+   let [x,y]=pos(c.points[j]);
+   ctx.beginPath();ctx.arc((x-x0)*sx,(y-y0)*sy,r,0,Math.PI*2);
+   ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(4,39,45,.8)';ctx.lineWidth=wide?.7:1.3;ctx.stroke();
+  };
+  if(wide)for(let j=1089;j<1242;j++)mark(j,2.35,'#ffdf84');
+  for(const j of indices)mark(j,wide?Math.min(3.3,27/sides[density]):Math.min(8,93/sides[density]),'#81ffde');
+ }
+}
+function seek(){
+ const c=sample(),t=c.offset[+$('time').value][0];
+ $('at').textContent=sec(t);
+ if(v.readyState>=1&&Math.abs(v.currentTime-t-c.start)>.001)v.currentTime=t+c.start;
+ else draw();
+}
+function stop(){clearInterval(timer);timer=0;$('play').textContent='Reproducir'}
+function change(){
+ stop();const c=sample();
+ $('time').max=c.offset.length-1;$('time').value=Math.floor(c.offset.length*.24);
+ $('resolution').textContent=c.width+' px de ancho';
+ $('meta').textContent='Mano '+c.id+' · '+c.fps+' fps · '+(c.glove?'Con':'Sin')+' guante';
+ $('values').innerHTML=['T90 simulado','Capilar 50','Error'].map((t,i)=>'<div><label>'+t+'</label><b class="'+(i===2?(c.fp||c.error>=.5?'bad':'good'):'')+'">'+[c.t?fmt(c.t,3)+' s':'Sin cruce',fmt(c.time,3)+' s',c.fp?'Falso':fmt(c.error,3)+' s'][i]+'</b></div>').join('');
+ $('title').textContent=c.fp?'Falso positivo heredado':c.error>=.5?'Los seis relojes se equivocaron':'Medición recuperada';
+ $('note').textContent=c.fp?'El tejido quedó al 89 %. Los dos motores dieron una cifra.':c.error>=.5?'La estimación quedó '+fmt(c.error,3)+' s'+(c.time<c.t?' antes':' después')+' del cruce real simulado. Cambiar de malla no resolvió el sesgo compartido.':'Capilar 49 se abstuvo. La comparación entre seis relojes dio una cifra dentro del margen de error en esta toma.';
+ v.onloadedmetadata=seek;v.onseeked=draw;v.onloadeddata=draw;v.src=c.src;
+}
+function buttons(id,names,active){
+ $(id).innerHTML=names.map((n,i)=>'<button aria-pressed="'+(i===active)+'">'+n+'</button>').join('');
+ $(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+  if(id==='sizes')density=i;else rate=i;
+  $(id).querySelectorAll('button').forEach((u,j)=>u.setAttribute('aria-pressed',i===j));graph();draw();
+ });
+}
+buttons('sizes',sides.map(n=>n+' × '+n),density);buttons('cadence',['31 tiempos','91 tiempos','Todos los cuadros'],rate);
+$('case').innerHTML=cases.map((c,i)=>'<option value="'+i+'">0'+(i+1)+' · '+c.title+'</option>').join('');
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(+$('time').value>=+$('time').max)$('time').value=0;
+ const c=sample(),t0=performance.now(),t1=c.offset[+$('time').value][0];
+ $('play').textContent='Pausar';
+ timer=setInterval(()=>{const t=t1+(performance.now()-t0)/1000;
+ $('time').value=Math.max(0,c.offset.findLastIndex(p=>p[0]<=t));seek();if(+$('time').value===+$('time').max)stop()},85);
+};
+$('time').oninput=()=>{stop();seek()};$('case').onchange=change;$('show').onchange=draw;$('cohort').onchange=graph;
+change();graph();
+</script>
+</body></html>
