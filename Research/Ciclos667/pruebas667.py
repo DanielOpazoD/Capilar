@@ -4,6 +4,7 @@ import numpy as np
 import torch
 
 import evaluar671 as ev
+import inferir674
 from banco671 import SPLITS, jobs
 from factorial667 import render
 from red669 import Clock, maps, objective
@@ -58,8 +59,8 @@ class Factorial(unittest.TestCase):
     def test_individual(self):
         z, q, pos, _t, _y = self.data
         nets = [Clock(i % 2).eval() for i in range(4)]
-        a = ev.infer(nets, z[:8], q[:8], pos[:8])
-        b = ev.infer(nets, z[3:4], q[3:4], pos[3:4])
+        a = inferir674.infer(nets, z[:8], q[:8], pos[:8])
+        b = inferir674.infer(nets, z[3:4], q[3:4], pos[3:4])
         for u, v in zip(a, b, strict=True):
             np.testing.assert_allclose(u[3], v[0], atol=1e-5)
 
@@ -89,7 +90,7 @@ class Factorial(unittest.TestCase):
     def test_point(self):
         p = np.zeros((1, 102))
         p[0, [75, 79, 80, 101]] = [0.1, 0.3, 0.2, 0.4]
-        time, score = ev.point(p)
+        time, score = inferir674.point(p)
         self.assertEqual(time[0], 8)
         self.assertAlmostEqual(score[0], 0.4)
 

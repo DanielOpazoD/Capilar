@@ -8,8 +8,8 @@ from lector665 import analyze as original
 from pruebas_selector607 import CAMERA
 
 from arbol674 import correct
-from examen674 import HERE, predict, setup
 from factorial667 import render
+from inferir674 import HERE, predict, setup
 from lector674 import adjust, analyze
 from reserva674 import assemble
 

@@ -9,7 +9,7 @@ import torch
 
 from banco671 import WORK
 from evaluar671 import good
-from examen674 import predict
+from inferir674 import predict
 from lector674 import adjust, runtime
 from reloj673 import interval
 from reserva674 import jobs

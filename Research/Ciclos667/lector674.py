@@ -10,7 +10,7 @@ import lector665
 import numpy as np
 from medicion601 import NEAR
 
-from examen674 import predict, setup
+from inferir674 import predict, setup
 
 runtime = lru_cache(maxsize=1)(setup)
 

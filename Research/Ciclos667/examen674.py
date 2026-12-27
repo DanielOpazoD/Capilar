@@ -1,39 +1,15 @@
 """Aplicación ciega del corrector preseleccionado y remuestreo por familia."""
 
 import json
-from pathlib import Path
 
 import numpy as np
 import torch
 
-from arbol674 import correct
 from banco671 import WORK
-from evaluar671 import infer, scores, table, weights
+from evaluar671 import scores, table
+from inferir674 import predict, setup
 from reloj673 import interval
 from reserva674 import jobs
-
-HERE = Path(__file__).resolve().parent
-
-
-def setup():
-    spec = json.loads((HERE / "Reloj674.json").read_bytes())
-    with np.load(HERE / "Bosque674.npz", allow_pickle=False) as d:
-        params = {k: d[k] for k in d.files}
-    return weights(HERE / "nube/pesos"), spec, params
-
-
-def predict(runtime, z, q, pos, old):
-    nets, card, params = runtime
-    ix = np.flatnonzero(np.isfinite(old))
-    new = old.copy()
-    if len(ix):
-        _, p = infer(nets, z[ix], q[ix], pos[ix])
-        new[ix] = correct(old[ix], p, card, params)
-    if not np.array_equal(np.isfinite(old), np.isfinite(new)):
-        raise ValueError("Cambió una decisión de admisión")
-    if np.any((new[ix] <= 0) | (new[ix] > 8) | (abs(new[ix] - old[ix]) > 0.250001)):
-        raise ValueError("Corrección fuera de rango")
-    return new
 
 
 def examine():

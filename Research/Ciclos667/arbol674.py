@@ -2,7 +2,27 @@
 
 import numpy as np
 
-from reloj673 import apply, features
+
+def features(old, pred, model):
+    t = (old - 5.0) / 3
+    basis = [t, t * t, np.maximum(t - 0.5, 0), np.maximum(t - 0.82, 0)]
+    if model == "mapas":
+        for j in (0, 1):
+            value, score = pred[:, j].T
+            delta = np.clip(value - old, -0.75, 0.75)
+            basis.extend([delta, score, delta * score, delta * t])
+    return np.column_stack(basis)
+
+
+def apply(old, pred, card):
+    if card["model"] == "663C":
+        return old.copy()
+    use = np.isfinite(old) & np.isfinite(pred).all((1, 2))
+    x = features(old[use], pred[use], card["model"])
+    change = np.clip(card["bias"] + x @ np.array(card["coeff"]), -0.25, 0.25)
+    result = old.copy()
+    result[use] = np.clip(old[use] + change, 0.001, 8.0)
+    return result
 
 
 def inputs(old, pred):
