@@ -1,0 +1,180 @@
+{
+  "igualSeleccionYVetos": true,
+  "series": {
+    "g652base": {
+      "n": 1229,
+      "conCifra": 883,
+      "lectores": {
+        "641S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 1.5453263548792506e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 2.059468720208053e-07
+        },
+        "648S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 1.3600562134286065e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.8605624119313575e-07
+        }
+      }
+    },
+    "g652tono": {
+      "n": 1308,
+      "conCifra": 966,
+      "lectores": {
+        "641S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 2.5080941545851942e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 2.1054559197914956e-07
+        },
+        "648S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 0.001419388382527309,
+          "alertasNumericas": 1,
+          "maeDesviacion": 1.6535839077004396e-06
+        }
+      }
+    },
+    "g652deriva": {
+      "n": 708,
+      "conCifra": 271,
+      "lectores": {
+        "641S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 3.005726130211883e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 2.2181483816608786e-07
+        },
+        "648S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 2.233750509006427e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.9254048254404895e-07
+        }
+      }
+    },
+    "h652base": {
+      "n": 1203,
+      "conCifra": 869,
+      "lectores": {
+        "641S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 2.4330317351939357e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 2.025494693449156e-07
+        },
+        "648S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 1.6509253972785132e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.8117546315596536e-07
+        }
+      }
+    },
+    "h652tono": {
+      "n": 1298,
+      "conCifra": 966,
+      "lectores": {
+        "641S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 2.509368242087362e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.971081063899849e-07
+        },
+        "648S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 1.6503713569093748e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.7890164639681276e-07
+        }
+      }
+    },
+    "h652deriva": {
+      "n": 686,
+      "conCifra": 248,
+      "lectores": {
+        "641S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 2.997397672288571e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 2.1477016578270408e-07
+        },
+        "648S": {
+          "cambiosAdmision": 0,
+          "cambiosAcierto": 0,
+          "difMax": 2.997397672288571e-06,
+          "alertasNumericas": 0,
+          "maeDesviacion": 1.8711021796116095e-07
+        }
+      }
+    }
+  },
+  "decisionCPU": {
+    "lector": "648S",
+    "elegibles": {
+      "641S": true,
+      "648S": true
+    },
+    "balance": {
+      "641S": 24.91861979166666,
+      "648S": 26.879882812499996
+    },
+    "cambioErrorComun": {
+      "641S": 0.0,
+      "648S": -0.0017036517800556271
+    },
+    "vetos": {
+      "641S": [],
+      "648S": []
+    },
+    "deltaU2IC95": {
+      "641S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "648S": [
+        1.9612630208333357,
+        1.627604166666667,
+        2.303059895833333
+      ]
+    },
+    "balanceGeneral": {
+      "641S": 39.22164351851852,
+      "648S": 39.43865740740741
+    },
+    "deltaCifrasGeneral": {
+      "641S": 0,
+      "648S": 8
+    },
+    "deltaAciertosGeneral": {
+      "641S": 0,
+      "648S": 9
+    },
+    "deltaU2GeneralIC95": {
+      "641S": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "648S": [
+        0.21701388888889284,
+        0.0,
+        0.4774305555555556
+      ]
+    }
+  }
+}
