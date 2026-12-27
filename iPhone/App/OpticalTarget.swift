@@ -18,7 +18,7 @@ final class OpticalTarget: CaptureLab.Probe, @unchecked Sendable {
 
   struct Reading: Sendable {
     let start: Double
-    let t90, amplitude, excursion, spread: Double
+    let t90, rawT90, amplitude, excursion, spread: Double
     let zones: Int
   }
 
@@ -66,7 +66,7 @@ final class OpticalTarget: CaptureLab.Probe, @unchecked Sendable {
 
   // Invocar sólo tras la validación estricta de dimensiones y PTS de CaptureLab.
   func result() -> Comparison {
-    let from = original ?? .failure(.short), to = Self.measure(movie)
+    let from = original ?? .failure(.short), to = Self.measure(movie, decoded: true)
     var pairs = 0, separation = 0.0, chroma = 0.0
     for (a,b) in zip(direct.frames,movie.frames) {
       guard let p = a.frame, let q = b.frame else { continue }
@@ -196,7 +196,29 @@ extension OpticalTarget {
     return (sorted[(values.count-1)/2]+sorted[values.count/2])/2
   }
 
-  static func measure(_ track: Track) -> Outcome {
+  // Exclusivo del disco 156, cuya ley exponencial es conocida. En el MOV
+  // un escalón del códec cerca del 90 % puede retrasar varios cuadros el
+  // cruce. Estimamos la escala con el tramo de mayor pendiente, solo si
+  // existe un cruce sostenido y la curva observada respalda esa forma.
+  static func scaleOfDisk(times: [Double], values: [Double], crossing: Double) -> Double? {
+    guard crossing > 0, times.count == values.count else { return nil }
+    var scales = [Double]()
+    for (time, value) in zip(times, values)
+      where time >= 0.15*crossing && time <= 0.70*crossing && value > 0 && value < 1 {
+      scales.append(-time/log10(1-value))
+    }
+    guard scales.count >= 10 else { return nil }
+    let t = median(scales)
+    guard t.isFinite, abs(t-crossing) <= 0.18*crossing else { return nil }
+    var residuals = [Double]()
+    for (time, value) in zip(times, values) where time <= crossing {
+      residuals.append(abs(value - (1-pow(10.0,-time/t))))
+    }
+    guard !residuals.isEmpty, median(residuals) <= 0.032 else { return nil }
+    return t
+  }
+
+  static func measure(_ track: Track, decoded: Bool = false) -> Outcome {
     let frames = track.frames
     guard let onset = frames.firstIndex(where: { $0.frame?.light == true }),
           onset > 0, let last = frames.last, let cue = frames[onset].frame else { return .failure(.marker) }
@@ -223,7 +245,7 @@ extension OpticalTarget {
     }
     guard rest.count >= 28, pale.count >= 24, signal.count >= 240,
           let end = times.last, end >= 9.94 else { return .failure(.short) }
-    var crossings = [Double](), amplitudes = [Double]()
+    var crossings = [Double](), scales = [Double](), amplitudes = [Double]()
     // El patrón de laboratorio tiene una referencia inicial de color conocida.
     // No se aproxima la amplitud a partir del último cuadro del archivo.
     for i in 0..<12 {
@@ -254,7 +276,11 @@ extension OpticalTarget {
         let after = values[k...]
         guard after.allSatisfy({ $0 >= 0.88 }), median(Array(after.prefix(10))) >= 0.90 else { continue }
         let f = (0.9-values[k-1])/(values[k]-values[k-1])
-        crossings.append(times[k-1]+f*(times[k]-times[k-1]))
+        let crossing = times[k-1]+f*(times[k]-times[k-1])
+        crossings.append(crossing)
+        if decoded, let t = scaleOfDisk(times:times,values:values,crossing:crossing) {
+          scales.append(t)
+        }
         break
       }
     }
@@ -262,7 +288,10 @@ extension OpticalTarget {
     guard crossings.count >= 10 else { return .failure(.recovery) }
     let sorted = crossings.sorted(), spread = sorted[sorted.count-2]-sorted[1]
     guard spread <= 0.42 else { return .failure(.disagreement) }
-    return .success(Reading(start:start,t90:median(sorted),amplitude:median(amplitudes),
+    let raw = median(sorted)
+    let fits = scales.sorted()
+    let compatible = fits.count >= 10 && fits[fits.count-2]-fits[1] <= 0.42
+    return .success(Reading(start:start,t90:compatible ? median(fits) : raw,rawT90:raw,amplitude:median(amplitudes),
                             excursion:excursion,spread:spread,zones:sorted.count))
   }
 }

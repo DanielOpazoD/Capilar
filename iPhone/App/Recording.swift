@@ -841,6 +841,16 @@ struct RecordingView: View {
           Text("Solo para el disco de prueba. El punto central marca el inicio. No mide el relleno capilar.").font(.callout)
           timingResult("Antes de comprimir",timing.direct)
           timingResult("Después de leer el MOV",timing.movie)
+          if case .success(let mov) = timing.movie, mov.t90 != mov.rawT90 {
+            LabeledContent("Cruce MOV sin ajuste",value:number(mov.rawT90)+" s")
+            Text("El tiempo ajustado usa la curva exponencial del disco.").font(.footnote)
+            if case .success(let direct) = timing.direct, timing.difference != nil {
+              LabeledContent("Diferencia sin ajuste",value:number(mov.rawT90-direct.t90)+" s")
+              if abs(mov.rawT90-direct.t90) >= 0.5 {
+                Text("El MOV desplazó el cruce al menos 0,5 s.").foregroundStyle(.yellow)
+              }
+            }
+          }
           if let delta = timing.difference {
             LabeledContent("MOV menos directo",value:number(delta) + " s").bold()
           } else {

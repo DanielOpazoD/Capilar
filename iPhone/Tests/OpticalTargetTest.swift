@@ -43,6 +43,15 @@ enum OpticalChecks {
       let value = try series(t).get()
       guard abs(value.t90-t) < 0.003, abs(value.start-onset) < 0.001 else { throw Failure.precision }
     }
+    // Dos niveles de contraste perdidos en la cola pueden demorar el cruce
+    // sin alterar el resto de la curva exponencial del disco.
+    let ts = (0...300).map { Double($0)/30 }
+    let ys = ts.map { fraction($0,6,.valid) - ($0 > 5 ? 0.02 : 0.0) }
+    guard let fit = OpticalTarget.scaleOfDisk(times:ts,values:ys,crossing:6.58),
+          abs(fit-6)<0.001,
+          OpticalTarget.scaleOfDisk(times:ts,values:ys,crossing:9) == nil,
+          OpticalTarget.scaleOfDisk(times:ts,values:ts.map { min($0/6,1) },crossing:5.4) == nil
+    else { throw Failure.precision }
     let delayed = try series(2,lag:0.4).get()
     guard abs(delayed.t90-2.4)<0.003 else { throw Failure.precision }
     let controls: [(Control,OpticalTarget.Rejection)] = [
@@ -163,7 +172,8 @@ enum OpticalChecks {
     guard report.total == 412 else { throw Failure.result }
     if control == .valid {
       let a = try report.direct.get(), b = try report.movie.get()
-      guard let rendered, abs(a.t90-rendered)<0.034,
+      print("Cruce MOV observado",b.rawT90,"estimación del patrón",b.t90)
+      guard let rendered, a.t90 == a.rawT90, abs(a.t90-rendered)<0.034,
             abs(a.t90-t90)<0.5, abs(b.t90-t90)<0.5, report.difference != nil,
             report.paired == 412, !moving || a.excursion > Double(h)*0.08 else { throw Failure.precision }
     } else {
