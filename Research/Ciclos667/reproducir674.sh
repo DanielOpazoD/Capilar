@@ -33,5 +33,7 @@ done
 bash reproducir674.sh --examen
 "$P" -Bu replica674.py
 "$P" -Bu auditar674.py
+"$P" -Bu deriva675.py
+"$P" -Bu escala675.py
 "$P" -Bu verificar674.py
 pruebas_674
