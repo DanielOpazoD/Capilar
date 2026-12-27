@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**636** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**641S** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -54,6 +54,12 @@ Se elige [629 para Directa 570](../Ciclos623/README.md). Tras el falso positivo 
 ## Decisión tras 630–636
 
 Tras [descartar 633A en confirmación](../Ciclos630/Notas635.md), se evaluó una regla de corroboración fijada en un nuevo ciclo. **636** obtuvo el mejor balance en [dos réplicas nuevas](../Ciclos630/README.md) y no incorporó falsos positivos ni anticipaciones en ninguna de las seis comparaciones. Frente a 629, hubo 53, 44 y 23 aciertos netos más en las tres exposiciones de las mismas 4.096 familias. Con deriva cromática el error común bajó de 0,1412 a 0,1181 s. El beneficio de cobertura se concentró en escenas con mezcla de luces. En el tramo de 7,5 a 8 s con ajuste de cámara se perdieron cinco aciertos. No se probó una cámara física nueva. El lector de dos luces moduladas sigue siendo 588B.
+
+## Decisión tras 637–643
+
+Se adopta [641S para Directa 570](../Ciclos637/README.md). Se compararon seis alternativas con 636 en dos réplicas. Las tres que superaron la selección repitieron la prueba en otras dos réplicas, manteniendo el orden original. 641S encabezó ambas etapas. El lector solo puede informar T90 hasta 8 s desde la retirada indicada. Las tres redes extendidas estudian también los dos segundos posteriores para reconocer cruces tardíos.
+
+En la confirmación se añadieron 70 cifras y se retiraron 15, incluidas 14 correctas. No hubo falsos positivos ni anticipaciones nuevos en las condiciones simuladas. Con deriva la cobertura siguió siendo baja. La mejora se concentró en familias con dos fuentes de iluminación ambiental. En la prueba del extractor Swift se conservó la cobertura, hubo una falsa alarma menos y el error medio aumentó unos 4 ms. [Balance por duración, cámara y origen](../Ciclos637/Balance643.csv).
 
 ## Ejecución
 

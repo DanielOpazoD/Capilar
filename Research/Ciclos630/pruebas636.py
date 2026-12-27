@@ -3,12 +3,14 @@
 import csv
 import itertools
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
-from pruebas_selector607 import CAMERA, call
+from pruebas_selector607 import CAMERA
 
 import decision636
 import lector636
@@ -53,10 +55,24 @@ class Consenso(unittest.TestCase):
         with self.assertRaises(ValueError):
             lector636.analyze({}, 0, "633B")
 
-    def test_selector(self):
+    def test_cli_archivada(self):
         with tempfile.TemporaryDirectory() as d:
             comp = Path(d) / "componentes.csv"
-            proc = call(CAMERA, "--retirada-us", 4000000, "--guardar-componentes", comp)
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    lector636.__file__,
+                    str(CAMERA),
+                    "--retirada-us",
+                    "4000000",
+                    "--guardar-componentes",
+                    str(comp),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
             self.assertEqual(proc.returncode, 0, proc.stderr)
             info = json.loads(proc.stdout)
             self.assertEqual(info["lector"], lector636.CURRENT)
