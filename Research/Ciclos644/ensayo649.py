@@ -65,6 +65,12 @@ def read_individual(z, q, pos, *, stage=649):
     return out
 
 
+def swift_metrics(stage):
+    if stage not in (649, 651):
+        raise ValueError("Prueba de transferencia desconocida")
+    return WORK / f"MetricasSwift{stage}.json"
+
+
 def swift_checks(stage=649):
     """Las decisiones se calculan en CPU sin la información de la escena."""
     engine = rule(stage)
@@ -73,6 +79,8 @@ def swift_checks(stage=649):
         obs = [source[k] for k in ("z", "q", "pos")]
     results = [read_individual(*args, stage=stage) for args in zip(*obs, strict=True)]
     meta = json.loads((WORK / f"{NAME}.json").read_bytes())
+    if not isinstance(meta, list) or len(meta) != len(results):
+        raise ValueError("Faltan referencias de la extracción Swift")
     readings = {k: np.array([d[k] for d in results]) for k in engine.MODES}
     data = {}
     for key, t in readings.items():
@@ -96,7 +104,7 @@ def swift_checks(stage=649):
                     *(v if np.isfinite(v) else None for v in d.values()),
                 ]
             )
-    (WORK / f"Swift{stage}.json").write_text(
+    swift_metrics(stage).write_text(
         json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
     )
     return data

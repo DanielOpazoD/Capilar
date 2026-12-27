@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capilar · Qué ve la cámara</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#173346;font:16px/1.46 system-ui,sans-serif}
+main{width:min(1130px,95%);margin:auto;padding:22px 0 40px}
+header,.row,.range,.key{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #c5d6d8;padding-bottom:16px;color:#44606b;font-size:14px}
+header strong{color:#00675c;font-weight:800}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.1px;margin:22px 0 4px;line-height:1.15}
+p{margin:6px 0 15px}h2{font-size:17px;margin:0 0 5px}small{color:#49636e;display:block;font-size:13px}
+select,button{border:1px solid #afc7cb;padding:10px 12px;font:inherit;font-size:14px;background:white;color:#173346;border-radius:9px;font-weight:600;max-width:100%}button{cursor:pointer}button:hover{background:#eef7f4}
+.box{border:1px solid #d2dfe0;background:white;border-radius:16px;margin-top:17px;padding:20px}
+.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.key{font-size:14px;font-weight:650;gap:18px;justify-content:start}.a{color:#006f66}.b{color:#ae4409}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+article{background:#f6f9fa;padding:14px 12px 9px;border-radius:11px}article b{font:650 19px system-ui;font-variant-numeric:tabular-nums}
+svg{width:100%;display:block;margin:4px 0}svg text{font:12px system-ui;fill:#48626f}
+input{flex:1;accent-color:#007267;min-width:100px;cursor:pointer}.range{margin-top:19px}
+output{font-weight:750;font-variant-numeric:tabular-nums;color:#00675c;min-width:58px}
+#message{background:#e5f3ef;padding:12px 16px;border-left:3px solid #037567;border-radius:4px;font-size:15px;margin:15px 0 0}
+table{border-collapse:collapse;font-size:15px;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 6px;border-bottom:1px solid #dce6e7}th:first-child,td:first-child{text-align:left}td.bad{color:#aa3705;background:#fff1e6;font-weight:700}td.good{color:#00675c;font-weight:700}
+.scroll{overflow-x:auto;margin-bottom:12px}#meta{font-size:13px;color:#4a6975}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.controls{align-items:start}.box{padding:13px}article{display:grid;grid-template-columns:1fr 1.4fr;align-items:center;gap:6px}.value{display:block;margin-top:5px}article b{font-size:16px}article h2{font-size:15px}.range{background:#fff;padding:3px 0;gap:8px}svg text{font-size:15px}small{font-size:12px}body{font-size:14px}}
+@media(max-width:460px){.key{font-size:12px;gap:8px}main{width:96%}.box{padding:10px}article{grid-template-columns:1fr 1.6fr;padding:8px 5px}svg text{font-size:16px}.range{display:grid;grid-template-columns:1fr auto 1fr 1fr}.range input{grid-row:2;grid-column:1/-1;width:100%}.range button{padding:8px 5px;font-size:12px}.range label{font-size:13px;white-space:nowrap}td,th{font-size:13px}.key span{display:block}}
+</style>
+<main>
+<header><strong>Capilar · Auditoría 649–650</strong><span>Simulación · Lectura de un video a la vez</span></header>
+<h1>¿Cuándo engaña el color?</h1>
+<p>Dos escenas comparten el inicio. En una, parte del color que vuelve al pulpejo se debe a la luz. Compara lo que ocurrió con lo que dedujo la red.</p>
+<div class="controls"><select id="scene" aria-label="Par de demostración"></select><span id="meta"></span></div>
+<section class="box">
+<div class="row">
+<div class="key"><span class="a">━━ &nbsp;Recuperación completa</span><span class="b">┄┄ &nbsp;Parcial con cambio de luz</span></div>
+<small>El 90 % se refiere al tejido simulado.</small></div>
+<div class="grid" id="graphs"></div>
+<div class="range"><label for="cursor">Tras la retirada</label><output id="when"></output><input aria-label="Tiempo tras la retirada" id="cursor" type="range" min="0" max="100" step="1"><button id="focus">Ir al cruce</button><button id="end">Ver final</button></div>
+<p id="message"></p>
+</section>
+<section class="box">
+<h2>¿Qué tiempo informó cada lector?</h2>
+<small>El cursor solo permite explorar la señal. Cada decisión utilizó los 10 segundos completos de esa escena.</small>
+<div class="scroll"><table>
+<thead><tr><th>Lectura</th><th class="a">Completa</th><th class="b">Parcial</th></tr></thead>
+<tbody id="times"></tbody></table></div>
+<p id="why"></p>
+<small>Tres ejemplos elegidos para mostrar aciertos y fallos. El porcentaje estimado es una salida intermedia de las redes 645. Los lectores combinan más señales para fechar o descartar un T90. Sin validación clínica.</small>
+</section>
+</main>
+<script>
+const cases=__SCENES__;
+const el=id=>document.getElementById(id);
+const fmt=(a,d=2)=>Number(a).toFixed(d).replace('.',',');
+const stamp=t=>t===null?'Sin cifra':fmt(t)+' s';
+const defs=[['true','Tejido simulado','Recuperación programada'],['seen','Cámara','Contraste medio de 13 zonas · 22 Δlog(R/G)'],['inferred','Red neuronal','Recuperación estimada por 645']];
+let sample,curves;
+function graph(k,t,description,i){
+ const color=k==='seen', vals=curves.map(x=>x[k]);
+ const low=color?Math.min(...vals.flat()):0,high=color?Math.max(...vals.flat()):100;
+ const label=x=>fmt(x,color?4:1)+(color?'':' %');
+ const X=j=>49+2.48*j, Y=x=>162-142*(x-low)/(high-low||1);
+ let plot='<svg viewBox="0 0 312 194" role="img" aria-label="'+t+' desde 0 a 10 segundos">';
+ for (let f of [0,.5,1]){
+  let v=low+(high-low)*f,y=Y(v);
+  plot+='<path d="M49 '+y+'H297" stroke="#ccdbde"/><text x="44" y="'+(y+4)+'" text-anchor="end">'+(color?fmt(v,2):fmt(v,0)+'%')+'</text>'
+ }
+ for(let f=0;f<=100;f+=20)plot+='<text x="'+X(f)+'" y="184" text-anchor="middle">'+f/10+' s</text>';
+ if(!color)plot+='<path d="M49 '+Y(90)+'H297" stroke="#637984" stroke-dasharray="3 3"/><text x="44" y="'+(Y(90)+8)+'" text-anchor="end">90%</text>';
+ plot+='<path d="M'+X(i)+' 14V164" stroke="#8ca5a9" stroke-width="1.5"/>';
+ vals.forEach((v,b)=>{
+ const ink=b?'#bf4d0b':'#007469';
+ plot+='<polyline points="'+v.map((a,j)=>X(j)+','+Y(a)).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="2.7" '+(b?'stroke-dasharray="6 4"':'')+'/>';
+ plot+='<circle cx="'+X(i)+'" cy="'+Y(v[i])+'" r="'+(b?3:5)+'" fill="'+ink+'" stroke="white"/>';
+ });
+ return '<article><div><h2>'+t+'</h2><small>'+description+'</small><b class="a value">'+label(vals[0][i])+'</b> &nbsp;<b class="b value">'+label(vals[1][i])+'</b></div>'+plot+'</svg></article>';
+}
+function draw(){
+ const i=+el('cursor').value;el('when').textContent=fmt(i/10,1)+' s';
+ el('graphs').innerHTML=defs.map(x=>graph(...x,i)).join('');
+ const [a,b]=curves;
+ const diff=k=>Math.abs(a[k][i]-b[k][i]);
+ el('message').textContent='A los '+fmt(i/10,1)+' s, la diferencia real es de '+fmt(diff("true"),2)+' puntos porcentuales. La red estima una diferencia de '+fmt(diff("inferred"),2)+' puntos. El contraste registrado difiere en '+fmt(diff("seen"),5)+' unidades.';
+}
+function focusTime(){el('cursor').value=Math.round(curves[0].t*10);draw()}
+function loadScene(){
+ sample=cases[+el('scene').value];curves=sample.curves;
+ el('meta').textContent='Prueba '+sample.stage+' · Familia '+sample.group+' · Sin ajuste de cámara';
+ let html='<tr><td>Simulador</td><td>'+stamp(curves[0].t)+'</td><td>Sin cruce</td></tr>';
+ for(const name of ['641S','648A','648D','648S']){
+ html+='<tr><td>'+name+'</td>'+curves.map((v,b)=>'<td class="'+(v.readings[name]===null?'':b?'bad':'good')+'">'+stamp(v.readings[name])+'</td>').join('')+'</tr>'
+ }
+ el('times').innerHTML=html;
+ el('why').textContent='La recuperación parcial alcanzó como máximo el '+fmt(Math.max(...curves[1].true))+' %. '+[
+ '648A emitió una cifra para ese control y quedó descartado. 648D y 648S midieron únicamente la recuperación completa.',
+ 'En este par, 648D y 648S reconocieron un cruce que 641S dejó sin medir.',
+ '648S recuperó una medición que 648D omitió. Es el tipo de caso que motivó probar los dos criterios juntos.'
+ ][+el('scene').value];
+ focusTime();
+}
+cases.forEach((s,i)=>el('scene').add(new Option((i+1)+' · '+s.title,i)));
+el('scene').onchange=loadScene;el('cursor').oninput=draw;el('focus').onclick=focusTime;el('end').onclick=()=>{el('cursor').value=100;draw()};loadScene();
+</script>
+</html>

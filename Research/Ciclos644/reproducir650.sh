@@ -50,6 +50,7 @@ preparar_650 g650 h650
 "$P" -Bu comprobar650.py 650
 "$P" -Bu resumen649.py --ciclo 650
 "$P" -Bu balance650.py
+"$P" -Bu casos650.py
 "$P" -Bu ablacion650.py
 "$P" -B visor649.py
 pruebas_650

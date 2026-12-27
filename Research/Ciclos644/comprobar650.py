@@ -9,7 +9,13 @@ import numpy as np
 import torch
 
 from banco644 import CAMERAS, CONFIRM, EXAM, WORK, blocks
-from ensayo649 import apply_swift_veto, read_individual, read_signals, stage_for
+from ensayo649 import (
+    apply_swift_veto,
+    read_individual,
+    read_signals,
+    stage_for,
+    swift_metrics,
+)
 from evaluar649 import evaluate, save
 
 
@@ -99,7 +105,7 @@ def run(cycle, reuse=False):
             cases[p][c], stats[p + c] = review(p + c, names)
     second = evaluate(cases)
     if cycle in (649, 651):
-        apply_swift_veto(second, json.loads((WORK / f"Swift{cycle}.json").read_bytes()))
+        apply_swift_veto(second, json.loads(swift_metrics(cycle).read_bytes()))
     if cycle == 651:
         from validar651 import veto
 
