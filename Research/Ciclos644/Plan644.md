@@ -22,3 +22,19 @@ El examen 649 usa e649 y f649 con 2.048 familias nuevas por réplica y tres expo
 En cada etapa se exige que el grupo general gane aciertos de error absoluto estrictamente inferior a 0,5 s, sin perder cifras en la suma de las seis celdas. Se exige aumentar U2 tanto globalmente como en el grupo general. U2 es el porcentaje de aciertos menos el porcentaje de errores sobre todas las llegadas, con penalización doble de las tasas de alarmas en controles y de anticipaciones en pendientes. Las celdas tienen el mismo peso. La comparación usa remuestreo por familia manteniendo juntas sus exposiciones. Los intervalos son descriptivos.
 
 La confirmación en g650 y h650 repite las condiciones del examen de señales con 4.096 familias adicionales. Se conserva el orden inicial por U2 global, con el menor incremento del error común en caso de empate. Se adopta el primero que se mantenga por encima de 641S y cumpla los vetos en ambas etapas. Un candidato descartado no puede reingresar. Si ninguno califica se conserva 641S. No se ajustan reglas ni pesos tras abrir el examen. Una mejora simulada es evidencia técnica, sin validación clínica.
+
+## Candidatos congelados al terminar el desarrollo
+
+Las comparaciones usan los pesos archivados y las constantes de `decision648.py`. Se probó el margen con distintos límites en g643 y h643. Los recuentos de [desarrollo](Desarrollo648.csv) son optimistas por diseño. Se cierra la búsqueda antes del examen 649.
+
+| Lector | Corrección del reloj existente | Regla para nuevas mediciones | Revisa cifras existentes |
+|---|---|---|---|
+| 646A | Ninguna | Redes anteriores, variante amplia | No |
+| 647T | 45 % de la diferencia acotada con 647 | Ninguna | No |
+| 648C | Como 647T | Margen > 8,6 y cola estricta | No |
+| 648S | Como 647T | Margen > 8,2 | No |
+| 648V | Como 647T | Margen > 8,2 | Sí |
+| 648A | Como 647T | Margen > 7,8 | Sí |
+| 648D | Como 647T | Evidencia fuerte de tres clasificadores, por separado | No |
+
+En las alternativas 648 se exige además concordancia de los relojes, evidencia de recuperación, observaciones válidas y que 636 y 641S se hayan abstenido. La cifra nueva promedia los relojes 639 y 647. El margen integra la evidencia de pares con la de una sola escena y aumenta la exigencia a partir de 4 s. La revisión adicional exige indicios concordantes de recuperación incompleta en las redes 645 y 647. La decisión de promoción usa los criterios registrados arriba, incluso cuando un veto invalida la mayor ganancia de cobertura.
