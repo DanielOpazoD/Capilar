@@ -13,14 +13,22 @@ from ensayo642 import apply_swift_veto, read_individual, read_signals
 from evaluar642 import evaluate, save
 
 
+def selection(batch):
+    # El muestreo fijo por sí solo visita solo la primera de las ocho
+    # variantes. Se incluye además una posición rotativa por cada bloque.
+    mask = np.isfinite(batch).any(1)
+    mask[::64] = True
+    order = np.arange(len(mask) // 64)
+    mask[64 * order + order % 8] = True
+    return mask
+
+
 def repeat(arg):
     bank, names = arg
     dest = WORK / f"{bank}_cpu.npz"
     obs, pred = read_signals(bank)
     batch = np.column_stack([pred[k] for k in names])
-    use = np.isfinite(batch).any(axis=1)
-    # Añadir un rechazo cada 64 tomas sin usar la verdad para escogerlo.
-    use[::64] = True
+    use = selection(batch)
     new = batch.copy()
     start = 0
     torch.set_num_threads(1)
@@ -46,6 +54,7 @@ def review(bank, names):
         if tuple(arr["names"]) != tuple(names):
             raise ValueError("Se verificaron otros candidatos")
         np.testing.assert_array_equal(old, np.column_stack([pred[k] for k in names]))
+    np.testing.assert_array_equal(selection(old), use)
     if np.isfinite(new[~use]).any() or np.isfinite(old[~use]).any():
         raise ValueError("Cifra sin verificar")
     truth = np.array([r["verdad"] or np.nan for r in obs])[:, None]
