@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capilar 674 · Comparación con 663C</title>
+<style>
+:root{--ink:#142f3d;--muted:#4b6571;--green:#05695e;--bad:#99410b;--line:#d5e1e3;--paper:#f3f7f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1060px,94%);margin:auto;padding:20px 0 40px}
+header,.lead,.pair,.metric,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+header b{display:flex;align-items:center;gap:10px;font-size:19px}
+header span{color:var(--green);font-weight:600;font-size:14px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.042em;line-height:1.12;margin-bottom:10px}
+h2{font-size:19px;letter-spacing:-.025em;margin-bottom:10px}
+.lead{margin:28px 0 18px;align-items:end}
+p,small,.note{color:var(--muted)}
+label,small,.note{font-size:14px}
+label{font-weight:600}
+select{font:inherit;padding:9px 32px 9px 12px;color:var(--ink);background:white;border-radius:8px;border:1px solid #8fa7aa;display:block;margin-top:4px;width:100%;min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid #136995;outline-offset:3px}
+.summary{background:var(--ink);color:white;padding:20px 24px;display:grid;grid-template-columns:repeat(3,1fr);border-radius:14px;gap:16px}
+.summary div+div{border-left:1px solid #53717b;padding-left:24px}
+.summary strong{display:block;font-size:clamp(26px,4vw,37px);letter-spacing:-.04em}
+.summary small{display:block;color:#d3e8eb}
+.summary span{font-weight:600}
+.cards{display:grid;grid-template-columns:1.22fr 1fr;gap:16px;margin:16px 0}
+article,section{padding:21px;background:white;border:1px solid var(--line);border-radius:14px}
+.row{margin-top:17px}
+.track{background:#e6edee;height:13px;border-radius:5px;overflow:hidden;margin:6px 0}
+.fill{display:block;height:100%;background:#43677d}
+.fill.new{background:var(--green)}
+.caption{margin-top:14px;font-size:14px}
+.metric{border-bottom:1px solid var(--line);padding:9px 0}
+.metric:last-child{border-bottom:0}
+.metric b{text-align:right}
+.good{color:var(--green)}.bad{color:var(--bad)}
+section{margin-bottom:16px}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead{color:var(--muted);font-size:14px}
+tbody th{font-weight:500}
+button{background:transparent;border:0;color:var(--green);font:inherit;font-weight:600;padding:10px 3px;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.compare th{padding:0}
+.compare tr[aria-current=true]{background:#eaf5f2}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:730px){
+.lead{display:block;margin:20px 0 12px}label{display:block;margin-top:12px}
+.cards{grid-template-columns:1fr;gap:12px;margin:12px 0}
+.summary{grid-template-columns:1fr;padding:14px 16px;gap:10px}
+.summary div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px}
+.summary div+div{border:0;padding:9px 0 0;border-top:1px solid #53717b}
+.summary strong{grid-row:1/3;grid-column:2;font-size:25px}
+.summary small{font-size:13px}
+article,section{padding:15px}
+thead,table{font-size:14px}th,td{padding:9px 4px}
+header span{font-size:12px}header b{font-size:16px}
+}
+@media(max-width:410px){.compare td,.compare th{font-size:13px}article,section{padding:12px}body{font-size:15px}.summary strong{font-size:22px}}
+</style></head>
+<body><main>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#05695e"/><path d="M6 22C16 22 11 10 22 10H26" stroke="white" fill="none" stroke-width="3" stroke-linecap="round"/></svg>Capilar 674</b><span>Investigación · Simulación</span></header>
+<div class="lead"><div><h1>¿Qué cambió frente a 663C?</h1><p id="sample"></p></div>
+<label>Grupo de comparación<select id="group"></select></label></div>
+<noscript>Activa JavaScript para ver los resultados guardados en este archivo.</noscript>
+<div id="result" aria-live="polite" aria-atomic="true"></div>
+<section><h2>¿Dónde mejora y dónde retrocede?</h2>
+<p class="note">Elige un grupo para ver su detalle arriba. Un cambio positivo en el error significa que 674 se alejó del tiempo simulado. Algunos grupos se superponen.</p>
+<table class="compare"><thead><tr><th>Grupo</th><th>Cambio en aciertos</th><th>Cambio en error medio</th></tr></thead><tbody id="groups"></tbody></table></section>
+<footer>Fuente única · Balance674.csv. Las familias reúnen tomas relacionadas. Los resultados describen simulaciones y carecen de validación clínica.</footer>
+</main>
+<script>
+const data={"total": {"name": "Todas las tomas", "663C": {"familias": 3072.0, "llegadas": 7680.0, "cifras": 2079.0, "cobertura": 0.270703125, "aciertos": 2031.0, "mae": 0.10847408423603146, "errores": 48.0, "lentas": 4764.0, "cifrasLentas": 1055.0, "aciertosLentos": 1026.0, "desde75": 1779.0, "aciertosDesde75": 267.0, "controles": 39936.0, "fp": 210.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 7680.0, "anticipadas": 23.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 3072.0, "llegadas": 7680.0, "cifras": 2079.0, "cobertura": 0.270703125, "aciertos": 2044.0, "mae": 0.10318672761725642, "errores": 35.0, "lentas": 4764.0, "cifrasLentas": 1055.0, "aciertosLentos": 1034.0, "desde75": 1779.0, "aciertosDesde75": 269.0, "controles": 39936.0, "fp": 210.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 7680.0, "anticipadas": 23.0, "anticipadasNuevas": 0.0, "ganados": 13.0, "perdidos": 0.0, "primerAciertoFamiliar": 8.0, "cambioMAE": -0.005287356618775042, "p025": -0.007427610808620044, "p975": -0.0033159879752582217}}, "antes6": {"name": "Menos de 6 s", "663C": {"familias": 1176.0, "llegadas": 2916.0, "cifras": 1024.0, "cobertura": 0.3511659807956104, "aciertos": 1005.0, "mae": 0.09815477413777338, "errores": 19.0, "lentas": 0.0, "cifrasLentas": 0.0, "aciertosLentos": 0.0, "desde75": 0.0, "aciertosDesde75": 0.0, "controles": 0.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 0.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 1176.0, "llegadas": 2916.0, "cifras": 1024.0, "cobertura": 0.3511659807956104, "aciertos": 1010.0, "mae": 0.09313811654972137, "errores": 14.0, "lentas": 0.0, "cifrasLentas": 0.0, "aciertosLentos": 0.0, "desde75": 0.0, "aciertosDesde75": 0.0, "controles": 0.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 0.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 5.0, "perdidos": 0.0, "primerAciertoFamiliar": 2.0, "cambioMAE": -0.0050166575880519985, "p025": -0.008241112718842083, "p975": -0.0019448677705673268}}, "lentas": {"name": "De 6 a 8 s", "663C": {"familias": 1896.0, "llegadas": 4764.0, "cifras": 1055.0, "cobertura": 0.2214525608732158, "aciertos": 1026.0, "mae": 0.11849017290012273, "errores": 29.0, "lentas": 4764.0, "cifrasLentas": 1055.0, "aciertosLentos": 1026.0, "desde75": 1779.0, "aciertosDesde75": 267.0, "controles": 0.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 0.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 1896.0, "llegadas": 4764.0, "cifras": 1055.0, "cobertura": 0.2214525608732158, "aciertos": 1034.0, "mae": 0.11294007144015299, "errores": 21.0, "lentas": 4764.0, "cifrasLentas": 1055.0, "aciertosLentos": 1034.0, "desde75": 1779.0, "aciertosDesde75": 269.0, "controles": 0.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 0.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 8.0, "perdidos": 0.0, "primerAciertoFamiliar": 6.0, "cambioMAE": -0.00555010145996973, "p025": -0.008459048397084825, "p975": -0.0026214417933179022}}, "desde75": {"name": "De 7,5 a 8 s", "663C": {"familias": 676.0, "llegadas": 1779.0, "cifras": 277.0, "cobertura": 0.15570545250140527, "aciertos": 267.0, "mae": 0.11803878387795255, "errores": 10.0, "lentas": 1779.0, "cifrasLentas": 277.0, "aciertosLentos": 267.0, "desde75": 1779.0, "aciertosDesde75": 267.0, "controles": 0.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 0.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 676.0, "llegadas": 1779.0, "cifras": 277.0, "cobertura": 0.15570545250140527, "aciertos": 269.0, "mae": 0.11552768739362582, "errores": 8.0, "lentas": 1779.0, "cifrasLentas": 277.0, "aciertosLentos": 269.0, "desde75": 1779.0, "aciertosDesde75": 269.0, "controles": 0.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 0.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 2.0, "perdidos": 0.0, "primerAciertoFamiliar": 1.0, "cambioMAE": -0.0025110964843267627, "p025": -0.007394797087672068, "p975": 0.0020893847643448675}}, "mezcla630": {"name": "Mezcla 630", "663C": {"familias": 2048.0, "llegadas": 6144.0, "cifras": 1905.0, "cobertura": 0.31005859375, "aciertos": 1881.0, "mae": 0.0956865238800863, "errores": 24.0, "lentas": 3840.0, "cifrasLentas": 977.0, "aciertosLentos": 960.0, "desde75": 1536.0, "aciertosDesde75": 262.0, "controles": 36864.0, "fp": 207.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 6144.0, "anticipadas": 20.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 2048.0, "llegadas": 6144.0, "cifras": 1905.0, "cobertura": 0.31005859375, "aciertos": 1883.0, "mae": 0.0951935063814609, "errores": 22.0, "lentas": 3840.0, "cifrasLentas": 977.0, "aciertosLentos": 962.0, "desde75": 1536.0, "aciertosDesde75": 263.0, "controles": 36864.0, "fp": 207.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 6144.0, "anticipadas": 20.0, "anticipadasNuevas": 0.0, "ganados": 2.0, "perdidos": 0.0, "primerAciertoFamiliar": 1.0, "cambioMAE": -0.0004930174986253996, "p025": -0.0023036315164089434, "p975": 0.0013620314942628439}}, "luzNueva": {"name": "Luz nueva", "663C": {"familias": 1024.0, "llegadas": 1536.0, "cifras": 174.0, "cobertura": 0.11328125, "aciertos": 150.0, "mae": 0.24847582261577592, "errores": 24.0, "lentas": 924.0, "cifrasLentas": 78.0, "aciertosLentos": 66.0, "desde75": 243.0, "aciertosDesde75": 5.0, "controles": 3072.0, "fp": 3.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 1536.0, "anticipadas": 3.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 1024.0, "llegadas": 1536.0, "cifras": 174.0, "cobertura": 0.11328125, "aciertos": 161.0, "mae": 0.19069871873329358, "errores": 13.0, "lentas": 924.0, "cifrasLentas": 78.0, "aciertosLentos": 72.0, "desde75": 243.0, "aciertosDesde75": 6.0, "controles": 3072.0, "fp": 3.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 1536.0, "anticipadas": 3.0, "anticipadasNuevas": 0.0, "ganados": 11.0, "perdidos": 0.0, "primerAciertoFamiliar": 7.0, "cambioMAE": -0.057777103882482334, "p025": -0.07003419320241111, "p975": -0.045627810747771974}}, "general": {"name": "Grupo general", "663C": {"familias": 768.0, "llegadas": 2304.0, "cifras": 1049.0, "cobertura": 0.4552951388888889, "aciertos": 1042.0, "mae": 0.09184462528127726, "errores": 7.0, "lentas": 1440.0, "cifrasLentas": 599.0, "aciertosLentos": 596.0, "desde75": 576.0, "aciertosDesde75": 164.0, "controles": 13824.0, "fp": 154.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2304.0, "anticipadas": 9.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 768.0, "llegadas": 2304.0, "cifras": 1049.0, "cobertura": 0.4552951388888889, "aciertos": 1044.0, "mae": 0.08904342386734544, "errores": 5.0, "lentas": 1440.0, "cifrasLentas": 599.0, "aciertosLentos": 598.0, "desde75": 576.0, "aciertosDesde75": 165.0, "controles": 13824.0, "fp": 154.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2304.0, "anticipadas": 9.0, "anticipadasNuevas": 0.0, "ganados": 2.0, "perdidos": 0.0, "primerAciertoFamiliar": 1.0, "cambioMAE": -0.0028012014139318165, "p025": -0.0059733738417407966, "p975": 0.00023686890174415382}}, "otrasLuces": {"name": "Otras luces", "663C": {"familias": 1024.0, "llegadas": 3072.0, "cifras": 844.0, "cobertura": 0.2747395833333333, "aciertos": 827.0, "mae": 0.10020373220680799, "errores": 17.0, "lentas": 1920.0, "cifrasLentas": 377.0, "aciertosLentos": 363.0, "desde75": 768.0, "aciertosDesde75": 98.0, "controles": 18432.0, "fp": 26.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 3072.0, "anticipadas": 11.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 1024.0, "llegadas": 3072.0, "cifras": 844.0, "cobertura": 0.2747395833333333, "aciertos": 827.0, "mae": 0.10258264605143445, "errores": 17.0, "lentas": 1920.0, "cifrasLentas": 377.0, "aciertosLentos": 363.0, "desde75": 768.0, "aciertosDesde75": 98.0, "controles": 18432.0, "fp": 26.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 3072.0, "anticipadas": 11.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": 0.002378913844626466, "p025": 0.0008832287990703494, "p975": 0.003949690255105401}}, "copias": {"name": "Copias", "663C": {"familias": 256.0, "llegadas": 768.0, "cifras": 12.0, "cobertura": 0.015625, "aciertos": 12.0, "mae": 0.11382217407988392, "errores": 0.0, "lentas": 480.0, "cifrasLentas": 1.0, "aciertosLentos": 1.0, "desde75": 192.0, "aciertosDesde75": 0.0, "controles": 4608.0, "fp": 27.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 768.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 256.0, "llegadas": 768.0, "cifras": 12.0, "cobertura": 0.015625, "aciertos": 12.0, "mae": 0.11311039603557992, "errores": 0.0, "lentas": 480.0, "cifrasLentas": 1.0, "aciertosLentos": 1.0, "desde75": 192.0, "aciertosDesde75": 0.0, "controles": 4608.0, "fp": 27.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 768.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": -0.0007117780443040012, "p025": -0.005780789809973758, "p975": 0.004449467289742108}}, "factorial": {"name": "Diseño factorial", "663C": {"familias": 512.0, "llegadas": 1024.0, "cifras": 154.0, "cobertura": 0.150390625, "aciertos": 132.0, "mae": 0.25242492538660416, "errores": 22.0, "lentas": 616.0, "cifrasLentas": 73.0, "aciertosLentos": 62.0, "desde75": 158.0, "aciertosDesde75": 5.0, "controles": 2048.0, "fp": 3.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 1024.0, "anticipadas": 2.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 512.0, "llegadas": 1024.0, "cifras": 154.0, "cobertura": 0.150390625, "aciertos": 142.0, "mae": 0.191667212701389, "errores": 12.0, "lentas": 616.0, "cifrasLentas": 73.0, "aciertosLentos": 67.0, "desde75": 158.0, "aciertosDesde75": 5.0, "controles": 2048.0, "fp": 3.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 1024.0, "anticipadas": 2.0, "anticipadasNuevas": 0.0, "ganados": 10.0, "perdidos": 0.0, "primerAciertoFamiliar": 6.0, "cambioMAE": -0.06075771268521515, "p025": -0.0753090584926335, "p975": -0.04757227014509317}}, "borde": {"name": "Borde", "663C": {"familias": 512.0, "llegadas": 512.0, "cifras": 20.0, "cobertura": 0.0390625, "aciertos": 18.0, "mae": 0.21806773128039839, "errores": 2.0, "lentas": 308.0, "cifrasLentas": 5.0, "aciertosLentos": 4.0, "desde75": 85.0, "aciertosDesde75": 0.0, "controles": 1024.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 512.0, "anticipadas": 1.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 512.0, "llegadas": 512.0, "cifras": 20.0, "cobertura": 0.0390625, "aciertos": 19.0, "mae": 0.18324131517895872, "errores": 1.0, "lentas": 308.0, "cifrasLentas": 5.0, "aciertosLentos": 5.0, "desde75": 85.0, "aciertosDesde75": 1.0, "controles": 1024.0, "fp": 0.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 512.0, "anticipadas": 1.0, "anticipadasNuevas": 0.0, "ganados": 1.0, "perdidos": 0.0, "primerAciertoFamiliar": 1.0, "cambioMAE": -0.03482641610143968, "p025": -0.06670768365243608, "p975": -0.008052443182463507}}, "base": {"name": "Exposición de base", "663C": {"familias": 2048.0, "llegadas": 2048.0, "cifras": 795.0, "cobertura": 0.38818359375, "aciertos": 793.0, "mae": 0.06487879098789652, "errores": 2.0, "lentas": 1280.0, "cifrasLentas": 394.0, "aciertosLentos": 393.0, "desde75": 512.0, "aciertosDesde75": 98.0, "controles": 12288.0, "fp": 75.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2048.0, "anticipadas": 1.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 2048.0, "llegadas": 2048.0, "cifras": 795.0, "cobertura": 0.38818359375, "aciertos": 794.0, "mae": 0.06485244395777844, "errores": 1.0, "lentas": 1280.0, "cifrasLentas": 394.0, "aciertosLentos": 394.0, "desde75": 512.0, "aciertosDesde75": 98.0, "controles": 12288.0, "fp": 75.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2048.0, "anticipadas": 1.0, "anticipadasNuevas": 0.0, "ganados": 1.0, "perdidos": 0.0, "primerAciertoFamiliar": 1.0, "cambioMAE": -2.6347030118070242e-05, "p025": -0.0024110536324082445, "p975": 0.0022603513266732005}}, "tono": {"name": "Cambio de tono", "663C": {"familias": 2048.0, "llegadas": 2048.0, "cifras": 863.0, "cobertura": 0.42138671875, "aciertos": 841.0, "mae": 0.1278029337693956, "errores": 22.0, "lentas": 1280.0, "cifrasLentas": 461.0, "aciertosLentos": 445.0, "desde75": 512.0, "aciertosDesde75": 140.0, "controles": 12288.0, "fp": 98.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2048.0, "anticipadas": 19.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 2048.0, "llegadas": 2048.0, "cifras": 863.0, "cobertura": 0.42138671875, "aciertos": 842.0, "mae": 0.12665957636552352, "errores": 21.0, "lentas": 1280.0, "cifrasLentas": 461.0, "aciertosLentos": 446.0, "desde75": 512.0, "aciertosDesde75": 141.0, "controles": 12288.0, "fp": 98.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2048.0, "anticipadas": 19.0, "anticipadasNuevas": 0.0, "ganados": 1.0, "perdidos": 0.0, "primerAciertoFamiliar": 1.0, "cambioMAE": -0.0011433574038720745, "p025": -0.0034906905893773714, "p975": 0.001198714820329651}}, "deriva": {"name": "Deriva", "663C": {"familias": 2048.0, "llegadas": 2048.0, "cifras": 247.0, "cobertura": 0.12060546875, "aciertos": 247.0, "mae": 0.08263262070120758, "errores": 0.0, "lentas": 1280.0, "cifrasLentas": 122.0, "aciertosLentos": 122.0, "desde75": 512.0, "aciertosDesde75": 24.0, "controles": 12288.0, "fp": 34.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2048.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": null, "p025": null, "p975": null}, "674": {"familias": 2048.0, "llegadas": 2048.0, "cifras": 247.0, "cobertura": 0.12060546875, "aciertos": 247.0, "mae": 0.08290980691013099, "errores": 0.0, "lentas": 1280.0, "cifrasLentas": 122.0, "aciertosLentos": 122.0, "desde75": 512.0, "aciertosDesde75": 24.0, "controles": 12288.0, "fp": 34.0, "fpNuevos": 0.0, "fpEliminados": 0.0, "tardias": 2048.0, "anticipadas": 0.0, "anticipadasNuevas": 0.0, "ganados": 0.0, "perdidos": 0.0, "primerAciertoFamiliar": 0.0, "cambioMAE": 0.00027718620892339986, "p025": -0.003267175787460334, "p975": 0.0034284778891833434}}}, by=id=>document.getElementById(id), pick=by("group");
+const num=(n,d=0)=>n.toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=(v,d=0)=>(v>0?"+":v<0?"−":"")+num(Math.abs(v),d);
+const change=v=>signed(v*1000,2)+" ms";
+const pct=v=>num(v*100,1)+" %";
+const tone=v=>v<0?"bad":v>0?"good":"";
+const count=(n,d)=>d?num(n)+" / "+num(d):"—";
+const head=(label,value,detail)=>`<div><span>${label}</span><strong>${value}</strong><small>${detail}</small></div>`;
+const row=(label,x,y)=>`<tr><th scope="row">${label}</th><td>${x}</td><td>${y}</td></tr>`;
+const metric=(label,n)=>`<div class="metric"><span>${label}</span><b>${n}</b></div>`;
+function draw(){
+ const g=data[pick.value],a=g["663C"],b=g["674"];
+ by("sample").textContent=num(b.familias)+" familias · "+num(b.llegadas)+" recuperaciones hasta 8 s";
+ const bar=(name,r,style)=>`<div class="row"><b>${name}</b><span>${num(r.mae,5)} s</span></div><div class="track" aria-hidden="true"><i class="fill ${style}" style="width:${100*r.mae/Math.max(a.mae,b.mae)}%"></i></div>`;
+ const both=(name,field,den)=>row(name,count(a[field],a[den]),count(b[field],b[den]));
+ const delta=b.cambioMAE;
+ by("result").innerHTML=`<div class="summary">
+ ${head("Aciertos de 674",num(b.aciertos),num(b.ganados)+" ganados · "+num(b.perdidos)+" perdidos")}
+ ${head("Cobertura de 674",pct(b.cobertura),num(b.cifras)+" de "+num(b.llegadas)+" con cifra")}
+ ${head("Cambio en error medio",change(delta),delta>0?"Mayor error que 663C":delta<0?"Menor error que 663C":"Sin cambio")}
+ </div><div class="cards"><article><h2>Error absoluto medio</h2><p class="note">Solo en recuperaciones con cifra. Una barra más corta indica menor error.</p>
+ ${bar("663C",a,"")}${bar("674",b,"new")}
+ <p class="caption">El cambio medio fue de <b class="${tone(-delta)}">${change(delta)}</b>. El intervalo del 95 % por remuestreo familiar va de ${change(b.p025)} a ${change(b.p975)}.${b.p025<=0&&b.p975>=0?" Incluye el cero.":""}</p></article>
+ <article><h2>Alarmas en 674</h2>${b.controles&&b.tardias?
+ metric("Falsos positivos",count(b.fp,b.controles))+metric("Falsos positivos nuevos",num(b.fpNuevos))+metric("Anticipaciones",count(b.anticipadas,b.tardias))+metric("Anticipaciones nuevas",num(b.anticipadasNuevas))+
+ '<p class="caption">Un falso positivo asigna un tiempo a un control sin cruce. Una anticipación fecha antes del límite una recuperación que llega después.</p>':
+ '<p>Este grupo solo incluye recuperaciones hasta 8 s. No contiene controles ni casos tardíos. Selecciona «Todas las tomas» para revisar las alarmas.</p>'}</article></div>
+ <section><h2>Resultado de cada modelo</h2><p class="note">Un acierto exige un error absoluto menor de 0,5 s respecto del primer cruce del 90 % desde la retirada.</p>
+ <table><thead><tr><th>Medida</th><th>663C</th><th>674</th></tr></thead><tbody>
+ ${row("Cobertura",pct(a.cobertura),pct(b.cobertura))}
+ ${row("Sin cifra",num(a.llegadas-a.cifras),num(b.llegadas-b.cifras))}
+ ${row("Aciertos",num(a.aciertos),num(b.aciertos))}
+ ${row("Errores de 0,5 s o más",num(a.errores),num(b.errores))}
+ ${b.lentas?both("Aciertos de 6 a 8 s","aciertosLentos","lentas"):""}
+ ${b.desde75?both("Aciertos de 7,5 a 8 s","aciertosDesde75","desde75"):""}
+ ${b.controles?row("Falsos positivos",num(a.fp),num(b.fp)):""}
+ ${b.tardias?row("Anticipaciones",num(a.anticipadas),num(b.anticipadas)):""}
+ </tbody></table><p class="caption">Los aciertos por duración se comparan con todas las recuperaciones del tramo, incluidas las que quedaron sin cifra.</p></section>`;
+ for(const r of by("groups").rows)r.setAttribute("aria-current",r.dataset.id===pick.value?"true":"false");
+}
+for(const [id,g] of Object.entries(data)){
+ pick.add(new Option(g.name,id));
+ const r=by("groups").insertRow(),d=g["674"].cambioMAE,n=g["674"].aciertos-g["663C"].aciertos;
+ r.dataset.id=id;
+ r.innerHTML=`<th scope="row"><button type="button">${g.name}</button></th><td class="${tone(n)}">${signed(n)}</td><td class="${tone(-d)}">${change(d)}</td>`;
+ r.querySelector("button").onclick=()=>{pick.value=id;draw();pick.focus({preventScroll:true});window.scrollTo(0,0)};
+}
+pick.onchange=draw;draw();
+</script></body></html>

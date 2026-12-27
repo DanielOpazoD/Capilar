@@ -149,7 +149,9 @@ class Direct(unittest.TestCase):
             r = call(CAMERA, "--retirada-us", 4000000, *args)
             self.assertEqual(r.returncode, 0, r.stderr)
             obj = json.loads(r.stdout)
-            self.assertEqual(obj["lector"], lector665.CURRENT)
+            self.assertEqual(obj["lector"], "674")
+            self.assertEqual(lector665.CURRENT, "663C")
+            self.assertAlmostEqual(obj["T90_663C_s"], 7.54309, delta=0.001)
             self.assertEqual(obj["muestrasFusion"], 1313)
             for p, n in zip(files, [1313, 101, 1313, 101, 1313], strict=True):
                 with p.open() as f:

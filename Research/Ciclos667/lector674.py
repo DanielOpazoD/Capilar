@@ -54,7 +54,11 @@ def main():
         release = args.pop("retirada_us")
         args.pop("modo")
         result = analyze(doc, release, **args)
-        print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2))
+        print(
+            json.dumps(
+                lector627.audit(result), ensure_ascii=False, allow_nan=False, indent=2
+            )
+        )
     except (OSError, TypeError, ValueError) as exc:
         parser.error(str(exc))
 

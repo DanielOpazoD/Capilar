@@ -16,10 +16,10 @@ ACTUAL = {
     "uso": "Investigación en simulación, sin validación clínica",
     "comparacion": "Comparacion588B.csv",
     "directa570": {
-        "modelo": "663C",
-        "lector": "Ciclos660/lector665.py",
+        "modelo": "674",
+        "lector": "Ciclos667/lector674.py",
         "entrada": "Exportación JSON de Directa 570 con --retirada-us",
-        "comparacion": "../Ciclos660/Balance665.csv",
+        "comparacion": "../Ciclos667/Balance674.csv",
     },
 }
 
@@ -86,6 +86,7 @@ def main():
             cli.error("Directa 570 requiere --retirada-us")
         spec = ACTUAL["directa570"]
         deps = (
+            667,
             660,
             653,
             644,

@@ -65,7 +65,7 @@ def examine():
     return f, g, c, t, old, new
 
 
-def summarize(data):
+def summarize(data, output="Balance674.csv"):
     f, g, c, t, old, new = data
     masks = {"total": t > 0, "mezcla630": c != "nueva", "luzNueva": c == "nueva"}
     masks.update({s: g == s for s in np.unique(g)})
@@ -92,7 +92,7 @@ def summarize(data):
                     p975=high if name == "674" else None,
                 )
             )
-    table(WORK / "Balance674.csv", rows)
+    table(WORK / output, rows)
     a, b = rows[:2]
     decision = bool(
         b["cambioMAE"] <= -0.005
