@@ -1,6 +1,6 @@
 # Capilar · Modelo actual de investigación
 
-**663C** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
+**674** es el lector de las exportaciones de Directa 570. **588B** sigue como referencia para dos luces por su balance global en la [comparación retrospectiva de siete bancos simulados](Comparacion588B.csv). El [selector](actual.py) identifica el modelo vigente y ejecuta su lector. El número de ciclo indica el orden de los experimentos.
 
 ## Política de promoción
 
@@ -92,3 +92,12 @@ Se mantiene 609 para la exportación histórica de color. La reconstrucción de 
 [663C](../Ciclos660/README.md) superó a 657P en selección y confirmación por identidad. Se mantiene la entrada Directa 570 con sitio y retirada identificados. En 9.216 llegadas generales simuladas sumó 16 lecturas correctas y 15 aciertos netos. El error común pasó de 0,10241 s a 0,10130 s. Persistieron 739 alarmas sobre 55.296 controles y 40 anticipaciones. Entre 6 y 8 s mejoró ligeramente el error y se mantuvo la cobertura. El avance total es pequeño. Queda pendiente la evaluación en grabaciones humanas independientes.
 
 El selector permite exportar la reconstrucción adaptativa de las 13 zonas con `--guardar-fusion` y dos trayectorias hipotéticas con `--guardar-hipotesis`. [Balance por cámara](../Ciclos660/Balance665.csv) · [Control de errores por identidad](../Ciclos660/Capilar665.html) · [Análisis del residuo final](../Ciclos660/Residuo665.csv).
+
+
+## Ciclos 666–674 · Corrección temporal condicionada por los mapas
+
+El [lector 674](../Ciclos667/lector674.py) aplica a 663C una corrección máxima de 0,25 s usando el acuerdo entre las redes 668 y 669. Conserva el tiempo anterior en `T90_663C_s` y la diferencia en `correccion_s`. El modelo no emite una cifra cuando 663C se abstiene. Se mantienen las exportaciones históricas.
+
+La [réplica](../Ciclos667/Replica674.csv) añadió 7 aciertos y perdió 3. El [balance conjunto](../Ciclos667/Conjunto674.csv) favorece a 674 por 17 aciertos y una reducción media de error de 5,26 ms. Los dos lectores conservan las mismas 321 falsas alarmas y 39 anticipaciones. La cobertura sigue en 3.069 de 11.520 llegadas. El [detalle por toma](../Ciclos667/Cambios674.csv) incluye los cambios de la marca informativa de cercanía a 8 s.
+
+En el [examen con familias nuevas](../Ciclos667/Balance674.csv) hubo 13 aciertos adicionales, ocho de ellos de 6 a 8 s, sin retirar ningún acierto ni cambiar las falsas alarmas. La reducción media global fue de 0,00529 s. En otras luces aumentó el error medio en 0,00238 s sin pérdida de aciertos. La mejora se concentró en las condiciones de luz nueva. El [informe](../Ciclos667/README.md) detalla la heterogeneidad de los bancos, los experimentos descartados, las verificaciones y los límites de esta evaluación sintética.
