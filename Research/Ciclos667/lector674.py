@@ -27,7 +27,12 @@ def adjust(t, z, q, pos):
 def analyze(doc, release_us, **exports):
     result = lector665.analyze(doc, release_us, "663C", **exports)
     before = result["T90_s"]
-    result.update(lector="674", T90_663C_s=before, correccion_s=None)
+    result.update(
+        lector="674",
+        T90_663C_s=before,
+        cercaDe8_663C=result["cercaDe8"],
+        correccion_s=None,
+    )
     if before is not None:
         z, q, pos, why = lector627.signals(doc, release_us)
         after = before if why else adjust(before, z, q, pos)

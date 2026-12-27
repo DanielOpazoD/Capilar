@@ -31,5 +31,7 @@ done
 "$P" -Bu entrenar674.py
 # Examinar siempre la copia congelada en el repositorio.
 bash reproducir674.sh --examen
+"$P" -Bu replica674.py
+"$P" -Bu auditar674.py
 "$P" -Bu verificar674.py
 pruebas_674
