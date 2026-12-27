@@ -181,7 +181,7 @@ def _template():
         if page.count(anchor) != 1:
             raise ValueError("Cambió la plantilla de comparación")
         page = page.replace(anchor, insert + anchor)
-    return page
+    return page.replace("\n \n", "\n\n")
 
 
 def render(work=WORK, dest=None):

@@ -41,9 +41,13 @@ preparar_659 g659 h659
 "$P" -Bu confirmar659.py
 "$P" -Bu comprobar659.py 659
 "$P" -Bu balance659.py
+"$P" -Bu precision659.py
 "$P" -Bu visor658.py
 "$P" -Bu optica659.py preparar 658 659 --workers 3
 for fase in 658 659; do
     "$P" -Bu optica659.py evaluar "$fase" --device "${CAPILAR_654:-cpu}"
 done
+"$P" -Bu sintesis659.py
+"$P" -Bu historia659.py
+"$P" -Bu luz659.py
 pruebas_659
