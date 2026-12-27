@@ -1,4 +1,4 @@
-# Capilar 667–674 · Corregir el reloj sin dar por recuperado el tejido
+# Capilar 667–675 · Corregir el reloj sin dar por recuperado el tejido
 
 [Comparación interactiva](Capilar674.html) · [Examen final](Balance674.csv) · [Comprobación individual y Swift](Verificacion674.json) · [Ensayo con luz controlada](Luz670.md)
 
@@ -55,6 +55,10 @@ La [auditoría por toma](Cambios674.csv) también revisa el indicador informativ
 - **672.** Vetar cifras de confianza muy baja evitó una anticipación en el primer examen y ninguna en la réplica. Faltó reproducibilidad. El lector activo no usa este veto.
 - **673.** El [ajuste lineal robusto](Ajuste673.json) ganó 12 y 10 aciertos netos en [examen](Reloj673-test.csv) y [réplica](Reloj673-replica.csv). Sin embargo, en el conjunto [histórico 664–665](Transferencia673.csv) perdió 21 aciertos netos en 7.588 cifras. El error subió de 0,0984 a 0,1198 s, sobre todo con otras luces. Por ello se abandonó como corrección general. Las comparaciones de 671–673 corresponden a conjuntos distintos del examen final y pasaron a desarrollo.
 - **674.** Se compararon conservar 663C, una corrección lineal, 96 árboles aleatorizados y una combinación. Se eligieron [los árboles](Reloj674.json) por menor error medio en cinco pliegues sin familias compartidas. Hubo 10.307 cifras de desarrollo en 6.284 familias. La corrección usa diferencias de tiempo y masa de las redes alrededor de su mediana, se limita a ±0,25 s y nunca admite ni retira una toma. No se usaron los identificadores, el generador o el tipo de luz como predictores. La regla y los pesos se guardaron antes del nuevo examen. Tras advertir que una muestra sistemática de controles coincidía con una única franja temporal, se completaron todos los controles sin cambiar el modelo.
+
+## 675 · Por qué cambia la cobertura
+
+La [auditoría de la iluminación](Deriva675.md) separa la corrección del tiempo de la decisión de medir. En 512 familias nuevas, al aumentar solo la amplitud de la perturbación, las cifras cayeron de 192 a 38 y aparecieron falsas alarmas en controles antes rechazados. El experimento mantiene el modelo congelado.
 
 ## Uso y reproducción
 

@@ -1,0 +1,5 @@
+# 675 · Pérdida de admisiones ante cambios de luz
+
+La hipótesis surgió al comparar por familia las exposiciones ya examinadas en 674. Con deriva desaparecieron 844 de las 1.181 admisiones de base en la mezcla histórica. Comparar los grupos de intensidad baja, media y alta mezcla familias distintas. Hace falta probar si el fenómeno se reproduce cambiando únicamente la amplitud de la perturbación.
+
+En 512 familias nuevas del generador 630 desde 18.300.000, aplicar a cada una el mismo campo espaciotemporal con multiplicadores 0, 0,20, 0,45 y 0,75. Mantener la forma, dirección, trayectoria, tejido, cámara de partida y ruido de cada familia. Evaluar las ocho escenas por exposición. Medir admisiones, pérdidas y ganancias respecto a base, falsas alarmas en los seis controles, y anticipaciones en el cruce tardío. Incluir el grupo general, 6 a 8 s, 7,5 a 8 s y perfiles del campo de iluminación. Revisar si la caída de admisiones es monótona en el promedio y en cada familia. Esta prueba solo estudia la admisión, que en 674 determina 663C. No modifica el modelo ni evalúa el error de los tiempos. Los multiplicadores no están expresados en unidades radiométricas.
